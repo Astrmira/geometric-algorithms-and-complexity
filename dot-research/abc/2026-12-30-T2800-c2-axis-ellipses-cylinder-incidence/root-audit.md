@@ -1,0 +1,1 @@
+Independent native replay exactly matches frozen JSON. Read the primary source theorem 5.7, Chan and Har-Peled author PDF https://sarielhp.org/research/papers/22/klan/klan.pdf (the K_{t,t}-free planar incidence bound), and verified common-domain graph restrictions and rank localization. No claim for rotated ellipses or unrestricted R^3.
