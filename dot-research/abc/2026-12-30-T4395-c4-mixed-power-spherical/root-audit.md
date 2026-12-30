@@ -1,0 +1,1 @@
+Root reviewed single-coordinate power-budget erosion, recursive section piercing and effective-width ordered projective disjoint packing. Native Python exit0 byte-identical (dimensions 2..6, 80 actual banks). Pure fixed-shape sharp Theta_d(s/prod min(s,w_i)); actual finite lower Omega_d(min(R,X)), upper O_d(X) only in high dimensions. No uniform high-dimensional O(R) claim.
