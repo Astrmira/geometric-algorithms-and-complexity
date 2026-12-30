@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-star-multiface-linear-face-hitting-proof.md
+Standalone replay /agent_notes/geometry_campaign/abc-resume-20261229/b5-star-multiface-linear-face-hitting-replay.js (18727 bytes SHA256 a72444b67a9961445d1d5a73f622385af1e5b2c91ea2eeaf3933e3984964801f), output /agent_notes/geometry_campaign/abc-resume-20261229/b5-star-multiface-linear-face-hitting-native.json. Native Node 24.24.0 2.116s exit0, no dependencies.
