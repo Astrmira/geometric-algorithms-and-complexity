@@ -1,0 +1,3 @@
+# Exact B5 run decomposition and ordered forest prices
+
+The first packet proves the common actual SCC conditional decomposition and unconditional contiguous extreme-center star-cell price. The second proves the general opposite-root aggregate transfer and full unconditional exact alternating ordered admissible forest runs. The latter uses the internal-edge-mark property and exact local atom price already established in T2360. Both native JSON outputs independently matched; wall time differs only. No global arbitrary graph classification or unconditional equality for arbitrary internal run graphs is claimed.
