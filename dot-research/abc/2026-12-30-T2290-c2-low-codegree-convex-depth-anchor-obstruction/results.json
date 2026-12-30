@@ -1,0 +1,86 @@
+{
+  "banks": [
+    {
+      "kind": "solid15",
+      "sites": 15,
+      "traces": 28,
+      "lambda": 20,
+      "nonvertices": 51,
+      "maxPerLabel": 18
+    },
+    {
+      "kind": "plane-plus-off",
+      "sites": 12,
+      "traces": 27,
+      "lambda": 18,
+      "nonvertices": 40,
+      "maxPerLabel": 15
+    }
+  ],
+  "actualBallPowers": 9849,
+  "closedBoundaryPowers": 632,
+  "convexSupports": 526,
+  "nonvertexIncidences": 91,
+  "fixedAnchorHits": 91,
+  "pairCodegreeChecks": 1475,
+  "exactDeletionSearches": 6,
+  "iteratedAnchorHits": 789,
+  "deepActualTraces": 112,
+  "conditionalLaws": [
+    {
+      "L": 1,
+      "deepRequired": 1,
+      "conditionalTraces": 62,
+      "anchorBank": 2,
+      "overlapNumerator": 7688,
+      "overlapDenominator": 3844,
+      "threshold": 1,
+      "maxConditionalNeighbors": 62
+    },
+    {
+      "L": 2,
+      "deepRequired": 5,
+      "conditionalTraces": 37,
+      "anchorBank": 4,
+      "overlapNumerator": 5476,
+      "overlapDenominator": 1369,
+      "threshold": 1,
+      "maxConditionalNeighbors": 37
+    },
+    {
+      "L": 3,
+      "deepRequired": 9,
+      "conditionalTraces": 13,
+      "anchorBank": 6,
+      "overlapNumerator": 1014,
+      "overlapDenominator": 169,
+      "threshold": 1,
+      "maxConditionalNeighbors": 13
+    },
+    {
+      "L": 16,
+      "deepRequired": 61,
+      "conditionalTraces": 23,
+      "anchorBank": 32,
+      "overlapNumerator": 16928,
+      "overlapDenominator": 529,
+      "threshold": 2,
+      "maxConditionalNeighbors": 23
+    },
+    {
+      "L": 20,
+      "deepRequired": 77,
+      "conditionalTraces": 12,
+      "anchorBank": 40,
+      "overlapNumerator": 5760,
+      "overlapDenominator": 144,
+      "threshold": 2,
+      "maxConditionalNeighbors": 12
+    }
+  ],
+  "largeIterationMinChecks": 36,
+  "linearFamilyChecks": 12,
+  "clearancePowerChecks": 12,
+  "approximateVarianceChecks": 2,
+  "approximateNonvertexPositive": 2
+}
