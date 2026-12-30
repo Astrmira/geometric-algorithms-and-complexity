@@ -1,0 +1,1 @@
+For s0=0, all nonempty rows are pairwise disjoint, so removing at most N rows with any inner hit proves the exceptional-row statement vacuously. The substantive all-cell proof is for s0≥1 as specified in Section 5. No unrestricted C2 endpoint is claimed.
