@@ -1,0 +1,1 @@
+const fs=require('fs');console.log(JSON.stringify(new Function('fs',fs.readFileSync('driver.js','utf8'))(fs)));
