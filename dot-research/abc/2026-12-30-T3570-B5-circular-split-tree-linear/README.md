@@ -1,0 +1,1 @@
+Root reviewed actual signed port substitution, no-backtracking, contiguous split iff, and degree-one physical suppression. Source manifests and all native actual-versus-abstract controls matched. Linear paid upper only for compatible circular clique/star split trees, not arbitrary cyclic orders or optimal-price theorem.
