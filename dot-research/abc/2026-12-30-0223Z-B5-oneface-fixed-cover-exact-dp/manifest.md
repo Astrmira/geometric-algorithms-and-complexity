@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-oneface-c4free-cover-core-exact-dp-proof.md
+Standalone replay /agent_notes/geometry_campaign/abc-resume-20261229/b5-oneface-c4free-cover-core-exact-dp-replay.js: 17568 bytes, SHA256 c2efc3891b0463b57bd245b657f4ed5f218abfaea67ec65a5834396259538cb2. Native output /agent_notes/geometry_campaign/abc-resume-20261229/b5-oneface-c4free-cover-core-exact-dp-native.json. Node 24.24.0 wall 20.921s exit0. No external replay dependencies; uses established C4-free corner-cover theorem as mathematical foundation.
