@@ -1,0 +1,1 @@
+Read polynomial-gap/theorem.md for the stronger final bound, using the local good-cell stability from local-stability/theorem.md. The three original independent native replays all matched byte-for-byte. Density gap concerns periodic weak point piercing of all rotations, and finite parallelogram center domains via periodization; not strong nets or the sharp general density.
