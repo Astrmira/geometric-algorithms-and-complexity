@@ -1,0 +1,3 @@
+# Reproduction
+
+Run `node shared-verifier.js manifest.json` in this folder. It reconstructs the exact old-stock triples, spheres, recession rays, dyadic covers, and local direction certificates for all seven literal fifteen-site inputs. The verifier reports `id` as a string such as `0-15` and `oldN=15`; the archived `results.json` uses `ids: [0,15]` instead. Apart from those labels the result objects agree exactly. The earlier proof's reference to root-inputs denotes the individual `stock-*-root.json` files in the manifest. A separate physical core-replacement theorem cannot be inferred from unextendability of just one chosen fifteen-site prefix.
