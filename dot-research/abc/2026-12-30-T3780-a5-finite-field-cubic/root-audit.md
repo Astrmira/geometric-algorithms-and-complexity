@@ -1,0 +1,2 @@
+# Independent audit
+Verified finite-field polynomial graph code root count and dimension, fixed-threshold deterministic sign enumeration, normalized harmonic kernels and cubic positive-kernel sum inequality. Native replay exact match in three actual physical patch banks (7,833 comparisons, ten ties), 15 polynomial banks (32,871 root counts), and 45 cubic LP banks. Sharp intermediate b=N^(-kappa) for fixed 0<kappa≤1/3, not the full 1/3<kappa<1 gap.
