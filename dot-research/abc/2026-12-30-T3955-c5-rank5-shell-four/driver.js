@@ -1,0 +1,3 @@
+
+const A=liftedSigns(input.P,input.M),D=gpBlockers(A);assert(Array.from(A.signs).map(x=>x>0?'+':'-').join('')===signs,'actual physical lifted sign inventory');let R=targetShell(A,D,4),second=targetShellIndependent(A,D,4);
+assert(JSON.stringify(R.valid)===JSON.stringify(second.valid),'all independently traversed target-valid flip candidates match, including complete trace and safe counts');return {direct:R.stats,independent:second.stats,validSHA256:sha(JSON.stringify(R.valid)),valid:R.valid.length,low:R.low.length};
