@@ -1,0 +1,14 @@
+/* Exact equilateral two-probe ambiguity, rational coordinates in x,y sqrt(3) basis. */
+const assert=(x,m)=>{if(!x)throw Error(m||"assert")},abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){let r=a%b;a=b;b=r}return a},R=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);assert(d!==0n);if(d<0n){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]},add=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),div=(a,b)=>R(a[0]*b[1],a[1]*b[0]),sgn=a=>a[0]<0n?-1:a[0]>0n?1:0,cmp=(a,b)=>sgn(sub(a,b)),sq=a=>mul(a,a),z=R(0),one=R(1),V=(a,b)=>[a,b],va=(a,b)=>a.map((x,i)=>add(x,b[i])),vs=(a,b)=>a.map((x,i)=>sub(x,b[i])),scale=(a,r)=>a.map(x=>mul(x,r)),dot=(a,b)=>add(mul(a[0],b[0]),mul(R(3),mul(a[1],b[1]))),norm=a=>dot(a,a),d2=(a,b)=>norm(vs(a,b)),ser=a=>a.map(String);
+const P=[V(z,z),V(one,z),V(R(1,2),R(1,2))],O=V(R(1,2),R(1,6)),report2=R(16,27);
+function rotate(v,t){let T=mul(R(3),sq(t)),den=add(one,T),co=sub(one,T);return [div(sub(mul(co,v[0]),mul(R(6),mul(t,v[1]))),den),div(add(mul(R(2),mul(t,v[0])),mul(co,v[1])),den)]}
+function reflect(q,a,b){let w=vs(b,a),p=va(a,scale(w,div(dot(vs(q,a),w),norm(w))));return vs(scale(p,R(2)),q)}
+function winner(q){let d=P.map(p=>d2(q,p)),ord=[0,1,2].sort((a,b)=>cmp(d[a],d[b]));assert(cmp(d[ord[0]],d[ord[1]])<0);return ord[0]}
+let rows=[];for(let e0 of [[17,50],[7,20],[2,5],[1,2],[9,10],[((1n<<128n)+3n),3n*(1n<<128n)]]){let e=R(...e0),gap=sub(e,R(1,3)),tau=div(gap,R(16)),t=div(sq(gap),R(1024));assert(sgn(gap)>0);
+let commonRadius=null,Q=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){let k=3-i-j,qbase=va(O,scale(vs(P[k],O),tau)),plus=va(P[i],rotate(vs(qbase,P[i]),t)),minus=reflect(plus,P[i],P[j]);let ri=d2(plus,P[i]);if(commonRadius===null)commonRadius=ri;assert(cmp(ri,commonRadius)===0&&cmp(ri,d2(minus,P[i]))===0&&cmp(d2(plus,P[j]),d2(minus,P[j]))===0);
+assert(winner(plus)===k&&winner(minus)!==k);
+for(let q of [plus,minus]){assert(cmp(d2(q,O),R(4,3))<=0);for(let p of P){let D=d2(q,p);assert(cmp(report2,mul(sq(sub(one,e)),D))>=0&&cmp(report2,mul(sq(add(one,e)),D))<=0)}}Q.push({i,j,k,plus:plus.map(ser),minus:minus.map(ser),winnerPlus:winner(plus),winnerMinus:winner(minus),firstRadius2:ser(ri),secondRadius2:ser(d2(plus,P[j]))})
+}
+rows.push({epsilon:ser(e),tau:ser(tau),rotation:ser(t),report2:ser(report2),radius2:ser(commonRadius),pairs:Q})
+}
+let result={rows};if(typeof module!=="undefined"&&module.exports)console.log(JSON.stringify(result,null,2));else{store("A1PlaneOracleLowerData",result);text({banks:rows.length,orderedPairs:rows.reduce((s,r)=>s+r.pairs.length,0),queries:rows.length*12,compatibility:rows.length*12*3*2,coverageChecks:rows.length*12})}
