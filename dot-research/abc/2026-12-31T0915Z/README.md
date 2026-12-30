@@ -1,0 +1,3 @@
+# A4: intrinsic radial criterion and exact sphere-boundary support class
+
+If an optimal fractional support is radially extreme after source inversion, an integer optimum K>=3 implies W>=3/2. For K=3 the ratio <=2 is sharp for the support class, even when its single sphere strictly encloses the source. Larger ratio requires radially buried labels; this does not close unrestricted A4. Native independent replays matched every reported summary field for all 7 radial and 10 strict-sphere banks; full actual JSON is also supplied as deterministic gzip/base64, decode with `base64 -d FILE | gzip -dc`. 26,300 and 557,820 exact physical coverage signs, respectively.
