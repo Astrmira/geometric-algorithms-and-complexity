@@ -1,0 +1,1 @@
+Direct analytic corollary. Earlier verified trace-transfer packet: ../2026-12-30-T2420-c1-nonumbilic-surface-local-focal-quadratic-universality/. Prior monograph theorem independently read in main at paper/geometric-transversals/chapters/09-switch.tex, label thm:profile. This is not a new proof of that prior theorem, and no new numerical experiments are needed for the sandwich.
