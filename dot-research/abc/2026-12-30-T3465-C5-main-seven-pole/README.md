@@ -1,0 +1,1 @@
+Independent root replay: all 13 SHA-256 checks and exact replay matched. Current main seven-hole stock, not a new discovery of the seven-hole construction. The fixed continuous pole/Möbius obstruction does not solve free H(16,3).
