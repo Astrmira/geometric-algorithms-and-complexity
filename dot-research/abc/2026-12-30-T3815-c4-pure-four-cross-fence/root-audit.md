@@ -1,0 +1,2 @@
+# Independent audit
+Reviewed genuine four-root chord-tip factorization, completed-square radial deficit, angular window and scale derivative, geometric summation and measure lower for arbitrary ambient points. Native exact replay matched 96 parameter controls, 18,432 orientations, 258,048 membership checks. Pure piercing of all true four-cross ellipses Θ(kappa log kappa); T=1 for 1<kappa≤sqrt(2), T(1)=0. Not a lower bound on the extra additive heavy-net repair term; finite uniform-stock lower separately scoped.
