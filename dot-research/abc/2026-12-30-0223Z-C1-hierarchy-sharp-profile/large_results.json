@@ -1,0 +1,119 @@
+{
+  "br": [
+    2,
+    32,
+    2
+  ],
+  "N": 128,
+  "sizes": [
+    128,
+    64,
+    2,
+    1
+  ],
+  "levelPrecision": [
+    {
+      "level": 1,
+      "clusters": 2,
+      "stepBits": 22,
+      "deltaBits": 705
+    },
+    {
+      "level": 2,
+      "clusters": 64,
+      "stepBits": 727,
+      "deltaBits": 21855
+    },
+    {
+      "level": 3,
+      "clusters": 128,
+      "stepBits": 21877,
+      "deltaBits": 656355
+    }
+  ],
+  "inverseBoundChecks": 3,
+  "levelLeafDistanceChecks": 384,
+  "designatedQueries": 134,
+  "designatedPowers": 17152,
+  "designatedHits": 384,
+  "strictBallPowerChecks": 24320,
+  "partialWidthChecks": 632,
+  "sampledPhysicalTraces": 158,
+  "localNetChecks": 256,
+  "coverChecks": 1008,
+  "nontrivialNonLeafCuts": 96,
+  "profiles": [
+    {
+      "rr": 1,
+      "chosenLevel": 0,
+      "cover": 128
+    },
+    {
+      "rr": 2,
+      "chosenLevel": 0,
+      "cover": 128
+    },
+    {
+      "rr": 16,
+      "chosenLevel": 3,
+      "cover": 64
+    },
+    {
+      "rr": 24,
+      "chosenLevel": 3,
+      "cover": 64
+    },
+    {
+      "rr": 32,
+      "chosenLevel": 2,
+      "cover": 8
+    },
+    {
+      "rr": 48,
+      "chosenLevel": 2,
+      "cover": 7
+    },
+    {
+      "rr": 63,
+      "chosenLevel": 2,
+      "cover": 6
+    },
+    {
+      "rr": 64,
+      "chosenLevel": 2,
+      "cover": 6
+    },
+    {
+      "rr": 95,
+      "chosenLevel": 2,
+      "cover": 5
+    },
+    {
+      "rr": 127,
+      "chosenLevel": 2,
+      "cover": 5
+    },
+    {
+      "rr": 128,
+      "chosenLevel": 0,
+      "cover": 1
+    }
+  ],
+  "selectedThresholds": [
+    {
+      "level": 1,
+      "threshold": 64,
+      "disjointWitnesses": 2
+    },
+    {
+      "level": 2,
+      "threshold": 32,
+      "disjointWitnesses": 4
+    },
+    {
+      "level": 3,
+      "threshold": 1,
+      "disjointWitnesses": 128
+    }
+  ]
+}
