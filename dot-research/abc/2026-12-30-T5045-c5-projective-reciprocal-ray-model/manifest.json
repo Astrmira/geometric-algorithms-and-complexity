@@ -1,0 +1,36 @@
+{
+  "title": "Positive projective equivalence of shifted and centered ray metrics plus reciprocal linear cap model",
+  "entries": [
+    {
+      "file": "proof.md",
+      "path": "/agent_notes/abc-c5-projective-reciprocal-rays/proof.md",
+      "sha256": "9733ae17c2468e961c94a88290921e4fbe009a948078393edfa1b8176d89518d",
+      "bytes": 6307
+    },
+    {
+      "file": "verify.py",
+      "path": "/agent_notes/abc-c5-projective-reciprocal-rays/verify.py",
+      "sha256": "004f1b90f24ed5fbb69d680f032ffc0fd8835c3e5178a199927bf98df1a4151c",
+      "bytes": 2011
+    },
+    {
+      "file": "replay.txt",
+      "path": "/agent_notes/abc-c5-projective-reciprocal-rays/replay.txt",
+      "sha256": "347a4c495aa9a91800d677561ba8e9305eb4891621f85c383f41c83edeeb4e52",
+      "bytes": 278
+    }
+  ],
+  "run": "python3 verify.py",
+  "summary": {
+    "labels": 6,
+    "strictScoreChecks": 24,
+    "reciprocalIdentityChecks": 24,
+    "centeredEquivalentDiagonal": [
+      "9/16",
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  "scope": "Exact fixed-ray metric trace-family equivalence with arbitrary affine witnesses; shifted metric remains stricter enhancement only for retaining original scores. Reciprocal-radius linear feasibility for prescribed cap modes, not sufficient alone for actual balls. No unrestricted H16 resolution."
+}
