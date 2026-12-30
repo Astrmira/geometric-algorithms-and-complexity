@@ -1,0 +1,56 @@
+{
+  "title": "C5 Tverberg wall-free disjoint geometric cone conflict graph",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 7999,
+      "sha256": "e147ad93b55a240aba550a6c97497561f8fee3dc3551d831ff20a8b3ba7efe85"
+    },
+    {
+      "name": "input.json",
+      "bytes": 688,
+      "sha256": "dee7ff48039aa739d4ee93e37d2efb252f8c1d719828237407bd73232ab399ae"
+    },
+    {
+      "name": "geometry.py",
+      "bytes": 6433,
+      "sha256": "4dcd93d6570ef9527da4483e6a6dcf2ad53c82187240544f84383ee57021e015"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 4426,
+      "sha256": "645d330f46ef5029252c6348060c7e526141b76121f8b4785bb00846992693e2"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 890,
+      "sha256": "1aeec81103bd26e4823ddba670f6b14463060a7ef024f16ab7f014fb5b990eff"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 890,
+      "sha256": "1aeec81103bd26e4823ddba670f6b14463060a7ef024f16ab7f014fb5b990eff"
+    },
+    {
+      "name": "cert-00.b64",
+      "bytes": 48000,
+      "sha256": "535a029aef9d3524024cbe780af8944d16b3b886b251735a594b9e3ad84e6a4d"
+    },
+    {
+      "name": "cert-01.b64",
+      "bytes": 48000,
+      "sha256": "99c1cf997a406cb805397fcbc145fb90e89980ba108cd926bc3beb801d408704"
+    },
+    {
+      "name": "cert-02.b64",
+      "bytes": 18824,
+      "sha256": "e52aad5c0619e49da3ff7b5d8d17e0167f168cb84914e048871b3855f45d85d3"
+    }
+  ],
+  "binary": {
+    "name": "cert.json.gz",
+    "bytes": 86118,
+    "sha256": "30356b551345a791f307511c9710f4cd6c99479243e47fe9f7f699d328948521"
+  },
+  "replay": "python3 verify.py"
+}
