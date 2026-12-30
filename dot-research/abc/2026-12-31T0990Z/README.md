@@ -1,0 +1,3 @@
+# C7 roster: plane/sphere inliers and single deletion
+
+Complete cyclic three-column roster on 3q sites (prime q>=7) forces <=q+2 cocoplanar/cospherical sites, and equality implies a whole column plus two. q=7 nine-site non-column types ruled out by exact deletion condition and full planar-minor search; on the restricted inlier inventory q+2 is attainable. No complete global 49-triple realization or exclusion claimed. This is the roster branch, not the cubic envelope branch. Independent native full JSON matched; 17,749 exact contraction states, 68,600 size-ten rejection checks, 276,176 literal physical signs in each planar/spherical form.
