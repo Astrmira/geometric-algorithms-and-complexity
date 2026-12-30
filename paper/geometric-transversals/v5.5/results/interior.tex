@@ -1,0 +1,128 @@
+\newsection{interior}{Removing the interior count from the exponent of the input size}{A path through the interior may visit its sites in many orders. Planarity rules out enough orders to make enumeration useful.}
+Let $P$ consist of $n$ rational planar sites with no three
+collinear. Let $k$ count those strictly inside the convex hull.
+Buy undirected straight edges, with no proper crossings, so
+every ordered pair admits a strictly improving first step.
+Allow signed rational prices, required and forbidden edges
+and optional hull sides.
+
+\vtheorem{Exact optimization with few interior sites.}
+One can recover an optimum graph or determine infeasibility in
+$2^{O(k)}n^{O(1)}$ rational operations. The bit cost is
+single exponential in $k$ times a polynomial in the rational
+input length. In particular $k=O(\log n)$ is allowed in
+polynomial time. The small-$k$ bounds in
+Theorem~\ref{thm:plane-caps} remain useful. A Euclidean
+length can be irrational even for rational sites. The statement
+about rational prices does not provide a general bit bound for
+comparing sums of such lengths.
+
+\begin{proof}[The algorithm and the parameter count]
+Use the angular intervals of Lemma~\ref{lem:angular-rows}.
+The corner between consecutive purchased rays is legal if
+its open gap contains no entire demand interval. At a hull
+vertex use the linear order with the two hull directions as
+ends, keeping track of whether they are paid. Forbid excluded
+edges outright. A bonus greater than twice the sum of the
+absolute original prices on each required edge makes the
+optimum use as many required edges as possible. Check them
+all at the end and undo the bonus.
+
+\lead{The boundary of a region}
+Complete the hull cycle temporarily, recording each side as
+paid or virtual. This augmented graph is two-connected.
+Indeed the original graph is connected by strict navigation.
+If deleting a vertex $v$ separated a component $A$ away from
+the remaining hull, fix a point $p\in A$. For any hull target
+$t\ne v$ the closest member of $A$ to $t$ must improve via
+$v$. Thus $\|v-t\|^2<\|p-t\|^2$. This holds also at $t=v$
+if $v$ is a hull vertex. Average using a convex representation
+of $p$ by the hull vertices. The difference of the two averages
+would be $\|v-p\|^2<0$. This contradiction gives simple bounded
+faces.
+
+Use the full hull as a root region. Other regions have one
+contiguous hull arc closed by a simple path through interior
+sites, or a cycle on interior sites with at most one hull
+vertex. Every non-hull boundary edge is already paid.
+When we visit a hull arc we decide on each side as needed,
+so a long arc does not carry a binary string of past purchases.
+
+\lead{Exposing a face}
+Fix a closing edge of the region and consider its incident
+face inside. Successive contacts with the boundary occur
+in boundary order by separation in a disk. A piece between
+contacts either runs along the boundary or goes through a
+simple path of previously unused interior sites. In the
+latter case the skipped boundary arc and this path determine
+a smaller region whose optimum we can charge. The price
+of each new real edge is charged once. The case of a single
+boundary edge and the two allowed modes of the root closing
+side are treated separately.
+
+A state records the last boundary contact, the set of used
+interior labels and the incoming oriented edge with its mode.
+Advance through the boundary contacts in order, expanding
+a connector into successive edges and checking the angular
+condition at each joint. The closing edge supplies the first
+and last corner tests. The resulting transition graph is
+acyclic. A locally legal walk is not yet enough. It might
+trace a self-intersecting face or surround an unused site.
+
+\lead{A triangle is a certificate, not a purchase}
+Write $\ell(a)$ for the site of state $a$. In a topological
+order let $D[a,c]$ be the cheapest transition path whose
+vertex list closed from $\ell(c)$ to $\ell(a)$ has a
+triangulation by positively oriented triangles empty of
+sites in their interiors. For a single step use its price
+$w(a,c)$, with infinity for a missing step. Compute
+\[
+ D[a,c]=\min\left\{w(a,c),\
+    \min_{\substack{a<b<c\\
+        (\ell(a),\ell(b),\ell(c))\ \text{positive and empty}}}
+               (D[a,b]+D[b,c])\right\}.
+\]
+An auxiliary diagonal used by this recurrence carries no edge
+price and serves no navigation demand. The two subpaths share
+a state, so they agree on the incoming direction there.
+Backtracking retrieves both the face and its attached regions.
+
+A genuine empty simple face has such a triangulation. Conversely
+the triangle test supplies the geometric consistency condition
+in the region proof. Oriented internal diagonals cancel in
+the boundary sum. The winding numbers count nonnegative
+triangle multiplicities. Together with the exterior pieces
+cut off by the connectors these add to the indicator of the
+parent region. Thus pieces cannot cover an open set twice
+or extend outside it. General position and the prohibition
+of repeated face vertices exclude the remaining boundary
+degeneracies. This is why an independent local check of the
+angles alone would not justify the recurrence.
+
+\lead{Counting what the enumeration actually visits}
+Fix both endpoints of a path. All its internal labels belong
+to the same set of at most $k$ sites. Any plane straight-line
+graph on $m$ points in general position extends to a
+triangulation. There are at most $30^m$ triangulations
+by Sharir and Sheffer~\cite{SS11}, each with at most $3m$
+edges. There are therefore at most $240^m$ plane subgraphs,
+an intentionally generous bound. From a fixed starting
+label a path is recovered from its edge set, ignoring isolated
+vertices. Apply the count with $m\le k+2$.
+
+Enumerate prefixes by appending only unused labels whose new
+segment does not cross the path so far. Every visited prefix
+already counts as a plane subgraph on the same ground set.
+Test a possible closing edge separately. Failure of a closing
+edge does not justify discarding a longer continuation.
+Cycles allow a choice of start and orientation. These factors,
+the endpoint choices and the $2^k$ subsets of interior sites
+keep the number of regions, transitions and states within
+$2^{O(k)}n^{O(1)}$. Polynomial operations on these lists
+have the claimed cost. Signs use determinants and squared
+distances, and the objective uses sums of rational prices.
+\end{proof}
+
+\evidence{interior}{The region proof spells out the validity
+tests for a connector, including the case where a hull side
+is present only virtually.}

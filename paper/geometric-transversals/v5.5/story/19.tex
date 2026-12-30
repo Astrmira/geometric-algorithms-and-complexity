@@ -1,0 +1,105 @@
+\scene{19}{Which edges do we have to buy?}
+Put the four sites at the corners of a unit square. At a
+destination $t$ each of its two neighbors is one unit away.
+From either neighbor the only strictly shorter distance to
+$t$ is zero. Every side of the square is compulsory. With
+those four sides a diagonal trip can start along either side,
+reducing the distance from $\sqrt2$ to one. The sides alone
+form an optimum graph.
+
+Stretch the square horizontally to width two while keeping
+height one. Now only the two short sides are compulsory.
+Can we buy a single long side and finish? Stand at its
+opposite corner and aim across the missing long side. The
+only first step on offer would increase distance from two
+to $\sqrt5$. Instead buy one diagonal. At each of the two
+vertices off that diagonal, the same long-side trip still
+starts by moving away from the destination. Three edges
+are insufficient. Both long sides together work, and so
+do both diagonals together with the short sides. Crossing
+edges can be harmless when we count edges, yet expensive
+when we pay their lengths.
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=1.22cm]
+\foreach \a in {0,3.7,7.4}{
+ \begin{scope}[shift={(\a,0)}]
+ \draw[chosen] (0,0)--(0,1) (2,0)--(2,1);
+ \draw[quiet,dashed] (0,0)--(2,0) (0,1)--(2,1);
+ \ifdim\a pt<1pt \draw[trace] (0,1)--(2,1); \fi
+ \ifdim\a pt>3pt \ifdim\a pt<6pt
+ \draw[trace] (0,1)--(2,1) (0,0)--(2,0);
+ \else \draw[trace] (0,0)--(2,1) (0,1)--(2,0); \fi\fi
+ \foreach \x in {0,2}\foreach \y in {0,1} \node[site] at (\x,\y) {};
+ \end{scope}}
+ \node[annot] at (1,-.4) {a missing step};
+ \node[annot] at (4.7,-.4) {length $6$};
+ \node[annot] at (8.4,-.4) {length $2+2\sqrt5$};
+\end{tikzpicture}
+\tcaption{The vertical edges are forced. In the third graph a
+horizontal trip begins with a diagonal step to within one unit
+of its target. The crossing is not a new vertex.}
+\end{center}
+
+\heading{The tie at the square}
+Changing the aspect ratio by an arbitrarily small amount can
+also change which edges are forced. It is easy to perturb
+a finite drawing so that distances become distinct. It is
+harder to do that while keeping its optimum price. A newly
+strict comparison may free a compulsory edge. Preserving
+every previously valid route proves only an upper bound on
+the new optimum.
+
+A useful reduction begins with a planar graph $G$ in which
+every vertex has degree three. It constructs sites whose
+optimum number of undirected edges is $B_0-\alpha(G)$.
+Here $\alpha(G)$ is the ordinary maximum independent-set
+size of the input graph, and $B_0$ is computable without
+knowing that size. A unit of saving can be earned at selected
+vertices, but adjacent savings interfere. Reading a solution
+of the geometric problem gives the original independence
+number by subtraction. Section~\ref{v:prices} explains why
+a single tie-free perturbation can also retain the fractional
+price $B_0-|V(G)|/2$.
+
+\heading{Three choices of rules}
+There are three different decisions to keep in mind for the
+rest of the chapter.
+
+\emph{May segments cross?} The hard instance above allows
+crossings. If the purchased straight edges must form a plane
+graph, a separating path carries information about how two
+pieces fit together. Section~\ref{v:interior} uses the number of
+interior sites as its parameter. The auxiliary diagonals in
+that calculation are not automatically purchases.
+
+\emph{What does an edge cost?} Counting edges, summing lengths
+and summing squared lengths lead to different comparisons.
+When mandatory edges already dominate the length, it can be
+more informative to subtract their cost from both answers.
+Section~\ref{v:lengths} distinguishes this residual comparison
+from the price of restricting the allowed edges.
+
+\emph{How many answers must be retained?} Returning one optimum,
+returning an optimum after a specified restriction, and retaining
+a description of every optimal choice are different tasks.
+The last sections follow the choices through a geometric
+reduction, counting how many outputs represent each original
+solution.
+
+We began with the center of a triangle, an extra legal place
+to put a mark. We finish with a more complicated version of
+the same question. Is a useful place to act really available
+to us, and how many requests can we satisfy with that one
+choice?
+
+\door{The graph constructions and algorithms follow. For a
+return to the original questions and the precise scope of
+each answer, turn to}{ch:resolutions}{The Handbook questions}
+\deepstart{19}{Exact and approximate graph design}
+For the edge count in the plane, start with
+\hyperref[sec:undirected-2d]{the integer construction}.
+For prices, start with \hyperref[sec:edge-menus]{the matching test}.
+For lengths, \hyperref[sec:euclidean-cost]{the stretched square}
+will give us back our units of measurement. We begin here with
+a different restriction. A high-dimensional drawing is to
+be compressed while preserving certain ties exactly.

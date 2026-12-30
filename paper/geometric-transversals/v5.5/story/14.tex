@@ -1,0 +1,86 @@
+\scene{14}{A line of words becomes a face}
+Write words of three letters drawn from $\{1,2,3\}$. Consider
+\[
+                  121,\qquad 222,\qquad 323 .
+\]
+The middle position stays fixed and the other two change
+together. In coordinates the words lie on an ordinary line,
+since $(s,2,s)$ is affine in $s$. A \emph{combinatorial line}
+allows any nonempty group of positions to vary with one shared
+letter, keeping the remaining positions fixed. The list
+$123,231,312$ fails this test. The changing positions have to
+read the \emph{same} letter in each word.
+
+The density Hales--Jewett theorem~\cite{DHJ} is the large-scale
+input. Fix an alphabet and a positive density. For sufficiently
+long words, every set of at least that density contains a full
+combinatorial line. Imagine making each word a vertex and each
+such line the complete vertex set of a facet. A set of omitted
+vertices of the prescribed density would contain an entire facet.
+This would force a large transversal.
+
+\heading{How to support many points at once}
+First imagine a finite collection of planar points on several
+lines. The polynomial $(y-ax-b)^2$ vanishes on one line and
+is positive away from it. Its apparent disadvantage is that
+it is quadratic. Write the five coordinates
+\[
+                         (x,y,x^2,xy,y^2).
+\]
+Now every quadratic on the plane is an affine functional.
+In particular the square above cuts out precisely the desired
+face. There is still a dimensional problem. On a straight
+line all five coordinates are polynomials of degree at most
+two in a single parameter. Their affine span has dimension
+at most two. In five dimensions a facet needs dimension four.
+
+The construction below bends the line while keeping the support
+exact. On $x>0$ set $Y=y+t\sqrt x$. For a point of the original
+line we have
+\[
+                  (Y-ax-b)^2-t^2x=0 .
+\]
+For a point off it the same expression tends to the strictly
+positive square as $t$ tends to zero. A single small $t$ works
+for all finitely many incidences. The new square-root terms
+give the coordinates room to span the required face. The
+determinant check in the proof shows why this works simultaneously
+for the designated lines.
+
+\heading{Why an undesignated face matters}
+We have been generous about extra incidences. In the board game
+of Chapter~\ref{ch:omit}, more forbidden paths could only
+strengthen the conclusion. More facets likewise make a
+transversal harder to find. But suppose a second rule says
+that \emph{every} facet must have at least $d+1$ vertices.
+One unforeseen simplex facet ruins the second rule while
+helping the first. We must now control faces outside our list.
+
+In dimensions at least six the construction below satisfies
+both demands. In dimension five we can force a weaker and
+rather curious coexistence. Almost all vertices are required
+to meet all facets. Yet very few vertices meet every simplex
+facet. Removing those vertices is a dangerous step, since
+the convex hull of the remaining vertices can expose new
+facets. Section~\ref{v:fiveblock} describes the residual faces.
+
+\heading{When only a prediction is wanted}
+The second half of the chapter asks how much of an incidence
+table can be retained by a low-dimensional linear test.
+Here a weaker task is meaningful. If one in every $p$ entries
+is a true incidence, a test that always rejects is correct on
+a fraction $1-1/p$. This impressive-looking accuracy says
+nothing about the incidences. Instead compare its acceptance
+rate on true incidences with its acceptance rate on the entire
+table. Either constant test gives difference zero. Exact
+recovery gives $1-1/p$. This is the quantity studied in
+Section~\ref{sec:modular}. In Theorem~\ref{thm:modular-inverse}
+a positive advantage at bounded rank has a recognizable
+arithmetic consequence. A single rectangle of the prescribed
+kind must cover a positive fraction of the product. Going
+back from the structure to a predictor, we may have to
+change the rank.
+
+\door{A first-step decision on a graph is just such a sign
+comparison. The choice itself will now be an edge.}{ch:nav}{Taking one strict step}
+\deepstart{14}{Forcing large facets by a line construction}

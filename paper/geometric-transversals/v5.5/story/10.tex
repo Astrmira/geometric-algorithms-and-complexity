@@ -1,0 +1,85 @@
+\scene{10}{Deal the cards by their last three bits}
+Write $0,1,\ldots,7$ on eight cards. A dealer starts at card
+one and moves forward three places each time, wrapping round
+at the end. The cards arrive in the order
+\[
+                        1,\ 4,\ 7,\ 2,\ 5,\ 0,\ 3,\ 6 .
+\]
+Every card appears. Change the step to two and the dealer
+sees only $1,3,5,7$. The difference is that three has a
+multiplicative inverse modulo eight.
+
+For any odd step the same argument works modulo every power
+of two. Read the last $b$ bits of the indices in an arithmetic
+progression of length $N$. Every word of $b$ bits appears
+either $\floor{N/2^b}$ or $\ceil{N/2^b}$ times. We can store
+the instructions for a finite geometric construction in a
+short initial portion of the address, read from the low bits
+up. This simple count will keep its blocks populated even if
+a reader skips through the sequence in strides of 101.
+
+\heading{What it means to keep the sequence}
+Suppose at noon we choose coordinates for a million sites.
+At one o'clock someone asks about threshold 100. At two
+o'clock the same person asks about 500. We are free to mark
+different sites in reply. The coordinates cannot change. Then
+another person asks about the first 700 sites. These have
+already been chosen as well.
+
+To win this game one wants a sequence for which \emph{every}
+answer is expensive. Theorem~\ref{thm:four} gives one in
+four dimensions. The demand is a fixed positive fraction of
+$\min\{N,R(1+\ln R)\}$, the natural upper bound up to constants.
+In particular the theorem does not ask a single set of marks
+to be optimal at all thresholds. It protects one choice of
+coordinates, down to the prefix and even the odd stride.
+
+\heading{A finite comparison survives an infinite construction}
+Imagine a parent site assigned to a strip with a positive
+margin. Move it by less than half that margin and its membership
+cannot change. We can replace the parent by a small cluster of
+children, each inheriting the earlier signs. If the sum of all
+later motions is smaller than the unused margin, no later
+generation can invalidate the strip test.
+
+In the proof, children on a line carry a short binary word.
+A horizontal offset records a prefix of that word. A narrow
+strip reads the line and the prefix together. The conversion
+to a ball is the step worth seeing even for a reader who skips
+the tree construction. Squaring a strip inequality introduces
+a product of two squared variables. The last two coordinates
+of the center in Lemma~\ref{lem:quadratic} are a multiple of
+\[
+             \left(\frac{2z}{1+z^2},\frac{1-z^2}{1+z^2}\right).
+\]
+Their squared norm is exactly one before multiplication.
+That identity cancels terms which would otherwise overwhelm
+the tiny strip comparison. The extra coordinate is useful
+because a radius has been prescribed in advance. It gives a
+construction in dimension four. It does not prove that the
+corresponding sequence is impossible in dimension three.
+
+\heading{When one set of marks really must do everything}
+There is a different game in which the reply at one o'clock
+must still work at two. Sample ten entries from a hundred and
+use the fraction in each ball to estimate its population
+frequency. An estimate accurate to $0.03$ cannot report zero
+on a ball containing four entries of the population. Hitting the queries alone is weaker.
+For instance, let two disjoint test balls divide the population
+equally. A sample split one to nine hits both, yet estimates
+the first frequency as $0.1$ instead of $0.5$.
+
+Theorem~\ref{thm:ball-approx} settles the worst number of
+sampled sites needed for this task. In the plane the order
+at additive tolerance $\eta$ is
+$\eta^{-4/3}(\ln(1/\eta))^{2/3}$. Restrict the radii to
+one fixed finite list, and the growing logarithmic factor
+disappears. Every fixed infinite list eventually costs more
+than a constant multiple of the one-radius order, even if the
+radii are very sparse. The quantitative rate of that divergence
+may depend on the list.
+
+\door{The sequence construction begins below. For frequencies
+go to Section~\ref{sec:ball-approx}. How many digits must the
+coordinates retain to keep these comparisons?}{ch:precision}{The cost of small separations}
+\deepstart{10}{An odd-stride sequence in dimension four}

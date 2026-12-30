@@ -1,0 +1,77 @@
+\scene{11}{How many digits can a drawing spend?}
+Place three marks on a ruler at $0,2^{-20},1$. Under any change
+of units they still have the same \emph{spread}, the ratio of
+the diameter to the smallest positive gap. Here it is $2^{20}$.
+The twenty binary scales are a resource that a construction may
+use. Replacing $2^{-20}$ by $2^{-2000}$ changes no order relation
+but gives it a very different budget.
+
+Suppose every coordinate is a rational number with a numerator
+and a positive denominator of at most $B$ bits in absolute
+value. Two unequal coordinates differ by at least $2^{-2B}$,
+since the nonzero numerator of their difference is an integer.
+The diameter is at most $2^{B+1}$. Therefore the logarithm
+of the spread is $O(B+1)$. In some planar families even a
+restriction on one coordinate is enough. Theorem~\ref{thm:bits}
+costs only a logarithm of this count of scales. Keeping that
+one coordinate to $O(\ln N)$ bits can thus turn a logarithm
+into a double logarithm.
+
+\heading{A different sort of precision}
+On the unit sphere $S^3\subset\R^4$ suppose a query accepts the
+negative values of $a\cdot x+d$, with $\|a\|\le1$. Assume each
+label has score at least $\gamma$ from zero in absolute value.
+Move every label by less than $\gamma/2$ in Euclidean distance.
+By Cauchy--Schwarz every score changes by less than $\gamma/2$.
+All signs survive. The restriction on $\|a\|$ is essential.
+Otherwise a rescaling of the score could create any advertised
+margin without moving a single point.
+
+Bit length belongs to the coordinates in a chosen representation.
+A margin belongs to a family of comparisons with a normalization.
+A third measurement asks how nearly the points satisfy a few
+equations. On a line the equations $x=0$ and $x^2=0$ have the
+same solution set. At $x=1/100$ the residuals differ by a factor
+of a hundred. Even in this tiny example it would be wrong to
+equate residual with distance without examining the order of
+contact.
+
+\heading{Why an average can be much harder than a maximum}
+On a hundred sites let 99 residuals vanish and one be a hundred
+times the target scale. The average meets the target. If a query
+can ask for just one site, discarding the outlier could miss the
+only site it wants. We must still pay for the bad layers. The
+question is how the price of a layer grows with its error.
+
+Here is the arithmetic in isolation. Put the sites in groups
+of proportions $p_j$. Suppose finding a net inside group $j$
+at threshold $k_j$ costs $B_j p_j N/k_j$, where $B_j$ measures
+the difficulty of that group. If $\sum k_j=k$, any query
+containing at least $k$ sites must reach the local threshold in
+some group. Using real thresholds and taking ceilings when counting
+sites causes no problem. Put
+\[
+       S=\sum_j\sqrt{p_jB_j},\qquad
+       k_j=k\sqrt{p_jB_j}/S .
+\]
+The total cost is $NS^2/k$. Cauchy--Schwarz shows this is the
+minimum of the displayed cost expression, before integer effects.
+If error doubles between successive layers and the average error
+is bounded, we know that $\sum p_j2^j$ is bounded. When
+$B_j=2^{7j/8}$ a second use of Cauchy--Schwarz gives
+\[
+        S^2\le \left(\sum_jp_j2^j\right)\left(\sum_j2^{-j/8}\right).
+\]
+The last series converges. If the price doubled with the error,
+this argument would pay for the number of layers. Even a small
+saving in the exponent changes the conclusion.
+
+In Section~\ref{v:sevenmean} the geometry of seven approximately
+satisfied equations supplies such a saving. The calculation there
+has to keep the original sign margin, including on the outliers.
+The first part of the chapter works on the ruler instead, where
+the role of separation is easier to see.
+
+\door{The coordinate bounds begin below. If one inexpensive drawing
+cannot carry all the scales, how many drawings do we need?}{ch:samples}{A library of samples}
+\deepstart{11}{Spread, projections and separated queries}

@@ -1,0 +1,111 @@
+\newsection{cumulative}{Counting several sizes together}{Adding the layers can make an exact extremal problem easier.}
+On six sites in convex position the following calculation gives
+at most $6+15+16=37$ nonempty ball traces of size at most three.
+The three summands are attained together. On a different set
+with fewer pairs, the bound of 37 by itself would leave room
+for more triples. Subtracting two upper bounds is a tempting
+way to lose this distinction.
+
+Let $P$ have $n\ge6$ distinct sites in $\R^3$, of which $h$
+are hull vertices. Count each nonempty subset cut out by an
+ordinary open ball once, and let $b_k$ be the count at size
+$k$. Define
+\[
+ b_k^\circ=(k-1)\binom{n-k+1}{2}+n-k+1,\qquad
+ B_K^\circ=\sum_{k=1}^K b_k^\circ .
+\]
+For $1\le K\le n$ the cumulative count satisfies
+\[
+       \sum_{k=1}^K b_k\le B_K^\circ+
+                 (n-h)\binom{\min(K,n-K+1)}{3}.
+\]
+With $h=n$ the maximum is $B_K^\circ$, attained for every $K$
+on the same positive moment curve $(t,t^2,t^3)$. For arbitrary
+positions and fixed $K\ge2$ the leading maximum is
+$K(K-1)n^2/4+O_K(n)$. The correction is lower order in this
+last regime.
+
+\heading{Why a pole enters the count}
+A ball inequality has a specified sign on the coefficient of
+$\|p\|^2$. Counting both signs in the lifted picture counts a
+different set of choices. For related projective counts see
+Biswas et al.~\cite{BCES21}. Use the homogeneous rows
+$V=\{(1,p,\|p\|^2)\}$ and adjoin $w=(0,0,0,0,1)$ to get $W$.
+The sign on this extra row distinguishes the two choices.
+The signed level identities use the $g$-matrix of
+Streltsova and Wagner~\cite{SW25}. The Euclidean restriction
+and the comparison of the resulting coefficients are given
+in the proof record.
+
+Here is the geometric source of the factor $n-h$. If a site $p$
+is a convex combination of other sites $q$ with weights
+$\lambda_q$, the discrepancy between its lifted last coordinate
+and that of the combination is
+\[
+              \|p\|^2-\sum_q\lambda_q\|q\|^2
+                  =-\sum_q\lambda_q\|q-p\|^2<0 .
+\]
+The pole absorbs precisely that discrepancy. A hull vertex
+admits no such combination.
+
+\ifproofdetails
+\heading{The coefficient comparison}
+For a missing pair $T$ of lifted rows take the section of their
+space of linear dependences with coefficients off $T$ nonnegative
+and summing to one. In general position these sections are simple
+polytopes. Write $H^X_j$ for the sum of their polar $h_j$ over
+missing pairs in $V$. In $W$ write $H^A_j$ for the corresponding
+sum over pairs of old labels and $H^Z_j$ for pairs containing
+$w$. Indices outside the degree range give zero. The full signed
+row identity, after summing the successive differences of the
+$h$-coefficients, reads
+\[
+ \sum_{k=1}^K b_k-B_K^\circ=H^X_{K-3}-H^A_{K-2}+H^Z_{K-3}.
+\]
+An old missing pair stays missing. Its old section is the facet
+at zero pole coefficient of the new section. Dually the old
+polytope boundary is the link of a vertex of the new one.
+For the polar boundaries $K^-,K^+$ before and after the addition,
+$h_j(K^-)\le h_j(K^+)$ follows from the graded surjection
+of the face-ring quotients onto those of the link. More explicitly,
+take linear forms with all but the last annihilating the added
+ray, and the last equal to one there. Send nonneighbors to zero,
+neighbors to the link variables and the added variable to the
+negative remaining part of the last form. Nonfaces and linear
+relations go to zero and the link generators are all reached.
+By Dehn--Sommerville symmetry in dimensions differing by one,
+$h_j(K^-)\le h_{j+1}(K^+)$. Thus the first two terms of the
+identity have nonpositive sum.
+
+The displayed variance identity identifies the $n-h$ nonempty
+pole sections. Each has dimension $n-5$ and at most $n-1$ facets,
+so its polar Artinian quotient has at most four generators in
+degree one. In degree $j$ its dimension is bounded by
+$\binom{j+3}{3}$ and by the symmetric bound in degree $n-5-j$.
+Set $j=K-3$ to obtain the correction. The signed identity was
+used in general position. In a degenerate drawing retain strict
+witnesses for all traces and strict exposing functionals at
+all old vertices during a small perturbation. The number of
+vertices can only increase, which gives the required direction.
+\fi
+
+\heading{Why the moment curve attains the baseline}
+On the curve the lifted last coordinate is
+$f(t)=t^2+t^4+t^6$, with $f^{(4)}(t)=24+360t^2>0$.
+For any two distinct parameters $a,b$ take the cubic $H$
+matching the values and first derivatives of $f$ there.
+The Hermite remainder gives
+\[
+                  f(t)-H(t)=
+                  \frac{f^{(4)}(\xi)}{24}(t-a)^2(t-b)^2>0
+                       \quad(t\ne a,b).
+\]
+Thus a linear functional of the lifted rows exposes the pair
+and is positive at the pole. For the pole together with $a$
+use $(t-a)^2$ instead. Hence there are no missing pairs on
+either lift and the correction terms in the cumulative identity
+vanish. In this example we have equality for every cutoff, so
+here we \emph{can} subtract successive equalities.
+
+\evidence{cumulative}{The attachment gives the signed-to-ordinary
+count and the all-degree comparison. The bound is cumulative.}

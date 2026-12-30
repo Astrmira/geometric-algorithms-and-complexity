@@ -1,0 +1,43 @@
+\scene{A}{Three rows through every square}
+Write $0,1,2$ across the top and down the side of a
+three-by-three board. Our nine requests are the three
+horizontal lines, the three vertical lines and the three
+diagonals $y-x=j$ modulo three. Diagonals wrap around.
+Each square belongs to three requests. We would like to
+put one counter in each request and use at most three
+counters in all.
+
+\begin{center}
+\begin{tikzpicture}[scale=.84]
+\foreach \a/\d in {0/0,5/1,10/2}{
+\begin{scope}[xshift=\a cm]
+\draw[quiet] (0,0) grid (3,3);
+\foreach \i in {0,1,2}{
+ \pgfmathtruncatemacro{\j}{mod(\d+3-\i,3)}
+ \node[marked] at (\i+.5,2.5-\j) {};
+ \node[annot] at (\i+.5,3.3) {\i};
+ \node[annot] at (-.3,2.5-\i) {\i};}
+\node[txt] at (1.5,-.6) {$x+y=\d$};
+\end{scope}}
+\end{tikzpicture}
+\tcaption{Each board is a solution. The labels in the equations
+are read modulo three. Along a requested diagonal $y=x+j$,
+the sum $2x+j$ takes each value once.}
+\end{center}
+
+Now vote on each square. Keep a square if at least two of
+the three solutions use it. We lose every counter. If
+instead we keep squares used an odd number of times, all
+nine remain. Every request then contains an odd number of
+counters, but we have spent three times the budget. The
+difference between one and odd is invisible if we inspect
+only the parity of a single row.
+
+In the general board below we use the word \emph{row} for
+any request, even a diagonal. Each row has three distinct
+labels and each label occurs three times. We will return to
+this board when we count the effect of moving one counter.
+
+\door{For the counting argument starting with known solutions,
+go to}{v:changes}{Changing a given exact cover}
+\deepstart{A}{Which conclusion does a parity calculation permit?}

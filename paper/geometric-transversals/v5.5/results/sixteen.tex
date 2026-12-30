@@ -1,0 +1,80 @@
+\newsection{sixteen}{What remains after two sites move?}{The starting positions are part of the hypothesis.}
+Let $S$ be the ordered list of sixteen sites in
+Section~\ref{cert:sixteen}. For a pair $i,j$ delete these sites,
+keep the other fourteen and insert any two points making all
+sixteen distinct. Call five labels \emph{safe} if they contain
+no exact triple of the full configuration. A safe five gives
+a transversal of size eleven.
+
+\vtheorem{A restricted exclusion (computer-assisted).}
+For every pair except possibly $\{4,15\}$ this operation always
+leaves a safe five. There is no assertion of success for the
+exception. In particular the unrestricted value of $H(16,3)$
+is still either eleven or twelve.
+
+\begin{proof}[Reduction and finite checks]
+A safe five remains safe after adding sites. If a new ball isolated
+a triple entirely within the five, the same ball on the old sites
+would contradict safety. This argument is asymmetric. Deleting
+outside sites can create new exact triples.
+
+\lead{One enumeration serves all 120 deletions}
+Write a ball test on a site $x$ as
+$u\cdot x+v-\|x\|^2>0$. These are linear signs in the four
+parameters $(u,v)$. Any sign pattern with a positive entry has
+positive squared radius $v+\|u\|^2/4$ by completing the square.
+The given sixteen sites have no four coplanar and no five
+cospherical. Every four normals $(x,1)$ are independent, and
+no five corresponding parameter hyperplanes meet. Every nonempty
+open chamber has a pointed polyhedral closure, hence a vertex.
+At a vertex choose the four zero signs freely by a small perturbation
+and retain the other signs. Thus four-site determinants suffice
+to enumerate all open chambers needed here.
+
+A triple on the fourteen remaining sites comes from a trace of
+size three, four or five on $S$. Indeed a strict witness on the
+fourteen can be perturbed to avoid ties on the two deleted sites,
+without disturbing any of the fourteen signs. Conversely a trace
+restricts simply by removing labels. The parent calculation finds
+207 exact triples and 13 safe fives on $S$. Over the 120
+restrictions the distinct triple counts sum to $18\,342$.
+Testing $120\binom{14}{5}=240\,240$ subsets of size five
+finds at least one safe five in 106 restrictions.
+
+\lead{The other fourteen restrictions}
+The table groups the deletions according to the additional
+geometric certificate. The labels start at zero.
+\begin{center}\small
+\begin{tabular}{@{}p{.43\linewidth}p{.49\linewidth}@{}}
+\toprule
+Deleted pairs & Additional check\\\midrule
+$(0,13),(4,13),(12,13),(14,15)$ &
+One arbitrary insertion already gives a safe five.\\
+$(2,15),(0,15),(5,15),(10,15)$ &
+Subdivisions for the two new sites exclude all locations.\\
+$(1,15),(6,15),(12,15)$ &
+First test the two fifteen-site restrictions. The reduced
+candidate list applies only on the remaining case.\\
+$(10,13),(13,15)$ &
+Two stages of classification with direction or center constraints.\\
+$(4,15)$ & No safe five on the fourteen sites. The two-insertion
+question is undecided.\\\bottomrule
+\end{tabular}
+\end{center}
+For clarity, if the retained set is $P$ and the new sites are
+$x,y$, test $P\cup\{x\}$ and $P\cup\{y\}$ separately. A safe five
+on either ends the argument by monotonicity. Only if \emph{both}
+fail may the shorter lists in the third row be required to give
+a witness. The additional exclusions cover $4+9$ pairs. Together
+with the first 106 this gives 119.
+\end{proof}
+
+The first enumeration is finite because the sixteen points were
+specified. The later exclusions require inequalities covering
+continuous sets of locations. A search on a fine grid would not
+justify those rows of the table. The proof record identifies the
+geometric coverings and their separate verifiers.
+
+\evidence{sixteen}{The remaining pair has deletion mask
+$2^4+2^{15}=32784$. Even a proof for that pair would retain
+fourteen prescribed sites.}

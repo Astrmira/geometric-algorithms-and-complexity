@@ -1,0 +1,93 @@
+\newsection{changes}{Changing a given exact cover}{What can we deduce about other choices once somebody has shown us a solution?}
+
+Take a connected simple triple system on $N$ labels, each
+in three rows. There are $N$ rows. For a set $Y$ let $n_j$
+count the rows containing exactly $j$ members of $Y$. Write
+\[
+        D(Y)=n_0+n_2 .
+\]
+This counts the rows having an odd intersection with the
+\emph{complement} of $Y$. When $|Y|\le N/3$, zero residual
+forces every row to contain exactly one member of $Y$.
+Indeed every row contains at least one, and the total number
+of incidences is at most $N$. Call such a set an exact cover.
+
+\lead{Taking a vote}
+For three given exact covers let $q$ count the rows on which
+the three choices differ pairwise. Denote the majority set
+by $M$ and the odd-membership set by $P$. On each of the
+other rows $M$ and $P$ both have one member, possibly
+different ones. On the exceptional rows the counts are
+zero and three. Counting each label three times gives
+\[
+    |M|=(N-q)/3,\qquad D(M)=q,\qquad |P|=(N+2q)/3 .
+\]
+In particular $3\mid q$. On the three boards at the start
+of this appendix $q=9$.
+
+\lead{Moving a single counter}
+Replace $(0,0)$ in the first cover by $(0,1)$. The vertical
+row through both has simply changed its representative.
+The two remaining rows at the old position lose a counter,
+and the two remaining ones at the new position gain one.
+Four rows fail. The incidence graph of this board has no
+four-cycle, since any two squares share at most one request.
+This is what makes the count exact.
+
+\vtheorem{The least local defect.}
+Suppose $X$ is an exact cover. Let $g$ be the Berge girth,
+half the length of a shortest cycle of the bipartite incidence
+graph. For every integer $s$ with $0<2s<g$,
+\[
+ \min\{D(Y):|X\setminus Y|=|Y\setminus X|=s\}=2s+2.
+\]
+
+\begin{proof}
+Look only at the $2s$ changed labels, the rows touching
+them and their mutual incidences. Let $b_i$ count the rows
+of degree $i$ there, for $1\le i\le3$. A row changes parity
+exactly when its new degree in this graph is odd. Thus
+$D(Y)=b_1+b_3$. The graph is a forest, since a cycle would
+use at most $2s$ label vertices. With $h$ components it has
+\[
+     6s=b_1+2b_2+3b_3
+        =2s+b_1+b_2+b_3-h
+\]
+edges. Eliminating $b_2$ gives $D(Y)=2(s+h+b_3)\ge2s+2$.
+
+To attain equality, start at a member of $X$ and walk
+through rows, each time changing between $X$ and its
+complement. Choose a row other than the one just used.
+Every row contains both kinds of label. Until the walk has
+visited $2s$ labels it cannot repeat a row or label without
+a short cycle. Change membership on this path. The changed
+labels give a connected graph. No row can meet three of them,
+since the path already connects them and another incidence
+would make a cycle. Thus $h=1$, $b_3=0$ as desired.
+\end{proof}
+
+\lead{How far the local conclusion extends}
+For a prescribed family one can also obtain control farther
+out. Fix $0<\epsilon<1/4$. For every sufficiently large
+multiple $N$ of three there exist connected simple systems
+of this kind of Berge girth at least
+$\lfloor(\log_2 N)/100\rfloor$, with a specified exact cover
+$X$, satisfying the following bounds simultaneously. Write
+$v=|X\mathbin{\triangle}Y|$. Then
+\[
+ \begin{array}{ll}
+ D(Y)\ge |Y\setminus X|/80000 & (|Y|=N/3),\\
+ D(Y)\ge v/640000 & (|Y|\le N/3),\\
+ D(Y)\ge(1-3\epsilon)v & (v\le216^{-1/\epsilon}N).
+ \end{array}
+\]
+The last inequality allows any weight in the indicated
+neighborhood. The second implies uniqueness. In these same
+systems take $2s$ growing more slowly than the girth. The
+path calculation gives $D(Y)/v=1+1/s$, so a uniform local
+coefficient greater than one would fail.
+
+\evidence{changes}{The existence proof uses a prescribed cover,
+then removes short cycles while controlling the change in the
+incidence counts. Its hypotheses do not provide a way of finding
+a cover on an arbitrary input.}

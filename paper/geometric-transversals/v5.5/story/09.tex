@@ -1,0 +1,115 @@
+\scene{09}{When does half the sample suffice?}
+Suppose the worst cost is about $R\ln R$. If $r$ sites make a
+query heavy, then $N=Rr$. At $r=\ln R$ that estimate would ask
+us to mark every site. At $r=(\ln R)/2$ it would ask for twice
+as many sites as we own. Somewhere the estimate must bend.
+
+Think first of a random set of unmarked labels occupying a
+fraction $p$ of a large sample. A specified set of $r$ labels
+would lie in it with probability $p^r$ under independent choices.
+If there were $R$ opportunities to find such a set, balancing
+$Rp^r$ at one would suggest
+\[
+                   p=\exp(-\ln R/r).
+\]
+This is a prediction. The geometric traces need not be independent,
+there need not be exactly $R$ of them, and the person choosing
+what to omit will try to defeat the drawing. The point of the
+theorem is that the same expression survives those difficulties
+for balls in three dimensions.
+
+Write $c=r/\ln R$. The predicted marked fraction is
+$1-e^{-1/c}$. Some reference values are
+\[
+\begin{array}{c|rrrr}
+ c&1/2&1&1/\ln 2&2\\\hline
+ \text{marked fraction}&0.865&0.632&0.500&0.393
+\end{array}
+\]
+Thus at $r\sim\ln R$ more than a third of the sites can be
+left behind. The halfway point occurs at $r\sim\log_2 R$.
+For $r/\ln R\to\infty$ the first-order expansion
+$1-e^{-x}\sim x$ recovers $N\ln R/r=R\ln R$. For a fixed $r$
+the formula gives only the leading selected fraction, just as
+we warned at the end of Chapter~\ref{ch:omit}.
+
+\heading{How a switch finds a long missed trace}
+Imagine four boxes holding labels $0,1,2,3$, in that order.
+At a step you stand at a digit $\alpha$ and choose an exit $y$.
+If the labels stay in place you collect exactly the interval
+$(\alpha,y]$ of labels. Consider the state
+\[
+  \begin{array}{c|cccc}
+     \text{digit}&0&1&2&3\\\hline
+     \text{status}&\text{marked}&\text{free}&\text{free}&\text{marked}
+  \end{array}
+\]
+From zero you may collect $1,2$ by exiting at two. Going to
+three spoils the request because it also collects a marked
+label. At many levels we would like to keep harvesting such
+intervals, and to add their lengths without double counting.
+
+The trick is to write the exit digit into the address used
+at later steps. A collected label differs from the start in a
+highest digit, so it is charged at just one step. Permuting a
+line by moving one label to the end changes the available stops.
+The switch lemma below chooses all permutations before it sees
+the proposed omissions. Its conclusion holds for every set of
+omissions. This is where the proof earns the ability to face
+a hostile choice of $pN$ labels. The geometric construction
+then has to turn each successful collection into one range.
+
+\heading{Can the same four pins be worst twice?}
+Return briefly to open disks in the plane. Here is an exact
+example of the next difficulty, without any asymptotics.
+Drawing $T$ consists of the three vertices of an equilateral
+triangle and its center. Drawing $Q$ consists of the four
+vertices of a square. For each drawing we may choose the marks
+after hearing the threshold.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(1.4,0)}]
+ \foreach \a in {90,210,330}{\draw[quiet] (0,0)--(\a:1.30);}
+ \draw[trace] (90:1.30)--(210:1.30)--(330:1.30)--cycle;
+ \foreach \a in {90,210,330}{\node[site] at (\a:1.30) {};}
+ \node[marked] at (0,0) {}; \node[annot] at (0,-1.45) {drawing $T$};
+\end{scope}
+\begin{scope}[shift={(5.05,0)}]
+ \draw[trace] (-.95,-.95) rectangle (.95,.95);
+ \foreach \x in {-.95,.95}\foreach \y in {-.95,.95}{\node[site] at (\x,\y) {};}
+ \node[annot] at (0,-1.45) {drawing $Q$};
+\end{scope}
+\node[txt] at (10,.05) {$\begin{array}{c|cc}
+             &r=2&r=3\\\hline
+ T&\mathbf 3&1\\
+ Q&2&\mathbf 2\\\hline
+ \text{column maximum}&3&2
+ \end{array}$};
+\end{tikzpicture}
+\tcaption{The best row depends on the column. Each bold entry
+attains the maximum possible on \emph{any} four sites.}
+\end{center}
+
+On $T$ each spoke is isolated by a disk on its diameter, slightly
+enlarged. Each outer pair is exposed by a line, so a sufficiently
+large disk isolates it. Every pair occurs. Every disk containing
+three sites contains the center, by convexity if it contains all
+three outer vertices. This gives $3,1$. On $Q$ we have already
+computed the pair cost as two in Chapter~\ref{ch:bucket}. Each
+triple can be separated from the remaining vertex by a line and
+then by a large disk. This gives the other two.
+
+Could a third drawing attain both bold entries? Needing two marks
+at threshold three forces every triple to occur. Otherwise the
+site outside a missing triple hits all heavy disks. Consequently
+all four points must be in convex position. Needing three marks
+at threshold two forces every pair to occur. The two diagonals
+would then cross in the exact-pair graph of one metric, impossible
+by the crossing criterion of Chapter~\ref{ch:bucket}. So even
+with only four pins the two maxima can ask for incompatible
+coordinates.
+
+\door{For the limiting curve read Theorem~\ref{thm:profile} and
+Lemma~\ref{lem:switch}. Can we obtain at least a fixed fraction
+of each column maximum on one much larger drawing?}{ch:sequence}{Choosing the sites before the threshold}
+\deepstart{09}{The profile theorem and the switch estimates}

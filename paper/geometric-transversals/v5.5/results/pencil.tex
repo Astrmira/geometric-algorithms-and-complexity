@@ -1,0 +1,88 @@
+\newsection{pencil}{A common distance on every ray}{The centers of the intervals cut out on different lines need not agree. Their endpoints satisfy a different identity.}
+
+Draw two rays from a point outside a ball. Suppose the first
+enters and leaves the ball at distances $2$ and $8$. A second
+ray enters at distance $1$. How far along it do we travel before
+we come out? Put the common point at zero, write $c,b$ for
+the center and radius, and take a unit direction $u$.
+A position $xu$ is inside just when
+\[
+       x^2-2(c\cdot u)x+D<0,\qquad D=\|c\|^2-b^2.
+\]
+The two roots have product $D=16$. The second exit is at
+$16$. More useful to us, both intervals contain $4$, the
+geometric mean of their endpoints. So does every other
+nonempty intersection with a ray. The point at distance
+$4$ need not itself be a site.
+
+\vtheorem{Two supports with the same cost.}
+For $N$ distinct sites in $\R^3$ on at most $g$ concurrent
+lines the worst strong-net size for balls containing at least
+$r$ sites is, with $R=N/r$,
+\[
+       \Theta\bigl(R\min\{r,\ln(2+R),\ln(2+g)\}\bigr).
+\]
+The same order holds on at most $g$ circles passing through
+the same two distinct points. The first lower bound uses
+unit balls. On circles we allow the radii to vary.
+
+\begin{proof}
+Take any subset of $m\ge1$ sites. For $D>0$ every hit ray
+contains $\rho=\sqrt D$ in its radial interval. In a trace of
+size at most $j$ we can use only the $j$ labels immediately
+before $\rho$ on a ray, the $j$ immediately after, and a
+possible label at $\rho$. A farther hit would bring all
+intervening labels with it. As $\rho$ moves there are at most
+$2m+1$ choices of a gap or an equality in the combined order
+of all distances. Each choice leaves $O(g(j+1))$ candidates
+over the $2g$ rays. When $D\le0$ every hit is in an initial
+interval on its ray, so one extra list suffices. Count the
+common point just once, including it only when $D<0$.
+
+On any one list the tests are affine in the four parameters
+$(c,D)$. The arrangement of the test hyperplanes has
+$O((g+1)^4(j+1)^4)$ faces, including boundaries. Thus every
+$m$-point subset has at most
+\[
+           O\bigl(m(g+1)^4(j+1)^4\bigr)
+\]
+nonempty traces of size at most $j$. The shallow-trace bound
+used in Theorem~\ref{thm:planes-and-lines} now gives
+$O(R\ln(2+g))$ marks. Take the better of this estimate,
+the usual $O(R\ln(2+R))$ estimate and selecting all $N$ sites.
+
+For the matching example start with the parallel lines of
+Theorem~\ref{thm:planes-and-lines}. Dilating all sites and unit
+ball centers together very slightly, keeping the radius fixed,
+makes the finitely many required comparisons strict. In a
+common unit direction $e$, with transverse offsets $p_i$,
+move
+\[
+      p_i+ze\ \longmapsto\ (1+z/T)p_i+ze .
+\]
+Every new line contains $-Te$. Taking $T$ large preserves
+all the strict comparisons.
+
+\lead{The second common point}
+Invert the circles about one common point, taken to be zero.
+Off zero the map $y=x/\|x\|^2$ turns them into lines through
+the image of the other point. The ball test becomes
+\[
+           1-2c\cdot y+D\|y\|^2<0 .
+\]
+For $D>0$ we have just counted these ball traces. For $D<0$
+the trace is an exterior, and for $D=0$ a halfspace.
+On each line either type of shallow trace uses only the
+first or last $j$ labels. Assign a site on several lines to
+one line, count the signs on this one extra list and handle
+the original zero separately as above. This proves the same
+upper bound. Conversely, invert the finite line construction
+about a point on none of its lines and outside all its closed
+witness balls. All the witnesses remain interiors of balls.
+The lines become circles through the inversion center and
+the image of the apex.
+\end{proof}
+
+\evidence{pencil}{No spacing condition on the sites enters
+the calculation. Moving the apex far away preserves unit
+radii. Inverting the resulting balls need not do so.}

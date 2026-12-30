@@ -1,0 +1,92 @@
+\scene{07}{How many pins can we leave out?}
+Take the four vertices of a regular tetrahedron and consider balls
+containing at least three vertices. How many pins can we leave
+unmarked? Every face is the trace of some ball. Its circumcenter
+is closer to its three vertices than to the opposite vertex, so a
+small enlargement of the circumradius works. Three unmarked
+vertices would therefore leave a request unpaid. Two unmarked
+vertices are safe. The minimum cost is two.
+
+Here is a rule for much less regular sets. On a fixed finite
+sample in space, list just the traces of size three. A set $U$
+can be omitted if and only if it contains none of the listed
+triples. One direction is immediate. For the other, take a ball
+that sees at least three sites, all in $U$. Shrink its radius a
+little until every comparison is strict, preserving the trace.
+Perturb its center enough to break distance ties while preserving
+all those comparisons. A radius between the third and fourth
+distances isolates a forbidden triple. If there are only three
+sites in total, the original trace is already a triple.
+
+\heading{Eleven is the first pause}
+Let $H_N$ be the largest possible minimum cost for $N$ sites
+at threshold three. Imagine adding sites one at a time. You
+might expect to pay for every extra site once the worst examples
+become dense. In fact
+\[
+\begin{array}{c|rrrrrr}
+ N & 8&9&10&11&12&13\\\hline
+ H_N&5&6&7&7&8&9\\
+ N-H_N&3&3&3&4&4&4
+\end{array}
+\]
+The interesting entry is easier to see in the last row. On any
+eleven sites one can find four that contain no exact triple.
+Some ten-site drawings have no such four.
+
+The eleven-site upper bound entails a statement for every larger
+sample. Choose any eleven sites, mark seven that work on those,
+and mark every site outside the eleven. A missed heavy ball would
+see only sites inside the eleven, contradicting our choice. This
+proves $H_N\le N-4$ from then on. The same reasoning does not
+prove equality. Adding sites to a particular drawing can take
+an old ball with three points and give it a fourth.
+
+\heading{Two kinds of finite answer}
+Imagine a drawing of sixteen pins that almost forces twelve
+marks. Remove two of its pins and try every possible pair of
+new locations. If the fourteen remaining pins already contain
+five that are safe to omit, the search is over. An exact triple
+drawn entirely from these five would still be an exact triple
+upon restricting to the old fourteen. Thus a safe set survives
+the addition of sites. This observation disposes of 106 of the
+120 ways of removing two pins from the drawing in
+Section~\ref{v:sixteen}. A second argument takes the count to
+119. Even a complete exclusion for this drawing would leave
+open the freedom to place all sixteen pins afresh.
+
+Compare a puzzle with the quantifiers reversed. Put three
+groups of seven pins in space. Choose the first two pins freely,
+one from each of the first two groups. The third must be the
+average of their indices modulo seven. Can we put down the pins
+once and then isolate every one of the 49 triples? To take an
+average modulo seven, multiply the sum by four, since
+$2\cdot4\equiv1\pmod7$. The requests for the first three
+indices begin as follows. Each entry names the third pin.
+\[
+\begin{array}{c|ccc}
+     & B_0&B_1&B_2\\\hline
+ A_0 & C_0&C_4&C_1\\
+ A_1 & C_4&C_1&C_5\\
+ A_2 & C_1&C_5&C_2
+\end{array}
+\]
+A single successful configuration is a complete answer to this
+question. We give it, including all the balls, in this book.
+Notice that the three groups are groups of \emph{names}.
+Requiring the sites in a group to lie on a straight line would
+impose another condition.
+
+\heading{How can a finite calculation say anything about all positions?}
+For a proposed new site the distance comparisons are continuous.
+If their signs stay fixed throughout a region, one calculation
+can stand for that region. A proof of impossibility must also
+account for interfaces, unbounded regions and ties, or justify
+a reduction to strict positions. A proof of possibility needs
+only one list of numbers with the right signs. The two puzzles
+ask for these very different kinds of proof.
+
+\door{For a certificate that fits on paper, see
+Section~\ref{v:roster}. We now know where an extra omission first
+becomes compulsory. How many more can we expect?}{ch:omit}{Counting the missing sites}
+\deepstart{07}{Exact triples and the first change in the omission number}

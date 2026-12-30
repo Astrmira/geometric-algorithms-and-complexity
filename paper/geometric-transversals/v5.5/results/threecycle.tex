@@ -1,0 +1,87 @@
+\newsection{threecycle}{What a better schedule buys}{In a lower bound a smaller power in the denominator is an improvement.}
+Keep the Gaussian exponent $\beta$ of the construction. The
+three positive columns take turns occupying the distinguished
+position. A complete revolution uses three growth factors.
+If their product is $C$, the mean growth per step is $C^{1/3}$,
+so a fixed charge per step is paid about $3\ln n/\ln C$ times.
+This is why the \emph{product} of three admissible factors
+appears in the final estimate.
+
+Set $r_0=1-\beta/3$ and
+$\mathcal E=-r_0\ln r_0-(1-r_0)\ln(1-r_0)$.
+For the following exact decimals take $C=\tau_0\tau_1\tau_2$.
+\[
+\begin{array}{c|ccc}
+ l&\tau_l&\kappa_l&t_l\\\hline
+ 0&2.282123587569&4.7469827355140&1.4695843074268\\
+ 1&2.282205607647&4.7586878146063&1.4820884173884\\
+ 2&2.282175294922&4.7586381978754&1.4820762907996
+\end{array}
+\]
+In both lower estimates of Theorem~\ref{thm:weak-plane} one may use
+\[
+ \xi' = 1+\frac{13\beta}{12}+\frac{3\mathcal E}{\ln C},
+ \qquad 3.8888650793441<\xi'<3.8888650793443 .
+\]
+The gain is only in the exponent of $\ln X$, with
+$X=\log_2\log_2 R$. The issue is whether one can pay for the
+three steps at their individual prefixes. A favorable product
+could otherwise conceal a deficit halfway through a revolution.
+
+\ifproofdetails
+\heading{Feasibility of the three steps}
+Use the covariance $\Sigma$ and normalization $w_0$ of the preceding
+construction. Order the three positive columns by recency. The
+squared column has current rank $l$. The rows below give $a_l$
+and $v_l$ exactly.
+\begin{center}\small
+\begin{tabular}{@{}c|cccc@{}}
+$l$&$a_{l0}$&$a_{l1}$&$a_{l2}$&$v_l$\\\hline
+0&0.3538359124595&0.1227577513115&0.0010966175738&0.3732790132681\\
+1&0.3532445457345&0.1238360931256&0.0031044789391&0.3710227192413\\
+2&0.3532486902070&0.1238317843366&0.0031053052982&0.3710211842571
+\end{tabular}
+\end{center}
+For each phase write $\mu=\Sigma a_l$, $u=v_l+a_l^\top\mu$,
+$y_j=1+u-2\mu_j$. With indices cyclic put
+\[
+ \begin{aligned}
+ P_l&=\tfrac12\ln u-\tfrac14\ln w_0,&
+ H_l&=\tfrac12\ln v_l-\tfrac14\ln w_0,\\
+ d_{lj}&=\frac{\prod_{k=1}^j\tau_{l-k}^{-1}}{1-C^{-1}},&
+ D_l&=d_{l0}+d_{l1}+d_{l2}.
+ \end{aligned}
+\]
+Set $\gamma=10^{-12}$, $\delta=10^{-10}$,
+$L_l=t_l+\kappa_l(H_l-3\gamma)$ and $e=0.16(1-C^{-1})$.
+Outward intervals give $H_l>0.16$ and all six slacks
+\[
+ \begin{gathered}
+ D_l-\kappa_l(P_l+3\gamma),\qquad L_l-\tau_l,\qquad 3u-4\mu_l,\\
+ D_l-d_{lj}-t_l-\kappa_l(\tfrac12\ln y_j+3\gamma)
+                       \quad(0\le j\le2)
+ \end{gathered}
+\]
+above $2\delta$. The square test occurs only at rank $l$.
+The remaining checks give $2.28<\tau_l<2.29$, $0<t_l<2$,
+$1<\kappa_l<12/2.29$, $1.4<\tau_l\kappa_{l+1}/\kappa_l<3$.
+At the end of phase zero use $x_g=en$. Then $e<0.15$,
+$0.69<e\kappa_0<0.70$ and $0.33<eL_0<0.34$. With the
+previous terminal parameter $P_0^{\rm end}$ we have
+$P_0^{\rm end}/3-ed_{00}>0.10$ and
+$0.24<P_0^{\rm end}/3-ed_{02}<0.25$.
+\else
+The certificate supplies the other four rational parameters at
+each phase and checks the prefix inequalities and the terminal
+cut separately. In particular only the current squared column
+has to pay the square constraint.
+\fi
+
+The same cyclic order now takes $g=3\ln n/\ln C+O(1)$ steps.
+Substituting this in the count immediately above replaces
+$\mathcal E/\ln\bar\tau$ by $3\mathcal E/\ln C$. The integer
+compression and passage to the plane are unchanged. This is a
+feasible schedule. Optimality among schedules is unknown.
+
+\evidence{threecycle}{The interval calculation tests the schedule.
+The geometric lower bound still uses the preceding construction.}

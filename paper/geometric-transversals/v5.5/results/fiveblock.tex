@@ -1,0 +1,86 @@
+\newsection{fiveblock}{A small set meeting all the simplex facets}{Forbidding a facet is stronger than arranging for it to pass through a small exceptional set.}
+For every $\eta,\zeta>0$ there is a rational five-dimensional
+polytope $Q$ and a set $B$ of its vertices such that
+\[
+  \rho(Q)\ge 1-\eta,\qquad |B|\le\zeta |V(Q)|,\qquad
+  B\cap F\ne\varnothing\quad\text{for every simplex facet }F .
+\]
+One can arrange that each simplex facet has three original
+vertices and the endpoints of an exposed edge of an auxiliary
+polytope. No inscribed realization is required.
+
+\heading{Keeping many copies of a line}
+Use the planar image $p_i$ of a word block with $n$ words,
+alphabet size at least six, and the property that density
+$\eta/2$ forces a line. Choose a direction $d$ transverse
+to every designated line and put $V(x,y)=(x,y,x^2,xy,y^2)$.
+For $t=1,\ldots,M$ take the actual points
+\[
+ A_{i,t}=V(p_i+\delta t d)+
+              \delta u_i D_d V(p_i+\delta t d),\qquad |u_i|<1/4 .
+\]
+An affine functional represented by a planar quadratic $q$
+evaluates at this point as
+$q(p_i+\delta t d)+\delta u_i\partial_d q(p_i+\delta t d)$.
+For a line with equation $\ell(z)=0$ and normal $n_L$, use
+$q=(\ell-\delta t_0 n_L\cdot d)^2$. On a point of the line
+the value becomes
+\[
+       \delta^2(n_L\cdot d)^2(t-t_0)(t-t_0+2u_i).
+\]
+It is zero at $t_0$ and positive at every other integer suffix.
+For points off the line take $\delta$ sufficiently small after
+fixing $M$ and the $u_i$. Generic rational choices make the
+designated faces span dimension four. This gives one actual
+line facet in each copy for each line.
+
+\heading{What the auxiliary points do}
+The completion in the proof record places additional points
+strictly away from all these supporting planes. Its number of
+auxiliary vertices is bounded in terms of the word block alone.
+The first step places extra copies immediately beyond the two
+end suffixes and uses constraints at line and pair centers.
+These exclude simplex facets consisting entirely of original
+vertices. The next step adds a small zonotope to the auxiliary
+convex hull, with generators chosen for the possible four-original
+contacts. The generators can be fixed in number before $M$ grows.
+
+A useful part of the argument is elementary. In a simplex every
+point has unique nonnegative barycentric coordinates summing to
+one. A displacement $w$ has coordinates summing to zero. If one
+can move a positive distance in direction $w$ from vertex $i$
+and remain in the simplex, every negative coordinate of $w$
+must be at $i$. A nonzero $w$ therefore allows at most one such
+vertex, and $-w$ allows at most one other. If an exposed auxiliary
+face contains a segment as a Minkowski summand, at every one of
+its vertices we may move in one of these two directions. Hence
+a simplex facet contains at most two auxiliary vertices whenever
+such a summand is present.
+
+The completed auxiliary polytope has two independent summands
+on every exposed face of dimension at least two. With two
+auxiliary vertices all allowed summands would have to be parallel
+to their connecting edge, so the exposed face has dimension one.
+With just one auxiliary vertex the construction supplies a
+summand parallel to the opposite face on the four original
+vertices. A translate of that face's affine span through the
+apex meets the simplex only at the apex. Thus such a move is
+impossible. These arguments use the translated points inside
+the face and require no assumption that every proposed auxiliary
+point is a vertex of the final hull.
+
+\heading{The two fractions}
+Let $B$ consist of the surviving auxiliary vertices, at most
+$C$ of them, with $C$ independent of $M$. Every original vertex
+survives. A facet transversal has to take at least
+$(1-\eta/2)n$ original vertices from each suffix copy by the
+line condition. Its fraction is at least
+$(1-\eta/2)nM/(nM+C)$, while $|B|/|V(Q)|\le C/(nM)$.
+Taking $M$ large proves the two estimates. The remaining
+triangle-and-edge facets are real possibilities. Deleting
+$B$ could change the supporting planes, and the five-dimensional
+question with \emph{no} simplex facets remains open.
+
+\evidence{fiveblock}{The construction and its refinement give
+the geometric exclusions used above. The obstruction examples
+concern particular ways of modifying that construction.}

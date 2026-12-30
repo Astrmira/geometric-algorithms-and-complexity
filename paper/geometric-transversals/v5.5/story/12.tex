@@ -1,0 +1,91 @@
+\scene{12}{Read down a column or across a row?}
+Recall the two drawings of four sites in Chapter~\ref{ch:profile}.
+For thresholds two and three their strong costs gave the matrix
+\[
+  \begin{array}{c|cc|c}
+     &2&3&\text{sum}\\ \hline
+     T&3&1&4\\
+     Q&2&2&4\\\hline
+     \text{best in each column}&3&2&5
+  \end{array}
+\]
+Selecting a new drawing after hearing the threshold earns five
+in total. Keeping one drawing earns at most four. We proved
+that no other four-point drawing can attain both maxima.
+At a target fraction of $2/3$, $Q$ is enough for both columns.
+For any larger fraction the first column requires three and
+the second requires two, so at least two drawings are necessary.
+
+\heading{The area comparison}
+For a larger problem put a number above each threshold, the
+largest cost possible at that threshold. Add the numbers.
+Now take one sample at a time, add its costs over the thresholds,
+and keep the largest sum. Write $NU$ for the first sum and
+$NV$ for the second. If a library of $k$ samples reaches
+fraction $\eta$ of the best in each column, its total sum must
+be at least $\eta NU$. Its rows contribute at most $kNV$.
+Thus $k\ge\eta U/V$ when $V>0$. With the two drawings at
+$\eta=1$ the lower bound is $5/4$. Rounding up gives two.
+
+We can also build a small library by grouping columns according
+to price. Suppose two thresholds $r<s$ both have their maximum
+in $[8,16)$. Save one sample attaining the maximum at $s$.
+Lowering the threshold adds requests. At $r$ the same sample
+still costs at least eight, which is more than half the best
+possible there. One sample per nonempty dyadic price interval
+therefore gives a half-price guarantee. The following lemma
+makes this work for any target fraction.
+
+\heading{A surprising way to use a library}
+Suppose now the samples are unrestricted point sets in space
+and the queries are ordinary balls. Can we physically put several
+drawings into a single drawing? Merely separating the sites
+misses something. A large ball witnessing a difficult request
+in one drawing might include all the points of another, and
+a mark there could pay for both.
+
+Instead take along one witnessing ball for every trace. There
+are finitely many traces even though the supply of balls is
+infinite. Make each drawing small enough that \emph{the balls
+as well as the sites} fit in its own compartment.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \u in {0,4.1,8.2}{
+ \begin{scope}[shift={(\u,0)}]
+  \draw[quiet,rounded corners=2pt] (0,0) rectangle (3.4,2.35);
+  \draw[trace] (1.1,1.36) circle[radius=.87cm];
+  \draw[trace] (2.21,1.04) circle[radius=.84cm];
+  \foreach \a/\b in {.54/1.53,1.21/.79,1.72/1.24,2.53/1.16,2.34/.45}
+        \node[site] at (\a,\b) {};
+ \end{scope}}
+\node[annot] at (1.7,-.33) {first drawing};
+\node[annot] at (5.8,-.33) {second drawing};
+\node[annot] at (9.9,-.33) {upper endpoint};
+\end{tikzpicture}
+\tcaption{Each little picture represents an entire finite list
+of witnesses. New balls crossing compartments only add requests.
+The last compartment protects thresholds just above the range
+of a smaller sample.}
+\end{center}
+
+This costs a constant factor in size if the library has bounded
+size. The subtlety is that a change of size moves the interval
+of thresholds we have promised to cover. In
+Section~\ref{v:window} we reserve a compartment for that
+short end of the interval. The same trick will turn good
+finite drawings, \emph{if they exist}, into one infinite
+sequence with good prefixes.
+
+\heading{Who chooses the test?}
+In this chapter we also ask an inverse question. Having
+seen an expensive sample, can we detect its difficulty by a
+single distribution of queries chosen in advance? A bad query
+chosen after seeing the marks proves a worst-case error. A
+distribution fixed before the marks are chosen can prove an
+average error against every choice. The latter conclusion is
+stronger in its order of play, and it needs a new argument.
+
+\door{The calculations start with the price of a library. Theorem~\ref{thm:common-query-law}
+returns to the order of play for query distributions. What if we
+need four exact contacts instead of a strict sign?}{ch:tetra}{A sphere through four sites}
+\deepstart{12}{Pointwise maxima and the best fixed sample}

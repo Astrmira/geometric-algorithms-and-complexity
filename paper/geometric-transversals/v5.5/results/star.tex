@@ -1,0 +1,63 @@
+\lead{Why two corners must remain}
+For $d\ge3$ let $a_1,\ldots,a_d$ be the distinct requirements
+at $O$ in cyclic order. For each corner ordinary at both
+ends choose the neighboring old vertex $U_i$ supplied by
+the local obstruction. Its whole word is compatible with
+both $a_i$ and $a_{i+1}$. Join $O$ to $U_i$ by an auxiliary
+arc very close to the two contacts through their shared pole.
+
+Here are two properties of these arcs. First they can be
+chosen internally disjoint. Use narrow bands along contact
+edges and small disks at the vertices. Two arcs using the
+same initial contact follow opposite sides of its band.
+At the pole the corresponding turns are distinct. Their
+other neighbors differ, since there must also be room for
+the matching edge. Arcs with the same old endpoint arrive
+along distinct contacts. Second, a simple path certifying
+a conflict from an $O$ requirement cannot cross any of
+the arcs. Such a path cannot visit a different $O$ contact
+coordinate. Its prefix would force that sign, necessarily
+the required one by feasibility, making the latter redundant.
+At its own pole the path starts by the matching edge and
+does not return. Only comparison edges incident with the
+shared pole can cross the thin arc, so none on the path can
+do so. These are local arguments even if other components
+lie in the same face.
+
+Two consecutive choices cannot have the same target $U$.
+Their auxiliary arcs would bound a sector containing only
+their common contact $h$ at $O$. The neighbors across $h$
+on the two sides of the contact are distinct, since the
+matching edge is present. One of them, say $V$, differs
+from $U$. A thin arc along $O,h,V$ inside that sector puts
+$V$ on its side of the Jordan curve. Every route from an
+$O$ requirement conflicting with $V$ must start in the
+sector, hence at $h$. Yet $V$ itself requires $h$.
+
+If $d-1$ corners can be chosen, take $d-1$ consecutive ones.
+If a target repeats, take a shortest repetition. The two
+auxiliary arcs with that target enclose on one side all
+intermediate targets, which are distinct. Only the contacts
+on this side can conflict with them, since a conflict path
+cannot cross a delimiter or pass through its old endpoint.
+The preceding argument guarantees at least one intermediate
+target. If there is no repetition keep the whole block.
+We have obtained the linear order
+\[
+   a_1,U_1,a_2,U_2,\ldots,U_k,a_{k+1}
+\]
+after relabeling. Every displayed target conflicts with
+some displayed contact and with neither adjacent one.
+
+The original contact edges and auxiliary arcs form a tree
+with center $O$. A small neighborhood is a disk with these
+leaves in this cyclic order. A conflict route meets the tree
+only at its two designated leaves. Choose a conflicting pair
+at minimum distance in the linear order. The first target
+strictly between its ends, starting at its contact, must
+have a conflict with a contact outside the closed interval
+by minimality. The two pairs alternate. The first contact
+is compatible with that intermediate target and with the
+other contact. By the opposite-sign argument their paths are
+disjoint. They cannot join alternating leaves outside a disk.
+This proves the claim.

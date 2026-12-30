@@ -1,0 +1,188 @@
+\newsection{nested}{Keeping yesterday's marks}{On a fixed sample we could choose the net afresh each time. Suppose instead that every mark we put down has to stay.}
+
+Place $23$ sites in order. Suppose a request can use any two
+intervals of this order. At threshold $12$ three marks suffice.
+With three marks there are four gaps containing a total of
+$20$ unmarked sites. Making each gap five sites long works.
+At threshold $8$, five marks with gaps of three also work.
+Yet a mark at position $6$ from the first arrangement is
+missing from the second. Could better choices let us keep
+every mark, at every threshold, without paying extra?
+
+\lead{Why two intervals arise in space}
+Take $p_i=(i,i^2,i^3)$ for $1\le i\le N$. A ball test along
+the curve asks whether $g(t)-L(t)<0$ for
+\[
+ g(t)=t^6+t^4+t^2,\qquad
+ L(t)=2c_3t^3+2c_2t^2+2c_1t+b^2-\|c\|^2 .
+\]
+Here $c$ is the center and $b$ the radius. As
+$g^{(4)}(t)=360t^2+24>0$, Rolle's theorem allows at most
+four zeros. Shrink a ball slightly to avoid boundary ties.
+Because the expression tends to $+\infty$ at both ends,
+the selected indices make at most two intervals.
+
+Conversely specify the four endpoints of two intervals
+between labels, putting unused intervals beyond the sample.
+Interpolate $g$ there by a cubic $L$. The interpolation error
+has the sign of the product of the four linear factors, by
+the same fourth derivative. Its negative set is exactly the
+two intervals. Reading the cubic coefficients recovers $c$.
+The constant gives a positive $b^2$ since the error is
+negative somewhere. Thus the two-interval rule is exact.
+
+\lead{How far apart to put the marks}
+Write $g_1,g_2,\ldots$ for the unmarked gap sizes, including
+both ends, in decreasing order. For $k\ge1$ marks we have
+$k+1$ gaps and the exact test is $g_1+g_2\le r-1$.
+With $r=2u$, at most one gap can reach $u$, and the
+maximum total unmarked capacity is $(k+1)(u-1)+1$.
+Indeed it is maximized by making $g_2$ as large as possible.
+At $r=2u+1$ it is $(k+1)u$. Both patterns are attainable,
+with shorter gaps allowed. The optima for individual
+thresholds are therefore
+\[
+  \tau_{2u}=\lceil N/u\rceil-1,\qquad
+  \tau_{2u+1}=\lceil (N+1)/(u+1)\rceil-1 .
+\]
+In fact there is no way to attain both individual optima in
+our example. Include endpoints $0$ and $24$ and count lengths
+between successive marks or endpoints, adding one to each
+gap. The four lengths at threshold $12$ sum to $24$ and the
+two largest sum to at most $13$. In decreasing order they
+must be
+\[
+          (6,6,6,6)\quad\text{or}\quad (7,6,6,5).
+\]
+Indeed the second is at most six, and if it were at most
+five the total would be at most $13+5+5=23$.
+For the same reason the six lengths at threshold $8$ are
+either all four or $(5,4,4,4,4,3)$. The order of the lengths
+recovers the positions of all marks by partial sums. We thus
+have $1+4\cdot3=13$ optimal choices in the first case and
+$1+6\cdot5=31$ in the second. We can rule out all $403$
+possible pairings in one step. Adding two marks leaves
+at least two of the original four lengths intact. At least
+one of those is six or more. No length that large is allowed
+at the new threshold.
+
+One small obstruction need not persist as $N$ grows. The
+next result tells us how much of it survives.
+
+\vtheorem{The cost of nesting.}
+Fix $0<a<b<1$ and $I_N=[N^a,N^b]\cap\mathbb Z$. Each $S_r$
+must hit every ball containing at least $r$ sites and
+$S_s\subseteq S_r$ whenever $r\le s$. Then
+\[
+ \lim_{N\to\infty}\ \min_{(S_r)}\
+       \max_{r\in I_N}\frac{|S_r|}{\tau_r}
+             =\frac{1}{\ln2}=1.44269\ldots .
+\]
+The limit concerns these particular coordinates. No choice
+of the sample is made after the threshold is known.
+
+\begin{proof}
+A nested choice gives an insertion order. Start with the
+largest threshold, list the new marks each time the threshold
+decreases, and append any remaining labels. We give the
+two directions of the proof separately. Entropy measures how
+quickly inserting marks can break up long gaps. To match the
+bound we shall split intervals almost, but deliberately not
+exactly, in half.
+
+\lead{Why each insertion can do only so much}
+Write $A$ for the largest ratio in the proposed chain.
+We need only consider bounded $A$. Put
+$u_-=\lceil N^a/2\rceil$, $u_+=\lfloor N^b/2\rfloor$.
+For
+\[
+ m_1=\left\lceil AN/(u_+-1)\right\rceil\le m\le
+ m_2=\left\lfloor AN/u_-\right\rfloor,\qquad
+ u_m=\lceil AN/m\rceil
+\]
+the first $m$ marks already include $S_{2u_m}$, since
+$|S_{2u_m}|\le A N/u_m\le m$. This handles jumps of several
+marks at once.
+
+Adjoin endpoints $0,N+1$. Each gap now has length one
+more than its unmarked count. Divide lengths by $N+1$ to
+obtain weights $w_j$ summing to one. Insertion splits a
+weight into two without losing mass. The sum of the two
+largest weights is at most $2a_m$ with
+$a_m=A/m+2/(N+1)$. Thus at most one weight exceeds $a_m$.
+Put
+\[
+ H_m=-\sum_j w_j\ln w_j,\qquad
+ E_m=(\max_j w_j-a_m)_+ .
+\]
+When a weight $w$ splits into $w-c,c$, $c\le w/2$, the
+gain in entropy is $w h(c/w)$, where
+$h(x)=-x\ln x-(1-x)\ln(1-x)$. If $w\le a_m$ this is at
+most $a_m\ln2$. If $w=a_m+e$ the excess drops, at the old
+cutoff, by $\min(e,c)$. For $c\ge e$ use $h\le\ln2$.
+For $c<e$ the tangent to $h$ at $1/4$ gives
+\[
+       w h(c/w)\le w\ln(4/3)+c\ln3
+                        \le a_m\ln2+c\ln3 ,
+\]
+since $w\le2a_m$. Changing the cutoff can restore at most
+$a_m-a_{m+1}$ of excess. Summing gives
+\[
+ H_{m_2}-H_{m_1}
+ \le \ln2\sum_{m=m_1}^{m_2-1}a_m
+       +\ln3\,(E_{m_1}-E_{m_2}+a_{m_1}-a_{m_2}).
+\]
+The first entropy is at most $\ln(m_1+1)$ and the last at
+least $-\ln(2a_{m_2})$. Hence
+$\ln(m_2/m_1)-O(1)\le A\ln2\,\ln(m_2/m_1)+o(1)$.
+Since $m_2/m_1\sim N^{b-a}$, this proves the lower bound.
+
+\lead{Why unequal halves help}
+Exact bisection makes a whole generation of equal intervals
+reach a cutoff together. Use the fractions
+$p=k/(2k+1)$ and $q=1-p$ for a fixed positive integer $k$.
+Split every interval of $[0,1]$ longer than $\varepsilon$
+in these proportions, repeatedly. Let $L(\varepsilon)$ count
+the final intervals. We need
+\[
+              \varepsilon L(\varepsilon)\longrightarrow 1/h(p).
+\]
+
+To count the intervals, follow a uniform random point down
+the deterministic tree. The negative logarithms of the
+successive length ratios are independent copies of a variable
+taking $-\ln p,-\ln q$ with probabilities $p,q$. Write $T_j$
+for the sum of the first $j$, with $T_0=0$. A node of length
+$w$ is visited with probability $w$. Cancelling this weight
+shows that the number of internal nodes, multiplied by
+$e^{-t}$, is
+\[
+ e^{-t}\bigl(L(e^{-t})-1\bigr)
+   =\sum_{j\ge0}\mathbb E
+       \left[e^{-(t-T_j)}\mathbf1_{\{T_j<t\}}\right].
+\]
+The increments have mean $h(p)$. Their ratio of possible
+values is irrational, since $p^a=q^b$ for positive integers
+would force $a=b$ by the reduced denominators, then $p=q$.
+The nonarithmetic key renewal theorem~\cite[Theorem~1.1]{Renewal}
+applies to the directly Riemann integrable function
+$e^{-x}\mathbf1_{\{x>0\}}$. Its integral is one, giving
+the claimed limit. An interval exactly at the
+cutoff is a leaf, as required by the strict inequality.
+
+Rescale to $[0,N+1]$ and use
+$\varepsilon_r=(r-1)/(2(N+1))$. Round every cut once to the
+nearest integer, with a common rule for ties. Even at the
+finest required scale a final leaf has length greater than
+$\min(p,q)(r-1)/2$ in the rescaled interval. The rounded
+cuts are distinct for large $N$. Rounding adds at most one
+to an interval length, so unmarked counts are at most
+$(r-1)/2$. All the nets work and are nested. The leaf limit
+holds uniformly as the largest cutoff tends to zero and
+$\tau_r\sim2N/r$ uniformly on the window. This gives limiting
+upper ratio at most $1/h(p)$. Let $k$ tend to infinity.
+\end{proof}
+
+\evidence{nested}{Here a single insertion order must serve
+the entire interval of thresholds. The preceding equivalence
+on a polynomial window permits different marks each time.}

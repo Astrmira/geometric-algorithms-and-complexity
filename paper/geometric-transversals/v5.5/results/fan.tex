@@ -1,0 +1,91 @@
+\begin{proof}[The two chains]
+Fix positive integers $E,m$ with $n=E+m+3$. We need two
+properties of the left chain. Its successive slopes should
+increase even after inversion about $b$. Yet the closest
+point on the chain to a right target should be allowed many
+local minima. The first condition concerns the sum of two
+slopes, the second their difference.
+
+Set $D_0=4m+4$, $G=(E+1)D_0$, and
+\[
+ y_0=h_0=0,\quad y_i=G+(i-1)D_0\ (1\le i\le E+1),
+ \quad h_1=D_0 G.
+\]
+Write $\theta_0=D_0$ and, for $1\le i\le E$, let
+\[
+ \theta_i=2\bigl((i-1)\bmod(m+1)\bigr),\qquad
+ h_{i+1}=h_i+D_0\theta_i .
+\]
+For $0\le j\le m$ use $z_0=0$ and $z_j=2j-1$ for $j>0$.
+With $F=y_{E+1}+D_0+10$ put
+\[
+ f_i=y_i^2/2-h_i,\qquad k_i=y_i^2/2+h_i,\qquad
+ g_j=Fz_j-z_j^2/2.
+\]
+For small $\eta>0$ choose
+\[
+ A_i=(\eta^2 f_i,\eta y_i),\qquad
+ B_j=(1+\eta^2g_j,\eta z_j),\qquad a=A_0,\quad b=B_0 .
+\]
+The consecutive slopes of $f$ and $k$ as functions of $y$
+are $(y_i+y_{i+1})/2\mp\theta_i$. Both lists increase
+strictly. The growth of the midpoint exceeds every change
+in $\theta_i$, including the first one. The slopes of $g$
+decrease. Thus the two chains are strictly convex to opposite
+sides. Each secant through consecutive points supports the
+whole set, since the opposite chain stays a unit away in the
+limit. The bottom side is $ab$.
+
+\lead{Certifying the triangles from the far end}
+Write $w(p)=(p-b)/\|p-b\|^2$. Inversion sends a circle
+through $b$ to a line, its exterior to the side containing
+the origin. We have
+\[
+ w(A_i)=(-1+\eta^2 k_i+O(\eta^4),\ \eta y_i+O(\eta^3)).
+\]
+The strict slopes of $k$ put all the other inverted left
+sites to the right of the line through $w(A_i),w(A_{i+1})$,
+as is the origin. At the height of $w(B_j)$ for $j>0$ the
+horizontal excess of $w(B_j)$ over this line is
+\[
+ \frac{F-(y_i+y_{i+1})/2-\theta_i}{z_j}
+       +\frac12+O(\eta^2)>0 .
+\]
+Indeed $w(B_j)$ has coordinates
+$F/z_j-1/2+O(\eta^2)$ and $1/(\eta z_j)+O(\eta)$.
+Every triangle $b A_i A_{i+1}$ therefore has a strictly
+empty circumcircle. At each internal left site the two
+incident triangles exhaust the hull angle. The three
+neighbors described above are the entire list.
+
+\lead{Forcing the long edges}
+The sign of the difference
+\[
+ \|A_{i+1}-B_j\|^2-\|A_i-B_j\|^2
+ =2\eta^2(y_{i+1}-y_i)(\theta_i-z_j)+O(\eta^4)
+\]
+changes from negative to positive at a rise from $2j-2$ to
+$2j$. Neither adjacent left site can improve on $A_i$ for
+this $B_j$. Only $b$ can. Among $\theta_1,\ldots,\theta_E$
+there are $E-\lceil E/(m+1)\rceil$ rises, one less than the
+number of entries in each successive block, added over the
+blocks.
+
+\lead{Checking the inexpensive comparison}
+Buy both chain paths, the spokes within each chain to its
+anchor, and $ab$. These edges are plane. Within a chain,
+moving one index towards the target decreases the leading
+vertical term in squared distance. For $i>0$ the advantage
+of $a$ over $A_i$ for $B_j$ has leading term
+$2\eta^2(h_i-z_j y_i)>0$ since $h_i\ge D_0G$ and $y_i<2G$.
+For $j>0$ the advantage of $b$ over $B_j$ for $A_i$ has
+leading term $2\eta^2 z_j(F-y_i)>0$. At either anchor
+the bridge itself improves for every opposite target.
+The total tends to one. Each forced long edge tends to one
+as well. All comparisons used are strict for small positive
+$\eta$, so a further arbitrarily small rational perturbation
+can ensure general position and distinct distances.
+Letting $\eta$ go to zero for each fixed $n$ proves the
+supremum bound. Finally $m=\lfloor\sqrt n\rfloor$ gives
+$m\le\sqrt n$ and $E/(m+1)<\sqrt n$, as required.
+\end{proof}

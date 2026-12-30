@@ -1,0 +1,125 @@
+\newsection{probes}{Two exact readings or three?}{Two measured distances usually leave two possible locations. The station that wins can nevertheless be the same at both.}
+Three noncollinear stations can locate a point in the plane from
+three exact distances. Subtract the squared equations in pairs
+and solve two linear equations. When all stations are collinear,
+reflection in their line changes none of their distances, so two
+extreme stations suffice for choosing a winner. The subtle question
+is when noisy information permits a universally safe choice of
+just two stations even in the noncollinear case.
+
+Suppose distinct stations are at least $h>0$ apart and their
+closed disks of radius $h$ cover the query region. A report of a
+distance $r$ may have any error satisfying
+\[
+     |\widehat r-r|\le\epsilon r+\delta,\qquad
+     0\le\epsilon<1,\quad\delta\ge0 .
+\]
+An exact call reads the true distance to one actual station.
+Charge only for these calls. The required answer is a nearest
+station, with either a fixed total tie priority or a promise of
+a unique nearest station. Put
+\[
+       L=\frac{1+\epsilon+2\delta/h}{1-\epsilon},
+                     \qquad L_0=2\sin 50^\circ .
+\]
+The sharp worst-case call counts are
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Observation model & Fixed priority & Unique winner promised\\\midrule
+$\epsilon=\delta=0$&0&0\\
+Some noise, $L<L_0$&2&2\\
+$L=L_0$&3&2\\
+$L>L_0$&3&3\\\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{How one chooses the two stations}
+Measure in units of $h$. Keep locations consistent with the first
+noisy reports and the coverage promise. At a station the distances
+$r,r'$ from two such locations have a common possible report.
+Therefore
+$(1-\epsilon)r'\le(1+\epsilon)r+2\delta/h$, and also the
+reverse inequality. A possible winner comes within one unit of
+at least one feasible location. With at most two possible winners
+we may simply measure them.
+
+Otherwise rescale by the minimum distance among possible winners,
+now making it one. This can only reduce the additive allowance.
+Let $m_A$ be the infimum of the distance to station $A$ over
+feasible locations. Among pairs of possible winners of squared
+distance at most $107/100$, choose $A,B$ minimizing
+$\max(m_A,m_B)$. This finite list is nonempty. Two exact readings
+at $A,B$ leave at most two reflected feasible locations.
+
+The geometric part of the proof is a descent. If the two
+locations require different winners, a third possible winner
+$C$ must intervene. In the two-call regimes the reflection
+inequalities exclude a projection of $C$ inside $AB$. For a
+projection beyond $B$, the exterior estimate gives
+$|BC|^2\le107/100$ and
+$\max(m_B,m_C)<m_A=\max(m_A,m_B)$, contradicting the choice
+of pair. The other endpoint is symmetric. The exterior
+inequality uses a rational subdivision with 56 terminal
+rectangles. At $L=L_0$ the strict comparison for a unique
+winner matters. Three-station examples with a shared noisy
+transcript give the matching lower bounds, including the
+priority case at equality.
+
+\evidence{probes}{The table prices measurements. Computing
+the possible winners and the minimizing pair is uncharged.}
+
+\newsection{beamsearch}{What a path fails to record}{Two runs that expand exactly the same vertices can still return different ordered lists.}
+For example let the starting vertex have two outgoing neighbors.
+Keep the best two discovered vertices, including the start. Let
+the start be closest in both experiments and the two neighbors
+exchange their distances. If the second-best neighbor is
+expanded it can change the path. To see the difference even
+on a common path, take a start $s$ with a sole neighbor $u$
+and no further arcs, at capacity two. Both $s,u$ are expanded
+in that order regardless of which is closer. The ordered
+return changes when the query crosses their bisector.
+
+Fix the graph, the starting vertex, the order of each outgoing
+list, a tie priority and a capacity $b$. Mark each vertex seen
+at first discovery, including a rejected discovery. Keep the
+best $b$ discovered vertices, or all if fewer. Insert each newly
+accepted vertex into the candidate queue. Pop the best candidate,
+stopping if the result list is full and the candidate is worse
+than its last member. Stale entries do not expand. Use no other
+stopping rule.
+
+For an affine query $q(x)=q_0+Ux$ every comparison between $p$
+and $p'$ has the sign of
+\[
+          \|p\|^2-\|p'\|^2-2q(x)\cdot(p-p').
+\]
+The quadratic term in $q$ cancels. On each relatively open
+face of the arrangement of all comparison hyperplanes the
+entire execution is fixed. The lower-dimensional faces must
+be kept since ties there can follow a priority order different
+from either neighboring order.
+
+For fixed maximum outdegree $\Delta$ and capacity $b$ the
+expansion word, ordered return and counts of evaluations,
+admissions, evictions and queue removals can be represented
+jointly on an affine line in $O_{b,\Delta}(N^2\log^4(2+N))$
+work. For a rational affine parameterization of full column
+rank over a bounded full-dimensional rational box of fixed
+dimension $d\ge2$, the corresponding bound after constructing
+comparison coefficients is
+$O_{d,b,\Delta}(N^{2d}\log(2+N))$ rational arithmetic or word
+operations. Here $N$ is the number of sites.
+
+The gain over a new simulation on every face comes from the
+prefix property. Compare sites reached from a common ancestor
+by paths of total length at most $b+1$. If these local comparisons
+agree, the expansion words are prefixes of one common word.
+The longest word encountered can grow during the traversal.
+The rank and discovery records then specify the length actually
+used, the final list and the work on that prefix. Storing a
+reference to the word and a length is essential to the stated
+output bound.
+
+\evidence{beamsearch}{These are exact descriptions on comparison
+regions. An average search time also needs a query distribution.}

@@ -1,0 +1,91 @@
+\newsection{window}{When a bounded choice costs only a constant}{Small copies must bring their witness balls with them.}
+Fix $0<a<b<1$ and $I_N=[N^a,N^b]\cap\Z$. Take unrestricted
+distinct sites in $\R^3$ and ordinary open balls with free
+centers and radii. All three assertions below concern
+\emph{every sufficiently large} size. The positive constants
+are allowed to differ.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For some $K$ and $\eta>0$, at most $K$ samples of size
+$N$ suffice to attain at least $\eta H(N,r)$ on each $r\in I_N$,
+choosing from the list after seeing $r$.
+\item For some $c>0$, one sample of size $N$ satisfies
+$\tau_r(P)\ge cH(N,r)$ for all $r\in I_N$.
+\item There is a single bounded sequence of distinct rational
+points whose first $N$ terms satisfy the inequality in (ii)
+for some fixed positive fraction throughout $I_N$.
+\end{enumerate}
+\vtheorem{Equivalence on a polynomial window.}
+Assertions (i), (ii) and (iii) are equivalent.
+
+\begin{proof}
+The last assertion implies the second, which implies the first.
+For the other implications recall the pointwise order
+\[
+ H(N,r)\asymp\min\{N,(N/r)(1+\ln(N/r))\}.
+\]
+On $I_N$ this is comparable to $N\ln N/r$, with constants
+depending on the endpoints of the window.
+
+\lead{Isolating a finite collection}
+For each nonempty trace on $P_i$ choose an open ball giving
+that trace, shrinking slightly to avoid boundary ties.
+Enclose the finite list of witnesses together with the sites
+in a large ball. By similarities put the entire collections
+inside disjoint open cells. Each designated witness now misses
+all other copies, so their union $P$ satisfies simultaneously
+for all $r$
+\[
+               \tau_r(P)\ \ge\
+                    \sum_{i:\,|P_i|\ge r}\tau_r(P_i).
+\]
+Any additional sites in separate cells preserve this inequality.
+We may perturb the sites to rational points inside the cells
+by strictness. Every old witness still works.
+
+\lead{The top end of the window}
+Assume (i). For a requested size $N$, take $n=\floor{N/(K+1)}$
+and use the $K$ samples at size $n$, filling unused places with
+copies if necessary. Take one more $n$-site sample maximizing
+the cost at $v=\ceil{N^b}$. For large $N$ we have $v\le n$.
+Use disjoint cells and pad to $N$.
+
+If $r\in I_N$ and $r\le n^b$, then $r\ge n^a$ and the first
+$K$ copies give at least $\eta H(n,r)\gg_{K,a,b,\eta}H(N,r)$.
+If $r>n^b$, the last copy gives at least $H(n,v)$ by
+monotonicity. Now $n/N$ and $r/v$ are bounded below by positive
+constants, so this too is $\gg_{K,b} H(N,r)$. The extra copy
+is what makes the assertion valid right up to the endpoint.
+This proves (ii).
+
+\lead{Prefixes that stop halfway through a stage}
+Assume (ii). At stage $j$ take $n_j=2^j$ and two complete
+samples of that size. The first works on $I_{n_j}$, and the
+second maximizes at $v_j=\ceil{(8n_j)^b}$. Start with $j$ large
+enough that $v_j\le n_j$ and all the assumptions hold.
+Choose pairwise disjoint open cells inside a bounded region,
+one for each copy at each stage. For instance place two small
+balls in each successive slab
+$2^{-j-1}<x_1<2^{-j}$ inside the unit cube. Place the sites
+and witnesses as above with rational sites. Output both
+samples of a stage before starting the next.
+
+If $j$ is the last completed stage of a prefix of length $N$,
+then $n_j\le N<8n_j$ by summing the geometric series through
+stage $j+1$. Part of the next stage may already be present,
+but no point of it belongs to an old designated ball.
+For $N^a\le r\le n_j^b$ use the first sample of stage $j$.
+For $n_j^b<r\le N^b$ use its second. The preceding two
+comparisons apply with $N/n_j<8$. Thus (iii) holds even for
+prefixes ending within a copy.
+\end{proof}
+
+This proof transfers an existence assertion. It has not supplied
+the first bounded library. A small fixed fraction might also be
+far from a fraction prescribed close to one. The proof relies on
+space for the copies and on the ability to scale balls. A fixed
+compact surface, a fixed sampling law or a specified bit bound
+would have to be checked separately.
+
+\evidence{window}{The equivalence on this window leaves the
+unrestricted three-dimensional existence problem open.}

@@ -1,0 +1,117 @@
+\newsection{sevenmean}{Seven equations with only an average error bound}{The cost of a layer must grow more slowly than its error.}
+Let $x_i$ be $N$ labels on $S^3$. Use the fixed coefficient
+inner product on the fourteen-dimensional space of quadratic
+restrictions from Section~\ref{sec:uniform-pencils}. Let
+$F_1,\ldots,F_7$ be orthonormal in this space. They may vary
+with the sample. Set $\delta_i=\max_j|F_j(x_i)|$. The tests
+are affine scores $a\cdot x+d$ with $\|a\|\le1$, separated
+from zero by $\gamma$ on every label, $0<\gamma\le1$.
+
+\vtheorem{First mean at the seven-equation endpoint.}
+If $N^{-1}\sum_i\delta_i\le C\gamma^{3/2}$, the strong cost at
+every absolute threshold $1\le k\le N$ is
+\[
+                 O_C\bigl(R[1+\alpha(\max(2,R))]\bigr),
+                    \qquad R=N/k .
+\]
+There is no condition tying $N$ to $\gamma$. This fills the
+first-mean endpoint in the middle column of the seven-equation
+row of Theorem~\ref{thm:residual-staircase}.
+
+\begin{proof}
+Write $h=\sqrt\gamma$. The geometric step, detailed in the proof
+record, is the following uniform estimate on a group of $n$ labels.
+For $E\ge1$,
+\[
+ \delta_i\le Eh^3\ \text{throughout the group}\quad\Longrightarrow\quad
+ \tau_k\ll E^{7/8}\frac nk
+                      [1+\alpha(\max(2,n/k))].
+\]
+Here is how the exponent is obtained. Use two precisions,
+\[
+ H=E^{1/8}h,\qquad \Gamma=H^2,\qquad
+ K=E^{5/8},\qquad \rho=K\Gamma=E^{7/8}\gamma .
+\]
+The identity $Eh^3=KH^3=\rho H$ permits the geometric cover
+for the seven equations at the auxiliary scale $\Gamma$.
+Stop that argument \emph{before} assigning intervals for
+the offsets. A test known to have margin $\gamma$ need not
+have margin $\Gamma$. Pay for actual offsets in widths of
+order $\gamma$.
+
+The bounded cover gives ordinary slabs, variable slabs and
+the terminal stereographic charts. The slab arguments at the
+original margin cost a factor $O(\rho/\gamma)=O(E^{7/8})$.
+If $\rho$ is bounded below, one slab already covers the
+sphere. In the remaining charts three scalar quantities have
+to be resolved at precision proportional to $\gamma$ in an
+interval of length $O(H^2)$. This gives
+$O((H^2/\gamma)^3)=O(E^{3/4})$ groups.
+\ifproofdetails
+\heading{The three scalar cuts}
+In the chart use key $t$, transverse coordinates $Y$ and
+$L=t^2+\|Y\|^2$. A numerator $a+bt+cL+v\cdot Y$ has bounded
+coefficients and a margin comparable to $\gamma$ for a nontrivial
+test. First bin $\|Y\|^2$ at width $\eta\gamma$ with a fixed small
+$\eta$. With representative $r$ the score becomes
+$(a+cr)+bt+ct^2+v\cdot Y$. The change is too small to affect its
+sign. This changes the evaluation of a test on a group, leaving
+the physical labels in place.
+
+Second write $F=A_2(t)+dt^3+P(t)\cdot Y+G(t)$ in the terminal
+model. Split into a bounded number of intervals of fixed dominant
+component $p$ of the affine vector $P$, with
+$|p|\ge\|P\|/\sqrt2$. At a zero of $P$ use the single-key diameter
+bound. Else clip $F_i/p(t_i)$ to $[-C_2H^2,C_2H^2]$ and call the
+result $b_i$. The error after multiplying back is exactly
+\[
+ |F_i-b_i p(t_i)|=\max(0,|F_i|-C_2H^2|p(t_i)|)\le C_0Eh^3
+\]
+by the chart estimate. This avoids claiming a uniform lower
+bound on $|p|$. Binning $b_i$ at width $\eta\gamma$ adds at
+most $\eta\gamma\|P(t_i)\|$ to the residual.
+
+Third bin $G'$ at width $\eta\gamma$. Separate every connected
+interval in the preimage of a bin. The bounded semialgebraic
+format gives uniformly boundedly many components per bin.
+A bound on the derivative at the labels alone would say nothing
+about the intervening arc. For representatives $b_*,g_*$ put
+\[
+     \widetilde G=G-g_*t,\qquad
+     \widetilde A_2=A_2-b_*p+g_*t.
+\]
+Then $|\widetilde G'|\le\eta\gamma$ on the entire interval and
+the third derivative bound is unchanged. In a chart with $G=0$
+this last split is unnecessary.
+\fi
+
+For the ordered counting argument use tiles of key length a
+sufficiently large constant times $Eh$ and separate the two
+parities. Within a tile the true diameter is $O(Eh)$, so the
+paired projection bound costs $O(1+\ln E)$ times the local
+linear price. Between tiles the corrected coefficients and
+the original sign margin give the seven-equation ordered
+bound. Assign overlaps once and give each final group of size
+$n_j$ the threshold $kn_j/n$. The inverse fraction remains
+$n/k$ for every group. Thus the total additional factor is
+$O(E^{3/4}(1+\ln E))=O(E^{7/8})$, as claimed.
+
+\heading{Paying for all the errors}
+Group the values $\max(1,\delta_i/h^3)$ by upper dyadic endpoint
+$E_j=2^j$, including the layer at one. Let $p_j$ be the respective
+fractions. Then $\sum p_j E_j\le 2(C+1)$. For nonempty layers
+put $B_j=E_j^{7/8}$, $S=\sum\sqrt{p_j B_j}$ and
+$k_j=k\sqrt{p_j B_j}/S$. As in the opening calculation,
+\[
+ S^2\le \Bigl(\sum p_j E_j\Bigr)\Bigl(\sum E_j^{-1/8}\Bigr)=O_C(1).
+\]
+The local inverse fractions are $R S\sqrt{p_j/B_j}=O_C(R)$
+and the sum of their products with $B_j$ is $RS^2$.
+Skip a layer whose threshold exceeds its size. A trace of size
+at least $k$ must reach its assigned threshold in some layer.
+Taking the union proves the assertion.
+\end{proof}
+
+\evidence{sevenmean}{The estimate uses the geometry particular
+to seven equations. For ten equations the general linear bound
+under mean error $O(\gamma)$ is still open.}

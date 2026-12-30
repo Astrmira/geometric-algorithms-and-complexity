@@ -1,0 +1,126 @@
+\newsection{prices}{Removing ties without spending extra vertices}{An old edge that was compulsory may cease to be compulsory. Its contribution to a lower bound can nevertheless survive.}
+Take the unexpanded drawing $P$ in
+Theorem~\ref{thm:2d-undirected-np} with scale $60\,000$,
+reserve positions $20\,000,40\,000$ and exterior margin
+$20\,000$. Write $G$ for the simple connected planar cubic
+graph used there and $n=|V(G)|$. Here $n$ counts drawing
+vertices, not geometric sites.
+
+\vtheorem{Simultaneous price preservation (computer-assisted).}
+Arbitrarily near $P$ there is a set $P'$ on exactly the same
+labels, with all unordered pair distances distinct, satisfying
+\[
+        \OPT_{\rm undir}(P')=B_0-\alpha(G),\qquad
+        \LP_{\rm undir}(P')=B_0-\frac n2 .
+\]
+One may also avoid collinear triples and concyclic quadruples.
+Edges have unit price and may cross. The claim is for these
+drawing templates. It does not assert that a perturbation has
+this effect on arbitrary data.
+
+\begin{proof}
+Every old strict improvement stays valid under small enough
+motions. Thus both old solutions are still feasible. The
+direction requiring work is the lower bound, separately for
+the two prices.
+
+\heading{What the geometric certificate has to provide}
+Recall $B_0=M+23n+\sum_e(k_e+1)$, with $M$ the number of
+old mandatory edges and $2k_e+1$ the formal length of wire
+$e$. The local comparison tables provide the following fact
+on one fixed perturbed drawing.
+
+Give each wire a bit $w_e$ choosing its alternating marking.
+At a vertex $v$ designate one of its three ports, writing
+$h_{ve}=1$ there and zero at the other two. If any incident
+$w_e=1$, designate a port with that mark. If all vanish,
+designate port zero in the given local order. For every such
+choice there are nonnegative weights on actual demands with
+total
+\[
+             \Omega(w,h)=M+23n+\sum_e(k_e+w_e).
+\]
+The load on a column is the sum of the weights of rows it
+serves. All nonport columns have load at most one. A vertex
+port has load at most $h_{ve}+w_e$. Both endpoints of that
+actual edge contribute to the check. The coordinates are
+independent of $w,h$.
+
+To see why the total has this form, each even intermediate
+block of length $2c$ contributes exactly $c$ in either
+alternation. Each whole odd wire contributes $k_e+w_e$.
+The vertex contribution is 23 above its allocated share
+of the old mandatory cost. Those shares sum to $M$. They
+are row weights. No step assumes the corresponding old
+edges are still compulsory.
+
+The finite part checks 38 local cases, including the thirteen
+possible states of a three-port vertex for each primary
+axis. The thirteen are the twelve choices of a distinguished
+one in a nonzero three-bit vector, plus one choice in the
+zero state. The transition check uses both axes and both
+shear signs. At the original scale, only the 61 periods
+with bases $2000,2100,\ldots,8000$ can straddle the change
+of interpolation. Exterior sources have maximum coordinate
+norm at most $1300$ in the local frame, and relevant targets
+and competitors are at most $224$ and $448$ farther out.
+The last bound gives $1748<2000$. Thus the local comparison
+checks do cover the boundary columns. The proof record gives
+the coordinate field and the transition tables.
+
+\heading{An integral cover determines its own lower certificate}
+Let $x_l$ indicate the edges of any feasible graph and put
+$d_{ve}=x_l$ for the actual vertex port $l=(v,e)$.
+Sum the weighted covering inequalities and correct the port
+loads to obtain
+\[
+        \sum_l x_l\ge\Omega(w,h)+
+              \sum_{v,e\ni v}(1-h_{ve}-w_e)d_{ve}.
+\]
+For a wire with endpoint bits $a,b$, choose $w_e=1$ when
+$a+b\le1$ and zero otherwise. Then
+\[
+              w_e+(1-w_e)(a+b)=1+(a+b-1)_+ .
+\]
+If any port at a vertex is unselected, its wire has mark one,
+so it can be designated. The designated bit therefore equals
+the smallest port bit in every case. Let $U$ be the vertices
+whose three ports were all purchased. We get
+\[
+ \sum_l x_l\ge B_0-|U|+\sum_e(a_e+b_e-1)_+
+        \ge B_0-|U|+|E(G[U])|\ge B_0-\alpha(G).
+\]
+For the last step delete one endpoint per internal edge of
+$G[U]$. An independent set of size at least $|U|-|E(G[U])|$
+remains. The weights could depend on the solution we were
+testing because all tables already lived on the same drawing.
+
+\heading{A fractional cover needs one averaged certificate}
+Choose wire marks independently, with probability $2/3$ for
+one. At a vertex choose uniformly among the marked ports,
+or choose port zero if none is marked. The latter convention
+creates a small bias. Relative to a uniform choice at zero
+it gives port zero an excess $2/81$ and each other port a
+deficit $1/81$, since the all-zero state has probability $1/27$.
+In state $(1,1,0)$ shift conditional probability $1/12$ from
+port zero to port one. In state $(1,0,1)$ shift the same
+amount to port two. Each state has probability $4/27$, so
+each transfer corrects exactly $1/81$.
+
+Now $\mathbb E h_{ve}=1/3$ and $\mathbb E w_e=2/3$. Every
+column, including every port, has expected load at most one.
+The averaged row weights are a fractional dual certificate of
+value
+\[
+            M+23n+\sum_e(k_e+2/3)
+                   =B_0-|E(G)|/3=B_0-n/2 .
+\]
+The last equality uses cubicity. This proves both prices.
+Finally the strict ordering of all pair distances persists
+in an open neighborhood. Avoiding the finitely many algebraic
+degeneracies there keeps the same two constraint matrices.
+\end{proof}
+
+\evidence{prices}{The check uses the original number of labels.
+The separate construction $P^*$ in Theorem~\ref{thm:2d-undirected-np}
+has its own cost and size.}

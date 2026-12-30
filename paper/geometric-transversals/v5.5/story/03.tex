@@ -1,0 +1,94 @@
+\scene{03}{Pay for the few misses}
+A lottery sells tickets for a hundred different prizes. A ticket
+can win many prizes. For each prize at least one ticket in ten wins.
+How many tickets must we buy to be sure of owning a winner for
+every prize, if we know the whole list of winning tickets?
+
+Buy 24 independently and uniformly, with replacement. A specified
+prize is missed with probability at most $.9^{24}<.08$. The
+expected number of missed prizes is less than eight. Some purchase
+therefore misses at most seven. Buy one known winner for each of
+these prizes. We have used at most 31 tickets. Duplicate tickets
+can be thrown away. We never needed independence \emph{between}
+prizes.
+
+This also explains where a unit disappears from the coefficient
+of a logarithm. Suppose a finite probability space has at most
+$R^h$ heavy traces, each of mass at least $1/R$, with $h\ge1$.
+After $b$ independent draws the expected total number of purchases,
+including repairs, is at most
+\[
+                       b+R^h e^{-b/R}.
+\]
+Making misses scarce enough to expect fewer than one would cost
+about $hR\ln R$ draws. To spend only $R$ on repairs, take
+$b=\ceil{(h-1)R\ln R}$. The saving is a whole $R\ln R$. For $h=1$
+we can simply choose one point per trace. For $h=2$ the coefficient
+left in front of $R\ln R$ is one.
+
+\heading{Why count small traces?}
+The number of points in our original sample is unbounded, even
+at a fixed $R$. Counting all its traces could make the preceding
+calculation useless. Here are the two reductions that get us out
+of trouble.
+
+First draw a temporary sample whose size depends on $R$ and
+dimension alone. We want every heavy range to occupy almost a
+$1/R$ fraction of the temporary sample. When several original ranges
+give the same trace on this sample, one point of that trace
+repairs all of them. This works only if the trace is nonempty.
+The first draw guarantees just that.
+
+Second sort these new traces by size. If the smallest relevant
+size is $k$, traces of sizes between $2k$ and $3k$ are at least
+twice as costly to miss in the exponent as traces at size $k$.
+We can afford many more of them. We need the best count close
+to the bottom of the list. A \emph{shallow trace} is simply a
+trace with few labels.
+
+For instance, among $m$ ordered points on a line there are
+$m(m+1)/2$ nonempty interval traces. For size at most $k\le m$
+the exact count is
+\[
+             m+(m-1)+\cdots+(m-k+1)=km-\binom{k}{2}.
+\]
+At fixed $k$ we have saved an entire power of $m$. In dimension
+$d$ the corresponding halfspace calculation will give powers
+$h$ of $m$ and $d-h$ of $k$, where $h=\floor{d/2}$. On the
+temporary sample, $m$ is of order $R$ times powers of $\ln R$
+and the minimum relevant $k$ is only polylogarithmic. This
+brings back the lottery calculation with exponent $h$.
+
+\heading{A ball is a halfspace query in disguise}
+For $p,c\in\R^3$ expand the square to write
+\[
+ \|p-c\|^2<\rho^2\quad\Longleftrightarrow\quad
+ \|p\|^2-2c\cdot p<\rho^2-\|c\|^2 .
+\]
+Give $p$ a fourth coordinate $\|p\|^2$. The right side is a
+halfspace test on the lifted sites. For an axis-parallel ellipse
+the four coordinates are $x,y,x^2,y^2$. In either case $h=2$.
+An upper bound for \emph{all} halfspaces applies to these special
+ones. A lower bound would have to produce halfspaces of the right
+kind on sites of the right form. That was the work of the first
+two chapters. Recovering the exact coefficient in the lower
+bound will occupy Chapter~\ref{ch:profile}.
+
+\heading{When a repair spoils the answer}
+On ten sites take two disjoint groups of five. A sample of one
+site from each reproduces their two frequencies exactly. Insert
+another site from the first group. The estimates become $2/3$
+and $1/3$. Both groups are still hit, but both estimates have
+acquired an error of $1/6$. A method for estimating frequencies
+has to control what each repair does to the denominator.
+Section~\ref{sec:relative} asks how far shallow counting can take
+us under this stronger requirement.
+
+\door{For the coefficient go directly to Sections~\ref{S13} and~\ref{S14}.
+What extra information could the geometry of an ellipse supply
+beyond the four-coordinate lift?}{ch:cubic}{Listening for changes of the lowest curve}
+\deepstart{03}{Restricted configurations and the general upper bound}
+The first three sections keep track of the coordinates and of
+the integer threshold. In the last two counting steps we can
+forget those coordinates and use only halfspaces. The distinction
+will matter again when precision becomes a constraint.

@@ -1,0 +1,160 @@
+\lead{Ordinary exclusions and the boundary case}
+The relative shape is measured by
+\[
+ \Phi=\frac{(C+D_H-2UW)^2}{(C-U^2)(D_H-W^2)}=(g+1/g)^2 ,
+\]
+the squared trace divided by the determinant of $L^{-1}H$.
+This is increasing in $g>1$. If $V_L^2=C-U^2$ and
+$Y^2=D_H-W^2$, with positive roots, the inequality
+$\Phi\le(G_++G_+^{-1})^2$ puts $(W,Y)$ in the disk with center
+$(U,\gamma V_L)$ and radius $\rho V_L$, where
+$\gamma=(G_++G_+^{-1})/2$ and $\rho=(G_+-G_+^{-1})/2$.
+The energy comparison in $H$ can give another disk. For example
+$q_{6,H}/q_{0,H}\ge b_0>1$ puts the same point in the disk with
+center $(-(x+b_0p)/(b_0-1),0)$ and radius
+$\sqrt{b_0}(x+p)/(b_0-1)$. This follows by completing the square.
+
+To see the gain from using the disks together, let $a_1,a_2$
+and $r_1,r_2$ be their centers and radii. For $0\le\lambda\le1$
+any point in the intersection lies in the disk with center
+$\lambda a_1+(1-\lambda)a_2$ and squared radius
+\[
+ \lambda r_1^2+(1-\lambda)r_2^2-
+                   \lambda(1-\lambda)\|a_1-a_2\|^2 .
+\]
+Expand the squares. A negative upper bound for this expression
+excludes a box at once. Such bounds are effective away from
+collisions. A subdivision that merely kept looking for strict
+separation at a point of equality could continue forever.
+
+\lead{Comparison on the boxes that reach equality}
+Fix $C,U,x$ and keep the three nonnegative parameters
+\[
+               1-D_H,\qquad E-F_6q_{6,L},\qquad A.
+\]
+Write $V=F_6q_{6,L}$ and $A_b=1+A$. On a boundary box the
+certificate first verifies $x>2U$. There
+\[
+ T(z,J)=\frac{V+JP(z)}{z-x}\ \ge\
+ T_0=\frac{V+P(C)}{C-x},\qquad J=1+L_c .
+\]
+Indeed $T$ increases with $J$ and its derivative in $z$ has
+numerator $-[V+J(x-2U+2C/z-Cx/z^2)]<0$. The last inequality
+for $Bq_{0,L}$ now gives
+\[
+ A_b(p+2U+C/p)-V\ \ge\ (p+x)T(z,J)>(p+x)T_0 .
+\]
+With $A_b<T_0$ the polynomial
+\[
+         (A_b-T_0)s^2+(2UA_b-V-xT_0)s+A_b C
+\]
+has a unique positive root $p_0$, and $p<p_0$. When
+$p_0^2<D_H$, $s+D_H/s$ decreases up to $p_0$. The inequality
+in $H$ then gives $W<W_0$, where
+\[
+ W_0=\frac{F_6(x^2+D_H)-A_b(p_0+D_H/p_0)}{2(F_6x+A_b)} .
+\]
+The sign test $2UD_H-W_0(C+D_H)>0$ and positive definiteness
+at $W_0$ make $\Phi$ strictly decrease as $W$ moves up to $W_0$.
+We have reduced to $z=C$ and zero opening $L_c$ without requiring
+a realization of the intermediate values.
+
+\ifproofdetails
+\lead{The three remaining derivatives}
+For the reduced form evaluate the following at $p_0,W_0$.
+\[
+\begin{aligned}
+ S_W&=2UD_H-W_0(C+D_H),\\
+ S_A&=C-D_H+(CW_0-D_H U)/p_0+(U-W_0)p_0,\\
+ W_D&=(F_6-A_b/p_0)/(2(F_6x+A_b)),\\
+ S_D&=C-D_H+2W_0^2-2UW_0+2W_D S_W .
+\end{aligned}
+\]
+The interval tests require $S_W,S_A,S_D>0$, $p_0^2<\min(C,D_H)$,
+positive determinants and the positive root branch. Differentiating
+the root equation after division by $p_0$ introduces the positive
+denominator $A_b(C/p_0^2-1)+T_0$. The identity
+\[
+ (C/p_0^2-1)q_{0,H}-(D_H/p_0^2-1)q_{0,L}=2S_A
+\]
+uses $p=p_0,W=W_0$. It gives $dW_0/dA<0$ at fixed $F_6,D_H$.
+For the derivative with respect to $F_6$, use also the reduced
+equalities, which give
+$q_{6,H}\ge(1+(p_0+x)/(C-x))q_{6,L}q_{0,H}/q_{0,L}$.
+The same identity gives $dW_0/dF_6>0$. Finally the derivative
+of $\ln\Phi$ in $D_H$ along $W_0$ has sign $-S_D$.
+The symbolic checks expand these differentiations before any
+interval substitutions.
+\fi
+
+On the certified boxes the reduced objective increases in each
+of the three retained parameters. Decrease them to zero along
+a straight segment. The subdivision covers the entire closed
+parameter box down to zero. Each smaller box either certifies
+the root and derivative tests or excludes an objective at most
+$(G_++G_+^{-1})^2$. For the latter one may use, among other bounds,
+\[
+              \Phi\ge 4+\frac{(C-D_H)^2}{D_H(C-U^2)} .
+\]
+This follows by minimizing over $W$. Cases with $V\le0$ or
+$D_H\le0$ cannot be entered since both quantities increase
+during the motion. Continuity on the closed boxes prevents
+the decreasing objective from entering a strictly excluded
+region. The initial value of $A$ was positive. The comparison
+with the all-zero end is strict.
+
+\lead{Recognizing the endpoint}
+At zero opening the equations become
+\[
+ z=C,\quad D_H=1,\quad p=\frac{C-x}{Cx-2C+1},\quad
+ F_6=\frac{E}{x^2-2Ux+C},\quad
+ W=\frac{F_6(x^2+1)-p-1/p}{2(1+F_6x)} .
+\]
+In Euclidean coordinates for $L$ the pairs at $(0,1)$ and
+$(1,0)$ have collapsed. The boundary substitution sends this
+state to the family of the preceding proof.
+\ifproofdetails
+Specifically, with $y_c=\sqrt{1-U^2/C}$, $s_c=\sqrt C$ and
+$L_0=(1-2U+C)/y_c$ put
+\[
+ r_s=\frac{1-C}{s_c L_0},\quad t_s=\frac{U-C}{s_c y_c},\quad
+ q_s=\frac{U(1+F_6x)-C(1+F_6)}{s_c y_c(1+F_6x)}.
+\]
+Then $w_s=r_s t_s-1$, $k_s=r_s^2+w_s^2$,
+$A_s=r_s(q_s+t_s)-1$, $M_s=A_s+k_s$, $Z_s=1+k_s+2w_s$.
+The tests include $r_s<0$, $0<k_s<M_s<1$, $k_s-w_s^2>0$,
+$Z_s>M_s$ and positive definiteness. In the divided tangent
+determinant the coefficient of $\kappa$ is
+\[
+ -\frac{(q_s-t_s)(M_s/r_s)(M_s-1)}
+        {(q_s^2+1)^2A_s}.
+\]
+It cannot vanish since $q_s-t_s=(M_s-Z_s)/r_s>0$.
+Substitution gives the unique value
+$[M_s^2-A_s(Z_s-M_s)]/[A_s M_s(1-M_s)]$.
+\fi
+Admissibility is checked on the full interval of free coordinates
+before a comparison is accepted. The resulting objective must
+be at least $(g_\circ+g_\circ^{-1})^2$ by the earlier minimum.
+Yet the comparison has made it strictly smaller than the objective
+of a configuration assumed to have $g\le g_\circ$. This is the
+contradiction.
+
+\lead{Extent of the finite check}
+The rational intervals for $C$ have endpoints
+$(1217599716784+547249312484\,i)/10^{12}$ for $0\le i\le8$.
+They cover the required interval. Each starts with the full
+remaining coordinate ranges. With directed integer bounds at
+scale $10^{12}$ the numbers of outer leaves, and among them
+the leaves requiring the analytic comparison, are
+\[
+\begin{array}{c|rrrrrrrr}
+ i&0&1&2&3&4&5&6&7\\\hline
+ \text{all}&1&1&8&52&933&34\,618&466\,362&236\,980\\
+ \text{comparison}&0&0&0&0&0&0&237\,703&100\,834
+\end{array}
+\]
+An inconclusive test forces further subdivision. An invalid
+arithmetic operation cannot certify exclusion. The eight trees
+have $738\,955$ leaves in total. This accounts for the domain
+on which the preceding implications must hold.

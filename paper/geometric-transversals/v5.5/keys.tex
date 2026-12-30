@@ -1,0 +1,183 @@
+\editiontitle{Examples and notation}{ch:keys}
+The entries below link to the place where a question first
+becomes possible to work out by hand. To read an argument in
+its technical form, follow the corresponding link in the second
+list. Page numbers refer to the present volume.
+
+\section*{Where to start with a pencil}
+\keyentry{Three disks.}{What changes when a mark can leave the sample?}{ch:intro}
+\keyentry{Five rectangles.}{Which cells still need a layer of paper?}{scene:01}
+\keyentry{A moving chord.}{What can go wrong when radii converge?}{scene:02}
+\keyentry{A hundred prizes.}{When is it cheaper to repair a random choice?}{scene:03}
+\keyentry{Two graphs.}{How does a sequence of four letters arise?}{scene:04}
+\keyentry{A diamond.}{Why can two stretches recover a missing pair?}{scene:05}
+\keyentry{A square.}{How many deletions can its center survive?}{scene:06}
+\keyentry{A tetrahedron.}{How do the unmarked pins certify success?}{scene:07}
+\keyentry{A corner.}{How many squares can be circled on a board?}{scene:08}
+\keyentry{Two drawings of four pins.}{Why can the worst picture change with the threshold?}{scene:09}
+\keyentry{Eight cards.}{What is special about an odd step?}{scene:10}
+\keyentry{A ruler.}{Can a change of units reduce the spread?}{scene:11}
+\keyentry{A table of prices.}{Who chooses the row first?}{scene:12}
+\keyentry{Twenty-three pins.}{Can we keep yesterday's marks?}{v:nested}
+\keyentry{A cube.}{How many corners meet all six faces?}{scene:13}
+\keyentry{Three words.}{How does a line become a supporting face?}{scene:14}
+\keyentry{One step.}{When is the perpendicular bisector a tie?}{scene:15}
+\keyentry{Four sites on a line.}{How often can one edge help?}{scene:16}
+\keyentry{Two rejected neighbors.}{How can failure certify a lower bound?}{scene:17}
+\keyentry{Four switches.}{What can a fractional solution promise?}{scene:18}
+\keyentry{A stretched square.}{Which edges are still compulsory?}{scene:19}
+\keyentry{Three boards.}{Why can three exact covers lose a vote?}{scene:A}
+
+\section*{Symbols whose meaning matters}
+\keyentry{$N,r,R$.}{There are $N$ labels. An absolute threshold
+$r$ gives $R=N/r$. A relative threshold $1/R$ requires
+$\lceil N/R\rceil$ labels. In a cutting, $r$ is instead a
+subdivision parameter and the allowed conflict count is $n/r$.}{thm:exact-cutting}
+\keyentry{$\tau_r(P)$ and $H(N,r)$.}{For a given sample $P$,
+$\tau_r$ is the fewest marks needed at threshold $r$.
+For three-dimensional balls, $H$ takes the worst sample
+at that threshold.}{ch:eleven}
+\keyentry{$F(1/R)$ and $f_d(R)$.}{The upper-case letter refers to
+strong nets for a specified family. The lower-case letter is for
+weak nets against all convex sets in dimension $d$.}{ch:resolutions}
+\keyentry{A trace.}{The labels selected by one range. An exact
+pair or triple has no other selected labels. A list of requested
+traces may allow additional traces.}{v:roster}
+\keyentry{Omissions.}{A set can be left unmarked precisely
+when it contains no heavy trace. Its largest size equals
+$N-\tau_r(P)$.}{thm:omissions}
+\keyentry{Dual selection.}{Buy ranges to cover all sufficiently
+deep points. A mark in the primal problem is a point.}{ch:bucket}
+\keyentry{$\alpha$.}{In bounds for words and ellipses this
+denotes an inverse Ackermann function. With a graph argument,
+$\alpha(G)$ is its independence number. With a polytope
+argument, check which faces are to be avoided.}{ch:cubic}
+\keyentry{$g,g_\circ,g_8^*$.}{For two shapes $g>1$ is the larger
+ratio of semiaxes divided by the smaller ratio. The two other
+symbols are thresholds for complete exact-pair graphs.}{v:eight}
+\keyentry{An aspect and a size.}{When $a,b$ are the semiaxes,
+$s=\tfrac12\ln(a/b)$ fixes the ratio. The value $g(s)$ fixes
+the product $ab=e^{2g(s)}$. Here $g$ is a function.}{sec:ellipse-scale}
+\keyentry{A margin.}{A lower bound on the absolute value of a
+score keeps a sign stable. For a distance test check whether
+the bound is on the distance or its square. For a linear test
+check how its coefficients were normalized.}{scene:11}
+\keyentry{One drawing or a choice.}{For $U_I$, add
+the best costs at the thresholds in $I$ and divide by $N$. For $V_I$ use one drawing throughout the sum.
+$K_\eta(I)$ is the shortest list of drawings that lets us
+reach at least fraction $\eta$ of each best cost by choosing
+from the list after seeing the threshold.}{scene:12}
+\keyentry{Depth.}{The minimum number or mass that any allowed
+halfspace containing the specified point or pair must contain.
+The allowed directions matter.}{v:downward}
+\keyentry{$K,W$.}{At one source these are the integer and
+fractional costs of a cover of the destinations. For unit prices
+the first counts neighbors.}{ch:depth}
+\keyentry{$U,C,W_0,D$.}{For Euclidean edge lengths, the unrestricted
+optimum, the plane optimum, the forced cost and the optimum
+using only global Delaunay edges.}{v:lengths}
+\keyentry{$\ln,\log_2,\asymp,\sim$.}{The first two specify bases.
+The symbol $\asymp$ permits positive constant factors.
+The symbol $\sim$ requires the ratio to tend to one.}{thm:profile}
+
+\heading{How close are two estimates?}
+For positive functions, $A\ll B$ and $A=O(B)$ both allow
+a constant multiplier on $B$. A subscript tells us what the
+multiplier may depend on. Writing $A=o(B)$ says that $A/B$
+tends to zero. For example, $\lfloor R\rfloor\sim R$, while
+$2R\asymp R$ with ratio two. These comparisons answer different
+questions about how much of the cost we know.
+
+One more distinction is worth keeping in mind for the
+\hyperref[thm:weak-plane]{planar bounds}. For any fixed $j>0$,
+\[
+  \frac{\ln(R(\ln R)^j)}{\ln R}
+           =1+j\,\frac{\ln\ln R}{\ln R}\ \longrightarrow\ 1.
+\]
+Multiplication by four powers of $\ln R$ can make a cost much
+larger without changing its limiting power of $R$. A fixed
+increase in that power would eventually outweigh all four
+logarithms.
+
+\section*{Six short questions}
+Each question changes one rule from a worked example.
+The answers follow together.
+
+\problemnote{1. Boundary contact.}
+Take the three pins on the title page. At which common
+radii does a single point suffice for the three open disks
+while a strong net still needs three pins? What happens
+for closed disks?
+
+\problemnote{2. A ray with a prescribed entry.}
+From a point outside a ball one ray enters at $2$ and leaves
+at $8$. Can a different ray from the same point enter at
+$5$? What would an entry exactly at $4$ mean?
+
+\problemnote{3. One fewer threshold.}
+On the moment curve with $23$ sites keep the three marks
+at $6,12,18$. At threshold $10$ can one more mark suffice?
+How many marks would be optimal with a free choice?
+
+\problemnote{4. A different step.}
+Starting at $1$ modulo $16$, which cards can be visited by
+steps of $6$? How many times is each of them visited during
+the first $16$ deals?
+
+\problemnote{5. Four switches at a time.}
+Five switches now have a request for each group of four.
+Each request asks that at least one member be on.
+Determine the integer and fractional optima at unit cost.
+
+\problemnote{6. Reversing the step.}
+Start at zero with candidate $u$ and target $t$.
+If the step to $u$ helps towards $t$, must the step to $t$
+help towards $u$? Try collinear points before looking at
+the squared-distance test.
+
+\section*{Answers}
+\problemnote{1.}
+Write $h=1.40$. The average of the three squared distances
+from any point $x$ to the pins is $h^2+\|x\|^2$, taking the
+center as origin. Thus the smallest possible maximum
+distance is $h$. A disk reaches another pin at $h\sqrt3$.
+For open disks the range in question is $(h,h\sqrt3]$.
+For closed disks it is $[h,h\sqrt3)$.
+\readmore{ch:intro}{The original incidence table}
+
+\problemnote{2.}
+The product of the two distances is $16$. At a proposed
+entry $5$ the other endpoint would be $16/5<5$, so the
+order is reversed. Equal endpoints at $4$ give a tangent
+with no open interval inside.
+\readmore{v:pencil}{When the point of reference is common to all rays}
+
+\problemnote{3.}
+Each of the four unmarked gaps has five labels. One more
+mark can split just one gap, leaving two with total ten.
+With free choice four marks suffice, for instance at
+$5,10,15,20$. The five gaps then contain $4,4,4,4,3$
+labels. Three marks cannot work because the four gaps
+would have total twenty and the two largest at least ten.
+\readmore{v:nested}{A loss that persists through a whole interval}
+
+\problemnote{4.}
+Only odd cards appear. Dividing the step and modulus by two
+gives step three modulo eight, a full cycle. Each odd card
+appears twice.
+\readmore{scene:10}{The same argument at every binary scale}
+
+\problemnote{5.}
+One switch misses the group omitting it. Any two suffice.
+For fractional weights add all five inequalities. Each
+switch occurs four times, so the sum of the weights is at
+least $5/4$. Give each switch weight $1/4$ to attain it.
+\readmore{scene:18}{What changes when the total must be exact}
+
+\problemnote{6.}
+Take $u=1$ and $t=3$ on the line. The new distance $2$
+is below $3$ but above $1$. In general the two tests
+compare $2u\cdot t$ with $\|u\|^2$ and $\|t\|^2$
+respectively. The left side is shared. The thresholds need
+not agree.
+\readmore{scene:15}{The strict first-step condition}

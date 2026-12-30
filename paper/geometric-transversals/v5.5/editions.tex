@@ -1,0 +1,45 @@
+% 两种篇幅共用正文、例题与新增论证。旧版宏在本文件之前载入。
+\hypersetup{pdftitle={Geometric Transversals across Scales (v5.5)},
+  pdfsubject={Strong epsilon-nets, polytope facets and navigable graphs. English research monograph, v5.5.},
+  bookmarksdepth=2}
+% 正文引用小节时给出该小节本身的编号。
+\setcounter{secnumdepth}{2}
+\definecolor{Clay}{HTML}{99462E}
+\definecolor{Sand}{HTML}{FAF0E7}
+\definecolor{Night}{HTML}{102939}
+\definecolor{Teal}{HTML}{006A68}
+\fancyhead[R]{\small\color{Sea}\sffamily\bfseries v5.5\quad\ifproofdetails EXPANDED\else MAIN\fi}
+\newcommand{\linkto}[2]{\hyperref[#1]{#2}}
+\newcommand{\scene}[2]{\phantomsection\label{scene:#1}\addcontentsline{toc}{section}{#2}\heading{#2}}
+\newcommand{\door}[3]{%
+ \par\addvspace{9pt}\noindent{\color{Line}\hrule height .5pt}\nobreak\smallskip
+ {\small\color{Slate}#1\enspace\textit{\hyperref[#2]{#3}}\enspace
+ \textcolor{Slate}{(p.~\pageref*{#2}).}\par}\addvspace{10pt}}
+\newcommand{\deepstart}[2]{\par\addvspace{9pt}\phantomsection\label{method:#1}%
+ {\sffamily\small\bfseries\color{Sea}#2\par}\nobreak\smallskip}
+\newcommand{\newsection}[3]{\section{#2}\label{v:#1}%
+ \par\nopagebreak{\small\color{Slate}\itshape #3\par}\nopagebreak}
+\newcommand{\evidence}[2]{\par\addvspace{5pt}{\small\color{Slate}%
+ \hyperref[record:#1]{\textsc{Proof record}}\enspace #2\par}}
+\newcommand{\proofitem}[3]{\par\addvspace{6pt}\phantomsection\label{record:#1}%
+ \textbf{\hyperref[v:#1]{#2}}\enspace (p.~\pageref*{v:#1}).\quad #3\par}
+\newcommand{\problemnote}[1]{\par\addvspace{6pt}\noindent\textcolor{Clay}{\bfseries #1}\enspace}
+\newcommand{\tryit}[1]{\par\addvspace{5pt}\textcolor{Clay}{\textit{#1}}\enspace}
+\newcommand{\proofnote}[1]{\par\addvspace{5pt}{\small\textit{#1}\par}\nopagebreak}
+\newcommand{\tcaption}[1]{\par\smallskip\begin{minipage}{.93\linewidth}\small\color{Slate}#1\end{minipage}\par}
+\newcommand{\editionname}{\ifproofdetails Expanded proofs\else Main text\fi}
+\newcommand{\arrowsf}{\ensuremath{\longrightarrow}}
+\newcommand{\keyentry}[3]{\par\noindent\textbf{#1}\enspace #2\enspace
+  \hyperref[#3]{p.~\pageref*{#3}}\par}
+\newcommand{\readmore}[2]{\par\addvspace{5pt}{\small\color{Slate}\hyperref[#1]{\textit{#2}}\enspace (p.~\pageref*{#1}).\par}}
+\newcommand{\editiontitle}[2]{\chapter*{#1}\chaptermark{#1}\phantomsection\label{#2}\addcontentsline{toc}{chapter}{#1}}
+\newenvironment{closework}{\par\begingroup\small\setlength{\parskip}{3pt}}{\par\endgroup}
+\newcommand{\vtheorem}[1]{\par\addvspace{6pt}\noindent\textcolor{Ink}{\bfseries #1}\enspace}
+\tikzset{site/.style={circle,inner sep=0pt,minimum size=4.3pt,fill=Ink},
+    marked/.style={circle,inner sep=0pt,minimum size=6pt,fill=Clay},
+    chosen/.style={draw=Clay,line width=1.2pt},
+    trace/.style={draw=Sea,line width=.8pt},
+    quiet/.style={draw=Line,line width=.6pt},
+    arrow/.style={-Stealth,draw=Sea,line width=.85pt},
+    txt/.style={font=\small,color=Ink},
+    annot/.style={font=\small\sffamily,color=Slate}}

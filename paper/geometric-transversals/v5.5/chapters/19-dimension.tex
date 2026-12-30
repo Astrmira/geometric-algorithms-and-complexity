@@ -1,0 +1,133 @@
+\section{The kissing number as a computational parameter}\label{sec:directed-dimension}
+
+The angular packing in Theorem~\ref{thm:kissing} has two uses. It bounds the number of neighbors one must try. It also supplies mutually incompatible copies of the same constraints. We show that these uses agree up to a constant factor in the packing size, without assuming a limiting exponential rate for kissing numbers. Write $\kappa(d)=\tau(d)$.
+
+\begin{lemma}[A finite grid for strict comparisons]\label{lem:strict-code}
+For $r\ge1$ let $M_r=1024(r+1)^2$ and let $A(r)$ be the maximum size of a set of nonzero integer vectors in $[-M_r,M_r]^r$ satisfying
+\begin{equation}\label{eq:strict-code}
+ 2w\cdot v < \|w\|^2 \qquad\text{for every ordered pair of distinct vectors.}
+\end{equation}
+There is an absolute $c_0>0$ such that
+\[
+ c_0\kappa(r+1)\le A(r)\le\kappa(r).
+\]
+In particular $\kappa(r+j)=\Theta_j(\kappa(r))$ for every fixed $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+Normalizing the shorter vector in each comparison gives the upper bound by the argument of Theorem~\ref{thm:kissing}. Put $e=r+1$ and $a=1/(4\sqrt e)$. Project a kissing configuration of unit vectors along an axis chosen so that a constant fraction have axial coordinate in $[a,5a/4]$. Such an axis exists by averaging. Indeed the density of that coordinate for a uniform axis is proportional to $(1-t^2)^{(e-3)/2}$ on $(-1,1)$. For $e\ge4$ the integral of this function is $O(e^{-1/2})$ by Gaussian comparison and the function on the indicated interval is bounded below by an absolute positive constant. The two smaller dimensions give positive probabilities as well.
+
+Normalize the retained projections. Each new inner product is at most
+\[
+ \frac{1/2-a^2}{1-25a^2/16}\le\frac12-\frac{7}{512e}.
+\]
+Indeed the numerator before normalization is at most $1/2-a^2$, and a negative numerator already suffices. Round each unit vector to the nearest grid of mesh $1/M_r$ in its coordinates. The Euclidean error is at most $\xi=1/(2048e)$. The change of $2w\cdot v-\|w\|^2$ is at most $6\xi+3\xi^2<7/(256e)$. Rescaling gives distinct nonzero integer vectors satisfying~\eqref{eq:strict-code}. Iteration proves the last assertion.
+\end{proof}
+
+\begin{theorem}[Encoding a colored clique]\label{thm:directed-dimension}
+The specified-source budget and the full directed and undirected edge budgets on integer sites are $\mathsf{W}[1]$-hard with dimension as parameter, even with all unordered pair distances distinct. Given $k+1$ vectors satisfying~\eqref{eq:strict-code} in dimension $\ell$, the dimension is $10+\ell$ for one source and $15+\ell$ for either full budget. In particular one may take $\ell=8\lceil\log_2(k+1)\rceil$ in ordinary polynomial time. All three problems also exclude feasible $(1+\varepsilon)$-approximation in time $f(d,1/\varepsilon)$ times a fixed polynomial in the input length unless $\mathsf{FPT}=\mathsf{W}[1]$. One may additionally require affine and cospherical general position at polynomial bit length.
+\end{theorem}
+
+\begin{proof}
+We start from Multicolored Clique~\cite{FHRV09} with $2\le k\le n$, nonempty colors and vertices $u=0,\ldots,n-1$ of colors $c_u\in\{0,\ldots,k-1\}$. We allow repeated descriptions until we separate distances. For polynomial size in $n$ we use $\ell=O(\log k)$ and vectors of magnitude polynomial in $k$.
+
+\paragraph{The tests.}
+Use $\phi(i,u)=(1,i,i^2,i^3,i^4,u,u^2,u^3,u^4)$. For each color $a$ and each nonedge $xy$ between distinct colors use the respective tests
+\[
+ 1-(i-a)^2,\qquad
+ (u-x)^2(u-y)^2-(n^4+1)(i-c_x)^2(i-c_y)^2 .
+\]
+Write $F=b_F\cdot\phi$. Selection of $u$ passes $F$ if $F(c_u,u)>0$. The first group forces one vertex per color within budget $k$. A nonedge test then fails exactly when both endpoints are selected, since other colors cannot offset its penalty.
+
+For uniform indexing include one test for each ordered pair of vertices. Use the constant test $1$ whenever the indicated nonedge constraint is absent. Thus there are $k+n^2$ tests. To construct codes in ordinary polynomial time, put $h=\lceil\log_2(k+1)\rceil$, set $\ell=8h$ and choose $k+1$ sign vectors $w_j$ of length $\ell$ with pairwise Hamming distances greater than $\ell/4$. For a fixed vector the sum of $3^{\#\text{agreements}}$ over the cube is $4^\ell$. The forbidden ball has size at most $4^\ell/3^{6h}$. Greedy enumeration suffices since $2^h4^{8h}<2^{8h}3^{6h}$. These vectors satisfy~\eqref{eq:strict-code}. From here on any integer code with that property works. Set
+\[
+ b=3+\sum_u\|\phi(c_u,u)\|^2,\quad p_u=(b,\phi(c_u,u),0_\ell),\quad
+ A=b^2+b,\quad D_0=3+\sum_F\|b_F\|^2 .
+\]
+Use the core consisting of $p_u$ and $t_{F,j}=(0,Ab_F,AD_0w_j)$. With source zero, improvement by $p$ toward $t$ is $2p\cdot t-\|p\|^2$. Each $p_u$ improves every vertex target because the features are nonnegative and $\|p_u\|^2<A<2b^2$. On test targets it improves precisely the tests it passes, by integrality and the choice of $A$. Between test points of different copy labels the improvement is at most $A^2(2D_0-D_0^2)<0$, by the integer margin in~\eqref{eq:strict-code}. All these comparisons are strict. A choice of at most $k$ neighbors leaves a copy label unused, forcing a clique. Conversely its vertices suffice. This proves the specified-source reduction before the final distance separation.
+
+\paragraph{One coordinate order and five coordinates for protection.}
+For the full problem, replace zero by $R=L^2$ roots, with $L$ specified below. A small perturbation of equidistant roots can destroy the reduction. If every test target is closer to the first root than to the second, closer to the second than to the third, and so on, one edge to the preceding root already pays for all tests at every later root.
+
+Write $j=a+Lb$ uniquely with $0\le a,b<L$. Use $D=k+3$ for the directed problem and $D=2k+4$ for the undirected one. At each of the $D$ positions $u=0,\ldots,D-1$, the label of root $j$ is $f_j(u)=a+bu$. Two roots agree at most once. Given any root $j$ and fewer than $D$ competitors, some position distinguishes $j$ from every competitor.
+
+The auxiliary block of root $j$ and the tag for position $u$ and label $0\le v\le LD$ are
+\[
+ \zeta_j=(Cj,b,a^2,2ab,b^2),\qquad
+ \eta_{u,v}=H(2v/C,\,2v(u-L),\,-1,\,-u,\,-u^2),
+\]
+where $C=8L^2$, $W=C^2R^2+7L^4$ and $H=C(W+1)$. These are integer vectors. They realize two different comparisons. First,
+\[
+ C^2(i-j)^2\le\|\zeta_i-\zeta_j\|^2\le C^2(i-j)^2+28L^4
+\]
+since the last four coordinates have squared norm at most $7L^4$. Thus smaller index separation implies strictly smaller distance. Second,
+\[
+ \zeta_j\cdot\eta_{u,v}=H\bigl(v^2-(f_j(u)-v)^2\bigr).
+\]
+When $v=f_j(u)\ne f_i(u)$, the tagged target is strictly closer to $j$ than to $i$ since $2H>W\ge\|\zeta_j\|^2$. This comparison absorbs the variation of the root norms.
+
+\paragraph{Protected tests.}
+Let $U$ be the maximum squared norm of a root block or tag. Give the roots zero core coordinates, multiply the core by $S=4U+1$, give every vertex a zero auxiliary block, and make one version of every test copy for every tag. At root $j$ the improvement by a core candidate $p$ toward a core target $t$ becomes
+\[
+ S^2(2p\cdot t-\|p\|^2)+\|\zeta_j-\eta_t\|^2-\|\eta_p-\eta_t\|^2
+\]
+with unscaled coordinates in parentheses. Both squared distances in the correction belong to $[0,4U]$, so all required integer signs persist.
+
+Every core site has squared distance at least $S^2$ to each root, whereas squared distances between roots are at most $4U$. Root $j$ needs at least one neighbor on each existing side of the chain. For target $j-1$ only $j-1$ or $j-2$ could work, and symmetrically on the right. The two lists are disjoint even after splitting any ties. The immediate neighbors suffice for all root targets. Write $B_j$ for the number of sides, so $\sum B_j=2(R-1)$.
+
+Suppose $j$ uses at most $B_j+k$ neighbors. At most $k$ are core sites. Choose a copy label absent among the selected tests and a tag distinguishing $j$ from \emph{all} the selected roots, including the side witnesses. At this tag and copy, every test must be passed by a selected vertex. Hence there is a clique. Conversely a clique suffices along with the immediate neighbors.
+
+\paragraph{Size and budget.}
+There are $m=n+(k+n^2)(k+1)D(LD+1)$ core sites. With $d=15+\ell$, put
+\[
+ M=n+(k+n^2)(k+1)D(D+1),\qquad L=2M\,3^d+1.
+\]
+Since $m\le ML$, we have $R>2m\,3^d$. By Theorem~\ref{thm:kissing} every core source needs at most $\kappa(d)\le3^d$ neighbors, also after separating distances. The last inequality follows by packing disjoint open balls of radius $1/2$ into a ball of radius $3/2$. This linear dependence on $m$ is what allows degree-one root labels.
+
+For the full directed graph a clique gives a feasible budget $K=Rk+2(R-1)+m\,3^d$. Without a clique, the roots alone cost more than $K+R/2$. Since $K<R(k+3)$, use $\varepsilon=1/(2(k+3))$ for approximation. For a specified source the gap is $k$ versus at least $k+1$, so use $\varepsilon=1/(2k)$. All counts and coordinate magnitudes so far are bounded by fixed polynomials in $n$ for the stated codes. If desired, replicating input vertices within colors up to a total of at least $2^k$ before the construction preserves the clique answer and gives $d=O(\log\log N)$ for $N$ output points at parameterized cost.
+
+\paragraph{What sharing an edge saves.}
+In an undirected solution let $c_j,r_j$ count the core and root neighbors of root $j$.
+If $c_j\le k$ and $r_j<D$, an unused test copy and a position distinguishing $j$ from all $r_j$ competitors force a clique, exactly as above.
+In a negative instance $c_j\ge k+1$ or $r_j\ge 2k+4$. Hence
+\[
+ c_j+r_j/2\ \ge\ k+1+B_j/2
+\]
+since $r_j\ge B_j$ and $B_j\le2$. Summing charges a root edge twice at half price and each root-to-core edge once.
+The lower bound is $R(k+1)+R-1$.
+For a clique take the chain, the $k$ edges from each root to the selected vertices, and the union of the stars for every core source, including their demands towards roots. This costs at most
+$K'=Rk+R-1+m\,3^d<R(k+2)$.
+The lower bound exceeds $K'+R/2$. Thus a feasible approximation with $\varepsilon=1/(2(k+2))$ would decide the clique instance.
+Increasing the number of distinguishing positions has changed the price comparison without increasing the dimension.
+The conclusion for the plane in Theorem~\ref{thm:2d-undirected-np} concerns exact decision. This argument gives a multiplicative gap in growing dimension.
+
+\paragraph{Removing all ties in the existing coordinates.}
+Index the $N$ sites by $i=1,\ldots,N$. Add $t a_i$ to the last coordinate, where $a_i=2N^2i+i^2$. For $i<j$ the quotient and remainder of $a_j-a_i$ on division by $2N^2$ recover $j-i$ and $j^2-i^2$, hence the pair. Every difference of squared distances of distinct unordered pairs now has a nonzero quadratic coefficient. A sufficiently small rational $t$ preserves every strict sign and separates all pairs, even if some old descriptions coincided. Explicitly, if all absolute coefficients are at most $B\ge1$, use $t=1/(4B)$. After factoring off the lowest power, the tail has size at most $Bt/(1-t)<1$ against a nonzero integer. The same argument separates coincident sites. Clear denominators. Here $B$ is polynomial in $N$ and the old coordinate bound.
+
+For general position apply a second perturbation $p_i\mapsto p_i+t(i,i^2,\ldots,i^d)$ to the resulting sites. Every affine determinant on $d+1$ sites has a nonzero Vandermonde leading coefficient. For $d+2$ sites the leading coefficient of the lifted determinant with columns $1,x_1,\ldots,x_d,\|x\|^2$ is the evaluation determinant of $1,z,\ldots,z^d,\sum_{r=1}^d z^{2r}$ on their positive IDs. It is nonzero by Rolle's theorem since the last polynomial has positive derivative of order $d+1$ on the positive axis. If $P=2+\max_{i,r}|p_{i,r}|+N^d$, expansion bounds all determinant and distance-difference coefficients by $(d+2)!(48dP^2)^{d+2}$. Use this bound as $B$ above and clear denominators. This optional step keeps polynomial bit length.
+\end{proof}
+
+\input{chapters/19-incidence}
+\input{results/bipartite}
+
+\section{How many candidates must an algorithm try?}\label{sec:try-kissing}
+The last two problems started with entries in a table and
+asked how many coordinates we needed. Now the coordinates
+are part of the input. Fix a source with $n$ possible neighbors.
+If the greedy rule gives a valid list of length $k$, then we
+can find an exact minimum by trying at most
+\[
+                       \sum_{i=0}^{k}\binom ni
+\]
+lists. The direction of travel matters here. In a directed
+graph a choice at this source never pays a bill at another
+one, so we can do this separately for each source.
+
+Theorem~\ref{thm:kissing} bounds $k$ in terms of the
+dimension. Could more efficient searching save a fixed
+power of that bound in the exponent of the running time?
+The next theorem gives a conditional answer, even if
+the algorithm can spend a large amount of time on the
+dimension alone.
+
+\input{chapters/19-kissing-time}

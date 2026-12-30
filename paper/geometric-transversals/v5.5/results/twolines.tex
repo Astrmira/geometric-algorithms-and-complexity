@@ -1,0 +1,67 @@
+\newsection{twolines}{A sharp third on two projected lines}{The vertical coordinates and the weights are still free.}
+Partition the support into two nonempty groups $A,B$ whose
+horizontal projections each lie on an affine line. For a group
+$S$ let $\omega(S)$ be the smallest total mass at one of its
+distinct projected positions, counting only labels in $S$. Then
+\[
+        D_\downarrow(P,\mu)\ge
+               \frac{1+\omega(A)+\omega(B)}{3}.
+\]
+The infimum in this class is $1/3$. The two lines need not be
+parallel for the lower bound.
+
+\begin{proof}
+Write $w$ for the mass of one group $S$, and let $s,d$ be
+the maximum single-point and pair depths using just its own
+mass, without renormalizing. For a singleton allow the point
+twice. We show $s+d\ge w+\omega(S)$.
+
+Use coordinate $x$ along the projected line and height $z$.
+For an upper hull vertex $p$ let $L_p,R_p$ be the masses with
+$x\le x_p$ and $x\ge x_p$. Their sum is at least $w+\omega(S)$.
+A line through $p$ supporting from above has slope $h$.
+A downward cap containing $p$ whose slope is at most $h$ takes
+the whole left part. One whose slope is at least $h$ takes
+the right part. Hence $s\ge\min(L_p,R_p)$. For consecutive
+upper vertices $p,q$ in increasing order the common supporting
+line similarly gives $d\ge\min(L_q,R_p)$.
+
+If $s+d<w+\omega(S)$, then $s\le d$ implies that exactly
+one of $L_p,R_p$ is at most $s$ at each upper vertex.
+The leftmost vertex uses $L$ and the rightmost uses $R$.
+At a change from $p$ to $q$ we have
+$R_p,L_q\ge w+\omega(S)-s>d$, a contradiction. If the
+projection is a single point, the highest label forces
+$s=d=w$ directly.
+
+Choose the deepest singleton in each group. A cap through
+both has mass at least $s_A+s_B$. Also $d_A,d_B\le D_\downarrow$,
+using the other group to extend a singleton if needed. Hence
+\[
+          3D_\downarrow\ge s_A+s_B+d_A+d_B
+                           \ge 1+\omega(A)+\omega(B).
+\]
+
+For sharpness take $3m$ equal weights. With $L=100m$ use
+\[
+ A_i=(-2L+i,0,Li+i^2),\quad B_i=(2L+i,0,Li+i^2),\quad
+ C_i=(i,1,-Li+i^2),\qquad 0\le i<m .
+\]
+The two intercepts at $y=0,1$ can be chosen independently
+for one common $x$-slope $\sigma$. Near $+L$ all $B$ scores
+$z-\sigma x$ are below all $A$ scores. Near $-L$ the order
+reverses. Within the desired group, slope $L+2i$ for $A,B$
+or $-L+2i$ for $C$ makes the score difference at $j$ equal
+to $(j-i)^2$. Thus an $A,B$ pair is covered by selecting
+one $A$ and all $B$'s. An $A,C$ pair uses all $A$'s and
+one $C$. A $B,C$ pair uses one $B$ and all $C$'s. For a
+pair in the same group take just the whole group. Every pair
+therefore costs at most $(m+1)/(3m)$, matching the rounded
+lower bound. Let $m$ grow.
+\end{proof}
+
+The unrestricted infimum is at most $3/14$. Thus the two-line
+picture cannot capture its most economical caps.
+
+\evidence{twolines}{The example gives a finite equality with
+rounding. The limiting third belongs to this projection class.}

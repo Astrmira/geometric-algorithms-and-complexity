@@ -4,6 +4,8 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 [中文首页](../README.md) · [Main PDF](../paper/geometric-transversals/geometric-transversals.pdf) · [Expanded PDF with offline files](../paper/geometric-transversals/geometric-transversals-expanded.pdf) · [Reading guide](reading.en.md) · [Evidence by statement](results.en.md) · [Citation](citation.md)
 
+**[v5.5 · English working edition](../paper/geometric-transversals/v5.5/README.md)** · [Main text](../paper/geometric-transversals/v5.5/geometric-transversals-v5.5.pdf) · [Expanded proofs](../paper/geometric-transversals/v5.5/geometric-transversals-v5.5-expanded.pdf)
+
 Can every site reach every target by strictly decreasing its distance at each step? For one source, each candidate neighbor covers the targets it improves. The geometry determines the available sets. This leads to two related questions. How small can a transversal be, and how well do fractional and semidefinite relaxations predict its size?
 
 **[Geometric Transversals across Scales](../paper/geometric-transversals/README.md) · v5** spans 19 chapters and four appendices. The main edition has 582 pages. For offline reading, download the 905-page expanded edition. It includes the full derivations. Its PDF attachments for Appendices B, C and D contain the programs and original certificates, Lean sources, and research notes.

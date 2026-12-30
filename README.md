@@ -4,6 +4,8 @@
 
 [English](docs/README.en.md) · [专著主版 PDF](paper/geometric-transversals/geometric-transversals.pdf) · [详版 PDF，含离线附件](paper/geometric-transversals/geometric-transversals-expanded.pdf) · [研究导读](docs/README.md) · [结果与证据](docs/results.md) · [引用](docs/citation.md)
 
+**[v5.5 · English working edition](paper/geometric-transversals/v5.5/README.md)** · [Main text](paper/geometric-transversals/v5.5/geometric-transversals-v5.5.pdf) · [Expanded proofs](paper/geometric-transversals/v5.5/geometric-transversals-v5.5-expanded.pdf)
+
 从向量检索出发，给定一个点集，最少需要多少条边，才能从任意起点沿距离严格下降的路径到达每个目标？固定起点后，每条备选边都能覆盖一组目标。怎样命中这些集合，连接了严格导航、几何横截与组合优化。
 
 **[Geometric Transversals across Scales](paper/geometric-transversals/README.md) · v5**　全书 19 章、四个附录。主版 582 页，详版 905 页。只下载一份时，选详版即可离线阅读完整推导。附录 B、C、D 的三个压缩包收在 PDF 附件面板中，分别提供程序和原始证书、Lean 源码、研究笔记与索引。
