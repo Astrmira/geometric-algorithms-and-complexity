@@ -1,0 +1,1 @@
+Both complete native replays independently matched. The pure triangle result uses the independently archived cofacial K4/two-pair exclusion and split double-triangle construction. The mixed-cycle-chain exact ordinary saving language holds for pure chains of triangle and square blocks only; arbitrary attachments and bridges in triangles remain open.
