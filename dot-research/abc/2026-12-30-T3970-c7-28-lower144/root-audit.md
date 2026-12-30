@@ -1,0 +1,2 @@
+# Independent audit
+Native BigInt exact 3,888 samples and minimum numerator, SymPy all-axis 954 simple disjoint roots /955 cells /143 switches all matched. Complete insertion native matches gain6 zero (572,467 calls), gain5 462 (556,333 calls) from this one true 27-label parent, and actual 144-run witness. Hence improves geometric lower to144. Prior stated abstract upper145 retained; single parent cannot rule out all 145 words. No closure n28.
