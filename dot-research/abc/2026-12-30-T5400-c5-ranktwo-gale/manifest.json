@@ -1,0 +1,36 @@
+{
+  "title": "C5 rank-two Gale deletion cone: exact local strict metric compatibility",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 12590,
+      "sha256": "1033c96d7a94b23a7bda6b008f7e0f1fb4752519c1dc280ee7008102fb2d6be6"
+    },
+    {
+      "name": "classify.py",
+      "bytes": 1784,
+      "sha256": "ebeda7cae26d2a1ab9dead6b8211ea7425a910bb12231dbbfaf29a09d08be0e5"
+    },
+    {
+      "name": "classify.txt",
+      "bytes": 8585,
+      "sha256": "5690560f6a77df67342d21e392ab184fb97969a4fb4c870d54ba95b7790f255d"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 5946,
+      "sha256": "bb4860f76659ada2f79539a4ee382fc1cd59919f7edbd4d09d917b85dd77b3f0"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 5170,
+      "sha256": "0145b94a036f53f2665544b76c3dc96e8782cf163b97d6d57d88d67e486c6c92"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 5170,
+      "sha256": "0145b94a036f53f2665544b76c3dc96e8782cf163b97d6d57d88d67e486c6c92"
+    }
+  ],
+  "replay": "python3 classify.py && python3 verify.py"
+}
