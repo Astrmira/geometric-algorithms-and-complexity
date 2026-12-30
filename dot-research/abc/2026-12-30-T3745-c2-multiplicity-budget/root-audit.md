@@ -1,0 +1,2 @@
+# Independent audit
+Verified degree-two-to-affine quotient reduction, jet annihilation including exceptional rank one, Hermite bumps and local canonical form. Native Node exact replay matched all seven models and 448 associativity checks, 21 genuine moving evaluation spaces, 39 sphere residual controls. The budget is for exact normalized roots; no uniform moving horn estimate follows automatically.
