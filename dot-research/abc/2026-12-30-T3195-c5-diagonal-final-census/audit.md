@@ -1,0 +1,3 @@
+# T3185 independent direct-census completion
+
+The redundant direct chart5 independent census has now completed successfully. All exact fields, full digest, best and physical summaries agree with the frozen original packet. This closes the previously pending direct-census rerun after the cloud transport restart. Chart16 already completed the canonical full master before the restart, chart5 now has full sharded replay plus independent census, and all actual small/large sphere mask audits matched. Scope remains two fixed initial coordinate diagonal metric planes only. The free H(16,3) problem remains open.
