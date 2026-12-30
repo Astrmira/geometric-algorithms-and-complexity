@@ -1,0 +1,151 @@
+{
+  "geometry": [
+    {
+      "M": 6,
+      "K": 256,
+      "minBag": 3,
+      "maxBag": 9,
+      "maxOverlap": 12,
+      "maxBagDeletionCost": "1/192",
+      "N": 4668,
+      "heightBits": 100,
+      "exactPosteriorSideMismatch": "1/1176"
+    },
+    {
+      "M": 9,
+      "K": 256,
+      "minBag": 4,
+      "maxBag": 12,
+      "maxOverlap": 16,
+      "maxBagDeletionCost": "1/192",
+      "N": 9344,
+      "heightBits": 240,
+      "exactPosteriorSideMismatch": "1/1584"
+    }
+  ],
+  "actualPowerChecks": 112104,
+  "normalizedDeletionChecks": 102,
+  "posteriorBayesChecks": 14040,
+  "rankSeparatorChecks": 155,
+  "packageBanks": [
+    {
+      "k": 12,
+      "t": 2,
+      "lambda": "1/4",
+      "patchSize": 6,
+      "bernoulliMissProbability": "16744527/16777216",
+      "fixedWithoutReplacementMiss": "1/1",
+      "iidMissProbability": "1/1"
+    },
+    {
+      "k": 12,
+      "t": 3,
+      "lambda": "1/4",
+      "patchSize": 4,
+      "bernoulliMissProbability": "15980679/16777216",
+      "fixedWithoutReplacementMiss": "32/33",
+      "iidMissProbability": "283/288"
+    },
+    {
+      "k": 12,
+      "t": 5,
+      "lambda": "1/4",
+      "patchSize": 2,
+      "bernoulliMissProbability": "10417167/16777216",
+      "fixedWithoutReplacementMiss": "35/99",
+      "iidMissProbability": "841/1728"
+    },
+    {
+      "k": 12,
+      "t": 8,
+      "lambda": "1/4",
+      "patchSize": 1,
+      "bernoulliMissProbability": "6561/32768",
+      "fixedWithoutReplacementMiss": "1/99",
+      "iidMissProbability": "239/5184"
+    },
+    {
+      "k": 20,
+      "t": 2,
+      "lambda": "1/4",
+      "patchSize": 10,
+      "bernoulliMissProbability": "1099485771705/1099511627776",
+      "fixedWithoutReplacementMiss": "1/1",
+      "iidMissProbability": "1/1"
+    },
+    {
+      "k": 20,
+      "t": 3,
+      "lambda": "1/4",
+      "patchSize": 6,
+      "bernoulliMissProbability": "1094281469127/1099511627776",
+      "fixedWithoutReplacementMiss": "38759/38760",
+      "iidMissProbability": "799991/800000"
+    },
+    {
+      "k": 20,
+      "t": 5,
+      "lambda": "1/4",
+      "patchSize": 4,
+      "bernoulliMissProbability": "28809675891/34359738368",
+      "fixedWithoutReplacementMiss": "6125/7752",
+      "iidMissProbability": "139477/160000"
+    },
+    {
+      "k": 20,
+      "t": 8,
+      "lambda": "1/4",
+      "patchSize": 2,
+      "bernoulliMissProbability": "13285900341/34359738368",
+      "fixedWithoutReplacementMiss": "539/3230",
+      "iidMissProbability": "876469/3200000"
+    },
+    {
+      "k": 40,
+      "t": 2,
+      "lambda": "1/4",
+      "patchSize": 20,
+      "bernoulliMissProbability": "151115727395007939425157/151115727451828646838272",
+      "fixedWithoutReplacementMiss": "1/1",
+      "iidMissProbability": "1/1"
+    },
+    {
+      "k": 40,
+      "t": 3,
+      "lambda": "1/4",
+      "patchSize": 13,
+      "bernoulliMissProbability": "1208907583116440896563039/1208925819614629174706176",
+      "fixedWithoutReplacementMiss": "859515919/859515920",
+      "iidMissProbability": "13107199998297299/13107200000000000"
+    },
+    {
+      "k": 40,
+      "t": 5,
+      "lambda": "1/4",
+      "patchSize": 8,
+      "bernoulliMissProbability": "2315899200983909742567/2361183241434822606848",
+      "fixedWithoutReplacementMiss": "82757891/85951592",
+      "iidMissProbability": "20741389786860173/20971520000000000"
+    },
+    {
+      "k": 40,
+      "t": 8,
+      "lambda": "1/4",
+      "patchSize": 5,
+      "bernoulliMissProbability": "1615475835107276889069/2361183241434822606848",
+      "fixedWithoutReplacementMiss": "41395403/107439490",
+      "iidMissProbability": "1206347784115620203/2097152000000000000"
+    }
+  ],
+  "packagePatchChecks": 246,
+  "sampleCouplingChecks": 12,
+  "packageActualTraceChecks": 246,
+  "weightedMedian": {
+    "M": 8192,
+    "depth": 7,
+    "active": 90,
+    "terminal": 91,
+    "selectedReferences": 360,
+    "strictOrderChecks": 450
+  }
+}
