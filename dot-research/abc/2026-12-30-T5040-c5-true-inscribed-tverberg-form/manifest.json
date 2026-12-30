@@ -1,0 +1,43 @@
+{
+  "title": "True inscribed sphere and ordinary ball preserving Tverberg normal form",
+  "entries": [
+    {
+      "file": "proof.md",
+      "path": "/agent_notes/abc-c5-tverberg-true-inscribed-normal-form/proof.md",
+      "sha256": "bb5c3ae113a9f757b829a154345233542e768dafb9706711d4ff8c294130fbe9",
+      "bytes": 9999
+    },
+    {
+      "file": "verify.py",
+      "path": "/agent_notes/abc-c5-tverberg-true-inscribed-normal-form/verify.py",
+      "sha256": "b52bcbf872ad0298c176deca8308fec991d68968aee6aa1677116b7a7426f3f8",
+      "bytes": 8669
+    },
+    {
+      "file": "input.json",
+      "path": "/agent_notes/abc-c5-tverberg-true-inscribed-normal-form/input.json",
+      "sha256": "dee7ff48039aa739d4ee93e37d2efb252f8c1d719828237407bd73232ab399ae",
+      "bytes": 688
+    },
+    {
+      "file": "replay.txt",
+      "path": "/agent_notes/abc-c5-tverberg-true-inscribed-normal-form/replay.txt",
+      "sha256": "4d6624aad3a257fca338580849a2da95c7567527de7ad8bac40b5213b979d894",
+      "bytes": 1234
+    }
+  ],
+  "run": "python3 verify.py",
+  "summary": {
+    "profiles": 4,
+    "actualOrdinaryCapWitnesses": 208,
+    "strictScoreComparisons": 28288,
+    "rankFourSignChecks": 7280,
+    "halvings": [
+      1,
+      2,
+      7,
+      8
+    ]
+  },
+  "scope": "Global Tverberg strong-GP reduction retaining actual sphere and excluded pole, shared SPD and Hall direction perturbation. Exact four main7 profile controls. No unrestricted H16 closure."
+}
