@@ -1,0 +1,1 @@
+Root reviewed the cross-half exclusive repeated-label argument and explicit rational perturbation of two tangent quadratic baselines. Independently ran Python replay for n=2..16, exit 0 and byte-identical JSONL. Sharp 4n-6 for n>=4 is confined to a common-real-evaluation fiber, a special rank-three slice; the full rank-three problem is separate.
