@@ -1,0 +1,5 @@
+# Adaptive patch budget root verification
+
+For each angular cap of radius r<=c sqrt(epsilon), use its slope radius rho=tan(r) and R=2rho in the existing local-cap theorem. The linearization error remains <=epsilon/4 as before. For any nonzero r, take h=min(R/2,sqrt(R epsilon/L0)), where L0=4(b-a)/a. Then h<=R/2 and h^2<=R epsilon/L0, so the exact outer-sphere projection inequality from that theorem still gives d0(t-h)-h^2/4>R epsilon/(4L0) for every bad y. The outer sphere net requires O_d((R/h)^{d-2}) points, which is O_{a,b,d}(max(1,(r/epsilon)^{(d-2)/2})). Each point uses at most (d-1)(d+1) actual support sites. A singleton cap uses one enclosing support directly. The compact sublevel and Slater cases are unchanged.
+
+Hence one may sum this local budget over any finite actual-axis patch cover. Applying it to the lacunary compact palette in theorem.md proves the distinguished-sequence upper in adaptive-sequence-corollary.md. This does not imply uniform tightness of the upper for all palettes or all epsilon.
