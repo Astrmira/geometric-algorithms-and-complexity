@@ -1,0 +1,2 @@
+# Independent audit
+Reviewed smooth bump normalization, exact sign/tie preservation from prior log transfer, nonnegative private-block coefficient identity, quantitative lower bound 11/1024 and uniform derivative estimate. Native exact Node replay matched six rational/radical banks, 16,254 actual pairs including 20 ties. Polynomial hats in finite replay are not the proof of C-infinity regularity. Realization is a smooth embedding with truncated chord bi-Lipschitz bounds and sharp logarithmic dimension, not globally rotationally invariant.
