@@ -1,0 +1,1460 @@
+{
+  "banks": [
+    {
+      "tag": "T",
+      "counts": {
+        "sites": 1088,
+        "nearestTargets": 728,
+        "marks": 2779,
+        "forcedChecked": 880,
+        "coTargetPairs": 1776,
+        "doubleCoTargetPairs": 832,
+        "triangles": 0,
+        "robustDefects": 0,
+        "nonmutualDefects": 0,
+        "dangerousAfter": 0,
+        "strictDangerousSigns": 0,
+        "unresolvedDangerousSigns": 0,
+        "capacityChecks": 1776
+      },
+      "defects": [],
+      "dangerous": []
+    },
+    {
+      "tag": "A",
+      "counts": {
+        "sites": 1089,
+        "nearestTargets": 729,
+        "marks": 2773,
+        "forcedChecked": 881,
+        "coTargetPairs": 1771,
+        "doubleCoTargetPairs": 828,
+        "triangles": 0,
+        "robustDefects": 2,
+        "nonmutualDefects": 2,
+        "dangerousAfter": 2,
+        "strictDangerousSigns": 4,
+        "unresolvedDangerousSigns": 0,
+        "capacityChecks": 1771
+      },
+      "defects": [
+        {
+          "endpoints": [
+            [
+              -100,
+              -200
+            ],
+            [
+              0,
+              -100
+            ]
+          ],
+          "targets": [
+            [
+              -100,
+              -100
+            ],
+            [
+              0,
+              -200
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                0,
+                -100
+              ]
+            ],
+            [
+              [
+                0,
+                -100
+              ]
+            ]
+          ]
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              100
+            ],
+            [
+              200,
+              200
+            ]
+          ],
+          "targets": [
+            [
+              100,
+              200
+            ],
+            [
+              200,
+              100
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                100,
+                100
+              ]
+            ],
+            [
+              [
+                100,
+                100
+              ]
+            ]
+          ]
+        }
+      ],
+      "dangerous": [
+        {
+          "endpoints": [
+            [
+              -100,
+              -200
+            ],
+            [
+              0,
+              -100
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                -100,
+                -100
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                0,
+                -200
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              100
+            ],
+            [
+              200,
+              200
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                100,
+                200
+              ],
+              "oldWeights": [
+                2,
+                1
+              ],
+              "newWeights": [
+                2,
+                1
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "2",
+                "sg": -1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                200,
+                100
+              ],
+              "oldWeights": [
+                2,
+                1
+              ],
+              "newWeights": [
+                2,
+                1
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "2",
+                "sg": -1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        }
+      ]
+    },
+    {
+      "tag": "B",
+      "counts": {
+        "sites": 1089,
+        "nearestTargets": 729,
+        "marks": 2766,
+        "forcedChecked": 879,
+        "coTargetPairs": 1764,
+        "doubleCoTargetPairs": 818,
+        "triangles": 0,
+        "robustDefects": 2,
+        "nonmutualDefects": 2,
+        "dangerousAfter": 2,
+        "strictDangerousSigns": 4,
+        "unresolvedDangerousSigns": 0,
+        "capacityChecks": 1764
+      },
+      "defects": [
+        {
+          "endpoints": [
+            [
+              -200,
+              -300
+            ],
+            [
+              -100,
+              -200
+            ]
+          ],
+          "targets": [
+            [
+              -200,
+              -200
+            ],
+            [
+              -100,
+              -300
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                -100,
+                -200
+              ]
+            ],
+            [
+              [
+                -100,
+                -200
+              ]
+            ]
+          ]
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              -200
+            ],
+            [
+              200,
+              -300
+            ]
+          ],
+          "targets": [
+            [
+              100,
+              -300
+            ],
+            [
+              200,
+              -200
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                100,
+                -200
+              ]
+            ],
+            [
+              [
+                100,
+                -200
+              ]
+            ]
+          ]
+        }
+      ],
+      "dangerous": [
+        {
+          "endpoints": [
+            [
+              -200,
+              -300
+            ],
+            [
+              -100,
+              -200
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                -200,
+                -200
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                -100,
+                -300
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              -200
+            ],
+            [
+              200,
+              -300
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                100,
+                -300
+              ],
+              "oldWeights": [
+                2,
+                1
+              ],
+              "newWeights": [
+                2,
+                1
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "2",
+                "sg": -1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                200,
+                -200
+              ],
+              "oldWeights": [
+                2,
+                1
+              ],
+              "newWeights": [
+                2,
+                1
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "2",
+                "sg": -1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        }
+      ]
+    },
+    {
+      "tag": "C",
+      "counts": {
+        "sites": 1082,
+        "nearestTargets": 722,
+        "marks": 2752,
+        "forcedChecked": 871,
+        "coTargetPairs": 1750,
+        "doubleCoTargetPairs": 827,
+        "triangles": 0,
+        "robustDefects": 5,
+        "nonmutualDefects": 5,
+        "dangerousAfter": 5,
+        "strictDangerousSigns": 10,
+        "unresolvedDangerousSigns": 0,
+        "capacityChecks": 1750
+      },
+      "defects": [
+        {
+          "endpoints": [
+            [
+              -400,
+              300
+            ],
+            [
+              -300,
+              200
+            ]
+          ],
+          "targets": [
+            [
+              -400,
+              200
+            ],
+            [
+              -300,
+              300
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                -300,
+                200
+              ]
+            ],
+            [
+              [
+                -300,
+                200
+              ]
+            ]
+          ]
+        },
+        {
+          "endpoints": [
+            [
+              -300,
+              400
+            ],
+            [
+              -200,
+              300
+            ]
+          ],
+          "targets": [
+            [
+              -300,
+              300
+            ],
+            [
+              -200,
+              400
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                -200,
+                300
+              ]
+            ],
+            [
+              [
+                -200,
+                300
+              ]
+            ]
+          ]
+        },
+        {
+          "endpoints": [
+            [
+              -100,
+              -200
+            ],
+            [
+              0,
+              -100
+            ]
+          ],
+          "targets": [
+            [
+              -100,
+              -100
+            ],
+            [
+              0,
+              -200
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                0,
+                -100
+              ]
+            ],
+            [
+              [
+                0,
+                -100
+              ]
+            ]
+          ]
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              -100
+            ],
+            [
+              200,
+              -200
+            ]
+          ],
+          "targets": [
+            [
+              100,
+              -200
+            ],
+            [
+              200,
+              -100
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                100,
+                -100
+              ]
+            ],
+            [
+              [
+                100,
+                -100
+              ]
+            ]
+          ]
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              0
+            ],
+            [
+              200,
+              100
+            ]
+          ],
+          "targets": [
+            [
+              100,
+              100
+            ],
+            [
+              200,
+              0
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                100,
+                0
+              ]
+            ],
+            [
+              [
+                100,
+                0
+              ]
+            ]
+          ]
+        }
+      ],
+      "dangerous": [
+        {
+          "endpoints": [
+            [
+              -400,
+              300
+            ],
+            [
+              -300,
+              200
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                -400,
+                200
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                -300,
+                300
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              -300,
+              400
+            ],
+            [
+              -200,
+              300
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                -300,
+                300
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                -200,
+                400
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              -100,
+              -200
+            ],
+            [
+              0,
+              -100
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                -100,
+                -100
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                0,
+                -200
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              -100
+            ],
+            [
+              200,
+              -200
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                100,
+                -200
+              ],
+              "oldWeights": [
+                2,
+                1
+              ],
+              "newWeights": [
+                2,
+                1
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "2",
+                "sg": -1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                200,
+                -100
+              ],
+              "oldWeights": [
+                2,
+                1
+              ],
+              "newWeights": [
+                2,
+                1
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "2",
+                "sg": -1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              0
+            ],
+            [
+              200,
+              100
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                100,
+                100
+              ],
+              "oldWeights": [
+                2,
+                1
+              ],
+              "newWeights": [
+                2,
+                1
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "2",
+                "sg": -1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                200,
+                0
+              ],
+              "oldWeights": [
+                2,
+                1
+              ],
+              "newWeights": [
+                2,
+                1
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "2",
+                "sg": -1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        }
+      ]
+    },
+    {
+      "tag": "H",
+      "counts": {
+        "sites": 1085,
+        "nearestTargets": 725,
+        "marks": 2702,
+        "forcedChecked": 856,
+        "coTargetPairs": 1693,
+        "doubleCoTargetPairs": 773,
+        "triangles": 0,
+        "robustDefects": 3,
+        "nonmutualDefects": 2,
+        "dangerousAfter": 6,
+        "strictDangerousSigns": 8,
+        "unresolvedDangerousSigns": 0,
+        "capacityChecks": 1693
+      },
+      "defects": [
+        {
+          "endpoints": [
+            [
+              -200,
+              0
+            ],
+            [
+              -100,
+              -100
+            ]
+          ],
+          "targets": [
+            [
+              -200,
+              -100
+            ],
+            [
+              -100,
+              0
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                -100,
+                -100
+              ]
+            ],
+            [
+              [
+                -100,
+                -100
+              ]
+            ]
+          ]
+        },
+        {
+          "endpoints": [
+            [
+              -200,
+              0
+            ],
+            [
+              -100,
+              100
+            ]
+          ],
+          "targets": [
+            [
+              -200,
+              100
+            ],
+            [
+              -100,
+              0
+            ]
+          ],
+          "oldCapacity": 4,
+          "nonmutual": [
+            [
+              [
+                -100,
+                100
+              ]
+            ],
+            [
+              [
+                -100,
+                100
+              ]
+            ]
+          ]
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              -200
+            ],
+            [
+              200,
+              -100
+            ]
+          ],
+          "targets": [
+            [
+              90,
+              -90
+            ],
+            [
+              200,
+              -200
+            ]
+          ],
+          "oldCapacity": 3,
+          "nonmutual": [
+            [
+              [
+                100,
+                -200
+              ],
+              [
+                200,
+                -100
+              ]
+            ],
+            []
+          ]
+        }
+      ],
+      "dangerous": [
+        {
+          "endpoints": [
+            [
+              -200,
+              0
+            ],
+            [
+              -100,
+              -100
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                -200,
+                -100
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                -100,
+                0
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              -200,
+              0
+            ],
+            [
+              -100,
+              100
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                -200,
+                100
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                -100,
+                0
+              ],
+              "oldWeights": [
+                1,
+                2
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "-2",
+                "sg": 1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              -200
+            ],
+            [
+              200,
+              -100
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                90,
+                -90
+              ],
+              "oldWeights": [
+                2,
+                2
+              ],
+              "newWeights": [
+                2,
+                2
+              ],
+              "difference": {
+                "lin": "-20",
+                "quad": "1",
+                "sg": -1
+              },
+              "charge": 2
+            },
+            {
+              "target": [
+                200,
+                -200
+              ],
+              "oldWeights": [
+                1,
+                1
+              ],
+              "newWeights": [
+                0,
+                1
+              ],
+              "difference": {
+                "lin": "200",
+                "quad": "1",
+                "sg": 1
+              },
+              "charge": 0
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              -200
+            ],
+            [
+              200,
+              -300
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                100,
+                -300
+              ],
+              "oldWeights": [
+                1,
+                1
+              ],
+              "newWeights": [
+                1,
+                1
+              ],
+              "difference": {
+                "lin": "400",
+                "quad": "-4",
+                "sg": 1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                200,
+                -200
+              ],
+              "oldWeights": [
+                1,
+                1
+              ],
+              "newWeights": [
+                0,
+                2
+              ],
+              "difference": {
+                "lin": "400",
+                "quad": "-4",
+                "sg": 1
+              },
+              "charge": 0
+            }
+          ],
+          "capacity": 1
+        },
+        {
+          "endpoints": [
+            [
+              100,
+              -300
+            ],
+            [
+              200,
+              -200
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                100,
+                -200
+              ],
+              "oldWeights": [
+                1,
+                1
+              ],
+              "newWeights": [
+                1,
+                2
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "0",
+                "sg": -1
+              },
+              "charge": 2
+            },
+            {
+              "target": [
+                200,
+                -300
+              ],
+              "oldWeights": [
+                1,
+                1
+              ],
+              "newWeights": [
+                1,
+                0
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "0",
+                "sg": -1
+              },
+              "charge": 0
+            }
+          ],
+          "capacity": 2
+        },
+        {
+          "endpoints": [
+            [
+              200,
+              -300
+            ],
+            [
+              300,
+              -200
+            ]
+          ],
+          "rows": [
+            {
+              "target": [
+                200,
+                -200
+              ],
+              "oldWeights": [
+                1,
+                1
+              ],
+              "newWeights": [
+                2,
+                1
+              ],
+              "difference": {
+                "lin": "-200",
+                "quad": "5",
+                "sg": -1
+              },
+              "charge": 1
+            },
+            {
+              "target": [
+                300,
+                -300
+              ],
+              "oldWeights": [
+                1,
+                1
+              ],
+              "newWeights": [
+                1,
+                1
+              ],
+              "difference": {
+                "lin": "400",
+                "quad": "5",
+                "sg": 1
+              },
+              "charge": 1
+            }
+          ],
+          "capacity": 2
+        }
+      ]
+    },
+    {
+      "tag": "grid",
+      "counts": {
+        "sites": 4,
+        "nearestTargets": 4,
+        "marks": 8,
+        "forcedChecked": 4,
+        "coTargetPairs": 2,
+        "doubleCoTargetPairs": 2,
+        "triangles": 0,
+        "robustDefects": 0,
+        "nonmutualDefects": 0,
+        "dangerousAfter": 0,
+        "strictDangerousSigns": 0,
+        "unresolvedDangerousSigns": 0,
+        "capacityChecks": 2
+      },
+      "defects": [],
+      "dangerous": []
+    },
+    {
+      "tag": "grid",
+      "counts": {
+        "sites": 18,
+        "nearestTargets": 18,
+        "marks": 54,
+        "forcedChecked": 27,
+        "coTargetPairs": 38,
+        "doubleCoTargetPairs": 20,
+        "triangles": 0,
+        "robustDefects": 0,
+        "nonmutualDefects": 0,
+        "dangerousAfter": 0,
+        "strictDangerousSigns": 0,
+        "unresolvedDangerousSigns": 0,
+        "capacityChecks": 38
+      },
+      "defects": [],
+      "dangerous": []
+    },
+    {
+      "tag": "grid",
+      "counts": {
+        "sites": 25,
+        "nearestTargets": 25,
+        "marks": 80,
+        "forcedChecked": 40,
+        "coTargetPairs": 62,
+        "doubleCoTargetPairs": 32,
+        "triangles": 0,
+        "robustDefects": 0,
+        "nonmutualDefects": 0,
+        "dangerousAfter": 0,
+        "strictDangerousSigns": 0,
+        "unresolvedDangerousSigns": 0,
+        "capacityChecks": 62
+      },
+      "defects": [],
+      "dangerous": []
+    },
+    {
+      "tag": "grid",
+      "counts": {
+        "sites": 108,
+        "nearestTargets": 108,
+        "marks": 390,
+        "forcedChecked": 195,
+        "coTargetPairs": 350,
+        "doubleCoTargetPairs": 176,
+        "triangles": 0,
+        "robustDefects": 0,
+        "nonmutualDefects": 0,
+        "dangerousAfter": 0,
+        "strictDangerousSigns": 0,
+        "unresolvedDangerousSigns": 0,
+        "capacityChecks": 350
+      },
+      "defects": [],
+      "dangerous": []
+    }
+  ]
+}
