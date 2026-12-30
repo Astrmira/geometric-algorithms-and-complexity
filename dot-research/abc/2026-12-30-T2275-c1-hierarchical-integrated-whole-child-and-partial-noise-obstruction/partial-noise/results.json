@@ -1,0 +1,93 @@
+{
+  "banks": [
+    {
+      "kind": "binary",
+      "N": 32,
+      "h": 2,
+      "queries": 528,
+      "uniqueLocal": 93,
+      "localJ": 112,
+      "easy1": 528,
+      "easy2": 528,
+      "easyCostBound": 320
+    },
+    {
+      "kind": "binary",
+      "N": 64,
+      "h": 2,
+      "queries": 2080,
+      "uniqueLocal": 189,
+      "localJ": 256,
+      "easy1": 2080,
+      "easy2": 2080,
+      "easyCostBound": 768
+    },
+    {
+      "kind": "comb",
+      "N": 32,
+      "h": 2,
+      "queries": 528,
+      "uniqueLocal": 93,
+      "localJ": 63,
+      "easy1": 150,
+      "easy2": 150,
+      "prefixNegative": {
+        "mass": 16,
+        "single": 1,
+        "pair": 2,
+        "groups": 16
+      },
+      "easyCostBound": 156
+    },
+    {
+      "kind": "comb",
+      "N": 64,
+      "h": 2,
+      "queries": 2080,
+      "uniqueLocal": 189,
+      "localJ": 127,
+      "easy1": 310,
+      "easy2": 310,
+      "prefixNegative": {
+        "mass": 32,
+        "single": 1,
+        "pair": 2,
+        "groups": 32
+      },
+      "easyCostBound": 316
+    },
+    {
+      "kind": "multi",
+      "N": 32,
+      "h": 3,
+      "queries": 528,
+      "uniqueLocal": 93,
+      "localJ": 118,
+      "easy1": 502,
+      "easy2": 475,
+      "easyCostBound": 372
+    },
+    {
+      "kind": "multi",
+      "N": 64,
+      "h": 3,
+      "queries": 2080,
+      "uniqueLocal": 189,
+      "localJ": 278,
+      "easy1": 1970,
+      "easy2": 1838,
+      "easyCostBound": 908
+    }
+  ],
+  "physicalBalls": 7824,
+  "physicalPowerChecks": 450048,
+  "nodePartialChecks": 367744,
+  "actualRepresentativeDeletionChecks": 367744,
+  "localRetainedGroups": 126376,
+  "localTraceNetChecks": 7673,
+  "localBandChecks": 143,
+  "pieceEasyQueryChecks": 101500,
+  "integralSubstitutionChecks": 6,
+  "combNegativeControls": 2,
+  "balancedPositiveControls": 2608
+}
