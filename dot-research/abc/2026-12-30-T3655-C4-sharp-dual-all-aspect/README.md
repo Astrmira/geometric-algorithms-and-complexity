@@ -1,0 +1,1 @@
+Root reviewed curvature normalization, polynomial-in-K graph alignment and divided-difference contradiction, common ball and radial group bounds; source hashes/native exact replay MATCH. Together with T3635 genuine dual lower, uniform sharp dual strong Θ(R log(2+min{kappa,R})); primal only uniform linear for each fixed bounded aspect cap, not this logarithmic aspect upper.
