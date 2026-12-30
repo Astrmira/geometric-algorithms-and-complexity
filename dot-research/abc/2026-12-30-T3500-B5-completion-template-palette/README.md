@@ -1,0 +1,1 @@
+Root verified both manifests and native replays. All partial appropriate rim arrangements complete into full templates; exact 2^floor(n/6) palette bound on the specified disjoint block family. Not a paid-pair lower bound or an efficient general algorithm.
