@@ -225,7 +225,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "moving_prefix_charts_speed_and_first_order",
          "sheared_lattices_and_common_deductions",
          "marked_flags_minors_and_terminal_prefixes",
-         "ordered_gradient_spaces_and_stationary_walks")
+         "ordered_gradient_spaces_and_stationary_walks",
+         "inner_chords_and_colors_for_rational_steps",
+         "avoiding_crowded_values_in_local_boxes")
 
 
 def main():
