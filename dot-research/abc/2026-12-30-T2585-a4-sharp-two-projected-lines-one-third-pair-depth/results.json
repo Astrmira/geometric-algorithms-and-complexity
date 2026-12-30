@@ -1,0 +1,1166 @@
+{
+  "constructions": [
+    {
+      "m": 1,
+      "n": 3,
+      "L": 100,
+      "pairs": 3,
+      "signs": 9,
+      "types": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "max": 2,
+      "oracle": {
+        "n": 3,
+        "total": 3,
+        "pairDepth": 2,
+        "local": [
+          {
+            "g": 0,
+            "w": 2,
+            "omega": 1,
+            "s": 1,
+            "d": 2
+          },
+          {
+            "g": 1,
+            "w": 1,
+            "omega": 1,
+            "s": 1,
+            "d": 1
+          }
+        ],
+        "events": 1,
+        "slopeCells": 2,
+        "rankChecks": 18
+      }
+    },
+    {
+      "m": 2,
+      "n": 6,
+      "L": 200,
+      "pairs": 15,
+      "signs": 90,
+      "types": [
+        1,
+        1,
+        1,
+        4,
+        4,
+        4
+      ],
+      "max": 3,
+      "oracle": {
+        "n": 6,
+        "total": 6,
+        "pairDepth": 3,
+        "local": [
+          {
+            "g": 0,
+            "w": 4,
+            "omega": 1,
+            "s": 2,
+            "d": 3
+          },
+          {
+            "g": 1,
+            "w": 2,
+            "omega": 1,
+            "s": 1,
+            "d": 2
+          }
+        ],
+        "events": 5,
+        "slopeCells": 6,
+        "rankChecks": 216
+      }
+    },
+    {
+      "m": 5,
+      "n": 15,
+      "L": 500,
+      "pairs": 105,
+      "signs": 1575,
+      "types": [
+        10,
+        10,
+        10,
+        25,
+        25,
+        25
+      ],
+      "max": 6,
+      "oracle": {
+        "n": 15,
+        "total": 15,
+        "pairDepth": 6,
+        "local": [
+          {
+            "g": 0,
+            "w": 10,
+            "omega": 1,
+            "s": 5,
+            "d": 6
+          },
+          {
+            "g": 1,
+            "w": 5,
+            "omega": 1,
+            "s": 1,
+            "d": 5
+          }
+        ],
+        "events": 35,
+        "slopeCells": 36,
+        "rankChecks": 8100
+      }
+    },
+    {
+      "m": 11,
+      "n": 33,
+      "L": 1100,
+      "pairs": 528,
+      "signs": 17424,
+      "types": [
+        55,
+        55,
+        55,
+        121,
+        121,
+        121
+      ],
+      "max": 12,
+      "oracle": {
+        "n": 33,
+        "total": 33,
+        "pairDepth": 12,
+        "local": [
+          {
+            "g": 0,
+            "w": 22,
+            "omega": 1,
+            "s": 11,
+            "d": 12
+          },
+          {
+            "g": 1,
+            "w": 11,
+            "omega": 1,
+            "s": 1,
+            "d": 11
+          }
+        ],
+        "events": 149,
+        "slopeCells": 150,
+        "rankChecks": 163350
+      }
+    },
+    {
+      "m": 33,
+      "n": 99,
+      "L": 3300,
+      "pairs": 4851,
+      "signs": 480249,
+      "types": [
+        528,
+        528,
+        528,
+        1089,
+        1089,
+        1089
+      ],
+      "max": 34,
+      "oracle": null
+    },
+    {
+      "m": 64,
+      "n": 192,
+      "L": 6400,
+      "pairs": 18336,
+      "signs": 3520512,
+      "types": [
+        2016,
+        2016,
+        2016,
+        4096,
+        4096,
+        4096
+      ],
+      "max": 65,
+      "oracle": null
+    }
+  ],
+  "controls": [
+    {
+      "n": 9,
+      "total": 40,
+      "pairDepth": 30,
+      "local": [
+        {
+          "g": 0,
+          "w": 19,
+          "omega": 8,
+          "s": 11,
+          "d": 19
+        },
+        {
+          "g": 1,
+          "w": 21,
+          "omega": 2,
+          "s": 11,
+          "d": 21
+        }
+      ],
+      "events": 12,
+      "slopeCells": 13,
+      "rankChecks": 1053
+    },
+    {
+      "n": 12,
+      "total": 45,
+      "pairDepth": 28,
+      "local": [
+        {
+          "g": 0,
+          "w": 26,
+          "omega": 2,
+          "s": 15,
+          "d": 24
+        },
+        {
+          "g": 1,
+          "w": 19,
+          "omega": 1,
+          "s": 9,
+          "d": 15
+        }
+      ],
+      "events": 19,
+      "slopeCells": 20,
+      "rankChecks": 2880
+    },
+    {
+      "n": 8,
+      "total": 23,
+      "pairDepth": 14,
+      "local": [
+        {
+          "g": 0,
+          "w": 11,
+          "omega": 3,
+          "s": 7,
+          "d": 9
+        },
+        {
+          "g": 1,
+          "w": 12,
+          "omega": 2,
+          "s": 6,
+          "d": 12
+        }
+      ],
+      "events": 9,
+      "slopeCells": 10,
+      "rankChecks": 640
+    },
+    {
+      "n": 4,
+      "total": 9,
+      "pairDepth": 6,
+      "local": [
+        {
+          "g": 0,
+          "w": 5,
+          "omega": 2,
+          "s": 3,
+          "d": 5
+        },
+        {
+          "g": 1,
+          "w": 4,
+          "omega": 1,
+          "s": 3,
+          "d": 4
+        }
+      ],
+      "events": 2,
+      "slopeCells": 3,
+      "rankChecks": 48
+    },
+    {
+      "n": 6,
+      "total": 33,
+      "pairDepth": 22,
+      "local": [
+        {
+          "g": 0,
+          "w": 16,
+          "omega": 3,
+          "s": 9,
+          "d": 13
+        },
+        {
+          "g": 1,
+          "w": 17,
+          "omega": 6,
+          "s": 11,
+          "d": 17
+        }
+      ],
+      "events": 5,
+      "slopeCells": 6,
+      "rankChecks": 216
+    },
+    {
+      "n": 12,
+      "total": 55,
+      "pairDepth": 39,
+      "local": [
+        {
+          "g": 0,
+          "w": 50,
+          "omega": 1,
+          "s": 26,
+          "d": 39
+        },
+        {
+          "g": 1,
+          "w": 5,
+          "omega": 5,
+          "s": 5,
+          "d": 5
+        }
+      ],
+      "events": 31,
+      "slopeCells": 32,
+      "rankChecks": 4608
+    },
+    {
+      "n": 12,
+      "total": 36,
+      "pairDepth": 27,
+      "local": [
+        {
+          "g": 0,
+          "w": 32,
+          "omega": 4,
+          "s": 16,
+          "d": 27
+        },
+        {
+          "g": 1,
+          "w": 4,
+          "omega": 2,
+          "s": 2,
+          "d": 4
+        }
+      ],
+      "events": 22,
+      "slopeCells": 23,
+      "rankChecks": 3312
+    },
+    {
+      "n": 10,
+      "total": 33,
+      "pairDepth": 22,
+      "local": [
+        {
+          "g": 0,
+          "w": 4,
+          "omega": 2,
+          "s": 2,
+          "d": 4
+        },
+        {
+          "g": 1,
+          "w": 29,
+          "omega": 3,
+          "s": 15,
+          "d": 22
+        }
+      ],
+      "events": 20,
+      "slopeCells": 21,
+      "rankChecks": 2100
+    },
+    {
+      "n": 8,
+      "total": 23,
+      "pairDepth": 16,
+      "local": [
+        {
+          "g": 0,
+          "w": 10,
+          "omega": 10,
+          "s": 10,
+          "d": 10
+        },
+        {
+          "g": 1,
+          "w": 13,
+          "omega": 1,
+          "s": 6,
+          "d": 13
+        }
+      ],
+      "events": 13,
+      "slopeCells": 14,
+      "rankChecks": 896
+    },
+    {
+      "n": 8,
+      "total": 26,
+      "pairDepth": 16,
+      "local": [
+        {
+          "g": 0,
+          "w": 11,
+          "omega": 3,
+          "s": 4,
+          "d": 11
+        },
+        {
+          "g": 1,
+          "w": 15,
+          "omega": 2,
+          "s": 8,
+          "d": 10
+        }
+      ],
+      "events": 13,
+      "slopeCells": 14,
+      "rankChecks": 896
+    },
+    {
+      "n": 4,
+      "total": 18,
+      "pairDepth": 11,
+      "local": [
+        {
+          "g": 0,
+          "w": 14,
+          "omega": 3,
+          "s": 7,
+          "d": 11
+        },
+        {
+          "g": 1,
+          "w": 4,
+          "omega": 4,
+          "s": 4,
+          "d": 4
+        }
+      ],
+      "events": 3,
+      "slopeCells": 4,
+      "rankChecks": 64
+    },
+    {
+      "n": 10,
+      "total": 38,
+      "pairDepth": 26,
+      "local": [
+        {
+          "g": 0,
+          "w": 1,
+          "omega": 1,
+          "s": 1,
+          "d": 1
+        },
+        {
+          "g": 1,
+          "w": 37,
+          "omega": 1,
+          "s": 21,
+          "d": 26
+        }
+      ],
+      "events": 26,
+      "slopeCells": 27,
+      "rankChecks": 2700
+    },
+    {
+      "n": 8,
+      "total": 27,
+      "pairDepth": 16,
+      "local": [
+        {
+          "g": 0,
+          "w": 21,
+          "omega": 3,
+          "s": 12,
+          "d": 16
+        },
+        {
+          "g": 1,
+          "w": 6,
+          "omega": 2,
+          "s": 4,
+          "d": 6
+        }
+      ],
+      "events": 9,
+      "slopeCells": 10,
+      "rankChecks": 640
+    },
+    {
+      "n": 6,
+      "total": 27,
+      "pairDepth": 20,
+      "local": [
+        {
+          "g": 0,
+          "w": 8,
+          "omega": 1,
+          "s": 7,
+          "d": 8
+        },
+        {
+          "g": 1,
+          "w": 19,
+          "omega": 1,
+          "s": 13,
+          "d": 18
+        }
+      ],
+      "events": 6,
+      "slopeCells": 7,
+      "rankChecks": 252
+    },
+    {
+      "n": 4,
+      "total": 19,
+      "pairDepth": 14,
+      "local": [
+        {
+          "g": 0,
+          "w": 16,
+          "omega": 2,
+          "s": 9,
+          "d": 14
+        },
+        {
+          "g": 1,
+          "w": 3,
+          "omega": 3,
+          "s": 3,
+          "d": 3
+        }
+      ],
+      "events": 3,
+      "slopeCells": 4,
+      "rankChecks": 64
+    },
+    {
+      "n": 6,
+      "total": 23,
+      "pairDepth": 15,
+      "local": [
+        {
+          "g": 0,
+          "w": 8,
+          "omega": 3,
+          "s": 5,
+          "d": 8
+        },
+        {
+          "g": 1,
+          "w": 15,
+          "omega": 1,
+          "s": 6,
+          "d": 15
+        }
+      ],
+      "events": 6,
+      "slopeCells": 7,
+      "rankChecks": 252
+    },
+    {
+      "n": 10,
+      "total": 35,
+      "pairDepth": 23,
+      "local": [
+        {
+          "g": 0,
+          "w": 23,
+          "omega": 1,
+          "s": 11,
+          "d": 22
+        },
+        {
+          "g": 1,
+          "w": 12,
+          "omega": 2,
+          "s": 8,
+          "d": 12
+        }
+      ],
+      "events": 16,
+      "slopeCells": 17,
+      "rankChecks": 1700
+    },
+    {
+      "n": 10,
+      "total": 60,
+      "pairDepth": 35,
+      "local": [
+        {
+          "g": 0,
+          "w": 38,
+          "omega": 6,
+          "s": 19,
+          "d": 31
+        },
+        {
+          "g": 1,
+          "w": 22,
+          "omega": 4,
+          "s": 13,
+          "d": 16
+        }
+      ],
+      "events": 15,
+      "slopeCells": 16,
+      "rankChecks": 1600
+    },
+    {
+      "n": 6,
+      "total": 24,
+      "pairDepth": 19,
+      "local": [
+        {
+          "g": 0,
+          "w": 5,
+          "omega": 1,
+          "s": 4,
+          "d": 5
+        },
+        {
+          "g": 1,
+          "w": 19,
+          "omega": 2,
+          "s": 7,
+          "d": 19
+        }
+      ],
+      "events": 7,
+      "slopeCells": 8,
+      "rankChecks": 288
+    },
+    {
+      "n": 10,
+      "total": 35,
+      "pairDepth": 28,
+      "local": [
+        {
+          "g": 0,
+          "w": 4,
+          "omega": 4,
+          "s": 4,
+          "d": 4
+        },
+        {
+          "g": 1,
+          "w": 31,
+          "omega": 2,
+          "s": 16,
+          "d": 28
+        }
+      ],
+      "events": 24,
+      "slopeCells": 25,
+      "rankChecks": 2500
+    },
+    {
+      "n": 6,
+      "total": 18,
+      "pairDepth": 13,
+      "local": [
+        {
+          "g": 0,
+          "w": 4,
+          "omega": 2,
+          "s": 2,
+          "d": 4
+        },
+        {
+          "g": 1,
+          "w": 14,
+          "omega": 1,
+          "s": 10,
+          "d": 11
+        }
+      ],
+      "events": 7,
+      "slopeCells": 8,
+      "rankChecks": 288
+    },
+    {
+      "n": 6,
+      "total": 18,
+      "pairDepth": 16,
+      "local": [
+        {
+          "g": 0,
+          "w": 16,
+          "omega": 1,
+          "s": 7,
+          "d": 16
+        },
+        {
+          "g": 1,
+          "w": 2,
+          "omega": 2,
+          "s": 2,
+          "d": 2
+        }
+      ],
+      "events": 9,
+      "slopeCells": 10,
+      "rankChecks": 360
+    },
+    {
+      "n": 12,
+      "total": 40,
+      "pairDepth": 28,
+      "local": [
+        {
+          "g": 0,
+          "w": 28,
+          "omega": 3,
+          "s": 14,
+          "d": 28
+        },
+        {
+          "g": 1,
+          "w": 12,
+          "omega": 1,
+          "s": 7,
+          "d": 12
+        }
+      ],
+      "events": 23,
+      "slopeCells": 24,
+      "rankChecks": 3456
+    },
+    {
+      "n": 8,
+      "total": 35,
+      "pairDepth": 23,
+      "local": [
+        {
+          "g": 0,
+          "w": 16,
+          "omega": 5,
+          "s": 6,
+          "d": 16
+        },
+        {
+          "g": 1,
+          "w": 19,
+          "omega": 1,
+          "s": 11,
+          "d": 18
+        }
+      ],
+      "events": 9,
+      "slopeCells": 10,
+      "rankChecks": 640
+    },
+    {
+      "n": 12,
+      "total": 41,
+      "pairDepth": 26,
+      "local": [
+        {
+          "g": 0,
+          "w": 25,
+          "omega": 1,
+          "s": 13,
+          "d": 17
+        },
+        {
+          "g": 1,
+          "w": 16,
+          "omega": 2,
+          "s": 12,
+          "d": 14
+        }
+      ],
+      "events": 25,
+      "slopeCells": 26,
+      "rankChecks": 3744
+    },
+    {
+      "n": 8,
+      "total": 42,
+      "pairDepth": 26,
+      "local": [
+        {
+          "g": 0,
+          "w": 16,
+          "omega": 1,
+          "s": 10,
+          "d": 11
+        },
+        {
+          "g": 1,
+          "w": 26,
+          "omega": 6,
+          "s": 13,
+          "d": 26
+        }
+      ],
+      "events": 11,
+      "slopeCells": 12,
+      "rankChecks": 768
+    },
+    {
+      "n": 4,
+      "total": 16,
+      "pairDepth": 12,
+      "local": [
+        {
+          "g": 0,
+          "w": 4,
+          "omega": 4,
+          "s": 4,
+          "d": 4
+        },
+        {
+          "g": 1,
+          "w": 12,
+          "omega": 1,
+          "s": 6,
+          "d": 12
+        }
+      ],
+      "events": 3,
+      "slopeCells": 4,
+      "rankChecks": 64
+    },
+    {
+      "n": 4,
+      "total": 13,
+      "pairDepth": 10,
+      "local": [
+        {
+          "g": 0,
+          "w": 5,
+          "omega": 5,
+          "s": 5,
+          "d": 5
+        },
+        {
+          "g": 1,
+          "w": 8,
+          "omega": 2,
+          "s": 5,
+          "d": 6
+        }
+      ],
+      "events": 3,
+      "slopeCells": 4,
+      "rankChecks": 64
+    },
+    {
+      "n": 6,
+      "total": 21,
+      "pairDepth": 15,
+      "local": [
+        {
+          "g": 0,
+          "w": 6,
+          "omega": 1,
+          "s": 5,
+          "d": 6
+        },
+        {
+          "g": 1,
+          "w": 15,
+          "omega": 1,
+          "s": 7,
+          "d": 15
+        }
+      ],
+      "events": 7,
+      "slopeCells": 8,
+      "rankChecks": 288
+    },
+    {
+      "n": 4,
+      "total": 17,
+      "pairDepth": 14,
+      "local": [
+        {
+          "g": 0,
+          "w": 3,
+          "omega": 3,
+          "s": 3,
+          "d": 3
+        },
+        {
+          "g": 1,
+          "w": 14,
+          "omega": 4,
+          "s": 10,
+          "d": 14
+        }
+      ],
+      "events": 2,
+      "slopeCells": 3,
+      "rankChecks": 48
+    },
+    {
+      "n": 6,
+      "total": 20,
+      "pairDepth": 17,
+      "local": [
+        {
+          "g": 0,
+          "w": 5,
+          "omega": 1,
+          "s": 3,
+          "d": 4
+        },
+        {
+          "g": 1,
+          "w": 15,
+          "omega": 2,
+          "s": 13,
+          "d": 15
+        }
+      ],
+      "events": 5,
+      "slopeCells": 6,
+      "rankChecks": 216
+    },
+    {
+      "n": 10,
+      "total": 51,
+      "pairDepth": 39,
+      "local": [
+        {
+          "g": 0,
+          "w": 47,
+          "omega": 5,
+          "s": 22,
+          "d": 39
+        },
+        {
+          "g": 1,
+          "w": 4,
+          "omega": 4,
+          "s": 4,
+          "d": 4
+        }
+      ],
+      "events": 24,
+      "slopeCells": 25,
+      "rankChecks": 2500
+    },
+    {
+      "n": 6,
+      "total": 32,
+      "pairDepth": 29,
+      "local": [
+        {
+          "g": 0,
+          "w": 3,
+          "omega": 3,
+          "s": 3,
+          "d": 3
+        },
+        {
+          "g": 1,
+          "w": 29,
+          "omega": 12,
+          "s": 17,
+          "d": 29
+        }
+      ],
+      "events": 6,
+      "slopeCells": 7,
+      "rankChecks": 252
+    },
+    {
+      "n": 6,
+      "total": 19,
+      "pairDepth": 15,
+      "local": [
+        {
+          "g": 0,
+          "w": 17,
+          "omega": 2,
+          "s": 11,
+          "d": 15
+        },
+        {
+          "g": 1,
+          "w": 2,
+          "omega": 2,
+          "s": 2,
+          "d": 2
+        }
+      ],
+      "events": 7,
+      "slopeCells": 8,
+      "rankChecks": 288
+    },
+    {
+      "n": 10,
+      "total": 42,
+      "pairDepth": 25,
+      "local": [
+        {
+          "g": 0,
+          "w": 31,
+          "omega": 4,
+          "s": 17,
+          "d": 24
+        },
+        {
+          "g": 1,
+          "w": 11,
+          "omega": 1,
+          "s": 7,
+          "d": 8
+        }
+      ],
+      "events": 18,
+      "slopeCells": 19,
+      "rankChecks": 1900
+    },
+    {
+      "n": 10,
+      "total": 57,
+      "pairDepth": 34,
+      "local": [
+        {
+          "g": 0,
+          "w": 17,
+          "omega": 3,
+          "s": 10,
+          "d": 14
+        },
+        {
+          "g": 1,
+          "w": 40,
+          "omega": 4,
+          "s": 17,
+          "d": 34
+        }
+      ],
+      "events": 20,
+      "slopeCells": 21,
+      "rankChecks": 2100
+    },
+    {
+      "n": 6,
+      "total": 16,
+      "pairDepth": 14,
+      "local": [
+        {
+          "g": 0,
+          "w": 15,
+          "omega": 1,
+          "s": 9,
+          "d": 14
+        },
+        {
+          "g": 1,
+          "w": 1,
+          "omega": 1,
+          "s": 1,
+          "d": 1
+        }
+      ],
+      "events": 10,
+      "slopeCells": 11,
+      "rankChecks": 396
+    },
+    {
+      "n": 10,
+      "total": 35,
+      "pairDepth": 28,
+      "local": [
+        {
+          "g": 0,
+          "w": 34,
+          "omega": 1,
+          "s": 19,
+          "d": 28
+        },
+        {
+          "g": 1,
+          "w": 1,
+          "omega": 1,
+          "s": 1,
+          "d": 1
+        }
+      ],
+      "events": 22,
+      "slopeCells": 23,
+      "rankChecks": 2300
+    },
+    {
+      "n": 10,
+      "total": 43,
+      "pairDepth": 30,
+      "local": [
+        {
+          "g": 0,
+          "w": 20,
+          "omega": 4,
+          "s": 11,
+          "d": 16
+        },
+        {
+          "g": 1,
+          "w": 23,
+          "omega": 2,
+          "s": 19,
+          "d": 21
+        }
+      ],
+      "events": 16,
+      "slopeCells": 17,
+      "rankChecks": 1700
+    },
+    {
+      "n": 10,
+      "total": 34,
+      "pairDepth": 26,
+      "local": [
+        {
+          "g": 0,
+          "w": 29,
+          "omega": 1,
+          "s": 12,
+          "d": 26
+        },
+        {
+          "g": 1,
+          "w": 5,
+          "omega": 1,
+          "s": 4,
+          "d": 5
+        }
+      ],
+      "events": 23,
+      "slopeCells": 24,
+      "rankChecks": 2400
+    }
+  ],
+  "totals": {
+    "pairWitnesses": 23838,
+    "physicalSigns": 4019859,
+    "weightedControls": 40,
+    "oracleRankChecks": 222165
+  }
+}
