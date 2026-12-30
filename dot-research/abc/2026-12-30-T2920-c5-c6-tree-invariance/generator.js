@@ -1,0 +1,14 @@
+
+function c6R(a,b=1n){return rat(BigInt(a),BigInt(b));}
+function c6add(a,b){return rat(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);}
+function c6mul(a,b){return rat(a[0]*b[0],a[1]*b[1]);}
+function c6div(a,b){return rat(a[0]*b[1],a[1]*b[0]);}
+function c6pow(a,k){return rat(a[0]**BigInt(k),a[1]**BigInt(k));}
+function c6va(a,b){return a.map((x,j)=>c6add(x,b[j]));}
+function c6vm(a,s){return a.map(x=>c6mul(x,s));}
+function c6HardStock(M=32,ex=200,lambda=6144){M=BigInt(M);let k=3,m=2,levels=[[2,3],[1,3],[1,2]],Q=[1,2,3].map(b=>M**BigInt(12*(k-b))),B=Q.map(q=>[rat(144n,q),rat(1n,q*q)]),T=levels.map(([a,h])=>rat(Q[h-1]*BigInt((h-a)**2),144n)),paths=Array.from({length:8},(_,i)=>[i>>2&1,i>>1&1,i&1]),leaves=[];
+for(let path of paths){let x=c6R(0),Y=[c6R(0),c6R(0)],V=[c6R(0),c6R(0)];for(let j=0;j<3;j++){let t=T[j],dig=path[j],s=rat(1n,M**BigInt(ex*j)),u=c6add(c6R(1),rat(BigInt(dig),2n*M**10n)),f=[c6div(c6mul(c6R(2),c6pow(u,3)),c6mul(c6R(3),t)),c6div(c6pow(u,4),c6mul(c6R(6),c6pow(t,2)))],der=[c6div(c6mul(c6R(2),c6pow(u,2)),t),c6div(c6mul(c6R(2),c6pow(u,3)),c6mul(c6R(3),c6pow(t,2)))];x=c6add(x,c6mul(s,u));Y=c6va(c6va(Y,c6vm(V,c6mul(s,u))),c6vm(f,c6pow(s,2)));V=c6va(V,c6vm(der,s));}leaves.push({x,Y,V,path});}
+let lam=rat(1n,1n<<BigInt(lambda)),P=[],F=[],N=[],sec=[c6add(B[1][0],[-B[0][0][0],B[0][0][1]]),c6add(B[2][0],[-B[1][0][0],B[1][0][1]])],slopes=[c6add(sec[0],c6R(-1)),c6mul(c6add(sec[0],sec[1]),rat(1n,2n)),c6add(sec[1],c6R(1))];for(let {x,Y,V} of leaves)for(let b=1;b<=3;b++){let lb=c6mul(lam,c6R(b)),Z=c6va(c6va(Y,c6vm(V,lb)),c6vm(B[b-1],c6pow(lam,2)));P.push([c6add(x,lb),...c6vm(Z,c6pow(lam,2))]);N.push(c6mul(c6pow(lam,2),c6add(V[0],c6mul(lam,slopes[b-1]))));}
+for(let [i,j] of comb(8,2)){let s=leaves[i].path.findIndex((x,h)=>x!==leaves[j].path[h]),[a,b]=levels[s];F.push([i*k+a-1,i*k+b-1,j*k+a-1,j*k+b-1]);}
+let D=P.flat().map(x=>x[1]).reduce(lcm,1n),X=P.map(p=>p.map(([n,d])=>n*(D/d)));let projection=0,projectionBad=0;for(let [i,p] of X.entries())for(let [j,q] of X.entries())if(i!==j){let [n,d]=N[i],v=n*(p[0]-q[0])-d*(p[1]-q[1]);projection++;if(v<=0n)projectionBad++;}return {M:String(M),ex,lambda,X:X.map(p=>p.map(String)),F,D:String(D),projection,projectionBad,jets:leaves.map(a=>({x:a.x.map(String),Y:a.Y.map(v=>v.map(String)),V:a.V.map(v=>v.map(String))}))};}
+function checkC6Facets(P,F){let Q=P.map(p=>p.map(BigInt)),n=Q.length,ns=Q.map(p=>dot(p,p)),test=0,bad=[];for(let H of F){let a=H[0],u=sub(Q[H[1]],Q[a]),v=sub(Q[H[2]],Q[a]),w=sub(Q[H[3]],Q[a]),X=[cross(v,w),cross(w,u),cross(u,v)],d=dot(u,X[0]);if(!d){bad.push({H,deg:true});continue;}let Z=H.slice(1).map(i=>ns[i]-ns[a]),B=Array.from({length:3},(_,j)=>Z.reduce((s,x,k)=>s+x*X[k][j],0n)),c=d*ns[a]-dot(B,Q[a]);let s=BigInt(bsg(d));for(let i=0;i<n;i++)if(!H.includes(i)){let t=(d*ns[i]-dot(B,Q[i])-c)*s;test++;if(t<=0n)bad.push({H,i,sign:Number(bsg(t))});}}return {test,bad};}
