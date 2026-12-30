@@ -1,0 +1,6 @@
+Command: node replay.js (actual full-cactus order, independent gap GF and rotation/projection controls).
+generating-function-proof.md 5962 40077bafadc6143680950b24f0017efb34395e0e984be19fcd3f96a507d507b0
+replay.js 16121 c0aee52b7c0720dd1a6d80e64a3bd844c8e80986ef5c555865d01051ec89d85d
+native.json 3473 cb6eb31b512f853c3079fb9774ce348ba49935beec899b70f61775f691c8eb4a
+native.log 2198 1e894d8594aa328a2e33830209b96a70a8533d5b2d419a18381942cf6c99b870
+proof.md 22703 8f212a0764574a2d13db20d3db8cc4e45ca1bb6d085b354e852b83a9c7a71ca2
