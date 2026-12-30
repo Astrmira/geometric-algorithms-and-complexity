@@ -1,0 +1,3 @@
+# B5: nonmonotone unique-matching price on two-face alternating rim with one missing demand
+
+At singleton runs r=4..7, removing a nonadjacent cross demand raises exact unique-matching paid price from r to r+1. General all-r construction upper r+1 for nonadjacent, r for adjacent. Finite negative lower only r4..7, using actual saturated single-pair barriers, region tree routes and exhaustive implication contradictions. Both independent native results match full JSON (negative JSON-lines parsed into array): 3,668,104 route checks, 7,231 exact dual contradictions, 780 actual positive controls. No arbitrary-size lower or arbitrary run multiplicity extension claimed.
