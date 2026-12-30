@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-triangulation-ambiguity-fpt-proof.md
+Standalone replay /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-triangulation-ambiguity-fpt-replay.js (18791 bytes SHA256 8472d1c63e1476a998ea03f92472c282ffc66a0ed435d466bf1b725cae174874), native /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-triangulation-ambiguity-fpt-native.json. Node 24.24.0 wall 2.544s exit0. No external dependencies.
