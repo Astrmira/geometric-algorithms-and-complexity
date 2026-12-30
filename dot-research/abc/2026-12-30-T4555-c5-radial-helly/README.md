@@ -1,0 +1,1 @@
+Rebuild the complete expected.json byte-for-byte using `node rebuild-expected.js`, then run `node replay.js`. All expected parts are lossless. Root native replay independently matched the exact full trace bank. Scope: fixed trace radial feasibility, not a resolution of free H(16,3).

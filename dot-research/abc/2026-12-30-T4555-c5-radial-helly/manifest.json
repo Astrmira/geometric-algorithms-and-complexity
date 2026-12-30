@@ -1,0 +1,188 @@
+{
+  "title": "General radial Helly elimination in original geometry and full two-origin physical trace certificates",
+  "original": [
+    {
+      "alias": "proof.md",
+      "sha256": "d537cc3d00051d9cd6e4ca581bb5050c71042bc474f9e761d14994ecaed5a502",
+      "bytes": 17905
+    },
+    {
+      "alias": "util.js",
+      "sha256": "17ef34e76f981f20eefc355b198549ecdfe2c8af882ad1ce9620b85af3570586",
+      "bytes": 1039
+    },
+    {
+      "alias": "det.js",
+      "sha256": "3b26c6cf83258e864257860023181ff04ad52a4bd199349692817f890aaf3fee",
+      "bytes": 397
+    },
+    {
+      "alias": "cones.js",
+      "sha256": "101b2bc9fd8499c31bec01df6429d2d6463ea4f56ddfa5cd8375185710ff60c2",
+      "bytes": 635
+    },
+    {
+      "alias": "spheres.js",
+      "sha256": "cfe55ce43117f950755a16040ed4e367f59ad32717566b52d0cd49dce991fb91",
+      "bytes": 1357
+    },
+    {
+      "alias": "multi-shell.js",
+      "sha256": "1e711782c98597097611df2761d26d9c33684e8798d62118334ebee24cfcb20c",
+      "bytes": 3455
+    },
+    {
+      "alias": "general.js",
+      "sha256": "50a439e4f61337cdce0279bd165a881426e4d28f425a54fd655c73dfca506906",
+      "bytes": 6155
+    },
+    {
+      "alias": "literal.js",
+      "sha256": "effcaf7610a05531d0101d044fcce595e5a7a66bf74193a1b43d5e469820002c",
+      "bytes": 2748
+    },
+    {
+      "alias": "driver.js",
+      "sha256": "4e0af71a53afa9866ed6259032f091772196522c1aee02b9bd2b447f8bab0ba1",
+      "bytes": 1563
+    },
+    {
+      "alias": "replay.js",
+      "sha256": "57a3800a285d050ddaae3b4bb2daae853bd8671b480375e8d0814e9575b5e245",
+      "bytes": 367
+    },
+    {
+      "alias": "hash.js",
+      "sha256": "c7756a4f70cf68a77cca30d4d9fdf05e57f65b0c36d890144a62756d01c564d7",
+      "bytes": 1209
+    },
+    {
+      "alias": "input.json",
+      "sha256": "b659d1692743ddc66ea297df8941b734a005be1c4ef9a350e4c19c097b202e9b",
+      "bytes": 1287
+    },
+    {
+      "alias": "expected.json",
+      "sha256": "2de6474c518fc5ddb80e66387731fdc87d71609a081ebe49dbd5551de9d337b0",
+      "bytes": 315958
+    },
+    {
+      "alias": "replay-results.json",
+      "sha256": "f25e85cb76373414235ef2e9062e0f6e979accb9bb4c06c037286007bfa6d02f",
+      "bytes": 1423
+    }
+  ],
+  "expectedParts": [
+    {
+      "alias": "expected-parts/part-00.json.txt",
+      "sha256": "f1b63e4cf325566690b1accae14d68a5b10099931466f2fe7863b4fb4cbf9685",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-01.json.txt",
+      "sha256": "22396575a04031511d65976aa2dc11823f0fbe8778adbaa87697c64d8037f5eb",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-02.json.txt",
+      "sha256": "56e390e0be09c1491cf46f134fd0aa3e9de3de5a2676ee693975a6af221d0009",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-03.json.txt",
+      "sha256": "9b2e046ed25c61698e6275d62ee8201817051bf5482b5a36eb6f078fa63a79d3",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-04.json.txt",
+      "sha256": "e3891013c493eff6e8197a88665bf33b9f531269c3cbe25c415a2723a5943c07",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-05.json.txt",
+      "sha256": "fceed75486e529d66fe4e59c0f4dbe9e1d58db52bcabdf4d8334140c50463b9a",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-06.json.txt",
+      "sha256": "c0b1846af8d8a7b949386dc90a8e2e9efbc0287d7254800d2f79e5bbb3e34fff",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-07.json.txt",
+      "sha256": "ee909ac8cdb994623b96f8afbc91efb2d3840914cce55ef3b30640067f814ba3",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-08.json.txt",
+      "sha256": "737872a22df08dda569aa4809bf5f20eda64cff249b636371cec37ab1cf7dbec",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-09.json.txt",
+      "sha256": "08203ede0c5722dabe3206f7e03a5a56155b08ea5e369a27dadf2c1ea850e2ec",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-10.json.txt",
+      "sha256": "8f5c890bf77cf68ab5e22aff7b684b40f4f411f97f549c8e86578c4d091a2749",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-11.json.txt",
+      "sha256": "101f9285fe167fff6575180da9c5ed95219e0551c6f4bf9fcd481877ac7c9e78",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-12.json.txt",
+      "sha256": "c1925a79a52c3db55d8cbc6b7ac2ccdc15abdba224b04e329a7e494804e21506",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-13.json.txt",
+      "sha256": "0444e621ca784fd513295cafecfce3d60dca2d0428768c6df39bdc0f26ec7787",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-14.json.txt",
+      "sha256": "4fcdae0c97fe7b9afe6196703277185f9c78da98a9b2fa6372e4ef69d41f08ba",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-15.json.txt",
+      "sha256": "adfa50ad448da78e637757fae86eb3dd76381f4abc99963288705423037e0422",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-16.json.txt",
+      "sha256": "3fbfb73bdd45775a4b30578ac387320fc5b6d950afcb0adba4ba501a372ec7e2",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-17.json.txt",
+      "sha256": "ec31a6b03a7ac2538d1ae4f9b81d4e127d8980bfaa2e8b6e53ac76cf936627e6",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-18.json.txt",
+      "sha256": "c5332b5deca7dfc841f039e37e448747e189587d4467a218cad2fa8e2b8a6f3d",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-19.json.txt",
+      "sha256": "29a04ba13352ec0573645c17b177ace5592ef62e552515b266729a457e24f4b4",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-20.json.txt",
+      "sha256": "89bfeebbdc1c16bfe56f11e3f891335dca33b812f6c5bb2b93f60940bc9e373e",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-21.json.txt",
+      "sha256": "315b127f9f45f81644550b77fa20d5d46e4490b1dcc552df8175be28b15cb4d9",
+      "bytes": 958
+    }
+  ],
+  "run": "node rebuild-expected.js && node replay.js"
+}

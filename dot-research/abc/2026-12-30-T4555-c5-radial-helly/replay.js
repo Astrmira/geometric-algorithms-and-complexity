@@ -1,0 +1,1 @@
+'use strict';const fs=require('fs'),source=['util.js','det.js','cones.js','spheres.js','multi-shell.js','general.js','literal.js','driver.js'].map(n=>fs.readFileSync(n,'utf8')).join('\n');let r=new Function('input','expected',source)(JSON.parse(fs.readFileSync('input.json','utf8')),JSON.parse(fs.readFileSync('expected.json','utf8')));console.log(JSON.stringify(r));
