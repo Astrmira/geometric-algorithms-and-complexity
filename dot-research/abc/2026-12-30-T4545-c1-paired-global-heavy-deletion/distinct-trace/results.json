@@ -1,0 +1,147 @@
+{
+  "banks": [
+    {
+      "k": 1,
+      "m": 1,
+      "j": 0,
+      "labels": 8,
+      "effectiveBits": 4,
+      "empty": 8,
+      "nonempty": 8
+    },
+    {
+      "k": 1,
+      "m": 1,
+      "j": 1,
+      "labels": 8,
+      "effectiveBits": 3,
+      "empty": 4,
+      "nonempty": 4
+    },
+    {
+      "k": 2,
+      "m": 2,
+      "j": 0,
+      "labels": 128,
+      "effectiveBits": 8,
+      "empty": 64,
+      "nonempty": 192
+    },
+    {
+      "k": 2,
+      "m": 2,
+      "j": 1,
+      "labels": 128,
+      "effectiveBits": 7,
+      "empty": 32,
+      "nonempty": 96
+    },
+    {
+      "k": 2,
+      "m": 2,
+      "j": 2,
+      "labels": 128,
+      "effectiveBits": 6,
+      "empty": 16,
+      "nonempty": 48
+    },
+    {
+      "k": 3,
+      "m": 2,
+      "j": 0,
+      "labels": 384,
+      "effectiveBits": 10,
+      "empty": 128,
+      "nonempty": 896
+    },
+    {
+      "k": 3,
+      "m": 2,
+      "j": 1,
+      "labels": 384,
+      "effectiveBits": 9,
+      "empty": 64,
+      "nonempty": 448
+    },
+    {
+      "k": 3,
+      "m": 2,
+      "j": 2,
+      "labels": 384,
+      "effectiveBits": 8,
+      "empty": 32,
+      "nonempty": 224
+    },
+    {
+      "k": 4,
+      "m": 2,
+      "j": 0,
+      "labels": 1024,
+      "effectiveBits": 12,
+      "empty": 256,
+      "nonempty": 3840
+    },
+    {
+      "k": 4,
+      "m": 2,
+      "j": 1,
+      "labels": 1024,
+      "effectiveBits": 11,
+      "empty": 128,
+      "nonempty": 1920
+    },
+    {
+      "k": 4,
+      "m": 2,
+      "j": 2,
+      "labels": 1024,
+      "effectiveBits": 10,
+      "empty": 64,
+      "nonempty": 960
+    },
+    {
+      "k": 5,
+      "m": 3,
+      "j": 0,
+      "labels": 10240,
+      "effectiveBits": 16,
+      "empty": 2048,
+      "nonempty": 63488
+    },
+    {
+      "k": 5,
+      "m": 3,
+      "j": 1,
+      "labels": 10240,
+      "effectiveBits": 15,
+      "empty": 1024,
+      "nonempty": 31744
+    },
+    {
+      "k": 5,
+      "m": 3,
+      "j": 2,
+      "labels": 10240,
+      "effectiveBits": 14,
+      "empty": 512,
+      "nonempty": 15872
+    },
+    {
+      "k": 5,
+      "m": 3,
+      "j": 3,
+      "labels": 10240,
+      "effectiveBits": 13,
+      "empty": 256,
+      "nonempty": 7936
+    }
+  ],
+  "effectiveQueries": 132312,
+  "emptyQueries": 4636,
+  "nonemptyTraces": 127676,
+  "reconstructedAddresses": 127676,
+  "layerBlockTests": 649368,
+  "absentLayerRecovery": 211552,
+  "crossPrecisionDisjointTests": 127676,
+  "formulaChecks": 15
+}
