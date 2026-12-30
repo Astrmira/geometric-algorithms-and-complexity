@@ -1,0 +1,223 @@
+{
+  "banks": [
+    {
+      "g": 3,
+      "N": 66,
+      "queries": 625,
+      "samples": [
+        {
+          "m": 66,
+          "classes": 175,
+          "regimes": 130
+        },
+        {
+          "m": 19,
+          "classes": 71,
+          "regimes": 40
+        },
+        {
+          "m": 30,
+          "classes": 150,
+          "regimes": 60
+        },
+        {
+          "m": 36,
+          "classes": 175,
+          "regimes": 74
+        },
+        {
+          "m": 45,
+          "classes": 197,
+          "regimes": 88
+        },
+        {
+          "m": 48,
+          "classes": 178,
+          "regimes": 98
+        }
+      ]
+    },
+    {
+      "g": 5,
+      "N": 110,
+      "queries": 625,
+      "samples": [
+        {
+          "m": 110,
+          "classes": 189,
+          "regimes": 210
+        },
+        {
+          "m": 45,
+          "classes": 206,
+          "regimes": 88
+        },
+        {
+          "m": 52,
+          "classes": 218,
+          "regimes": 100
+        },
+        {
+          "m": 63,
+          "classes": 201,
+          "regimes": 120
+        },
+        {
+          "m": 76,
+          "classes": 217,
+          "regimes": 144
+        },
+        {
+          "m": 74,
+          "classes": 207,
+          "regimes": 146
+        }
+      ]
+    },
+    {
+      "g": 8,
+      "N": 173,
+      "queries": 625,
+      "samples": [
+        {
+          "m": 173,
+          "classes": 166,
+          "regimes": 324
+        },
+        {
+          "m": 51,
+          "classes": 208,
+          "regimes": 100
+        },
+        {
+          "m": 77,
+          "classes": 205,
+          "regimes": 150
+        },
+        {
+          "m": 88,
+          "classes": 228,
+          "regimes": 168
+        },
+        {
+          "m": 104,
+          "classes": 196,
+          "regimes": 198
+        },
+        {
+          "m": 131,
+          "classes": 180,
+          "regimes": 242
+        }
+      ]
+    },
+    {
+      "g": 11,
+      "N": 230,
+      "queries": 625,
+      "samples": [
+        {
+          "m": 230,
+          "classes": 170,
+          "regimes": 426
+        },
+        {
+          "m": 97,
+          "classes": 218,
+          "regimes": 184
+        },
+        {
+          "m": 108,
+          "classes": 219,
+          "regimes": 208
+        },
+        {
+          "m": 128,
+          "classes": 199,
+          "regimes": 246
+        },
+        {
+          "m": 139,
+          "classes": 220,
+          "regimes": 258
+        },
+        {
+          "m": 179,
+          "classes": 178,
+          "regimes": 336
+        }
+      ]
+    }
+  ],
+  "samples": 24,
+  "actualQueries": 15000,
+  "actualPowerChecks": 1355625,
+  "coefficientChecks": 1355625,
+  "rayReferenceChecks": 87846,
+  "rayPrefixChecks": 93121,
+  "apexChecks": 242,
+  "rangeChecks": 105584,
+  "rankBankChecks": 22853,
+  "bankCapChecks": 20690,
+  "regimeChecks": 120,
+  "arrangementChecks": 5983,
+  "Dzero": 1800,
+  "DpositiveBoundary": 2650,
+  "Dnegative": 1800,
+  "exactPowerZeros": 2442,
+  "skippedRich": 42427,
+  "transferBanks": [
+    {
+      "g": 3,
+      "N": 9,
+      "centers": 159,
+      "lambda": "257/256",
+      "T": "64/1",
+      "tau": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "g": 4,
+      "N": 12,
+      "centers": 162,
+      "lambda": "513/512",
+      "T": "128/1",
+      "tau": [
+        5,
+        4,
+        3,
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "g": 5,
+      "N": 15,
+      "centers": 165,
+      "lambda": "513/512",
+      "T": "128/1",
+      "tau": [
+        6,
+        5,
+        4,
+        3,
+        3,
+        2
+      ]
+    }
+  ],
+  "parallelPowerChecks": 5850,
+  "dilationSignChecks": 5850,
+  "concurrentSignChecks": 5850,
+  "strictlyBoundarySeparated": 36,
+  "apexLineChecks": 36,
+  "transversalStates": 51644,
+  "transversalChecks": 18
+}
