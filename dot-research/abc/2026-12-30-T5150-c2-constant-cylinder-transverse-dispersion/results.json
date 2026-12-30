@@ -1,0 +1,59 @@
+{
+  "banks": [
+    {
+      "kind": "transverse",
+      "bits": 12,
+      "gapBit": 24,
+      "labels": 16,
+      "grid": 81,
+      "rho": "1/4",
+      "near": 9,
+      "far": 45
+    },
+    {
+      "kind": "transverse",
+      "bits": 80,
+      "gapBit": 26,
+      "labels": 16,
+      "grid": 81,
+      "rho": "1/4",
+      "near": 9,
+      "far": 45
+    },
+    {
+      "kind": "transverse",
+      "bits": 200,
+      "gapBit": 30,
+      "labels": 16,
+      "grid": 81,
+      "rho": "1/4",
+      "near": 9,
+      "far": 45
+    },
+    {
+      "kind": "exact_parabolic_inversion",
+      "bits": 500,
+      "gapBit": 16,
+      "labels": 12
+    },
+    {
+      "kind": "exact_parabolic_inversion",
+      "bits": 800,
+      "gapBit": 24,
+      "labels": 12
+    }
+  ],
+  "sphere_power_signs": 96,
+  "chart_identities": 291,
+  "quadratic_comparability": 291,
+  "inner_scalar_list_checks": 24,
+  "radial_buffer_checks": 36,
+  "three_list_opposite": 9,
+  "outer_same_sign": 6,
+  "normalized_true_difference_checks": 48,
+  "inner_grid_pairs": 9720,
+  "scalar_adaptive_code_checks": 3,
+  "inversion_power_equivalence": 48,
+  "inversion_band_checks": 24,
+  "inversion_radial_gap_checks": 22
+}
