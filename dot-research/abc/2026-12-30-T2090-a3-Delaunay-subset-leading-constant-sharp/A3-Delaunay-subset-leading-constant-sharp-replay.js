@@ -1,0 +1,32 @@
+/* Exact integer controls for asymptotically sharp optimal Delaunay-subset navigation price. */
+const assert=(x,m)=>{if(!x)throw Error(m||"assert")},abs=x=>x<0n?-x:x,sgn=x=>x<0n?-1:x>0n?1:0,dist=(a,b)=>(a[0]-b[0])**2n+(a[1]-b[1])**2n,orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),sign2=(a,b)=>sgn(a)*sgn(b),key=(a,b)=>Math.min(a,b)+","+Math.max(a,b);
+function incircle(a,b,c,d){let x=a[0]-d[0],y=a[1]-d[1],u=b[0]-d[0],v=b[1]-d[1],s=c[0]-d[0],t=c[1]-d[1];return (x*x+y*y)*(u*t-v*s)-(u*u+v*v)*(x*t-y*s)+(s*s+t*t)*(x*v-y*u)}
+function cross(a,b,c,d){return sign2(orient(a,b,c),orient(a,b,d))<0&&sign2(orient(c,d,a),orient(c,d,b))<0}
+function base(n,m,p){let E=n-m-3,D=4*m+4,K=D,G=(E+1)*D,C=G+E*D+K+10,scale=1n<<BigInt(2*p+1),yscale=1n<<BigInt(p+1),P=[[0n,0n]],A=[0],B=[],theta=[],h=BigInt(K*G),forced=[];
+assert(E>=1&&m>=1);for(let i=1;i<=E;i++)theta.push(2*((i-1)%(m+1)));
+for(let i=1;i<=E+1;i++){let y=BigInt(G+(i-1)*D),f2=y*y-2n*h;A.push(P.length);P.push([f2,yscale*y]);if(i>=2&&i<=E&&theta[i-1]>theta[i-2])forced.push([P.length-1,(theta[i-1])/2]);if(i<=E)h+=BigInt(D*theta[i-1])}
+B.push(P.length);P.push([scale,0n]);for(let j=1;j<=m;j++){let z=BigInt(2*j-1),g2=2n*BigInt(C)*z-z*z;B.push(P.length);P.push([scale+g2,yscale*z])}assert(P.length===n);forced=forced.map(([i,j])=>[i,B[j]]);assert(forced.length===E-Math.ceil(E/(m+1)));
+return {P,A,B,theta,forced,E,D,K,G,C,scale,p}}
+function perturb(X,jitter,seed){let Q=1n<<BigInt(jitter);function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return BigInt((seed>>>9)%40001-20000)}let P=X.P.map((p,i)=>i===X.A[0]||i===X.B[0]?p.map(x=>Q*x):[Q*p[0]+rnd(),Q*p[1]+rnd()]);return {...X,P,scale:X.scale*Q,jitter}}
+function quick(X){let {P,A,B,forced}=X,n=P.length,b=B[0],a=A[0],order=[a,...B,...A.slice(1).reverse()];for(let i=0;i<n;i++)if(orient(P[order[i]],P[order[(i+1)%n]],P[order[(i+2)%n]])<=0n)return false;
+for(let i=0;i<A.length-1;i++){let v=A[i],w=A[i+1],ori=sgn(orient(P[b],P[v],P[w]));if(!ori)return false;for(let t=0;t<n;t++)if(t!==b&&t!==v&&t!==w&&ori*sgn(incircle(P[b],P[v],P[w],P[t]))>=0)return false}
+for(let i of A.slice(1))for(let j of B)if(dist(P[a],P[j])>=dist(P[i],P[j]))return false;
+for(let i of B.slice(1))for(let j of A)if(dist(P[b],P[j])>=dist(P[i],P[j]))return false;
+for(let [v,t] of forced){let k=A.indexOf(v);if(k<=0||k+1>=A.length)return false;if(dist(P[v],P[t])>=dist(P[A[k-1]],P[t])||dist(P[v],P[t])>=dist(P[A[k+1]],P[t])||dist(P[b],P[t])>=dist(P[v],P[t]))return false}
+return true}
+function verify(X,fullRecovery){let {P,A,B,forced}=X,n=P.length,a=A[0],b=B[0],order=[a,...B,...A.slice(1).reverse()],trips=0,quads=0,fanTests=0,nearestTests=0,rowTests=0,crossTests=0,ds=new Set();
+for(let i=0;i<n;i++)for(let j=0;j<i;j++){let q=dist(P[i],P[j]).toString();if(ds.has(q))return null;ds.add(q)}
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){trips++;if(orient(P[order[i]],P[order[j]],P[order[k]])<=0n)return null}
+let fan=[];for(let i=0;i<A.length-1;i++){let q=[b,A[i],A[i+1]],o=sgn(orient(...q.map(i=>P[i])));assert(o);for(let j=0;j<n;j++)if(!q.includes(j)){fanTests++;assert(o*sgn(incircle(...q.map(i=>P[i]),P[j]))<0)}fan.push(q)}
+let dchecks=0,triangles=[],tedges=new Set();
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)for(let l=k+1;l<n;l++){quads++;if(!sgn(incircle(P[i],P[j],P[k],P[l])))return null}
+if(fullRecovery){for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){let q=[i,j,k],o=sgn(orient(P[i],P[j],P[k])),empty=true;for(let l=0;l<n;l++)if(l!==i&&l!==j&&l!==k){dchecks++;let z=o*sgn(incircle(P[i],P[j],P[k],P[l]));if(z>0){empty=false;break}}if(empty){triangles.push(q);tedges.add(key(i,j));tedges.add(key(i,k));tedges.add(key(j,k))}}assert(triangles.length===n-2&&tedges.size===2*n-3);for(let q of fan)assert(triangles.some(t=>t.every(v=>q.includes(v))))}
+for(let i of A.slice(1))for(let j of B){nearestTests++;assert(dist(P[a],P[j])<dist(P[i],P[j]))}
+for(let i of B.slice(1))for(let j of A){nearestTests++;assert(dist(P[b],P[j])<dist(P[i],P[j]))}
+let forcedChecks=0;for(let [v,t] of forced){let k=A.indexOf(v),cand=[A[k-1],A[k+1],b];assert(cand.filter(w=>dist(P[w],P[t])<dist(P[v],P[t])).length===1&&dist(P[b],P[t])<dist(P[v],P[t]));if(fullRecovery){let N=P.map((_,w)=>w).filter(w=>w!==v&&tedges.has(key(v,w)));assert(N.length===3&&cand.every(w=>N.includes(w)));assert(N.filter(w=>dist(P[w],P[t])<dist(P[v],P[t])).length===1)}forcedChecks+=3}
+let S=new Map();function add(u,v){if(u!==v)S.set(key(u,v),[Math.min(u,v),Math.max(u,v)])}for(let Q of [A,B]){for(let j=1;j<Q.length;j++){add(Q[j-1],Q[j]);add(Q[0],Q[j])}}add(a,b);let edges=[...S.values()],N=P.map((_,i)=>edges.filter(e=>e.includes(i)).map(e=>e[0]===i?e[1]:e[0]));for(let s=0;s<n;s++)for(let t=0;t<n;t++)if(s!==t){rowTests++;assert(N[s].some(u=>dist(P[u],P[t])<dist(P[s],P[t])))}for(let i=0;i<edges.length;i++)for(let j=0;j<i;j++){let e=edges[i],f=edges[j];if(e.some(v=>f.includes(v)))continue;crossTests++;assert(!cross(P[e[0]],P[e[1]],P[f[0]],P[f[1]]))}
+let altUpper=edges.reduce((s,[u,v])=>s+abs(P[u][0]-P[v][0])+abs(P[u][1]-P[v][1]),0n),lower=forced.reduce((s,[v,t])=>s+abs(P[b][0]-P[v][0]),0n);
+return {n,m:B.length-1,E:X.E,D:X.D,K:X.K,G:X.G,C:X.C,p:X.p,jitter:X.jitter,scale:String(X.scale),sites:P.map(p=>p.map(String)),cyclicOrder:order,theta:X.theta,fan,forced,baseline:edges,fullRecovery,triangles:fullRecovery?triangles:null,trips,quads,fanTests,nearestTests,rowTests,crossTests,forcedChecks,dchecks,ratioLower:[String(lower),String(altUpper)]}}
+let cases=[],banks=[[8,2,24],[12,2,24],[20,3,24],[25,4,24],[36,5,24],[49,6,24],[64,8,24],[81,9,24],[120,10,24],[49,6,48],[120,10,64]];
+for(let [n,m,p0] of banks){let accepted=null;for(let p of [p0,p0+8,p0+16]){let X=base(n,m,p);if(!quick(X))continue;for(let i=0;i<8;i++){let Y=perturb(X,64,n*147+m*29+i*1187);if(!quick(Y))continue;let r=verify(Y,true);if(r){accepted=r;break}}if(accepted)break}assert(accepted,"no verified stock n="+n);cases.push(accepted)}
+let result={cases};if(typeof module!=="undefined"&&module.exports)console.log(JSON.stringify(result,null,2));else{store("A3SubsetSharpData",result);let sum=k=>cases.reduce((s,x)=>s+x[k],0);text({banks:cases.length,counts:cases.map(x=>({n:x.n,m:x.m,forced:x.forced.length,p:x.p,ratio:Number(x.ratioLower[0])/Number(x.ratioLower[1])})),trips:sum("trips"),quads:sum("quads"),fanTests:sum("fanTests"),nearestTests:sum("nearestTests"),rowTests:sum("rowTests"),crossTests:sum("crossTests"),forcedChecks:sum("forcedChecks"),dchecks:sum("dchecks")})}
