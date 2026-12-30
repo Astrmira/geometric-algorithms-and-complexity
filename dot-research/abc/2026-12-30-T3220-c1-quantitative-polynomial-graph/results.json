@@ -1,0 +1,83 @@
+{
+  "stars": [
+    {
+      "d": 2,
+      "lines": 4,
+      "labels": 9,
+      "nearZeroPerSupport": 2,
+      "ownApproxUpper": "2/2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397377",
+      "crossMin": "4074071952668972172536891376818756322102936787331872501272280898708762599526673412366794754/12222215858006916517610674130456268966308810361995617503816842696126287798580020237100384257"
+    },
+    {
+      "d": 4,
+      "lines": 8,
+      "labels": 33,
+      "nearZeroPerSupport": 4,
+      "ownApproxUpper": "25/22407395739679346948952902572503159771566152330325298756997544942898194297396703768017371136",
+      "crossMin": "415555339172235161598762920435513144854499552307850995129772651668293785151720688061413064729/1711110220120968312465494378263877655283233450679386450534357977457680291801202833194053795840"
+    },
+    {
+      "d": 6,
+      "lines": 12,
+      "labels": 73,
+      "nearZeroPerSupport": 6,
+      "ownApproxUpper": "91/418610893136736890728165588968127212096076754898349899505726862342325357101365693120688160768",
+      "crossMin": "26466652885247704677226023435224393343406896620248691721901563001975288669288734731611922998001/46199975943266144436568348213124696692647303168343434164427665391357367878632476496239452487680"
+    },
+    {
+      "d": 10,
+      "lines": 20,
+      "labels": 201,
+      "nearZeroPerSupport": 10,
+      "ownApproxUpper": "451/1194416044723725916683503129398838884732528492626021720560500952478941475116232477670635051417600",
+      "crossMin": "472838817318080426158084023308495586943470355445588515339653318657508368553803457271665197365144877203/20084053542056658309464992335209568146227635633342257699959994698930874964199110182445214785444249600"
+    }
+  ],
+  "starActualSignChecks": 5152,
+  "starSupportIdentityChecks": 624,
+  "starNearZeroCountChecks": 44,
+  "coefficientInterpolationChecks": 49,
+  "lineRestrictionChecks": 15,
+  "convexWeightChecks": 3,
+  "angleBanks": [
+    {
+      "d": 4,
+      "sharedSmall": 0,
+      "wideArc": false,
+      "lines": 8,
+      "expectedMax": 8
+    },
+    {
+      "d": 5,
+      "sharedSmall": 2,
+      "wideArc": false,
+      "lines": 8,
+      "expectedMax": 8
+    },
+    {
+      "d": 6,
+      "sharedSmall": 1,
+      "wideArc": true,
+      "lines": 11,
+      "expectedMax": 11
+    },
+    {
+      "d": 8,
+      "sharedSmall": 3,
+      "wideArc": true,
+      "lines": 13,
+      "expectedMax": 13
+    }
+  ],
+  "angleInequalityChecks": 418,
+  "angleNearZeroChecks": 40,
+  "scaleFailureCounter": {
+    "lines": 9,
+    "nearZeroPerForm": 1,
+    "beta": "9/32768",
+    "eta": "1/65536",
+    "meaning": "no conclusion without beta much smaller than eta hierarchy"
+  },
+  "graphLiftChecks": 441,
+  "graphFeatureSpanChecks": 237
+}
