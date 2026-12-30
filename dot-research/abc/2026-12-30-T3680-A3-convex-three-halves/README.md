@@ -1,0 +1,1 @@
+Root checked uniform exact strict rankings and convex orientation, all residual row options and cyclic crossing, clone projection with exact forced union; both native JSON replays MATCH. Strictly convex six-point 2/sqrt(3) and eight-point 3/2 residual coefficient lower, extended to every fixed N>=8. No universal upper or global sharpness claim.
