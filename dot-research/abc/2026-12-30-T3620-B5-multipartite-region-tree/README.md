@@ -1,0 +1,1 @@
+Root reviewed explicit two-pair diamond, circular contour, degree-two empty-region suppression and long-run expansion. Source SHA and full independent native repeat matched (2,184 true layouts). Upper/lower equality only for stated families; not claimed general optimal.
