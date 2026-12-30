@@ -1,0 +1,3 @@
+# C5: elementary transfer to actual triangular packing
+
+The elementary transfer is unconditional: for a convex 4-polytope in the stated model, strong missing pairs are bounded by 1502 times the maximum size of an edge-disjoint family of actual triangular faces. The sharp global leading term for b3 remains conditional on the external packing assertion (P), which is not independently kernel-verified. See external-audit.md. Native independent replay of all six literal input groups, 38 stocks, matched every JSON field for both the earlier and strengthened transfer. Run `node replay.js input-i.json` and `node direct-replay.js input-i.json`, i=1,...,6; compare the corresponding expected JSON documents semantically. No finite data establishes (P).
