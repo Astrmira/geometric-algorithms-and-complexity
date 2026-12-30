@@ -1,0 +1,4 @@
+b5-degree-five-k4-free-all-size-physical-feasibility-proof.md	12386 bytes
+b5-degree-five-k4-free-all-size-physical-feasibility-anchor-replay.js	13132 bytes
+b5-degree-five-k4-free-all-size-physical-feasibility-anchor-native.jsonl	979 bytes
+Run the frozen source with `node -e "$(cat b5-degree-five-k4-free-all-size-physical-feasibility-anchor-replay.js)" n` for each n=4,...,10 (final JSON on stdout, progress on stderr). The exact command uses -e because the frozen source reads process.argv[1]; invoking it as a filename without adjusting that index is incorrect. No external dependencies or budget exits.
