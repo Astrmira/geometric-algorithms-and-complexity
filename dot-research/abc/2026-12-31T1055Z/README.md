@@ -1,0 +1,3 @@
+# C6: radial lex lifting exact interval-side language and independence obstruction
+
+For any directions in GP and sufficiently separated radii (specified determinant signs), actual inscribed Delaunay+pole stock has alpha=Omega(n/log n) through dyadic extended history graph, including non-common hemisphere stocks. Iid product planar chart directions give expected linear independence and eventually a.s. alpha>=51n/256. Not a general C6 lower bound or arbitrary radius result. Native independent full JSON matched 18 actual stocks, 302 actual tets, 496 actual inscribed facets, 2,955 convex permutations and all other controls.
