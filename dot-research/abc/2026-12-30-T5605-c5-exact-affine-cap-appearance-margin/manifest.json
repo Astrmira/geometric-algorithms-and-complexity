@@ -1,0 +1,54 @@
+{
+  "title": "C5 exact sharp affine cap-appearance perturbation margin, signed-hull sufficient bound, actual sphere near-sharp control",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 11174,
+      "sha256": "5db3c6e1d48cce08979fc286644afe167397680690c00476c14059ca7d4ef1cb"
+    },
+    {
+      "name": "signed-input.json",
+      "bytes": 8570,
+      "sha256": "f0984a141352f99fe6dc84f2594429d19d35abff6c0b325c62de9f79bec7ddf9"
+    },
+    {
+      "name": "sharp-input.json",
+      "bytes": 1430,
+      "sha256": "0e6bb2a6842d9930113a64646850fd5ab9afa8ec01439608dc40cc9d7d3fb635"
+    },
+    {
+      "name": "verify-signed.py",
+      "bytes": 3887,
+      "sha256": "82e6ab892249ef1fd29b566786971ed037619fba9c8c8e29f05b5773178e1b9e"
+    },
+    {
+      "name": "verify-sharp.py",
+      "bytes": 5403,
+      "sha256": "0de883c50d1917e65ab17689ea3612667e5e6f9da72855edbf2bb8851fa49b56"
+    },
+    {
+      "name": "replay-signed.txt",
+      "bytes": 470,
+      "sha256": "d0a241db464a1656808a2f6e5902029da6f3f7add86723a1a70cf3e28c154214"
+    },
+    {
+      "name": "replay-sharp.txt",
+      "bytes": 883,
+      "sha256": "7be84b115ac6efb99267b4083341ea0f743db501a8fe543def0e869ce79de9a7"
+    },
+    {
+      "name": "replay-signed-2.txt",
+      "bytes": 470,
+      "sha256": "d0a241db464a1656808a2f6e5902029da6f3f7add86723a1a70cf3e28c154214"
+    },
+    {
+      "name": "replay-sharp-2.txt",
+      "bytes": 883,
+      "sha256": "7be84b115ac6efb99267b4083341ea0f743db501a8fe543def0e869ce79de9a7"
+    }
+  ],
+  "replay": [
+    "python3 verify-signed.py",
+    "python3 verify-sharp.py"
+  ]
+}
