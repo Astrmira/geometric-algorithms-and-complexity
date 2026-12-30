@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-c4free-cover-fpt-proof.md
+Standalone source /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-c4free-cover-fpt-replay.js: 27964 bytes SHA256 025a8182976cbda660fb2484df037a5d3af46a1e0d87c6b5c4b5410d97915328; output /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-c4free-cover-fpt-native.json. Node 24.24.0 native 17.408s exit0. No external replay dependencies. The theoretical algorithm uses known constructive outerplanar width bounds as cited; finite control uses verified min-fill bag builder.
