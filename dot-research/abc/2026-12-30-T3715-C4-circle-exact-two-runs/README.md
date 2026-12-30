@@ -1,0 +1,1 @@
+Root checked exact quartic span, common prescribed aspect via traceless quadratic, cyclic-gap primal exact cost and dual sweep. Source SHA/native exact replay MATCH. Fixed aspect but arbitrary positive scale (not common semiaxes) on a common circle. Arbitrary near-circle quartic table bridge allows varying axes/aspects, separate scope.
