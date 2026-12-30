@@ -1,0 +1,6 @@
+Command: node replay.js (includes exact GF enumeration, local no-hole checks and actual planar projection controls).
+replay.js 14095 36c5744be4b4cc3fa4bea3231a4844e08d6e4c9af047bb003e097556a82497c5
+native.json 4398 bfb0b42a1abf09f4528a76ba676bb36f7beb16f0b4142cd240c0bd71c1ffefe3
+native.log 2941 76aebe4444a97f32be05fb7eb9ac72ba7013c0e226fe8b54b1e51c49d67a3a50
+count-generating-function-proof.md 6533 9a58b9bd8f1bf081abecb27185b5d78a25faa1d2a091c9bb0e2a4621996b2ecb
+proof.md 14605 d9f08703cdc968704370f2f4417f72e1d9ddeb99b6fc0787975c6d7417e42c1b
