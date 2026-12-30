@@ -1,0 +1,113 @@
+# A5: exact optimizer-preserving dimension parity for equal-part complete multipartite navigation
+
+## Model and new results
+
+In ordinary strict single-source Euclidean progress, the non-source candidate and target sites are the same finite distinct labels. Inverting at the source, an inverted vector v serves target u iff 2v·u>||u||²; self service always holds. The unit-cost covering LP uses one nonnegative variable per candidate, and integer price is the minimum number of selected candidates. We seek preserve the entire set of optimal integer solutions and the unique fractional optimizer, not merely the two objective values.
+
+Fix r≥2 groups of m≥3 labels each. Reference relation is complete r-partite across groups, with only self service inside a group. Put n=rm. The reference LP has unique uniform optimum x_i=1/(n−m+1); W=n/(n−m+1), while K=2 and its full set of optimal pairs is precisely the pairs from different groups. This reference table is physically realizable, e.g. by r equal-radius simplex groups in mutually orthogonal directions around a common nonzero mean. Then:
+
+1. EVERY physical replacement preserving this LP optimizer uniquely and all the optimal mixed pairs must be symmetric, including when arbitrary unequal source radii are allowed. Its normalized unit vectors realize a simple classified table. There is a partial pairing (an involution) on the r groups: any unpaired group has no internal service except self; two paired groups are each cliques and between them only a perfect matching serves; all edges between different involution components are present. No other table can preserve these optimizer sets. Conversely every such table has exactly the required entire integer and fractional optimizer sets as an abstract table, and constructions below realize suitable such tables.
+2. If r is even, the exact minimum ambient dimension preserving these optimizer sets is 3 for every m≥3, even allowing arbitrary radii.
+3. If r is odd, define d_code(m) to be the minimum integer p for which m unit vectors in R^p have all pairwise off-diagonal dots strictly less than 1/4. Then the exact minimum ambient dimension for optimizer preservation is
+       d_opt(r,m)=2+d_code(m).
+   This holds even allowing arbitrary source radii, and is realizable at equal radii. In particular it is Θ(log m), independent of r, with value 4 for m=3,4 and 5 for m=5,6. Thus adding one group can change the required dimension from constant to logarithmic.
+4. The geometric core is an exact spherical lens packing equivalence: in the intersection of two strict open angular-radius-60-degree caps on S^{d−1} whose centers are separated by at least 60 degrees, an independent set (all distinct mutual dots ≤1/2) of size m≥2 projects, after normalization in the orthogonal complement of the anchor plane, to a code in R^{d−2} with all dots <1/4. Conversely the standard lens of two centers separated by exactly 60 degrees accommodates every such strict code. So the maximum packing over lenses with this center separation is exactly the corresponding code cardinality. The strict 1/4 boundary is essential.
+5. For fixed even r and fixed d≥3, m>d, common normalized angular margin has sharp optimizer-preserving order Θ_{d,r}(m^{−2/(d−2)}). For fixed odd r, dimension O(log m) already realizes optimizer preservation with a uniform positive angular margin depending on r but not m. These are separate from the full reference table's known higher dimension and its exact margin.
+
+This is a new extension of earlier A5-optimizer-preserving-dimension-margin and A5-optimizer-preserving-directional, which treated r=2, not a claim that full incidence preservation collapses in the same way.
+
+## 1. Reference price, all optimal labels, and forced row patterns
+
+Each reference row has n−m+1 incidences, with self and all outside labels. Uniform x_i=1/(n−m+1) and the same dual vector give W=n/(n−m+1). In any optimum summing all row constraints is tight, so every row is tight. Write S_g=∑_{i in group g}x_i. Row i in g has equality W−S_g+x_i=1, requiring all labels in g have the same a_g and W−(m−1)a_g=1 for every g. Thus all a_g are the same and the fractional optimizer unique. Any mixed pair dominates the whole stock, while any same-group pair misses at least one other member of that group (m≥3), and no singleton covers all labels. Therefore exactly the mixed pairs are optimal.
+
+Physical reference realization, if desired: choose a common vector w of squared norm t=1/2+1/(4m−2), and in r mutually orthogonal (m−1)-spaces perpendicular to w choose r centered unit regular simplices. Let each label be w+sqrt(1−t) times its group's simplex vertex. Across groups the dot is t>1/2 and within groups the off-diagonal dot is 1/2−1/(4m−2). This is genuine equal-radius strict progress in dimension 1+r(m−1); lower-dimensional full incidence representation is a distinct problem.
+
+Consider any optimizer-preserving replacement, initially without symmetry. Its uniform positive LP optimum must have n independent active row restrictions: otherwise a nonzero null direction in the active rows allows sufficiently small perturbations of both signs while retaining nonnegativity and every slack constraint. If its objective changes, one direction improves; if it doesn't, uniqueness fails. There are exactly n row constraints, so every row is tight and every row misses exactly m−1 candidate labels. Since every mixed pair covers every target, no row may miss labels belonging to two different groups. Its miss set is therefore of the form G_g minus one label of that group. There are exactly rm=n possibilities. Rows are independent, thus no two are duplicates, and consequently all n possible miss patterns occur once.
+
+In particular every candidate column is missed by exactly m−1 targets. This holds even for a directed physical table. Therefore in the directed miss graph on actual labels (arc i→j if candidate i misses target j), every indegree and outdegree equals m−1.
+
+## 2. Directed-to-symmetric rigidity and group-level involution
+
+Remove all mutual miss pairs from this directed miss graph. The remaining one-way graph is still indegree/outdegree balanced at every vertex. But if inverted vectors v_i,v_j have radii ρ_i,ρ_j and i misses j while j serves i, then
+    ρ_i² < 2v_i·v_j ≤ ρ_j².
+Thus every one-way miss arc strictly increases radius; no directed cycle exists. A finite balanced directed graph without directed cycles has no arcs (otherwise select an initial vertex in a nontrivial component, which has positive outdegree and zero indegree). Hence all actual misses are symmetric, with both directions closed in their complement.
+
+Normalization z_i=v_i/ρ_i preserves exactly this symmetric table: for mutual service, z_i·z_j>max(ρ_i/ρ_j,ρ_j/ρ_i)/2≥1/2; for mutual miss, z_i·z_j≤min(ρ_i/ρ_j,ρ_j/ρ_i)/2≤1/2. If normalization collapsed two labels to the same z, their whole normalized rows would coincide, contradicting the proved distinct miss patterns. Therefore the normalized unit vectors are distinct.
+
+Now the miss neighborhoods M_i are symmetric and each contains exactly m−1 labels from some group g(i), never i itself. Suppose a label of group A has g(i)=B different from A. Its m−1 missed neighbors in B must all have miss group A by symmetry. Each of those labels misses m−1 in A, requiring at least m−1 labels in A whose miss group is B. Thus A→B and B→A each occur on at least m−1 labels of the corresponding group.
+
+No remaining A label can have a miss group C other than A or B, because that would also require at least m−1 A labels with miss group C, impossible since 2(m−1)>m. No remaining A label can have miss group A itself: its m−1 missed labels would be all other A labels, including those whose miss group is B, violating symmetry. Hence every label of A has miss group B, and likewise every B label has A. Their complement graph consists of all cross pairs except a perfect matching, because every vertex misses m−1 out of the m labels opposite, symmetrically. The service graph on this pair of groups is two internal cliques plus that matching. All other groups form components disjoint from this pair. A group without an outgoing cross assignment has every label missing its own other m−1 labels, so is unpaired. Thus the classification is precisely an involution whose fixed groups are unpaired.
+
+Conversely for any involution table of this type, the miss sets of different candidate groups are in distinct groups (the involution is injective), so any mixed pair covers. Two candidates from the same group have miss sets intersecting in m−2 labels in their common missing group, so do not cover. Singleton misses exist, as m≥3. The table has the same full set of n miss patterns, hence regularity gives uniform primal/dual W and summing all rows forces each tight. All those equations are W−S_g+x_j=1 for every group and j therein, proving unique same LP optimizer as in §1. This proves exact correspondence of entire optimizer sets for each realizable involution table.
+
+## 3. Exact spherical lens packing lemma
+
+Let a,b be distinct unit anchors in R^d with a·b≤1/2. A label u in their two open caps satisfies u·a>1/2 and u·b>1/2. The caps cannot intersect if a=−b. Otherwise decompose a,b=c w±s e for orthogonal unit w,e, c=||a+b||/2≤√3/2, s=||a−b||/2≥1/2. Write u=z w+x e+y ξ, with y≥0, ξ a unit vector in the orthogonal complement of the anchor plane if y>0. The cap conditions imply z>0, and
+    (√3/2)z−(1/2)|x| ≥ c z−s|x| >1/2.
+Therefore all labels lie in the standard 60-degree lens whose numerical inequalities are
+    z > (1+|x|)/√3,     z²+x²+y²=1.
+In particular |x|<1/2.
+
+Take any two such labels u,v. Set a0=|x| and b0=|x'|, both <1/2. We show that if the residual normalized dot ξ·ξ'≥1/4 then u·v>1/2. If either residual norm y,y' is zero, we show directly u·v>1/2 regardless of the residual direction (not defined for zero).
+
+For nonzero residuals with dot ≥1/4, a lower bound for u·v is
+    −a0 b0 + z z' + (1/4)y y'.
+For fixed a0, let z=√(1−a0²) cos θ, y=√(1−a0²) sin θ. The admissible θ lies in [0,θ_max), with θ_max determined by z_min=(1+a0)/√3; the strict cap excludes θ_max. Analogous statements hold for b0. The lower bound is concave in each of θ,θ' separately on the closed product intervals: its nonconstant part as a function of θ is a positive combination of cos θ and sin θ on the first quadrant. Thus its minimum is at a corner, and intermediate values are bounded below by the linear interpolation of corner values.
+
+At both zero angles, the bound is cos(arcsin a0+arcsin b0)>1/2 since each a0,b0<1/2. At a corner with only θ=0, the bound is
+    √(1−a0²)(1+b0)/√3−a0 b0
+    = A + (A−a0)b0 >1/2
+where A=√(1−a0²)/√3 >1/2>a0. This also proves the zero-residual universal conclusion directly, since any other z' is at least z_min and the residual term vanishes. The other mixed corner is symmetric.
+
+At the corner θ=θ_max,θ'=θ'_max, let p=1/2−a0,q=1/2−b0. Multiplying the difference to 1/2 by 3 yields
+    −2pq + sqrt[pq(1+a0)(1+b0)] ≥ 0,
+because (1+a0)(1+b0)≥(1−2a0)(1−2b0)=4pq. To verify the displayed expression, y_min²=(2−2a0−4a0²)/3=4p(1+a0)/3 and similarly for the other label. This corner can be equal only at a0=b0=0. All actual admissible θ,θ' exclude their max endpoints; the endpoint interpolation assigns positive weight to the strict zero-angle corners. Thus the actual bound is strictly >1/2.
+
+Consequently an independent group of size m≥2 in these lenses has no zero residual (such a point would serve all the others); the unit residual directions must have pairwise dots strictly <1/4. They lie in the (d−2)-dimensional anchor orthogonal complement. Conversely if ξ_1,...,ξ_m are any finite such strict code, choose t>1/√3 sufficiently close to 1/√3 and put
+    u_i=t w+√(1−t²) ξ_i.
+At t=1/√3, the mutual dot is already strictly less than 1/2 because ξ_i·ξ_j<1/4. Finiteness permits a common sufficiently small strict increase of t preserving this. For the standard anchors (√3/2)w±(1/2)e, their dot with each u is (√3/2)t>1/2. Thus strict code direction is both a necessary lens packing upper condition and a sufficient condition for the standard lens's cardinality. The larger-center-separation case has only the asserted upper, not necessarily the same cardinality.
+
+## 4. Exact dimension necessity
+
+If r is odd, every involution on its r groups has at least one fixed (unpaired) group A of m independent labels. There is some nonadjacent pair of labels outside A: if another group is unpaired use two there; otherwise the other groups contain a paired component, from which choose an unmatched cross pair. Every label in A is mutually adjacent to both anchors because its involution component is just A. §3 then gives a true strict code in dimension d−2 of size m, forcing d≥2+d_code(m). This argument holds in the normalized table of any arbitrary-radius replacement, so unequal radii cannot reduce it.
+
+For even r as well as odd r, dimension 2 is impossible because such a normalized circular equal-radius stock with K=2 cannot have W<2. Indeed, two selected 60-degree angular radius open arcs cover the stock and their total arc union has length at most 4π/3. The complement has total length at least 2π/3 and at most two components, one of length at least π/3 containing no stock label. Cut the circle inside this vacant arc. No strict service uses a wrap-around angular path across the full vacant gap of length ≥π/3. The resulting linear order has each row's responder set an interval of candidate labels. The ordinary unit-cost interval hitting LP is integral: iteratively select the last label of the earliest-ending still unmet interval. The forcing intervals of these successive choices are pairwise disjoint, giving a fractional lower bound matching the greedy integer cover. Hence W=K=2, a contradiction to W=n/(n−m+1)<2. Dimension 1 cannot host the distinct unit labels either. This is the earlier K=2 circle obstruction applied after the newly proved directed rigidity.
+
+## 5. Actual constructions in exactly the necessary dimensions
+
+Pair the groups arbitrarily if r even; if odd, leave one group unpaired and pair all remaining groups. Let w be a unit axis in dimension d. For the even case take d=3 and choose finitely many distinct directions v_j in the two-dimensional orthogonal subspace w^⊥, no pair parallel or antiparallel. For the odd case take p=d_code(m), d=p+2; reserve one unit vector e perpendicular to w and the p-dimensional code space. Use the standard-lens construction of §3 to place the unpaired code group U_i=t w+√(1−t²) ξ_i, with ξ_i in the code space and the same t. Their mutual comparison is strictly a nonedge. Since p≥2 for m≥3, choose the paired component directions v_j distinct, nonparallel and nonantiparallel in a small angular neighborhood of e inside w^⊥. The entire finite unpaired group strictly serves and is served by both prototypes below when v_j=e; by continuity choose all v_j in a small enough neighborhood that all those cross inequalities stay strict.
+
+For every paired component j use the two unit anchor prototypes
+    a_j=(√3/2)w+(1/2)v_j,   b_j=(√3/2)w−(1/2)v_j.
+Each pair's mutual prototype dot is exactly 1/2. Between distinct components all four dots are 3/4±(v_i·v_j)/4>1/2 strictly. Thus all intercomponent and unpaired/prototype mutual services have positive finite slack. Choose small enough neighborhoods of each prototype preserving those finitely many strict inequalities.
+
+We now populate each paired component by m distinct labels at each of its two prototype neighborhoods with exactly a perfect cross matching. In a 3-dimensional subspace through its two anchor vectors, choose orthonormal P,Z,E and a fixed angle θ∈(0,2π/3), for example π/6, so that
+    a_j=cos θ P+sin θ Z,
+    b_j=cos(θ+π/3)P+sin(θ+π/3)Z.
+Select m distinct small azimuth angles ε_i, set Z_i=cos ε_i Z+sin ε_i E, and define labels
+    a_{j,i}=cos θ P+sin θ Z_i,
+    b_{j,i}=cos(θ+α)P+sin(θ+α)Z_i
+for α initially equal π/3. All are unit vectors. With α=π/3, a_{j,i}·b_{j,i}=1/2, while every nonmatching cross dot equals
+    1/2−sin θ sin(θ+π/3)(1−Z_i·Z_l)<1/2.
+Within each group all distinct dots are arbitrarily close to one. Decrease α slightly from π/3, so matching dots become >1/2 and all finitely many strict nonmatching misses persist. Choose the small azimuths and then decrease α sufficiently little that all new labels stay in their assigned prototype neighborhoods. Thus all previously granted intercomponent services remain strict. All labels are distinct and equal-radius; we have exactly the desired full involution table. This construction works in the claimed d because p≥2 for the odd case and a third local axis exists even in dimension 3. Rational approximations to every direction via stereographic charts are possible with every strict comparison unchanged.
+
+Combining §4 and §5 proves the exact dimension formulas, for arbitrary-radius or equal-radius replacements. For m=3,4 a 2-dimensional orthoplex code gives d_code=2, minimum since a one-dimensional sphere has only two distinct directions. For m=5 a planar code with all offdiagonal dot<1/4 would require every adjacent angular spacing greater than arccos(1/4)>2π/5 (cos(2π/5)=(√5−1)/4>1/4), impossible; p≥3 is needed for m=5,6. A 3D orthoplex achieves up to six. Thus the stated specific minimum dimensions are exact.
+
+## 6. Asymptotic code and common margin consequences
+
+If p=d_code(m), unit vectors with pair dot<1/4 have mutual Euclidean distance >√(3/2). Packing disjoint balls of radius sqrt(3/2)/2 inside a ball of radius 1+sqrt(3/2)/2 gives m≤(1+2/sqrt(3/2))^p, hence p=Ω(log m). For the reverse use normalized binary sign vectors in dimension p. Hamming distance >3p/8 implies dot<1/4. A greedy Hamming code selects at least 2^p / ∑_{i≤3p/8} binom(p,i), which is exponential in p because the binary entropy at 3/8 is strictly smaller than log 2 (the binomial sum bound follows from expanding (1+x)^p at x=3/5). Hence p=O(log m). This proves the odd-r logarithmic dimension order independently of particular best code tables.
+
+Define common angular margin γ in the normalized unit stock by service dots ≥1/2+γ and nonservice dots ≤1/2−γ, for distinct labels. For fixed even r and fixed d≥3, m>d, every involution representation must pair ALL groups: the number of unpaired groups is even, and two unpaired groups induce the full K_{m,m} table. The earlier A5-optimizer-preserving-dimension-margin proof §1.1 gives dimension at least m for that table even after unequal radii (its normalized group convex projection argument). Thus the earlier sharp margin upper for the two-cliques-plus-matching table (§5 of that packet, private azimuth packing using uniform semiconvexity) applies to any of the paired components and bounds γ≤C_d m^(−2/(d−2)). For a lower construction, keep the finitely many prototype components of §5 with a positive intercomponent margin independent of m. In a patch about each azimuth Z, use the rational stereographic grid from the preceding pair construction, with fixed small patch radius depending on r; take m directions with minimum dot deficit at least c_{d,r} m^(−2/(d−2)). Choose α slightly below π/3 so its surplus cosα−1/2 is a fixed fraction of the uniform min cross deficit, rather than merely infinitesimal. Then matched and nonmatched cross margins are ≥c'_{d,r}m^(−2/(d−2)), all in-group comparisons near one and all intercomponent margins bounded below by fixed constants. This attains the claimed order for fixed r,d.
+
+For odd r fixed, one can keep a fixed positive margin at dimension O(log m), not merely vanishing margins near the precise code dimension. Use a binary code with off-diagonal dot≤1/8 (greedy Hamming distance >7p/16, still exponential because 7/16<1/2); take t=3/5 in the unpaired group. Its mutual dots are at most 9/25+(16/25)(1/8)=11/25<1/2, and its mutual anchor dot is 3sqrt(3)/10>1/2 by a fixed amount. Choose v_j in a fixed sufficiently small angular range around e, with mutually separated axes for the fixed number of components, so cross slack is uniformly positive. In each paired component, the azimuth patch around Z can use the same size code in the (d−2)-dimensional perpendicular subspace to its P,Z plane: set Z_i=√(1−ε²)Z+ε ξ_i. At fixed small ε>0, distinct azimuth dot deficiency ≥(7/8)ε², independent of m. Decrease α from π/3 by a fixed sufficiently small amount as in §5; both matching and nonmatching signs then have fixed margin. Hence every comparison, including across components, has a positive common margin depending on r only. No assertion of best constants in this logarithmic dimension regime or of uniform margin as r grows is made.
+
+## 7. Independent exact replay
+
+Run:
+    node A5-multipartite-optimizer-parity-replay.js
+
+The replay builds actual rational unit vectors for 44 physical shared multi-group stocks, with both parities (even r=2,4,6,8,10 in dimension 3; odd r=3,5,7,9 with orthoplex or binary code). All local frames are rational orthonormal; rational hemisphere midpoint approximation is a proposal only, all final actual dots verified by exact BigInt rational arithmetic. It verifies 2,076 unit sites, 161,588 strict offdiagonal physical comparisons, 80,794 unordered candidate-pair optimizer tests including exactly 70,300 mixed-optimal pairs, all row miss pattern distinctness and fixed degree, 824 strict projected-code comparisons. All actual services are evaluated from the vector dot, not an assumed graph.
+
+A separate actual rational standard-lens bank in dimensions 3,4 checks the algebraic cap membership by squared comparisons (3z²>(1+|x|)²), and every pair's full and orthogonal-projection comparison at the exact 1/4 threshold. The bank contains 8,607 lens pairs, including 3,358 projection-threshold service implications, 750 universal zero-residual cases, and 1,967 genuine independent pairs. The analytic lemma is the universal proof; this is an independent concrete boundary-and-realization control. The JSON records all bank-specific sizes, exact minimum margins of the physical realizations and all aggregate counts.
+
+Prior dependencies: the r=2 optimizer-preserving dimension and margin mechanism in A5-optimizer-preserving-dimension-margin.md and A5-optimizer-preserving-directional.md, and main frontiers A5 low-dimensional preservation question. The new results are the exact arbitrary-radii involution classification, exact code lens equivalence, parity-dependent dimension formula, and its asymptotic margin consequences for multipartite full optimizer-set preservation. The complete source/reference table and the unrestricted original geometry problems remain separate.
