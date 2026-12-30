@@ -1,0 +1,3 @@
+# C7 physical cubic sample realization with at most four repetition-free blocks
+
+The three-block DAG proof, four high-occupancy ratio proof and common anchor insertion are included as independent dependencies and controls. The final packet proves every DS(3) word partitionable into four partial permutations has a strict rational cubic realization at any four increasing rational centers, with arbitrary occupancy. All four frozen native exact reproducibility runs matched. Does not claim all DS(3), nor arbitrary words requiring five or more blocks, nor exact full-axis words unless the established insertion-maximal condition holds.
