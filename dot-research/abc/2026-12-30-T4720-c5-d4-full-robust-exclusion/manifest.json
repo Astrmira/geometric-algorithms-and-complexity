@@ -1,0 +1,98 @@
+{
+  "title": "Complete robust arbitrary perturbation exclusion for all 245157 sixteen-subsets of the rational D4 / 24-cell mother stock",
+  "rows": [
+    {
+      "alias": "proof.md",
+      "sha256": "b9395875e14ee3fc3bb8e2ad2411ffde6628821c582ed59e40eca9c8e91b3bf0",
+      "bytes": 16487
+    },
+    {
+      "alias": "verify.py",
+      "sha256": "8e4610fe8758bef7e0bf32260910494084b5ec0df8d7d899f372a0b55da8448a",
+      "bytes": 9886
+    },
+    {
+      "alias": "certificates.json",
+      "sha256": "255b1821a18f7598f88ff94fafb587de04b84c77d7d463088b0d550a6f497acd",
+      "bytes": 185249
+    },
+    {
+      "alias": "replay-results.json",
+      "sha256": "b88f1dda881c0307c6854301c26e6d7a5a879779cb32e3fbdaae0af979145a6b",
+      "bytes": 330
+    },
+    {
+      "alias": "discovery-summary.json",
+      "sha256": "18ff3831d8dccc7b77ce6c3fddf54f0f4245f0925bd9411015beb73888dd0fea",
+      "bytes": 6230
+    }
+  ],
+  "parts": [
+    {
+      "alias": "certificates-parts/part-00.json.txt",
+      "sha256": "254dac6304dc2c30ec05f04213b0281c67f38ee032f5e981b95fecfef80f24f7",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-01.json.txt",
+      "sha256": "864332fa97d9d85c61a5d70a0f7c6c823c8bd9be533321c61e8f33c015680e25",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-02.json.txt",
+      "sha256": "97766274c38527be402d7b66eadf117d61550320df0fb6372ad834fc784fb969",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-03.json.txt",
+      "sha256": "e7b9c0766b02c8d1a27648130289def7989596643363e320c525a697bdeeb0ad",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-04.json.txt",
+      "sha256": "dcf1fd10b828b41d0b2998984de9acc63a614ed3d95c0d20ea4469be78cd5411",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-05.json.txt",
+      "sha256": "c44fa402eeeb128d53cd82182ec108264b61404f6737a306c418172045602cf8",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-06.json.txt",
+      "sha256": "e4153dd39c14f72dc20b30414597edbe470aeaf387079ed73fe70f239263ab07",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-07.json.txt",
+      "sha256": "effdd3052f9fb9ca39f9f3a7f728110694a8c556b7ba50650ee614a1d7da1387",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-08.json.txt",
+      "sha256": "25b1ec9cede0149fc986190019a3f25bda6a5a1849733fca6ff4ab644b1635f5",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-09.json.txt",
+      "sha256": "d5c7213a1344c027e552e049b6070cf0e5b7f512243faff76434f18cce876eca",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-10.json.txt",
+      "sha256": "518f101e888ad9e7b1cccb3392dfe2d129fbd0c0b8c1916857430f5b982a9e59",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-11.json.txt",
+      "sha256": "f1ad88d202a9c0d37314e2b0c78692a0f8273f7e9684f47fcd39d98e79209197",
+      "bytes": 15000
+    },
+    {
+      "alias": "certificates-parts/part-12.json.txt",
+      "sha256": "e7d2b182dca1a1faaa0dc65ee9bf692dd9c789f0dc5397e9e208ffb6e621cb98",
+      "bytes": 5249
+    }
+  ],
+  "run": "python3 rebuild-certificates.py && python3 verify.py"
+}
