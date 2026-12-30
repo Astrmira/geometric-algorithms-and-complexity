@@ -1,0 +1,8 @@
+# Independent physical proof controls
+
+The abstract compact pose-family argument is analytic/semialgebraic, not an enumeration claiming to prove the dimensional statement. It has independent exact finite realizations and full same-shape exclusions in two genuinely different fixed-spectrum models.
+
+1. Planar `c4_fixed_actual_planar_semiaxes_palette` theorem a1b1cca69311d53ba09142563eca55908dcfac21fa21ebcc321f4f1c7595728c. Complete executable replay checks 65 real true fixed-size witnesses in three actual stocks, including fixed semiaxes 101/100 and 1; 830 strict actual scores, 1660 chart Bezout pairs, 704 convex GP triples, 195 exact circumradius identities and 195 sign switches.
+2. 3D `c4_fixed_axisymmetric_3d_palette_control` theorem a7fd8a466db1c6de767923324aca9583ee3c9f5b5995422c367b9d80282550a9. Replay checks 6 true fixed-spectrum ordinary ellipsoids with actual semiaxes (1,1,2), isolated by rational interval contraction boxes, 72 exact label signs, 3 exact Macaulay pure-monomial identities covering 15 same-shape mask exclusions and 495 actual affine GP quadruples. This directly tests a repeated-eigenvalue orbit with p=2, not only triaxial rotations.
+
+Both underlying packets contain exact source, logs and SHA manifests. For the reference near-round arbitrary physical matrices and separate fixed-volume noncompact classes, see the independently replayed `c4_full_metric_palette_all_dimensions` and `c4_fixed_volume_full_palette`; they are not prerequisites to the generic compactness argument except for the short analytic ECT zero-count lemma, also proved here by reference and restatement.
