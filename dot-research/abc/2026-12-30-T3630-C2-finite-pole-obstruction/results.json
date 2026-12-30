@@ -1,0 +1,155 @@
+{
+  "banks": [
+    {
+      "collapseBits": 4,
+      "N": 5,
+      "heavyThresholds": 2,
+      "covers": {
+        "1": {
+          "maxThresholdsPerPole": 2,
+          "necessaryPoles": 1
+        },
+        "2": {
+          "maxThresholdsPerPole": 2,
+          "necessaryPoles": 1
+        },
+        "4": {
+          "maxThresholdsPerPole": 2,
+          "necessaryPoles": 1
+        },
+        "8": {
+          "maxThresholdsPerPole": 2,
+          "necessaryPoles": 1
+        }
+      }
+    },
+    {
+      "collapseBits": 6,
+      "N": 17,
+      "heavyThresholds": 8,
+      "covers": {
+        "1": {
+          "maxThresholdsPerPole": 8,
+          "necessaryPoles": 1
+        },
+        "2": {
+          "maxThresholdsPerPole": 8,
+          "necessaryPoles": 1
+        },
+        "4": {
+          "maxThresholdsPerPole": 8,
+          "necessaryPoles": 1
+        },
+        "8": {
+          "maxThresholdsPerPole": 8,
+          "necessaryPoles": 1
+        }
+      }
+    },
+    {
+      "collapseBits": 8,
+      "N": 65,
+      "heavyThresholds": 32,
+      "covers": {
+        "1": {
+          "maxThresholdsPerPole": 9,
+          "necessaryPoles": 4
+        },
+        "2": {
+          "maxThresholdsPerPole": 17,
+          "necessaryPoles": 2
+        },
+        "4": {
+          "maxThresholdsPerPole": 32,
+          "necessaryPoles": 1
+        },
+        "8": {
+          "maxThresholdsPerPole": 32,
+          "necessaryPoles": 1
+        }
+      }
+    },
+    {
+      "collapseBits": 10,
+      "N": 257,
+      "heavyThresholds": 128,
+      "covers": {
+        "1": {
+          "maxThresholdsPerPole": 9,
+          "necessaryPoles": 15
+        },
+        "2": {
+          "maxThresholdsPerPole": 17,
+          "necessaryPoles": 8
+        },
+        "4": {
+          "maxThresholdsPerPole": 33,
+          "necessaryPoles": 4
+        },
+        "8": {
+          "maxThresholdsPerPole": 66,
+          "necessaryPoles": 2
+        }
+      }
+    },
+    {
+      "collapseBits": 12,
+      "N": 1025,
+      "heavyThresholds": 512,
+      "covers": {
+        "1": {
+          "maxThresholdsPerPole": 9,
+          "necessaryPoles": 57
+        },
+        "2": {
+          "maxThresholdsPerPole": 17,
+          "necessaryPoles": 31
+        },
+        "4": {
+          "maxThresholdsPerPole": 33,
+          "necessaryPoles": 16
+        },
+        "8": {
+          "maxThresholdsPerPole": 66,
+          "necessaryPoles": 8
+        }
+      }
+    },
+    {
+      "collapseBits": 14,
+      "N": 4097,
+      "heavyThresholds": 2048,
+      "covers": {
+        "1": {
+          "maxThresholdsPerPole": 9,
+          "necessaryPoles": 228
+        },
+        "2": {
+          "maxThresholdsPerPole": 17,
+          "necessaryPoles": 121
+        },
+        "4": {
+          "maxThresholdsPerPole": 33,
+          "necessaryPoles": 63
+        },
+        "8": {
+          "maxThresholdsPerPole": 66,
+          "necessaryPoles": 32
+        }
+      }
+    }
+  ],
+  "actualRankChecks": 24,
+  "actualSphereChecks": 5466,
+  "fullJetBasisChecks": 24,
+  "affineRowChecks": 24,
+  "numeratorIdentityChecks": 90,
+  "residualUpperBoundChecks": 90,
+  "gramChecks": 90,
+  "scoreGapChecks": 5460,
+  "actualDistinctThresholds": 2730,
+  "actualMarginChecks": 5460,
+  "actualBallPowerChecks": 10914,
+  "positiveBallRadius": 2730,
+  "menuScanChecks": 10920
+}

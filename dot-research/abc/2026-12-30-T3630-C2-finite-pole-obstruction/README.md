@@ -1,0 +1,1 @@
+Root reviewed true physical rank4 collapse and Frobenius residual witness, common margin and exact threshold spacing; independent native replay matched. Obstruction only to bounded pole menus covering every given witness; actual suffix family has a single-label net, not a strong-net lower bound.
