@@ -1,0 +1,22 @@
+finite rect 1 1 7 5 two-grid count 40 single-grid 20 480 exact physical strict hits PASS
+finite rect 2 1 9 4 two-grid count 28 single-grid 18 480 exact physical strict hits PASS
+finite rect 5 1 13 9 two-grid count 44 single-grid 45 480 exact physical strict hits PASS
+finite rect 20 1 13 9 two-grid count 24 single-grid 80 480 exact physical strict hits PASS
+finite rect 1000 1 5 7 two-grid count 14 single-grid 1760 480 exact physical strict hits PASS
+finite rect 100 1/10 4 3 two-grid count 72 single-grid 7824 480 exact physical strict hits PASS
+finite rect 5 1/100 1 1 two-grid count 202 single-grid 15096 480 exact physical strict hits PASS
+finite rect 1 1/10 0 0 two-grid count 2 single-grid 1 480 exact physical strict hits PASS
+finite rect 20 1 0 11 two-grid count 12 single-grid 60 480 exact physical strict hits PASS
+literal density endpoint identities 9 finite physical ellipse power checks 4320 PASS
+long-axis 20 1 7 5 skeleton points 10 240 actual projection-line and strict-power tests PASS
+long-axis 100 1/4 13 9 skeleton points 66 240 actual projection-line and strict-power tests PASS
+long-axis 1000 1/100 13 7 skeleton points 1478 240 actual projection-line and strict-power tests PASS
+long-axis 10000 1/100 2 17 skeleton points 1712 240 actual projection-line and strict-power tests PASS
+total long-axis actual tests 960 PASS
+lower finite disjoint projected ellipses 21 width 20 minor 1/2 PASS
+lower finite disjoint projected ellipses 101 width 2 minor 1/100 PASS
+lower finite disjoint projected ellipses 3 width 5 minor 1 PASS
+finite area grid 201 151 actual centers 30351 max area-cell upper per hit 760 piercing lower 40 PASS
+finite area grid 1001 801 actual centers 801801 max area-cell upper per hit 7605 piercing lower 106 PASS
+finite area grid 2501 1501 actual centers 3754001 max area-cell upper per hit 19014 piercing lower 198 PASS
+ALL actual geometry controls PASS
