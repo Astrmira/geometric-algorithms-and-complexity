@@ -1,0 +1,1 @@
+Root checked arbitrary two endpoint markers on a physical clique chain, sequential degree-one contractions, and exact native source replay. Sharper structural upper, not a minimum price formula or all cyclic orders.
