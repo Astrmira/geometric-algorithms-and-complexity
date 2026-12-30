@@ -1,0 +1,13 @@
+  for(let j=0;j<25&&!solved;j++){let O=Array.from({length:2*F.k},(_,i)=>i);for(let k=O.length-1;k>0;k--){let u=Math.floor(rand()*(k+1));[O[k],O[u]]=[O[u],O[k]];}let x=sat(F,[],O);if(x&&!testWide(C,H,WsignWide(C,H,D,x),D.X.length)){sign=x;solved=true;}}
+  if(!solved){S.fail++;return;}const{W,rot,t}=WsignWide(C,H,D,sign,true);sphere(n,t,W,rot);boundedCore(C,H,W,rot,t,K,S);S.byM[K.length]=(S.byM[K.length]||0)+1;
+ }
+ const m=4,R=rowChains(m),P={};for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){const ok0=Array.from({length:1<<m},(_,a)=>Array.from({length:1<<m},(_,b)=>compatible(m,i,j,a,b))),L=R.map(A=>R.flatMap((B,k)=>A.every(a=>B.every(b=>ok0[a][b]))?[k]:[])),T=L.map(L=>{let B=new Uint8Array(R.length);for(let x of L)B[x]=1;return B;});P[i+','+j]={L,T};}
+ for(let rep=0;rep<500;rep++){
+  let a=Math.floor(rand()*R.length),B=P['0,1'].L[a],b=B[Math.floor(rand()*B.length)],C=P['0,2'].L[a].filter(c=>P['1,2'].T[b][c]),c=C[Math.floor(rand()*C.length)],D=P['0,3'].L[a].filter(d=>P['1,3'].T[b][d]&&P['2,3'].T[c][d]),d=D[Math.floor(rand()*D.length)],L=[R[a],R[b],R[c],R[d]],K=[],n=0;
+  for(let A of L){K.push(n);n+=1+A.length;}let E=new Set;for(let i=0;i<m;i++)for(let j=0;j<L[i].length;j++)for(let h=0;h<m;h++)if(L[i][j]>>h&1)E.add(key(K[i]+1+j,K[(i+1+h)%m]));for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)if(rand()<.5)E.add(key(K[i],K[j]));trial(n,K,E);
+ }
+ for(let m=3;m<=7;m++){let n=2*m,K=Array.from({length:m},(_,i)=>2*i),E=new Set;for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if((a^b)&1)E.add(key(a,b));trial(n,K,E);}
+ for(let d of[3,4,5]){let b=5,n=b+2*d,K=Array.from({length:b},(_,i)=>i).concat(Array.from({length:d},(_,i)=>b+2*i)),E=new Set;for(let i=0;i<b;i++)for(let j=i+1;j<b;j++)E.add(key(i,j));for(let i=b;i<n;i++)for(let j=i+1;j<n;j++)if((i^j)&1)E.add(key(i,j));trial(n,K,E);}
+ return{control:S,legacy:Legacy.stats};
+}
+console.log(JSON.stringify(boundedRun()));
