@@ -1,0 +1,3 @@
+# A1 unified path laws on valid finite transition-activity ranges
+
+Exact noncommutative affine rollback potentials recover collision-free reverse path word (explicit O(n log n) bit cost). Separate rooted link/cut dynamic tree gives near-linear low-word-size summaries including permanent coalescence even on true quadratic curves. Standard dynamic-tree complexity independently checked from Sleator–Tarjan author pages https://www.cs.cmu.edu/~sleator/papers/Dynamic-Trees.htm and https://www.cs.cmu.edu/~sleator/papers/Self-Adjusting.htm. Both 53-bank native outputs independently matched. No claim of whole-path code in O(log n) bits.
