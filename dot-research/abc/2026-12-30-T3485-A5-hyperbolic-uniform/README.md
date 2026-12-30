@@ -1,0 +1,1 @@
+Root proof review and both full native JSON controls matched. Quantitative finite cutoff in the finite supplement strengthens the original compactness lower proof. Exact uniform m+ceil(m/2) true hyperbolic dimension, even free arbitrary radii, not exact at every small r.
