@@ -291,10 +291,19 @@ def result_text(rows, notes, loc, en=False):
     return "\n".join(out)
 
 
+# 研究增补沿用问题号，另设入口，避免把后续研究计入 v5 的断言表。
+FRONTIER_NOTES = {
+    **{k: "navigation" for k in ("A1", "A2", "A3", "A4", "A5")},
+    **{k: "complexity" for k in ("B2", "B5")},
+    **{k: "samples" for k in ("C1", "C2", "C3", "C6")},
+    "C4": "ellipses", "C5": "finite", "C7": "finite",
+}
+
+
 def frontier_text(rows):
     out = ["# 待研究方向", "", "[研究入口](../README.md) · [逐项成果](results.md) · [C1–C7 分项结论](geometry-frontiers.md) · [原始问题与全部子问题](../notes/132_research_frontiers.md) · [按主题查笔记](../notes/research_sources.md)", "",
            "[手册第 2 问](monograph-plan.md#execution)另列为当前主线，[第 7 问的存在性定理](results.md#r17z)已收入第 17 章。", "",
-           "每行只跟踪还需要证明、检验或设计的内容。已有构造、条件定理和界可以作为起点。下列状态均不计作已解决。", "",
+           "[12 月 30 日研究增补](advances/README.md)单列新证明、复算范围和勘误。表中 R、X 编号仍指 v5 原有断言。状态针对整组问题，已解决的子问题列入已有依据。", "",
            "“拟开展”指列出的下一项任务尚无随仓完备结果，不能据此推断从未有人尝试。“待复核”保留已有书面推导。“已有界”仍缺匹配方向。“缺前提”明确指出条件推论的断点。“在研”列出正在研究的目标。", ""]
     for group, label in AREAS.items():
         out.extend([f"## {group}　{label}", "", "| 问题 · 状态 | 已有依据 | 尚缺的结论 | 下一项工作 |", "|---|---|---|---|"])
@@ -303,6 +312,10 @@ def frontier_text(rows):
                 continue
             n = row["id"]
             links = " · ".join(f"[{k}](results.md#{k.lower()})" for k in csv_ids(row["related"]))
+            if n in FRONTIER_NOTES:
+                page = FRONTIER_NOTES[n]
+                require((DOC / "advances" / f"{page}.md").is_file(), f"缺少研究增补 {n}")
+                links = f"[研究增补](advances/{page}.md#{n.lower()}) · {links}"
             out.append(f'| <a id="{n.lower()}"></a>[{n} {row["topic"]}](../notes/132_research_frontiers.md#{n.lower()}) · **{row["status"]}** | {row["baseline"]} {links} | {row["remaining"]} | {row["first"]} |')
         out.append("")
     out.extend(["## 还在计划中的具体工作", "",
@@ -326,6 +339,8 @@ def program_guide():
         "| 方向 | 常用入口 |", "|---|---|",
         "| 第 2、7 问 | [全量复算说明](handbook_20261223/README.md) · "
         "[各组脚本和输出](handbook_20261223/checks.md) · [原件审查](handbook_20261223/audit.md) |",
+        "| 研究增补 | [固定快照与逐题复算](frontiers_20261230/README.md) · "
+        "[结论与勘误](../docs/advances/README.md) |",
         "| 几何构造 | [精确复算](geometry_20261224/README.md) · "
         "[三点球迹](three_point_balls/) · [椭圆](ellipse_evidence/README.md) |",
         "| 导航与复杂性 | [算法与早期实验](../src/README.md) · [功能测试](../tests/test_exact_engine.py) · "

@@ -1,8 +1,10 @@
 # 研究导读
 
-[首页](../README.md) · [English](reading.en.md) · [手册九问](handbook/README.md) · [逐项结果](results.md) · [开放问题](frontiers.md) · [核验方法](verification.md) · [版本与引用](#版本与引用)
+[首页](../README.md) · [English](reading.en.md) · [手册九问](handbook/README.md) · [逐项结果](results.md) · [开放问题](frontiers.md) · [研究增补与勘误](advances/README.md) · [核验方法](verification.md) · [版本与引用](#版本与引用)
 
 从[严格导航的定义](model.md)出发，可把固定起点的选边问题写成横截问题。关心某个定理时，请用[双版页码](pages.tsv)中的 PDF 页定位。要追溯它的依据，在[结果表](results.md)按同一编号查找原始推导、复算和形式声明。
+
+[12 月 30 日研究增补](advances/README.md)按原题号整理 v5 之后的进展，并标明复算范围。下表和结果编号仍以 v5 为准。
 
 ## 研究问题与主要结论
 
@@ -15,7 +17,7 @@
 | 还要准确估计每个查询的频率呢？ | 手册第 8 问有紧阶。第 9 问按原定义有反例，直接浅迹计数下有正面定理 | [绝对近似](results.md#r10b) · [相对近似](results.md#r03n) · [谱判据](results.md#r03i) |
 | [怎样识别高代价实例？](../paper/geometric-transversals/geometric-transversals.pdf#page=7) | 有限类配额给出首项可达的充要条件。临界近极值输入上可先定查询分布，再选样本。共享边同样可检验全局统计量 | [分类判据](results.md#r09q) · [共同分布](results.md#r12cl) · [秩一预测](results.md#r14a) · [共享覆盖](results.md#r16i) |
 | 固定椭圆形状后有什么变化？ | 原始与对偶网有轴比种数、跨度和中心线数的联合紧阶。预先指定形状表时另有精确结果 | [联合定理](results.md#r05j) · [两类列表](results.md#r05l) · [矩形刺穿](results.md#r06) |
-| 给定形状和参数时还有哪些精确结果？ | 七点双比例临界商至少为 101/50。三次包络上的实偏移可以同时配对至少 (3/2−o(1))N 个窗口 | [临界商](results.md#r05t) · [配对](results.md#r04a) · [数域次数](results.md#r04d) |
+| 给定形状和参数时还有哪些精确结果？ | v5 已得七点双比例临界商至少为 101/50，[后续研究稿](advances/ellipses.md#c4)给出精确端点。三次包络上的实偏移可以同时配对至少 (3/2−o(1))N 个窗口 | [临界商](results.md#r05t) · [配对](results.md#r04a) · [数域次数](results.md#r04d) |
 | 给定样本大小与整数门槛时呢？ | 三点球迹在 11 至 15 点有精确等式。若 16 点需要选 12 点，则至少 68 对本身是球迹 | [有限见证](results.md#r07) · [16 点必要条件](results.md#r07h) · [首项与曲线](results.md#r09) |
 | 同一个样本能覆盖全部门槛吗？ | 四维单位球有固定点列。三维可在对数幂窗口内承受任意删点，门槛按保留比例折算。对偶矩形任意整数窗口的样本套数紧阶已定 | [三维连续块](results.md#r10q) · [矩形紧阶](results.md#r12r) · [未决部分](../notes/132_research_frontiers.md#c1) |
 | 限制查询或随机选点时呢？ | 查询数量、球心曲率和允许半径都能改变代价。凸体样本、格点和高斯观测各有独立定理 | [有限查询](results.md#r02q) · [球冠](results.md#r11mc) · [随机样本](results.md#r10e) · [整窗存储](results.md#r12n) |

@@ -12,6 +12,10 @@ v5 的[双版页码](pages.tsv)覆盖 247 项断言，按证据编号查询。`m
 
 第四版核验沿用 `V4` 编号。`V4C1` 需要 Rust 编译器，`V4C7` 依赖 SymPy 并读取同目录的 `cubic_seven_windows.json`。这些计算的适用范围见[附录 B](../paper/geometric-transversals/chapters/checks.tex)及[复算说明](proof-sources.md)。一般推导与 Lean 形式化分别按断言核对。
 
+## 后续研究的复核
+
+[12 月 30 日研究增补](advances/README.md)沿用 A1–C7 问题号。查研究批次时使用 [分批目录](../experiments/frontiers_20261230/batches.tsv) 中的字母加四位数字。按[离线复算说明](../experiments/frontiers_20261230/README.md)可分别核对文件、有限见证和证明中的分区覆盖。研究批次号与 v5 的断言号、程序号分开使用。
+
 ## 三个例子
 
 | 起点 | 如何复核 | 尚需区分 |

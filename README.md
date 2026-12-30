@@ -17,7 +17,7 @@
 | [第 8、9 问 · 频率估计](docs/handbook/README.md) | 绝对近似已有紧阶。相对近似按手册定义有反例，直接计数版有正面结论。 | [绝对近似](docs/results.md#r10b) · [相对近似](docs/results.md#r03n) |
 | [严格导航](docs/model.md) | 平面无向边预算即使没有距离平局仍强 NP 完全。 | [定理 19.5](paper/geometric-transversals/geometric-transversals.pdf#page=433) |
 
-[逆定理导读](paper/geometric-transversals/geometric-transversals.pdf#page=7) · [手册九问](docs/handbook/README.md) · [按研究主题读全书](docs/README.md#研究问题与主要结论) · [17 组开放方向](docs/frontiers.md) · [247 项断言的双版页码](docs/pages.tsv)
+[逆定理导读](paper/geometric-transversals/geometric-transversals.pdf#page=7) · [手册九问](docs/handbook/README.md) · [按研究主题读全书](docs/README.md#研究问题与主要结论) · [17 组开放方向](docs/frontiers.md) · [12 月 30 日研究增补与勘误](docs/advances/README.md) · [247 项断言的双版页码](docs/pages.tsv)
 
 ## 按用途阅读
 
