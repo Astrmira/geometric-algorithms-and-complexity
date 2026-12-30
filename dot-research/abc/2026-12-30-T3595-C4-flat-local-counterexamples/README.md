@@ -1,0 +1,1 @@
+Both analytic constructions reviewed and exact scalar/source replays MATCH. The explicit definable support body also has uniform finite intersection count by o-minimality and no shared arc. Counterexamples only to the local colored triple lemma if finite-order curvature is dropped, not a net or union lower bound.
