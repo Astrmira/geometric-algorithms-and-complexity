@@ -1,0 +1,83 @@
+{
+  "allHemisphereRays": 1200,
+  "strictHemisphereSigns": 16200,
+  "unitDirectionChecks": 778,
+  "rationalCovectorChecks": 435792,
+  "allBallInteriorChecks": 220,
+  "fixedRadiusInteriorChecks": 220,
+  "physicalUpperPowerChecks": 11250,
+  "sphericalCapIdentityChecks": 11250,
+  "lowerBanks": [
+    {
+      "copies": 2,
+      "N": 25,
+      "base": 6,
+      "w": 2,
+      "commonShells": 6,
+      "sharedRadii": 4,
+      "sBits": 24,
+      "pointHeight": 323,
+      "queryHeight": 428,
+      "actualQueries": 14
+    },
+    {
+      "copies": 8,
+      "N": 97,
+      "base": 6,
+      "w": 2,
+      "commonShells": 6,
+      "sharedRadii": 4,
+      "sBits": 24,
+      "pointHeight": 327,
+      "queryHeight": 440,
+      "actualQueries": 56
+    },
+    {
+      "copies": 32,
+      "N": 385,
+      "base": 6,
+      "w": 2,
+      "commonShells": 6,
+      "sharedRadii": 4,
+      "sBits": 24,
+      "pointHeight": 331,
+      "queryHeight": 452,
+      "actualQueries": 224
+    },
+    {
+      "copies": 64,
+      "N": 769,
+      "base": 6,
+      "w": 2,
+      "commonShells": 6,
+      "sharedRadii": 4,
+      "sBits": 24,
+      "pointHeight": 333,
+      "queryHeight": 458,
+      "actualQueries": 448
+    }
+  ],
+  "upperBanks": [
+    {
+      "mode": 0,
+      "n": 10,
+      "hemisphereTraces": 92,
+      "testedInterior": 114,
+      "fixedRadius": 114
+    },
+    {
+      "mode": 1,
+      "n": 15,
+      "hemisphereTraces": 212,
+      "testedInterior": 106,
+      "fixedRadius": 106
+    }
+  ],
+  "strictLowerPhysicalQueries": 742,
+  "strictLowerPhysicalPowers": 435792,
+  "exactUnitShellChecks": 1272,
+  "scaledNegativeMarginChecks": 5724,
+  "sharedRadiusChecks": 742,
+  "copyIsolationChecks": 742,
+  "actualHeightChecks": 4
+}
