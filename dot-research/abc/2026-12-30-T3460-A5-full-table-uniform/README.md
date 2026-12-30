@@ -1,0 +1,1 @@
+A5 full symmetric multipartite comparison table, arbitrary finite number of parts. Shared-simplex bounds are preliminary; hierarchical exact uniform dimension m+ceil(m/2) supersedes them. This is not a claim of the same minimal dimension at every small fixed r. Root independently replayed both exact controls. B2 remains out of scope.
