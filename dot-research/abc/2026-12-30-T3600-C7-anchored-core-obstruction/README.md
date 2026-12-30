@@ -1,0 +1,1 @@
+Root proof audit and rational native replay matched. Repeated shared core with unique minimum local curvature and anchored auxiliary weak bank is sufficient for rational strict sample realization. The three-band obstruction concerns only regular common-scale replacement-well construction, not universal marks or linearity.
