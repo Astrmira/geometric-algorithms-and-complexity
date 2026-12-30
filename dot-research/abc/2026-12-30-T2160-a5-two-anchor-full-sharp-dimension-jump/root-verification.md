@@ -1,0 +1,1 @@
+Root independently audited the sharper normalized residual excess, Z-matrix inverse projection and uniform 27/29 contrast ratio. Native independent deterministic replay exact JSON match, 8 scalar and 5 physical geometry banks. This extends the sharp dimension plateau to all n>=4 when the smaller part has two sites; no claim for general m>=3.
