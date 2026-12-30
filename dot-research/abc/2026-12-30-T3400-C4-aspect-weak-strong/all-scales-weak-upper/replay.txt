@@ -1,0 +1,8 @@
+anchored exact fence controls 1080
+tree 2 2 W 1999 heavy atoms 1 nodes 1326 clusters 23 fences 25 types {'branch': 8, 'leaf': 16, 'unary': 10, 'full_block': 2, 'tail_block': 5} actual routes {'low_cluster': 4, 'unary_cluster': 0, 'unary_fence': 0, 'branch_fence': 0, 'leaf_fence': 2} checks 6
+tree 3 4 W 1933 heavy atoms 1 nodes 1307 clusters 25 fences 27 types {'branch': 8, 'leaf': 17, 'unary': 11, 'full_block': 2, 'tail_block': 7} actual routes {'low_cluster': 4, 'unary_cluster': 0, 'unary_fence': 2, 'branch_fence': 2, 'leaf_fence': 0} checks 8
+tree 7 6 W 1901 heavy atoms 1 nodes 1312 clusters 21 fences 24 types {'branch': 7, 'leaf': 15, 'unary': 10, 'full_block': 2, 'tail_block': 4} actual routes {'low_cluster': 10, 'unary_cluster': 0, 'unary_fence': 2, 'branch_fence': 0, 'leaf_fence': 1} checks 13
+tree 100 3 W 1945 heavy atoms 1 nodes 1319 clusters 1 fences 1 types {'branch': 0, 'leaf': 1, 'unary': 0, 'full_block': 0, 'tail_block': 0} actual routes {'low_cluster': 4, 'unary_cluster': 0, 'unary_fence': 0, 'branch_fence': 0, 'leaf_fence': 0} checks 4
+explicit globally heavy E avoids unary block endpoint; all 600 points in one residual cluster
+tree 50 4 W 2000 heavy atoms 0 nodes 2809 clusters 2 fences 1 types {'branch': 0, 'leaf': 1, 'unary': 11, 'full_block': 1, 'tail_block': 0} actual routes {'low_cluster': 5, 'unary_cluster': 1, 'unary_fence': 0, 'branch_fence': 0, 'leaf_fence': 0} checks 6
+PASS: rational actual homothetic fence points, disjoint residual clusters and full tree routing identities; VC local-net theorem separate.
