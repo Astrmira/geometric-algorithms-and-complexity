@@ -1,0 +1,2 @@
+# Independent audit
+Checked strict Vieta inequality, explicit four proper crossings, circumradius stretch lower, homothetic fence, rational-grid determinant gap and replacement of weak points by common chord endpoints. Native Python replay matched all five threshold examples, 237 actual same-shape pair ellipses and 324371 determinant checks. Fixed aspect weak leading one; high growing aspect phase leading two; intermediate growth open. Geometric sqrt(2) threshold is not a fixed-aspect leading-constant transition.
