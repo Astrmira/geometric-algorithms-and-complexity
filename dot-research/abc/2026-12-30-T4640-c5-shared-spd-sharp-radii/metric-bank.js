@@ -1,0 +1,9 @@
+function metricCircuitBank(P0,safe0){
+ let P=P0.map(r=>r.map(BigInt)),s=P.map(p=>dot(p,p)),F4=new Map;for(let K of C(16,4)){let d=determinant(K.map(i=>P[i].concat([1n])));assert(d!==0n,'metric affine GP');F4.set(mask(K),d);}
+ let circuits=[];for(let K of C(16,5)){let m=mask(K),w=K.map((i,j)=>(j%2?-1n:1n)*F4.get(m^(1<<i))),v=w.reduce((z,x,i)=>z+x*s[K[i]],0n);assert(v!==0n,'metric seed lift GP');if(v<0n)w=w.map(x=>-x);
+ let f=mask(K.filter((i,j)=>w[j]>0n)),R=Array(6).fill(0n);for(let [j,i]of K.entries()){let [x,y,z]=P[i],q=[x*x,y*y,z*z,2n*x*y,2n*x*z,2n*y*z];for(let k=0;k<6;k++)R[k]+=w[j]*q[k];}R=primitiveRow(R);assert(R[0]+R[1]+R[2]>0n,'metric seed W positive oriented');circuits.push({m,f,R:R.map(String)});}
+ let holes=safe0.map(m=>{let K=Array.from({length:16},(_,i)=>i).filter(i=>m>>i&1);return [...C(5,3)].map(J=>mask(J.map(i=>K[i])));}),targets=[...new Set(holes.flat())].sort((a,b)=>a-b).map(m=>{let rows=[];for(let [i,c]of circuits.entries()){let z=m&c.m;if(z===c.f)rows.push([i,-1]);else if(z===(c.m^c.f))rows.push([i,1]);}return {m,rows,negative:rows.filter(x=>x[1]===-1).length};});
+ let map=new Map(targets.map((t,i)=>[t.m,i])),H=holes.map(r=>r.map(m=>map.get(m))),conf=targets.map(t=>new Set(t.rows.map(([i,s])=>i*2+(s===1?1:0)))),N=targets.length,compatible=Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>!targets[i].rows.some(([k,s])=>conf[j].has(k*2+(s===-1?1:0)))));let pairs=0;for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(!compatible[i][j])pairs++;
+ let stats={nodes:0,leaves:0};function dfs(I,covered){stats.nodes++;if(covered===127){stats.leaves++;return;}let G=H.map((a,h)=>covered>>h&1?null:a.filter(i=>I.every(j=>compatible[i][j]))),h=G.map((a,i)=>a?[a.length,i]:[1e9,i]).sort((a,b)=>a[0]-b[0])[0][1];for(let i of G[h]){let c=covered;for(let j=0;j<7;j++)if(H[j].includes(i))c|=1<<j;dfs(I.concat(i),c);}}
+ dfs([],0);return {circuits,targets,H,compatible,pairs,stats};
+}

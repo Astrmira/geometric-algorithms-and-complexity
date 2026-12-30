@@ -1,0 +1,3 @@
+const fs=require('fs'),crypto=require('crypto'),p=require('path');
+const specs=[{"alias":"input.json","sha256":"87c0a2f331ce9e0376f6884e0b4ef3e4c7c7b8b6b320ccf2c60651ccef7fccc9","bytes":50894},{"alias":"expected.json","sha256":"4ad4bc1dc0257d478090d06e0ab8e4f8236f7fdcb7587be32b601be11461458f","bytes":97883}];
+for(const s of specs){const d=p.join(__dirname,s.alias.replace('.json','')+'-parts');const data=Buffer.concat(fs.readdirSync(d).sort().map(n=>fs.readFileSync(p.join(d,n))));if(data.length!==s.bytes||crypto.createHash('sha256').update(data).digest('hex')!==s.sha256)throw Error(s.alias+' integrity');fs.writeFileSync(p.join(__dirname,s.alias),data);console.log(s.alias+' SHA256 verified');}

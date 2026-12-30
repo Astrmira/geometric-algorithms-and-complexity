@@ -1,0 +1,16 @@
+function metricExactSweep(bank,Q0,n=16,onlyBase=false){
+ let metrics=Q0.map(r=>r.map(BigInt)),R=bank.circuits.map(c=>c.R.map(BigInt)),Tri=[...C(n,3)].map(mask),id=new Int16Array(1<<n);id.fill(-1);Tri.forEach((m,i)=>id[m]=i);let F5=[...C(n,5)].map(K=>[...C(5,3)].map(J=>id[mask(J.map(i=>K[i]))])),TF=Tri.map(()=>[]);for(let [i,F]of F5.entries())for(let t of F)TF[t].push(i);
+ function blockList(f,k){let c=pc(f);if(c===3)return [id[f]];if(c===2)return Array.from({length:n},(_,i)=>i).filter(i=>!(k>>i&1)).map(i=>id[f|1<<i]);return [];}
+ let B=bank.circuits.map(c=>[blockList(c.f,c.m),blockList(c.m^c.f,c.m)]),stats={paths:0,events:0,walls:0,cells:0,nonGenericEndpoint:0},best={safe:Infinity},end=[];
+ for(let q of metrics){let a=q[0],b=q[1],c=q[2],d=q[3],e=q[4],f=q[5];assert(a>0n&&a*b-d*d>0n&&determinant([[a,d,e],[d,b,f],[e,f,c]])>0n,'all metric endpoints SPD');let W=R.map(r=>dot(r,q));if(W.some(x=>x===0n)){stats.nonGenericEndpoint++;let g=W.filter(x=>x!==0n).map(abs).reduce((a,b)=>b<a?b:a),hi=R.reduce((z,r)=>{let x=abs(r[0]+r[1]+r[2]);return x>z?x:z;},1n),den=2n*hi+1n; // perturb q to den*q+g*I; preserves all nonzero signs
+ q=q.map((x,i)=>den*x+(i<3?g:0n));W=R.map(r=>dot(r,q));assert(W.every(x=>x!==0n),'generic SPD epsilon identity endpoint');}
+ let trace=q[0]+q[1]+q[2];end.push({q,W,trace});}
+ function init(W){let bc=new Int16Array(Tri.length),cov=new Int8Array(F5.length),hist=new Int32Array(11);for(let [i,w]of W.entries())for(let t of B[i][w>0n?0:1])bc[t]++;for(let [t,z]of bc.entries())if(!z)for(let i of TF[t])cov[i]++;for(let z of cov)hist[z]++;return {bc,cov,hist};}
+ function move(S,t,d){let old=S.bc[t],x=old+d;assert(x>=0,'nonnegative circuit blockers');S.bc[t]=x;if(old===0&&x>0){for(let i of TF[t]){S.hist[S.cov[i]]--;S.cov[i]--;S.hist[S.cov[i]]++;}}else if(old>0&&x===0){for(let i of TF[t]){S.hist[S.cov[i]]--;S.cov[i]++;S.hist[S.cov[i]]++;}}}
+ function offer(S,a,b,t){stats.cells++;let h=S.hist,score=h[0]*1e5+h[1]*30+h[2];if(best.score===undefined||score<best.score){let x=end[a],y=end[b],q=x.q.map((z,i)=>z*y.trace*(t[1]-t[0])+y.q[i]*x.trace*t[0]);q=primitiveRow(q);best={safe:h[0],one:h[1],two:h[2],T:Array.from(S.bc).filter(x=>!x).length,score,a,b,t:t.map(String),q:q.map(String)};text({best});}}
+ for(let a=0;a<(onlyBase?1:end.length);a++)for(let b=a+1;b<end.length;b++){let A=end[a],D=end[b],events=[],S=init(A.W);for(let i=0;i<R.length;i++)if(A.W[i]*D.W[i]<0n){let x=abs(A.W[i])*D.trace,y=abs(D.W[i])*A.trace;events.push({i,t:Q(x,x+y)});}events.sort((a,b)=>cmp(a.t,b.t));stats.paths++;stats.events+=events.length;let t=events.length?mid(Q(0),events[0].t):Q(1,2);offer(S,a,b,t);
+ for(let j=0;j<events.length;){let t=events[j].t,k=j;while(k<events.length&&cmp(events[k].t,t)===0){let i=events[k++].i,s=A.W[i]>0n?0:1;for(let u of B[i][s])move(S,u,-1);for(let u of B[i][1-s])move(S,u,1);}stats.walls++;let next=k<events.length?events[k].t:Q(1);offer(S,a,b,mid(t,next));j=k;}let check=init(D.W);assert(Array.from(S.bc).every((x,i)=>x===check.bc[i]),'metric sweep endpoint exact reconstruction');
+ if(stats.paths%100===0)text({...stats,best:best.safe});
+ }
+ return {best,stats};
+}

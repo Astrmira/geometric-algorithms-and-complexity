@@ -1,0 +1,4 @@
+function metricWallSharp(bank,lower){
+ let targets=bank.targets.map((T,j)=>{let K=lower.targets[j].circuit,c=bank.circuits.find(x=>x.m===K),r=c.R.map(BigInt),w=r[0]+r[1]+r[2],N=3n*dot(r,r)-w*w,q=r.map((x,k)=>(k<3?N:0n)-w*(3n*x-(k<3?w:0n))),tr=q[0]+q[1]+q[2];assert(tr===3n*N&&dot(q,r)===0n,'exact orthogonal trace-normalized wall projection');let d2=q.reduce((z,x,k)=>{let v=x-(k<3?N:0n);return z+v*v;},0n);assert(cmp(Q(d2,N*N),Q(...lower.targets[j].d2))===0,'wall distance projection exact');let [a,b,c0,d,e,f]=q,spd=a>0n&&a*b-d*d>0n&&determinant([[a,d,e],[d,b,f],[e,f,c0]])>0n,bad=T.rows.filter(([i,s])=>dot(bank.circuits[i].R.map(BigInt),q)*BigInt(s)<0n),sharp=spd&&bad.length===0;return {m:T.m,sharp,spd,bad:bad.map(([i,s])=>[bank.circuits[i].m,s]),q:primitiveRow(q).map(String)};});
+ return {targets,holes:lower.holes.map(x=>targets.find(y=>y.m===x.m)),sharp:targets.filter(x=>x.sharp).length};
+}

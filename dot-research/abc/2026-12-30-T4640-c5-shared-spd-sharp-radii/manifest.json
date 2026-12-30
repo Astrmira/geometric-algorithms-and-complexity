@@ -1,0 +1,163 @@
+{
+  "title": "Shared SPD trace cones and literal all-old-hole affine deformation; seven sharp metric robustness thresholds",
+  "original": [
+    {
+      "alias": "proof.md",
+      "sha256": "cc104c75cb43db5e7998b5ecbc61fbc99d85adcfa608305a8cf26e7ae2adae0d",
+      "bytes": 16249
+    },
+    {
+      "alias": "util.js",
+      "sha256": "3c50e2e4ce8e707e5478d82858a1741262c53c49a25379b51e7c3292dd8b1655",
+      "bytes": 1127
+    },
+    {
+      "alias": "det.js",
+      "sha256": "3b26c6cf83258e864257860023181ff04ad52a4bd199349692817f890aaf3fee",
+      "bytes": 397
+    },
+    {
+      "alias": "cones.js",
+      "sha256": "101b2bc9fd8499c31bec01df6429d2d6463ea4f56ddfa5cd8375185710ff60c2",
+      "bytes": 635
+    },
+    {
+      "alias": "spheres.js",
+      "sha256": "cfe55ce43117f950755a16040ed4e367f59ad32717566b52d0cd49dce991fb91",
+      "bytes": 1357
+    },
+    {
+      "alias": "pairs.js",
+      "sha256": "beec0540a08bbc5da6d2374a737f480da423a4906f92daf24a901a143ee51007",
+      "bytes": 1353
+    },
+    {
+      "alias": "circuit.js",
+      "sha256": "d3e04bd49f8d36dad37f585dd6c427c0fb15077f5683f46f384c616c3f9da8f9",
+      "bytes": 2371
+    },
+    {
+      "alias": "metric-bank.js",
+      "sha256": "dc0a7978f83caeee11547b1112f678ec83cd03eab4ce6a2e73987bf463ea0591",
+      "bytes": 1908
+    },
+    {
+      "alias": "metric-catalogue.js",
+      "sha256": "1352c0763693dcf581f66dd0eac2915d3e62bdbb96caf54d71f5290c5ad3fb9c",
+      "bytes": 767
+    },
+    {
+      "alias": "image.js",
+      "sha256": "8974d1b752126e498fe7d5de923d6b8972a9f338f3d579bb6a7c51e862ae6359",
+      "bytes": 1384
+    },
+    {
+      "alias": "wall-lower.js",
+      "sha256": "7907582b825726a3cffa4f4e1d23a7b2dd3b32e6d357c34f4db138654d5d38a8",
+      "bytes": 641
+    },
+    {
+      "alias": "wall-sharp.js",
+      "sha256": "aa9980023b0525dfc4cd278175f74f19a41822996f784449cbf83c9ad9d36434",
+      "bytes": 901
+    },
+    {
+      "alias": "verify.js",
+      "sha256": "9e92d4548a405d11febf78872d97f866e5c6f778fac4585a28c8a43226361853",
+      "bytes": 3998
+    },
+    {
+      "alias": "sweep.js",
+      "sha256": "35b700b7f7d8bdedeee97d50e76c85c458cf3adb3b2a014d3af01cd132800888",
+      "bytes": 3108
+    },
+    {
+      "alias": "hash.js",
+      "sha256": "c7756a4f70cf68a77cca30d4d9fdf05e57f65b0c36d890144a62756d01c564d7",
+      "bytes": 1209
+    },
+    {
+      "alias": "driver.js",
+      "sha256": "0fad9241dd8545c9bc950a73a43dba2c813d7b441e2a2e99e19a019002532b83",
+      "bytes": 1249
+    },
+    {
+      "alias": "replay.js",
+      "sha256": "f23207ff2582eea7242b7ea64f7fd21b1897214bfd15e3101862a092f6397880",
+      "bytes": 469
+    },
+    {
+      "alias": "input.json",
+      "sha256": "87c0a2f331ce9e0376f6884e0b4ef3e4c7c7b8b6b320ccf2c60651ccef7fccc9",
+      "bytes": 50894
+    },
+    {
+      "alias": "expected.json",
+      "sha256": "4ad4bc1dc0257d478090d06e0ab8e4f8236f7fdcb7587be32b601be11461458f",
+      "bytes": 97883
+    },
+    {
+      "alias": "replay-results.json",
+      "sha256": "81461ff7d04100f60a9cc38fc02458be9e36c7a16f68e023363530c9744c86f5",
+      "bytes": 2034
+    }
+  ],
+  "parts": [
+    {
+      "alias": "input-parts/part-00.json.txt",
+      "sha256": "a8cae10ef19125d898a0a50dcbbc2c4a4df7e19eb39c1b8fb27b36b20d4b3e94",
+      "bytes": 15000
+    },
+    {
+      "alias": "input-parts/part-01.json.txt",
+      "sha256": "542866dca8fa7d413863cf8197a512b32c7c6b1af94da141bcf960d95aab7bed",
+      "bytes": 15000
+    },
+    {
+      "alias": "input-parts/part-02.json.txt",
+      "sha256": "96471c6503d06aa4e7f8cf6bce1c79136f95d30f0125a659ffaff29951f929f9",
+      "bytes": 15000
+    },
+    {
+      "alias": "input-parts/part-03.json.txt",
+      "sha256": "78947198b32cf4935bb19bca1c8f73d237e57bd68401e9d9ec1e48646bf33827",
+      "bytes": 5894
+    },
+    {
+      "alias": "expected-parts/part-00.json.txt",
+      "sha256": "643ca3bef5f1e17027e7bd5353cab5c7e7c4787b24418790a4f479b37f4dad57",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-01.json.txt",
+      "sha256": "d0c9d1bafc1dcd33a914be40b5081ab67f5efbaf75369d13e46f368b77c81188",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-02.json.txt",
+      "sha256": "3f3522479a162e8c9cc03556e59d0631ff810e0cd28bb7fa778a45c66f092a8b",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-03.json.txt",
+      "sha256": "e5afac3ed5a818b77ae3be6f7aa192b0ebf28274f2797d250d48a9a244b185e1",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-04.json.txt",
+      "sha256": "d34c6cae819ce48a40f084992042a1b054b2fbdfd3e74505e9540d7b4391df8e",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-05.json.txt",
+      "sha256": "08d15532f5004a055142de28b7d92273c8f0a98a75bea30fcc899be4ef631641",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-06.json.txt",
+      "sha256": "801ef135de304b3362e9f1f8a938e39d8bc019460c042f3d7332e9051e62ff94",
+      "bytes": 7883
+    }
+  ],
+  "run": "node rebuild-data.js && node replay.js"
+}
