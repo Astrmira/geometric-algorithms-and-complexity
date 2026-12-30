@@ -1,0 +1,1 @@
+Complete finite eight-root feasibility; the included seven-root manifest refers to `../2026-12-30-T4700-b5-seven-root-classification/` and its independently verified six-root dependency. Root reviewed full theorem and reran the SHA-checked native DPLL/physical rotation checker with exact byte-matched output. No claim of all-size sufficiency or minimum price.
