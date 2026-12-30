@@ -1,0 +1,104 @@
+{
+  "denominatorBanks": [
+    {
+      "e": 1,
+      "labels": 49,
+      "badLabels": 7,
+      "goodLabels": 42,
+      "requestedLines": 32,
+      "badLines": 1,
+      "maxGoodLineLoss": 1
+    },
+    {
+      "e": 2,
+      "labels": 81,
+      "badLabels": 18,
+      "goodLabels": 63,
+      "requestedLines": 44,
+      "badLines": 2,
+      "maxGoodLineLoss": 2
+    },
+    {
+      "e": 3,
+      "labels": 121,
+      "badLabels": 33,
+      "goodLabels": 88,
+      "requestedLines": 52,
+      "badLines": 3,
+      "maxGoodLineLoss": 3
+    },
+    {
+      "e": 5,
+      "labels": 225,
+      "badLabels": 75,
+      "goodLabels": 150,
+      "requestedLines": 68,
+      "badLines": 5,
+      "maxGoodLineLoss": 5
+    }
+  ],
+  "badPointChecks": 476,
+  "badLineChecks": 196,
+  "goodLinePinChecks": 185,
+  "independentMatrices": [
+    {
+      "e": 1,
+      "lineCount": 2,
+      "pinsPerLine": 2,
+      "columns": 3,
+      "matrixRows": 3,
+      "inverseMaxRowBits": 67,
+      "maxNearZero": "35433480191/152185638670380826626"
+    },
+    {
+      "e": 2,
+      "lineCount": 3,
+      "pinsPerLine": 3,
+      "columns": 6,
+      "matrixRows": 6,
+      "inverseMaxRowBits": 167,
+      "maxNearZero": "21906896417721382459976980627455/202055455822080682717135466071825063167796210302976"
+    },
+    {
+      "e": 3,
+      "lineCount": 4,
+      "pinsPerLine": 4,
+      "columns": 10,
+      "matrixRows": 10,
+      "inverseMaxRowBits": 286,
+      "maxNearZero": "14852668424426432545767180468436957454307562471782949813275/147093703381667847467177833758501573262121873568430909100403276776032924129397533835264"
+    },
+    {
+      "e": 5,
+      "lineCount": 6,
+      "pinsPerLine": 6,
+      "columns": 21,
+      "matrixRows": 21,
+      "inverseMaxRowBits": 644,
+      "maxNearZero": "11293885504798895158520882078464310589774739068169449694936037029960228789003496787779163107574200452145974205822313051080020546897025883158168198025/85968917232525299936015571782968359041867816068322457019419790022639748694252222212693893971248526594406265631381431360910613496507571827863955208486498895767936717960959257548288064486534807552"
+    }
+  ],
+  "rankRecoveryChecks": 40,
+  "matrixInverseChecks": 586,
+  "rationalPowerChecks": 2856,
+  "numeratorSpanChecks": 1074,
+  "affineCancellationChecks": 1686,
+  "nearPoleBanks": [
+    {
+      "distanceBits": 40,
+      "normalizedBaseNumerator": "-1/1461501637330902918203683623790463405026757836801",
+      "childNumeratorPositive": true
+    },
+    {
+      "distanceBits": 120,
+      "normalizedBaseNumerator": "-1/3121748550315992231381597229793166305748598142664971150859156959625371737052918555341921773480194470416908415293922726019829017557682084013670401",
+      "childNumeratorPositive": true
+    },
+    {
+      "distanceBits": 240,
+      "normalizedBaseNumerator": "-1/9745314011399999080353382387875188310876226857595007526867906457212948690766426102465615065882010259225304916231408668183459169865203094046577984174564103103539046318359243236704483906891910983381648734322258753501946778159774754639643300123497805785896617396481382099106149301706607820801",
+      "childNumeratorPositive": true
+    }
+  ],
+  "nearPoleChecks": 15
+}
