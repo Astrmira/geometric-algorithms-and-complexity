@@ -1,0 +1,5 @@
+
+for(let input of inputs){let a=hierarchicalMacro(input.g,BigInt(input.D)),P=a.P.map(p=>p.map(String));assert(JSON.stringify(P)===JSON.stringify(input.P),'literal macro generator match');let U=input.dirs.map(d=>d.map(BigInt)),J=U.map((d,i)=>localProjectedJ(a.P,i,d));assert(JSON.stringify(J)===JSON.stringify(input.J),'independent all projected inversion hulls');
+ let rng=113+input.g,rand=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return BigInt(rng%41)-20n;},ok=false;for(let k=0;k<5;k++){let dd=a.dirs.map(v=>v.map(t=>t*10n**BigInt(10+k)+rand())),Q0=dd.map((d,i)=>localProjectedJ(a.P,i,d));if(Q0.every(x=>x&&x.J===input.g-1&&!x.u)){assert(JSON.stringify(dd.map(a=>a.map(String)))===JSON.stringify(input.dirs),'literal first generic projection perturbation');ok=true;break;}}assert(ok,'generic projection');
+}
+let out=[];for(let input of inputs.filter(a=>a.g<=12)){let r=hierarchicalFastControl(input);r.hull=exactHull(r.raw);assert(r.hull.h===input.g,'physical hull cardinality');out.push(r);}return out;
