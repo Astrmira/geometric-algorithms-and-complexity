@@ -215,7 +215,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "shifted_lattice_gaussians_and_paired_observations",
          "variable_references_and_independent_leaf_counts",
          "changes_of_scalar_coordinates_and_two_private_reals",
-         "thin_direction_blocks_and_stationary_elimination")
+         "thin_direction_blocks_and_stationary_elimination",
+         "terminal_parameters_and_three_private_entries")
 
 
 def main():
