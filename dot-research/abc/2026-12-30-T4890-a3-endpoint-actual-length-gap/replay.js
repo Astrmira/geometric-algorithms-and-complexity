@@ -1,0 +1,28 @@
+const result=(()=>{
+'use strict';let stats={asserts:0,stocks:0,actualPairs:0,orientations:0,nearestChecks:0,forcedEdges:0,Qchecks:0,Qviolations:0,rowContainments:0,residualMarks:0,sharedPrices:0,dualColumns:0,halfRows:0,intRows:0,twoEdgeSubsets:0,twoEdgeFeasible:0,planeEdges:0};
+function assert(x,m){stats.asserts++;if(!x)throw Error(m)}
+const R=x=>[BigInt(x),0n],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],neg=a=>[-a[0],-a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>[a[0]*b[0]+3n*a[1]*b[1],a[0]*b[1]+a[1]*b[0]],scale=(a,k)=>a.map(x=>x*k),sum=L=>L.reduce(add,R(0)),sqrt3=a=>[0n,BigInt(a)],va=(a,b)=>a.map((x,i)=>add(x,b[i])),vs=(a,b)=>a.map((x,i)=>sub(x,b[i])),dot=(a,b)=>sum(a.map((x,i)=>mul(x,b[i]))),norm=a=>dot(a,a),D=(a,b)=>norm(vs(a,b)),cross=(a,b)=>sub(mul(a[0],b[1]),mul(a[1],b[0])),range=n=>Array.from({length:n},(_,i)=>i),ser=a=>a.map(String);
+function sign(a){let [x,y]=a;if(!x)return y>0n?1:y<0n?-1:0;if(!y)return x>0n?1:-1;if((x>0n)===(y>0n))return x>0n?1:-1;let v=x*x-3n*y*y;assert(v!==0n,'nonzero algebraic difference irrational');return (x>0n)===(v>0n)?1:-1}
+const cmp=(a,b)=>sign(sub(a,b)),eq=(a,b)=>cmp(a,b)===0;
+function rotate(p,q){let [x,y]=p;if(q===0)return [R(2n*x),R(2n*y)];let s=q===1?1n:-1n;return [[-x,-s*y],[-y,s*x]]}
+let banks=[];for(let G of [16n,32n,64n,128n,1000n]){let B=G*G+1n,den=8n*G*B,K=2n*den,b=B*B,vn=2n*G,un=G*G-1n,a=vn*8n*G,c=un*8n*G,base=[[b,0n],[b-a,c],[b-a,-c]],V=[];
+for(let q=0;q<3;q++){for(let j=0;j<3;j++)V.push({q,t:j===0?'E':j===1?'R':'L',p:rotate(base[j],q)});V.push({q,t:'P',p:rotate(base[0],q).map(neg)})}
+let half=v=>sign(v.p[1])>0||!sign(v.p[1])&&sign(v.p[0])>=0?0:1;V.sort((a,b)=>half(a)-half(b)||-sign(cross(a.p,b.p)));let P=V.map(v=>v.p),n=P.length,N=P.map(norm),D0=P.map(a=>P.map(b=>D(a,b))),h2=R(K*K),b2=R(4n*b*b),lo=N.reduce((a,b)=>cmp(a,b)<0?a:b),hi=N.reduce((a,b)=>cmp(a,b)>0?a:b),E=[],id=Array.from({length:n},()=>Array(n).fill(-1));
+assert(eq(scale(sub(hi,lo),2n),h2),'actual exact norm spread equality');for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){assert(cmp(D0[i][j],h2)>=0,'actual h min global');id[i][j]=id[j][i]=E.length;E.push([i,j]);stats.actualPairs++;for(let k=j+1;k<n;k++){assert(sign(cross(vs(P[j],P[i]),vs(P[k],P[i])))>0,'actual algebraic strictly convex cyclic order');stats.orientations++}}
+let F=new Set();for(let t=0;t<n;t++){let min=D0[t].filter((_,i)=>i!==t).reduce((a,b)=>cmp(a,b)<0?a:b);for(let i=0;i<n;i++)if(i!==t){if(eq(D0[i][t],min))F.add(id[i][t]);stats.nearestChecks++}}
+assert(F.size===12&&range(n).every(i=>F.has(id[i][(i+1)%n])),'actual forced stock exactly entire rim cycle');stats.forcedEdges+=F.size;
+let exc=V.map(v=>v.t==='E'?V.findIndex(w=>w.q===v.q&&w.t==='P'):-1),poles=range(n).filter(i=>exc[i]>=0),rows=Array.from({length:n},()=>Array(n).fill(null)),all=[];
+for(let s=0;s<n;s++)for(let t=0;t<n;t++)if(s!==t){let S=new Set();for(let u=0;u<n;u++)if(u!==s&&cmp(D0[u][t],D0[s][t])<0)S.add(id[s][u]);rows[s][t]=S;all.push(S)}
+for(let t=0;t<n;t++){let O=range(n-1).map(i=>(t+i+1)%n);for(let i=0;i<O.length;i++)for(let j=i+1;j<O.length;j++)for(let k=j+1;k<O.length;k++){let [u,x,v]=[O[i],O[j],O[k]];stats.Qchecks++;if(cmp(D0[x][t],D0[u][t])<=0&&cmp(D0[x][t],D0[v][t])<=0){assert(exc[x]===t&&u===(x+n-1)%n&&v===(x+1)%n,'actual exact triple Q failure only rigid pole');stats.Qviolations++}}}
+let Rm=[];for(let s=0;s<n;s++){let A=[rows[s][(s+n-1)%n],rows[s][(s+1)%n]];if(exc[s]>=0)A.push(rows[s][exc[s]]);for(let t=0;t<n;t++)if(t!==s){assert(A.some(U=>[...U].every(e=>rows[s][t].has(e))),'true fractional original row support containment');stats.rowContainments++}let B=A.filter(r=>![...r].some(e=>F.has(e)));assert(B.length===(exc[s]>=0?1:0),'actual residual only E poles');Rm.push(...B)}
+assert(Rm.length===3,'exact three pole marks');stats.residualMarks+=3;let cov=E.map((_,e)=>Rm.filter(r=>r.has(e)).length),shared=E.map(([i,j],e)=>({i,j,e})).filter(z=>cov[z.e]===2);assert(shared.length===3,'exact triangle shared');
+for(let e=0;e<E.length;e++)if(cov[e]){let [i,j]=E[e],L2=D0[i][j];assert(cmp(L2,b2)>=0&&cmp(scale(L2,4n),scale(b2,3n*BigInt(cov[e]*cov[e])))>=0,'actual Euclidean dual column feasibility by square');stats.dualColumns++;if(cov[e]===2){assert(eq(L2,scale(b2,3n)),'exact sqrt3 b edge');stats.sharedPrices++}}
+let minSingle=Number.MAX_SAFE_INTEGER,single=-1,share=id[poles[0]][poles[1]],targets=rows[poles[2]][exc[poles[2]]];for(let e of targets){let [i,j]=E[e];if(eq(D0[i][j],b2)){single=e;break}}assert(single>=0&&!F.has(single),'actual cheapest single length b');
+let frac=E.map((_,e)=>F.has(e)?2:cov[e]===2?1:0),I=E.map((_,e)=>F.has(e)||e===share||e===single?2:0);function sat(x,r){return [...r].reduce((a,e)=>a+x[e],0)>=2}
+for(let r of all){assert(sat(frac,r),'full actual fractional all rows');assert(sat(I,r),'full actual integer all rows');stats.halfRows++;stats.intRows++}
+let eligible=range(E.length).filter(e=>cov[e]>0);for(let i=0;i<eligible.length;i++)for(let j=i+1;j<eligible.length;j++){let a=eligible[i],b=eligible[j],S=new Set([a,b,...F]);stats.twoEdgeSubsets++;if(!all.every(r=>[...r].some(e=>S.has(e))))continue;stats.twoEdgeFeasible++;assert(cov[a]===2||cov[b]===2,'any feasible two residual edge stock includes sqrt3 b shared edge')}
+let [i,j]=E[share],[k,l]=E[single];if(i>j)[i,j]=[j,i];if(k>l)[k,l]=[l,k];assert(!(i<k&&k<j&&j<l||k<i&&i<l&&l<j)&&!F.has(share)&&!F.has(single),'actual integer witness plane with rim');stats.planeEdges+=F.size+2;stats.stocks++;
+banks.push({G:String(G),den:String(K),sites:V.map(v=>({q:v.q,t:v.t,p:v.p.map(ser)})),poles,forced:[...F].sort((a,b)=>a-b),shared:shared.map(z=>z.e),integer:[share,single],bSquared:ser(b2),commonScaleH:String(K),rimLengthOneEdges:6,integerResidual:'(1+sqrt(3))*b',fractionalResidual:'3*sqrt(3)*b/2'})}
+return {stats,banks}
+
+})();console.log(JSON.stringify(result));
