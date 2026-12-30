@@ -1,0 +1,113 @@
+{
+  "title": "Rational 24-cell mother-stock weak ray robust exclusion of 244738 sixteen-subsets",
+  "rows": [
+    {
+      "alias": "proof.md",
+      "sha256": "7fe3e90457afccbf989c10cb8b7d9c6416ff0d9b42419955a03565a47917ccf9",
+      "bytes": 10661
+    },
+    {
+      "alias": "util.js",
+      "sha256": "17ef34e76f981f20eefc355b198549ecdfe2c8af882ad1ce9620b85af3570586",
+      "bytes": 1039
+    },
+    {
+      "alias": "det.js",
+      "sha256": "3b26c6cf83258e864257860023181ff04ad52a4bd199349692817f890aaf3fee",
+      "bytes": 397
+    },
+    {
+      "alias": "mother.js",
+      "sha256": "bd45ca52b56cb6cf64088a3e8000b8f0dbe6f0ace7de4210b5be6d56d68df111",
+      "bytes": 441
+    },
+    {
+      "alias": "weak.js",
+      "sha256": "a3f0604590f990bb0a8f59ca35824cc8fb97ed7bd5af8945f3283e4a20f2db7a",
+      "bytes": 4086
+    },
+    {
+      "alias": "independent.js",
+      "sha256": "add8510ead17d042b2efb6b1e4910d1eed77057b0b0d3a7c1907bea3ddce8539",
+      "bytes": 1712
+    },
+    {
+      "alias": "orbits.js",
+      "sha256": "2c69b659445ae1ddb0e4186f0ab94387e37bd76a7912548178046c9da6961f67",
+      "bytes": 1395
+    },
+    {
+      "alias": "hash.js",
+      "sha256": "c7756a4f70cf68a77cca30d4d9fdf05e57f65b0c36d890144a62756d01c564d7",
+      "bytes": 1209
+    },
+    {
+      "alias": "driver.js",
+      "sha256": "307b263f11941cd5a0eca67c83f8f28f8bc97e0318e791a0fc73b58cc6f463bc",
+      "bytes": 458
+    },
+    {
+      "alias": "replay.js",
+      "sha256": "327d922c34391659beef79b19fed718316f37d1a3a9a4dbb4b438d5aa0a731a4",
+      "bytes": 306
+    },
+    {
+      "alias": "expected.json",
+      "sha256": "763c4ab0993c044a34bd03ddd66da8dbb28b1b8d0183a6d973f3367e08a4c0ce",
+      "bytes": 122912
+    },
+    {
+      "alias": "replay-results.json",
+      "sha256": "93b98dd3a5dae674c6402c597d3dd412e20292e9342e211f4c7a715e87f772a0",
+      "bytes": 523
+    }
+  ],
+  "parts": [
+    {
+      "alias": "expected-parts/part-00.json.txt",
+      "sha256": "5cebc9872189dd8f0ee5ac23b6003f8514ec6333f2da7cd345b7656ccc2171bc",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-01.json.txt",
+      "sha256": "357f7a72d3c3dcfd6ad091515304c9df08cb272d58aaa07971124f9beb5e43d8",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-02.json.txt",
+      "sha256": "b2d95a601015d56f4aa5d94c01f79c4fd6bbc0f797528ac4cc04ca5bae5ad039",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-03.json.txt",
+      "sha256": "4911d14680bc89bca232cb7d1bc138a2ae12a775b459b76cabc925d94216b276",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-04.json.txt",
+      "sha256": "3803fc97a26c9eff8a5e44b8693df1eacaca2c65a60e793860ac4973d344d534",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-05.json.txt",
+      "sha256": "fc4703b7311eb256b266652e9af7aff2de5d825727c78a58ca2aafb22da8945a",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-06.json.txt",
+      "sha256": "b45539a134ad85a64f4c80fb058abf4935139bbfffc122cf2c0946edad661475",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-07.json.txt",
+      "sha256": "75f43c0438e0d1ae776f94bc129798b60709a731fa7d4474ecbc288937f3336c",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-08.json.txt",
+      "sha256": "5dc7b34e93ce9a465fcfc522f5befc5818b42717d498644e65bd93da43793c4a",
+      "bytes": 2912
+    }
+  ],
+  "run": "node rebuild-expected.js && node replay.js"
+}
