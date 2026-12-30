@@ -1,0 +1,49 @@
+{
+  "title": "C5 smaller exact metric request obstruction: unsigned fourteen labels and signed twelve labels",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 5283,
+      "sha256": "51ff7b2a375a2f455f6c3c994df8dbd19314c6d70c9d257a83a889deb9bd0742"
+    },
+    {
+      "name": "sub12.json",
+      "bytes": 21032,
+      "sha256": "750e7d67a2bc12dd645227ed08f5a717a66e797df9154bce167b9ae5c75dd5b3"
+    },
+    {
+      "name": "sub14-unsigned.json",
+      "bytes": 26765,
+      "sha256": "81e5e3f866f9ad77ef7dc5e1232dca7ca3ef68b7b223782d7248e5c67b0bd4ee"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 6678,
+      "sha256": "f5a2e080fea5572c8494684426e5110b1486356f89592dc5df6ca2f462bdafb9"
+    },
+    {
+      "name": "replay12.txt",
+      "bytes": 720,
+      "sha256": "4e85fa49bb6a1bba1d69ddce510f115f3e0c5d246c5e2ea774730115b32e60b2"
+    },
+    {
+      "name": "replay14u.txt",
+      "bytes": 733,
+      "sha256": "75ef603d3dcab17506638ec62b69407695d4b196d92e264168afe904eae2143e"
+    },
+    {
+      "name": "replay12-2.txt",
+      "bytes": 720,
+      "sha256": "4e85fa49bb6a1bba1d69ddce510f115f3e0c5d246c5e2ea774730115b32e60b2"
+    },
+    {
+      "name": "replay14u-2.txt",
+      "bytes": 733,
+      "sha256": "75ef603d3dcab17506638ec62b69407695d4b196d92e264168afe904eae2143e"
+    }
+  ],
+  "replay": [
+    "python3 verify.py sub12.json",
+    "python3 verify.py sub14-unsigned.json"
+  ]
+}
