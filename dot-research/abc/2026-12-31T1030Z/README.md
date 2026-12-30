@@ -1,0 +1,3 @@
+# C4: approximate enclosing Helly sharp order for all rotations of a fixed noncircular ellipse
+
+Uniform directional-width coreset upper O(epsilon^{-(d−1)/2}) for a centrally symmetric convex body palette; same chosen shape and center are retained while enlarged. Full rotation of a fixed eccentric planar ellipse gives matching Theta(epsilon^-1/2) lower using actual antipodal stocks; not all infinite orientation sets or unrelated net questions. Independent rational replay confirms 21 banks, 399 adjacent bisector certificates, 32,244 individual retained-point fit signs, with all-center/all-rotation lower analytic proof. Prior exact Helly was infinite. The standard weak epsilon-kernel theorem is sourced in proof.md, and not claimed as novel.
