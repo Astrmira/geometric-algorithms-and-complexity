@@ -1,0 +1,1 @@
+const fs=require('fs');new Function('require','console','text',['util.js','det.js','gp.js','trace.js','single-reverse.js','single-forward.js','full.js','minority.js','physical.js','weak.js','strict.js','sym.js','driver.js'].map(n=>fs.readFileSync(n,'utf8')).join('\n'))(require,console,()=>{});
