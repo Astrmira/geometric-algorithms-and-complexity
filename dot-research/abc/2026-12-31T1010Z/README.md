@@ -1,0 +1,3 @@
+# C1/C2: arbitrary bounded-format semialgebraic finite-fiber value bands
+
+Any bounded-format semialgebraic positive finite-fiber relation on L-bit rational labels has constantly many magnitude bands, each of spread 2^{O(L)}, independent of all real coefficient conditioning. Applies to all pair distances, and to C2's support-specific line/circle-pencil sparse incidence and C1 graded-source ordinary curve nets. Not an unrestricted C2 lower bound. Independent native whole JSON matched radical/discontinuous encodings, 630 exact distance brackets, 1,260 root-term checks. Added exact spherical-cap three-distinct-tangency envelope dimension and two-contact Euclidean plane analog; not a near-tangency theorem.
