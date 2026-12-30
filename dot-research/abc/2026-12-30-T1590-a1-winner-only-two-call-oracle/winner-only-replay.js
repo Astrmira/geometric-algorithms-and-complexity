@@ -1,0 +1,19 @@
+/* Exact winner-only separated planar oracle upper at kappa=41/25. */
+const assert=(x,m)=>{if(!x)throw Error(m||"assert")},abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){let r=a%b;a=b;b=r}return a},R=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);assert(d!==0n);if(d<0n){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]},add=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),div=(a,b)=>R(a[0]*b[1],a[1]*b[0]),sgn=a=>a[0]<0n?-1:a[0]>0n?1:0,cmp=(a,b)=>sgn(sub(a,b)),sq=a=>mul(a,a),one=R(1),z=R(0),V=(x,y)=>[R(x),R(y)],va=(a,b)=>a.map((x,i)=>add(x,b[i])),vs=(a,b)=>a.map((x,i)=>sub(x,b[i])),scale=(a,r)=>a.map(x=>mul(x,r)),dot=(a,b)=>add(mul(a[0],b[0]),mul(a[1],b[1])),norm=a=>dot(a,a),d2=(a,b)=>norm(vs(a,b)),ser=a=>a.map(String),O=V(0,0);
+let k=R(41,25),K=sub(sq(k),one),p=div(sub(k,one),R(4)),W=sub(div(sq(k),R(2)),one),c0=div(sub(R(3),k),R(4)),count=256;
+assert(cmp(k,R(2))<0&&cmp(W,z)>0&&cmp(W,div(one,K))<0&&cmp(div(one,K),p)>0&&cmp(c0,p)>0);let certificate=[];for(let j=0;j<count;j++){
+let l=mul(W,R(j,count)),r=mul(W,R(j+1,count)),Y=sub(div(add(one,mul(R(2),l)),K),sq(l)),H=sub(one,div(sq(sub(Y,p)),Y)),t=sub(div(c0,r),r);
+assert(cmp(Y,p)>0&&cmp(t,z)>0&&cmp(H,sq(t))<0);certificate.push({i:j,l:ser(l),r:ser(r),Y:ser(Y),H:ser(H),gap:ser(sub(sq(t),H))})}
+function check(raw,name){let P=raw.map(p=>V(...p)),n=P.length,r2=P.map(norm).reduce((a,b)=>cmp(a,b)<0?a:b),best=null,ij=null;assert(sgn(r2)>0&&P.every(p=>cmp(norm(p),mul(sq(k),r2))<=0));
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let v=d2(P[i],P[j]);assert(cmp(v,r2)>=0);if(best===null||cmp(v,best)<0){best=v;ij=[i,j]}}
+let [i,j]=ij,a=P[i],b=P[j],w=vs(b,a),Q=scale(va(a,scale(w,div(dot(vs(O,a),w),best))),R(2));
+let ratios=P.map(c=>{let A=norm(c),B=d2(c,Q);if(sgn(B)===0)return null;return cmp(A,B)>0?div(A,B):div(B,A)}),compatible=ratios.every(r=>r!==null&&cmp(r,k)<=0),nearest=P.map((p,i)=>[i,norm(p)]).filter(([,r])=>cmp(r,r2)===0).map(([i])=>i);if(compatible)assert(nearest.every(i=>ij.includes(i)));
+let aDist=d2(P[i],Q),bDist=d2(P[j],Q);assert(cmp(aDist,norm(P[i]))===0&&cmp(bDist,norm(P[j]))===0);
+return {raw,name,ij,nearest,compatible,ratios:ratios.map(r=>r?ser(r):null),qPrime:Q.map(ser)}}
+let seed=141;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+let cases=[];for(let b=0;b<2200&&cases.length<400;b++){let raw=[],n=3+rnd(4);for(let j=0;j<100&&raw.length<n;j++){let p=[rnd(113)-56,rnd(115)-57],d=p[0]*p[0]+p[1]*p[1];if(d<900||d>2401)continue;if(raw.some(q=>(q[0]-p[0])**2+(q[1]-p[1])**2<900))continue;raw.push(p)}
+if(raw.length<3)continue;let r2=Math.min(...raw.map(p=>p[0]**2+p[1]**2));if(raw.some(p=>625*(p[0]**2+p[1]**2)>1681*r2)||raw.some((p,i)=>raw.slice(i+1).some(q=>(q[0]-p[0])**2+(q[1]-p[1])**2<r2)))continue;cases.push(check(raw,"random"))}
+for(let x=850;x<=1000;x+=25)for(let y=1000;y<=1200;y+=25){let raw=[[1000,0],[x,-y],[x,y]],m=x*x+y*y;if(625*m<=1681*1000000)cases.push(check(raw,"symmetric mirror stress"))}
+let sharp=check([[1000000,0],[-140521,-1633968],[499999,-866026]],"outside candidate near threshold");assert(!sharp.compatible&&sharp.nearest.length===1&&sharp.nearest[0]===0&&!sharp.ij.includes(0));cases.push(sharp);
+let named=check([[1000,0],[918,-997],[918,997]],"compatible mirror and stable nearest");assert(named.compatible&&named.nearest.length===1&&named.nearest[0]===0);assert(named.ratios.some(r=>r&&cmp(R(...r),R(4,3))>0));assert(cmp(norm(named.qPrime.map(a=>R(...a))),z)>0);cases.push(named);
+let result={k:ser(k),p:ser(p),W:ser(W),c0:ser(c0),certificate,cases};if(typeof module!=="undefined"&&module.exports)console.log(JSON.stringify(result,null,2));else{store("A1WinnerOracleData",result);text({intervals:certificate.length,cases:cases.length,compatible:cases.filter(r=>r.compatible).length,nearestOutside:cases.filter(r=>r.nearest.some(i=>!r.ij.includes(i))).length,allOtherChecks:cases.reduce((s,r)=>s+r.raw.length-2,0),jsonLength:JSON.stringify(result).length})}
