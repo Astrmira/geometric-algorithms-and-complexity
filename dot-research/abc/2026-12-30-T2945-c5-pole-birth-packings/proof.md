@@ -1,0 +1,8 @@
+# Stronger actual five-packing lower bounds by final pole
+For the literal seed's seventeen-point S^3 stock, the prior simple-minor mutation theorem bounds each isolated rank-five cap event to at most one changed triple. A bank of safe five-label sets disjoint at the triple level (any two meet in at most two labels), all omitting a specified future pole, requires at least as many DISTINCT newly appearing cap triples if those same labels eventually have no safe five. The previous certificate gave six such five-sets for every pole and exact minimum six for the original pole.
+
+The new exact certificates provide larger banks for alternate final data poles. Their sizes, by original labels 0 through16, are
+(14,14,14,14,14,13,14,15,14,13,14,14,13,12,14,14,6).
+Thus the universal six-birth lower bound from the seed is stronger for every alternate final data-pole label: at least twelve, and as many as fifteen for pole7. These are certified lower bounds by explicit banks, not claims of maximum packing size or exact number of required births for alternate poles. For pole16 exact abstract cover minimum six was separately proved.
+
+Every bank consists of actual safe masks on the complete strict S^3 cap catalogue; the verifier rebuilds the full catalogue from actual rank-five determinants and checks each mask has exactly five labels, omits the stated pole, contains no actual triple, is distinct, and pairwise intersections have size at most two. Thus the bank suffices without trusting the greedy packing method used to find it. Bounds concern paths with isolated single-minor transformations and fixed tracked final labels, not simultaneous multiple-wall changes, coordinate displacement, or the freely varying C5 problem.
