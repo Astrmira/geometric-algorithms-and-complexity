@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 274 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 281 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -284,7 +284,7 @@
 | 244 | [block_resampling_and_subword_recovery.py](block_resampling_and_subword_recovery.py) | 1979–1983　重抽的条件熵差、三方向消去、扰动项分组与短和的抽样重写 | [记录](全量复算.txt#L1494-L1498) |
 | 245 | [logarithmic_differentials_and_ordered_columns.py](logarithmic_differentials_and_ordered_columns.py) | 1984–1987　对数微分、物理偏导、替换行的估计与递增下标链 | [记录](全量复算.txt#L1500-L1504) |
 
-## 第 246 至 274 组
+## 第 246 至 280 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -317,3 +317,15 @@
 | 272 | [boxes_binary_depth_and_hyperbolic_orbits.py](boxes_binary_depth_and_hyperbolic_orbits.py) | 2078–2080　端点分组、共同尺度的两半树、双曲线轨道和配对交换 | [记录](全量复算.txt#L1688-L1691) |
 | 273 | [local_counts_and_four_projection_chords.py](local_counts_and_four_projection_chords.py) | 2081–2082　局部人数增长、四份投影的弦高与二进深度记录 | [记录](全量复算.txt#L1693-L1696) |
 | 274 | [ordered_rank_cuts_and_signed_brackets.py](ordered_rank_cuts_and_signed_brackets.py) | 2083–2086　单侧切口数量、分母两端、任意实数间距下的内外弦和二次投影 | [记录](全量复算.txt#L1698-L1702) |
+| 275 | [cubic_moments_and_local_cones.py](cubic_moments_and_local_cones.py) | 2092　三次矩极化、有理分解、逐次平方和消元的极限根 | [记录](全量复算.txt#L1704-L1708) |
+| 276 | [critical_rotation_and_support_weights.py](critical_rotation_and_support_weights.py) | 2093–2095　三相位根、支撑权、偏离代价及临界参数 | [记录](全量复算.txt#L1710-L1729) |
+| 277 | [mixed_covariances_in_four_positions.py](mixed_covariances_in_four_positions.py) | 2096　共同加权和、共同矩阵比及不对称扰动的有理检验 | [记录](全量复算.txt#L1731-L1732) |
+| 278 | [terminal_parity_and_ordinary_positions.py](terminal_parity_and_ordinary_positions.py) | 2097　奇偶词双码、平方位置、普通三列临界根及指数 | [记录](全量复算.txt#L1734-L1739) |
+| 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
+| 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
+
+## 第 281 至 281 组
+
+| 顺序 | 复算脚本 | 核对范围 | 输出 |
+|---|---|---|---|
+| 281 | [fixed_stars_and_unequal_report_precisions.py](fixed_stars_and_unequal_report_precisions.py) | 2102　删除回退、分块内积、不同末行和不等精度的实阶估计 | [记录](全量复算.txt#L1750-L1753) |
