@@ -1,0 +1,6 @@
+const fs=require('fs'),crypto=require('crypto'); const p=5,lo=Number(process.argv[2]),hi=Number(process.argv[3]),read=n=>JSON.parse(fs.readFileSync(n,'utf8'));let J=fs.readFileSync('joint.js','utf8');J=J.slice(0,J.lastIndexOf("\nconst fs=require('fs')"));const code=J+['pole.js','metric.js','metric-audit.js','plane.js','plane-audit.js','census.js'].map(n=>fs.readFileSync(n,'utf8')).join('\n');
+let meta=read('chart5-meta.json'),expected=Array.from({length:meta.shards},(_,i)=>read('chart5-rows-'+i+'.json')).flat(),P=read('seed.json').P;
+const R=new Function('P','lo','hi','expected',code+`
+{let B=capSweepBank(17),c=chartDeterminants(P,5,B),rows=planeMetricRows(B,c),W=metricWalls(rows),A=[];for(let i=lo;i<Math.min(hi,W.length);i++){let x=wallSweep(B,rows,W[i]);let z=x.empty?null:[x.states,x.events,x.ties,x.changed,x.born,x.dead,x.best.min,x.best.total,x.best.p,x.best.side];assert(JSON.stringify(z)===JSON.stringify(expected[i]),'wall '+i);A.push(x);}return A;}
+`)(P,lo,hi,expected);
+const file='shard-'+lo+'.json';fs.writeFileSync(file+'.tmp',JSON.stringify(R));fs.renameSync(file+'.tmp',file);console.log('MATCH',lo,hi,R.length,crypto.createHash('sha256').update(JSON.stringify(R)).digest('hex'));
