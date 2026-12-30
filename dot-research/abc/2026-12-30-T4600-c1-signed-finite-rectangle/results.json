@@ -1,0 +1,388 @@
+{
+  "base1": {
+    "pair": 63,
+    "signs": 448,
+    "classes": 64
+  },
+  "base2": {
+    "pair": 119,
+    "signs": 448,
+    "classes": 64
+  },
+  "basePhysical": 896,
+  "sym1": {
+    "variables": 2591,
+    "symbols": 54,
+    "pair": 63,
+    "reads": 4336,
+    "miss": 292,
+    "positiveCycles": 1896,
+    "positiveNonzero": 11,
+    "allCycles": 2135,
+    "allNonzero": 50,
+    "onlyRelation": [
+      "14:0",
+      "13:1",
+      "10:2",
+      "9:3"
+    ]
+  },
+  "sym2": {
+    "variables": 5071,
+    "symbols": 102,
+    "pair": 119,
+    "reads": 8516,
+    "miss": 292,
+    "positiveCycles": 3703,
+    "positiveNonzero": 11,
+    "allCycles": 3939,
+    "allNonzero": 11,
+    "onlyRelation": [
+      "28:0",
+      "26:2",
+      "20:4",
+      "18:6"
+    ]
+  },
+  "controls": [
+    {
+      "mask": 0,
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "big": 0,
+      "q": 1,
+      "c": 10,
+      "j0": 2,
+      "k": 28,
+      "m": 16,
+      "cycles": 4571,
+      "variables": 4608,
+      "pair": 119,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 1,
+      "ps": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "big": 1,
+      "q": 1,
+      "c": 9,
+      "j0": 3,
+      "k": 29,
+      "m": 17,
+      "cycles": 4745,
+      "variables": 4755,
+      "pair": 126,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 2,
+      "ps": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "big": 1,
+      "q": 1,
+      "c": 10,
+      "j0": 2,
+      "k": 30,
+      "m": 18,
+      "cycles": 5093,
+      "variables": 5042,
+      "pair": 133,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 3,
+      "ps": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "big": 0,
+      "q": 1,
+      "c": 14,
+      "j0": 0,
+      "k": 28,
+      "m": 19,
+      "cycles": 5267,
+      "variables": 5189,
+      "pair": 140,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 4,
+      "ps": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "big": 1,
+      "q": 1,
+      "c": 10,
+      "j0": 2,
+      "k": 29,
+      "m": 16,
+      "cycles": 4658,
+      "variables": 4678,
+      "pair": 119,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 5,
+      "ps": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "big": 0,
+      "q": 1,
+      "c": 9,
+      "j0": 3,
+      "k": 30,
+      "m": 17,
+      "cycles": 4832,
+      "variables": 4825,
+      "pair": 126,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 6,
+      "ps": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "big": 0,
+      "q": 1,
+      "c": 10,
+      "j0": 2,
+      "k": 28,
+      "m": 18,
+      "cycles": 4919,
+      "variables": 4902,
+      "pair": 133,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 7,
+      "ps": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "big": 1,
+      "q": 1,
+      "c": 13,
+      "j0": 1,
+      "k": 29,
+      "m": 19,
+      "cycles": 5267,
+      "variables": 5189,
+      "pair": 140,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 8,
+      "ps": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "big": 1,
+      "q": 1,
+      "c": 10,
+      "j0": 2,
+      "k": 30,
+      "m": 16,
+      "cycles": 4745,
+      "variables": 4748,
+      "pair": 119,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 9,
+      "ps": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "big": 0,
+      "q": 1,
+      "c": 9,
+      "j0": 3,
+      "k": 28,
+      "m": 17,
+      "cycles": 4658,
+      "variables": 4685,
+      "pair": 126,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 10,
+      "ps": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "big": 0,
+      "q": 1,
+      "c": 10,
+      "j0": 2,
+      "k": 29,
+      "m": 18,
+      "cycles": 5006,
+      "variables": 4972,
+      "pair": 133,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 11,
+      "ps": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "big": 1,
+      "q": 1,
+      "c": 14,
+      "j0": 0,
+      "k": 30,
+      "m": 19,
+      "cycles": 5441,
+      "variables": 5329,
+      "pair": 140,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 12,
+      "ps": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "big": 0,
+      "q": 1,
+      "c": 10,
+      "j0": 2,
+      "k": 28,
+      "m": 16,
+      "cycles": 4571,
+      "variables": 4608,
+      "pair": 119,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 13,
+      "ps": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "big": 1,
+      "q": 1,
+      "c": 9,
+      "j0": 3,
+      "k": 29,
+      "m": 17,
+      "cycles": 4745,
+      "variables": 4755,
+      "pair": 126,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 14,
+      "ps": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "big": 1,
+      "q": 1,
+      "c": 10,
+      "j0": 2,
+      "k": 30,
+      "m": 18,
+      "cycles": 5093,
+      "variables": 5042,
+      "pair": 133,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    },
+    {
+      "mask": 15,
+      "ps": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "big": 0,
+      "q": 2,
+      "c": 0,
+      "j0": 0,
+      "k": 28,
+      "m": 19,
+      "cycles": 4461,
+      "variables": 5513,
+      "pair": 140,
+      "signs": 448,
+      "classes": 64,
+      "physical": 448
+    }
+  ],
+  "totalPair": 2072,
+  "totalSigns": 7168,
+  "totalPhysical": 7168
+}
