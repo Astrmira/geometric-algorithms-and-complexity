@@ -1,0 +1,4 @@
+
+function exactSmallCover(F,k){let n=F.length,U=(1<<n)-1,M=new Map;for(let T of comb(16,3)){let m=T.reduce((s,i)=>s|1<<i,0),c=F.reduce((s,f,j)=>(m&f)===m?s|1<<j:s,0);if(c&&!M.has(c))M.set(c,m);}let C=[...M.keys()].filter(c=>![...M.keys()].some(d=>d!==c&&(c&d)===c)),per=Array.from({length:n},(_,i)=>C.filter(c=>c>>i&1)),memo=new Set,nodes=0,checks=0;
+function go(u,k){nodes++;if(!u)return [];if(!k)return null;let key=u+','+k;if(memo.has(key))return null;let max=0;for(let c of C)max=Math.max(max,pc(c&u));if(max*k<pc(u)){memo.add(key);return null;}let i=-1,L;for(let j=0;j<n;j++)if(u>>j&1){let A=per[j];if(i<0||A.length<L.length){i=j;L=A;}}L=L.slice().sort((a,b)=>pc(b&u)-pc(a&u));for(let c of L){checks++;let r=go(u&~c,k-1);if(r)return [M.get(c),...r];}memo.add(key);return null;}
+let r=go(U,k);return {n,k,coverageMasks:M.size,maximalMasks:C.length,nodes,checks,cover:r};}
