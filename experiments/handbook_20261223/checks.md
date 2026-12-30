@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 296 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 297 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 296 组
+## 第 281 至 297 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -344,3 +344,4 @@
 | 294 | [moving_prefix_charts_speed_and_first_order.py](moving_prefix_charts_speed_and_first_order.py) | 2157–2160　向量步的重根复原、两坐标的面积首阶及变长方向组 | [记录](全量复算.txt#L1823-L1825) |
 | 295 | [sheared_lattices_and_common_deductions.py](sheared_lattices_and_common_deductions.py) | 2161–2167　剪切格的投影、截断、子表比较、两级抽样及固定比例扣除 | [记录](全量复算.txt#L1827-L1828) |
 | 296 | [marked_flags_minors_and_terminal_prefixes.py](marked_flags_minors_and_terminal_prefixes.py) | 2168–2172　单侧续加方程的子式转移、跨族降秩、末行换元与禁止前缀计数 | [记录](全量复算.txt#L1830-L1831) |
+| 297 | [ordered_gradient_spaces_and_stationary_walks.py](ordered_gradient_spaces_and_stationary_walks.py) | 2173–2176　三个副本的横截、二维紧例、集合对的交及平稳三步路权重 | [记录](全量复算.txt#L1833-L1834) |
