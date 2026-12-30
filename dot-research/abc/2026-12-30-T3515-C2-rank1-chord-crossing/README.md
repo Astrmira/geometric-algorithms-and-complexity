@@ -1,0 +1,1 @@
+Root independently audited the proof and exact native JSON replay matched. Complete separated-score rank-one parabolic core with both actual residual ordinates, bare mean O(R), all directions/overlaps. Applicability is genuine local moving rank-one (T1910); global moving ten/seven-equation other-limit-strata assembly remains separate.
