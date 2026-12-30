@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	b4bdc44ce24254740c497beba4c747f399bf51f16bddeb969c1b25035503e280	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	14749bcd3bea9fc37d72c8c300a6c6b337d508f9c0e018abec98555bb4c6f8d6	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1195,6 +1195,10 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	b4
 2170	笔记	notes/2170_successive_terminal_references_on_a_single_set_of_initial_flags.md	用同一批起始旗逐次选参照末行	2127,2129,2169,1900	-	99a5c5c685ce5008d0e53e98174dd7590aefa47eefb27ea58756512ca8078b60	-	-
 2171	笔记	notes/2171_full_power_rectangles_of_three_step_walks_avoiding_all_given_short_tests.md	任意固定大小的矩形都有满幂多份选路同时躲过短方程	2113,2135,2170,2168,2129	-	e9c8268d16303826c6a32421063354ae3cb342404cfd7066a777a6e9938584d1	-	-
 2172	笔记	notes/2172_unbounded_fixed_private_dimension_on_a_subgraph_of_full_exponent.md	起点可存任意固定多个实数，总有一批旗使三步预测出现幂次损失	2135,2169,2170,2171,1901,2109,2129,1900,2113	-	5a5ac7502d97b9415363fb4f7a2f6441b9fe356e2dfa6dd308914b68e304cdec	-	-
+2173	笔记	notes/2173_normalizing_endpoint_data_for_many_simultaneous_predictions.md	同一组端点参与多次三步预测时，怎样同时换掉两端的无界私数	2113,2116,2131,2168,2170,1901,2109,1900,1896	-	37d0e654601f75057a31fed003732e7de9639d51cb8b96be84df0a2b1e13f51d	-	-
+2174	笔记	notes/2174_directed_intersections_of_gradient_spaces_on_a_single_row.md	三步预测把同一行上各位置的导数子空间按箭头交起来	2133,2134,2168,2173,1901,2113,2122	-	368e4d3601e82b81544db8552c1e0ab37b70eb1a12152cffba3a186687ca1784	-	-
+2175	笔记	notes/2175_a_sharp_two_dimensional_bound_for_ordered_intersecting_spaces.md	同一位置取三份，按顺序要求有交时可以排多长	2169,2174	-	d2c3f7ba35ae2c9ff7368802c2cb9dfb97feeb2a9943c7f30aa558142820dcd8	-	-
+2176	笔记	notes/2176_eight_reals_at_each_end_miss_a_third_of_stationary_three_step_walks.md	两端各存八个实数，平稳三步路的预测至少漏掉三分之一	2135,2172,2173,2174,2175,1901,2109,2129	-	8af280175a44e6e10e55883fe361faa96ae1f1d896778c4687bdf578fea5b9b0	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1615,4 +1619,5 @@ rational_prefix_jets_directions_and_letters.py	复算	experiments/handbook_20261
 moving_prefix_charts_speed_and_first_order.py	复算	experiments/handbook_20261223/moving_prefix_charts_speed_and_first_order.py	2157–2160 向量步的重根复原、两坐标的面积首阶及变长方向组	2157,2158,2159,2160	-	9937ea2278f3fee26448f0e8b7ebd7e22cfcc27cdb903e41eb5dd22c1f543397	experiments/handbook_20261223/全量复算.txt#L1823-L1825	5b98166f47d5cd600f08626972ff4b68ab2a333881435fdc1020e21e7344b498
 sheared_lattices_and_common_deductions.py	复算	experiments/handbook_20261223/sheared_lattices_and_common_deductions.py	2161–2167 剪切格的投影、截断、子表比较、两级抽样及固定比例扣除	2161,2162,2163,2164,2165,2166,2167	-	4ceedbf6b8a613599acc2aec3eadf82b70e6a2f9205469ea699478d7a5bcd3a7	experiments/handbook_20261223/全量复算.txt#L1827-L1828	758c1ce107cee53f06e739984baa22a8a21f8ac42350dcac4a99bb331ed52824
 marked_flags_minors_and_terminal_prefixes.py	复算	experiments/handbook_20261223/marked_flags_minors_and_terminal_prefixes.py	2168–2172 单侧续加方程的子式转移、跨族降秩、末行换元与禁止前缀计数	2168,2169,2170,2171,2172	-	c2f478f606581abd96bfce6c459203f70522c4d6a8c228cd0c5b9e8a8f58271d	experiments/handbook_20261223/全量复算.txt#L1830-L1831	43308633514ceb93a7ac76288738948d5073c3a3925f140981e2aaa046302129
+ordered_gradient_spaces_and_stationary_walks.py	复算	experiments/handbook_20261223/ordered_gradient_spaces_and_stationary_walks.py	2173–2176 三个副本的横截、二维紧例、集合对的交及平稳三步路权重	2173,2174,2175,2176	-	4e12929550b55c3c92f9e170a530fe9bd1839baea6023a29d4a431d8c762f622	experiments/handbook_20261223/全量复算.txt#L1833-L1834	cf6416c82191b42157bd9dc15d287eb4ae664721db18f23190136d7719c3cd69
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

@@ -224,7 +224,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "rational_prefix_jets_directions_and_letters",
          "moving_prefix_charts_speed_and_first_order",
          "sheared_lattices_and_common_deductions",
-         "marked_flags_minors_and_terminal_prefixes")
+         "marked_flags_minors_and_terminal_prefixes",
+         "ordered_gradient_spaces_and_stationary_walks")
 
 
 def main():
