@@ -1,0 +1,3 @@
+# C2: projective compression and arbitrary circle-pencil support obstructions
+
+The R4 traceless table cannot preserve all designated true-ball traces by a single real affine/fractional-linear map into R3, irrespective of coefficient magnitudes, under distinct finite images. The separate bounded-codegree C2 obstruction applies to unions of one-point circle pencils, line groups, and mixed plane/sphere parts with the stated group/precision parameters. Neither is a general arbitrary-R3 lower bound or an endpoint resolution. Independent native replays of both packets matched the complete JSON results.
