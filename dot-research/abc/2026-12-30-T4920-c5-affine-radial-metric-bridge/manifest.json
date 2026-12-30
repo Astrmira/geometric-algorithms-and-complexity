@@ -1,0 +1,54 @@
+{
+  "title": "Convex shared radial metric feasibility from affine cap witnesses to true balls",
+  "entries": [
+    {
+      "file": "proof.md",
+      "path": "/agent_notes/abc-c5-affine-ellipsoid-bridge/proof.md",
+      "sha256": "4bae556cfd32d86f8dde207ea8ba27e9d8da838080783d3aadad73d9e4a52185",
+      "bytes": 9472
+    },
+    {
+      "file": "verify.py",
+      "path": "/agent_notes/abc-c5-affine-ellipsoid-bridge/verify.py",
+      "sha256": "8c455b249799ba7fe7836952832b19e07f2f76c84437dcf3859cdbe976f6726e",
+      "bytes": 5391
+    },
+    {
+      "file": "replay.txt",
+      "path": "/agent_notes/abc-c5-affine-ellipsoid-bridge/replay.txt",
+      "sha256": "94613494ecbae612d7a6ced4b597b547766b0411e44088c57d7a89c03438be0a",
+      "bytes": 417
+    },
+    {
+      "file": "input-00.b64",
+      "path": "/agent_notes/abc-c5-affine-ellipsoid-bridge/input-00.b64",
+      "sha256": "5551333ecf21d8c99490dfc4cd61f5d8f9c97f20c3a2a16dfba79f1dfb6c90ac",
+      "bytes": 48000
+    },
+    {
+      "file": "input-01.b64",
+      "path": "/agent_notes/abc-c5-affine-ellipsoid-bridge/input-01.b64",
+      "sha256": "365c74094ee3f240023e24f3653b9531e2f66dd063b90ab7e31a9626ae725594",
+      "bytes": 21692
+    }
+  ],
+  "run": "Concatenate numbered base64 fragments, decode as input.json.gz, decompress to input.json; python3 verify.py",
+  "binary": {
+    "file": "input.json.gz",
+    "bytes": 52269,
+    "sha256": "fe25718007c3203c7201c068a07ef29b69cf6a1f9ae15779ec4fc33ff546d521",
+    "uncompressedBytes": 109792,
+    "uncompressedSha": "2b985841a9a2eb2cd8559716f6f5f4d86c834da89ef391ff18ca140ede3d888e"
+  },
+  "summary": {
+    "labels": 17,
+    "metricIntervals": 17,
+    "ordinaryTraces": 208,
+    "quadraticDesignRank": 15,
+    "rawScoreChecks": 3536,
+    "projectionScoreChecks": 3536,
+    "physicalBallChecks": 3328,
+    "naiveRadialForbiddenTriple": 16642
+  },
+  "scope": "Exact fixed-center/ray/witness conversion to SPD ellipsoid, relative Helly <= d(d+1)/2+1 site constraints, independent nonquadric 17-label main7-derived control. Does not guarantee arbitrary affine cover has feasible Q, nor settle free H16."
+}
