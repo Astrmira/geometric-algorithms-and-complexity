@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-circular-core-types-elementary-fpt-proof.md
+Standalone replay /agent_notes/geometry_campaign/abc-resume-20261229/b5-circular-core-types-elementary-fpt-replay.js (14285 bytes SHA256 23574380845a4be31014c23b0f85d8237e16d662f6ac8b9a7bdde6281342d567), native /agent_notes/geometry_campaign/abc-resume-20261229/b5-circular-core-types-elementary-fpt-native.json. Node 24.24.0 wall 1.351s exit0. No external dependencies.

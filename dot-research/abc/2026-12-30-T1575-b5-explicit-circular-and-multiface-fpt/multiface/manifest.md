@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-core-automata-elementary-fpt-proof.md
+Standalone replay /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-core-automata-elementary-fpt-replay.js (19416 bytes SHA256 fa6ceb612f9575016b995c7404d1fb0b8c8c03adad5df5f0807cfdb44c7a0902), output /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-core-automata-elementary-fpt-native.json. Node 24.24.0 native 18.861s exit0. Native tests local cap one and merged output trie; full theoretical algorithm uses previous arbitrary circular cap and finite core-type states plus radial tree decomposition.
