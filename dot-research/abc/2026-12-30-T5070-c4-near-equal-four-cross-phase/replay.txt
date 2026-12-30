@@ -1,0 +1,30 @@
+lambda 0 limit four-root cells 300 quadrature area 75/16 grid cells 1600
+ lattice-s parameter h 1/256 finite four-root cells 300 mask differences 0 scaled area quadrature 75/16 root counts {2: 1300, 4: 300}
+ lattice-s parameter h 1/1024 finite four-root cells 300 mask differences 0 scaled area quadrature 75/16 root counts {2: 1300, 4: 300}
+ lattice-s parameter h 1/4096 finite four-root cells 300 mask differences 0 scaled area quadrature 75/16 root counts {2: 1300, 4: 300}
+lambda 1/2 limit four-root cells 252 quadrature area 63/16 grid cells 1600
+ lattice-s parameter h 1/256 finite four-root cells 248 mask differences 4 scaled area quadrature 31/8 root counts {2: 1352, 4: 248}
+ lattice-s parameter h 1/1024 finite four-root cells 252 mask differences 0 scaled area quadrature 63/16 root counts {2: 1348, 4: 252}
+ lattice-s parameter h 1/4096 finite four-root cells 252 mask differences 0 scaled area quadrature 63/16 root counts {2: 1348, 4: 252}
+lambda 1 limit four-root cells 92 quadrature area 23/16 grid cells 1600
+ lattice-s parameter h 1/256 finite four-root cells 92 mask differences 0 scaled area quadrature 23/16 root counts {2: 1508, 4: 92}
+ lattice-s parameter h 1/1024 finite four-root cells 92 mask differences 0 scaled area quadrature 23/16 root counts {2: 1508, 4: 92}
+ lattice-s parameter h 1/4096 finite four-root cells 92 mask differences 0 scaled area quadrature 23/16 root counts {2: 1508, 4: 92}
+lambda 2 limit four-root cells 228 quadrature area 57/800 grid cells 2016
+ lattice-s parameter h 1/1024 finite four-root cells 234 mask differences 22 scaled area quadrature 117/1600 root counts {2: 1686, 0: 96, 4: 234}
+ lattice-s parameter h 1/16384 finite four-root cells 230 mask differences 2 scaled area quadrature 23/320 root counts {2: 1686, 0: 100, 4: 230}
+ lattice-s parameter h 1/262144 finite four-root cells 228 mask differences 0 scaled area quadrature 57/800 root counts {2: 1686, 0: 102, 4: 228}
+lambda 11/4 limit four-root cells 184 quadrature area 23/51200 grid cells 2016
+ lattice-s parameter h 1/1024 finite four-root cells 0 mask differences 184 scaled area quadrature 0 root counts {2: 2016}
+ lattice-s parameter h 1/16384 finite four-root cells 184 mask differences 140 scaled area quadrature 23/51200 root counts {2: 1672, 0: 160, 4: 184}
+ lattice-s parameter h 1/262144 finite four-root cells 180 mask differences 8 scaled area quadrature 9/20480 root counts {2: 1614, 0: 222, 4: 180}
+lambda 47/16 limit four-root cells 174 quadrature area 87/26214400 grid cells 2016
+ lattice-s parameter h 1/1024 finite four-root cells 0 mask differences 174 scaled area quadrature 0 root counts {2: 2016}
+ lattice-s parameter h 1/16384 finite four-root cells 0 mask differences 174 scaled area quadrature 0 root counts {2: 2016}
+ lattice-s parameter h 1/262144 finite four-root cells 176 mask differences 350 scaled area quadrature 11/3276800 root counts {2: 1816, 0: 24, 4: 176}
+lambda 3 limit four-root cells 0 quadrature area 0 grid cells 1600
+ lattice-s parameter h 1/1024 finite four-root cells 0 mask differences 0 scaled area quadrature 0 root counts {2: 432, 0: 1168}
+ lattice-s parameter h 1/16384 finite four-root cells 0 mask differences 0 scaled area quadrature 0 root counts {2: 432, 0: 1168}
+ lattice-s parameter h 1/262144 finite four-root cells 0 mask differences 0 scaled area quadrature 0 root counts {2: 432, 0: 1168}
+exact finite ellipse-circle root-count controls 37344 exact limit trig quartic counts 12448 horizontal phase controls 10 exact cusp series coefficients [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(32, 105), Fraction(0, 1), Fraction(16, 105)]
+PASS near-equal-scale four-crossing translation phase controls
