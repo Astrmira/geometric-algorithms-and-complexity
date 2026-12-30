@@ -1,0 +1,101 @@
+{
+  "regularBanks": [
+    {
+      "m": 4,
+      "N": 15,
+      "trueTriples": 5
+    },
+    {
+      "m": 8,
+      "N": 27,
+      "trueTriples": 9
+    },
+    {
+      "m": 16,
+      "N": 51,
+      "trueTriples": 17
+    },
+    {
+      "m": 32,
+      "N": 99,
+      "trueTriples": 33
+    },
+    {
+      "m": 64,
+      "N": 195,
+      "trueTriples": 65
+    }
+  ],
+  "regularContactChecks": 387,
+  "regularFullRankChecks": 129,
+  "regularActualPowers": 17127,
+  "regularLiftChecks": 17127,
+  "regularQueries": 129,
+  "zeroBanks": [
+    {
+      "L": 5,
+      "projectedSmallParameterBits": 5,
+      "nonzeroGain": "8/8765"
+    },
+    {
+      "L": 10,
+      "projectedSmallParameterBits": 10,
+      "nonzeroGain": "8/8745805"
+    },
+    {
+      "L": 40,
+      "projectedSmallParameterBits": 40,
+      "nonzeroGain": "8/10074381830130156126426445"
+    },
+    {
+      "L": 100,
+      "projectedSmallParameterBits": 100,
+      "nonzeroGain": "8/13391150368824918962849684102852529067186736668701165568218445"
+    },
+    {
+      "L": 200,
+      "projectedSmallParameterBits": 200,
+      "nonzeroGain": "8/21518748984057571580465993100025098952747548273576862606922173356540728792567409853296070502720667511821646470719160538445"
+    }
+  ],
+  "zeroRankChecks": 2,
+  "zeroExactIntersectionChecks": 6,
+  "zeroGainChecks": 10,
+  "zeroAsymmetricGapChecks": 5,
+  "zeroThresholdContradictions": 15,
+  "zeroTruePhysicalPowerChecks": 60,
+  "rankZeroChecks": 2,
+  "rankDistinctKernelChecks": 41,
+  "rankSharedKernelChecks": 1,
+  "rankNoCommonCapChecks": 2,
+  "sectionBanks": [
+    {
+      "m": 4,
+      "N": 27,
+      "extremeBits": 200
+    },
+    {
+      "m": 8,
+      "N": 51,
+      "extremeBits": 200
+    },
+    {
+      "m": 16,
+      "N": 99,
+      "extremeBits": 200
+    },
+    {
+      "m": 32,
+      "N": 195,
+      "extremeBits": 200
+    },
+    {
+      "m": 64,
+      "N": 387,
+      "extremeBits": 200
+    }
+  ],
+  "sectionQueries": 20,
+  "sectionActualPowers": 3036,
+  "sectionExactCircleChecks": 759
+}
