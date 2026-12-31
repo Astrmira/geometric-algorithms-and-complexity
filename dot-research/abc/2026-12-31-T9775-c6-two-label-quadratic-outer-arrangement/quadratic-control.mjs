@@ -1,0 +1,23 @@
+let checks=0;function ck(z,m){checks++;if(!z)throw Error(m)}
+const p0=new Map, K=x=>x?new Map([[0,BigInt(x)]]):p0, X=[new Map([[1,1n]]),new Map([[8,1n]]),new Map([[64,1n]]),K(1)];
+function add(a,b){let c=new Map(a);for(let [k,v] of b){let z=(c.get(k)||0n)+v;if(z)c.set(k,z);else c.delete(k)}return c}
+function mul(a,b){let c=new Map;for(let [i,x] of a)for(let [j,y] of b){let k=i+j,z=(c.get(k)||0n)+x*y;if(z)c.set(k,z);else c.delete(k)}return c}
+const neg=a=>new Map([...a].map(([k,x])=>[k,-x])),sub=(a,b)=>add(a,neg(b)),dot=(a,b)=>a.reduce((s,x,i)=>add(s,mul(x,b[i])),p0),degree=a=>Math.max(-1,...[...a.keys()].map(k=>(k&7)+(k>>3&7)+(k>>6&7))),det=a=>a.length===1?a[0][0]:a[0].reduce((s,x,i)=>add(s,mul(i%2?neg(x):x,det(a.slice(1).map(r=>r.filter((_,j)=>j!==i))))),p0),cr=a=>Array.from({length:4},(_,j)=>j%2?neg(det(a.map(r=>r.filter((_,k)=>k!==j)))):det(a.map(r=>r.filter((_,k)=>k!==j))));
+function* comb(n,k,s=0,I=[]){if(!k){yield I;return}for(let j=s;j<=n-k;j++)yield* comb(n,k-1,j+1,[...I,j])}
+const sg=x=>x<0n?-1:x>0n?1:0,detZ=a=>a.length===1?a[0][0]:a[0].reduce((s,x,i)=>s+(i%2?-1n:1n)*x*detZ(a.slice(1).map(r=>r.filter((_,j)=>j!==i))),0n),dotZ=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0n);
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a||1n}
+function crZ(a){let z=Array.from({length:4},(_,j)=>(j%2?-1n:1n)*detZ(a.map(r=>r.filter((_,k)=>k!==j)))),g=z.reduce((s,x)=>gcd(s,x),0n)||1n;return z.map(x=>x/g)}
+function evalP(a,x,D,deg){let v=0n;for(let [k,z] of a){let i=k&7,j=k>>3&7,l=k>>6&7;v+=z*x[0]**BigInt(i)*x[1]**BigInt(j)*x[2]**BigInt(l)*D**BigInt(deg-i-j-l)}return v}
+function patterns(H){let out=new Set;for(let C of comb(H.length,3)){let z0=crZ(C.map(i=>H[i]));if(z0.every(x=>x===0n))continue;for(let i of C)for(let j of C)if(i!==j){let z1=crZ([H[i],H[j],z0]),z2=crZ([H[i],z0,z1]),z3=H[i],Z=[z0,z1,z2,z3],base=H.map(h=>{for(let k=0;k<4;k++){let s=sg(dotZ(h,Z[k]));if(s)return [k,s]}throw Error("zero row")});for(let t=0;t<16;t++){let pat=base.map(([k,s])=>t>>k&1?-s:s).join(",");out.add(pat)}}}return [...out].sort()}
+let seed=24581;function rand(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+let summary=[];
+for(let b=0;b<24;b++){
+ const R=[],type=[],minors=[],varRows=5+rand(2);let factor=[];
+ for(let k=0;k<varRows;k++){let A=[rand(9)-4,rand(9)-4,rand(9)-4,1].map(K),B=[rand(9)-4,rand(9)-4,rand(9)-4,1].map(K),w=cr([X,A,B]);if(w.every(x=>!x.size)){k--;continue}R.push(w);type.push(1);ck(!dot(w,X).size,"variable plane passes through x")}
+ for(let k=0;k<4;k++){R.push(Array.from({length:4},(_,j)=>K(+(j===k))));type.push(0)}
+ for(let k=0;k<3;k++)factor.push(X[k]);
+ for(let k=1;k<=4;k++)for(let I of comb(R.length,k))for(let J of comb(4,k)){let a=I.map(i=>J.map(j=>R[i][j])),p=det(a),v=I.filter(i=>type[i]).length;minors.push(p);if(v<=2){ck(degree(p)<=2,"low variable minors");factor.push(p)}else if(k===3){let cross=cr(I.map(i=>R[i])),q=cross[3];ck(degree(q)<=2,"quadratic coefficient");for(let j=0;j<3;j++)ck(!sub(cross[j],mul(X[j],q)).size,"cross factor");factor.push(q)}else if(k===4&&v===3){let vr=I.filter(i=>type[i]).map(i=>R[i]),h=R[I.find(i=>!type[i])],cross=cr(vr),q=cross[3];ck(degree(q)<=2,"quadratic factor");let z=mul(q,dot(h,X));ck(!sub(p,z).size||!add(p,z).size,"det factor");factor.push(q,dot(h,X))}else ck(!p.size,"four variable rows degenerate")}
+ factor=factor.filter(f=>f.size);let D=10000n,x=[BigInt(rand(80000)-40000),BigInt(rand(80000)-40000),BigInt(rand(80000)-40000)],s=factor.map(f=>sg(evalP(f,x,D,2)));for(let it=0;s.some(x=>!x)&&it<100;it++){x=[BigInt(rand(80000)-40000),BigInt(rand(80000)-40000),BigInt(rand(80000)-40000)];s=factor.map(f=>sg(evalP(f,x,D,2)))}ck(s.every(x=>x!==0),"generic sample");let y=x.map((u,i)=>u+(i===b%3?1n:0n)),t=factor.map(f=>sg(evalP(f,y,D,2)));if(s.some((v,i)=>v!==t[i])){let D2=D*1000n;x=x.map(u=>u*1000n);y=x.map((u,i)=>u+(i===b%3?1n:0n));D=D2;s=factor.map(f=>sg(evalP(f,x,D,2)));t=factor.map(f=>sg(evalP(f,y,D,2)))}ck(s.every((v,i)=>v===t[i]),"same quadratic factor signs");
+ let m1=minors.map(f=>sg(evalP(f,x,D,4))),m2=minors.map(f=>sg(evalP(f,y,D,4)));ck(m1.every((v,i)=>v===m2[i]),"all minors same");let H1=R.map(r=>r.map(f=>evalP(f,x,D,1))),H2=R.map(r=>r.map(f=>evalP(f,y,D,1))),a=patterns(H1),c=patterns(H2);ck(a.join("|")===c.join("|"),"all y chamber signs identical");summary.push({rows:R.length,variable:varRows,factors:factor.length,minors:minors.length,patterns:a.length})
+}
+console.log(JSON.stringify({summary,checks}))
