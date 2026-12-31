@@ -1,0 +1,37 @@
+{
+  "scope": "exact real-sphere identities and actual empty pair witnesses on rational cluster banks",
+  "data": [
+    {
+      "n": 6,
+      "perturbedLabels": 18,
+      "distinctSlotPairs": 15
+    },
+    {
+      "n": 10,
+      "perturbedLabels": 30,
+      "distinctSlotPairs": 45
+    },
+    {
+      "n": 16,
+      "perturbedLabels": 48,
+      "distinctSlotPairs": 120
+    },
+    {
+      "n": 25,
+      "perturbedLabels": 75,
+      "distinctSlotPairs": 300
+    }
+  ],
+  "checks": {
+    "monicFixedHighCoeffs": 480,
+    "truePositiveRadius": 480,
+    "strictRepBoundary": 480,
+    "outsidePolynomialGap": 9000,
+    "crossingIdentity": 3844,
+    "actualCrossSlotEmptySphereExists": 480,
+    "sameSlotNonnegative": 2880,
+    "differentSlotStrictExterior": 27000,
+    "movingCenterSmall": 480
+  },
+  "total": 45124
+}
