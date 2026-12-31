@@ -1,0 +1,28 @@
+# Pole-free generalized-cap saturation of difficult actual C5 stocks
+
+For any finite physical stock P in R³ consider generalized strict cap scores f(x)=A·x+B+C||x||², with no constraint on C. If C is negative this is an ordinary-ball trace; if positive it is the complement of an ordinary-ball trace; strict affine halfspace scores C=0 may be perturbed slightly to either sign, preserving all finite label inequalities. Consequently the generalized-cap target indicators are exactly the union of the ordinary strict target catalogue and its complements. This is only a generalized family; an ordinary ball alone does not have this complement closure.
+
+Under Euclidean similarities or any inversion about a center q not a site, the generalized cap trace catalogue is invariant: for translated coordinates x=q+z, use y=z/||z||²; multiplying the transformed score by the strictly positive ||z||² gives the same general linear-in-(1,z,||z||²) class, swapping the constant and quadratic coefficients. Inversion is involutive up to translation. Thus changing the stereographic chart/pole by such conformal transformations cannot add any true ordinary trace that did not already exist as a generalized cap on the original finite stock.
+
+More generally, on a full lifted GP stock the entire generalized cap catalogue is determined by the signs of the rank-five determinants on ONLY the ORIGINAL physical labels, no algebraic pole row. A generalized target T is absent iff there is an actual conformal signed dependence of its lifted rows against the remaining labels (separation of their two finite convex hulls). In lifted affine GP the support-minimal circuits each have six distinct labels, with their signed cofactor coefficients (-1)^j times the corresponding five-row minors. Both sign partitions have at least two labels by strict convexity of the norm lift; there are no smaller supports. A circuit obstructs T iff one sign side is contained in T and the other disjoint. If necessary, strict linear separation and finite convex-hull intersection give a witnessing affine dependence with opposite nonnegative signs; select one of minimum support within those signs to obtain a circuit. These observations show the catalogue depends only on the rank-five sign vector up to a global reversal. In particular any continuous coordinate deformation preserving all ORIGINAL physical rank-five minor signs cannot create a new generalized cap triple; a pure change of an artificial pole or only of coplanarity signs with an added pole cannot evade this fact.
+
+## Exact hard-stock conclusion
+
+The verifier independently reconstructs the original ordinary full trace masks using raw norm-score rays. It also reconstructs the full generalized **three**-trace catalogue directly from every actual six-label lifted affine dependence (all coefficients and exact annihilation in five dimensions checked), and independently compares that to the union of ordinary triple indicators and complementary large-mask ordinary indicators.
+
+Eight literal hard-stock controls (including relabelled/aligned versions from the exact binary coordinate recombination packet) all have their ordinary three-trace catalogue exactly equal to their generalized cap three-trace catalogue, not only matching counts. In particular:
+- main7: 208 true triples, seven safe fives;
+- walk209 / mainwalk7: 209 true triples, seven safe fives;
+- new7: 211 true triples, seven safe fives;
+- alternative16 / alternative13-aligned: 210 true triples, thirteen safe fives;
+- near15: 178 true triples, one safe five.
+
+For EACH of these fixed stocks, every one of its original safe-five labels remains safe under ANY similarity/inversion sequence, every stereographic pole choice related by such a chart change, or any movement of the original coordinates that preserves their pole-free rank-five sign vector up to global reversal. The result excludes an entire conformal/unchanged-lift-order search direction for the current hard stocks. It is not a lower bound over arbitrary unrelated stocks. Individual generalized-safe equality for main7 was reported previously; this packet extends the explicit independent six-site circuit checks to the newer aligned 211- and 209-triple stocks as well.
+
+The equality is NOT universal, even for stocks with four hull vertices. A literal 11-site tetrahedron-hull bank is constructed in the verifier. The original actual ordinary catalogue contains 82 triples, generalized cap exactly 83, with (0,2,8) generalized true but ordinary absent. An actual rational inversion of the whole bank about a non-site center near a complement site makes (0,2,8) an ordinary true triple (the full generalized 83-triple mask bank is invariant, new ordinary triple count 79). Exact rational inversion and full original/transformed ordinary mask tables certify this positive control; no assumption of equal ordinary/generalized families was built into the checker.
+
+## Replay
+
+Run `python -B verify.py PATH_TO_POLAR_PACKET PATH_TO_RECOMBINE_INPUT_JSON`. The first dependency provides banks.json, codim.py, core.py. The second is the exact original stocks/pairs input.json of the binary coordinate recombination packet, containing main7/new7/mainwalk7/alternative13_aligned literal stock coordinates. The proof recovers actual full true generalized and ordinary triple masks and exact old safe-five label lists, plus the integer-cleared transformed positive counterexample coordinates.
+
+Raw canonical JSON after EVIDENCE is 25,652 bytes, SHA256 5f4feef946298639ee9b731e554860e90afc8f875c480c32cdd035be6175f5db. All six-site lifted row minors and ordinary predicates are evaluated in exact integer arithmetic. No free H16 closure.

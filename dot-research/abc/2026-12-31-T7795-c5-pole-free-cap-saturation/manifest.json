@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 5699,
+      "sha256": "6cae5bf751e19e7d53195fee1abd5be48fa3515cd5691953e3662990f969f0b5"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 3512,
+      "sha256": "527bb77f4be5a453785b08414f183aa8d4e6681b248d25244f2c5700776498c3"
+    },
+    {
+      "file": "replay.json",
+      "bytes": 25652,
+      "sha256": "5f4feef946298639ee9b731e554860e90afc8f875c480c32cdd035be6175f5db"
+    }
+  ],
+  "entry": "python -B verify.py PATH_TO_POLAR_PACKET PATH_TO_RECOMBINE_INPUT_JSON",
+  "dependency": [
+    "polar banks.json/core.py/codim.py",
+    "binary coordinate recombination input.json"
+  ]
+}
