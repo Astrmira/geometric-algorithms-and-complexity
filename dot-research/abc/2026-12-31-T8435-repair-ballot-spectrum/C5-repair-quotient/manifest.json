@@ -1,0 +1,22 @@
+{
+  "scope": "General all-r repair core contraction; exact 1D/2D residual protected deletion formulas; planar quadratic ballot energy and exact spectrum; actual 52 generalized GP stocks and 104 ordinary fixed-pole charts. Not H16 closure.",
+  "raw_file": "physical.b64",
+  "raw_bytes": 33367,
+  "raw_sha256": "8bb30a2f4d715ad3d8a97bf1625082700e5d0a730d658e17a0d6ab498c9994ad",
+  "replay_file": "replay.b64",
+  "replay_bytes": 53021,
+  "replay_sha256": "fb03a840dd552b6b77721e32cd9c70a5fbb9ecac0330b39e26f23db48920ed59",
+  "banks": 52,
+  "ordinary_charts": 104,
+  "dp_cases": 90,
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "sources": [
+    "proof.md",
+    "verify.py",
+    "discover.py",
+    "physical.b64",
+    "replay.b64"
+  ]
+}
