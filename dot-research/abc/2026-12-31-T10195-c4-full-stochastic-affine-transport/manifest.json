@@ -1,0 +1,28 @@
+{
+  "title": "Exact independent stochastic affine foliation marginal transport for arbitrary pairwise-transverse overcomplete maps",
+  "scope": "Resolves unmarked affine Poisson conjecture exactly: any full-dimensional compact convex Ω, finite pairwise nonparallel affine scalar maps, independent inhomogeneous true Poisson intervals continuous nonnegative profiles. h C→marginal LP all moments. Marked extension, nonlinear maps, correlated physical conic transfer remain separate.",
+  "files": {
+    "proof.md": {
+      "sha256": "36e5d3bbe4948a941d43106d2d21dfac3cb94b75aebee806f5337430a238e0ad",
+      "bytes": 37714
+    },
+    "check.py": {
+      "sha256": "bf5663e8adf829cb5dba274b4fb5fef294abb2ecb2f87f6ae52397ba0c3e7b6f",
+      "bytes": 2546
+    },
+    "result.txt": {
+      "sha256": "a8460264feb6cfed7f94e6a3865c7422dee0ebe9fdf967d4f17c4e62bbcabcf0",
+      "bytes": 29
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 2749 5000 56 1043 9794",
+  "controls": "2749 exact pair strip affine area bounds,5000 thinning-padding identities,56 weighted augmentation banks,1043 regular weighted vertices,9794 pair-codegree checks",
+  "dependencies": [
+    "c4_full_rank_transport_phase_conjecture_final",
+    "c4_stochastic_overcomplete_square_matching_final",
+    "c4_line_conic_renewal_single_atom_constant_final",
+    "c4_weighted_mark_pressure_capacity_final",
+    "External: Alon–Yuster On a hypergraph matching problem Thm1.1 (Pippenger), https://web.math.princeton.edu/~nalon/PDFS/ayhyper2.pdf"
+  ]
+}
