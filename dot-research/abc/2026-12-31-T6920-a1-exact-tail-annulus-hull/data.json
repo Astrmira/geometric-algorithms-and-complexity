@@ -1,0 +1,96 @@
+{
+  "stats": {
+    "asserts": 21996,
+    "boxCases": 1249,
+    "infeasible": 393,
+    "rootUnchanged": 428,
+    "sphere": 428,
+    "sphereFixed": 0,
+    "sphereLinearCorner": 24,
+    "spherePositiveRoot": 167,
+    "sphereNegativeDP": 237,
+    "sweepIntervals": 2315,
+    "rootCandidates": 777,
+    "plateauCandidates": 0,
+    "dpStates": 29935,
+    "dpTransitions": 13557,
+    "negativeVertexEnumerations": 38712,
+    "positiveActiveEnumerations": 13923,
+    "positiveActiveValid": 178,
+    "randomFeasibleSamples": 17350,
+    "negativeHighGridBanks": 48,
+    "negativeFractionalDeficits": 158,
+    "actualStockCases": 300,
+    "actualScoreChecks": 600,
+    "strictUpperBox": 425,
+    "strictUpperSeparateTail": 765,
+    "maxDPSpan": 189
+  },
+  "explicit": {
+    "type": "negative",
+    "value": {
+      "constant": [
+        "-1",
+        "2"
+      ],
+      "terms": [
+        {
+          "coefficient": [
+            "-1",
+            "1"
+          ],
+          "radicand": [
+            "3",
+            "8"
+          ]
+        },
+        {
+          "coefficient": [
+            "1",
+            "1"
+          ],
+          "radicand": [
+            "81",
+            "16"
+          ]
+        }
+      ]
+    },
+    "old": {
+      "constant": [
+        "-1",
+        "1"
+      ],
+      "terms": [
+        {
+          "coefficient": [
+            "1",
+            "1"
+          ],
+          "radicand": [
+            "99",
+            "16"
+          ]
+        }
+      ]
+    },
+    "separateTail": {
+      "constant": [
+        "-1",
+        "1"
+      ],
+      "terms": [
+        {
+          "coefficient": [
+            "1",
+            "1"
+          ],
+          "radicand": [
+            "81",
+            "16"
+          ]
+        }
+      ]
+    }
+  }
+}
