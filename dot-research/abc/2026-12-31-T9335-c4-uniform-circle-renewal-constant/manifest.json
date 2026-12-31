@@ -1,0 +1,24 @@
+{
+  "title": "Exact leading constant of uniform circular pair palette via Poisson interval renewal",
+  "scope": "Actual strict SPD circular iid uniform law. E mean ~c*n^6/5, normalized in probability and all fixed positive moments to c*=1/(15^(1/5) Gamma(6/5)). Proof all factorial cluster ranks, local block sandwich, renewal and fixed-n transfer. Earlier 6/5 power and all moment order cited; new exact constant. No nonuniform or general oval constant claim.",
+  "dependencies": [
+    "../c4_palette_circle_rotation_final/proof.md",
+    "../c4_uniform_circle_all_moments_final/proof.md",
+    "../c4_circle_distribution_free_self_bounding_final/proof.md"
+  ],
+  "command": "python3 check-renewal-constant.py",
+  "files": {
+    "proof.md": {
+      "bytes": 26426,
+      "sha256": "9f37ef6cc06da608375eef71b4bd3dd2bd4a4ba403ee4736c6fa550fd4503660"
+    },
+    "check-renewal-constant.py": {
+      "bytes": 4206,
+      "sha256": "3c39f169f43e7ca324950dac226e526d539c1f5689fd170c17891cc24fcdd254"
+    },
+    "replay.txt": {
+      "bytes": 478,
+      "sha256": "f65afcbc1ce5c7cb8d0714b6c2f35f9610000da997ad4f070e54e884e28e4d51"
+    }
+  }
+}
