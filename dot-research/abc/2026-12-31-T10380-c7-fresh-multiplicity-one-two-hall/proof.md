@@ -1,0 +1,31 @@
+# Exact quota continuation with fresh multiplicities one or two
+
+Retain the genuine active old state (r labels, 312-avoiding recency order p, positive residual counts s, previous active seam v or inactive), with r>=1. Let the u actually unused labels have prescribed positive total occurrence counts q_0,...,q_{u-1} in their prescribed first-introduction order. No additional mandatory flank, pending forced next, or designated final label constraints are imposed.
+
+Write δ=max(0,max_k[Σ_{x<=k}(s_x−1+1_{x=v})−|E_k|]), E_k={y<k:pos_p(y)<pos_p(k)} as in the fresh singleton bridge theorem.
+
+**Exact theorem.** If every q_i∈{1,2}, a legal continuation exists if and only if δ<=u. The fresh birth order is arbitrary but fixed in advance, and not a variable needed to obtain sufficiency.
+
+**Further sufficient condition for larger quotas.** Take the increasing list of fresh labels i with q_i>=2, call it i_0<...<i_{a-1}. If δ<=u and
+    Σ_{j=0}^k (q_{i_j}−2) <= k for each k=0,...,a−1,
+then the continuation exists for these larger quotas too. This condition is not generally necessary for larger fresh quotas.
+
+## Proof
+
+Necessity of δ<=u for any positive fresh quotas is the earlier seam-Hall pure fresh gap injection: the old active projection collapses to a DS2 laminar forest; old child supplies are distinct and nested; purely fresh gaps consume distinct first-appearing fresh labels. Each fresh label can pay at most one pure fresh gap even if it ultimately occurs many times.
+
+For sufficiency first regard all fresh labels as singleton tokens. By the exact singleton theorem, the greedy old-quota continuation uses precisely δ fresh labels as needed. They are introduced in the given order. The old quotas are now all exhausted, and any other fresh tokens would ordinarily be appended at the end. Instead, move those u−δ unspent first appearances together in their prescribed order to immediately BEFORE the final old observation. There is such an observation because r>=1. All δ previously used fresh labels occurred before it, since they were consumed only to bridge a still-required old repeat. So the birth order is unchanged. The new block of previously unseen singleton labels has distinct consecutive symbols and preserves the old-old pair projections; it cannot create a five involving a singleton label. The resulting initial segment is a legal extension of the original prefix, has every fresh label exactly once, and ends with the final old observation.
+
+If q_i is one or two, append one observation of each required doubled label in any order. The seam is old, and the appended block has distinct labels. Every old/fresh pair has at most four alternating runs: the original prefix and initial constructed segment include the fresh label once, possibly with old observations on both sides (x,a,x); the appended fresh-only block can add at most one final a-run. Every fresh/fresh pair has at most four occurrences total. Old-old pair projections are unchanged. Therefore this is a true DS3 continuation with all required counts and birth order.
+
+For arbitrary larger q_i, the same initial construction leaves only fresh labels i_j active with residual counts q_{i_j}−1. Their recency permutation is increasing because each has so far appeared exactly once in prescribed birth order. The seam is an inactive old label. The exact no-fresh Hall theorem applies, giving precisely the displayed sufficient prefix inequalities: E_k consists of all k earlier active fresh ranks and d_j=q_{i_j}−2. The recovered tail is legal on fresh-fresh pairs. For old/fresh pairs, the entire tail is after all old occurrences and so adds at most one fresh run, irrespective of the number of occurrences of the same fresh label. Old-old pairs are unchanged. Thus the construction is valid.
+
+The larger-quota sufficient condition is not necessary: take two fresh labels with quotas (3,1), one old residual with inactive seam, and suffix a,b,a,x,a. Its full prefix can be x,z (retired z) followed by that suffix: pair x,a projects x,a,x,a (four), fresh pair a,b,a (three). Here the first residual fresh rank has q−2=1>0, so the two-phase sufficient criterion fails but the actual continuation is legal. This illustrates why a fresh singleton may also be used to separate repeated fresh observations before old exhaustion.
+
+For r=0, separately, the {1,2} claim needs a boundary qualification under fixed fresh birth order. It is feasible if there are no doubled labels, or the last fresh label is singleton, or at least two labels are doubled. Indeed list each fresh first in order, then all doubles, choosing a different first label of the second block from the last label of the first. If there is exactly one doubled label and it is the last to be born, its second occurrence has no available separating symbol, so infeasible. This is why the main exact theorem assumes r>=1.
+
+## Independent controls
+
+check.js compares an independent exact survivor-state recursive traversal (trying all available old repeats and the actual next birth with its full quota) against the necessity and exact {1,2} sufficiency. It also checks the larger-quota sufficient criterion by explicit whole-word construction and direct forbidden alternating-pair replay, with a concrete DS2 prefix recovered for each 312 permutation (and a unique retired symbol for inactive seam). Each output word is checked for adjacent repeats, prescribed quotas, and actual fresh birth order. Domains: r<=4, all 312 permutations, old s in {1,2,3}, two seams, u<=3, all fresh q in {1,2,3}; also r=5 with fresh q in {1,2}. The exact control reports 409,380 recursive comparisons, including 344,880 exact {1,2} cases (139,036 yes), 150,069 explicit sufficient constructions and 1,872,534 suffix observations independently replayed. The independent traversal observes 26,169 feasible larger-quota cases outside the sufficient condition. The r=0 boundary statement is separately analytic.
+
+This is not sufficiency for fresh quota five or more in the main 31-label extremal target, and the theorem ignores additional required flanks. Its role is a new exact quota substructure and a way to distinguish the actual obstruction from merely having many fresh labels.
