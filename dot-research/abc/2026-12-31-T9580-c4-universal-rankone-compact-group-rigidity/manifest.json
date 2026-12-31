@@ -1,0 +1,32 @@
+{
+  "title": "Universal rank-one Gaussian threshold, rigidity and strict torus-free gap",
+  "scope": "Analytic arbitrary compact connected groups including nonabelian and varying groups. Universal G_p lower, full rank-one near-threshold rigidity, uniform positive gap for no circle quotient. Lie k=1 conjecture proved, higher k remains open. C4 physical only circle.",
+  "status": "Analytical proof with Tao min inequality, Jing-Tran 2303.15628 Thm1.2-kernel containment, relative circle Riesz inverse and reverse Young; exact noncommutative finite algebra controls.",
+  "replay": "python3 check_constants.py",
+  "files": {
+    "proof.md": {
+      "sha256": "d02e599179ead3c7dd0bf5e32a568585f2bd7de9853d6fd3634d447d4e809f06",
+      "bytes": 24461
+    },
+    "check_constants.py": {
+      "sha256": "e4576f62c03a2e25fa5add4149c85951426c45cc0e8a46bd15c190022a4d1f34",
+      "bytes": 2080
+    },
+    "replay.txt": {
+      "sha256": "d0016fc9804d707a41da53f2b9f99cc3b918beab17d5e297f86fabcc35439e5a",
+      "bytes": 186
+    }
+  },
+  "dependencies": [
+    "c4_circle_global_concentration_threshold_final/proof.md",
+    "c4_circle_gaussian_character_rigidity_final/proof.md",
+    "c4_compact_group_gaussian_character_rigidity_final/proof.md",
+    "nonabelian_subgroup_gaussian_concentration_conjecture/conjecture.md"
+  ],
+  "primary_sources": [
+    "https://terrytao.wordpress.com/2011/12/26/a-variant-of-kempermans-theorem/",
+    "https://arxiv.org/pdf/2303.15628",
+    "https://arxiv.org/pdf/1808.08368",
+    "https://arxiv.org/pdf/math/9704210"
+  ]
+}
