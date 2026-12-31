@@ -1,0 +1,55 @@
+{
+  "assertions": 168007,
+  "banks": [
+    {
+      "name": "tied cubic grid",
+      "points": 64,
+      "exactMaxDoubling": [
+        "27",
+        "1"
+      ],
+      "firstRadiusJumpsTested": 48,
+      "approximateReverseCases": 0,
+      "actualBucketIncidences": 10140,
+      "genuineShellIncidences": 2570,
+      "largeRadiusFallbackIncidences": 7570
+    },
+    {
+      "name": "product base-five Cantor",
+      "points": 64,
+      "exactMaxDoubling": [
+        "8",
+        "1"
+      ],
+      "firstRadiusJumpsTested": 48,
+      "approximateReverseCases": 0,
+      "actualBucketIncidences": 13588,
+      "genuineShellIncidences": 6399,
+      "largeRadiusFallbackIncidences": 7189
+    },
+    {
+      "name": "deliberate large mass jump",
+      "points": 65,
+      "exactMaxDoubling": [
+        "65",
+        "1"
+      ],
+      "firstRadiusJumpsTested": 54,
+      "approximateReverseCases": 0,
+      "actualBucketIncidences": 18862,
+      "genuineShellIncidences": 3790,
+      "largeRadiusFallbackIncidences": 12433
+    }
+  ],
+  "firstRadiusJumps": 150,
+  "openDoubleRadiusChecks": 150,
+  "approximateReverseCases": 4,
+  "approximateReverseConsequences": 4,
+  "largeRadiusFallbackIncidences": 27192,
+  "genuineShellIncidences": 12759,
+  "bucketIncidences": 42590,
+  "shiftCenterBalls": 47290,
+  "exactShellVolumeBounds": 85110,
+  "exactDistanceEvaluations": 3394993,
+  "extendedGridReverseChecks": 4
+}
