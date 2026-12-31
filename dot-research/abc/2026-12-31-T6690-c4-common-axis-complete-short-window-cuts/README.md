@@ -1,0 +1,1 @@
+Standalone exact control: `python replay.py`. Expected stdout is replay.txt without the final exit-status annotation. The branch/DFS/audit sources are archived integration code for the continuing larger G10.5 certificate search, not a completed G10.5 proof. The theorem proves only a necessary common-axis cut; the original G10.25 certificate is in the preceding full-proof packet.
