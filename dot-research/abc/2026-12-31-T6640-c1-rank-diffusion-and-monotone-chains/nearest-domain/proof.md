@@ -1,0 +1,74 @@
+# C1/C3: nearest monotonic-domain endpoint rank diffusion and oriented reverse coupling, including all cone and parabolic-cylinder balls
+
+## 1. Scope and theorem
+This extends the rank-diffusion and intrinsic countermonotonicity results from c1_rank_diffusion_countermonotone and c1_intrinsic_rank_depth_diffusion beyond functions with a single minimum. It applies to any fixed bounded-format separable family
+\[
+ X\in I,\quad Y\in J,\quad F(X)+G(Y)<0
+\]
+on an arbitrary precision labelled two-coordinate stock. The bound on format includes parameter dimension, polynomial degrees, predicate/quantifier size, and the uniform number of univariate monotonicity/domain pieces (not merely their cut counts). The same assertions hold for weak membership. A coordinate domain may be a bounded union of intervals and isolated finite-domain points, and the univariate functions may have multiple extrema, poles and bounded-format discontinuities. Split an actual query into O_fmt(1) Cartesian pieces of continuous monotonicity for both functions, admitting also finite singleton pieces; half-open, open and closed endpoint values are used exactly. On a piece the actual test is the original F+G predicate, not an approximation.
+
+Each piece's X-coordinate domain defines a fixed contiguous interval [l_X,r_X] of actual X stock ranks, if it is nonempty, with coordinate ties refined consistently; its Y domain similarly. For a label p in the piece define nearest domain-endpoint rank distance
+\[
+ d_X(p)=\min(\mathrm{rank}_X(p)-l_X+1,\ r_X-\mathrm{rank}_X(p)+1),
+ \qquad \lambda_X(p)=\log_2(N/d_X(p)),
+\]
+and likewise for Y. The selected nearest endpoint (lower or upper rank) is recorded, breaking a middle tie consistently. Let k be a threshold and R=N/k->infinity. If the original full query family has strong cost at least cR ln R, fix 0<xi<c/4. There is a common set of at most xi R ln R original stock labels such that every unhit heavy query, **in each of its own monotone pieces**, obeys for either axis and every real interval of width w>=0
+\[
+ \#\{p\text{ actual hit in that piece}:\lambda_X(p)
+      \text{ in the interval}\}
+ \le C_{\rm fmt,\xi} k\,\frac{1+w+\ln\ln(4R)}{\ln(4R)}.
+\tag{1}
+\]
+Use a further common actual rectangle net of size o(R ln R). The remaining heavy family still needs >=(c/2)R ln R labels for large R.
+
+For a monotone piece define the favorable endpoint of each axis as that at which moving toward the endpoint does not increase its summand (lower end for nondecreasing, upper for nonincreasing; a constant chooses either). For each of its four nearest-endpoint classes, define oriented depths \tilde\lambda_X=\sigma_X\lambda_X and \tilde\lambda_Y=\sigma_Y\lambda_Y, with sigma=+1 when the class's nearest endpoint is favorable, -1 otherwise. At least one actual piece and endpoint class contains beta_fmt k hits for each residual query, with beta_fmt>0 absolute for the format. Every class having >=beta k actual hits for a fixed beta>0 has, in every subsequential weak limit of normalized laws of
+\[
+    (\tilde\lambda_X/\log_2 R,\tilde\lambda_Y/\log_2 R),
+\]
+bounded-density marginals on [-1,1], antichain support for strict increase in both oriented coordinates, and exact reverse coupling of the marginal probability ranks F_1(U)+F_2(V)=1 almost surely. Thus the signs specify which unsigned endpoint depths must scale together or oppositely; this is a nearest-endpoint rather than a pivot-only requirement.
+
+In particular **all actual balls** on a right circular cone satisfy this precision-free necessary structure (not only apex-containing or a fixed-radius class). Translate to the apex, parameterize one nappe by positive r and one bounded-format angular chart t, and divide the exact exterior ball power by r>0:
+\[
+ r+C/r-2c\cdot d(t)<0,\quad C=||c||^2-S.
+\]
+The radial univariate part has at most one positive stationary root sqrt(C) when C>0; the angular rational part has only a bounded number of monotonically split arcs, including query azimuth and antipode where present. The cone apex is separately selected if stock. A constant number of fixed angular charts/nappes and their domain endpoints are included. Likewise for all actual balls on the parabolic cylinder (X,Y,Y^2/2), the X summand is quadratic and the Y summand is quartic, irrespective of the number of its minima. For fixed bounded-format separated geometric supports, use their genuine separated charts and the same argument. Free nonseparable 3D ball stocks are not covered by this theorem.
+
+The stock labels in the various fixed charts may be partitioned once; rank each chart separately, retain N as the total stock size in the depth normalization, and use the global threshold k. All occurrence sums below then add over charts, and the piece/class pigeonhole includes their constant number. A small chart cannot cause an error: its ranks are at most N, and the same near-endpoint cardinality bound applies. No coordinate approximation or spread assumption is involved.
+
+## 2. Fixed rank-bin strings contain all marks in any nearest-endpoint window
+Fix one monotone piece's X domain ranks [l,r] and consider hits whose nearest endpoint is the lower end. The upper case is symmetric. In a dyadic nearest-distance window
+\[
+   2^a\le d_X(p)<2^{a+w}
+\]
+with integers a>=0, w>=1, the mark lies within 2^{a+w} ranks of l, but at least 2^a ranks from **both** domain ends in the distance convention d=min(i-l+1,r-i+1). At this a partition the entire stock rank line into consecutive bins of fixed width B_a=max(1,2^{a-2}), interpreted as 1 for a<2; truncate the final bin at N. For a>=2 each marked bin is entirely in [l,r], since it has width at most 2^a-1 and the mark is at least 2^a-1 indices from either end. For a<2 the bin is a singleton and the inclusion is immediate. The union of the shortest consecutive string of bins spanning the first to last marked bin is still entirely in [l,r]. It contains every selected lower-end window mark and uses O(2^w) bins. The same is true separately for upper-end window marks. A singleton-coordinate piece with many equal-coordinate stock labels is also handled: its stock rank interval contains precisely the labels of that coordinate, and the function is constant on the corresponding coordinate domain.
+
+These strings are fixed possible groups on the whole stock for the given scale a and width w, not chosen as a new coordinate system for each query. For each string consider the actual restricted piece traces on that group, separated by the direction of F's monotonicity on its piece. Every such F is monotone in that direction on the entire common real interval of X coordinate values represented by the group (ties are harmless). For two pieces in the group, their actual sections at each Y are nested same-direction initial/final X intervals, emptiness outside their own Y domain included. Real quantifier elimination as in c1_twoaxis_stationary_rank_localization proves uniformly bounded private alternation on Y order. The exact **full piece restricted traces** are used as competitors in ordered packing, not just the window marks or the original query beyond the piece.
+
+For fixed a,w a group uses at most O(2^w) consecutive bins. Each label belongs to at most O(2^{2w}) such strings (sum over string lengths <=C2^w of the number of positions its bin can occupy). Monotone directions, two axes and constant chart count only multiply a fixed constant. If a piece has significant window hits on one axis, at least half are on one selected-endpoint side; they all lie in one genuine group trace, which may contain additional actual hits and never includes a false hit.
+
+## 3. One global rank-window net
+Put L=ln(4R), J=ln(2+L). Since tau_k<=N, the expensive hypothesis gives k>=c ln R. Ignore distances d<2^{a_min}, with a_min=max(0,floor(log2(k/L^3))). These include at most 2 k/L^3+2 labels per piece and axis, hence o(k), and O(k J/L) for large R. The remaining relevant a range from a_min to floor(log2 N), so there are O(L) different a values (if k<L^3 then ln N=ln R+O(ln L)). For any fixed width w the total occurrence size of all possible side-string groups is therefore O_fmt(N L 2^{2w}). The same count holds on uniform samples with replacement, using rank groups from the original stock.
+
+Apply exactly the uniform window-sampling/repair argument in c1_rank_diffusion_countermonotone, Section 3, with O(L2^{2w}) instead of O(D2^w). Its two essential inputs were this occurrence bound and the uniform forbidden private alternation just proved. In more detail: take an additive 1/(100RL) approximation of n=O_fmt((RL)^4) original independent draws, for uniformly bounded-VC actual piece traces intersected with any rank interval on either axis. This family is bounded VC by the finite semialgebraic piece format plus two rank-interval endpoints in a fixed order (polynomial trace count even when coordinate ties are refined). On this sample and for each width w, use dyadic size bands of actual group trace size t starting at ceil(C n(w+J)/(xi R L)), ignoring impossible thresholds. Maximal pairwise-intersection <t/4^s representatives with fixed forbidden alternation s have at most
+\[
+  O_s((n/t)L 2^{2w}(1+\ln n)^s)
+\]
+instances over the groups of that width, by the main Ordered Packing lemma. One global common sample of floor(xi R L/4) sample positions fails to give a constant relative-density net on one representative with probability at most C_s exp(-c_s xi R L t/n). For C sufficiently large, this exponentially dominates L2^{2w}(1+\ln n)^s. The expected total of constant-size local repairs over the doubling bands and all widths is bounded by O_s(\sum_{w,j}(\xi R L/[2^j C(w+J)]) exp(-2^j(w+J)))=o(xi R L). Thus all widths/axes/pieces/charts share one global sample plus repairs of cost <=xi R ln R for large R. Every acquisition is a genuine stock label. Every sufficiently large original group trace is hit, since the additive approximation error is much smaller than its prescribed size. The side-piece pigeonhole gives the corresponding bound for each dyadic nearest-distance window of any residual query piece.
+
+For a real interval of lambda=log_2(N/d) of width w>=0, the d window is a multiplicative interval of ratio 2^w. Apart from the ignored small distances, it is contained in a dyadic window of width at most ceil(w)+2. The small-distance count O(k/L^3+1) is absorbed by (1). This proves the real-window count (1) simultaneously. Distances not ignored have normalized lambda/log2 R<=1+O(ln ln R/ln R); all depths are nonnegative, so every probability limit on a class of mass >=beta k has its unsigned marginal support in [0,1]. By the interval bound (1), these marginals have uniformly bounded limiting densities. The signed depths inherit the analogous density bound and support [-1,1].
+
+## 4. True oriented dominance rectangles and reverse coupling
+For an actual hit p of one monotone piece, take the Cartesian product of the two coordinate subintervals from the favorable domain endpoint to p, retaining precisely the declared piece endpoint membership conventions. Each summand on this true product rectangle is <= its value at p. Therefore the rectangle is contained in the original query (strict if p is strict, weak otherwise). An unbounded coordinate interval can be intersected with the stock range. A singleton coordinate piece is valid; ties remain part of the actual interval. A finite stock rectangle with open endpoints can be written as a closed rectangle on the same stock labels by choosing the nearest included coordinate or a separating gap; no extra hit is introduced.
+
+As in the previous theorem, buy one ordinary strong axis-parallel rectangle net at threshold rho k where rho=sqrt(J/L), costing O(R sqrt(LJ))=o(R ln R). Any such true favorable-endpoint-to-hit rectangle of a remaining unhit query contains fewer than rho k stock labels (up to rounding).
+
+In one nearest-endpoint class of a monotone piece, let p,q be actual hits. If the two oriented ranks of q are strictly greater than those of p, then q lies weakly farther in the favorable direction on both axes. To check this explicitly, on a favorable-nearest class larger lambda means smaller distance to a minimizing endpoint. On an unfavorable-nearest class larger *negative* lambda means larger distance from the unfavorable endpoint, hence motion toward the favorable one. These are exact rank coordinate comparisons within the same contiguous piece interval; actual coordinate ties preserve the weak inequality. Thus q belongs to the actual favorable domination rectangle from p. With M>=beta k hits in the class, independent uniform p,q have positively ordered oriented depths with probability <=(rho k+1)/M=o(1).
+
+Take any weak subsequential limit of the signed normalized depth laws. Bounded-density marginals imply both are non-atomic. The strict concordance set of two independent draws is open in the product space; Portmanteau gives it limiting probability zero. Consequently no two support points are strictly increasing in both coordinates. For independent copy (U',V') of the limit (U,V), almost surely U'<U iff V'>V, and conditioning gives F_1(U)=1-F_2(V). These marginal ranks are uniform because the marginals are continuous. This proves exact reverse coupling in the oriented rank coordinates. If the two nearest endpoints have opposite favorability signs, the corresponding **unsigned** depth ranks are instead co-monotone; one must not claim unsigned reverse coupling for arbitrary monotonic domain pieces.
+
+There are at most O_fmt(1) monotone query pieces and four nearest-endpoint choices per piece (times a constant number of charts), so any unhit heavy query has a class with >=beta_fmt k hits. The net acquired in Sections 3--4 costs <=(c/2)R ln R for large R with xi<c/4. Residual difficulty >=(c/2)R ln R follows by union with any residual net as before.
+
+## 5. Scope and replay
+This nearest-piece endpoint theorem handles all bounded-format separable tests and therefore the full circular-cone and parabolic-cylinder ball families. It does not alone imply a sublogarithmic net for their unrestricted arbitrary-precision stocks: an expensive family may still obey the resulting oriented rank-depth diffusion and reverse coupling across each threshold. It is a genuinely new structure to combine with numerical radial curvature and cross-threshold geometry.
+
+The companion exact replay uses bounded-format rational pole and piecewise profiles, true cylinder balls with multiple stationary points, and true circular-cone balls both inside and outside the apex with exact rational angular/radial cuts. It verifies actual sign decompositions, contiguous index domains, nearest-rank strings lying wholly inside real monotone query domains, actual side monotonicity, and the finite oriented rank-concordance/dominating-rectangle implication, including exact equality labels and extreme coordinate gaps.
