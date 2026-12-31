@@ -1,0 +1,278 @@
+{
+  "stats": {
+    "asserts": 552500,
+    "banks": 8,
+    "sites": 171,
+    "levels": 1036,
+    "netNodes": 7751,
+    "netDistances": 54249,
+    "ancestorChecks": 25588,
+    "portalCandidates": 2680,
+    "directionTests": 800384,
+    "directions": 1342,
+    "portalChoices": 2055,
+    "earliestAssignments": 1843,
+    "pairTransfers": 4194,
+    "physicalArcs": 1816,
+    "dropEdges": 163,
+    "chargedPairs": 2680,
+    "chargedScales": 749,
+    "portalRecords": 2055,
+    "nonemptyScaleNodes": 898,
+    "nonemptyScales": 96,
+    "dropAncestorChecks": 25588,
+    "heavyJumps": 22791,
+    "heavyBisections": 11723,
+    "globalRecordDegreeChecks": 749,
+    "capIncidences": 2700,
+    "quantPairTransfers": 4194,
+    "explicitAllArcs": 2798,
+    "queries": 1131,
+    "queryRows": 24885,
+    "scaleLookups": 77007,
+    "bandBisections": 189533,
+    "bandMatches": 24696,
+    "portalProbes": 151908,
+    "fullSetScans": 412970,
+    "badRows": 17125,
+    "approxCandidates": 23698,
+    "approxContractions": 18908,
+    "goodStopStates": 2751,
+    "approxStrictMoves": 20947,
+    "exactStrictMoves": 20225
+  },
+  "banks": [
+    {
+      "name": "grid2",
+      "n": 16,
+      "d": 2,
+      "L2": [
+        "121",
+        "100"
+      ],
+      "A": "5901",
+      "low": -15,
+      "high": 3,
+      "levels": 19,
+      "directions": 32,
+      "portalRecords": 240,
+      "nonemptyScaleNodes": 44,
+      "nonemptyScales": 3,
+      "dropEdges": 15,
+      "chargeScaleCap": 14,
+      "explicitAllArcs": 240,
+      "earliestArcs": 172,
+      "q": {
+        "queries": 136,
+        "bad": 1420,
+        "maxScan": 3,
+        "maxProbes": 15,
+        "maxExactH": 2,
+        "maxApproxH": 2
+      }
+    },
+    {
+      "name": "random3",
+      "n": 16,
+      "d": 3,
+      "L2": [
+        "9",
+        "8"
+      ],
+      "A": "9216",
+      "low": -11,
+      "high": 8,
+      "levels": 20,
+      "directions": 240,
+      "portalRecords": 242,
+      "nonemptyScaleNodes": 48,
+      "nonemptyScales": 4,
+      "dropEdges": 15,
+      "chargeScaleCap": 15,
+      "explicitAllArcs": 240,
+      "earliestArcs": 240,
+      "q": {
+        "queries": 136,
+        "bad": 1590,
+        "maxScan": 4,
+        "maxProbes": 16,
+        "maxExactH": 1,
+        "maxApproxH": 1
+      }
+    },
+    {
+      "name": "spread2",
+      "n": 24,
+      "d": 2,
+      "L2": [
+        "1000001",
+        "1000000"
+      ],
+      "A": "1024001024",
+      "low": -26,
+      "high": 25,
+      "levels": 52,
+      "directions": 550,
+      "portalRecords": 552,
+      "nonemptyScaleNodes": 238,
+      "nonemptyScales": 16,
+      "dropEdges": 23,
+      "chargeScaleCap": 31,
+      "explicitAllArcs": 552,
+      "earliestArcs": 552,
+      "q": {
+        "queries": 144,
+        "bad": 3304,
+        "maxScan": 16,
+        "maxProbes": 23,
+        "maxExactH": 1,
+        "maxApproxH": 1
+      }
+    },
+    {
+      "name": "spread4",
+      "n": 20,
+      "d": 4,
+      "L2": [
+        "2",
+        "1"
+      ],
+      "A": "2048",
+      "low": -8,
+      "high": 26,
+      "levels": 35,
+      "directions": 248,
+      "portalRecords": 294,
+      "nonemptyScaleNodes": 142,
+      "nonemptyScales": 17,
+      "dropEdges": 19,
+      "chargeScaleCap": 13,
+      "explicitAllArcs": 313,
+      "earliestArcs": 313,
+      "q": {
+        "queries": 140,
+        "bad": 1579,
+        "maxScan": 4,
+        "maxProbes": 13,
+        "maxExactH": 3,
+        "maxApproxH": 3
+      }
+    },
+    {
+      "name": "spread5",
+      "n": 20,
+      "d": 5,
+      "L2": [
+        "4",
+        "1"
+      ],
+      "A": "1366",
+      "low": -5,
+      "high": 26,
+      "levels": 32,
+      "directions": 242,
+      "portalRecords": 283,
+      "nonemptyScaleNodes": 124,
+      "nonemptyScales": 16,
+      "dropEdges": 19,
+      "chargeScaleCap": 12,
+      "explicitAllArcs": 310,
+      "earliestArcs": 310,
+      "q": {
+        "queries": 140,
+        "bad": 1292,
+        "maxScan": 3,
+        "maxProbes": 12,
+        "maxExactH": 3,
+        "maxApproxH": 3
+      }
+    },
+    {
+      "name": "sharedLine",
+      "n": 44,
+      "d": 2,
+      "L2": [
+        "4",
+        "1"
+      ],
+      "A": "1366",
+      "low": -13,
+      "high": 173,
+      "levels": 187,
+      "directions": 4,
+      "portalRecords": 257,
+      "nonemptyScaleNodes": 183,
+      "nonemptyScales": 26,
+      "dropEdges": 43,
+      "chargeScaleCap": 12,
+      "explicitAllArcs": 888,
+      "earliestArcs": 109,
+      "q": {
+        "queries": 164,
+        "bad": 5298,
+        "maxScan": 3,
+        "maxProbes": 6,
+        "maxExactH": 23,
+        "maxApproxH": 23
+      }
+    },
+    {
+      "name": "deepAspect",
+      "n": 21,
+      "d": 2,
+      "L2": [
+        "9",
+        "8"
+      ],
+      "A": "9216",
+      "low": -16,
+      "high": 641,
+      "levels": 658,
+      "directions": 4,
+      "portalRecords": 146,
+      "nonemptyScaleNodes": 96,
+      "nonemptyScales": 8,
+      "dropEdges": 20,
+      "chargeScaleCap": 15,
+      "explicitAllArcs": 200,
+      "earliestArcs": 76,
+      "q": {
+        "queries": 141,
+        "bad": 1971,
+        "maxScan": 5,
+        "maxProbes": 9,
+        "maxExactH": 4,
+        "maxApproxH": 5
+      }
+    },
+    {
+      "name": "cluster3",
+      "n": 10,
+      "d": 3,
+      "L2": [
+        "2",
+        "1"
+      ],
+      "A": "2048",
+      "low": -13,
+      "high": 19,
+      "levels": 33,
+      "directions": 22,
+      "portalRecords": 41,
+      "nonemptyScaleNodes": 23,
+      "nonemptyScales": 6,
+      "dropEdges": 9,
+      "chargeScaleCap": 13,
+      "explicitAllArcs": 55,
+      "earliestArcs": 44,
+      "q": {
+        "queries": 130,
+        "bad": 671,
+        "maxScan": 3,
+        "maxProbes": 6,
+        "maxExactH": 3,
+        "maxApproxH": 3
+      }
+    }
+  ]
+}
