@@ -1,0 +1,88 @@
+{
+  "target": "11",
+  "global_claim": false,
+  "predecessor": "delta-03-transfer.json",
+  "totals": {
+    "leaves": 24265,
+    "splits": 14314,
+    "positive_weights": 1787173,
+    "unknown_holes": 3682
+  },
+  "additions": [
+    {
+      "class": 2,
+      "label": "batch10-pairtransfer",
+      "records": 5,
+      "lines": 1,
+      "raw_bytes": 14974,
+      "raw_sha256": "ff24c4515595a52be767d0966247d4806dc59b07fb91dda3bd6c5e500c2f022f",
+      "xz_bytes": 3500,
+      "xz_sha256": "4e1ecdbc8886dcf5be8a2a5ec1f89aaf10a3747c0532e1bc34fe9bff05cd7827",
+      "parts": [
+        {
+          "path": "c2-batch10-pairtransfer.b64",
+          "line_begin": 0,
+          "line_end": 0,
+          "lengths": [
+            4668
+          ]
+        }
+      ],
+      "expected": {
+        "base_rows": 225062,
+        "leaves": 9894,
+        "splits": 5958,
+        "positive_weights": 760073,
+        "unknown_holes": 1534
+      },
+      "audit": {
+        "old_roots": 5,
+        "new_counts": [
+          5,
+          0,
+          429
+        ],
+        "base_sha": "7303767cae5ba12fff1d630472a690ef61922689b2d815debfffcd3517af2329",
+        "hole_sha": "065c6241df95547ff6305c962e22a0cb692fbd022a6df0c81a2592a94bab75ae"
+      }
+    },
+    {
+      "class": 3,
+      "label": "batch11-pairtransfer",
+      "records": 2,
+      "lines": 1,
+      "raw_bytes": 2054,
+      "raw_sha256": "35a64696e4e5d1fdb068617ce2aad504be82161be8c6de850193983895ff7429",
+      "xz_bytes": 904,
+      "xz_sha256": "d880810319668c542f54e2c897b6a493e45863169488816d6612f17212d2f1f6",
+      "parts": [
+        {
+          "path": "c3-batch11-pairtransfer.b64",
+          "line_begin": 0,
+          "line_end": 0,
+          "lengths": [
+            1208
+          ]
+        }
+      ],
+      "expected": {
+        "base_rows": 227564,
+        "leaves": 11814,
+        "splits": 7112,
+        "positive_weights": 834201,
+        "unknown_holes": 2148
+      },
+      "audit": {
+        "old_roots": 2,
+        "new_counts": [
+          2,
+          0,
+          76
+        ],
+        "base_sha": "9e09c123e7e39a682500527db77aabdf4bb328cb958c41f28038d43454600bd0",
+        "hole_sha": "f38a5630dc04d95d84577447dd65d43815dcce539deb0faca3683b3690ae5c5a"
+      }
+    }
+  ],
+  "method": "Exact two-row conic transport: each donor suffix row may be replaced by a positive combination of one or two literal available rows with identical variable vector after scaling and no lower constant. Finite cheap normal pool; not exhaustive over all positive spans. All seven new leaves needed a two-row combination, no strict RHS gain. Independently validated literal positive integral sum in the original partial tree."
+}

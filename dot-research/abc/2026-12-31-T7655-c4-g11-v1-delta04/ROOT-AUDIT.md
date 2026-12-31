@@ -1,0 +1,3 @@
+# Delta04 exact root replay
+
+Restore v1 and delta01–03 in sequence from their separately verified packets and append these two literal packets in class order. All raw/compressed sizes, SHA256 and record counts matched. The unchanged exact `global-audit.py` fully rebuilt both trees; class 2: 9,894 leaves, 5,958 splits, 760,073 positive weights, 1,534 unknown; class 3: 11,814 leaves, 7,112 splits, 834,201 positive weights, 2,148 unknown. The sorted newline-terminated unknown-path lists matched both SHA256 values in this manifest. Seven-class total: 24,265 leaves, 14,314 splits, 1,787,173 positive weights, 3,682 unknown. Exactly five classes closed; no G11 global claim.
