@@ -1,0 +1,38 @@
+# All four exact old-cover distance-29 abstract minimizers require ≥6 moved coordinates
+
+The prior exact classification established that the complete set of uniform necessary-valid abstract sign tables covering the OLD seven main7 safe-fives at distance≤29 consists of the four distinct D sets at K29 dynamic nodes14945,15305,41216,41639. All have exactly29 changes; none is no-safe-five, and their newly safe counts are 43/39/29/39. The prior movement-distance packet proved node14945 cannot be realized by a real stock retaining all but at most five exact original coordinate labels. The four-minimizers packet extended the common moved-label lower bound ≥5 to all four. This packet finishes the three remaining size-five movement cases on the other targets. **Every one of the four abstract old-cover sign minima, if ever physically realized starting from the literal original fixed stock, must change at least six labeled coordinates.** No assertion about realizability once six or more are moved, no global nonrealizability of any of the sign tables, and no unrestricted H16 closure.
+
+## Exact scope-local transfer and individual affine-lift Farkas
+For each target D, a candidate moved-label set M must intersect every changed five-basis of D. There are 596/602/642 size-five hitting sets respectively for nodes15305/41216/41639. A previously verified physical certificate remains valid whenever its required moving labels are in M, its literal fixed coordinate labels are outside M, and every determinant sign used in that certificate has the same flip status in the new D as in the old D29 node14945. This reuses 497/328/402 groups and leaves 99/274/240. We use the older reuse state *before* the small auxiliary four-label supplemental certificates, since covering its larger residual suffices.
+
+The exact affine lift necessary constraint for each individual moved label w is a strict signed sphere power inequality for every fixed four labels. In the homogeneous/basis coordinate expression the target sign follows from D and the literal fixed-sphere power sign. A nonnegative rational weighted combination of these strict conditions with zero (t,y) normal and nonpositive constant excludes the group. New exact Farkas certificates exclude 81,233,187 of the residual groups, respectively. They use 404,1165,935 fixed-sphere support rows, with 76,232,186 strictly negative combination constants (the others equal zero, still strict contradictions). 18,41,53 residual groups remain.
+
+## Single or multiple joint determinant inequalities over two pointed cones
+For a residual M, choose two distinct moved labels u,v. Each individual homogeneous lift row must lie in a closed outer polyhedral cone cut by a selected small subset of its necessary strict fixed-four-sphere inequalities (relaxed to weak) and h≥0. The exact normal rank is five, hence the cone is pointed. Independently enumerate all extreme rays by the kernels of every four independent active normals, retaining all orientations satisfying the selected halfspaces, deduplicating their primitive integer vectors. Every vector in the cone is a nonnegative linear combination of these rays, no physical norm equality assumed.
+
+For any three distinct unchanged labels J, the rank-five determinant with its fixed three rows followed by u,v is bilinear in the two free lifted rows. Multiply the determinant by its required sign ε_J∈{−1,+1} from original D and ordered determinant sign, obtaining the bilinear form G_J which must be strictly positive at a desired physical endpoint. If every pair of cone rays has G_J≤0 for a particular J, no feasible pair can satisfy even that constraint. This single-joint exact certificate removes 18,34,41 groups, respectively. Some ray-pair values are exactly zero (18 per target from one common group); strict required sign makes zero equally incompatible.
+
+For harder remaining groups a single joint sign does not suffice. **Take two or more distinct fixed triples J with exact positive rational coefficients λ_J and form the mixed bilinear determinant combination**
+G(u,v)=Σ_J λ_J ε_J det(A_J,u,v).
+Every pair of desired lifted rows satisfying all the target signs must have G>0. If all extreme ray pairs of the two explicit outer cones have G≤0, bilinearity and conic nonnegative expansion prove every pair in those cones has G≤0, contradiction. This is an exact two-label coupling certificate; it is stronger than checking all determinant signs separately. It relaxes the product rank-one coefficient structure: any actual pair yields a product of nonnegative ray coefficients, but even arbitrary nonnegative coefficients on ray pairs cannot produce all target positives. Discovery uses a small LP over λ to propose the combination, then verifies all ray pairs exactly; independent replay reconstructs each literal fixed J, desired determinant sign, primitive rays, full 5x5 determinants and rational weights from scratch, not discovery floats.
+
+This mechanism proves the final 7 groups of node41216 and final12 of node41639 impossible. There are 20 and32 exact positive rational weights respectively, at most four joint determinant conditions in any one mixed proof. All target signs are independently recovered from the actual fixed integer main7 rows and the particular D; every cone normal is a literal necessary retained-coordinate sphere constraint. Thus no speculative abstract joint geometry is treated as actual.
+
+## Independent full coverage replay
+
+| node | size-five hitting sets | reuse | new Farkas | single joint | mixed joint | unresolved |
+|---:|---:|---:|---:|---:|---:|---:|
+|15305|596|497|81|18|0|0|
+|41216|602|328|233|34|7|0|
+|41639|642|402|187|41|12|0|
+
+All sizes≤4 were independently excluded by the preceding four-minimizers packet; node14945's size-five choices were already exactly closed. Here the independent checker verifies all 13 raw input hashes (five earlier components and eight new), reconstructs literal sphere powers by cofactor determinants, recomputes complete movement-set enumeration and reuse coverage, all rational Farkas coefficients, all selected homogeneous cone ranks and extreme rays by rational active-row elimination, and all full exact joint determinants. Across the added geometric controls: 36/82/106 pointed cones, 333/760/1005 selected normals, 572/1364/1851 distinct per-cone ray occurrences, 4538/11079/16032 negative and 18/18/18 zero signed individual-or-combined ray-pair evaluations. Mixed combination proofs use ≤0, as required strict positivity is incompatible with both negative and zero. Replay PASS with zero unknown groups. Independent compact result replay.json, 1170 bytes SHA256 988c8d60791435085d4db1f9c0b3fb35d2bf028ddb9c5e3f9420d7e292a4808b.
+
+Reassembly and replay:
+```sh
+python -B unpack.py 15305 > farkas-15305.json
+python -B unpack.py 41216 > farkas-41216.json
+python -B unpack.py 41639 > farkas-41639.json
+python -B verify.py PATH_TO_POLAR_PACKET K29_PACKET/new-prunes.json OLD_MOVEMENT/k4.json OLD_MOVEMENT/k5.json OLD_MOVEMENT/qbelow.json OLD_MOVEMENT/above.json OLD_MOVEMENT/joint.json farkas-15305.json joint-15305.json farkas-41216.json joint-41216.json combo-41216.json farkas-41639.json joint-41639.json combo-41639.json
+```
+The three Farkas raw hashes and all individual joint JSON hashes are in manifest.json. All proof logic uses exact integer/rational arithmetic; numerical LP/Hull code is supplied as discovery only. Direct certification of all four old-optimal sign tables with at most five moved labels is complete. It remains a fixed original coordinate/sign-target theorem, not a free H16 conclusion.
