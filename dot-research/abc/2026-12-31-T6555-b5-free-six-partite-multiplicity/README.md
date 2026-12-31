@@ -1,0 +1,3 @@
+# B5: exact six-color free no-direct paid price under arbitrary multiplicities
+
+A free planar signed six-color complete multipartite realization needs 3 pairs iff at least two color classes are singletons, 4 otherwise. Elementary row count, exact one-clause classification for t=3, actual K4 subdivision unique faces force two degree-three singleton colors. t=4 width-two monotone chain with split endpoints supports arbitrary multiplicity. General stabilized no-direct blowup equivalence to width≤2 representatives, k−2 upper for k≥4 not claimed sharp. Root proof read and native JSON MATCH all 4096 clause banks, 334 disjoint word stocks, actual positive clones. Free placement, no direct old-old wires, not fixed rim.
