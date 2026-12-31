@@ -1,0 +1,1 @@
+Run `python restore-replay.py` to recover all 1,526,253 bytes of exact replay evidence from the three portable gzip/base64 fragments; the output hash equals the original manifest. Run `python verify.py` for an independent exact regeneration. The root reproduced the output byte-for-byte. The two critical fifteen-point witnesses do not close free H(16,3).
