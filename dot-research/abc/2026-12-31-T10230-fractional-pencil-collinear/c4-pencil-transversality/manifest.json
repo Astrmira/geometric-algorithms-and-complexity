@@ -1,0 +1,27 @@
+{
+  "title": "Physical conic index projective pencil centers and exact pairwise transversality classification",
+  "scope": "All conic types, same-center iff known scalar common-index family, distinct-center degeneracy exactly join line, compact regular nonlinear two-strip area upper. Scalar geometry only, no physical compatibility or general stochastic claim.",
+  "files": {
+    "proof.md": {
+      "sha256": "c131c5b53376e7c467bc1ee335ef982b20c400221242b6483b8b8e52f7b1ba3b",
+      "bytes": 13157
+    },
+    "check.py": {
+      "sha256": "a698c3d03087635b1c7b2594d11cc46eb900cf3c5bff8243dd6baa88f1c260cc",
+      "bytes": 2152
+    },
+    "result.txt": {
+      "sha256": "f2aafe7c1fc795581ec406bcbdb80a5201ecbb7256cf394ee518ff762843a441",
+      "bytes": 27
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 258 11163 26 58 3648",
+  "controls": "258 rational pencils,11163 exact determinant-vs-join tests,26 distinct-center collinear and58 same-center controls,3648 forced SPD joined midpoint singularity controls",
+  "dependencies": [
+    "c4_conic_atom_leading_decomposition_final",
+    "c4_common_index_multi_atom_exact_constant_final",
+    "c4_opposite_hyperbola_index_obstruction_final",
+    "c4_three_atom_physical_pressure_strict_lp_final"
+  ]
+}
