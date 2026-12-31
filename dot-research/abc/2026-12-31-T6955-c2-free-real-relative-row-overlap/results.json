@@ -1,0 +1,117 @@
+{
+  "physicalPowers": 9924,
+  "diskMarkChecks": 144,
+  "diskAffineTests": 131,
+  "diskSignTransfers": 17712,
+  "robustDirectionChecks": 720,
+  "heightChecks": 15,
+  "tripleChecks": 480,
+  "minimumWindows": 5376,
+  "heavyPoolChecks": 12,
+  "heavyMarkChecks": 5364,
+  "heavyRangeChecks": 4224,
+  "rankTripleChecks": 5,
+  "rankColorMassChecks": 5,
+  "samplingFirstMasks": 4096,
+  "samplingViolations": 736,
+  "samplingComparatorChecks": 736,
+  "samplingSwapMasks": 40960,
+  "samplingPatternChecks": 80,
+  "banks": [
+    {
+      "type": "local-disks",
+      "M": 6,
+      "K": 24,
+      "N": 144,
+      "r0": "8192/4407445995745"
+    },
+    {
+      "type": "min-diameter-comb",
+      "n": 256,
+      "steps": 3,
+      "outerPoolSizes": [
+        192,
+        48,
+        12
+      ],
+      "selectedGroups": [
+        {
+          "marks": 192,
+          "largestChartParityPool": 128,
+          "radialMin": "1329227995784915871750884456160821247/1393796574908163946345982392040522594123776",
+          "radialMax": "1152922604119523329/1152921504606846976"
+        }
+      ]
+    },
+    {
+      "type": "min-diameter-comb",
+      "n": 1024,
+      "steps": 4,
+      "outerPoolSizes": [
+        768,
+        192,
+        48,
+        12
+      ],
+      "selectedGroups": [
+        {
+          "marks": 768,
+          "largestChartParityPool": 512,
+          "radialMin": "1461501637330902918203684832715130097051813019647/1532495540865888858358347027150309183618739122183602176",
+          "radialMax": "1267651809155201938729997434881/1267650600228229401496703205376"
+        }
+      ]
+    },
+    {
+      "type": "min-diameter-comb",
+      "n": 4096,
+      "steps": 5,
+      "outerPoolSizes": [
+        3072,
+        768,
+        192,
+        48,
+        12
+      ],
+      "selectedGroups": [
+        {
+          "marks": 3072,
+          "largestChartParityPool": 2048,
+          "radialMin": "1606938044258990275541962092341162602522201840860188715778047/1684996666696914987166688442938726917102321526408785780068975640576",
+          "radialMax": "1393797904137427383071010497786312871903233/1393796574908163946345982392040522594123776"
+        },
+        {
+          "marks": 192,
+          "largestChartParityPool": 128,
+          "radialMin": "1329227995784915871750884456160821247/1684996666696914987166688442938726917102321526408785780068975640576",
+          "radialMax": "1152922604119523329/1393796574908163946345982392040522594123776"
+        }
+      ]
+    },
+    {
+      "type": "three-child",
+      "Kc": 2,
+      "base": 16,
+      "actualLabels": 192,
+      "heavyIntervals": 32,
+      "rankDepth": 2
+    },
+    {
+      "type": "three-child",
+      "Kc": 3,
+      "base": 32,
+      "actualLabels": 420,
+      "heavyIntervals": 70,
+      "rankDepth": 2
+    },
+    {
+      "type": "stratified",
+      "physicalLabels": 48,
+      "ranges": 64,
+      "firstGood": 3360,
+      "firstBad": 736,
+      "perColorMaxProbability": "1/16",
+      "comparatorThreshold": "3/4"
+    }
+  ]
+}

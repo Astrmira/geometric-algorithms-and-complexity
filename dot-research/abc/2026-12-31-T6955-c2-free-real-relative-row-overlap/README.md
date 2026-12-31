@@ -1,0 +1,7 @@
+# C2 — Arbitrary-real relative-small-row-overlap incidence
+
+For each fixed epsilon>0, there exist constants zeta>0, k0, C_epsilon such that on N distinct arbitrary real points in R3, indexed actual open-ball traces of at least k>=k0 labels and pairwise actual overlap at most zeta*k satisfy M <= C_epsilon (N/k) N^epsilon. No pair-codegree, precision, bit length, separation, radius or spread premise. This removes the coordinate-height condition from the relative-overlap type theorem. Constants depend on epsilon and can be extremely restrictive; this does NOT prove the full C2 strong-net question or permit exchanging the zeta/epsilon quantifiers.
+
+[Proof](proof.md), [exact native check](check.js), [expected JSON](results.json). Run `node check.js`; root independently reproduced the exact results (ignore final newline). Both independent auditors checked relative-overlap stratified swaps, local rounded-disk transfer, minimum-diameter heavy pools, rank-block capture, true deterministic apex, final true-ball trimming and sample overlap. The root also read all arguments. Finite checks establish local mechanisms, not instantiation of enormous asymptotic constants.
+
+The `dependencies/` directory contains the complete supporting proofs and prior two exact replay packages already archived in the preceding low-physical-pair-codegree packet. Relevant sources are identified by name in section 8 of the new proof.
