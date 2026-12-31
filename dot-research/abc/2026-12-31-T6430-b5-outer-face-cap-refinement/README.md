@@ -1,0 +1,3 @@
+# B5 refined relative-rim general finite cap
+
+Companion to T6425. Counting the actual exterior face of each reduced component and subtracting two zero-hidden paths per direct old edge improves the fixed-rim no-direct constructive cap to m(m−2) for m≥3 (m=2 at most one). No tightness or free-placement claim. This reduces the finite local enumeration cap in the arbitrary cell-size parameter algorithm. Root reviewed the Euler/path arithmetic and independently ran the native actual outward-corner/face controls: parsed JSON MATCH across 608 instances, including 75 counted components.
