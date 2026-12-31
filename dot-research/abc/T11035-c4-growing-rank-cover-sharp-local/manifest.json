@@ -1,0 +1,31 @@
+{
+  "scope": "Self-contained growing-rank weighted hypergraph covering theorem (not matching) for rank<=c logM/loglogM near-unit degrees and polynomially small codegrees; exact dummy normalization; sharp expected local physical nonellipse rare-guard macro palette Theta(M loglogM/logM), lower whp, upper O_p. No global optimal log claim.",
+  "dependencies": [
+    "c4_generic_macro_log_saving_final",
+    "c4_nonellipse_oval_loglog_lower_final",
+    "c4_positive_curvature_oval_power_final",
+    "c4_physical_interior_strips_and_conic_patch_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "fe640f63d71e138857457288a19451b1e411f10c897645b1aefa832d0e16d81c",
+      "size": 15855
+    },
+    "proof_part2.md": {
+      "sha256": "62b0dfab8261856deb42801d513d6a693ee8a8e8b39fcab3a4ff624d9f9653a6",
+      "size": 15988
+    },
+    "check.py": {
+      "sha256": "c8371b0879b2fed5e4e01c09116994eaace3c4b717f13799143fcad72f833504",
+      "size": 6109
+    },
+    "result.txt": {
+      "sha256": "ae8af88f6f4c53d65a23439ea7e69629cf85ab0a98d12c7763531994467c8bf7",
+      "size": 55
+    }
+  },
+  "proof_concat_sha256": "5838e0a35072b33e7fb64c1fe7a24665d68af7a4237979a80f9da1665e9eec88",
+  "proof_concat_size": 31843,
+  "replay": "python check.py",
+  "expected": "MATCH 330 1464 1746 16768 80 13612 6440 1000 4500 1164"
+}
