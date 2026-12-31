@@ -1,0 +1,1 @@
+Root checked the dependency-space selection lemma, equal height means, scalar AM-GM strict bound, limiting optimization and physical balanced block assignments. Native replay exactly matched the stored JSON, 13,851 assertions. Leading coefficient 4 for fixed h, iterated K→∞ then r→∞; fixed-r threshold equality remains conjectural.
