@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 325 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 326 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -364,7 +364,7 @@
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
 
-## 第 316 至 325 组
+## 第 316 至 326 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -378,3 +378,4 @@
 | 323 | [wide_digit_bins_alternating_masks_and_power_precision_rank.py](wide_digit_bins_alternating_masks_and_power_precision_rank.py) | 2295–2299　宽档数字串、交替树逐叶掩码、幂次位精度的整数秩核对 | [记录](全量复算.txt#L1964-L1968) |
 | 324 | [short_relations_nearby_columns_and_determinant_orders.py](short_relations_nearby_columns_and_determinant_orders.py) | 2300–2306　关系格体积、圆核逐频比较、短列补维及限制后子式消失阶数 | [记录](全量复算.txt#L1970-L1975) |
 | 325 | [triangular_translations_first_order_rank_and_sampled_loss.py](triangular_translations_first_order_rank_and_sampled_loss.py) | 2307–2310　三角平移消元、导数块增秩、坏方向抽样损失的精确积分 | [记录](全量复算.txt#L1977-L1979) |
+| 326 | [quadratic_stationarity_parametric_vertices_and_flag_predictions.py](quadratic_stationarity_parametric_vertices_and_flag_predictions.py) | 2311–2318　双齐次消元矩阵的满秩与退化、参数多面体的两种消元、逐旗双向代换 | [记录](全量复算.txt#L1981-L1984) |
