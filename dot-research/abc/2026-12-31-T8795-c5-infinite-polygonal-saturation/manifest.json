@@ -1,0 +1,19 @@
+{
+  "scope": "Actual infinite symmetric polygonal full saturation, physical R3 m>=3, n=2(m^2+2m); exact GP m3,m5,m6 controls, not H16 closure.",
+  "raw_file": "physical.json",
+  "raw_bytes": 4507,
+  "raw_sha256": "bd33c8b5ba33c4bc6ba2641d5b0b7faefaa53facf6c8412fd0cd4db6efd833b2",
+  "replay_file": "replay.json",
+  "replay_bytes": 696,
+  "replay_sha256": "fc4f36d999384c3f120e032e1d346f382a1294594ecb4f6773ba72ea759b9e8c",
+  "verifier_sha256": "f68a7cb1940cce80c5f91174830a2d129262381a643cfc30cdb604c11bf1ba8e",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "sources": [
+    "proof.md",
+    "verify.py",
+    "physical.json",
+    "replay.json"
+  ]
+}
