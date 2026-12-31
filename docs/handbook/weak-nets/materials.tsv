@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	a15981ac5e311d67491ffc81802b32bcc4534a442bb84ae54162a1c9012a5608	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	ece96e2e28725ef1d84ce0b554bea31fe35a228645a570ffa204787ed0392089	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1259,6 +1259,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	a1
 2234	笔记	notes/2234_local_tables_for_rescaled_collinearity_coefficients.md	三个相邻细格的共线系数，允许每个点先换齐次代表	2232,2233	-	a28651755a0b2db3fe63d41d46a3171090f55eb835ee44af9ebd6aa7f88dd747	-	-
 2235	笔记	notes/2235_cell_tables_after_separate_affine_changes_on_each_line.md	每条行自行改变参数，各次读数可以使用整个细格的实数表	2225,2234	-	628ae351d26ab205a7f8d6fd76d798596cc942e2c93bb18a00487c50905811a7	-	-
 2236	笔记	notes/2236_short_rational_readings_of_local_projective_directions.md	各处另定射影投影，格内逐点换有理式也读不到满幂多方向	2230,2233,2234,2235,2225	-	69fd620ea7bbc5c25923faf063b2b982f479989357fe586e3d61ee44221a46fb	-	-
+2237	笔记	notes/2237_the_sharp_cost_of_one_shared_marker_by_crossing_two_records.md	单个共同标记的最优费用，无须预先指定哪一列特殊	1779,1789,2104	-	1a565c1db3cfe1d1318a0323abfd3ae2099fdfbdcc5fdd95757cbb8c1f806b98	-	-
+2238	笔记	notes/2238_resampling_at_the_same_shift_and_three_conditional_summands.md	给定总和再拆成三项，交叉配对的余量控制三项的相关	2104,2215,2216,2237	-	a263dc4a28740735b96e6e115b9c4a02419be0104de9661bb0f242b7ad95ce4e	-	-
+2239	笔记	notes/2239_a_strict_gap_for_two_compressed_columns_and_an_inverse_linear_error.md	两列同时大幅压缩有严格损失，单层最优值与二元熵只差逆一次量	2097,2237,2238	-	92985e35d9aa4539a3a67ad0cc04d77855c2bbb34a3b933342da135235f355b5	-	-
+2240	笔记	notes/2240_one_tail_factor_after_transferring_a_shift_to_the_other_reading.md	把一段尾部放到移后读数里，外推只补一次这段平移	2104,2215	-	edc7f0bee17138c74ce69050054d2270208932f9cacbf63ccdd96b813adb0459	-	-
+2241	笔记	notes/2241_opposite_chain_orders_inside_blocks_of_marker_layers.md	原位从高往低读，移后端在分段内从低往高读	2104,2240	-	55f3ad1adc821e116327d1bd88dc3cca13b4906519cc5133bcf25c9a61739f38	-	-
+2242	笔记	notes/2242_the_leading_cost_for_conditional_decoding_above_growth_two.md	增长倍率严格超过二时，逐层条件解码仍有完整的首项	1813,2097,2104,2237,2241	-	4745abad566254e6ad7c403bdca51815beb08c32c1c9ec10ef9d1a1cbf59efc2	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1694,4 +1700,6 @@ sparse_marker_copies_overlap_and_three_slot_prefixes.py	复算	experiments/handb
 terminal_forks_two_triangles_and_weighted_quarter_bound.py	复算	experiments/handbook_20261223/terminal_forks_two_triangles_and_weighted_quarter_bound.py	2220–2224 分叉投影、两向三角形禁形、倒数权及四分之一等号	2220,2221,2222,2223,2224	-	6f251ca197e8bb4ce013969d8f2891a276aff0d2ad82448a5cc8a4071b7f9938	experiments/handbook_20261223/全量复算.txt#L1895-L1897	40a9dc1202b691fc5a00ff33c1c1432e06a91a717e3642c0f52319cf99f2bde6
 four_transverse_arcs_flattening_and_popular_differences.py	复算	experiments/handbook_20261223/four_transverse_arcs_flattening_and_popular_differences.py	2225–2230 微格分组、四弧三阶混合导数、共同拉直与频繁差路径	2225,2226,2227,2228,2229,2230	-	58ba9437c7f92cc34184986a24f0e3a1601c41d44cff9b806ae792af0047c80a	experiments/handbook_20261223/全量复算.txt#L1899-L1900	cd9c6079c405d72c568ca46042e00a33034105e183533741451f921201d048e1
 block_design_pruning_and_projective_rescalings.py	复算	experiments/handbook_20261223/block_design_pruning_and_projective_rescalings.py	2231–2236 分块删行与不交基、秩亏、补行、跨行比例和投影行列式	2231,2232,2233,2234,2235,2236	-	85980489515e6853901c753c84786b891fe447afbfafc4c9ed9e9c0710b8fb6b	experiments/handbook_20261223/全量复算.txt#L1902-L1903	49b2a7c6de753c67644a4f35be732d7f59bfe891b79f47138107582edb6c6605
+two_splices_and_the_cost_of_a_shared_marker.py	复算	experiments/handbook_20261223/two_splices_and_the_cost_of_a_shared_marker.py	2237–2239 双拼接的恢复、重抽后的投影数、交叉余量和逆一次误差	2237,2238,2239	-	8cb958bef97667cc6fc1b4f115a78c1655110054a99644786cf1dc93123df7e5	experiments/handbook_20261223/全量复算.txt#L1905-L1909	972a63df760901b8f355442c055bb482766839272dcb4e7f295146857cf72f29
+opposite_chain_orders_and_single_tail_cost.py	复算	experiments/handbook_20261223/opposite_chain_orders_and_single_tail_cost.py	2240–2242 单份尾部见证、条件选列、段内正反读序与增长余量	2240,2241,2242	-	2c8968e115b7359651efbae16873026dc83a6ef5ae464e4be74a467cf88dadee	experiments/handbook_20261223/全量复算.txt#L1911-L1914	7fb73c4d127ead361659c5310c9e9baed4c6f7db64e9b024a46aa0b0086329fc
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
