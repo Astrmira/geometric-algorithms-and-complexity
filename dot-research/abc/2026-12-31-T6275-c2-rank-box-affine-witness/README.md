@@ -1,0 +1,3 @@
+# C2 arbitrary-scale affine-witness counting
+
+Canonical rank boxes remove absolute coordinate and radius bins from the deep branch of note 103, with bounded point-pair codegree and sufficiently many local true affine-subtrace hits. The uniform residual thin case remains open; the 96-hit circle control shows the depth assumption is not automatic. Root independently read the proof and executed the complete native exact rank/ball/negative control replay, parsed JSON MATCH.
