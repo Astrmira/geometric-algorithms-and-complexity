@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	5f087a7a2feb8ec4921aea3411611092eefe96132f644524879ea6d4825efc33	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	856bf02d529b23f6cd9b6f5fb711e49edb697f668dbf3d8fabd5010c00223043	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1466,6 +1466,14 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	5f
 2441	笔记	notes/2441_halving_the_norm_at_each_sparse_direction_threshold.md	模四截面上，稀疏方向数每多越过一个维数的幂，平均平移的二范数再折半	2431,2439,2440	-	12730c00e8ca6f5a492955402a04b8140de5c0563a0e1c18aa748d03e07278af	-	-
 2442	笔记	notes/2442_biased_cost_from_the_section_spectrum_and_unique_decoding.md	模四整词解码的单层费用，越过两档时还要用一次偏权估计	2215,2437,2439,2441,2440,2097	-	1877089c684cd4584ef6e003b87953eaf66402d49dfa563f51a69baf26689b3d	-	-
 2443	笔记	notes/2443_a_balanced_state_correction_for_mod_four_prefixes.md	整个模四词一起解码，稀疏平移仍需原来的前缀费用	1779,2097,2214,2438,2442	-	d77529417a90418e2f9e41a7214f40f54304436ff093840abdc222a358101c68	-	-
+2444	笔记	notes/2444_long_flag_tubes_with_separate_base_and_root_degrees.md	沿旗的两条纤维保留长方向，代数方程的底坐标次数只付一次	2369,2371,2421,2368	-	c53743d4cb9739de6ca02ece11c4f9c4e8c34760b993ace63f8060b4c0998b39	-	-
+2445	笔记	notes/2445_gluing_flag_jets_with_high_base_degree.md	底坐标的检验次数提高到精度指数以下，仍可把一个旗读数拼成全局多项式	2420,2422,2423,2444,2368,2371,2418,2373	-	cfa7b39947666481a8e8bbcf1a6b2c32f18e0f681d26983f439f58e03889178b	-	-
+2446	笔记	notes/2446_one_long_variable_in_elimination_and_sign_crossings.md	一项次数很大时，曲线过格和消去只对这一项计一次	1902,1903	-	e7b4798764e4e7a384ec7c0e77496a25ad475ae8c6a7fbfd66833dc56ecb62cc	-	-
+2447	笔记	notes/2447_sampling_the_extrapolation_parameter_during_partition.md	外推位置参与分割，逐个位置数关联，不再取随位置变动的大子式	2424,2425,2445,2446	-	fb506de3bc7768e89230b592e984f5bf0cc984f906cf5b880b68ea83e5e00016	-	-
+2448	笔记	notes/2448_implicit_tangent_recovery_with_high_base_degree.md	五元检验中三个底坐标的次数可以增长，仍不能从一个导数恢复整条短多项式	2426,2427,2447,2445,2371,2446	-	298d68bee3d14805b242a125726c4c0c89e75f16628fe75bce7223040b8c00eb	-	-
+2449	笔记	notes/2449_row_tangent_predictions_of_almost_linear_degree.md	每条行自选有理公式，次数离行长只差任意小的固定幂，仍很少猜中对端导数	2428,2446,2448,2423,2447,2371	-	25315f11b4ae35d8233968d145ea6b614883af3b548c86de647007462d848566	-	-
+2450	笔记	notes/2450_testing_polynomial_reads_by_truncated_identities.md	同一条行上，把各点的整份多项式代入一张表，前面一段系数就能排除共同方程	2371,2447,2448,2446	-	0f9d257d19866904410a6947ddabc695d8cec4b55375913c6a8639a83294cd9d	-	-
+2451	笔记	notes/2451_forced_contact_orders_and_robust_jet_rank.md	沿点纤维消失的方程，在几乎所有行上必须整段失去读数变量	2449,2450	-	c610903e3329d4e628150287b2885e749b0c8f877c45149f59ca1456ed98225f	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1936,4 +1944,5 @@ two_thresholds_contact_jets_and_implicit_derivatives.py	复算	experiments/handb
 moving_minors_implicit_flows_and_three_step_boxes.py	复算	experiments/handbook_20261223/moving_minors_implicit_flows_and_three_step_boxes.py	2424–2430 移动子式、隐式导数、外推和三步路径分格	2424,2425,2426,2427,2428,2429,2430	-	c4e99a82dd2d198dbabb61e8bbfb38459b24b39c5cb4d4793adccab027f64624	experiments/handbook_20261223/全量复算.txt#L2061-L2062	5538253a0757372fec28196970f71bf774a668b61755547be893acc46385a849
 random_exposure_multiple_exits_and_uniform_word_layers.py	复算	experiments/handbook_20261223/random_exposure_multiple_exits_and_uniform_word_layers.py	2431–2438 先读少量位置，计数多值词的越界名单并核对多层费用	2431,2432,2433,2434,2435,2436,2437,2438	-	e3577bfc8cfd671240cf03e4f490be0a205b679cc0cf0d20d2402c6770e547ed	experiments/handbook_20261223/全量复算.txt#L2064-L2065	d3e9cd55faafe7616bb0bdaddc63e4648d8180ac57e3e794546103edd7dbbe3c
 section_spectra_and_balanced_prefix_cost.py	复算	experiments/handbook_20261223/section_spectra_and_balanced_prefix_cost.py	2439–2443 核对模四截面、字符相关、平均平移二次矩与近等长三列的费用	2439,2440,2441,2442,2443	-	4d4f6bcee676b5d6df63156d31a89a36d2b560321cab75109b691ef0130567cb	experiments/handbook_20261223/全量复算.txt#L2067-L2068	6895389971f00de4259ef30aae63249d252ddf8d9c760edc4f1f4db8c68a63bd
+long_flag_tubes_tangent_recovery_and_truncated_jets.py	复算	experiments/handbook_20261223/long_flag_tubes_tangent_recovery_and_truncated_jets.py	2444–2451 核对两管换元、隐式根递推、连续符号段与截断矩阵	2444,2445,2446,2447,2448,2449,2450,2451	-	6e9ce66adbc565c98806d03fdeb71dd9b81e20387699e1970c74184bc66e29a1	experiments/handbook_20261223/全量复算.txt#L2070-L2071	8c85174d709a8ba22edc497bc546d925ee52ee04ac71ab3e1173db4abc0731e3
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

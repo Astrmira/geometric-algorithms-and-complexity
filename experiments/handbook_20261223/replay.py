@@ -274,7 +274,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "two_thresholds_contact_jets_and_implicit_derivatives",
          "moving_minors_implicit_flows_and_three_step_boxes",
          "random_exposure_multiple_exits_and_uniform_word_layers",
-         "section_spectra_and_balanced_prefix_cost")
+         "section_spectra_and_balanced_prefix_cost",
+         "long_flag_tubes_tangent_recovery_and_truncated_jets")
 
 
 def main():
