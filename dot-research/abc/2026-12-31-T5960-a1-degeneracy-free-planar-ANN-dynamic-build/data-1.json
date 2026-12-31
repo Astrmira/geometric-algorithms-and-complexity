@@ -1,0 +1,1303 @@
+{
+  "stats": {
+    "asserts": 346563,
+    "stocks": 9,
+    "prefixes": 167,
+    "oriPreservations": 8636,
+    "incPreservations": 40041,
+    "perturbedTriangles": 2078,
+    "realTriangles": 1569,
+    "zeroTriangles": 509,
+    "weakEdges": 547,
+    "fakeEdges": 714,
+    "strongEdges": 2591,
+    "triangleEdits": 853,
+    "strongEdits": 712,
+    "localStatusChecks": 645,
+    "actualEmptyCircleTests": 25637,
+    "actualEdgeIncidenceChecks": 2924,
+    "linePrefixes": 46,
+    "rankTransitions": 8
+  },
+  "banks": [
+    {
+      "name": "collinear",
+      "n": 16,
+      "physical": [
+        [
+          "-8",
+          "0"
+        ],
+        [
+          "-7",
+          "0"
+        ],
+        [
+          "-6",
+          "0"
+        ],
+        [
+          "-5",
+          "0"
+        ],
+        [
+          "-4",
+          "0"
+        ],
+        [
+          "-3",
+          "0"
+        ],
+        [
+          "-2",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "2",
+          "0"
+        ],
+        [
+          "3",
+          "0"
+        ],
+        [
+          "4",
+          "0"
+        ],
+        [
+          "5",
+          "0"
+        ],
+        [
+          "6",
+          "0"
+        ],
+        [
+          "7",
+          "0"
+        ]
+      ],
+      "perturbed": [
+        [
+          "-8000000350",
+          "-59"
+        ],
+        [
+          "-6999999225",
+          "883"
+        ],
+        [
+          "-6000000901",
+          "-803"
+        ],
+        [
+          "-4999999940",
+          "-42"
+        ],
+        [
+          "-4000000885",
+          "-889"
+        ],
+        [
+          "-3000000916",
+          "-154"
+        ],
+        [
+          "-2000000347",
+          "-969"
+        ],
+        [
+          "-1000000565",
+          "512"
+        ],
+        [
+          "709",
+          "541"
+        ],
+        [
+          "1000000689",
+          "527"
+        ],
+        [
+          "2000000617",
+          "29"
+        ],
+        [
+          "3000000369",
+          "-15"
+        ],
+        [
+          "4000000065",
+          "-354"
+        ],
+        [
+          "5000000867",
+          "-663"
+        ],
+        [
+          "6000000106",
+          "-540"
+        ],
+        [
+          "6999999553",
+          "708"
+        ]
+      ],
+      "record": [
+        {
+          "n": 1,
+          "triangles": 0,
+          "real": 0,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 0,
+          "triEdits": 0,
+          "strongEdits": 0
+        },
+        {
+          "n": 2,
+          "triangles": 0,
+          "real": 0,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 1,
+          "triEdits": 0,
+          "strongEdits": 1
+        },
+        {
+          "n": 3,
+          "triangles": 1,
+          "real": 0,
+          "zero": 1,
+          "weak": 0,
+          "fake": 3,
+          "strong": 2,
+          "triEdits": 1,
+          "strongEdits": 1
+        },
+        {
+          "n": 4,
+          "triangles": 2,
+          "real": 0,
+          "zero": 2,
+          "weak": 0,
+          "fake": 5,
+          "strong": 3,
+          "triEdits": 1,
+          "strongEdits": 1
+        },
+        {
+          "n": 5,
+          "triangles": 3,
+          "real": 0,
+          "zero": 3,
+          "weak": 0,
+          "fake": 7,
+          "strong": 4,
+          "triEdits": 1,
+          "strongEdits": 1
+        },
+        {
+          "n": 6,
+          "triangles": 5,
+          "real": 0,
+          "zero": 5,
+          "weak": 0,
+          "fake": 10,
+          "strong": 5,
+          "triEdits": 2,
+          "strongEdits": 1
+        },
+        {
+          "n": 7,
+          "triangles": 6,
+          "real": 0,
+          "zero": 6,
+          "weak": 0,
+          "fake": 12,
+          "strong": 6,
+          "triEdits": 1,
+          "strongEdits": 1
+        },
+        {
+          "n": 8,
+          "triangles": 8,
+          "real": 0,
+          "zero": 8,
+          "weak": 0,
+          "fake": 15,
+          "strong": 7,
+          "triEdits": 2,
+          "strongEdits": 1
+        },
+        {
+          "n": 9,
+          "triangles": 10,
+          "real": 0,
+          "zero": 10,
+          "weak": 0,
+          "fake": 18,
+          "strong": 8,
+          "triEdits": 2,
+          "strongEdits": 1
+        },
+        {
+          "n": 10,
+          "triangles": 12,
+          "real": 0,
+          "zero": 12,
+          "weak": 0,
+          "fake": 21,
+          "strong": 9,
+          "triEdits": 2,
+          "strongEdits": 1
+        },
+        {
+          "n": 11,
+          "triangles": 13,
+          "real": 0,
+          "zero": 13,
+          "weak": 0,
+          "fake": 23,
+          "strong": 10,
+          "triEdits": 1,
+          "strongEdits": 1
+        },
+        {
+          "n": 12,
+          "triangles": 15,
+          "real": 0,
+          "zero": 15,
+          "weak": 0,
+          "fake": 26,
+          "strong": 11,
+          "triEdits": 2,
+          "strongEdits": 1
+        },
+        {
+          "n": 13,
+          "triangles": 16,
+          "real": 0,
+          "zero": 16,
+          "weak": 0,
+          "fake": 28,
+          "strong": 12,
+          "triEdits": 3,
+          "strongEdits": 1
+        },
+        {
+          "n": 14,
+          "triangles": 18,
+          "real": 0,
+          "zero": 18,
+          "weak": 0,
+          "fake": 31,
+          "strong": 13,
+          "triEdits": 2,
+          "strongEdits": 1
+        },
+        {
+          "n": 15,
+          "triangles": 20,
+          "real": 0,
+          "zero": 20,
+          "weak": 0,
+          "fake": 34,
+          "strong": 14,
+          "triEdits": 4,
+          "strongEdits": 1
+        },
+        {
+          "n": 16,
+          "triangles": 22,
+          "real": 0,
+          "zero": 22,
+          "weak": 0,
+          "fake": 37,
+          "strong": 15,
+          "triEdits": 10,
+          "strongEdits": 1
+        }
+      ],
+      "counts": {
+        "asserts": 11620,
+        "stocks": 1,
+        "prefixes": 16,
+        "oriPreservations": 0,
+        "incPreservations": 0,
+        "perturbedTriangles": 151,
+        "realTriangles": 0,
+        "zeroTriangles": 151,
+        "weakEdges": 0,
+        "fakeEdges": 270,
+        "strongEdges": 120,
+        "triangleEdits": 34,
+        "strongEdits": 15,
+        "localStatusChecks": 0,
+        "actualEmptyCircleTests": 0,
+        "actualEdgeIncidenceChecks": 0,
+        "linePrefixes": 16,
+        "rankTransitions": 0
+      }
+    },
+    {
+      "name": "late-rank-transition",
+      "n": 18,
+      "physical": [
+        [
+          "-6",
+          "0"
+        ],
+        [
+          "-5",
+          "0"
+        ],
+        [
+          "-4",
+          "0"
+        ],
+        [
+          "-3",
+          "0"
+        ],
+        [
+          "-2",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "2",
+          "0"
+        ],
+        [
+          "3",
+          "0"
+        ],
+        [
+          "4",
+          "0"
+        ],
+        [
+          "5",
+          "0"
+        ],
+        [
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "3"
+        ],
+        [
+          "2",
+          "-2"
+        ],
+        [
+          "5",
+          "4"
+        ],
+        [
+          "-5",
+          "-3"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "perturbed": [
+        [
+          "-5999999553",
+          "38"
+        ],
+        [
+          "-5000000821",
+          "-67"
+        ],
+        [
+          "-3999999626",
+          "-33"
+        ],
+        [
+          "-3000000215",
+          "273"
+        ],
+        [
+          "-1999999712",
+          "-447"
+        ],
+        [
+          "-999999750",
+          "-215"
+        ],
+        [
+          "53",
+          "-744"
+        ],
+        [
+          "999999809",
+          "764"
+        ],
+        [
+          "1999999891",
+          "252"
+        ],
+        [
+          "2999999312",
+          "-214"
+        ],
+        [
+          "4000000896",
+          "-701"
+        ],
+        [
+          "5000000445",
+          "583"
+        ],
+        [
+          "6000000026",
+          "-511"
+        ],
+        [
+          "962",
+          "2999999862"
+        ],
+        [
+          "2000000642",
+          "-2000000937"
+        ],
+        [
+          "4999999942",
+          "4000000260"
+        ],
+        [
+          "-5000000977",
+          "-2999999905"
+        ],
+        [
+          "1000000184",
+          "1000000562"
+        ]
+      ],
+      "record": [
+        {
+          "n": 1,
+          "triangles": 0,
+          "real": 0,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 0,
+          "triEdits": 0,
+          "strongEdits": 0
+        },
+        {
+          "n": 2,
+          "triangles": 0,
+          "real": 0,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 1,
+          "triEdits": 0,
+          "strongEdits": 1
+        },
+        {
+          "n": 3,
+          "triangles": 1,
+          "real": 0,
+          "zero": 1,
+          "weak": 0,
+          "fake": 3,
+          "strong": 2,
+          "triEdits": 1,
+          "strongEdits": 1
+        },
+        {
+          "n": 4,
+          "triangles": 2,
+          "real": 0,
+          "zero": 2,
+          "weak": 0,
+          "fake": 5,
+          "strong": 3,
+          "triEdits": 3,
+          "strongEdits": 1
+        },
+        {
+          "n": 5,
+          "triangles": 5,
+          "real": 0,
+          "zero": 5,
+          "weak": 0,
+          "fake": 9,
+          "strong": 4,
+          "triEdits": 3,
+          "strongEdits": 1
+        },
+        {
+          "n": 6,
+          "triangles": 6,
+          "real": 0,
+          "zero": 6,
+          "weak": 0,
+          "fake": 11,
+          "strong": 5,
+          "triEdits": 1,
+          "strongEdits": 1
+        },
+        {
+          "n": 7,
+          "triangles": 8,
+          "real": 0,
+          "zero": 8,
+          "weak": 0,
+          "fake": 14,
+          "strong": 6,
+          "triEdits": 2,
+          "strongEdits": 1
+        },
+        {
+          "n": 8,
+          "triangles": 11,
+          "real": 0,
+          "zero": 11,
+          "weak": 0,
+          "fake": 18,
+          "strong": 7,
+          "triEdits": 3,
+          "strongEdits": 1
+        },
+        {
+          "n": 9,
+          "triangles": 12,
+          "real": 0,
+          "zero": 12,
+          "weak": 0,
+          "fake": 20,
+          "strong": 8,
+          "triEdits": 1,
+          "strongEdits": 1
+        },
+        {
+          "n": 10,
+          "triangles": 14,
+          "real": 0,
+          "zero": 14,
+          "weak": 0,
+          "fake": 23,
+          "strong": 9,
+          "triEdits": 2,
+          "strongEdits": 1
+        },
+        {
+          "n": 11,
+          "triangles": 16,
+          "real": 0,
+          "zero": 16,
+          "weak": 0,
+          "fake": 26,
+          "strong": 10,
+          "triEdits": 2,
+          "strongEdits": 1
+        },
+        {
+          "n": 12,
+          "triangles": 17,
+          "real": 0,
+          "zero": 17,
+          "weak": 0,
+          "fake": 28,
+          "strong": 11,
+          "triEdits": 5,
+          "strongEdits": 1
+        },
+        {
+          "n": 13,
+          "triangles": 18,
+          "real": 0,
+          "zero": 18,
+          "weak": 0,
+          "fake": 30,
+          "strong": 12,
+          "triEdits": 1,
+          "strongEdits": 1
+        },
+        {
+          "n": 14,
+          "triangles": 21,
+          "real": 12,
+          "zero": 9,
+          "weak": 0,
+          "fake": 9,
+          "strong": 25,
+          "triEdits": 21,
+          "strongEdits": 13
+        },
+        {
+          "n": 15,
+          "triangles": 24,
+          "real": 24,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 38,
+          "triEdits": 21,
+          "strongEdits": 13
+        },
+        {
+          "n": 16,
+          "triangles": 25,
+          "real": 25,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 40,
+          "triEdits": 7,
+          "strongEdits": 8
+        },
+        {
+          "n": 17,
+          "triangles": 26,
+          "real": 26,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 42,
+          "triEdits": 11,
+          "strongEdits": 12
+        },
+        {
+          "n": 18,
+          "triangles": 28,
+          "real": 28,
+          "zero": 0,
+          "weak": 1,
+          "fake": 0,
+          "strong": 44,
+          "triEdits": 12,
+          "strongEdits": 10
+        }
+      ],
+      "counts": {
+        "asserts": 24354,
+        "stocks": 1,
+        "prefixes": 18,
+        "oriPreservations": 529,
+        "incPreservations": 2336,
+        "perturbedTriangles": 234,
+        "realTriangles": 115,
+        "zeroTriangles": 119,
+        "weakEdges": 1,
+        "fakeEdges": 196,
+        "strongEdges": 267,
+        "triangleEdits": 96,
+        "strongEdits": 68,
+        "localStatusChecks": 43,
+        "actualEmptyCircleTests": 1874,
+        "actualEdgeIncidenceChecks": 190,
+        "linePrefixes": 13,
+        "rankTransitions": 1
+      }
+    },
+    {
+      "name": "integer-circle",
+      "n": 12,
+      "physical": [
+        [
+          "5",
+          "0"
+        ],
+        [
+          "4",
+          "3"
+        ],
+        [
+          "3",
+          "4"
+        ],
+        [
+          "0",
+          "5"
+        ],
+        [
+          "-3",
+          "4"
+        ],
+        [
+          "-4",
+          "3"
+        ],
+        [
+          "-5",
+          "0"
+        ],
+        [
+          "-4",
+          "-3"
+        ],
+        [
+          "-3",
+          "-4"
+        ],
+        [
+          "0",
+          "-5"
+        ],
+        [
+          "3",
+          "-4"
+        ],
+        [
+          "4",
+          "-3"
+        ]
+      ],
+      "perturbed": [
+        [
+          "4999999469",
+          "123"
+        ],
+        [
+          "3999999818",
+          "2999999808"
+        ],
+        [
+          "3000000855",
+          "3999999399"
+        ],
+        [
+          "-955",
+          "5000000135"
+        ],
+        [
+          "-3000000970",
+          "3999999544"
+        ],
+        [
+          "-4000000276",
+          "3000000455"
+        ],
+        [
+          "-5000000921",
+          "222"
+        ],
+        [
+          "-3999999651",
+          "-2999999038"
+        ],
+        [
+          "-2999999129",
+          "-3999999007"
+        ],
+        [
+          "565",
+          "-5000000277"
+        ],
+        [
+          "3000000866",
+          "-4000000148"
+        ],
+        [
+          "4000000031",
+          "-3000000073"
+        ]
+      ],
+      "record": [
+        {
+          "n": 1,
+          "triangles": 0,
+          "real": 0,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 0,
+          "triEdits": 0,
+          "strongEdits": 0
+        },
+        {
+          "n": 2,
+          "triangles": 0,
+          "real": 0,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 1,
+          "triEdits": 0,
+          "strongEdits": 1
+        },
+        {
+          "n": 3,
+          "triangles": 1,
+          "real": 1,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 3,
+          "triEdits": 1,
+          "strongEdits": 2
+        },
+        {
+          "n": 4,
+          "triangles": 2,
+          "real": 2,
+          "zero": 0,
+          "weak": 1,
+          "fake": 0,
+          "strong": 4,
+          "triEdits": 3,
+          "strongEdits": 3
+        },
+        {
+          "n": 5,
+          "triangles": 3,
+          "real": 3,
+          "zero": 0,
+          "weak": 2,
+          "fake": 0,
+          "strong": 5,
+          "triEdits": 3,
+          "strongEdits": 3
+        },
+        {
+          "n": 6,
+          "triangles": 4,
+          "real": 4,
+          "zero": 0,
+          "weak": 3,
+          "fake": 0,
+          "strong": 6,
+          "triEdits": 1,
+          "strongEdits": 3
+        },
+        {
+          "n": 7,
+          "triangles": 5,
+          "real": 5,
+          "zero": 0,
+          "weak": 4,
+          "fake": 0,
+          "strong": 7,
+          "triEdits": 3,
+          "strongEdits": 3
+        },
+        {
+          "n": 8,
+          "triangles": 6,
+          "real": 6,
+          "zero": 0,
+          "weak": 5,
+          "fake": 0,
+          "strong": 8,
+          "triEdits": 9,
+          "strongEdits": 3
+        },
+        {
+          "n": 9,
+          "triangles": 7,
+          "real": 7,
+          "zero": 0,
+          "weak": 6,
+          "fake": 0,
+          "strong": 9,
+          "triEdits": 7,
+          "strongEdits": 3
+        },
+        {
+          "n": 10,
+          "triangles": 8,
+          "real": 8,
+          "zero": 0,
+          "weak": 7,
+          "fake": 0,
+          "strong": 10,
+          "triEdits": 1,
+          "strongEdits": 3
+        },
+        {
+          "n": 11,
+          "triangles": 9,
+          "real": 9,
+          "zero": 0,
+          "weak": 8,
+          "fake": 0,
+          "strong": 11,
+          "triEdits": 3,
+          "strongEdits": 3
+        },
+        {
+          "n": 12,
+          "triangles": 10,
+          "real": 10,
+          "zero": 0,
+          "weak": 9,
+          "fake": 0,
+          "strong": 12,
+          "triEdits": 5,
+          "strongEdits": 3
+        }
+      ],
+      "counts": {
+        "asserts": 3441,
+        "stocks": 1,
+        "prefixes": 12,
+        "oriPreservations": 220,
+        "incPreservations": 0,
+        "perturbedTriangles": 55,
+        "realTriangles": 55,
+        "zeroTriangles": 0,
+        "weakEdges": 45,
+        "fakeEdges": 0,
+        "strongEdges": 76,
+        "triangleEdits": 36,
+        "strongEdits": 30,
+        "localStatusChecks": 27,
+        "actualEmptyCircleTests": 495,
+        "actualEdgeIncidenceChecks": 120,
+        "linePrefixes": 2,
+        "rankTransitions": 1
+      }
+    },
+    {
+      "name": "late-center",
+      "n": 15,
+      "physical": [
+        [
+          "5",
+          "0"
+        ],
+        [
+          "4",
+          "3"
+        ],
+        [
+          "3",
+          "4"
+        ],
+        [
+          "0",
+          "5"
+        ],
+        [
+          "-3",
+          "4"
+        ],
+        [
+          "-4",
+          "3"
+        ],
+        [
+          "-5",
+          "0"
+        ],
+        [
+          "-4",
+          "-3"
+        ],
+        [
+          "-3",
+          "-4"
+        ],
+        [
+          "0",
+          "-5"
+        ],
+        [
+          "3",
+          "-4"
+        ],
+        [
+          "4",
+          "-3"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "perturbed": [
+        [
+          "5000000488",
+          "686"
+        ],
+        [
+          "3999999731",
+          "2999999346"
+        ],
+        [
+          "2999999761",
+          "3999999877"
+        ],
+        [
+          "-554",
+          "5000000547"
+        ],
+        [
+          "-2999999851",
+          "4000000883"
+        ],
+        [
+          "-4000000039",
+          "3000000502"
+        ],
+        [
+          "-4999999004",
+          "-456"
+        ],
+        [
+          "-3999999640",
+          "-2999999590"
+        ],
+        [
+          "-2999999539",
+          "-4000000667"
+        ],
+        [
+          "740",
+          "-4999999664"
+        ],
+        [
+          "3000000421",
+          "-3999999571"
+        ],
+        [
+          "3999999627",
+          "-3000000743"
+        ],
+        [
+          "10",
+          "-393"
+        ],
+        [
+          "1000000870",
+          "924"
+        ],
+        [
+          "866",
+          "1000000178"
+        ]
+      ],
+      "record": [
+        {
+          "n": 1,
+          "triangles": 0,
+          "real": 0,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 0,
+          "triEdits": 0,
+          "strongEdits": 0
+        },
+        {
+          "n": 2,
+          "triangles": 0,
+          "real": 0,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 1,
+          "triEdits": 0,
+          "strongEdits": 1
+        },
+        {
+          "n": 3,
+          "triangles": 1,
+          "real": 1,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 3,
+          "triEdits": 1,
+          "strongEdits": 2
+        },
+        {
+          "n": 4,
+          "triangles": 2,
+          "real": 2,
+          "zero": 0,
+          "weak": 1,
+          "fake": 0,
+          "strong": 4,
+          "triEdits": 3,
+          "strongEdits": 3
+        },
+        {
+          "n": 5,
+          "triangles": 3,
+          "real": 3,
+          "zero": 0,
+          "weak": 2,
+          "fake": 0,
+          "strong": 5,
+          "triEdits": 5,
+          "strongEdits": 3
+        },
+        {
+          "n": 6,
+          "triangles": 4,
+          "real": 4,
+          "zero": 0,
+          "weak": 3,
+          "fake": 0,
+          "strong": 6,
+          "triEdits": 7,
+          "strongEdits": 3
+        },
+        {
+          "n": 7,
+          "triangles": 5,
+          "real": 5,
+          "zero": 0,
+          "weak": 4,
+          "fake": 0,
+          "strong": 7,
+          "triEdits": 9,
+          "strongEdits": 3
+        },
+        {
+          "n": 8,
+          "triangles": 6,
+          "real": 6,
+          "zero": 0,
+          "weak": 5,
+          "fake": 0,
+          "strong": 8,
+          "triEdits": 3,
+          "strongEdits": 3
+        },
+        {
+          "n": 9,
+          "triangles": 7,
+          "real": 7,
+          "zero": 0,
+          "weak": 6,
+          "fake": 0,
+          "strong": 9,
+          "triEdits": 1,
+          "strongEdits": 3
+        },
+        {
+          "n": 10,
+          "triangles": 8,
+          "real": 8,
+          "zero": 0,
+          "weak": 7,
+          "fake": 0,
+          "strong": 10,
+          "triEdits": 7,
+          "strongEdits": 3
+        },
+        {
+          "n": 11,
+          "triangles": 9,
+          "real": 9,
+          "zero": 0,
+          "weak": 8,
+          "fake": 0,
+          "strong": 11,
+          "triEdits": 3,
+          "strongEdits": 3
+        },
+        {
+          "n": 12,
+          "triangles": 10,
+          "real": 10,
+          "zero": 0,
+          "weak": 9,
+          "fake": 0,
+          "strong": 12,
+          "triEdits": 3,
+          "strongEdits": 3
+        },
+        {
+          "n": 13,
+          "triangles": 12,
+          "real": 12,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 24,
+          "triEdits": 22,
+          "strongEdits": 12
+        },
+        {
+          "n": 14,
+          "triangles": 14,
+          "real": 14,
+          "zero": 0,
+          "weak": 0,
+          "fake": 0,
+          "strong": 27,
+          "triEdits": 14,
+          "strongEdits": 13
+        },
+        {
+          "n": 15,
+          "triangles": 16,
+          "real": 16,
+          "zero": 0,
+          "weak": 1,
+          "fake": 0,
+          "strong": 29,
+          "triEdits": 12,
+          "strongEdits": 12
+        }
+      ],
+      "counts": {
+        "asserts": 9867,
+        "stocks": 1,
+        "prefixes": 15,
+        "oriPreservations": 437,
+        "incPreservations": 858,
+        "perturbedTriangles": 97,
+        "realTriangles": 97,
+        "zeroTriangles": 0,
+        "weakEdges": 46,
+        "fakeEdges": 0,
+        "strongEdges": 156,
+        "triangleEdits": 90,
+        "strongEdits": 67,
+        "localStatusChecks": 64,
+        "actualEmptyCircleTests": 1087,
+        "actualEdgeIncidenceChecks": 201,
+        "linePrefixes": 2,
+        "rankTransitions": 1
+      }
+    }
+  ]
+}
