@@ -1,0 +1,11 @@
+Triangle-free cactus all-degree exact marked-rim price, including square-order sensitivity
+Prefix: /agent_notes/geometry_campaign/abc-resume-20261229/b5-triangle-free-cactus-square-sensitive-all-degree-exact-price
+Five files:
+proof.md 27671 b9918d417e2f520d9ef53e522763ef99d4854aa9a7c24d07fe280274721a0053
+physical-replay.js 11762 1e879f872b22bc118a33244fc620fab01e2759bb41f8ab004cf214b97928545c
+physical-native.json 1339 0eba702f8130dbf0f4b337cda7a30ac3caa169224495247e5041ac0dd00aa967
+classification-replay.js 5669 b92b3c42bf38dae66d6e5a4b69ae7c31245f8febbf481c36ed0b953d093846b3
+classification-native.json 505 7621445f7914c0e643b97dfba933a186d65aa7bf129a31737adcd8082efda487
+
+Run stock Node: node physical-replay.js; node classification-replay.js. Both completed exit 0. Physical control: 204 complete actual rotations, 380 crossed squares and 380 crossing diagonal pairs, 980 corner-sector touches, max eight prepaid square groups at one star, 5679 paid pairs, 254196 global pair relations, 38521 explicit rows, 38 initial brute b-matching banks. Independent classification control: 153 original cacti, 20247 oriented-up-to-sign-swap partial bicliques, 8548 multi-active (8467 ordinary common-edge, 81 full-square), max four active stars; two actual sharp C4 controls with 12 pair checks and four legal rows. Ordinary circular C4 physical two-pair SCC row bank [0,3] (two equivalent coords); crossed C4 one pair [0,1].
+Analytic theorem: fixed feasible common marked rim, no direct old-old, triangle-free original cactus G. M crossed original square blocks, x_v incidence, c_v=min(2,d_v-1) nonisolated, c'_v=max(0,c_v-x_v). Exact t=|M|+Σ(d_v-1-min(c_v,x_v))-ν_{c'}(G\E(M)). The theorem uses existing original high-girth all-degree price's threshold spine and quartet rank, previous actual forced-sign theorems and line graph fixed-order feasibility; these are named in proof. No triangles, no free old placement; actual independent physically verified scope.
