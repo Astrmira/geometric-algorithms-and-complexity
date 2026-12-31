@@ -1,0 +1,22 @@
+{
+  "scope": "Uniform amplitude-dependent physical circle deterministic worst and iid jitter crossover; δ≤1 subcritical min(log gap,log n), δ∈[1,1.1] supercritical n log n+(nε)^(6/5); whp and expectation uniform, not limiting distribution.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 20067,
+      "sha256": "96f09b069952e227af78f751a1b6df77c0a9cbbb1d5ee2453be1326ff939d2f9"
+    },
+    {
+      "file": "check-crossover.py",
+      "bytes": 6364,
+      "sha256": "b7716930fb1807bf24d87617cd07dbcc16e1f4a1aa60407e0ae29352fd63a349"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 344,
+      "sha256": "d8a19c45c554029bd04c4fb2296da7b3f29b903076deb1dd0f739885711a1023"
+    }
+  ],
+  "replay": "python3 -B check-crossover.py",
+  "result": "MATCH 30 deterministic stocks/2455 cells/1819 actual disjoint requests; 186080 refined grid actual pair checks, 9 short triples, 12360 subcritical positive-annulus pair inspections/480 disjoint bins; 3100 supercritical tiny freed-phase pairs/344 disjoint bins."
+}
