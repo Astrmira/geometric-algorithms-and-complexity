@@ -1,0 +1,3 @@
+# C4 eight-point class-4 strict local algebraic optimum
+
+Exact local physical infimum 39.8014705967588398852 < g_loc < 39.8014705967588398853, modulo translations and positive axis scalings, with separate actual rational upper witness. This improves the global upper, not the global lower; it does not establish a global minimum. Root read the KKT/LICQ/reduced Hessian second-order argument and regenerated replay.txt: byte-identical SHA-256 8bf2a1034a967846a8bdfc9621fe62c5cae7a58e9fb26fee7137d8f56abd4d76. The rational preconditioner is proposed numerically then checked exactly.
