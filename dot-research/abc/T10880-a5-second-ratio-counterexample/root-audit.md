@@ -1,0 +1,1 @@
+Exact native replay matched 185 assertions, all actual fixed-margin table energies and positive mixture weights, rank-one Laplacian deficit, and explicit strict C theta margin. The previously verified semidefinite dominated-fair forward bridge and row repair imply a second all-sequence strict upper, not an unrestricted value theorem.
