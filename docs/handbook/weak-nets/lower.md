@@ -18,6 +18,8 @@
 
 **离散化临界高斯能否改进双重对数幂。** [2105](../../../notes/2105_conditional_normalization_and_shared_partitions_for_entropy_searches.md#s1) 把两种熵检验都化为一维边缘的搜索。[2106](../../../notes/2106_a_sign_obstruction_for_shifted_lattice_samples_of_the_critical_gaussian.md#main) 计算三列检验中格点采样的负误差，实轴三等分偏移达到所列指数。[2107](../../../notes/2107_transferring_the_seven_projection_gap_to_moving_lattices.md#main) 比较离散与连续的条件期望。[2108](../../../notes/2108_strict_entropy_loss_for_reweighted_lattice_gaussians_and_finite_truncations.md#s5) 覆盖有限截断、逐点重赋权以及一定范围内增长的维数。需保留共同格、精度、相对密度和矩条件。一般整数分布仍可能有正余量。
 
+**平移的差熵增长。** [2393](../../../notes/2393_six_readings_force_linear_translation_price_two.md#s1)、[2394](../../../notes/2394_entropy_growth_of_global_and_local_translation_laws.md#s1) 在多变量乘积时钟上只用六个读数，给出线性代价二和两种熵增量的误差。普通四列表中，[2395](../../../notes/2395_sharp_nine_quarters_with_small_translation_entropy_growth.md#s1) 在所有平移率下得到 $9/4$ 减去平移边缘的增长费用。[2395](../../../notes/2395_sharp_nine_quarters_with_small_translation_entropy_growth.md#s5) 说明不能只数并集，[2396](../../../notes/2396_a_ninth_moment_for_nonunique_signed_sum_codes.md#s1) 同时保留一个主码的全部拆法，内层九次、外层四分之一次。
+
 [2093](../../../notes/2093_optimal_rotation_and_stability_for_three_gaussian_prefix_columns.md#main) 对前缀各自支付平方位置的预算给出最优增长率及偏离代价，[2095](../../../notes/2095_a_uniform_integer_support_bound_before_congruence_selection.md#main) 处理取公共同余类之前的整数版本。[2096](../../../notes/2096_mixed_covariances_in_the_four_position_gaussian_test.md#main) 另给出四位置高斯检验的矩阵条件。这些比较均须保留模型假设。
 
 [从整数块到三层前缀](#part-1) · [多层时刻表与位数预算](#part-2) · [双二次投影和递归数位](#part-3) · [不同表之间的平移成本](#part-4) · [沿价格递推和列长分配](#part-5) · [四列模型的进一步限制](#part-6)

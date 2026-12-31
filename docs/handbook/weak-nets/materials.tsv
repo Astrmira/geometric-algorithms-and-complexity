@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	54e64bdbb0df3832df25204ff943f9079f92a7f4b50948fcf09a3d077fb28c3e	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	bebdcc2710cbf3609b649fefd7d5803b590f3aaa8eb9d2ff555738c97483f2ac	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1415,6 +1415,10 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	54
 2390	笔记	notes/2390_a_simple_root_recovers_a_covering_family.md	一次简单根和五个变量足够恢复一个至少二维的覆盖曲线族	2387,2389	-	3b56238d0801a18a2d70644118e4655f69327e7e4bfc5e6c9a3c02761c535e22	-	-
 2391	笔记	notes/2391_restricting_sections_on_the_moving_rational_curves.md	曲面上逐次限制截面，过大的维数只允许直线模型	1541,2389,2390,2388	-	0b38b20c7b6ab68010f21b4468889dd55309b32ae842df805a9c07ac0f35cf07	-	-
 2392	笔记	notes/2392_returning_the_plane_model_to_actual_flags.md	从复平面的直线族回到实际早旗，横坐标逐个不变	2249,2386,2391,2390,2388,2387	-	9ca12fe2523c54d36f370619aab705e7b3ca6d9a94955599165bfadf53045345	-	-
+2393	笔记	notes/2393_six_readings_force_linear_translation_price_two.md	多项式时钟只看六个读数，线性编码的代价至少为二	1755,1764,2395,2394	-	13b338fa6cd30e2762063eb8b6a6738b0be564dc92cff6673374b7de58d7258b	-	-
+2394	笔记	notes/2394_entropy_growth_of_global_and_local_translation_laws.md	只看全部平移与逐条平移的加法增长	1764,2393,1755	-	4f988d7a0f961d4d6db0d0ba1e3daefdca22442976ea5214589e90d821578aea	-	-
+2395	笔记	notes/2395_sharp_nine_quarters_with_small_translation_entropy_growth.md	四列平移的差熵增长很小时，任意平移率的精确下限为 $9/4$	1743,2056,2394	-	eec28242630d21503d130153824303a8587985cdbe69a74c3fbf1019f5ec0518	-	-
+2396	笔记	notes/2396_a_ninth_moment_for_nonunique_signed_sum_codes.md	四列平移的九次混合矩与拆法的四分之一次幂	1751,2395,1742,1766	-	168b60da94ee4e3f303a09c7130bc7e997307f0357aad4c28bd17db9b2a5becc	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1876,4 +1880,5 @@ growing_degree_partition_roots_and_triangular_dimensions.py	复算	experiments/h
 three_column_cancellation_and_late_polynomial_pivots.py	复算	experiments/handbook_20261223/three_column_cancellation_and_late_polynomial_pivots.py	2375–2380 三列相消、行残差乘法、逐次选行和体积增长	2375,2376,2377,2378,2379,2380	-	d533a44be2d914ca91e1d868e969eba770b9483fa282212122ae93e231859e12	experiments/handbook_20261223/全量复算.txt#L2028-L2029	f8cd46da4bd4af2b70c28d182047516ab5f9650b726dd5c16b201a7ad9a5cd34
 dual_differences_homogeneous_slopes_and_common_roots.py	复算	experiments/handbook_20261223/dual_differences_homogeneous_slopes_and_common_roots.py	2381–2385 对偶差分体积、齐次参数代入、分离输入与公共根处的命中数	2381,2382,2383,2384,2385	-	37f726e5fc280a9b92de3f5391e41860887c1bb9b9a0601f1f0ffba47e0c07df	experiments/handbook_20261223/全量复算.txt#L2031-L2032	0970cc03585ef5fb4ec96f8a2cec980c696ec98e270710569c5c5a857b740c2a
 directional_jets_curve_recovery_and_plane_models.py	复算	experiments/handbook_20261223/directional_jets_curve_recovery_and_plane_models.py	2386–2392 核对真核计数、加权切向系数、简单根恢复与平面逆式	2386,2387,2388,2389,2390,2391,2392	-	d992c71cfd98334b6fc490e4428b763c8eb82f98ca545eacc53cc019167c0ce7	experiments/handbook_20261223/全量复算.txt#L2034-L2035	cd86dffbd118ed8d074b9da3b4755f05e21f5ff33e2e10d3cb4d4e0d55d5712c
+six_readings_and_the_ninth_translation_moment.py	复算	experiments/handbook_20261223/six_readings_and_the_ninth_translation_moment.py	2393–2396 核对平移秩界、熵增长、九次混合矩和计数反例	2393,2394,2395,2396	-	bc7e0f86af303167d7bd9e87967ad2a32384a9f64194da1effcc8e977b4d62ad	experiments/handbook_20261223/全量复算.txt#L2037-L2041	582b3f08510ab28146cc14bcb0b5acf1d417aae83848a31063bdaebc436435d5
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
