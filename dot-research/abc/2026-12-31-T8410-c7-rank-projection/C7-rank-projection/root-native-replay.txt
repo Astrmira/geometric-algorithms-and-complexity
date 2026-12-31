@@ -1,0 +1,13 @@
+JS check.mjs data.json: byte-exact MATCH.
+Native audit initially rejected optional mask31 due to fresh transition not decrementing u; worker corrected f(q,r+1,u) -> f(q,r+1,u-1). Only fixed source is provided.
+==> n25-mask15.log <==
+n=25 L=128 complete=1 mask=15 split=0 shard=0/1 prefixes=1 accepted=1 visits=195532 prefixVisits=0 shardVisits=195532 deepest=53 solutions=0 scalar=52249 hall=8564 death=1796 triple=109 projection=0 survivor=0
+
+==> n25-mask31.log <==
+n=25 L=128 complete=1 mask=31 split=0 shard=0/1 prefixes=1 accepted=1 visits=195532 prefixVisits=0 shardVisits=195532 deepest=53 solutions=0 scalar=52249 hall=8564 death=1796 triple=109 projection=0 survivor=0
+
+==> n8-mask15.log <==
+n=8 L=28 complete=1 mask=15 split=0 shard=0/1 prefixes=1 accepted=1 visits=43556 prefixVisits=0 shardVisits=43556 deepest=28 solutions=388 scalar=35 hall=4156 death=13158 triple=275 projection=316 survivor=0
+
+==> n8-mask31.log <==
+n=8 L=28 complete=1 mask=31 split=0 shard=0/1 prefixes=1 accepted=1 visits=43556 prefixVisits=0 shardVisits=43556 deepest=28 solutions=388 scalar=35 hall=4156 death=13158 triple=275 projection=316 survivor=0

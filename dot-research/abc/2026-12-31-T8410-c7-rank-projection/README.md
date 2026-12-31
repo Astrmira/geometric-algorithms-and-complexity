@@ -1,0 +1,3 @@
+# T8410 — exact introduction-rank projection cuts
+
+Analytic all-interval and rank-suffix cuts for DS3 words, with independent 171,579 assertion replay. Optional compiled projection/survivor prune fixed after root observed assertion; both n8 and n25 masks 15/31 now exactly reproduce target terminal counts. These are safe necessary cuts; empirical pilots do not establish full 31/163 exclusion, and no full search was launched.
