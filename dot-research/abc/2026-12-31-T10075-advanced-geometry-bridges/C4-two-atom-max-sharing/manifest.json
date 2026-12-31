@@ -1,0 +1,27 @@
+{
+  "title": "Exact maximum leading coefficient for two transverse ellipse atoms with true full-stock selectors",
+  "scope": "Fixed C∞ strictly positively curved oval with two genuine distinct single-short-arc ellipse atoms. Deterministic max-window sharing for all guarded pairs, exact full all-pairs coefficient max(c1,c2), all fixed moments. Not arbitrary atom families.",
+  "files": {
+    "proof.md": {
+      "sha256": "77f713e5458d8db3f1a905ea7e554eefdb2fed5687d2807c1caf28e9e21c856a",
+      "bytes": 22150
+    },
+    "check.py": {
+      "sha256": "a832d359abd5ff675a4346a8ddd43d2734ff9befed40fdb2e79c66b75c1c9e65",
+      "bytes": 2913
+    },
+    "result.txt": {
+      "sha256": "a9d70be0cfd04ad06f5a76fc94aaa0113abcc1374f1131ca45930be46d406b39",
+      "bytes": 26
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 9 108 324 648 16848",
+  "controls": "9 strict physical convex stocks,108 guarded-pair inventories,324 exact shared SPD pencils,648 full-stock pair tests,16848 actual outsider comparisons",
+  "dependencies": [
+    "c4_line_conic_renewal_single_atom_constant_final",
+    "c4_conic_atom_leading_decomposition_final",
+    "c4_multi_atom_strict_nonadditivity_final",
+    "c4_positive_curvature_oval_power_final"
+  ]
+}

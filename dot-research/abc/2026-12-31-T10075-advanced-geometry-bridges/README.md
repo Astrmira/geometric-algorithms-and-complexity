@@ -1,0 +1,4 @@
+# Further structural bridges, proofs and exact controls
+C1 exact analytic Veronese true-ball feature equivalence to deterministic finite Danzer piercing (iid lower only), with conditional consequences for the separate unproved flat-jet conjecture. C4 fixed oval realizing maximal sharing of two short-arc ellipse atoms, leading coefficient max(c1,c2). A1 true high-λ minimum graph edge plateaus in n=d+2 and full orthoplex-fit affine-nullity regime (r≥2), distinct from complete-mandatory cutoff. Root audited mathematical proofs and all native controls including the separate exact border cases.
+
+C6: exact fixed-projection three-cell noncoherence within full61 stock, and explicit arbitrarily long inclusion-minimal proper tetrahedron stars without any upper/lower facet lift; does not exclude other placements or general HJ proper embedding.

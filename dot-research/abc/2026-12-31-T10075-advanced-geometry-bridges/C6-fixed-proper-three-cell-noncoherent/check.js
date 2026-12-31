@@ -1,0 +1,15 @@
+const fs=require("fs"),path=require("path"),base=process.argv[2]||__dirname,B=JSON.parse(fs.readFileSync(path.join(base,"bank.json"),"utf8")),D=BigInt(B.D),P=new Map(B.P.map(({w,p})=>[w,[...p.slice(0,3).map(x=>BigInt(x)*(D/BigInt(p[3]))),D]])),L=new Map(B.L.map(({i,e})=>[i,e])),U=[...P.keys()];
+let checks=0;const ck=(x,m)=>{checks++;if(!x)throw Error(m+" "+checks)},abs=x=>x<0n?-x:x,gcd=(a,b)=>b?gcd(b,a%b):abs(a),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0n),sub=(a,b)=>a.map((x,i)=>x-b[i]);
+function det(M){let a=M.map(r=>r.slice()),s=1n,prev=1n;for(let i=0;i<3;i++){let j=a.findIndex((r,k)=>k>=i&&r[i]!==0n);if(j<0)return 0n;if(j!==i){[a[i],a[j]]=[a[j],a[i]];s=-s}let p=a[i][i];for(let j=i+1;j<4;j++)for(let k=i+1;k<4;k++){let z=a[j][k]*p-a[j][i]*a[i][k];ck(z%prev===0n,"Bareiss exact");a[j][k]=z/prev}for(let j=i+1;j<4;j++)a[j][i]=0n;prev=p}return s*a[3][3]}
+ck(U.length===10&&[...L.keys()].length===3,"ten labels / three cells");for(let {w,p} of B.P)ck(BigInt(p[3])>0n&&D%BigInt(p[3])===0n,"homogeneous coordinate");
+for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++)ck(sub(P.get(U[i]),P.get(U[j])).some(x=>x!==0n),"distinct");
+let pairPositive=0,pairLiftControls=0;
+for(let T of L.values())ck(det(T.map(w=>P.get(w)))!==0n,"full tetra");
+for(let {i,j,n} of B.cert){let A=L.get(i),C=L.get(j),S=A.filter(w=>C.includes(w)),N=n.map(BigInt);ck(S.length===1&&S[0]===42,"shared central point");let h0=w=>dot(N,sub(P.get(w),P.get(42)).slice(0,3));for(let w of A)if(w!==42)ck(h0(w)>0n,"A positive");for(let w of C)if(w!==42)ck(h0(w)<0n,"B negative");pairPositive++;
+let H=w=>{let x=h0(w);return (x>0n?x:0n)+(A.includes(w)||C.includes(w)?0n:1n)};for(let w of U){ck(A.includes(w)?H(w)===h0(w):H(w)>h0(w),"A lower");ck(C.includes(w)?H(w)===0n:H(w)>0n,"B lower");pairLiftControls+=2}}
+ck(pairPositive===3,"all proper");
+let {T,c,d}=B.interior,C=c.map(BigInt),den=BigInt(d);ck(T.every(w=>U.includes(w)&&w!==42)&&new Set(T).size===4,"interior simplex labels");ck(det(T.map(w=>P.get(w)))!==0n,"interior simplex full");ck(C.every(x=>x>0n)&&C.reduce((s,x)=>s+x,0n)===den,"positive normalized weights");for(let j=0;j<4;j++)ck(T.reduce((s,w,k)=>s+C[k]*P.get(w)[j],0n)===den*P.get(42)[j],"interior barycenter");
+let Z=U.map(()=>0n),nrows=0,details=[];
+for(let [[i,w],coeff] of B.coeff){let T=L.get(i),M=T.map(v=>P.get(v)),d=det(M),s=d>0n?1n:-1n,r=U.map(()=>0n);ck(!T.includes(w)&&U.includes(w),"nonfacet row");r[U.indexOf(w)]=abs(d);for(let j=0;j<4;j++){let N=M.slice();N[j]=P.get(w);r[U.indexOf(T[j])]=-s*det(N)}let g=r.reduce(gcd,0n);r=r.map(x=>x/g);for(let j=0;j<4;j++)ck(U.reduce((a,w,k)=>a+r[k]*P.get(w)[j],0n)===0n,"affine dependence row");let q=BigInt(coeff);ck(q>0n,"strict positive Farkas coefficient");for(let j=0;j<U.length;j++)Z[j]+=q*r[j];nrows++;details.push({i,w,nonzero:r.filter(x=>x!==0n).length})}
+ck(nrows===7&&Z.every(x=>x===0n),"exact positive sum of seven support inequalities is zero");
+console.log(JSON.stringify({points:10,cells:3,properPairs:pairPositive,pairLiftControls,interiorApex:42,positiveFarkasRows:nrows,maxCoefficientDigits:Math.max(...B.coeff.map(x=>x[1].length)),checks,details},null,2));
