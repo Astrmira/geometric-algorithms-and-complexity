@@ -1,0 +1,66 @@
+{
+  "complete": true,
+  "small": {
+    "stocks": 18,
+    "segments": 12,
+    "triangles": 6,
+    "guardSetsBruteForced": 6092,
+    "rankTargets": 72,
+    "segmentOptimizerWinsOverMinimax": 6,
+    "largestWin": 1,
+    "actualQueryChecks": 3656,
+    "prunedChecks": 3656,
+    "badWitnessesRejected": 3672,
+    "tiedDistanceBlocks": 52
+  },
+  "lowDimensionalMesh": {
+    "sites": 144,
+    "dimensions": 7,
+    "triangles": 50,
+    "vertexOccurrences": 150,
+    "queries": 2450,
+    "actualFullTop8Prefixes": 2450,
+    "siteReads": 97951,
+    "fullScanSiteReads": 352800,
+    "maxReads": 55,
+    "minReads": 21,
+    "totalStoredIDEntries": 1999,
+    "prunedStoredIDEntries": 1368,
+    "prunedReads": 67032,
+    "prunedMax": 30,
+    "offlineDominancePairs": 70126,
+    "guardBudgetHistogram": {
+      "20": 2,
+      "21": 4,
+      "22": 14,
+      "29": 12,
+      "31": 2,
+      "34": 8,
+      "37": 8
+    }
+  },
+  "negative": {
+    "noUniversalWinnerButNeverTop1": 2,
+    "naiveEndpointTop2": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "trueMiddleTop2": [
+      4,
+      5
+    ],
+    "allEqualRadii_8Sites_minLists": 8
+  },
+  "sharpDilation": {
+    "endpointGuardRadius": 4,
+    "tubeRadius": 3,
+    "discardAtLessThan": 10,
+    "atEqualityActualTop1": 0
+  }
+}
