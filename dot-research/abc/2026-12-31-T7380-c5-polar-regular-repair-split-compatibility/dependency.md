@@ -1,0 +1,1 @@
+Restore or regenerate the earlier [T7330 general codimension-two repair-link packet](../2026-12-31-T7330-c5-general-dimensional-codim2-repair-link-chords/), then copy its replay.json here as codim-replay.json. Exact dependency SHA is pinned in manifest.json and checked by verify.py. python restore.py restores this packet's generated replay from its XZ/base64 slices.
