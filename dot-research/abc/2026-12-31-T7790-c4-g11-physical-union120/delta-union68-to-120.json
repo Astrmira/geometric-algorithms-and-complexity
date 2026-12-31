@@ -1,0 +1,68 @@
+{
+  "previous": "manifest-full-union68.json",
+  "next": "manifest-full-union120.json",
+  "required_new_checker": "replay-v2.py",
+  "existing_packets_and_parent_contexts_unchanged": true,
+  "new_packets": [
+    {
+      "id": "hybrid-69-88",
+      "records": 54,
+      "raw_bytes": 150701,
+      "raw_sha256": "47949e4cd8857c61c12753bc06548b9efd9e7ffdbbbdc87da5c2730a60f15a8e",
+      "xz_bytes": 50500,
+      "xz_sha256": "ab55ea41f6e3f4e724ca9a4759f07274fd80a6561cddfe815342982872fcda20",
+      "parts": [
+        "c2-hybrid-69-88-00.b64",
+        "c2-hybrid-69-88-01.b64"
+      ],
+      "class": 2
+    },
+    {
+      "id": "hybrid-89-120",
+      "records": 90,
+      "raw_bytes": 251766,
+      "raw_sha256": "ae2f657d7918e0193c84db1f225d2edbaa4da07b9f2c5981fa23188673a08f3e",
+      "xz_bytes": 83936,
+      "xz_sha256": "babdb3c6bb07fefbd307a0353eed683a207c0e77570507707bc95f6087294a18",
+      "parts": [
+        "c2-hybrid-89-120-00.b64",
+        "c2-hybrid-89-120-01.b64",
+        "c2-hybrid-89-120-02.b64"
+      ],
+      "class": 2
+    },
+    {
+      "id": "hybrid-69-88",
+      "records": 24,
+      "raw_bytes": 47772,
+      "raw_sha256": "dc6f72a22dc19b11724e3fc2d243d4e37d6ed5b03262695bc0bb59f80a5d345e",
+      "xz_bytes": 15356,
+      "xz_sha256": "99c4cadbfe093308b852cba3bc1514b7de80cbc306bb90f7cc6939f611dddefa",
+      "parts": [
+        "c3-hybrid-69-88-00.b64"
+      ],
+      "class": 3
+    },
+    {
+      "id": "hybrid-89-120",
+      "records": 59,
+      "raw_bytes": 141683,
+      "raw_sha256": "143848a6e53fa52775ba4f9b4d2c8bce0e0459548c7dd1fcac92cc82aef9abcf",
+      "xz_bytes": 44840,
+      "xz_sha256": "dd7fb6993bec39dfc49cb17fd710d639788405c261e284ddc5b31602ae85f50b",
+      "parts": [
+        "c3-hybrid-89-120-00.b64",
+        "c3-hybrid-89-120-01.b64"
+      ],
+      "class": 3
+    }
+  ],
+  "expected_c2_c3_unknown": [
+    1447,
+    2070
+  ],
+  "optional_for_explanation": [
+    "proof-frame.md"
+  ],
+  "command": "python3 -B replay-v2.py manifest-full-union120.json"
+}
