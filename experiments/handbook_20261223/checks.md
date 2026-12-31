@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 307 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 308 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 307 组
+## 第 281 至 308 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -355,3 +355,4 @@
 | 305 | [stationary_windows_cycle_weights_and_three_step_buffers.py](stationary_windows_cycle_weights_and_three_step_buffers.py) | 2204–2205　平稳分段、闭路总权和固定两端的概率密度 | [记录](全量复算.txt#L1875-L1878) |
 | 306 | [local_pivots_incidence_normals_and_mixed_jets.py](local_pivots_incidence_normals_and_mixed_jets.py) | 2206–2209　局部选基、三步反解及不交换算子的混合项 | [记录](全量复算.txt#L1880-L1883) |
 | 307 | [conditional_bit_changes_matching_weights_and_prefix_growth.py](conditional_bit_changes_matching_weights_and_prefix_growth.py) | 2210–2214　逐位信息分解、条件短名单、带权匹配与三列重排 | [记录](全量复算.txt#L1885-L1886) |
+| 308 | [sparse_marker_copies_overlap_and_three_slot_prefixes.py](sparse_marker_copies_overlap_and_three_slot_prefixes.py) | 2215–2219　单尾部恢复、独立重抽、射影平面与三列异步计数 | [记录](全量复算.txt#L1888-L1893) |
