@@ -1,0 +1,22 @@
+'use strict';const assert=require('assert/strict'),H=require('crypto').createHash('sha256');
+function alt(a,b,c,d){if(new Set([a,b,c,d]).size<4)return false;if(a>b)[a,b]=[b,a];return (a<c&&c<b)!==(a<d&&d<b);}
+function cycles(R){let seen=new Set,F=[];for(let a=0;a<R.length;a++)for(let b of R[a])if(!seen.has(a+','+b)){let u=a,v=b,L=[];do{let key=u+','+v;assert(!seen.has(key));seen.add(key);L.push(u);let j=R[v].indexOf(u);assert(j>=0);[u,v]=[v,R[v][(j+R[v].length-1)%R[v].length]];}while(u!==a||v!==b);F.push(L);}assert.equal(R.length-R.reduce((s,x)=>s+x.length,0)/2+F.length,2);return F;}
+function outer(F,n){return F.length===2*n&&F.every((a,j)=>a<2*n&&F[(j+1)%F.length]===(a<n?n+(a+n-1)%n:a-n));}
+function addOp(R,op,n){let Fs=cycles(R),out=[];for(let F of Fs){if(outer(F,n))continue;for(let i=0;i<F.length;i++)if(F[i]===op.a){let js=op.b===null?[-1]:F.flatMap((v,j)=>v===op.b?[j]:[]);for(let j of js){let Q=R.map(r=>r.slice()),path=[op.a,...op.mid,...(op.b===null?[]:[op.b])];while(Q.length<=Math.max(...path))Q.push([]);let insert=(k,v)=>{let root=F[k],u=F[(k+F.length-1)%F.length],z=Q[root].indexOf(u);assert(z>=0);if(Q[root].includes(v))return false;Q[root].splice(z,0,v);return true;};if(!insert(i,path[1]))continue;if(j>=0&&!insert(j,path.at(-2)))continue;for(let l=1;l<path.length-(j>=0?1:0);l++){let v=path[l];assert(!Q[v].length);Q[v]=[path[l-1],...(l+1<path.length?[path[l+1]]:[])];}let F2=cycles(Q);assert(F2.some(f=>outer(f,n)));out.push(Q);}}}return out;}
+
+
+
+function rim(d){let R=Array.from({length:2*d},()=>[]);for(let i=0;i<d;i++){R[i]=[d+i,d+(i+d-1)%d];R[d+i]=[(i+1)%d,i];}return R;}
+function solveOps(d,ops,snap){let states=0;function dfs(Q,i){states++;let h=snap.find(x=>x.i===i);if(h&&!cycles(Q).some(f=>!outer(f,d)&&h.X.every(z=>f.includes(z))))return null;if(i===ops.length)return Q;for(let X of addOp(Q,ops[i],d)){let v=dfs(X,i+1);if(v)return v;}return null;}let Q=dfs(rim(d),0);assert(Q,'no op rotation '+JSON.stringify({d,ops,snap}));return Q;}
+
+const N=6,K=3,P=[];for(let a=0;a<2*K;a++)for(let b=a+1;b<2*K;b++)if((a>>1)!==(b>>1))P.push([a,b]);let literal=Array.from({length:2*K},(_,h)=>{let m=0;for(let z=0;z<1<<K;z++)if((z>>(h>>1)&1)===(h&1?0:1))m|=1<<z;return m;});
+function rot(C,W){let E=[];for(let i=0;i<K;i++)E.push([N+2*i,N+2*i+1]);for(let [a,b] of C)E.push([N+a,N+b]);for(let i=0;i<N;i++)for(let a of W[i])E.push([i,N+a]);let seen=new Set(Array.from({length:N},(_,i)=>i)),A=new Map(Array.from({length:N},(_,i)=>[i,i])),ops=[],used=new Set;
+while(seen.size<N+2*K){let j=E.findIndex(([a,b])=>seen.has(a)!==seen.has(b));if(j<0)return null;let [a,b]=E[j];if(!seen.has(a))[a,b]=[b,a];A.set(b,N+5+seen.size-N+1); // placeholder remap below
+let z=N+N+(seen.size-N);A.set(b,z);ops.push({a:A.get(a),b:null,mid:[z]});seen.add(b);used.add(j);}
+for(let j=0;j<E.length;j++)if(!used.has(j)){let [a,b]=E[j];ops.push({a:A.get(a),b:A.get(b),mid:[]});}
+let nodes=0;function dfs(Q,i){if(++nodes>200000)return null;if(i===ops.length)return Q;for(let X of addOp(Q,ops[i],N)){let z=dfs(X,i+1);if(z)return z;}return null;}let Q=dfs(rim(N),0);return Q?{Q,A:[...A],nodes}:null;}
+let banks=new Map;for(let B=0;B<1<<P.length;B++){let R=255;for(let j=0;j<P.length;j++)if(B>>j&1)R&=literal[P[j][0]]|literal[P[j][1]];if(!R||(R&literal[0])===0||(R&literal[1])===0)continue;let minimal=true;for(let j=0;j<P.length;j++)if(B>>j&1){let T=255;for(let k=0;k<P.length;k++)if(k!==j&&(B>>k&1))T&=literal[P[k][0]]|literal[P[k][1]];if(T===R){minimal=false;break;}}if(!minimal)continue;if(!banks.has(R))banks.set(R,[]);banks.get(R).push(P.filter((_,j)=>B>>j&1));}
+let stats={banks:banks.size,candidates:0,rotations:0};for(let [R,clauses] of banks){let V=[];for(let m=0;m<3**K;m++){let A=[],T=R;for(let j=0;j<K;j++){let x=Math.floor(m/3**j)%3;if(x){let h=2*j+x-1;A.push(h);T&=literal[h];}}if(!T||!A.length)continue;if(A.some(h=>A.filter(x=>x!==h).reduce((r,x)=>r&literal[x],R)===T))continue;V.push({A,T});}
+let P0=V.filter(v=>(v.T&~literal[0])===0),Q0=V.filter(v=>(v.T&~literal[1])===0),D=V.filter(v=>(v.T&literal[0])&&(v.T&literal[1])),CC=V.filter(v=>v.T&literal[1]);
+for(let a of P0)for(let e of P0)if(!(a.T&e.T))for(let d of D)if((d.T&a.T)&&!(d.T&e.T))for(let b of Q0)if(!(b.T&d.T))for(let c of CC){let ct=c.T&literal[1];if(!(ct&b.T)||(ct&d.T))continue;stats.candidates++;for(let C of clauses){stats.rotations++;let W=[a.A,e.A,d.A,b.A,c.A,[1]],Z=rot(C,W);if(Z){console.log(JSON.stringify({stats,R,C,W,Z,trace:[a.T,e.T,d.T,b.T,ct]}));process.exit(0);}}}}
+console.log(JSON.stringify({stats,none:true}));
