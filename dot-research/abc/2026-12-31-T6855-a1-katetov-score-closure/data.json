@@ -1,0 +1,125 @@
+{
+  "stats": {
+    "asserts": 1317595,
+    "metricBanks": 5,
+    "stockTriangleChecks": 209,
+    "allCompletions": 909,
+    "intervalFamilies": 47474,
+    "feasibleFamilies": 34653,
+    "infeasibleFamilies": 12821,
+    "coordinateExtrema": 108017,
+    "extremizerChecks": 108017,
+    "readUpdateChecks": 128293,
+    "certificateSubsets": 354808,
+    "certificateCompletionTrials": 1470558,
+    "coverRequirementChecks": 354808,
+    "greedyAdversaryReads": 126,
+    "oneReadCertChecks": 126,
+    "doublingBallChecks": 10794
+  },
+  "banks": [
+    {
+      "name": "unit-line-3",
+      "n": 3,
+      "M": 5,
+      "all": true,
+      "completions": 38,
+      "families": 9261,
+      "feasible": 6446,
+      "infeasible": 2815,
+      "extremizerChecks": 19338,
+      "readUpdateChecks": 25254,
+      "certificates": 67344
+    },
+    {
+      "name": "spread-line-3",
+      "n": 3,
+      "M": 6,
+      "all": true,
+      "completions": 78,
+      "families": 21952,
+      "feasible": 16635,
+      "infeasible": 5317,
+      "extremizerChecks": 49905,
+      "readUpdateChecks": 64053,
+      "certificates": 170808
+    },
+    {
+      "name": "equilateral-3",
+      "n": 3,
+      "M": 5,
+      "all": true,
+      "completions": 68,
+      "families": 9261,
+      "feasible": 7514,
+      "infeasible": 1747,
+      "extremizerChecks": 22542,
+      "readUpdateChecks": 29466,
+      "certificates": 78576
+    },
+    {
+      "name": "weighted-tree-4",
+      "n": 4,
+      "M": 8,
+      "all": false,
+      "completions": 648,
+      "families": 3500,
+      "feasible": 2214,
+      "infeasible": 1286,
+      "extremizerChecks": 8856,
+      "readUpdateChecks": 5072,
+      "certificates": 20288
+    },
+    {
+      "name": "cycle-4",
+      "n": 4,
+      "M": 5,
+      "all": false,
+      "completions": 77,
+      "families": 3500,
+      "feasible": 1844,
+      "infeasible": 1656,
+      "extremizerChecks": 7376,
+      "readUpdateChecks": 4448,
+      "certificates": 17792
+    }
+  ],
+  "adversaries": [
+    {
+      "n": 2,
+      "greedyReads": 2,
+      "optimalCertificateReads": 1,
+      "diameter": "1"
+    },
+    {
+      "n": 4,
+      "greedyReads": 4,
+      "optimalCertificateReads": 1,
+      "diameter": "4"
+    },
+    {
+      "n": 8,
+      "greedyReads": 8,
+      "optimalCertificateReads": 1,
+      "diameter": "64"
+    },
+    {
+      "n": 16,
+      "greedyReads": 16,
+      "optimalCertificateReads": 1,
+      "diameter": "16384"
+    },
+    {
+      "n": 32,
+      "greedyReads": 32,
+      "optimalCertificateReads": 1,
+      "diameter": "1073741824"
+    },
+    {
+      "n": 64,
+      "greedyReads": 64,
+      "optimalCertificateReads": 1,
+      "diameter": "4611686018427387904"
+    }
+  ]
+}
