@@ -1,0 +1,3 @@
+# C2: true competitor-exclusive barycenters give a precision-free curvature margin
+
+Actual open balls, common signed-axis far center direction but arbitrary local cube scales, exact projected barycentric matches with variance ≥ρ²ℓ² and real exclusive competitor misses. The fixed rank-anchor curvature gives affine witness traces and M≤C_{ε,ρ}λN^{1+ε}(1+K)². No curvature-span assumption. The proof uses exact projection, not general near-collinear strips or the unrestricted C2 endpoint. Native Node replay matches frozen results including genuine spheres with curvature ratio 2^990, zero-gap hits, and an actual near-line negative control.
