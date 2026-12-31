@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	9e7c4d93cb5683906a2a4fa2c9726eca6c478916d6947e7ebc260c8723fcdd29	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	d7c48d3529120db0d82c1735f6efed93b3eaf71ca46b8a85517fc15c6a948808	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1247,6 +1247,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	9e
 2222	笔记	notes/2222_a_quarter_bound_from_two_directed_triangle_tests.md	一条中间边上同时限制起点和终点，两个三角形检验给四分之一	2176	-	5397abfe9dfd99a16510a60eac13f5c0c5ccd60a7f4858c6387a728c11c4236b	-	-
 2223	笔记	notes/2223_stability_of_the_quarter_bound_for_two_conditional_tests.md	接近四分之一时，两侧每个中心都必须近似平分邻居	2222	-	14df0e78fae2e0aead9bcbf31ba2fe9a9a90d59f4f14c196ff1d82820c53892f	-	-
 2224	笔记	notes/2224_a_quarter_success_bound_for_eight_private_reals_per_end.md	三步路两端各存八项时，预测至多成功四分之一	2109,2176,2220,2221,2222,2223,1901	-	222039e5b29ce78965229131f59dff8e6d91de16e86ba4f3b795d9d864171c94	-	-
+2225	笔记	notes/2225_local_tables_in_cells_at_the_scale_of_the_star_spacing.md	在行内最小间距的尺度，每格也要近三分之二次幂张表才能同时读两个坐标	1728,1948,2194,1901,1949	-	52d9d2a9607a4726967d3fa0536fb8528faab1e336a74c0a235524403f95d252	-	-
+2226	笔记	notes/2226_mixed_logarithmic_derivatives_for_approximate_incidence_records.md	容许极小误差的两种三元关系，共享一个输入时比较对数导数	1902,2196	-	fd51221e6e8dce0441dec8da5081185657d7a2d4820d09a36907bc72a5d85637	-	-
+2227	笔记	notes/2227_a_three_term_formula_for_four_transverse_arcs.md	直线穿过四条弧，三点检验恰好读出三个二阶量之和	2226	-	6e543236fc56adaf090876e9feb08d01ac21cb4c973f548b98dc8ced4d6a67a0	-	-
+2228	笔记	notes/2228_flattening_three_arcs_in_a_dense_family_of_near_collinear_quadruples.md	四组分开的参数各在一条弧上，大量近共线记录迫使其中三组可以同时拉直	2226,2227	-	b0ad10fc7d11e497cb9534fffede1b33702843771d401d8896cc1745c0f592f6	-	-
+2229	笔记	notes/2229_short_integer_sums_from_frequent_differences_with_error.md	从许多近似三项和选取少量实数，系数只要整数	1341,2228	-	3f6c41364feb2f0888128b5a164b7d7f52f5baf66b7dc68ab4aff2ef31c37930	-	-
+2230	笔记	notes/2230_a_power_saving_for_independent_algebraic_curves_in_the_smallest_cells.md	逐个最小格另选任意实代数曲线，早图仍有幂次损失	1728,2225,2226,2227,2228,2229,1902	-	ad0fd8b92d25f57c08ca762e189a5bdc65ac5b6e652775693010a45208ad7e64	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1680,4 +1686,5 @@ local_pivots_incidence_normals_and_mixed_jets.py	复算	experiments/handbook_202
 conditional_bit_changes_matching_weights_and_prefix_growth.py	复算	experiments/handbook_20261223/conditional_bit_changes_matching_weights_and_prefix_growth.py	2210–2214 逐位信息分解、条件短名单、带权匹配与三列重排	2210,2211,2212,2213,2214	-	0d7f4909bc1807dd14a7403bd4db590c0fb63be4cad9c95b428811911af1614e	experiments/handbook_20261223/全量复算.txt#L1885-L1886	1a25ddc871c39b8965d4fdfd4ff4b588fbcdb69f8b306870c6104428f9e06c08
 sparse_marker_copies_overlap_and_three_slot_prefixes.py	复算	experiments/handbook_20261223/sparse_marker_copies_overlap_and_three_slot_prefixes.py	2215–2219 单尾部恢复、独立重抽、射影平面与三列异步计数	2215,2216,2217,2218,2219	-	3545ca59f6731c78d2dcc8be92f033e6c58846e412fa25783aea52645eff249c	experiments/handbook_20261223/全量复算.txt#L1888-L1893	bfbddbc85ab4e5194dc7dd978e9f688605adaf56b425b8323d9d7726f8d4ef82
 terminal_forks_two_triangles_and_weighted_quarter_bound.py	复算	experiments/handbook_20261223/terminal_forks_two_triangles_and_weighted_quarter_bound.py	2220–2224 分叉投影、两向三角形禁形、倒数权及四分之一等号	2220,2221,2222,2223,2224	-	6f251ca197e8bb4ce013969d8f2891a276aff0d2ad82448a5cc8a4071b7f9938	experiments/handbook_20261223/全量复算.txt#L1895-L1897	40a9dc1202b691fc5a00ff33c1c1432e06a91a717e3642c0f52319cf99f2bde6
+four_transverse_arcs_flattening_and_popular_differences.py	复算	experiments/handbook_20261223/four_transverse_arcs_flattening_and_popular_differences.py	2225–2230 微格分组、四弧三阶混合导数、共同拉直与频繁差路径	2225,2226,2227,2228,2229,2230	-	58ba9437c7f92cc34184986a24f0e3a1601c41d44cff9b806ae792af0047c80a	experiments/handbook_20261223/全量复算.txt#L1899-L1900	cd9c6079c405d72c568ca46042e00a33034105e183533741451f921201d048e1
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

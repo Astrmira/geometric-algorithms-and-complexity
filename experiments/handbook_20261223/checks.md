@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 309 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 310 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 309 组
+## 第 281 至 310 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -357,3 +357,4 @@
 | 307 | [conditional_bit_changes_matching_weights_and_prefix_growth.py](conditional_bit_changes_matching_weights_and_prefix_growth.py) | 2210–2214　逐位信息分解、条件短名单、带权匹配与三列重排 | [记录](全量复算.txt#L1885-L1886) |
 | 308 | [sparse_marker_copies_overlap_and_three_slot_prefixes.py](sparse_marker_copies_overlap_and_three_slot_prefixes.py) | 2215–2219　单尾部恢复、独立重抽、射影平面与三列异步计数 | [记录](全量复算.txt#L1888-L1893) |
 | 309 | [terminal_forks_two_triangles_and_weighted_quarter_bound.py](terminal_forks_two_triangles_and_weighted_quarter_bound.py) | 2220–2224　分叉投影、两向三角形禁形、倒数权及四分之一等号 | [记录](全量复算.txt#L1895-L1897) |
+| 310 | [four_transverse_arcs_flattening_and_popular_differences.py](four_transverse_arcs_flattening_and_popular_differences.py) | 2225–2230　微格分组、四弧三阶混合导数、共同拉直与频繁差路径 | [记录](全量复算.txt#L1899-L1900) |
