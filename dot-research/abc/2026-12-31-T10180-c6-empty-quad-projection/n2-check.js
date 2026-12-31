@@ -1,0 +1,11 @@
+const fs=require("fs"),path=require("path"),base=process.argv[2]||__dirname,B=JSON.parse(fs.readFileSync(path.join(base,"n2-bank.json"),"utf8")),P=B.P.map(v=>v.map(BigInt)),L=B.L;
+let checks=0;const ck=(x,m)=>{checks++;if(!x)throw Error(m+" "+checks)},abs=x=>x<0n?-x:x,gcd=(a,b)=>b?gcd(b,a%b):abs(a),norm=v=>{let g=v.reduce(gcd,0n)||1n;return v.map(x=>x/g)},scale=(a,t)=>a.map(x=>x*t),sub=(a,b)=>a.map((x,i)=>x-b[i]),add=(a,b)=>a.map((x,i)=>x+b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0n),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],turn=(a,b,c)=>cross(sub(P[b],P[a]),sub(P[c],P[a]))[2];
+function sep(G){let n=[0n,0n,0n];for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){let w=norm(cross(G[i],G[j]));if(w.every(x=>x===0n))continue;for(let e of [1n,-1n]){let z=scale(w,e);if(G.every(g=>dot(z,g)>=0n))n=add(n,z)}}return G.every(g=>dot(n,g)>0n)?n:null}
+ck(P.length===16&&new Set(P.map(p=>p.join(","))).size===16&&L.length===9,"bank labels");for(let e of L)ck(dot(cross(sub(P[e[1]],P[e[0]]),sub(P[e[2]],P[e[0]])),sub(P[e[3]],P[e[0]]))!==0n,"full tetra");
+let pairChecks=0,rayChecks=0,quads=[];
+for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){let a=L[i],b=L[j],s=a.filter(x=>b.includes(x));let G=s.length?[...a.filter(x=>!s.includes(x)).map(x=>norm(sub(P[x],P[s[0]]))),...b.filter(x=>!s.includes(x)).map(x=>norm(sub(P[s[0]],P[x])))]:a.flatMap(x=>b.map(y=>norm(sub(P[x],P[y]))));ck(!!sep(G),"actual proper");pairChecks++}
+for(let j=0;j<9;j++){let e=L[j],H=e.slice().sort((a,b)=>P[a][0]<P[b][0]?-1:P[a][0]>P[b][0]?1:P[a][1]<P[b][1]?-1:1);
+function hull(Q){let r=[];for(let w of Q){while(r.length>=2&&turn(r.at(-2),r.at(-1),w)<=0n)r.pop();r.push(w)}return r}
+let q=[...hull(H).slice(0,-1),...hull(H.slice().reverse()).slice(0,-1)];ck(q.length===4&&new Set(q).size===4,"strict convex projected quad");for(let w=0;w<16;w++){if(!e.includes(w))ck(q.some((v,i)=>turn(v,q[(i+1)%4],w)<0n),"off-label outside projection");for(let s of [-1n,1n]){let G=[[0n,0n,s],...e.filter(v=>v!==w).map(v=>norm(sub(P[w],P[v])))];ck(!!sep(G),"bi-visible ray");rayChecks++}}
+quads.push(q)}
+console.log(JSON.stringify({points:16,lines:9,properPairs:pairChecks,bidirectionalRayChecks:rayChecks,quads,checks},null,2));
