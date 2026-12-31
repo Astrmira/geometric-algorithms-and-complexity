@@ -1,0 +1,49 @@
+{
+  "scope": "exact real toroidal spine tube centers, fixed unit-radius physical sphere powers and strict limiting rectangle signs",
+  "counter": {
+    "assertions": 7971,
+    "torusBanks": 3,
+    "trueUnitBallCenters": 96,
+    "tubeFocalSphereChecks": 96,
+    "curvatureFactorChecks": 96,
+    "actualQueries": 96,
+    "actualRectangleLabels": 56,
+    "exactLimitingSigns": 2432,
+    "physicalSphereSigns": 2432,
+    "limitMarginChecks": 2432,
+    "commonInteriorChecks": 96,
+    "distinctStocks": 3
+  },
+  "results": [
+    {
+      "spineRadius": "3/1",
+      "orientation": 1,
+      "depth": 2,
+      "trueLabels": 12,
+      "trueQueries": 16,
+      "positiveTraceSigns": 48,
+      "certifiedRelativeErrorBelow2ToMinus": 954,
+      "qDenominatorBits": 547
+    },
+    {
+      "spineRadius": "3/1",
+      "orientation": 1,
+      "depth": 3,
+      "trueLabels": 32,
+      "trueQueries": 64,
+      "positiveTraceSigns": 256,
+      "certifiedRelativeErrorBelow2ToMinus": 1432,
+      "qDenominatorBits": 839
+    },
+    {
+      "spineRadius": "1/2",
+      "orientation": -1,
+      "depth": 2,
+      "trueLabels": 12,
+      "trueQueries": 16,
+      "positiveTraceSigns": 48,
+      "certifiedRelativeErrorBelow2ToMinus": 1002,
+      "qDenominatorBits": 577
+    }
+  ]
+}
