@@ -1,0 +1,3 @@
+# C5: common-origin radial three-trace omission
+
+Sharp ordinary ball safe-five thresholds through four distinct rays: no apex 7/9/10/12, apex 7/8/10/11. Upper thresholds 13/15 for five/six rays; N≥max(12,2r+3) sufficient without apex in arbitrary dimension. Exact scalar R interval and positive simplex directions provide actual lower witnesses; separate abstract seven-ray failures do not transfer to physical balls. Root independently ran all five standard-library scripts and verified SHA-256 for every file pinned in manifest, including supplementary full 16-point abstract scan and actual sphere-distance/circuit controls. All generated results included. Free H(16,3) remains open.
