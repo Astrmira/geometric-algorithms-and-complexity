@@ -1,0 +1,1 @@
+Proof dependencies are archived in the sibling dated packets T8985-c4-monotone-mean-typical and T8990-c4-finite-pattern-probability. The original conjecture in T8850 concerns broader outsider-dependent shape models; this theorem has fixed witness minimum widths and axis-box sandwich hypotheses. The typical exponent is not established for intermediate 1≤α<k.
