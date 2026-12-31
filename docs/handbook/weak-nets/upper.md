@@ -78,6 +78,8 @@
 
 **短横坐标的两位置必要条件。** 若达到 $5/4$，[2256](../../../notes/2256_many_matchings_at_separated_reading_scales.md#s1) 从每个晚层抽出一个大匹配，每对位置各读一个整系数线性形式，读数之差位于该层独有的区间。[2257](../../../notes/2257_large_alphabets_and_discounted_height_costs.md#s1) 给出长字母的模一读法，并量化任意许可扣除方式都须留下的低次费用。
 
+**只读两个位置，无须已知字母。** [2258](../../../notes/2258_many_pairs_recover_one_common_height.md#s1) 在同层中固定一组三元组，[2259](../../../notes/2259_prescribing_separated_phases_with_one_real_parameter.md#s2) 在许多层同时指定相位。[2260](../../../notes/2260_simultaneous_prime_alphabet_without_a_known_prefix.md#s1)、[2261](../../../notes/2261_bounded_residual_and_carry_in_two_position_encoding.md#s1) 选出大素数 $p$，每处只存一个模 $p^3$ 的向量，各匹配可单独读出任意指定的字母。[2262](../../../notes/2262_rank_after_short_combinations_and_edge_directions.md#s1) 给出短整数行变换后仍成立的相对秩估计，保留了取整误差。
+
 **可逆换元的紧阶。** [2189](../../../notes/2189_splitting_vertices_at_exceptional_scales_for_invertible_maps.md) 按每个顶点的少数特殊区间分开相邻层，再沿递增路反向换元。[2190](../../../notes/2190_sharp_layered_matchings_for_affine_and_projective_changes.md#s1) 在固定维给出 $O(N\ln(2N)(1+dH/g))$ 条配对的上界，$d$ 是共同数域次数，$H$ 是变换矩阵的对数高度预算，$g$ 是各层之间的对数间隔。包括两端各选一个非零短整数倍的一维实读数，允许各自平移。只比较高维向量各自的一个投影时，不能直接使用可逆性。
 
 **分开处也只有指数小量时。** [2148](../../../notes/2148_sampled_log_volume_for_two_nearly_equal_rows.md)、[2149](../../../notes/2149_first_separation_at_exponentially_small_gaps.md#s1) 将前缀的精确相等换成近似相等。前后两档的对数精度要有足够的倍数差。[2150](../../../notes/2150_forcing_approximate_directions_from_a_few_batches.md) 选少数批的斜率检验，[2151](../../../notes/2151_a_common_projector_recovers_the_remaining_slopes.md) 只用其中一个共同行子表构造有理公式。[2152](../../../notes/2152_the_parameter_cost_of_batched_slope_readings.md#s1) 在临界小块上允许每批独立给一组参数，按旗的分布给出必要代价。尚不能由一般近关联表推出可精确重画。
