@@ -1,0 +1,64 @@
+{
+  "entry": "python virtual_cycle.py 11 > catalogue11.json; python independent.py > independent.json; python verify_counter.py > counterexample11.replay.json",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "a3bee493ba52d432e5e09c5b9d90dad539dbd865bbbe62982500b7bf040e7b19",
+      "bytes": 10616,
+      "stored_note": true
+    },
+    {
+      "name": "virtual_cycle.py",
+      "sha256": "88bee772d0a87aa090ed3a361f3f159e0eeaac46e893ab56cbc0540ef9947a10",
+      "bytes": 3763,
+      "stored_note": true
+    },
+    {
+      "name": "independent.py",
+      "sha256": "1e1c15a1ec37e69057310cf5dfe41761b0f09e3eb76d18aaf00bae265c247715",
+      "bytes": 5970,
+      "stored_note": true
+    },
+    {
+      "name": "abstract12.json",
+      "sha256": "24450c4b9ab755dbab91bc9c03fd498b49a71c4a278705127d1350306c8a0115",
+      "bytes": 7749,
+      "stored_note": true
+    },
+    {
+      "name": "counterexample11.json",
+      "sha256": "beb7e773adc10b8e2807a02156cd9a6ee08a18d9e71e1f21621460d7945d43d0",
+      "bytes": 1505,
+      "stored_note": true
+    },
+    {
+      "name": "verify_counter.py",
+      "sha256": "944258a8b7c4fae454066e9489c80346308b88f9ec3e0ee20dd6a323dc66eff3",
+      "bytes": 1644,
+      "stored_note": true
+    },
+    {
+      "name": "catalogue11.json",
+      "sha256": "c1ed6cbb56da4e17df5582e677de5a9b811155a96f889359ca1b045795eff6ea",
+      "bytes": 396774,
+      "stored_note": false
+    },
+    {
+      "name": "independent.json",
+      "sha256": "c9b01d1466b148ef515a27047cdbbf59013072f6619fdadd7182753b7358b07d",
+      "bytes": 689769,
+      "stored_note": false
+    },
+    {
+      "name": "counterexample11.replay.json",
+      "sha256": "4bb3f2620638074762aebf1b595c7e443fadda7365619c42e98c77c7253fb912",
+      "bytes": 104839,
+      "stored_note": false
+    }
+  ],
+  "dependencies": [
+    "core.py",
+    "circuits.py"
+  ],
+  "scope": "Virtual-corner quadrilateral-boundary threshold in {12,13}; all 13-site distributions excluded; 11-site actual counterexample; two 12-site distributions unresolved and abstract covers only."
+}

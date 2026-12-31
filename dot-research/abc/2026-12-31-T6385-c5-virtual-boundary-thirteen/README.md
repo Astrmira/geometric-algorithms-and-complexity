@@ -1,0 +1,3 @@
+# C5 virtual-corner quadrilateral boundary threshold 12 or 13
+
+Any 13 labels on the four-edge boundary, allowing unlabeled corners, have a safe five; explicit actual 11-site no-safe-five witness. Twelve-site distributions: 628/630 excluded, two no-corner patterns remain abstractly compatible and not resolved physically. Root read the interval/crossing necessary constraints and independent exact deletion and cover proof; reran all three native output SHA values, identical to manifest. Large generated outputs are fully reproducible. No free H16 conclusion.
