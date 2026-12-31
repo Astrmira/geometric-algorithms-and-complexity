@@ -1,0 +1,3 @@
+# C2 scale-free metric-bracketed incidence
+
+The metric shell charging bound is independent of aspect ratio and dimension and has matching logarithmic lower examples. For actual ball rows, robust exact projected near/far variance brackets force disjoint intervals per common label and center-side; comparable matching edges yield the stated global bound. Quasiuniform exact-line projections with bounded vertical Lipschitz slope are one sufficient case. Near-line approximate barycenters and lacunar combs are not solved. Root checked the metric doubling and weighted-power identity proof and independently ran all physical and metric native replay controls: parsed JSON MATCH.
