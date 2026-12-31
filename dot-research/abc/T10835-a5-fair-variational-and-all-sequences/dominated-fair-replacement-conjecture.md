@@ -1,0 +1,17 @@
+# Replacement candidate after the physical refutation of uniform arithmetic universality
+
+The historical Conjecture A (unrestricted C_min→μ/e(μ)) is now genuinely false, with an explicit geometric type-mode construction at μ=8/5; the stronger four-template exact certificate improves the upper to 865056/701563. The uniform Euclidean density is a useful baseline but not the full thermodynamic law.
+
+Define the candidate richer invariant (mathcal E(mu)) as the supremum of **weighted spectrally dominated fair transport energies** over all finite fixed rational types (π_a,g_a,m_a), with γ=Σπg<μ=Σπm, as defined in weighted-dominated-fair-physical-cluster-variational.md. The abstract rows are genuine nonnegative row-one fixed-margin tables, energy fair after dividing each group score by its cluster multiplicity in the diagonal condition, and normalized type-centered covariance must be bounded above by that fair energy. The physical transfer permits the finite number of microscopic type modes required by spectral gaps at no leading proportional saving cost.
+
+**New bold conjecture:** for every μ>1 and fixed h≥1 the unrestricted proportional limit exists and equals μ/(mathcal E(mu)), independent of the integer subsequence. In a strong structural form, bounded-size actual group regular simplex spectra plus finitely many microscopic global type center modes, and a common fixed margin/fair score structure, approximate unrestricted optimum to arbitrary normalized tolerance. This is not yet proved and intentionally allows the new strict counterexamples to uniform e(μ).
+
+Known rigorous anchors:
+- Real weighted dominated-fair transport has a physical construction with that leading cost in an explicitly stated class, hence gives unrestricted UPPER bounds; the reverse is proved only within the class with all smaller pair equalities, fixed finite types, prescribed group variation simplexes and equal within-type free centers.
+- e(μ)≤(mathcal E(mu))≤f(μ). At μ=8/5 already (mathcal E(mu))≥701563/540660>e(μ). General weighted fairness stability (S) yields (mathcal E(mu)<f(μ)) whenever e(μ)<f(μ).
+- At divisible Euclidean remainder ratios e(μ)=f(μ), (mathcal E(mu)=e(μ)) and strict fixed-type rigidity in the abstract benchmark follows from single-column cap alone.
+- Actual unrestricted near-saturation has quantitative arithmetic obstruction but not the full replacement limit lower.
+
+The conjecture is qualitatively distinct from simply changing a fitted formula: it claims a precise geometry-to-fragment-transport reduction with an explicit spectral admissibility constraint, encompassing nonuniform heights and strong local cluster spectra without losing weak global type modes. It would allow false historic uniform value to be replaced by a real variational invariant capable of continued exact falsification and calculation. It could fail because optimal unrestricted geometries use genuinely nonregular cluster spectra, significant smaller-pair slack, unbounded weak diffuse modes, or other mechanisms not approximated by fixed finite type centers. A strict physical cost advantage over μ/(mathcal E(mu)), or failure of the leading limit, would falsify it. No proof or easy validation of that broad assertion is currently implied by our restricted exact transfer.
+
+The earlier isotropic weighted universality conjecture remains separate: it concerns a stronger covariance equality and is NOT falsified by the physical type-mode construction. Its arithmetic value may still hold, but it no longer describes unrestricted geometry.
