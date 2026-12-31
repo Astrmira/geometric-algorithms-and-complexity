@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	10c1317a4c6a8c68d5ae7a797c28562a4aac3a78c49c17df5b5ed858a64fad8d	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	438feea0629239e361611b824f7a94fd12d4dcbcd0738c43e76a8fffd77ac509	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1341,6 +1341,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	10
 2316	笔记	notes/2316_predicting_either_coordinate_on_each_flag_of_a_critical_block.md	逐旗预报横坐标或斜率，少量共同参数仍不能覆盖一般临界小块	1882,1892,2314,2092,1728,1901	-	fac444137dab8494ec93fc1c7da97ac28fdd3cfcac8f66eeb0d238b0b06b274d	-	-
 2317	笔记	notes/2317_one_coordinate_predictions_on_the_whole_early_graph.md	共同参数的个数增长时，整张早段表能有多少单端预报	2316,1882,1653,1892,1901	-	55a85844f41de9ceaa59d9fdee85d90188c5baf970f777b9f0ae63ad70e6a5ed	-	-
 2318	笔记	notes/2318_growing_shared_parameter_lists_for_two_coordinate_predictions.md	同时报出两个坐标，允许每份公式用整张增长的实参数表	2317,1900,1894,1901,2314,1892	-	d0402eb21ca4f2998c071519a053815419d55cfdf3e037e25e28c9cfed8e856e	-	-
+2319	笔记	notes/2319_row_activation_in_sparse_hereditary_incidence_graphs.md	插值图不必达到关联上界，先在保度数的子图中取最小规模	1933,1948	-	633ba791bb63c6e5c20208c891b0affa8a14fadef8ffbaa7d9f0035191443307	-	-
+2320	笔记	notes/2320_late_scales_on_sparse_subsets_and_linear_parameter_costs.md	稀疏点集的后段弓高与线性参数所能支持的档数	1818,1884,2194,1854,1901	-	9fa80158089eba2813c8930feb25a51ad61c66314f44e469d97f19ade1c5e289	-	-
+2321	笔记	notes/2321_seven_thirds_for_rational_single_coordinate_predictions.md	在临界早段只读一个坐标，短有理式至多读出 $m^{7/3+o(1)}$ 个标号	2319,2320,1893,2194	-	bd9031d537ccc65881398fa5f92f1253fd56c7659caefa1c394de37958247ad5	-	-
+2322	笔记	notes/2322_reading_a_near_zero_on_all_but_one_direction.md	接近一条方程时，只排除一个方向就能沿其余直线读数	1894,1896	-	884518f2603a7814baa6349e5f1061d6ac5ba67a2905a0eea4d19f86f65c0bc2	-	-
+2323	笔记	notes/2323_a_five_halves_bound_for_separate_polynomial_tests.md	每个标号可另选一个多项式，小残差的计数门槛为 $m^{5/2+\epsilon}$	2318,2319,2322,2320,2321	-	7a1d5c2fa7d4cd1ff961da74d270dbd4754b55bd92fd23dc5998ce1dfe325a4d	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1791,4 +1796,5 @@ wide_digit_bins_alternating_masks_and_power_precision_rank.py	复算	experiments
 short_relations_nearby_columns_and_determinant_orders.py	复算	experiments/handbook_20261223/short_relations_nearby_columns_and_determinant_orders.py	2300–2306 关系格体积、圆核逐频比较、短列补维及限制后子式消失阶数	2300,2301,2302,2303,2304,2305,2306	-	bebafd6f61c029f00309c9bcc31d7fa076124bad94d775ff9bea492338f97995	experiments/handbook_20261223/全量复算.txt#L1970-L1975	869afb4a2eac316dc114b5ddffde340cf8c2fa5d31a041384eea1b579ed98ffe
 triangular_translations_first_order_rank_and_sampled_loss.py	复算	experiments/handbook_20261223/triangular_translations_first_order_rank_and_sampled_loss.py	2307–2310 三角平移消元、导数块增秩、坏方向抽样损失的精确积分	2307,2308,2309,2310	-	d8576f00851e344a6a6c2a771ff55eca5aa1f3391a2eae36e9c67f1259f4e366	experiments/handbook_20261223/全量复算.txt#L1977-L1979	32f5583177dc8d9f2342e1a47c6d7ae486d5c8579c46f77f04d5359863c16cc9
 quadratic_stationarity_parametric_vertices_and_flag_predictions.py	复算	experiments/handbook_20261223/quadratic_stationarity_parametric_vertices_and_flag_predictions.py	2311–2318 双齐次消元矩阵的满秩与退化、参数多面体的两种消元、逐旗双向代换	2311,2312,2313,2314,2315,2316,2317,2318	-	b9da363f75c86c874dee7bf2f9f7b95da5cffcd4b026c461daed9aa07b46dd55	experiments/handbook_20261223/全量复算.txt#L1981-L1984	9d7452caa926f0230783ce882f9cf3498a61269050c6c1147d3d81324f4b623a
+activation_colors_late_exponents_and_directional_derivatives.py	复算	experiments/handbook_20261223/activation_colors_late_exponents_and_directional_derivatives.py	2319–2323 重色与异点配对计数、插值种子费用、退化偏导在逐线微扰后的读取	2319,2320,2321,2322,2323	-	6b3ecf0d41f5a4c402e84d824c7aba422a3026905ee4a92dc81b7262fc2c997e	experiments/handbook_20261223/全量复算.txt#L1986-L1989	56f873ba2839358babda8218068cacb720342ea9489697a1910e852a4292024e
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
