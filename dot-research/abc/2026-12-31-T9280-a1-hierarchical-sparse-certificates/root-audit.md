@@ -1,0 +1,2 @@
+# Root independent review
+Checked exact sharp centered covering radius, sign-safe squared comparisons and sparse nonnegative active-normal dual separator, hierarchy only prunes certified groups and exact leaf counterexamples, monotone reuses of witness arcs/targets/lambda/eta. Native exact MATCH17963 assertions: 56 banks d2–5,1343 groups,534 sparse replays and easier reuse,381 coarse false alarms with all members safe,5178 projections and 5025 KKT. This is a logical exact verifier; no measured I/O or HNSW recall, no universal pruning speedup.
