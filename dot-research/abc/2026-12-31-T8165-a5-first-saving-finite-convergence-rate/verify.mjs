@@ -1,0 +1,18 @@
+function rates(){
+ const R=(n,d=1n)=>[BigInt(n),BigInt(d)],A=(a,b)=>[a[0]*b[1]+b[0]*a[1],a[1]*b[1]],M=(a,b)=>[a[0]*b[0],a[1]*b[1]],N=a=>[-a[0],a[1]],S=(a,b)=>A(a,N(b)),D=(a,b)=>[a[0]*b[1],a[1]*b[0]],cmp=(a,b)=>a[0]*b[1]-b[0]*a[1],min=(a,b)=>cmp(a,b)<=0n?a:b,max=(a,b)=>cmp(a,b)>=0n?a:b,sq=a=>M(a,a),times=(a,n,d=1n)=>M(a,R(n,d)),one=R(1),sum=xs=>xs.reduce(A,R(0)),ceil=a=>(a[0]+a[1]-1n)/a[1],chk=(b,why)=>{if(!b)throw Error(why)},isqrt=n=>{let a=0n,b=1n;while(b*b<=n)b*=2n;while(b-a>1n){let m=(a+b)/2n;if(m*m<=n)a=m;else b=m}return a};
+ let stats={gap:0,nearGap:0,tail:0,physical:0,oddM:0,evenM:0,checks:0,maxIntegerOffsetUpper:0,offsetByGap:[]};
+ function gap(s,x,y,eta){let cap=D(sq(s),A(one,sq(s))),prod=times(M(x,y),2),z=min(prod,cap),zL=min(M(S(one,eta),prod),cap),H=sum([times(y,2),N(M(y,sum([times(x,2),y,D(S(y,x),s)]))),times(S(one,s),1,2),times(z,3,2)]),u=S(H,times(S(z,zL),3,2));chk(cmp(u,S(one,times(sq(eta),1,4096)))<=0n,'uniform gap');stats.checks++}
+ for(let g=1;g<=20;g++){let s=R(g,20);for(let j=0;j<=40;j++)for(let i=0;i<=j;i++)for(let l=0;l<=12;l++){gap(s,R(i,20),R(j,20),R(l,12));stats.gap++}}
+ let rng=0x00ffe017,rand=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng};
+ for(let t=0;t<30000;t++){let d=10n**BigInt(2+rand()%7),v=BigInt(rand()%10001),w=BigInt(rand()%10001),i=BigInt(rand()%10001),j=BigInt(rand()%10001),delta=R(1,d),s=S(one,times(delta,v,10000)),eta=times(delta,w,10000),y=A(R(1,2),times(delta,2n*i-10000n,10000)),x=S(y,times(delta,j,10000));gap(s,x,y,eta);stats.nearGap++}
+ for(let t=0;t<500;t++){let n=1+rand()%64,w=Array.from({length:n},()=>BigInt(1+rand()%1000)),m=Array.from({length:n},()=>BigInt(rand()%1000)),ws=w.reduce((x,y)=>x+y,0n),total=m.reduce((x,y)=>x+y,0n)+BigInt(1+rand()%1000),idx=Array.from({length:n},(_,i)=>i).sort((i,j)=>w[i]>w[j]?-1:w[i]<w[j]?1:0),q=R(idx.reduce((s,j)=>s+w[j]*m[j],0n),ws*total),q0=R(w[idx[0]],2n*ws),N2=R(w.reduce((s,j)=>s+j*j,0n),ws*ws);
+ for(let k=1;k<=n;k++){let top=idx.slice(0,k),sig=R(top.reduce((s,i)=>s+w[i],0n),ws),tau=k<n?R(w[idx[k]],ws):R(0),x=R(top.reduce((s,i)=>s+m[i],0n),total),s=min(one,A(sig,D(tau,q0)));chk(cmp(N2,sq(s))<=0n,'finite tail square cap');chk(cmp(x,S(D(q,s),D(tau,q0)))>=0n,'finite comparator bound');chk(cmp(S(one,sig),A(S(one,s),D(tau,q0)))<=0n,'finite diffuse correction');stats.tail++;stats.checks+=3}
+ }
+ for(let h=1n;h<=32n;h++){let maxOff=0;for(let K of [1000000n,1000001n,100000000n,100000001n]){let Q=K**3n,rlo=isqrt((2n*h+4n)*Q*Q),u=R(rlo+1n,2n*Q),thetaH=R(2n*rlo-4n*Q,h*Q),T=times(M(u,A(times(u,2),R(h*h,8))),4,h),theta=S(thetaH,times(T,1,K)),target=A(R(1,2),R(h+1n,K)),c=2n*ceil(D(times(target,8n*K,h*h),sq(theta))),M0=K+h,r=M0/2n,rp=M0-r,kap=times(A(R(r,rp),R(rp,r)),1,2),RR=times(sq(theta),c*h*h,16n*K),height=times(theta,h,2n*K),ss=times(sq(theta),h*h,16n*M0*K),Z=sum([R(M0-1n,K),N(height),N(M(kap,RR)),N(ss)]),U=sum([R(-1,K),N(height),RR,N(ss)]),L=times(sq(A(one,times(theta,h,4)) ),K-2n,K*(h+2n));
+ chk(theta[0]>0n&&cmp(theta,one)<=0n,'finite theta');chk(cmp(RR,target)>=0n&&cmp(RR,A(target,R(h*h,8n*K)))<=0n,'even physical rounding');
+ chk(Z[0]>0n&&cmp(Z,U)<0n&&cmp(Z,L)>0n,'actual physical rate construction');
+ let alphaLo=R((h+4n)*Q+2n*rlo,Q),base=times(alphaLo,K,h*h),offset=Number(c-base[0]/base[1]);maxOff=Math.max(maxOff,offset);stats.maxIntegerOffsetUpper=Math.max(stats.maxIntegerOffsetUpper,offset);stats.physical++;stats.oddM+=Number(M0%2n);stats.evenM+=Number(1n-M0%2n);stats.checks+=3;
+ }stats.offsetByGap.push({h:Number(h),upperObservedIntegerOffset:maxOff})}
+ return stats;
+}
+console.log(JSON.stringify(rates(),null,2))
