@@ -1,0 +1,23 @@
+{
+  "title": "Chord transversality phase for one-dimensional supports",
+  "scope": "Transverse three-arc motif with local upper/lower arclength density forces high-probability and expected Omega(n^(4/3) log^(1/3)n); includes concentric circles and nonconvex regular Jordan curves. Lower only.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 10074,
+      "sha256": "646750be007a9d859f8178d5dbd2e1656d3e4f0ab10bdefbe09d5eff62154b99"
+    },
+    {
+      "file": "check-visibility.py",
+      "bytes": 1134,
+      "sha256": "5cb181ae7515b9f982678228910eca03727e6b2f808823797f80dc86eb3125e8"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 47,
+      "sha256": "c0e9447d2e1976ad22cd1cbbb25050a68fafa409ae0eb0a460fd3428c5f50402"
+    }
+  ],
+  "replay": "python3 -B check-visibility.py",
+  "dependencies": "Guard necessity and repeated count follow c4_planar_area_palette_final/sharp-proof.md; this proof explicitly supplies all transfer estimates."
+}

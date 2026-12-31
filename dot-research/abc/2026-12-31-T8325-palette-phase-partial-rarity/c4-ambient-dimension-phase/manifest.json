@@ -1,0 +1,23 @@
+{
+  "title": "Ambient-dimension phase transition",
+  "scope": "All fixed d>=3: high-probability and expectation n/log^d n through n log^5 n; all SPD shapes; pair palette only.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 13409,
+      "sha256": "68dc8164a783f0c3a5d935d9bfa755de98b69478a08ff3097213c7b8bc54275f"
+    },
+    {
+      "file": "check-dimension.py",
+      "bytes": 2889,
+      "sha256": "3ba5c896e319dd1ce6afda5ca144d44ec24ae364f2dedbefa044e1a2e6c046f3"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 110,
+      "sha256": "0b3ec3c4c72579c8f82557deb4c09281cd9f29f802abff1db8a37ab2b27ba920"
+    }
+  ],
+  "replay": "python3 -B check-dimension.py",
+  "dependencies": "Uses the deterministic product-clearance lemma from c4_planar_area_palette_final/sharp-proof.md for planar projection grids; unrestricted high-dimensional lower standalone."
+}
