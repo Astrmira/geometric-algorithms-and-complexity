@@ -1,0 +1,455 @@
+{
+  "abstract": {
+    "2x3": {
+      "masks": 64,
+      "ferrers": 46,
+      "controls": 2944,
+      "cross": 288,
+      "hist": {
+        "0": 1,
+        "1": 21,
+        "2": 42
+      }
+    },
+    "3x3": {
+      "masks": 512,
+      "ferrers": 230,
+      "controls": 117760,
+      "cross": 23076,
+      "hist": {
+        "0": 1,
+        "1": 49,
+        "2": 312,
+        "3": 150
+      }
+    }
+  },
+  "physical": {
+    "4x5p1": {
+      "m": 4,
+      "n": 5,
+      "stock": 20,
+      "omega": 1,
+      "rankGF2": 1,
+      "graphEdges": 35,
+      "queryCount": 443,
+      "powers": 8860,
+      "components": 421,
+      "componentCrossChecks": 0,
+      "edgeLowerChecks": 443,
+      "tests": [
+        {
+          "k": 2,
+          "cap": 1,
+          "M": 5,
+          "inc": 10,
+          "maxCodeg": 1
+        },
+        {
+          "k": 2,
+          "cap": 2,
+          "M": 9,
+          "inc": 22,
+          "maxCodeg": 2
+        },
+        {
+          "k": 2,
+          "cap": 4,
+          "M": 14,
+          "inc": 40,
+          "maxCodeg": 4
+        },
+        {
+          "k": 5,
+          "cap": 1,
+          "M": 2,
+          "inc": 10,
+          "maxCodeg": 1
+        },
+        {
+          "k": 5,
+          "cap": 2,
+          "M": 5,
+          "inc": 25,
+          "maxCodeg": 2
+        },
+        {
+          "k": 5,
+          "cap": 4,
+          "M": 9,
+          "inc": 47,
+          "maxCodeg": 4
+        },
+        {
+          "k": 10,
+          "cap": 1,
+          "M": 2,
+          "inc": 20,
+          "maxCodeg": 1
+        },
+        {
+          "k": 10,
+          "cap": 2,
+          "M": 3,
+          "inc": 30,
+          "maxCodeg": 2
+        },
+        {
+          "k": 10,
+          "cap": 4,
+          "M": 6,
+          "inc": 60,
+          "maxCodeg": 4
+        }
+      ],
+      "distinctTraces": 138
+    },
+    "5x5p0.4": {
+      "m": 5,
+      "n": 5,
+      "stock": 11,
+      "omega": 4,
+      "rankGF2": 4,
+      "graphEdges": 14,
+      "queryCount": 258,
+      "powers": 2838,
+      "components": 272,
+      "componentCrossChecks": 37,
+      "edgeLowerChecks": 258,
+      "tests": [
+        {
+          "k": 5,
+          "cap": 1,
+          "M": 2,
+          "inc": 10,
+          "maxCodeg": 1
+        },
+        {
+          "k": 5,
+          "cap": 2,
+          "M": 3,
+          "inc": 15,
+          "maxCodeg": 2
+        },
+        {
+          "k": 5,
+          "cap": 4,
+          "M": 7,
+          "inc": 36,
+          "maxCodeg": 4
+        }
+      ],
+      "distinctTraces": 87
+    },
+    "6x7p0.55": {
+      "m": 6,
+      "n": 7,
+      "stock": 22,
+      "omega": 4,
+      "rankGF2": 6,
+      "graphEdges": 36,
+      "queryCount": 487,
+      "powers": 10714,
+      "components": 510,
+      "componentCrossChecks": 46,
+      "edgeLowerChecks": 487,
+      "tests": [
+        {
+          "k": 5,
+          "cap": 1,
+          "M": 3,
+          "inc": 15,
+          "maxCodeg": 1
+        },
+        {
+          "k": 5,
+          "cap": 2,
+          "M": 6,
+          "inc": 31,
+          "maxCodeg": 2
+        },
+        {
+          "k": 5,
+          "cap": 4,
+          "M": 11,
+          "inc": 57,
+          "maxCodeg": 4
+        },
+        {
+          "k": 11,
+          "cap": 1,
+          "M": 1,
+          "inc": 11,
+          "maxCodeg": 1
+        },
+        {
+          "k": 11,
+          "cap": 2,
+          "M": 2,
+          "inc": 22,
+          "maxCodeg": 2
+        },
+        {
+          "k": 11,
+          "cap": 4,
+          "M": 5,
+          "inc": 55,
+          "maxCodeg": 4
+        }
+      ],
+      "distinctTraces": 201
+    },
+    "7x8p0.7": {
+      "m": 7,
+      "n": 8,
+      "stock": 36,
+      "omega": 4,
+      "rankGF2": 7,
+      "graphEdges": 63,
+      "queryCount": 782,
+      "powers": 28152,
+      "components": 771,
+      "componentCrossChecks": 11,
+      "edgeLowerChecks": 782,
+      "tests": [
+        {
+          "k": 5,
+          "cap": 1,
+          "M": 2,
+          "inc": 10,
+          "maxCodeg": 1
+        },
+        {
+          "k": 5,
+          "cap": 2,
+          "M": 6,
+          "inc": 30,
+          "maxCodeg": 2
+        },
+        {
+          "k": 5,
+          "cap": 4,
+          "M": 15,
+          "inc": 81,
+          "maxCodeg": 4
+        },
+        {
+          "k": 9,
+          "cap": 1,
+          "M": 2,
+          "inc": 18,
+          "maxCodeg": 1
+        },
+        {
+          "k": 9,
+          "cap": 2,
+          "M": 4,
+          "inc": 36,
+          "maxCodeg": 2
+        },
+        {
+          "k": 9,
+          "cap": 4,
+          "M": 8,
+          "inc": 72,
+          "maxCodeg": 4
+        },
+        {
+          "k": 18,
+          "cap": 1,
+          "M": 2,
+          "inc": 36,
+          "maxCodeg": 1
+        },
+        {
+          "k": 18,
+          "cap": 2,
+          "M": 3,
+          "inc": 54,
+          "maxCodeg": 2
+        },
+        {
+          "k": 18,
+          "cap": 4,
+          "M": 7,
+          "inc": 127,
+          "maxCodeg": 4
+        }
+      ],
+      "distinctTraces": 383
+    },
+    "8x8p0.85": {
+      "m": 8,
+      "n": 8,
+      "stock": 55,
+      "omega": 3,
+      "rankGF2": 5,
+      "graphEdges": 102,
+      "queryCount": 1179,
+      "powers": 64845,
+      "components": 1158,
+      "componentCrossChecks": 1,
+      "edgeLowerChecks": 1179,
+      "tests": [
+        {
+          "k": 4,
+          "cap": 1,
+          "M": 6,
+          "inc": 24,
+          "maxCodeg": 1
+        },
+        {
+          "k": 4,
+          "cap": 2,
+          "M": 12,
+          "inc": 52,
+          "maxCodeg": 2
+        },
+        {
+          "k": 4,
+          "cap": 4,
+          "M": 21,
+          "inc": 100,
+          "maxCodeg": 4
+        },
+        {
+          "k": 13,
+          "cap": 1,
+          "M": 2,
+          "inc": 26,
+          "maxCodeg": 1
+        },
+        {
+          "k": 13,
+          "cap": 2,
+          "M": 5,
+          "inc": 65,
+          "maxCodeg": 2
+        },
+        {
+          "k": 13,
+          "cap": 4,
+          "M": 9,
+          "inc": 117,
+          "maxCodeg": 4
+        },
+        {
+          "k": 27,
+          "cap": 1,
+          "M": 1,
+          "inc": 27,
+          "maxCodeg": 1
+        },
+        {
+          "k": 27,
+          "cap": 2,
+          "M": 3,
+          "inc": 81,
+          "maxCodeg": 2
+        },
+        {
+          "k": 27,
+          "cap": 4,
+          "M": 6,
+          "inc": 162,
+          "maxCodeg": 4
+        }
+      ],
+      "distinctTraces": 721
+    }
+  },
+  "randomTail": {
+    "1": {
+      "exactCount": 511,
+      "total": 512,
+      "unionBound": 4.5
+    },
+    "2": {
+      "exactCount": 462,
+      "total": 512,
+      "unionBound": 10.125
+    },
+    "3": {
+      "exactCount": 150,
+      "total": 512,
+      "unionBound": 11.390625
+    }
+  },
+  "denseCounterexamples": [
+    {
+      "m": 3,
+      "stock": 6,
+      "omega": 3,
+      "actualHits": 3,
+      "inducedEdges": 0,
+      "radiusSquared": "32096953/19536400",
+      "minOffDiagonalGap": "196416/1221025",
+      "physicalSigns": 6
+    },
+    {
+      "m": 6,
+      "stock": 21,
+      "omega": 6,
+      "actualHits": 6,
+      "inducedEdges": 0,
+      "radiusSquared": "617683753/388090000",
+      "minOffDiagonalGap": "1411641/24255625",
+      "physicalSigns": 21
+    },
+    {
+      "m": 12,
+      "stock": 78,
+      "omega": 12,
+      "actualHits": 12,
+      "inducedEdges": 0,
+      "radiusSquared": "83249045233/52982832400",
+      "minOffDiagonalGap": "57921201/3311427025",
+      "physicalSigns": 78
+    },
+    {
+      "m": 20,
+      "stock": 210,
+      "omega": 20,
+      "actualHits": 20,
+      "inducedEdges": 0,
+      "radiusSquared": "3812001142657/2434411267600",
+      "minOffDiagonalGap": "1029192129/152150704225",
+      "physicalSigns": 210
+    }
+  ],
+  "randomLarge": [
+    {
+      "m": 12,
+      "n": 15,
+      "pnum": 19,
+      "pden": 20,
+      "stock": 169,
+      "omega": 3,
+      "rankGF2": 9,
+      "s": 7,
+      "boundLog": -26.918732849115173
+    },
+    {
+      "m": 20,
+      "n": 20,
+      "pnum": 19,
+      "pden": 20,
+      "stock": 372,
+      "omega": 4,
+      "rankGF2": 14,
+      "s": 8,
+      "boundLog": -36.359133637748265
+    },
+    {
+      "m": 16,
+      "n": 18,
+      "pnum": 9,
+      "pden": 10,
+      "stock": 262,
+      "omega": 3,
+      "rankGF2": 14,
+      "s": 10,
+      "boundLog": -48.040329539950875
+    }
+  ]
+}
