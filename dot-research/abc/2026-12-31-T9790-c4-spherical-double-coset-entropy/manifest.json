@@ -1,0 +1,24 @@
+{
+  "scope": "Sharp global singular forward/entropy in spherical bi-K-invariant symmetry class SO(d+1)/SO(d), exact reverse if both bi-K, arbitrary d≥2; normalizer local radial uniform kernel comparison",
+  "files": {
+    "proof.md": {
+      "sha256": "bace3fec3a1e8c0885e24b00bad9310c6777f7fc4a24b72f11fe9727b3148649",
+      "bytes": 16945
+    },
+    "check_radial.py": {
+      "sha256": "3b7513a7cd6a1d25418e9c8d59202b3fcf29aa094e8b5a438cd25ad3ea09e39f",
+      "bytes": 1934
+    },
+    "replay.txt": {
+      "sha256": "cfde8b098da1d9cd7f24c1e70237f8442be9c7cdcd8dc7e01604371d94b36fc7",
+      "bytes": 162
+    }
+  },
+  "replay": "python3 check_radial.py",
+  "dependencies": [
+    "central_simple_singular_young_entropy_final/proof.md",
+    "nonabelian_one_sided_tube_young_final/proof.md",
+    "global_rankone_single_singular_input_addendum/proof.md"
+  ],
+  "controls": "4128 exact harmonic recurrences, 12960 uniform sinc ratio controls, 5400 independent interior density comparisons max relative mismatch 1.29e-8."
+}
