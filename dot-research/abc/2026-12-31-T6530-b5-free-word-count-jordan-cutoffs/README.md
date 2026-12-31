@@ -1,0 +1,3 @@
+# B5: free-placement sharp direct contact-word count and improved representative cutoffs
+
+Actual planar paid poles t≥2 yield at most 9t−9 distinct feasible direct hidden words, exactly attained by a matched triangulation with old edge/face witnesses. Free placement, not fixed rim. Same-budget no-direct demand-twin cutoff max(1,2t−3); all-direct cutoff L(0..3)=3,4,6,11, L(t)=6t−8 for t≥4; arbitrary permitted D requires identical full H and D rows. Cutoffs sufficient, not claimed optimal. Jordan doubleton bridge, singleton privacy, empty theta explicitly account for all hidden route signs and no old transit after redundant direct pruning. Root reviewed proof and both independent native replays MATCH.

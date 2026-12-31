@@ -1,0 +1,29 @@
+'use strict';const assert=require('assert/strict'),crypto=require('crypto'); 
+const ek=(a,b)=>Math.min(a,b)+','+Math.max(a,b);
+let count={sharpBanks:0,sharpWords:0,sharpDoubletons:0,sharpTriples:0,sharpRelations:0,sharpRotations:0,compatibleBanks:0,compatibleHigh:0,compatibleLow:0,compatibleRelations:0,cloneBanks:0,clones:0,directMixedClones:0,directOnlyClones:0,hiddenOnlyClones:0,isolatedClones:0,replicaPairs:0};
+function triang(n){assert(n>=3);let F=[[0,1,2],[0,2,1]];for(let v=3;v<n;v++){let j=(v*11+7)%F.length,[a,b,c]=F[j];F.splice(j,1,[a,b,v],[b,c,v],[c,a,v]);}return F;}
+function fromFaces(F,n){let P=Array.from({length:n},()=>new Map);for(let f of F){assert.equal(f.length,3);for(let i=0;i<3;i++){let u=f[i],v=f[(i+1)%3],w=f[(i+2)%3];assert(!P[v].has(u));P[v].set(u,w);}}let R=P.map(M=>{let a=M.keys().next().value,Q=[],x=a;do{Q.push(x);x=M.get(x);assert(x!==undefined);assert(Q.length<=M.size);}while(x!==a);assert.equal(Q.length,M.size);return Q.reverse();});verify(R);return R;}
+function verify(R){let S=new Set,comp=0,isol=0;for(let u=0;u<R.length;u++){assert.equal(new Set(R[u]).size,R[u].length);if(S.has(u))continue;comp++;if(!R[u].length)isol++;let Q=[u];S.add(u);for(let i=0;i<Q.length;i++)for(let v of R[Q[i]]){assert(R[v].includes(Q[i]));if(!S.has(v)){S.add(v);Q.push(v);}}}let seen=new Set,F=isol,E=0;for(let u=0;u<R.length;u++)for(let v of R[u]){E++;let a=u,b=v;if(seen.has(a+','+b))continue;F++;do{let k=a+','+b;assert(!seen.has(k));seen.add(k);let i=R[b].indexOf(a);assert(i>=0);[a,b]=[b,R[b][(i+R[b].length-1)%R[b].length]];}while(a!==u||b!==v);}assert.equal(R.length-E/2+F,2*comp);return E;}
+function sub(R,a,b){let v=R.length;R.push([a,b]);R[a][R[a].indexOf(b)]=v;R[b][R[b].indexOf(a)]=v;return v;}
+function leaf(R,a){let v=R.length;R.push([a]);R[a].push(v);return v;}
+function insert(R,f,es){let v=R.length;R.push(f.slice());for(let i=0;i<f.length;i++){let b=f[i],a=f[(i+f.length-1)%f.length],c=f[(i+1)%f.length],prev=es.get(ek(a,b))??a,next=es.get(ek(b,c))??c,j=R[b].indexOf(prev);assert(j>=0);assert.equal(R[b][(j+R[b].length-1)%R[b].length],next);R[b].splice(j,0,v);}return v;}
+function del(R,a,b){assert(R[a].includes(b)&&R[b].includes(a));R[a].splice(R[a].indexOf(b),1);R[b].splice(R[b].indexOf(a),1);}
+function clone(R,u){let L=R[u].slice(),v=R.length;assert(L.length<=2);R.push(L);if(L.length===1){let a=L[0];R[a].splice(R[a].indexOf(u),0,v);}if(L.length===2){let[a,b]=L;R[a].splice(R[a].indexOf(u),0,v);R[b].splice(R[b].indexOf(u)+1,0,v);}verify(R);return v;}
+function matchedTriang(t){assert(t>=2);let F=[[0,1,2],[0,3,1],[0,2,3],[1,3,2]];for(let j=2;j<t;j++){let v=2*j,k=(j*7+1)%F.length,[a,b,c]=F[k];F.splice(k,1,[a,b,v],[b,c,v],[c,a,v]);let [d,e,f]=F[k];assert.equal(f,v);F.splice(k,1,[d,e,v+1],[e,f,v+1],[f,d,v+1]);}return F;}
+for(let t=2;t<=80;t++){let F=matchedTriang(t),R=fromFaces(F,2*t),es=new Map,words=new Map;function add(u,W){W=W.slice().sort((a,b)=>a-b);assert(!W.some(x=>W.includes(x^1)));let k=W.join(',');assert(!words.has(k));words.set(k,u);}
+let E=[];for(let a=0;a<2*t;a++)for(let b of R[a])if(a<b&&b!==(a^1))E.push([a,b]);assert.equal(E.length,5*t-6);
+for(let[a,b]of E){let v=sub(R,a,b);es.set(ek(a,b),v);add(v,[a,b]);count.sharpDoubletons++;}
+let q=0;for(let f of F)if(!f.some(a=>f.includes(a^1))){add(insert(R,f,es),f);q++;count.sharpTriples++;}assert.equal(q,2*t-4);
+for(let a=0;a<2*t;a++)add(leaf(R,a),[a]);let v=R.length;R.push([]);add(v,[]);assert.equal(words.size,9*t-9);
+count.sharpRotations+=verify(R);count.sharpBanks++;count.sharpWords+=words.size;
+let W=[...words.values()].map(v=>R[v].slice().sort((a,b)=>a-b));for(let i=0;i<W.length;i++)for(let j=i;j<W.length;j++){let bad=W[i].some(a=>W[j].includes(a^1));let req=new Set([...W[i],...W[j]]);assert.equal(bad,[...req].some(a=>req.has(a^1)));if(i===j)assert(!bad);if(t<=7){let ok=false;for(let z=0;z<1<<t;z++)if([...req].every(a=>((z>>(a>>1))&1)===(a&1))){ok=true;break;}assert.equal(bad,!ok);}count.sharpRelations++;}}
+for(let t=3;t<=70;t++){let F=triang(t),R=fromFaces(F,t),es=new Map,E=[];for(let a=0;a<t;a++)for(let b of R[a])if(a<b)E.push([a,b]);let hi=[],low=[];for(let[a,b]of E){let v=sub(R,a,b);es.set(ek(a,b),v);low.push(v);}for(let f of F)hi.push(insert(R,f,es));for(let a=0;a<t;a++)low.push(leaf(R,a));low.push(R.length);R.push([]);let mate=[];for(let a=0;a<t;a++)mate.push(leaf(R,a));assert.equal(hi.length,2*t-4);assert.equal(low.length,4*t-5);verify(R);let S=[...hi,...low];for(let v of S){assert(R[v].every(a=>a<t));for(let u of S){assert(R[u].every(a=>a<t));count.compatibleRelations++;}}count.compatibleBanks++;count.compatibleHigh+=hi.length;count.compatibleLow+=low.length;}
+function checkClone(kind,t,k){let R=Array.from({length:2*t},(_,a)=>[a^1]),p=0,q=1;function add(L){let v=R.length;R.push(L.slice());for(let a of L)R[a].push(v);return v;}let u,W=[];
+if(kind===0){let b=add([]);u=add([p,b]);let z=add([q]);W=[b,z];}
+else if(kind===1){let b=add([]),c=add([]);u=add([b,c]);W=[b,c];}
+else if(kind===2){u=t===1?add([p]):add([p,2]);W=[add([q])];if(t>1)W.push(add([3]));}else{u=add([]);}
+verify(R);let S=[u];for(let j=0;j<k;j++){let v=clone(R,u);S.push(v);count.clones++;if(kind===0)count.directMixedClones++;else if(kind===1)count.directOnlyClones++;else if(kind===2)count.hiddenOnlyClones++;else count.isolatedClones++;}
+function conflict(a,b){return R[a].includes(b)||R[a].filter(x=>x<2*t).some(s=>R[b].includes(s^1));}
+for(let v of S)for(let b=2*t;b<R.length;b++){assert.equal(conflict(v,b),W.includes(b));if(b!==v)count.replicaPairs++;}assert(R[u].length<=2);count.cloneBanks++;}
+for(let t=1;t<=12;t++)for(let k of [2,5,17,43])for(let kind=0;kind<4;kind++)checkClone(kind,t,k);
+let sha=crypto.createHash('sha256').update(JSON.stringify(count)).digest('hex');console.log(JSON.stringify({...count,sha}));
