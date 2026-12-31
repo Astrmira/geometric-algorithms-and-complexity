@@ -1,0 +1,1 @@
+Both exact native JSON controls reproduced. The strict navigation row tests, independent crossings and spanning-tree counts establish that neither unicyclic graph contains any plane spanning tree using only its own edges. The six-point Hamiltonian cycle removes bridge dependence. No assertion about the minimum possible n, global length optimality, or arbitrary added new edges.
