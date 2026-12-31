@@ -1,0 +1,28 @@
+{
+  "title": "Exact independent stochastic marked affine foliation transport with finite full-dimensional convex label cells",
+  "scope": "Strong marked affine conjecture resolved for finite labeled convex full-dimensional cells, pairwise nonparallel scalar affine maps, independent continuous-profile marked Poisson intervals, finite feasible LP of ALL local weighted pressure constraints. Exact h C→LP all moments; explicit k=1 no-matching and empty availability bin omission; rigorous label availability/AC smoothing/colored slot policies. Nonlinear physical C4 and correlated distinct-index stock transfer separate.",
+  "files": {
+    "proof.md": {
+      "sha256": "f81f62ae667a650e873a915bc57133bb632000821b42e2a82c9f4f4b033de34e",
+      "bytes": 41268
+    },
+    "check.py": {
+      "sha256": "278a2b73ccfa0b930602c6568b3faa2c91f0faa99994ff4ca1cda99f537fce15",
+      "bytes": 2282
+    },
+    "result.txt": {
+      "sha256": "7e6b310fac312033a075c4804f9e76bfdee1e9a945811c4ee41f03ab0f2880bc",
+      "bytes": 25
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 600 3138 1012 5000",
+  "controls": "600 exact forbidden-color elimination banks,3138 demands,1012 real first-cut projection availability checks,5000 per-color thinning/deficit identities",
+  "dependencies": [
+    "c4_weighted_mark_pressure_capacity_final",
+    "c4_stochastic_affine_foliation_unmarked_full_final",
+    "c4_three_atom_physical_pressure_strict_lp_final",
+    "c4_full_rank_transport_phase_conjecture_final",
+    "External: Alon–Yuster On a hypergraph matching problem Thm1.1 (Pippenger), https://web.math.princeton.edu/~nalon/PDFS/ayhyper2.pdf"
+  ]
+}
