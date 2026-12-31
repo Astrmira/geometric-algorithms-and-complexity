@@ -1,0 +1,70 @@
+{
+  "entry": "python verify.py 117 > replay-117.json; python verify.py 119 > replay-119.json; python check_cones.py",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "97142d67907a02f758bdc2d7cc4cac673e6dc28d9cea284e88b3dfb2136d4c1d",
+      "bytes": 10052,
+      "stored_note": true
+    },
+    {
+      "name": "certificate-117.json",
+      "sha256": "ec375043149d823f2f138aeef6e122af2d2d59d98cf535203e07d76639d86344",
+      "bytes": 6155,
+      "stored_note": true
+    },
+    {
+      "name": "certificate-119.json",
+      "sha256": "a0a469dce09a8ba969d11cb3c446b648fa81c5ce659d2a19d8ed21cd7bab89b9",
+      "bytes": 7679,
+      "stored_note": true
+    },
+    {
+      "name": "verify.py",
+      "sha256": "e2be3e9cc60e0745bc751073971c50c8fb42869d391f9c28bb16ba2df5f7f81b",
+      "bytes": 2485,
+      "stored_note": true
+    },
+    {
+      "name": "cones.py",
+      "sha256": "1fc1ee13dabbfaa6565f04e4aa8c69a4d7cfdfe39649e6415df0e773bdf6d0c2",
+      "bytes": 2850,
+      "stored_note": true
+    },
+    {
+      "name": "weak_input.json",
+      "sha256": "6f30072204dd0da83e9dcbf916ae885c091a38cea66991174890ef3ac464561b",
+      "bytes": 5449,
+      "stored_note": true
+    },
+    {
+      "name": "check_cones.py",
+      "sha256": "9d688117498ef18a5ce03fcd83a210cdc91917c904541e40d575f34ccff5bd82",
+      "bytes": 1815,
+      "stored_note": true
+    },
+    {
+      "name": "cones.replay.json",
+      "sha256": "88677cf677590d4742b197bc351409bee017194ad13d6d1eff8b388b292aed8c",
+      "bytes": 23105,
+      "stored_note": true
+    },
+    {
+      "name": "replay-117.json",
+      "sha256": "dd7a86d5c1ea755a59894abc9b71c735a445f737578759fdd7a7f9529d2fb4f2",
+      "bytes": 275009,
+      "stored_note": false
+    },
+    {
+      "name": "replay-119.json",
+      "sha256": "ff6798ba842bec3c507fb2f64a2e2254c0012f8d31b45768e9d9130c389a9f12",
+      "bytes": 272578,
+      "stored_note": false
+    }
+  ],
+  "dependencies": [
+    "core.py",
+    "circuits.py"
+  ],
+  "scope": "Two genuine ordinary physical 13-point critical stocks 117/119 true triples, both 0 safe five; fixed weak score derivative cone elimination, canonical opposite-form obstruction; no free H16 claim."
+}

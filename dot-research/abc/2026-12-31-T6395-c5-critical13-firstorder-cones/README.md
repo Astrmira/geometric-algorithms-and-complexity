@@ -1,0 +1,3 @@
+# C5 two genuine critical13 stocks and first-order score-increment elimination
+
+Shared exact base 110 true triples/18 omissions; two jointly certified real perturbations have 117 and 119 actual strict three-traces, zero safe fives each. An exact opposite-form dependence rules out the specified canonical weak score directions, not the actual target stock. Changing weak directions and eliminating score increments yields two new physical critical prefixes, not a new H(13,3) value or an unrestricted H16 witness. Root independently reviewed the strict linear alternative and reran both full native physical catalogues and cone checker: all three output hashes identical to manifest. Generated large outputs are reproducible.
