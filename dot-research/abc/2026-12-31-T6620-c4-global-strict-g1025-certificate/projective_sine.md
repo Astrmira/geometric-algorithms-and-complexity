@@ -1,0 +1,14 @@
+# Additional exact geometric branch: cross-frame projective sine equality
+
+Let (v_i) be any four nonzero chord vectors in the same physical plane; distinct chord labels need not define distinct projective directions. For any invertible linear change of frame (T), let (s_{ij}(T)=|\det(Tv_i,Tv_j)|/(\|Tv_i\|\|Tv_j\|)=\sin(\pi\,\alpha_{ij}(T))\ge0), where \(\alpha_{ij}\in[0,1]\) is their positive angular difference in the common projective ordering chart. If P,Q are two perfect matchings of the four labels, then the product over P of \(s_{ij}(T)\) is the product over P of \(|\det(v_i,v_j)|\) times \(|\det T|^2/\prod_j\|Tv_j\|\). The same common factor occurs for Q. Thus, for any two of the three metric frames A,B, the products of the following four sines agree exactly:
+
+ L = [A,P_1; A,P_2; B,Q_1; B,Q_2]
+ R = [A,Q_1; A,Q_2; B,P_1; B,P_2].
+
+No division by a possibly zero determinant is used. For chart-known angular order all four necessary pair differences are known affine forms of the 84 direction variables. We choose only pairs whose order is provable from the original strict triangle orders by transitive closure. This does not require ordering unrelated chord lines. Equal directions cannot occur within a strictly ordered pair, but the product identity itself is also valid in degenerate parallel controls.
+
+For any matching permutation \(P\) of the four factors, equality of the nonnegative sine products means at least one factor L_i has sine ≤ sine R_{P_i}. For raw normalized angle a, b∈[0,1], this implies either a≤b' or a≥1−b', where b'=b or 1−b, independently of which reflection is specified in the certificate. Each is an exact affine closed inequality. Hence the eight children, formed by prefix negation of previous tests and addition of the current test, cover every physical candidate. No numerical choice changes this coverage. Rows are regenerated from four edge labels, the two matching indices, two frame offsets, permutation, and four reflection bits.
+
+Independent literal rational control: three real 8-point banks, one with many parallel chords, three positive diagonal frames. 552825 exactly equal squared-sine product computations, 72567 zero products included, and 21432 independently checked permutation/reflection union tests using signed squared cosines (no float). This supports the exact algebraic proof; it is not itself the G=41/4 exclusion.
+
+This additional branch may only be adopted if its LP pruning economics beats the existing sine-law cycle; it does not change the theorem's trust boundary. Numeric search chooses a branch, exact replay regenerates its eight children and verifies positive integer leaf combinations. Existing direction-order and all earlier branch types remain supported. Specified whole-stock lower bound remains 10 until every one of seven cases closes.
