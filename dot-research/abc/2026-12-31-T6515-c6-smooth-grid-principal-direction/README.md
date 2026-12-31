@@ -1,0 +1,3 @@
+# C6: smooth spherical macro-grid direction obstruction
+
+Positive combinatorial direction-clique target is not a physical construction. Fixed C³ immersed S³ two-surface with dense grid supports symmetric outside pairs only along at most two principal directions unless umbilic. Three directions force umbilicity and a 3-flat, then strict long-row clique contradicts planarity. Uniform varying-surface curvature gap times sin² angle ≤O(h^{2/3}), conditional on regularity. Native Python JSONL exact match for nine real sphere stocks. Does not exclude discrete changing stocks, near-umbilic singular limits, weak multi-macro supports or unrestricted C6.
