@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	b102a3480622e66f64dcfa745c5d659bb396dfc78a0a5255c3104a1d833baa2a	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	e56417ef54fdaebc60242ddd0a0692fe77cc9ba0019e81966149165309b73b65	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1354,6 +1354,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	b1
 2329	笔记	notes/2329_saving_a_power_for_every_mask_of_an_unbalanced_recovery_tree.md	不平衡图的二叉恢复树，每种叶位组合都有严格余量	424,2328,2319	-	0e8e89e15b3858bb0b73aaa91bc2398bfb24c9a89587edc335958017fce3e400	-	-
 2330	笔记	notes/2330_sublinear_interpolation_seeds_for_any_positive_row_exponent.md	每行只保留任意固定正幂个位置，也能用少于一次幂的种子	2319,2329,2328	-	91b37046b3cbdf77c862470d72b71bdb19d39199c140c3b59e2b53f112270719	-	-
 2331	笔记	notes/2331_the_square_threshold_for_rowwise_rational_positions.md	逐行另选原点和单位的短有理位置，临界早图也只有平方量级	2326,2327,2330,2318,1901,2321	-	b7bc37a57aecb048f8515ee2dfeae4cb0c4dacde7b1136c8177fd871cd998951	-	-
+2332	笔记	notes/2332_rowwise_positions_in_a_common_growing_number_field.md	平方门槛允许同一数域，次数可以增长	2331,2326,2318	-	71ae201ccc665c8be83e3b36e07c70b0b68a6f708c3482c651768cdd24593d8c	-	-
+2333	笔记	notes/2333_partial_covers_of_one_side_of_the_early_graph.md	只覆盖固定早图的一侧子集，多少组会迫使超过平方的双坐标读数	1933,2318,1901,2330	-	ec5da0de94dc7118caa69f45d2f25d5da4575c9203da29899081b40b1a6d3e23	-	-
+2334	笔记	notes/2334_partial_activation_with_a_position_degree_guarantee.md	预算不足以激活整表时，找到一个保住位置度数的部分	2319	-	05927043b80b5cf5ee2a18df189d26da20816675e07e9a267b511f56fa01ccf6	-	-
+2335	笔记	notes/2335_the_distribution_of_successful_rowwise_predictions.md	逐行有理位置的命中数分布与 $7/2$ 次幂总量	2332,2333,2334,2331,2319,2326,2318	-	da285cb5eb52aeb1b043ed501d011ff7c466c419b12569403a31602245846cd6	-	-
+2336	笔记	notes/2336_lifting_short_affine_ratio_records_to_an_exact_line_drawing.md	把一维表中的近似有理比例搬到真正的直线图上	2332,2334,2331	-	542941e4846b9746b2149ae3ee3987580e32c6dfe1478dfead126b69555fa095	-	-
+2337	笔记	notes/2337_five_powers_for_nearby_ratios_in_a_common_number_field.md	临界早图中，间距比靠近短数域元素的同行三元组至多有 $m^{5+o(1)}$ 个	2335,2336,2332	-	fe7fff54dbc17640a2ca6c0c8efa921a2676dbad9eb7da8a79b733a0f2f8e922	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1806,4 +1812,5 @@ triangular_translations_first_order_rank_and_sampled_loss.py	复算	experiments/
 quadratic_stationarity_parametric_vertices_and_flag_predictions.py	复算	experiments/handbook_20261223/quadratic_stationarity_parametric_vertices_and_flag_predictions.py	2311–2318 双齐次消元矩阵的满秩与退化、参数多面体的两种消元、逐旗双向代换	2311,2312,2313,2314,2315,2316,2317,2318	-	b9da363f75c86c874dee7bf2f9f7b95da5cffcd4b026c461daed9aa07b46dd55	experiments/handbook_20261223/全量复算.txt#L1981-L1984	9d7452caa926f0230783ce882f9cf3498a61269050c6c1147d3d81324f4b623a
 activation_colors_late_exponents_and_directional_derivatives.py	复算	experiments/handbook_20261223/activation_colors_late_exponents_and_directional_derivatives.py	2319–2323 重色与异点配对计数、插值种子费用、退化偏导在逐线微扰后的读取	2319,2320,2321,2322,2323	-	6b3ecf0d41f5a4c402e84d824c7aba422a3026905ee4a92dc81b7262fc2c997e	experiments/handbook_20261223/全量复算.txt#L1986-L1989	56f873ba2839358babda8218068cacb720342ea9489697a1910e852a4292024e
 contact_selectors_masks_and_homogeneous_recovery.py	复算	experiments/handbook_20261223/contact_selectors_masks_and_homogeneous_recovery.py	2324–2331 高阶接触、选择多项式求值秩、全部叶位指定递推、齐次插值和线性修正	2324,2325,2326,2327,2328,2329,2330,2331	-	7ee367b5edb33560cae60ef326381cb9f87721d18d98d400d5522f47de28a6cd	experiments/handbook_20261223/全量复算.txt#L1991-L1995	b015d3e9bbfe456f72f67b1136747a71f413bfcac596ffe759aab3ad784cb285
+number_field_ratios_partial_covers_and_rowwise_moments.py	复算	experiments/handbook_20261223/number_field_ratios_partial_covers_and_rowwise_moments.py	2332–2337 二次数域换基、共线记录与有序三元组计数、子集覆盖和逐行命中数矩	2332,2333,2334,2335,2336,2337	-	2a0131115e855412c06d7aae9d4128de3fb78ba4167e2bfc4bbb7caa66aa4502	experiments/handbook_20261223/全量复算.txt#L1997-L2001	4b20c1a087d36b894c2a3539fac12455768146d48d717b28f4a587545470352f
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

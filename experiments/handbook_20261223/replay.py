@@ -256,7 +256,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "triangular_translations_first_order_rank_and_sampled_loss",
          "quadratic_stationarity_parametric_vertices_and_flag_predictions",
          "activation_colors_late_exponents_and_directional_derivatives",
-         "contact_selectors_masks_and_homogeneous_recovery")
+         "contact_selectors_masks_and_homogeneous_recovery",
+         "number_field_ratios_partial_covers_and_rowwise_moments")
 
 
 def main():
