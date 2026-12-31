@@ -1,0 +1,5 @@
+# T8505 — cubic heat homotopy and revised C4 conjecture program
+
+C7: common cubic heat transform has monotone pair discriminants but not monotone whole-envelope length; exact positive limit upper coefficient hull chain and negative U,L,U three-band limit, generic O(n³) event inventory, local update formulas. Root exact integer/Sturm replay MATCH (47 whole-axis checks). Included 31-bank high-precision event traces are explicitly exploratory, not a full exact exclusion of 162 or a free-clock proof.
+
+C4: revised conjectures ONLY, not theorem claims: joint two-mass/additive representation spectrum, dominant signed half-gap packing, universal directional local birth compression. Records which earlier guesses were proved or falsified; no bare-antichain or non-Frostman single-scale conjecture revived.
