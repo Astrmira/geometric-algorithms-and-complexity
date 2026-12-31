@@ -1,0 +1,29 @@
+{
+  "title": "Uniform joint local Poisson limit for true conic guard windows and correlated marked transport via two-block asymptotic independence",
+  "scope": "A: actual Poissonized finite common-index conic groups with finite origin marks, any fixed finite disjoint O(h) blocks incl adjacent, joint independent marked Poisson limit & uniform moments. B: exact nonlinear marked weighted pressure transport theorem for groups independent across groups, within-group local two-disjoint-block convergence+moments, each request individually feasible in labeled domain. Fixed n monotone transfer scoped. Actual general physical full-outsider mark compatibility remains separate.",
+  "files": {
+    "proof.md": {
+      "sha256": "9976103234db6473bbc0a63125a71e3cd1acd2ba58b59cbd6eef3759734bf57f",
+      "bytes": 41897
+    },
+    "check.py": {
+      "sha256": "69b0d8a6fba96ead1cb11e332983e94784f178dc8a41ea2a0e45e48653f20218",
+      "bytes": 1938
+    },
+    "result.txt": {
+      "sha256": "92542989a28fa18f36514eed27e8445b56d30edd834628bd217cbebee3dee8a5",
+      "bytes": 25
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 270 2160 19180 510",
+  "controls": "270 exact signless rank banks,2160 arbitrary RHS center systems,19180 actual lattice solution controls,510 cluster component exponent checks",
+  "dependencies": [
+    "c4_line_conic_renewal_single_atom_constant_final",
+    "c4_marked_shape_transport_lower_final",
+    "c4_true_guard_mark_pressure_final",
+    "c4_stochastic_affine_marked_transport_full_final",
+    "c4_stochastic_nonlinear_submersion_transport_final",
+    "c4_stochastic_affine_foliation_unmarked_full_final"
+  ]
+}
