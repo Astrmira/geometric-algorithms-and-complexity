@@ -1,0 +1,1965 @@
+{
+  "stats": {
+    "asserts": 160825,
+    "banks": 70,
+    "directions": 1820,
+    "rayCalls": 600,
+    "supportCalls": 5304,
+    "rankAccess": 53849,
+    "evals": 43250,
+    "binarySteps": 47586,
+    "rightChainVertices": 53605,
+    "radialSupport": 1468,
+    "radialRay": 300,
+    "lorentzZero": 81,
+    "lorentzPositive": 1687,
+    "lorentzEdgeInterior": 813,
+    "exhaustiveEdges": 206388,
+    "physicalRoundTrips": 4697,
+    "maxRankAccess": 82
+  },
+  "banks": [
+    {
+      "name": "rational-circle-8",
+      "inputLabels": 8,
+      "hullVertices": 8,
+      "stats": {
+        "asserts": 940,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 752,
+        "evals": 584,
+        "binarySteps": 554,
+        "rightChainVertices": 128,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 416,
+        "physicalRoundTrips": 8,
+        "maxRankAccess": 34
+      }
+    },
+    {
+      "name": "rational-circle-16",
+      "inputLabels": 16,
+      "hullVertices": 16,
+      "stats": {
+        "asserts": 1174,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 942,
+        "evals": 705,
+        "binarySteps": 734,
+        "rightChainVertices": 232,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 832,
+        "physicalRoundTrips": 16,
+        "maxRankAccess": 6
+      }
+    },
+    {
+      "name": "rational-circle-32",
+      "inputLabels": 32,
+      "hullVertices": 32,
+      "stats": {
+        "asserts": 1612,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 1098,
+        "evals": 830,
+        "binarySteps": 920,
+        "rightChainVertices": 440,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 1664,
+        "physicalRoundTrips": 32,
+        "maxRankAccess": 7
+      }
+    },
+    {
+      "name": "rational-circle-64",
+      "inputLabels": 64,
+      "hullVertices": 64,
+      "stats": {
+        "asserts": 2440,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 1228,
+        "evals": 950,
+        "binarySteps": 1098,
+        "rightChainVertices": 856,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 3328,
+        "physicalRoundTrips": 64,
+        "maxRankAccess": 5
+      }
+    },
+    {
+      "name": "rational-circle-128",
+      "inputLabels": 128,
+      "hullVertices": 128,
+      "stats": {
+        "asserts": 4074,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 1372,
+        "evals": 1071,
+        "binarySteps": 1278,
+        "rightChainVertices": 1688,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 6656,
+        "physicalRoundTrips": 128,
+        "maxRankAccess": 6
+      }
+    },
+    {
+      "name": "rational-circle-256",
+      "inputLabels": 256,
+      "hullVertices": 256,
+      "stats": {
+        "asserts": 7332,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 1552,
+        "evals": 1227,
+        "binarySteps": 1487,
+        "rightChainVertices": 3352,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 13312,
+        "physicalRoundTrips": 256,
+        "maxRankAccess": 5
+      }
+    },
+    {
+      "name": "rational-circle-512",
+      "inputLabels": 512,
+      "hullVertices": 512,
+      "stats": {
+        "asserts": 13770,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 1727,
+        "evals": 1378,
+        "binarySteps": 1691,
+        "rightChainVertices": 6680,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 26624,
+        "physicalRoundTrips": 512,
+        "maxRankAccess": 6
+      }
+    },
+    {
+      "name": "rational-circle-1024",
+      "inputLabels": 1024,
+      "hullVertices": 1024,
+      "stats": {
+        "asserts": 26612,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 1912,
+        "evals": 1537,
+        "binarySteps": 1901,
+        "rightChainVertices": 13336,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 53248,
+        "physicalRoundTrips": 1024,
+        "maxRankAccess": 7
+      }
+    },
+    {
+      "name": "ellipse-16",
+      "inputLabels": 16,
+      "hullVertices": 16,
+      "stats": {
+        "asserts": 1293,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 32,
+        "supportCalls": 78,
+        "rankAccess": 817,
+        "evals": 633,
+        "binarySteps": 865,
+        "rightChainVertices": 232,
+        "radialSupport": 10,
+        "radialRay": 16,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 832,
+        "physicalRoundTrips": 16,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "ellipse-64",
+      "inputLabels": 64,
+      "hullVertices": 64,
+      "stats": {
+        "asserts": 2733,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 32,
+        "supportCalls": 78,
+        "rankAccess": 1220,
+        "evals": 874,
+        "binarySteps": 1275,
+        "rightChainVertices": 856,
+        "radialSupport": 10,
+        "radialRay": 16,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 3328,
+        "physicalRoundTrips": 64,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "ellipse-256",
+      "inputLabels": 256,
+      "hullVertices": 256,
+      "stats": {
+        "asserts": 8309,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 32,
+        "supportCalls": 78,
+        "rankAccess": 1590,
+        "evals": 1165,
+        "binarySteps": 1732,
+        "rightChainVertices": 3352,
+        "radialSupport": 10,
+        "radialRay": 16,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 13312,
+        "physicalRoundTrips": 256,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "ellipse-1024",
+      "inputLabels": 1024,
+      "hullVertices": 1024,
+      "stats": {
+        "asserts": 30275,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 32,
+        "supportCalls": 78,
+        "rankAccess": 1943,
+        "evals": 1464,
+        "binarySteps": 2203,
+        "rightChainVertices": 13336,
+        "radialSupport": 10,
+        "radialRay": 16,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 15,
+        "exhaustiveEdges": 53248,
+        "physicalRoundTrips": 1024,
+        "maxRankAccess": 6
+      }
+    },
+    {
+      "name": "outside-cone-8",
+      "inputLabels": 8,
+      "hullVertices": 6,
+      "stats": {
+        "asserts": 748,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 16,
+        "supportCalls": 78,
+        "rankAccess": 442,
+        "evals": 291,
+        "binarySteps": 493,
+        "rightChainVertices": 114,
+        "radialSupport": 18,
+        "radialRay": 8,
+        "lorentzZero": 12,
+        "lorentzPositive": 14,
+        "lorentzEdgeInterior": 1,
+        "exhaustiveEdges": 312,
+        "physicalRoundTrips": 8,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "outside-cone-16",
+      "inputLabels": 16,
+      "hullVertices": 10,
+      "stats": {
+        "asserts": 951,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 16,
+        "supportCalls": 78,
+        "rankAccess": 499,
+        "evals": 333,
+        "binarySteps": 610,
+        "rightChainVertices": 177,
+        "radialSupport": 18,
+        "radialRay": 8,
+        "lorentzZero": 12,
+        "lorentzPositive": 14,
+        "lorentzEdgeInterior": 1,
+        "exhaustiveEdges": 520,
+        "physicalRoundTrips": 16,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "outside-cone-64",
+      "inputLabels": 64,
+      "hullVertices": 36,
+      "stats": {
+        "asserts": 2223,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 16,
+        "supportCalls": 78,
+        "rankAccess": 722,
+        "evals": 514,
+        "binarySteps": 928,
+        "rightChainVertices": 574,
+        "radialSupport": 18,
+        "radialRay": 8,
+        "lorentzZero": 12,
+        "lorentzPositive": 14,
+        "lorentzEdgeInterior": 2,
+        "exhaustiveEdges": 1872,
+        "physicalRoundTrips": 64,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "outside-cone-256",
+      "inputLabels": 256,
+      "hullVertices": 138,
+      "stats": {
+        "asserts": 7067,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 16,
+        "supportCalls": 78,
+        "rankAccess": 965,
+        "evals": 708,
+        "binarySteps": 1282,
+        "rightChainVertices": 2154,
+        "radialSupport": 18,
+        "radialRay": 8,
+        "lorentzZero": 12,
+        "lorentzPositive": 14,
+        "lorentzEdgeInterior": 0,
+        "exhaustiveEdges": 7176,
+        "physicalRoundTrips": 256,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "special-16",
+      "inputLabels": 3,
+      "hullVertices": 3,
+      "stats": {
+        "asserts": 603,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 30,
+        "supportCalls": 78,
+        "rankAccess": 333,
+        "evals": 215,
+        "binarySteps": 362,
+        "rightChainVertices": 64,
+        "radialSupport": 11,
+        "radialRay": 15,
+        "lorentzZero": 9,
+        "lorentzPositive": 17,
+        "lorentzEdgeInterior": 2,
+        "exhaustiveEdges": 156,
+        "physicalRoundTrips": 3,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "special-17",
+      "inputLabels": 3,
+      "hullVertices": 3,
+      "stats": {
+        "asserts": 514,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 14,
+        "supportCalls": 78,
+        "rankAccess": 278,
+        "evals": 197,
+        "binarySteps": 322,
+        "rightChainVertices": 61,
+        "radialSupport": 19,
+        "radialRay": 7,
+        "lorentzZero": 16,
+        "lorentzPositive": 10,
+        "lorentzEdgeInterior": 0,
+        "exhaustiveEdges": 156,
+        "physicalRoundTrips": 3,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "special-18",
+      "inputLabels": 2,
+      "hullVertices": 2,
+      "stats": {
+        "asserts": 514,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 0,
+        "rankAccess": 0,
+        "evals": 0,
+        "binarySteps": 0,
+        "rightChainVertices": 0,
+        "radialSupport": 0,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 0,
+        "lorentzEdgeInterior": 0,
+        "exhaustiveEdges": 208,
+        "physicalRoundTrips": 2,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "special-19",
+      "inputLabels": 1,
+      "hullVertices": 2,
+      "stats": {
+        "asserts": 513,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 0,
+        "rankAccess": 0,
+        "evals": 0,
+        "binarySteps": 0,
+        "rightChainVertices": 0,
+        "radialSupport": 0,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 0,
+        "lorentzEdgeInterior": 0,
+        "exhaustiveEdges": 208,
+        "physicalRoundTrips": 1,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "special-20",
+      "inputLabels": 4,
+      "hullVertices": 3,
+      "stats": {
+        "asserts": 645,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 26,
+        "supportCalls": 78,
+        "rankAccess": 371,
+        "evals": 250,
+        "binarySteps": 370,
+        "rightChainVertices": 67,
+        "radialSupport": 13,
+        "radialRay": 13,
+        "lorentzZero": 8,
+        "lorentzPositive": 18,
+        "lorentzEdgeInterior": 3,
+        "exhaustiveEdges": 156,
+        "physicalRoundTrips": 4,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "special-21",
+      "inputLabels": 3,
+      "hullVertices": 3,
+      "stats": {
+        "asserts": 849,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 16,
+        "supportCalls": 78,
+        "rankAccess": 526,
+        "evals": 499,
+        "binarySteps": 442,
+        "rightChainVertices": 73,
+        "radialSupport": 18,
+        "radialRay": 8,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 11,
+        "exhaustiveEdges": 156,
+        "physicalRoundTrips": 3,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-0",
+      "inputLabels": 8,
+      "hullVertices": 5,
+      "stats": {
+        "asserts": 908,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 12,
+        "supportCalls": 78,
+        "rankAccess": 631,
+        "evals": 538,
+        "binarySteps": 517,
+        "rightChainVertices": 94,
+        "radialSupport": 20,
+        "radialRay": 6,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 11,
+        "exhaustiveEdges": 260,
+        "physicalRoundTrips": 8,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-1",
+      "inputLabels": 9,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 956,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 10,
+        "supportCalls": 78,
+        "rankAccess": 692,
+        "evals": 582,
+        "binarySteps": 560,
+        "rightChainVertices": 121,
+        "radialSupport": 21,
+        "radialRay": 5,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 15,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 9,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-2",
+      "inputLabels": 10,
+      "hullVertices": 6,
+      "stats": {
+        "asserts": 925,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 4,
+        "supportCalls": 78,
+        "rankAccess": 679,
+        "evals": 562,
+        "binarySteps": 523,
+        "rightChainVertices": 105,
+        "radialSupport": 24,
+        "radialRay": 2,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 10,
+        "exhaustiveEdges": 312,
+        "physicalRoundTrips": 10,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-3",
+      "inputLabels": 11,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 954,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 701,
+        "evals": 578,
+        "binarySteps": 550,
+        "rightChainVertices": 124,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 11,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-4",
+      "inputLabels": 12,
+      "hullVertices": 5,
+      "stats": {
+        "asserts": 920,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 32,
+        "supportCalls": 78,
+        "rankAccess": 521,
+        "evals": 523,
+        "binarySteps": 561,
+        "rightChainVertices": 83,
+        "radialSupport": 10,
+        "radialRay": 16,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 17,
+        "exhaustiveEdges": 260,
+        "physicalRoundTrips": 12,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-5",
+      "inputLabels": 13,
+      "hullVertices": 6,
+      "stats": {
+        "asserts": 916,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 676,
+        "evals": 567,
+        "binarySteps": 531,
+        "rightChainVertices": 105,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 312,
+        "physicalRoundTrips": 13,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-6",
+      "inputLabels": 14,
+      "hullVertices": 5,
+      "stats": {
+        "asserts": 877,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 12,
+        "supportCalls": 78,
+        "rankAccess": 577,
+        "evals": 541,
+        "binarySteps": 518,
+        "rightChainVertices": 84,
+        "radialSupport": 20,
+        "radialRay": 6,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 15,
+        "exhaustiveEdges": 260,
+        "physicalRoundTrips": 14,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-7",
+      "inputLabels": 15,
+      "hullVertices": 8,
+      "stats": {
+        "asserts": 929,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 694,
+        "evals": 566,
+        "binarySteps": 576,
+        "rightChainVertices": 119,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 416,
+        "physicalRoundTrips": 15,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-8",
+      "inputLabels": 16,
+      "hullVertices": 10,
+      "stats": {
+        "asserts": 1061,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 851,
+        "evals": 651,
+        "binarySteps": 650,
+        "rightChainVertices": 175,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 10,
+        "exhaustiveEdges": 520,
+        "physicalRoundTrips": 16,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-9",
+      "inputLabels": 17,
+      "hullVertices": 9,
+      "stats": {
+        "asserts": 1014,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 4,
+        "supportCalls": 78,
+        "rankAccess": 783,
+        "evals": 608,
+        "binarySteps": 618,
+        "rightChainVertices": 151,
+        "radialSupport": 24,
+        "radialRay": 2,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 9,
+        "exhaustiveEdges": 468,
+        "physicalRoundTrips": 17,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-10",
+      "inputLabels": 18,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 921,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 692,
+        "evals": 570,
+        "binarySteps": 536,
+        "rightChainVertices": 111,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 11,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 18,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-11",
+      "inputLabels": 19,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 939,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 704,
+        "evals": 565,
+        "binarySteps": 535,
+        "rightChainVertices": 122,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 9,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 19,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-12",
+      "inputLabels": 20,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 972,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 12,
+        "supportCalls": 78,
+        "rankAccess": 689,
+        "evals": 582,
+        "binarySteps": 565,
+        "rightChainVertices": 122,
+        "radialSupport": 20,
+        "radialRay": 6,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 20,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-13",
+      "inputLabels": 21,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 975,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 4,
+        "supportCalls": 78,
+        "rankAccess": 769,
+        "evals": 594,
+        "binarySteps": 546,
+        "rightChainVertices": 126,
+        "radialSupport": 24,
+        "radialRay": 2,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 11,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 21,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-14",
+      "inputLabels": 22,
+      "hullVertices": 8,
+      "stats": {
+        "asserts": 1009,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 10,
+        "supportCalls": 78,
+        "rankAccess": 729,
+        "evals": 581,
+        "binarySteps": 602,
+        "rightChainVertices": 118,
+        "radialSupport": 21,
+        "radialRay": 5,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 416,
+        "physicalRoundTrips": 22,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-15",
+      "inputLabels": 23,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 914,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 690,
+        "evals": 561,
+        "binarySteps": 536,
+        "rightChainVertices": 117,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 11,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 23,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-16",
+      "inputLabels": 24,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 957,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 4,
+        "supportCalls": 78,
+        "rankAccess": 718,
+        "evals": 592,
+        "binarySteps": 551,
+        "rightChainVertices": 120,
+        "radialSupport": 24,
+        "radialRay": 2,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 13,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 24,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-17",
+      "inputLabels": 25,
+      "hullVertices": 10,
+      "stats": {
+        "asserts": 971,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 732,
+        "evals": 607,
+        "binarySteps": 630,
+        "rightChainVertices": 136,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 520,
+        "physicalRoundTrips": 25,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-18",
+      "inputLabels": 26,
+      "hullVertices": 9,
+      "stats": {
+        "asserts": 974,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 2,
+        "supportCalls": 78,
+        "rankAccess": 750,
+        "evals": 593,
+        "binarySteps": 576,
+        "rightChainVertices": 129,
+        "radialSupport": 25,
+        "radialRay": 1,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 16,
+        "exhaustiveEdges": 468,
+        "physicalRoundTrips": 26,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-19",
+      "inputLabels": 27,
+      "hullVertices": 6,
+      "stats": {
+        "asserts": 896,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 10,
+        "supportCalls": 78,
+        "rankAccess": 598,
+        "evals": 550,
+        "binarySteps": 526,
+        "rightChainVertices": 93,
+        "radialSupport": 21,
+        "radialRay": 5,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 16,
+        "exhaustiveEdges": 312,
+        "physicalRoundTrips": 27,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-20",
+      "inputLabels": 28,
+      "hullVertices": 11,
+      "stats": {
+        "asserts": 950,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 10,
+        "supportCalls": 78,
+        "rankAccess": 728,
+        "evals": 620,
+        "binarySteps": 658,
+        "rightChainVertices": 157,
+        "radialSupport": 21,
+        "radialRay": 5,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 572,
+        "physicalRoundTrips": 28,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-21",
+      "inputLabels": 29,
+      "hullVertices": 8,
+      "stats": {
+        "asserts": 967,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 2,
+        "supportCalls": 78,
+        "rankAccess": 740,
+        "evals": 582,
+        "binarySteps": 563,
+        "rightChainVertices": 125,
+        "radialSupport": 25,
+        "radialRay": 1,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 416,
+        "physicalRoundTrips": 29,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-22",
+      "inputLabels": 30,
+      "hullVertices": 10,
+      "stats": {
+        "asserts": 1018,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 809,
+        "evals": 624,
+        "binarySteps": 612,
+        "rightChainVertices": 153,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 13,
+        "exhaustiveEdges": 520,
+        "physicalRoundTrips": 30,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-23",
+      "inputLabels": 31,
+      "hullVertices": 10,
+      "stats": {
+        "asserts": 984,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 748,
+        "evals": 613,
+        "binarySteps": 618,
+        "rightChainVertices": 155,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 520,
+        "physicalRoundTrips": 31,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-24",
+      "inputLabels": 32,
+      "hullVertices": 9,
+      "stats": {
+        "asserts": 988,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 783,
+        "evals": 606,
+        "binarySteps": 578,
+        "rightChainVertices": 145,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 468,
+        "physicalRoundTrips": 32,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-25",
+      "inputLabels": 8,
+      "hullVertices": 5,
+      "stats": {
+        "asserts": 875,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 12,
+        "supportCalls": 78,
+        "rankAccess": 567,
+        "evals": 536,
+        "binarySteps": 516,
+        "rightChainVertices": 86,
+        "radialSupport": 20,
+        "radialRay": 6,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 16,
+        "exhaustiveEdges": 260,
+        "physicalRoundTrips": 8,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-26",
+      "inputLabels": 9,
+      "hullVertices": 5,
+      "stats": {
+        "asserts": 856,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 12,
+        "supportCalls": 78,
+        "rankAccess": 553,
+        "evals": 534,
+        "binarySteps": 514,
+        "rightChainVertices": 79,
+        "radialSupport": 20,
+        "radialRay": 6,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 11,
+        "exhaustiveEdges": 260,
+        "physicalRoundTrips": 9,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-27",
+      "inputLabels": 10,
+      "hullVertices": 5,
+      "stats": {
+        "asserts": 904,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 12,
+        "supportCalls": 78,
+        "rankAccess": 619,
+        "evals": 540,
+        "binarySteps": 521,
+        "rightChainVertices": 99,
+        "radialSupport": 20,
+        "radialRay": 6,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 17,
+        "exhaustiveEdges": 260,
+        "physicalRoundTrips": 10,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-28",
+      "inputLabels": 11,
+      "hullVertices": 5,
+      "stats": {
+        "asserts": 861,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 10,
+        "supportCalls": 78,
+        "rankAccess": 582,
+        "evals": 539,
+        "binarySteps": 515,
+        "rightChainVertices": 84,
+        "radialSupport": 21,
+        "radialRay": 5,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 10,
+        "exhaustiveEdges": 260,
+        "physicalRoundTrips": 11,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-29",
+      "inputLabels": 12,
+      "hullVertices": 8,
+      "stats": {
+        "asserts": 990,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 757,
+        "evals": 611,
+        "binarySteps": 597,
+        "rightChainVertices": 148,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 13,
+        "exhaustiveEdges": 416,
+        "physicalRoundTrips": 12,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-30",
+      "inputLabels": 13,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 937,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 2,
+        "supportCalls": 78,
+        "rankAccess": 711,
+        "evals": 587,
+        "binarySteps": 533,
+        "rightChainVertices": 122,
+        "radialSupport": 25,
+        "radialRay": 1,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 13,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-31",
+      "inputLabels": 14,
+      "hullVertices": 6,
+      "stats": {
+        "asserts": 894,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 4,
+        "supportCalls": 78,
+        "rankAccess": 647,
+        "evals": 557,
+        "binarySteps": 514,
+        "rightChainVertices": 101,
+        "radialSupport": 24,
+        "radialRay": 2,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 312,
+        "physicalRoundTrips": 14,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-32",
+      "inputLabels": 15,
+      "hullVertices": 6,
+      "stats": {
+        "asserts": 895,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 14,
+        "supportCalls": 78,
+        "rankAccess": 576,
+        "evals": 543,
+        "binarySteps": 533,
+        "rightChainVertices": 86,
+        "radialSupport": 19,
+        "radialRay": 7,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 16,
+        "exhaustiveEdges": 312,
+        "physicalRoundTrips": 15,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-33",
+      "inputLabels": 16,
+      "hullVertices": 5,
+      "stats": {
+        "asserts": 926,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 14,
+        "supportCalls": 78,
+        "rankAccess": 608,
+        "evals": 557,
+        "binarySteps": 535,
+        "rightChainVertices": 96,
+        "radialSupport": 19,
+        "radialRay": 7,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 16,
+        "exhaustiveEdges": 260,
+        "physicalRoundTrips": 16,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-34",
+      "inputLabels": 17,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 943,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 676,
+        "evals": 555,
+        "binarySteps": 526,
+        "rightChainVertices": 103,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 17,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-35",
+      "inputLabels": 18,
+      "hullVertices": 11,
+      "stats": {
+        "asserts": 1018,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 8,
+        "supportCalls": 78,
+        "rankAccess": 764,
+        "evals": 623,
+        "binarySteps": 663,
+        "rightChainVertices": 161,
+        "radialSupport": 22,
+        "radialRay": 4,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 18,
+        "exhaustiveEdges": 572,
+        "physicalRoundTrips": 18,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-36",
+      "inputLabels": 19,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 931,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 10,
+        "supportCalls": 78,
+        "rankAccess": 665,
+        "evals": 564,
+        "binarySteps": 541,
+        "rightChainVertices": 114,
+        "radialSupport": 21,
+        "radialRay": 5,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 11,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 19,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-37",
+      "inputLabels": 20,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 941,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 12,
+        "supportCalls": 78,
+        "rankAccess": 683,
+        "evals": 567,
+        "binarySteps": 552,
+        "rightChainVertices": 121,
+        "radialSupport": 20,
+        "radialRay": 6,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 16,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 20,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-38",
+      "inputLabels": 21,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 934,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 8,
+        "supportCalls": 78,
+        "rankAccess": 638,
+        "evals": 562,
+        "binarySteps": 536,
+        "rightChainVertices": 108,
+        "radialSupport": 22,
+        "radialRay": 4,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 21,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-39",
+      "inputLabels": 22,
+      "hullVertices": 8,
+      "stats": {
+        "asserts": 969,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 4,
+        "supportCalls": 78,
+        "rankAccess": 766,
+        "evals": 593,
+        "binarySteps": 580,
+        "rightChainVertices": 130,
+        "radialSupport": 24,
+        "radialRay": 2,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 11,
+        "exhaustiveEdges": 416,
+        "physicalRoundTrips": 22,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-40",
+      "inputLabels": 23,
+      "hullVertices": 9,
+      "stats": {
+        "asserts": 963,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 6,
+        "supportCalls": 78,
+        "rankAccess": 728,
+        "evals": 580,
+        "binarySteps": 583,
+        "rightChainVertices": 129,
+        "radialSupport": 23,
+        "radialRay": 3,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 468,
+        "physicalRoundTrips": 23,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-41",
+      "inputLabels": 24,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 916,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 697,
+        "evals": 567,
+        "binarySteps": 513,
+        "rightChainVertices": 114,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 11,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 24,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-42",
+      "inputLabels": 25,
+      "hullVertices": 10,
+      "stats": {
+        "asserts": 1047,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 822,
+        "evals": 633,
+        "binarySteps": 623,
+        "rightChainVertices": 166,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 13,
+        "exhaustiveEdges": 520,
+        "physicalRoundTrips": 25,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-43",
+      "inputLabels": 26,
+      "hullVertices": 8,
+      "stats": {
+        "asserts": 950,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 726,
+        "evals": 589,
+        "binarySteps": 564,
+        "rightChainVertices": 127,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 416,
+        "physicalRoundTrips": 26,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-44",
+      "inputLabels": 27,
+      "hullVertices": 7,
+      "stats": {
+        "asserts": 899,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 2,
+        "supportCalls": 78,
+        "rankAccess": 647,
+        "evals": 550,
+        "binarySteps": 503,
+        "rightChainVertices": 106,
+        "radialSupport": 25,
+        "radialRay": 1,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 15,
+        "exhaustiveEdges": 364,
+        "physicalRoundTrips": 27,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-45",
+      "inputLabels": 28,
+      "hullVertices": 9,
+      "stats": {
+        "asserts": 1002,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 805,
+        "evals": 622,
+        "binarySteps": 599,
+        "rightChainVertices": 153,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 13,
+        "exhaustiveEdges": 468,
+        "physicalRoundTrips": 28,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-46",
+      "inputLabels": 29,
+      "hullVertices": 9,
+      "stats": {
+        "asserts": 995,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 0,
+        "supportCalls": 78,
+        "rankAccess": 813,
+        "evals": 620,
+        "binarySteps": 600,
+        "rightChainVertices": 147,
+        "radialSupport": 26,
+        "radialRay": 0,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 14,
+        "exhaustiveEdges": 468,
+        "physicalRoundTrips": 29,
+        "maxRankAccess": 0
+      }
+    },
+    {
+      "name": "generic-47",
+      "inputLabels": 30,
+      "hullVertices": 10,
+      "stats": {
+        "asserts": 1093,
+        "banks": 1,
+        "directions": 26,
+        "rayCalls": 4,
+        "supportCalls": 78,
+        "rankAccess": 826,
+        "evals": 640,
+        "binarySteps": 642,
+        "rightChainVertices": 163,
+        "radialSupport": 24,
+        "radialRay": 2,
+        "lorentzZero": 0,
+        "lorentzPositive": 26,
+        "lorentzEdgeInterior": 12,
+        "exhaustiveEdges": 520,
+        "physicalRoundTrips": 30,
+        "maxRankAccess": 0
+      }
+    }
+  ],
+  "directions": [
+    [
+      [
+        "25",
+        "313"
+      ],
+      [
+        "-312",
+        "313"
+      ]
+    ],
+    [
+      [
+        "24",
+        "145"
+      ],
+      [
+        "-143",
+        "145"
+      ]
+    ],
+    [
+      [
+        "69",
+        "269"
+      ],
+      [
+        "-260",
+        "269"
+      ]
+    ],
+    [
+      [
+        "44",
+        "125"
+      ],
+      [
+        "-117",
+        "125"
+      ]
+    ],
+    [
+      [
+        "105",
+        "233"
+      ],
+      [
+        "-208",
+        "233"
+      ]
+    ],
+    [
+      [
+        "60",
+        "109"
+      ],
+      [
+        "-91",
+        "109"
+      ]
+    ],
+    [
+      [
+        "133",
+        "205"
+      ],
+      [
+        "-156",
+        "205"
+      ]
+    ],
+    [
+      [
+        "72",
+        "97"
+      ],
+      [
+        "-65",
+        "97"
+      ]
+    ],
+    [
+      [
+        "153",
+        "185"
+      ],
+      [
+        "-104",
+        "185"
+      ]
+    ],
+    [
+      [
+        "80",
+        "89"
+      ],
+      [
+        "-39",
+        "89"
+      ]
+    ],
+    [
+      [
+        "165",
+        "173"
+      ],
+      [
+        "-52",
+        "173"
+      ]
+    ],
+    [
+      [
+        "84",
+        "85"
+      ],
+      [
+        "-13",
+        "85"
+      ]
+    ],
+    [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    [
+      [
+        "84",
+        "85"
+      ],
+      [
+        "13",
+        "85"
+      ]
+    ],
+    [
+      [
+        "165",
+        "173"
+      ],
+      [
+        "52",
+        "173"
+      ]
+    ],
+    [
+      [
+        "80",
+        "89"
+      ],
+      [
+        "39",
+        "89"
+      ]
+    ],
+    [
+      [
+        "153",
+        "185"
+      ],
+      [
+        "104",
+        "185"
+      ]
+    ],
+    [
+      [
+        "72",
+        "97"
+      ],
+      [
+        "65",
+        "97"
+      ]
+    ],
+    [
+      [
+        "133",
+        "205"
+      ],
+      [
+        "156",
+        "205"
+      ]
+    ],
+    [
+      [
+        "60",
+        "109"
+      ],
+      [
+        "91",
+        "109"
+      ]
+    ],
+    [
+      [
+        "105",
+        "233"
+      ],
+      [
+        "208",
+        "233"
+      ]
+    ],
+    [
+      [
+        "44",
+        "125"
+      ],
+      [
+        "117",
+        "125"
+      ]
+    ],
+    [
+      [
+        "69",
+        "269"
+      ],
+      [
+        "260",
+        "269"
+      ]
+    ],
+    [
+      [
+        "24",
+        "145"
+      ],
+      [
+        "143",
+        "145"
+      ]
+    ],
+    [
+      [
+        "25",
+        "313"
+      ],
+      [
+        "312",
+        "313"
+      ]
+    ],
+    [
+      [
+        "-1",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ]
+  ]
+}
