@@ -1,0 +1,2 @@
+# Root independent replay
+Reviewed adjacent duplicate-neighborhood parallel extension, finite compression within every cyclic gap, crossing-closure feasibility and independent interval rank/dimension computation. Native full summary exactly matched the worker, including all 11735 feasible rank-three cores and all 57 rank-two active cores. All-mass formula follows by exact positive parallel extensions, not extrapolation. Larger-rank interleaving-defect bound remains conjectural.
