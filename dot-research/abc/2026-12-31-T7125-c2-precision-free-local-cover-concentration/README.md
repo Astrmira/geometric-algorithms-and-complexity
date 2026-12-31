@@ -1,0 +1,3 @@
+# Precision-free local cover concentration
+
+The local-cover assertion of the original freely chosen origin concentration theorem now holds on arbitrary real finite stocks under the exponential overlap-tail law and logarithmic trace cardinality. Root proof review, an independent geometry/constant-order audit and exact native replay passed. This does not automatically extend the separate all-apex angular assertion or settle the unrestricted strong-net question. The exact shared feature separation is needed only on the chosen common-cube physical marks, not arbitrary external sites that may coincide with the inversion pole; actual overlaps still use the full rows.
