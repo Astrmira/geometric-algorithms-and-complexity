@@ -1,0 +1,3 @@
+# A4 budget-cap implication antichain compression
+
+General support reduction preserving maximum containing-pair depth, with a two-budget through bound when projected coordinates are distinct. This does not imply exposure; the true 13-station antichain retains hidden sites. No improvement to the global delta_down numeric bounds. Root independently regenerated both native exact banks and matched parsed JSON.
