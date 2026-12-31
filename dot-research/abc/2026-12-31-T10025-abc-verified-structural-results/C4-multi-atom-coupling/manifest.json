@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "Actual fixed C∞ two-ellipse-atom oval strict leading palette sharing: global limsup below sum of retained constants. No exact total coefficient or universal coupling law.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "a3ca1edbf3fe827f2acf911fe3f0b1fed466eac46fb6f2087dd04f3653a2587f",
+      "bytes": 21995
+    },
+    {
+      "name": "check.py",
+      "sha256": "6401f533adbd6f9d77f4b61096415d5934251b2c155fae20816d24dd1e27bdfb",
+      "bytes": 3687
+    },
+    {
+      "name": "result.txt",
+      "sha256": "f93a81d209758fca85db3d59e342e5284aa9b0259af6c1d29d290b06a60ce0c9",
+      "bytes": 28
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 3 3 486 972 972 46656",
+  "controls": "3 rational rotated-ellipse inscribed disk anchor banks and convex full stocks; 486 exact common SPD index-line intersections (including index shifts within actual windows); 972 true physical full-stock pair selectors, 972 exact guard-extrema comparisons, 46656 actual outsider inequalities.",
+  "dependencies": [
+    "c4_conic_atom_leading_decomposition_final/proof.md",
+    "c4_line_conic_renewal_single_atom_constant_final/proof.md",
+    "c4_conic_atom_dichotomy_final/proof.md",
+    "c4_positive_curvature_oval_power_final/proof.md"
+  ]
+}

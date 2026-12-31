@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "Exact sum leading coefficient of fixed two concentric-circle atoms with disjoint common scalar index ranges. Opposite to strict coupling example; no universal law.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "f25b790488088a0f5e0b9c627d2d8a525f07902b98489b16ded93358a08cea67",
+      "bytes": 7689
+    },
+    {
+      "name": "check.py",
+      "sha256": "e623329c6792e7148d3a5011a03f165303fc1594515305198b1b057d2ffd61db",
+      "bytes": 1839
+    },
+    {
+      "name": "result.txt",
+      "sha256": "587a276c7f935fd82582b67645e4bfb75abcf9c09d109efd290c21a25fe5c94a",
+      "bytes": 26
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 3 270 450 123 123 0",
+  "controls": "3 exact two-circle banks / 270 guarded bulk requests, 450 SPD shape tests, 123 actual retained selectors on each circle, zero shared-across-bulk shape in finite bank; disjoint index theorem is continuum proof.",
+  "dependencies": [
+    "c4_conic_atom_leading_decomposition_final/proof.md",
+    "c4_line_conic_renewal_single_atom_constant_final/proof.md",
+    "c4_multi_atom_strict_nonadditivity_final/proof.md"
+  ]
+}

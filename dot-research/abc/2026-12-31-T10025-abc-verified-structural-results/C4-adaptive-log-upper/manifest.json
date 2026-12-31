@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "Refined actual analytic global palette all-moment upper M((loglog)(logloglog)/log)^1/5; same sharp log exponent, no exact remaining iterated-log factor.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "64c177ae57ae668f98f3d7d58eea48cc5a9f365ec12464fd5725ec526e10d0d0",
+      "bytes": 19447
+    },
+    {
+      "name": "check.py",
+      "sha256": "079dbf38e4e5686c08e12f05c29fe70401643cbefd039df19107f744078f2ab8",
+      "bytes": 2256
+    },
+    {
+      "name": "result.txt",
+      "sha256": "a19087b2989e55e86034c66ca5a6f8555b4780c8cd1a8ec37ead192dcfe4469f",
+      "bytes": 37
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 24 1003842 238 5 9286 9286 300",
+  "controls": "24 exact variable-order group banks, 1003842 ordered occurrence expansions, 238 all-two-vertex partitions bounded by adaptive duplicate accounting, 5 separated binary code banks / 9286 pair distances and averaging checks, 300 entropy Jensen numerical controls with exact second-derivative signs. Prior physical controls reused.",
+  "dependencies": [
+    "c4_analytic_global_log_exponent_upper_final/proof.md",
+    "c4_analytic_sharp_log_all_moments_final/proof.md",
+    "c4_scale_optimized_log_lower_final/proof.md"
+  ]
+}

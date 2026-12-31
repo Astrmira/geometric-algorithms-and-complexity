@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scope": "Exact line additive Voronoi-window renewal coefficient for bounded compact subprobability density, same circle formula, full physical unique-conic atom coefficient; no multi-atom constant.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "3482e039e76888a9b238d1fee1e21b4d6ea98aabd4848a5485122eb67b2e4a5f",
+      "bytes": 20436
+    },
+    {
+      "name": "check.py",
+      "sha256": "505b1ecffec871080a40411519cc70a54b908a74d7fa2bf2f47800ed322b6fda",
+      "bytes": 3099
+    },
+    {
+      "name": "result.txt",
+      "sha256": "81a71285c11d041fa7f38a8c990c7eb0cafa92335b71615839b6da2fd3e8a528",
+      "bytes": 33
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 640 32640 8000 640 840 840",
+  "controls": "640 exact finite line stock interval packing vs DP and block-cut sandwich, 32640 actual window lists, 8000 monotone capped deletion controls, 840 signless sum graph ranks and exponent tests. Formula/renewal proof via adapted T9335, not an empirical scaling conclusion.",
+  "dependencies": [
+    "dot-research/abc/2026-12-31-T9335-c4-uniform-circle-renewal-constant/proof.md (dot branch, original adapted proof)",
+    "c4_conic_atom_leading_decomposition_final/proof.md"
+  ]
+}

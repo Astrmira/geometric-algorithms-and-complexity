@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scope": "Uniform degenerate quadratic tube t^1/10, conditional wrong-signature exclusion and actual near-quadric determinant/position/tangent inverse on positive mass. No global Hausdorff or second-jet/palette statement.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "cce148a65b4d392849bf929c0fb8cdeb308369341340286f2fc2d487e11cb0c9",
+      "bytes": 18647
+    },
+    {
+      "name": "check.py",
+      "sha256": "23112ce96ea40fd5444db9462011034333d1f26c80ae2cf9a072941a0734835f",
+      "bytes": 2988
+    },
+    {
+      "name": "result.txt",
+      "sha256": "733d377597cb1fa91609ba163b90197d74c141a334ab9f8d651ec328e67c5cc5",
+      "bytes": 23
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 359 359 8 45 540",
+  "controls": "359 rational central-projective quadratic and squared-Jacobian identities in dimensions 2–7, 8 short projected-vector support checks, 45 wrong-signature exact determinant tests, 540 local spherical graph directional second derivative checks.",
+  "dependencies": [
+    "c4_quantitative_approx_quadric_inverse_final/proof.md",
+    "c4_symplectic_graphon_quadric_atomicity_final/proof.md"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "scope": "Leading full actual C2 palette within each conic atom equals restricted palette cost up to o(M), cross atoms o(M), finite-tail control. Single atom full equality at leading order; not exact multi-atom coefficient.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "69aa52b38ebf25166f93eabcaead292e6468c8276ba75483d130690f32786486",
+      "bytes": 22579
+    },
+    {
+      "name": "check.py",
+      "sha256": "6c67ceb4a328817dd35438cf18e4dc491f6a800ebb904bf83c9361ccf3f90a84",
+      "bytes": 3574
+    },
+    {
+      "name": "result.txt",
+      "sha256": "bf7447e68f42c32a19674f9662efe07635e5ae05c49898905357d30aee677ee8",
+      "bytes": 27
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 183 129 54 1398 9 16",
+  "controls": "183 retained scalar-window selector tests, 129 exact successful extensions to full mixed-outsider convex stocks with guard extrema equality, 54 outside-window failures, 1398 actual outsider signs, 9 exact convex stocks, 16 hyperbola opposite-branch support exclusions.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_uniform_circle_all_moments_final/proof.md",
+    "c4_global_analytic_little_o_final/proof.md",
+    "c4_conic_atom_dichotomy_final/proof.md",
+    "c4_c2_relative_affine_graphon_final/proof.md",
+    "c4_symplectic_graphon_quadric_atomicity_final/proof.md"
+  ]
+}

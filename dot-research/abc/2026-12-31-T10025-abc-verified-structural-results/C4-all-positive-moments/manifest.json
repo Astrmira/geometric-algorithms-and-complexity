@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "Analytic nonellipse sharp log exponent -u/5 for every fixed positive moment. Same loglog^3/5 loss, not exact coefficient.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "a146ddb4ffdce504927e956b23b36c43eaec57da46b9d8d369eef64bfb004fcb",
+      "bytes": 13516
+    },
+    {
+      "name": "check.py",
+      "sha256": "efdb782ad0258e031fe832072f623947a4f8431a749f53353bfc28ed5567ff76",
+      "bytes": 1948
+    },
+    {
+      "name": "result.txt",
+      "sha256": "776eb8c906a0170c6c831cc5a75ad42fcfdd261021a35f9e626b2b672975fa18",
+      "bytes": 28
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 24 2688 432 756024 24",
+  "controls": "24 exact r=2,3 integrated-weight moment banks, 2688 active states, 432 multi-shape tuples, 756024 ordered factorial list expansions, 24 cap moment inequalities. Physical geometry from prior global packet.",
+  "dependencies": [
+    "c4_analytic_global_log_exponent_upper_final/proof.md",
+    "c4_scale_optimized_log_lower_final/proof.md",
+    "c4_positive_curvature_oval_power_final/proof.md"
+  ]
+}

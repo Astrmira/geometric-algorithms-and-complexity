@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "Exact finite/countable common-index atom family coefficient c*∫(sum f_i³*f_i³)^1/5, actual all-outsider subfamily; full if exhausts atoms. Homothetic ellipses, parallel-axis parabolas, common-asymptote same-sign hyperbolas. NOT mixed scalar maps.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "662d418d69c93ec284e79a6b73fda4d02673c061abe0a2e6a9271b0f8c06a280",
+      "bytes": 19277
+    },
+    {
+      "name": "check.py",
+      "sha256": "c070d625dbc77fa43d26ecffb4c44a7d442934b9061c1f76c228ef13ce4c39b1",
+      "bytes": 2183
+    },
+    {
+      "name": "result.txt",
+      "sha256": "1fec5a2c1c238c64423f09c4b8a8f632f257d928435edd34360fa753e99fac86",
+      "bytes": 28
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 540 810 540 810 14850",
+  "controls": "540 rational parallel-parabola and 810 common-asymptote hyperbola shape/member tests; 540 strict retained selector successes, 810 outside-window failures, 14850 exact outsider comparisons. Common rank-one index calibrations checked with negative parabola coefficient and negative branch/product hyperbolas.",
+  "dependencies": [
+    "c4_conic_atom_leading_decomposition_final/proof.md",
+    "c4_line_conic_renewal_single_atom_constant_final/proof.md",
+    "c4_multi_atom_exact_additive_circles_final/proof.md",
+    "c4_multi_atom_strict_nonadditivity_final/proof.md"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scope": "Quantitative approximate symplectic relation inverse, all-d C2 positive-curvature conormal approximate quadratic concentration with polynomial β losses. NOT approximate nondegenerate/metric fit or high-d palette rate.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "1bf47ab80b5e9485cdc9f2516b1a547673bf1a014affd952da3c1f069f2d5458",
+      "bytes": 11755
+    },
+    {
+      "name": "check.py",
+      "sha256": "5390481515b12b559fe23d064943fddd720c9f18e80699070cce972ed434f3a1",
+      "bytes": 3739
+    },
+    {
+      "name": "result.txt",
+      "sha256": "6d498320b4df63c1e2a4422ca36bb6aeb99f0aa7bb23b1f652c23c73fd852ebe",
+      "bytes": 30
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 60 60 840 1140 1140 100",
+  "controls": "60 exact rational anchor fit banks and inverse conditioning identities, 840 residual bound checks, 1140 rational sphere strict support-gap identities and 1140 symmetric-fit error checks, 100 approximate-relation weighted K_(k,2) Jensen banks.",
+  "dependencies": [
+    "c4_symplectic_graphon_quadric_atomicity_final/proof.md",
+    "c4_atomless_arbitrarily_slow_saving_final/proof.md"
+  ]
+}
