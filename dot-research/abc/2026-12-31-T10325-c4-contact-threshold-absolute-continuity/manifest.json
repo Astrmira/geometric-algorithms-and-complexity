@@ -1,0 +1,26 @@
+{
+  "title": "Absolute continuity and uniform separated-origin bounds for actual conic contact thresholds",
+  "scope": "C² positive-curvature actual oval, generic conic origins at each fixed index, finite weak fiber threshold law AC; uniform bounded density for unnormalized separated-origin intensity. Hyperbola wrong rank-one weak excluded. Expected adaptive local boundary-used shape measure AC (bounded density separated) and area AC in regular pencil charts. Global transport not asserted.",
+  "files": {
+    "proof.md": {
+      "sha256": "28c0069e1ad81aa44a7d955221621a9327846259597008f62a2bfdeda35ac628",
+      "bytes": 22419
+    },
+    "check.py": {
+      "sha256": "a513b24d826763a354aa0a0c36dc0e210906e9c6d23f27292e8df52986d407df",
+      "bytes": 1061
+    },
+    "result.txt": {
+      "sha256": "8a0e0280f6fc0a78f65ee216bc1df859259cb70fadcdd1badb8c2cd9f06f27ec",
+      "bytes": 25
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 120 25117 9557 364",
+  "controls": "120 finite active quadratic threshold banks,25117 sign/denominator memberships,9557 exact inverse-Lipschitz derivative comparisons,364 opposite-rankone negative-ray identities",
+  "dependencies": [
+    "c4_weak_strict_contact_local_pressure_final",
+    "c4_projective_pencil_transversality_final",
+    "c4_conic_atom_leading_decomposition_final"
+  ]
+}
