@@ -1,0 +1,66 @@
+{
+  "physicalPowers": 3516,
+  "poolChecks": 6,
+  "aggregateDensityChecks": 94,
+  "aggregateOverlapChecks": 11,
+  "swapMasks": 28160,
+  "stratifiedMeanChecks": 11,
+  "posteriorInequalityChecks": 387,
+  "informationTailChecks": 21,
+  "weightedTreeChecks": 11,
+  "entropyDiagnostics": [
+    {
+      "depth": 0,
+      "nodes": 1,
+      "HVP": 0,
+      "HVPG": 0
+    },
+    {
+      "depth": 1,
+      "nodes": 2,
+      "HVP": 0.00900727596643603,
+      "HVPG": 0.00900727596643603
+    },
+    {
+      "depth": 2,
+      "nodes": 4,
+      "HVP": 0.03422762900082617,
+      "HVPG": 0.03422762900082617
+    },
+    {
+      "depth": 3,
+      "nodes": 8,
+      "HVP": 0.08599382016086005,
+      "HVPG": 0.08599382016086005
+    },
+    {
+      "depth": 4,
+      "nodes": 12,
+      "HVP": 0.16620436900226354,
+      "HVPG": 0.16620436900226354
+    }
+  ],
+  "banks": [
+    {
+      "actualLabels": 147,
+      "radialBlocks": 42,
+      "colors": 6,
+      "poolSizes": [
+        15,
+        16,
+        14,
+        18,
+        15,
+        16
+      ],
+      "actualCompetitors": 11,
+      "wholeColorOverlaps": 6
+    },
+    {
+      "actualWeightedRows": 24,
+      "N": 73,
+      "k": 4,
+      "terminalNodes": 12
+    }
+  ]
+}
