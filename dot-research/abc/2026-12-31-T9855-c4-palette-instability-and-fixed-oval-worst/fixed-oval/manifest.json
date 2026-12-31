@@ -1,0 +1,23 @@
+{
+  "scope": "Deterministic worst palette Θ(n²) on every fixed C³ strictly positively curved oval; generic actual macro-grid triple exclusions",
+  "files": {
+    "proof.md": {
+      "sha256": "e137a6f6c349c8a36ca875fe2bd89af39e31500c97542281545fd6cf98f0326e",
+      "bytes": 8212
+    },
+    "check_triples.py": {
+      "sha256": "b750e5e323bc5186c9958e64b1d896cf2806886aa2f8cf13ab5de43722511d1f",
+      "bytes": 3394
+    },
+    "replay.txt": {
+      "sha256": "9bc307495098d6310d1800ef0b26e468b61093305f05d572071230a229b0143f",
+      "bytes": 812
+    }
+  },
+  "replay": "python3 -u check_triples.py",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_full_palette_discontinuity_conic_stock_final/proof.md"
+  ],
+  "controls": "10 actual rational stocks on one fixed positive-curvature nonconic polar curve, 300 pair forms, 103496 exact independent triple exclusions by trace1 dual coefficients, 1200 exact guard inequality coefficient checks."
+}

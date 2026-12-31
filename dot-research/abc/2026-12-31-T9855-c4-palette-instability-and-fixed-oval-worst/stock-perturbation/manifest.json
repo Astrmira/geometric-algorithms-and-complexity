@@ -1,0 +1,24 @@
+{
+  "scope": "Full all-pairs finite stock analytic nonelliptic perturbation quadratic-to-linear palette discontinuity; exact upper 4m for n=3m, stock-dependent curve",
+  "files": {
+    "proof.md": {
+      "sha256": "604dbaef216f83a1fe5f57eda63416cb1f265afdcca8bdadfabacd878d2cd24f",
+      "bytes": 11703
+    },
+    "check_full.py": {
+      "sha256": "f8d93c86044303543f4941787d820b6043a965ca615f4184db344633b40416fe",
+      "bytes": 5493
+    },
+    "replay.txt": {
+      "sha256": "7d6dc2d2c2bb287a929911a6f0d3c05f3b03cffe14b911053044d606961ec8cf",
+      "bytes": 530
+    }
+  },
+  "replay": "python3 -u check_full.py",
+  "dependencies": [
+    "c4_conic_blowup_radial_triangulation_final/proof.md",
+    "c4_uniform_circle_all_moments_final/proof.md",
+    "c4_positive_curvature_oval_power_final/proof.md"
+  ],
+  "controls": "4 complete rational stocks n24/36/48/60; 3400 exact guard-pair and 404 middle-pair witnesses covering ALL pairs; 169440 original and 189648 actual perturbed full-stock sign checks. m12 original lower66 vs perturbed≤48; m16 120 vs64; m20 190 vs80."
+}
