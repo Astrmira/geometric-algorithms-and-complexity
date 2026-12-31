@@ -1,0 +1,3 @@
+# Independent complete global safe-five proof audit
+
+2026-12-31: 61 original fragments, exact raw JSON 17,545,328 bytes SHA-256 `8efb96a46765705a8bb202fd84f3111ce631cec7f870d7aa8993656c0ae8d6d4`. Independent full integer `python -B verify.py dependency certificate.json` and separate `python -B audit_new_prunes.py dependency certificate.json` both exited 0, exact REPLAY/RAW JSON equality to replay.json/new-prunes.json, including four actual new-safe-five prune nodes and every one of their ten target triples. The proof uses the global objective genuinely, differs from old-hole threshold29, and excludes all endpoints with ≤29 original-site rank-five sign changes relative to fixed main7. Not unrestricted H(16,3).
