@@ -1,0 +1,24 @@
+{
+  "scope": "For arbitrary given r(n)→0, one fixed C∞ positively curved oval no conic atoms, yet actual all-SPD free pair-palette E/(n^(6/5)r(n)) diverges in probability along subsequence; global normalized coefficient zero by prior theorem. Uniform physical near-hyperbola strip and fixed smooth nonconic-atom construction.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final",
+    "c4_full_physical_weak_pressure_transport_final",
+    "c4_quantitative_analytic_log_saving_final (contrast only)"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "3eba1a08ba312bd20078b2ed5bd9da371be330414a5aaba86d4c298939f5f7ee",
+      "size": 26271
+    },
+    "check.py": {
+      "sha256": "7d18f952eecf1d139177c510d272425d0996c37cbcf03e7045d989d705f5d6c6",
+      "size": 3979
+    },
+    "result.txt": {
+      "sha256": "5fa8c4a3e142096100766071afe1111e94d316f5bd4e85d2a41c9d4a9bc511b6",
+      "size": 49
+    }
+  },
+  "replay": "python check.py",
+  "expected": "MATCH 810 810 4050 7290 2430 3000 3725 1175 1022"
+}
