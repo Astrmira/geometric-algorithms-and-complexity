@@ -1,0 +1,3 @@
+# Independent mathematical and exact replay audit
+
+2026-12-31: independently verified the finite k comparator correction, diagonal extraction of N ordered atomic weights, tail squares ≤1/(k+1), diffuse mass 1−σ retained in limiting F∞, monotonicity, exact two-dimensional Cauchy and algebraic maximization (all equality constraints). Full `node verify.mjs` byte-identical replay.json. Earlier h=1–4 interval results remain independent checks, not prerequisites for the new analytic lower. Actual exact Euclidean upper construction rechecked. Every fixed positive integer h; not growing h, finite integer formula, or multiple savings.
