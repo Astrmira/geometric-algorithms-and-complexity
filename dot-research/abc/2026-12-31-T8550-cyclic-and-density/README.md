@@ -1,0 +1,5 @@
+# T8550 — whole cyclic overlap graphs and arbitrary density on analytic rotational surfaces
+
+C5: exact true norm-lift cyclic oriented matroid of integer physical p(t)=(t,t²,t³), n>=7. Missing triples support products of three nonempty cyclic gaps, exact core count spectrum, whole max repair overlap graph C_n (including odd C7); n16 672 generalized safe fives, not H16 closure. Root exact all n7..17 checks and 1,453-byte canonical SHA matched.
+
+C1: remove full-rectangle positive density restrictions on fixed analytic revolution charts via strong rectangular differentiation L² and fixed mask of regular good mass; valid arbitrary area-AC density, arbitrary measurable subdomain. Measure and iid almost-sure all-prefix all-threshold uniformly sublog normalized overhead; not general smooth 2D rectifiability or necessarily linear. Fixed embedded compact analytic curves even deterministic linear finite-stock nets. Root exact mass/mask arithmetic and proof SHA matched.
