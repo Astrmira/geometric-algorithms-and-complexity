@@ -1,0 +1,37 @@
+'use strict';const assert=require('assert/strict'),HH=require('crypto').createHash('sha256');
+function alt(a,b,c,d){if(new Set([a,b,c,d]).size<4)return false;if(a>b)[a,b]=[b,a];return(a<c&&c<b)!==(a<d&&d<b)}
+function cycles(R){let seen=new Set,F=[];for(let a=0;a<R.length;a++)for(let b of R[a])if(!seen.has(a+','+b)){let u=a,v=b,L=[];do{let key=u+','+v;assert(!seen.has(key));seen.add(key);L.push(u);let j=R[v].indexOf(u);assert(j>=0);[u,v]=[v,R[v][(j+R[v].length-1)%R[v].length]];}while(u!==a||v!==b);F.push(L);}assert.equal(R.length-R.reduce((s,x)=>s+x.length,0)/2+F.length,2);return F;}
+function outer(F,n){return F.length===2*n&&F.every((a,j)=>a<2*n&&F[(j+1)%F.length]===(a<n?n+(a+n-1)%n:a-n));}
+function pop(m){let q=0;while(m){q++;m&=m-1;}return q;}
+let seed=804531;function rand(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n;}
+const ek=(a,b)=>Math.min(a,b)+','+Math.max(a,b);
+let T={tried:0,c4free:0,markedRejected:0,feasible:0,maxN:0,maxM:0,paid:0,darts:0,relations:0,rows:0,fullRelations:0,coverBanks:0,coverStates:0,mandatory:0,residualCover:0,fullPerm:0,noPerm:0,mixedSize:0,triSkeleton:0,zeroPrice:0,allLong:0,nonBipC5:0};
+function solve(m,E,sz,perm,tag){T.tried++;let G=Array.from({length:m},()=>new Set);for(let[a,b]of E){G[a].add(b);G[b].add(a);}for(let a=0;a<m;a++)for(let b=a+1;b<m;b++)if([...G[a]].filter(v=>G[b].has(v)).length>=2)return false;T.c4free++;
+for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++)if(alt(...E[i],...E[j])){T.markedRejected++;return true;}
+let root=0,C=sz.map(k=>Array.from({length:k},()=>root++)),n=root,N=2*n,cls=C.flatMap((L,i)=>L.map(()=>i)),H=Array.from({length:n},()=>new Set),D=new Set,OE=[];
+for(let[a,b]of E)for(let u of C[a])for(let v of C[b]){H[u].add(v);H[v].add(u);OE.push([u,v]);if(perm===2||perm===1&&rand(3))D.add(ek(u,v));}
+let M=new Set(sz.flatMap((r,i)=>r>=2&&G[i].size>=2?[i]:[])),R0=E.filter(([a,b])=>!M.has(a)&&!M.has(b)).filter(([a,b])=>sz[a]>=2&&sz[b]>=2||C[a].some(u=>C[b].some(v=>!D.has(ek(u,v)))));
+let X=new Set,min=m+1;for(let mask=0;mask<1<<m;mask++){let k=pop(mask);if(k>=min)continue;if(R0.every(([a,b])=>mask>>a&1||mask>>b&1)){min=k;X=new Set(Array.from({length:m},(_,i)=>i).filter(i=>mask>>i&1));}}assert(min<=m);
+for(let i of M)assert(!X.has(i));let S=new Set([...M,...X]),price=S.size,P=new Map([...S].sort((a,b)=>a-b).map((v,i)=>[v,[N+2*i,N+2*i+1]])),R=Array.from({length:N+2*price},()=>[]),fan=Array.from({length:R.length},()=>[]);
+function add(a,b,ka,kb){fan[a].push({v:b,k:ka});fan[b].push({v:a,k:kb});}
+for(let[a,b]of E){let u=P.get(a),v=P.get(b);if(u&&v)add(u[1],v[1],C[b][0],C[a][0]);else if(u)for(let w of C[b])add(u[1],w,w,C[a][0]);else if(v)for(let w of C[a])add(w,v[1],C[b][0],w);else{assert(sz[a]===1||sz[b]===1);for(let x of C[a])for(let y of C[b]){assert(D.has(ek(x,y)));add(x,y,y,x);}}}
+function ordered(L,start){let X=L.map(a=>({...a,d:(a.k-start+n)%n}));X.sort((a,b)=>a.d-b.d);assert.equal(new Set(X.map(a=>a.d)).size,X.length);return X.map(a=>a.v);}
+for(let i=0;i<m;i++)if(S.has(i)){let[p,q]=P.get(i),L=C[i];R[p]=[q,...L];R[q]=[p,...ordered(fan[q],L[0])];for(let v of L)R[v]=[n+v,p,n+(v+n-1)%n];}else for(let v of C[i])R[v]=[n+v,...ordered(fan[v],v),n+(v+n-1)%n];
+for(let v=0;v<n;v++)R[n+v]=[(v+1)%n,v];assert(cycles(R).some(f=>outer(f,n)));
+let K=price,W=R.slice(0,n).map(L=>L.filter(v=>v>=N).map(v=>v-N)),A=Array.from({length:2*K},()=>[]);for(let a=N;a<R.length;a++)for(let b of R[a])if(b>a&&((a-N)>>1)!==((b-N)>>1)){A[(a-N)^1].push(b-N);A[(b-N)^1].push(a-N);}
+let V=W.map(L=>{let U=new Set(L),Q=[...U];for(let i=0;i<Q.length;i++)for(let h of A[Q[i]])if(!U.has(h)){U.add(h);Q.push(h);}assert(Q.every(h=>!U.has(h^1)));return U;});
+for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){assert.equal(R[a].includes(b)||W[a].some(h=>V[b].has(h^1)),H[a].has(b));if(R[a].includes(b))assert(D.has(ek(a,b)));T.relations++;}
+if(K<=13){let tr=W.map(()=>[]);for(let z=0;z<1<<K;z++){let yes=h=>(z>>(h>>1)&1)===(h&1?0:1);if(A.some((L,a)=>yes(a)&&L.some(b=>!yes(b))))continue;T.rows++;for(let i=0;i<n;i++)if(W[i].every(yes))tr[i].push(z);}for(let i=0;i<n;i++){assert(tr[i].length);for(let j=i+1;j<n;j++){assert.equal(R[i].includes(j)||!tr[i].some(z=>tr[j].includes(z)),H[i].has(j));T.fullRelations++;}}}
+if(n<=6){let Req=OE.flatMap(([a,b],i)=>D.has(ek(a,b))?[]:[[i]]);for(let i=0;i<OE.length;i++)for(let j=i+1;j<OE.length;j++)if(alt(...OE[i],...OE[j]))Req.push([i,j]);let U=(1n<<BigInt(Req.length))-1n,Codes=[],adj=H.map(L=>[...L].reduce((a,b)=>a|1<<b,0)),full=(1<<n)-1,common=Array(1<<n).fill(full);
+for(let p=1;p<=full;p++){let b=p&-p,a=31-Math.clz32(b);common[p]=common[p^b]&adj[a];for(let q=common[p];q;q=(q-1)&common[p])if(p<q){let opp=i=>{let[a,b]=OE[i];return !!((p>>a&1)&&(q>>b&1)||(q>>a&1)&&(p>>b&1));},cov=0n;Req.forEach((L,j)=>{if(L.every(opp))cov|=1n<<BigInt(j);});if(!cov)continue;let L=Array.from({length:n},(_,i)=>p>>i&1?1:q>>i&1?0:-1).filter(z=>z>=0),w=L.filter((x,i)=>x!==L[(i+1)%L.length]).length/2;Codes.push({cov,w});}}
+let memo=new Map;function f(U){if(!U)return 0;if(memo.has(U))return memo.get(U);let b=U&-U,z=Infinity;for(let C of Codes)if(C.cov&b)z=Math.min(z,C.w+f(U&~C.cov));memo.set(U,z);return z;}assert.equal(f(U),price);T.coverBanks++;T.coverStates+=memo.size;}
+if(tag==='C5counter'){assert.equal(m,5);assert.equal(price,5);let P0=OE.map((_,i)=>i),map=new Map(OE.map((L,i)=>[ek(...L),i]));function f(i){return P0[i]===i?i:P0[i]=f(P0[i]);}for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){let L=[...H[a]].filter(v=>H[b].has(v));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){let C=[a,L[i],b,L[j]],Z=C.map((v,i)=>map.get(ek(v,C[(i+1)%4])));for(let k of Z)P0[f(k)]=f(Z[0]);}}assert.equal(new Set(OE.map((_,i)=>f(i))).size,1);assert(C.every((L,i)=>H[L[0]].has(C[(i+1)%5][0])));T.nonBipC5++;}
+T.feasible++;T.maxN=Math.max(T.maxN,n);T.maxM=Math.max(T.maxM,m);T.paid+=price;T.darts+=R.reduce((s,L)=>s+L.length,0);T.mandatory+=M.size;T.residualCover+=min;if(perm===2)T.fullPerm++;if(perm===0)T.noPerm++;if(sz.some(r=>r===1)&&sz.some(r=>r>=2))T.mixedSize++;if(sz.every(r=>r>=2))T.allLong++;if(!price)T.zeroPrice++;if(E.some(([a,b])=>[...G[a]].some(v=>G[b].has(v))))T.triSkeleton++;HH.update(JSON.stringify({m,E,sz,D:[...D],S:[...S],R}));return true;
+}
+for(let m=2;m<=5;m++){let E=[];for(let a=0;a<m;a++)for(let b=a+1;b<m;b++)E.push([a,b]);for(let x=0;x<1<<E.length;x++){let L=E.filter((_,i)=>x>>i&1);for(let k=0;k<3;k++)solve(m,L,Array.from({length:m},()=>1+rand(2)),k,'all');}}
+for(let m=6;m<=10;m++){let E=[];for(let a=0;a<m;a++)for(let b=a+1;b<m;b++)E.push([a,b]);for(let j=0;j<1300;j++){let p=10+rand(35),L=E.filter(()=>rand(100)<p);solve(m,L,Array.from({length:m},()=>1+rand(4)),rand(3),'random');}}
+for(let m=3;m<=13;m++)if(m!==4)for(let j=0;j<9;j++){let E=Array.from({length:m},(_,i)=>[i,(i+1)%m]);solve(m,E,Array.from({length:m},()=>1+rand(4)),j%3,'cycle');}
+for(let m=3;m<=14;m++)for(let j=0;j<8;j++){let E=[];for(let u=1;u<m;u++)E.push([u,u-1]);if(j%2)for(let u=0;u+2<m;u+=2)E.push([u,u+2]); // chain of separate triangles, C4-free, noncrossing.
+solve(m,E,Array.from({length:m},()=>1+rand(3)),j%3,'triangleChain');}
+for(let p=0;p<3;p++)solve(5,Array.from({length:5},(_,i)=>[i,(i+1)%5]),[2,2,2,2,2],p,'C5counter');
+console.log(JSON.stringify({...T,sha:HH.digest('hex')}));
