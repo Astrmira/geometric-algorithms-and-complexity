@@ -1,0 +1,3 @@
+# Six exact same-radius local ball regimes and a 72-line cross-layer stock
+
+C5: true rational ten-point no-safe-five examples with identical radius 1, in six specific curvature regimes including two positive-definite tangent branches. Not all curvature pairs or all stocks. C6: exact consecutive-fiber recognition and actual properly intersecting 72 cross-layer tetrahedra (42 columns and 30 mixed), beyond common-height cross limit 64. This is a cross component, NOT a new unrestricted total over 308: the old four slices are collinear and 244 slice tetrahedra are not realized. Both proofs and exact native controls independently audited/replayed.
