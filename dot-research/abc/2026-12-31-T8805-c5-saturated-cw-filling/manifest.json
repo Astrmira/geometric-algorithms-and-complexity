@@ -1,0 +1,19 @@
+{
+  "scope": "Actual full saturated d4 cross-edge cycle CW filling wedge(n-1)S2 and at least2n length6/8/10 cycles; exact integer chain controls. No arbitrary near-sat or H16 closure.",
+  "raw_file": "physical.json",
+  "raw_bytes": 5856,
+  "raw_sha256": "493146a33f5ac139d08eaadf12509dd3852131be8adf7398020ef547dcf7f2b1",
+  "replay_file": "replay.json",
+  "replay_bytes": 923,
+  "replay_sha256": "14997e30f4422c7ed6b682564167b36beeb6e9dc6616dedd84fd1ea8d518f64d",
+  "verifier_sha256": "6e47f6eb7a94a3db8e9714379f10ce881b38cd00ca2525dcf5e6591db25f0253",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "sources": [
+    "proof.md",
+    "verify.py",
+    "physical.json",
+    "replay.json"
+  ]
+}
