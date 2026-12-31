@@ -1,0 +1,33 @@
+{
+  "scope": "All triangle rank-two contraction rows, exact seven-site boundary constraints, global depth census, three physical rational stocks; no free H16 closure",
+  "files": [
+    "proof.md",
+    "input.json",
+    "cert.json",
+    "verify.py"
+  ],
+  "counts": {
+    "stocks": 3,
+    "row_triples": 338800,
+    "seven_boundary_cases": 828520,
+    "chain_rows": 16540
+  },
+  "command": "python3 verify.py input.json",
+  "cert_hashes": [
+    {
+      "id": "mother16",
+      "row_sha256": "5dcae841089aac9cd22531dfb3ca87e730116c9e6c4ed120307e86b7e6f7974f",
+      "pair_rows_sha256": "e9bdb319b02581fd5f7e3c5fb37de11157ee7f11f3c4b00b04bf35b572ed4de5"
+    },
+    {
+      "id": "near_circle12",
+      "row_sha256": "7a9bb0a6f03951fd54ad9e735c9e822b6f163b6206f1477737087e73c243e715",
+      "pair_rows_sha256": "a70769ad5dbfc07a50da96e8772fd6a40b548cdc91412d4e08bb30a090047493"
+    },
+    {
+      "id": "rank2_sharp16",
+      "row_sha256": "e599105921da174233c1fa1c6f74da4561942018f55f36c9f6a42fc23041aa34",
+      "pair_rows_sha256": "f4677f290548b1ee7d364e97ff5fd94c2ef68487374305bc5f40d3761495c7ec"
+    }
+  ]
+}
