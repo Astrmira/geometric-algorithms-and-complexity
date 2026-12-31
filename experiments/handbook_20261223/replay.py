@@ -236,7 +236,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "stationary_windows_cycle_weights_and_three_step_buffers",
          "local_pivots_incidence_normals_and_mixed_jets",
          "conditional_bit_changes_matching_weights_and_prefix_growth",
-         "sparse_marker_copies_overlap_and_three_slot_prefixes")
+         "sparse_marker_copies_overlap_and_three_slot_prefixes",
+         "terminal_forks_two_triangles_and_weighted_quarter_bound")
 
 
 def main():
