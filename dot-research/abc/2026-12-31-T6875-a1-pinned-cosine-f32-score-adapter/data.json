@@ -1,0 +1,225 @@
+{
+  "stats": {
+    "asserts": 11595242,
+    "vectors": 551,
+    "components": 147618,
+    "splitChecks": 1946496,
+    "splitNonzero": 1800874,
+    "tailCases": 456,
+    "tailInsertions": 125331,
+    "maxTailParts": 35,
+    "exactProducts": 442854,
+    "normBounds": 1102,
+    "dotBounds": 551,
+    "denominatorBounds": 517,
+    "quotientBounds": 517,
+    "roundedIntervalBounds": 517,
+    "rn32Checks": 517,
+    "exactRN32MidpointChecks": 5,
+    "zeroCases": 34,
+    "negativeZeroCanonicalized": 6,
+    "clampCases": 2,
+    "forcedF32Scores": 225,
+    "candidateCutoffs": 314,
+    "candidateExcludedChecks": 1133,
+    "candidateExactTopKChecks": 1691,
+    "candidateFullRadius": 59,
+    "realCutoffTieMiss": 1
+  },
+  "samples": [
+    {
+      "name": "positive-zero",
+      "n": 2,
+      "scoreBits": 0,
+      "score": 0,
+      "E64": 1.1102230246251583e-15,
+      "zero": true
+    },
+    {
+      "name": "negative-zero-cast",
+      "n": 2,
+      "scoreBits": 0,
+      "score": 0,
+      "E64": 1.1102230246251583e-15,
+      "zero": false
+    },
+    {
+      "name": "positive-tiny",
+      "n": 2,
+      "scoreBits": 0,
+      "score": 0,
+      "E64": 1.1102230246251583e-15,
+      "zero": false
+    },
+    {
+      "name": "max-dot",
+      "n": 2,
+      "scoreBits": 1065353216,
+      "score": 1,
+      "E64": 1.1102230246251583e-15,
+      "zero": false
+    },
+    {
+      "name": "cancel-max",
+      "n": 2,
+      "scoreBits": 0,
+      "score": 0,
+      "E64": 1.1102230246251583e-15,
+      "zero": false
+    },
+    {
+      "name": "clamp-positive",
+      "n": 2,
+      "scoreBits": 1065353216,
+      "score": 1,
+      "E64": 1.1102230246251583e-15,
+      "zero": false
+    },
+    {
+      "name": "clamp-negative",
+      "n": 2,
+      "scoreBits": 3212836864,
+      "score": -1,
+      "E64": 1.1102230246251583e-15,
+      "zero": false
+    },
+    {
+      "name": "near-one-a",
+      "n": 2,
+      "scoreBits": 1065353216,
+      "score": 1,
+      "E64": 1.1102230246251583e-15,
+      "zero": false
+    },
+    {
+      "name": "near-one-b",
+      "n": 2,
+      "scoreBits": 1065353216,
+      "score": 1,
+      "E64": 1.1102230246251583e-15,
+      "zero": false
+    },
+    {
+      "name": "half-extremes",
+      "n": 3,
+      "scoreBits": 0,
+      "score": 0,
+      "E64": 1.3322676295501908e-15,
+      "zero": false
+    },
+    {
+      "name": "tail-cancel",
+      "n": 5,
+      "scoreBits": 0,
+      "score": 0,
+      "E64": 1.7763568394002584e-15,
+      "zero": false
+    },
+    {
+      "name": "tail-tiny-cancel",
+      "n": 5,
+      "scoreBits": 0,
+      "score": 0,
+      "E64": 1.7763568394002584e-15,
+      "zero": false
+    },
+    {
+      "name": "wide-repeat-128",
+      "n": 128,
+      "scoreBits": 1050673152,
+      "score": 0.3125,
+      "E64": 2.908784324520762e-14,
+      "zero": false
+    },
+    {
+      "name": "wide-repeat-384",
+      "n": 384,
+      "scoreBits": 1051372203,
+      "score": 0.3333333432674408,
+      "E64": 8.593126210670882e-14,
+      "zero": false
+    },
+    {
+      "name": "wide-repeat-768",
+      "n": 768,
+      "scoreBits": 1051372203,
+      "score": 0.3333333432674408,
+      "E64": 1.7119639040287737e-13,
+      "zero": false
+    },
+    {
+      "name": "wide-repeat-1536",
+      "n": 1536,
+      "scoreBits": 1051372203,
+      "score": 0.3333333432674408,
+      "E64": 3.4172664702466954e-13,
+      "zero": false
+    },
+    {
+      "name": "wide-repeat-3072",
+      "n": 3072,
+      "scoreBits": 1051372203,
+      "score": 0.3333333432674408,
+      "E64": 6.827871605033266e-13,
+      "zero": false
+    },
+    {
+      "name": "wide-repeat-65536",
+      "n": 65536,
+      "scoreBits": 1051369472,
+      "score": 0.333251953125,
+      "E64": 1.4552584832318473e-11,
+      "zero": false
+    }
+  ],
+  "constants": [
+    {
+      "n": 1,
+      "S": "5",
+      "Ed": 3.3306690738754746e-16,
+      "E64": 8.881784197001262e-16
+    },
+    {
+      "n": 2,
+      "S": "10",
+      "Ed": 4.440892098500638e-16,
+      "E64": 1.1102230246251583e-15
+    },
+    {
+      "n": 384,
+      "S": "75073",
+      "Ed": 4.2854608751247246e-14,
+      "E64": 8.593126210670882e-14
+    },
+    {
+      "n": 768,
+      "S": "297601",
+      "Ed": 8.548717290179341e-14,
+      "E64": 1.7119639040287737e-13
+    },
+    {
+      "n": 1536,
+      "S": "1185025",
+      "Ed": 1.7075230123230801e-13,
+      "E64": 3.4172664702466954e-13
+    },
+    {
+      "n": 3072,
+      "S": "4729345",
+      "Ed": 3.412825581282791e-13,
+      "E64": 6.827871605033266e-13
+    },
+    {
+      "n": 65536,
+      "S": "2147713025",
+      "Ed": 7.276183128766369e-12,
+      "E64": 1.4552584832318473e-11
+    },
+    {
+      "n": 1048576,
+      "S": "549759483905",
+      "Ed": 1.1642975659674386e-10,
+      "E64": 2.328455225535479e-10
+    }
+  ]
+}
