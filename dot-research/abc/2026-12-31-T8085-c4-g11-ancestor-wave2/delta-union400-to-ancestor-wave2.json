@@ -1,0 +1,116 @@
+{
+  "old": "manifest-full-union400.json",
+  "new": "manifest-ancestor-wave2.json",
+  "initial": {
+    "leaves": 26700,
+    "splits": 14581,
+    "positive_weights": 1999377,
+    "unknown_holes": 3280
+  },
+  "now": {
+    "leaves": 33742,
+    "splits": 14763,
+    "positive_weights": 2571861,
+    "unknown_holes": 3097
+  },
+  "classes": [
+    {
+      "class": 2,
+      "was": 1327,
+      "now": 1240,
+      "delta": 87,
+      "remaining_sha256": "48f3b7d86cbccce38cc7a246be81a32d18b8cd22bc88cd5e13dfdb50608f881d",
+      "new_physical_branches": 86,
+      "new_positive_leaves": 3467,
+      "new_positive_weights": 286239,
+      "disjoint_original_roots": 377,
+      "added_packet_ids": [
+        "literal-direct-joint-ancestor-c2-01",
+        "literal-direct-joint-c2-000",
+        "literal-direct-joint-c2-003",
+        "literal-direct-joint-c2-004",
+        "literal-direct-joint-c2-005",
+        "literal-direct-joint-c2-006",
+        "literal-direct-joint-c2-007"
+      ],
+      "expected_bytes": {
+        "id": "c2-exact-ancestor-wave2",
+        "raw_bytes": 20133,
+        "raw_sha256": "4c6ac70e5b263fd2b49bcf46d669954a640892dcc437478337df1dd6eea9063d",
+        "xz_bytes": 2660,
+        "xz_sha256": "b8fc3ccb4420b85fe5604d9d5ec7a375deda7eeaeac74277d6bb6b4d7fa6d91e",
+        "parts": [
+          "c2-exact-ancestor-wave2-00.b64"
+        ]
+      }
+    },
+    {
+      "class": 3,
+      "was": 1953,
+      "now": 1857,
+      "delta": 96,
+      "remaining_sha256": "aeeca2a5529c4e1afb22675b80371057b2e79ebf2b52fdfacf8cde0746e693a1",
+      "new_physical_branches": 96,
+      "new_positive_leaves": 3575,
+      "new_positive_weights": 286245,
+      "disjoint_original_roots": 357,
+      "added_packet_ids": [
+        "literal-direct-joint-ancestor-02",
+        "literal-direct-joint-c3-000",
+        "literal-direct-joint-c3-001",
+        "literal-direct-joint-c3-004",
+        "literal-direct-joint-c3-005",
+        "literal-direct-joint-c3-007",
+        "literal-direct-joint-c3-008"
+      ],
+      "expected_bytes": {
+        "id": "c3-exact-ancestor-wave2",
+        "raw_bytes": 19630,
+        "raw_sha256": "9a8af66689d2ce5adc011df588013236a2c0aa48bd263e9fe1861f342c0ab7a4",
+        "xz_bytes": 2508,
+        "xz_sha256": "a427b188862ef3a75b390740a01560ceb4091cb20a75d69c5427c8b61d267c43",
+        "parts": [
+          "c3-exact-ancestor-wave2-00.b64"
+        ]
+      }
+    }
+  ],
+  "changing_math": false,
+  "checker": "As v6 in all geometry, new v7 additionally accepts integrity-checked xz external expected-replay JSONs to avoid text size limits.",
+  "extra_files": [
+    "c2-literal-direct-joint-ancestor-c2-01-00.b64",
+    "c2-literal-direct-joint-c2-000-00.b64",
+    "c2-literal-direct-joint-c2-000-01.b64",
+    "c2-literal-direct-joint-c2-000-02.b64",
+    "c2-literal-direct-joint-c2-003-00.b64",
+    "c2-literal-direct-joint-c2-003-01.b64",
+    "c2-literal-direct-joint-c2-003-02.b64",
+    "c2-literal-direct-joint-c2-003-03.b64",
+    "c2-literal-direct-joint-c2-004-00.b64",
+    "c2-literal-direct-joint-c2-004-01.b64",
+    "c2-literal-direct-joint-c2-005-00.b64",
+    "c2-literal-direct-joint-c2-005-01.b64",
+    "c2-literal-direct-joint-c2-006-00.b64",
+    "c2-literal-direct-joint-c2-007-00.b64",
+    "c2-exact-ancestor-wave2-00.b64",
+    "c3-literal-direct-joint-ancestor-02-00.b64",
+    "c3-literal-direct-joint-c3-000-00.b64",
+    "c3-literal-direct-joint-c3-000-01.b64",
+    "c3-literal-direct-joint-c3-000-02.b64",
+    "c3-literal-direct-joint-c3-001-00.b64",
+    "c3-literal-direct-joint-c3-001-01.b64",
+    "c3-literal-direct-joint-c3-001-02.b64",
+    "c3-literal-direct-joint-c3-004-00.b64",
+    "c3-literal-direct-joint-c3-004-01.b64",
+    "c3-literal-direct-joint-c3-004-02.b64",
+    "c3-literal-direct-joint-c3-005-00.b64",
+    "c3-literal-direct-joint-c3-005-01.b64",
+    "c3-literal-direct-joint-c3-007-00.b64",
+    "c3-literal-direct-joint-c3-008-00.b64",
+    "c3-literal-direct-joint-c3-008-01.b64",
+    "c3-exact-ancestor-wave2-00.b64",
+    "replay-v7.py",
+    "manifest-ancestor-wave2.json"
+  ],
+  "replay": "python3 -B replay-v7.py manifest-ancestor-wave2.json"
+}
