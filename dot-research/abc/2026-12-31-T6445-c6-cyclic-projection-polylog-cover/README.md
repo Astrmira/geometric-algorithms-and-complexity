@@ -1,0 +1,3 @@
+# C6 cyclically projected polytope independence via ordered graph cover
+
+Strong alternating interlacing forbids Radon crossings even for simplices sharing labels; ordered binary recursion gives a hereditary sparse graph cover. In true cyclic3 stereographic base order, inscribed 4-polytopes have Ω(N/log N) independent vertices; cyclic4 for inscribed 5-polytopes gives Ω(N/log² N), also for arbitrary actual scalar heights. These exclude polynomial savings within these architectures only, not arbitrary C6. Root independently reviewed the combinatorial recursion, affine chirotope/Radon and positive homogeneous chart arguments and executed the complete exact native controls: parsed JSONL MATCH. Related interlacing terminology credited in proof.
