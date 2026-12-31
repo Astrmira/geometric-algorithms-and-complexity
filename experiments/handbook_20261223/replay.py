@@ -240,7 +240,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "terminal_forks_two_triangles_and_weighted_quarter_bound",
          "four_transverse_arcs_flattening_and_popular_differences",
          "block_design_pruning_and_projective_rescalings",
-         "two_splices_and_the_cost_of_a_shared_marker")
+         "two_splices_and_the_cost_of_a_shared_marker",
+         "opposite_chain_orders_and_single_tail_cost")
 
 
 def main():
