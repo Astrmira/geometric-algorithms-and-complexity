@@ -1,0 +1,93 @@
+{
+  "entry": [
+    "python generate.py",
+    "g++ -std=c++17 -O3 -o replay replay.cpp && ./replay",
+    "python audit.py"
+  ],
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 6365,
+      "sha256": "6f82780d82b7874f2c441ae7e33be380686b38310d6e2c4c0d1da14f752049bf",
+      "generated": false
+    },
+    {
+      "file": "input.json",
+      "bytes": 6012,
+      "sha256": "19ae4a1f88075e1e3a13ac94bd8761a6213748919fc0bc8ffd35ed172c42ab57",
+      "generated": false
+    },
+    {
+      "file": "generate.py",
+      "bytes": 1433,
+      "sha256": "4c1e786892469a68e9da281e15d8dd1e5da652a0e2925184bce2cc60ffbe5468",
+      "generated": false
+    },
+    {
+      "file": "replay.cpp",
+      "bytes": 3371,
+      "sha256": "4027e8c73c30dc6aefb0753e489fd995b55b74a87c20d5e4f8968828d94e0d9b",
+      "generated": false
+    },
+    {
+      "file": "audit.py",
+      "bytes": 2439,
+      "sha256": "4dd8985579de0a1a1af72cf12e7685619ab9951be7bf7db0ce706dce44b6c2f4",
+      "generated": false
+    },
+    {
+      "file": "base.py",
+      "bytes": 6525,
+      "sha256": "69b1dff2609295e626d8cd3112cf104e2beef4c5feea5d4d521c431243c7b247",
+      "generated": false
+    },
+    {
+      "file": "core.py",
+      "bytes": 4809,
+      "sha256": "5e9ecaa4fbc32ed0e38d371fe9d14c6188a2bc82de47016861bd306b9a190edc",
+      "generated": false
+    },
+    {
+      "file": "tables.json",
+      "bytes": 847,
+      "sha256": "b73c78543ac390b3abf0dc55f53192b1219fe0e876d7d04b962a37b4ce46757e",
+      "generated": true
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 9595,
+      "sha256": "dd54e7465b911e994eddf05c33c2d5c8eed8c39ac9ac072efdbe58351199145a",
+      "generated": true
+    },
+    {
+      "file": "audit.json",
+      "bytes": 8738,
+      "sha256": "899ef4739ac6c3704bffead93f43e1b2f6dc71bc84ebbcd5c762d3308120e404",
+      "generated": true
+    },
+    {
+      "file": "table0.bin",
+      "bytes": 279552,
+      "sha256": "754a1f12c49640960e841f277f417fb558442fe3cfe0e76f934c1195c24cee94",
+      "generated": true
+    },
+    {
+      "file": "table1.bin",
+      "bytes": 279552,
+      "sha256": "bb1c35e58a2a3201f4990ee7b0e51ec1c98de77560c9f044838593e62af8b017",
+      "generated": true
+    },
+    {
+      "file": "table2.bin",
+      "bytes": 279552,
+      "sha256": "756292e80f0a25cd51551fd57cbf2eefddb8963bda46f4825e431a5e08a5b753",
+      "generated": true
+    },
+    {
+      "file": "table3.bin",
+      "bytes": 279552,
+      "sha256": "ce72ef6544a1e2a91cc2bf58ff7c64aad53432adf5b6825878cc944d09a7708f",
+      "generated": true
+    }
+  ]
+}
