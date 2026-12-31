@@ -1,0 +1,1 @@
+Root read the unrestricted iterated-limit proof, including R≥m, rank-essential heavy rows, complement score Cauchy, free Gram Schur and completion of the square absorbing old defect energy. Native exact JSON matched 10,245 assertions. Fixed h, K→∞ first, then r→∞: α^±=4(r+1)+2h+O_h(1/r). Fixed-r equality, 1/r coefficient, joint limit and vanishing-defect structure remain open.
