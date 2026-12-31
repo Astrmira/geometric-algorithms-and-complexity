@@ -1,0 +1,25 @@
+{
+  "scope": "unified all nonproportional PD+ND convex10 local fixed-radius no-safe-five; 59 rational path segments plus prior near/tail",
+  "files": [
+    "proof.md",
+    "input.json",
+    "early-nodes.json",
+    "early-segments.json",
+    "adaptive-nodes-after-start.json",
+    "late-nodes.json",
+    "late-bridges.json",
+    "tail-join.json",
+    "verify-chain.py"
+  ],
+  "segments": {
+    "early": 37,
+    "adaptive": 8,
+    "late_bridges": 2,
+    "high": 12,
+    "total": 59
+  },
+  "inequalities_per_segment": 398,
+  "near_dependency": "T10800-c5-bernstein-contrast",
+  "tail_dependency": "T10830-c5-rank-one-focal-tail",
+  "status": "independent full single-script exact replay PASS, all 59 segments, max Bernstein subdivision depth 3"
+}
