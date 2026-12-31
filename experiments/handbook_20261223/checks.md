@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 344 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 345 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -364,7 +364,7 @@
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
 
-## 第 316 至 344 组
+## 第 316 至 345 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -397,3 +397,4 @@
 | 342 | [branching_trees_adaptive_seeds_and_polynomial_carries.py](branching_trees_adaptive_seeds_and_polynomial_carries.py) | 2412–2415　核对不同分叉树的叶位、两步阈值、首次使用的边及有理插值中的低次进位 | [记录](全量复算.txt#L2055-L2056) |
 | 343 | [two_thresholds_contact_jets_and_implicit_derivatives.py](two_thresholds_contact_jets_and_implicit_derivatives.py) | 2416–2423　核对双侧递归费用、重复编号、有限展开共同核、额外读数项数及近根隐式导数 | [记录](全量复算.txt#L2058-L2059) |
 | 344 | [moving_minors_implicit_flows_and_three_step_boxes.py](moving_minors_implicit_flows_and_three_step_boxes.py) | 2424–2430　移动子式、隐式导数、外推和三步路径分格 | [记录](全量复算.txt#L2061-L2062) |
+| 345 | [random_exposure_multiple_exits_and_uniform_word_layers.py](random_exposure_multiple_exits_and_uniform_word_layers.py) | 2431–2438　先读少量位置，计数多值词的越界名单并核对多层费用 | [记录](全量复算.txt#L2064-L2065) |
