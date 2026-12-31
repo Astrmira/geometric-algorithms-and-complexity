@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 15391,
+      "sha256": "1e4021dbe71ed5e1e05bbc65ac402b725ec7b70da5897195da47e27ac3a9eca6"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 7943,
+      "sha256": "1d77c7b3d1422852558d22e81ae1dac2b7962f14a58f196187d530aa8e444d03"
+    },
+    {
+      "file": "replay.json",
+      "bytes": 48644,
+      "sha256": "1a3577712ce29eebbfa9cf10ae9cc8056b4b1a8dde4557d3fcd46fcb24af63ce"
+    }
+  ],
+  "entry": "python -B verify.py /tmp/c5_polar_splits (or associated archived polar repair splits packet)",
+  "dependency": [
+    "banks.json",
+    "codim-replay.json",
+    "codim.py",
+    "core.py"
+  ],
+  "scope": "ordinary finite GP cross-size repairs, not free H16 closure",
+  "counts": {
+    "3D_vertex_links": 171,
+    "actual_repair_pairs": 396,
+    "actual_repair_triples": 251,
+    "actual_sign_cell_cap": 1383,
+    "all_size_maximal_ear_checks": 612,
+    "all_target_masks": 249856,
+    "cap_improvement": 909,
+    "cell_extra_improvement": 193,
+    "coupled_equality": 25,
+    "coupled_pair_cap": 1576,
+    "coupled_strictly_improved": 113,
+    "cross_size_sphere_noncrossing": 1130,
+    "different_size_noncrossing": 500,
+    "exact_sphere_outside_signs": 5323,
+    "independent_lifted_determinant_signs": 5323,
+    "joint_cores": 847,
+    "maximal_guard_unique": 318,
+    "maximal_triple_ear_isolation": 78,
+    "minimal_with_repairs": 484,
+    "multiple_guards_parallel_class": 279,
+    "physical_circuits": 19995,
+    "score_signs": 229012,
+    "sign_cell_equality": 28,
+    "sphere_guards": 1371,
+    "split_sphere_guard_iff": 597,
+    "true_split_cells": 422,
+    "unconditioned_pair_cap": 2485
+  }
+}
