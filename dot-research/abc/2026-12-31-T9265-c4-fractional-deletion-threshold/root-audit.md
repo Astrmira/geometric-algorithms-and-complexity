@@ -1,0 +1,2 @@
+# Root independent review
+Checked actual continuous-to-finite trace LP, harmonic integral gap, inclusion-monotone dual persistence, one chosen optimal dual controlling all local deletions, Efron–Stein moments and subpolynomial equality case, independent iid block amplification under fixed law with s eta<1−s. Native checker MATCH 42 stocks,4206 exact dual vertices,138 deletions. Conditional criterion: deletion bound and existing expected exponent required; no arbitrary semialgebraic locality or relative concentration of integral E from harmonic comparison.
