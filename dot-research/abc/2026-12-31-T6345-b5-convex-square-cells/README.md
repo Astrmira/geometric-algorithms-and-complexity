@@ -1,0 +1,5 @@
+# B5 universal common-rim convex-square-cell exact price
+
+For every crossing-completion-passing marked H, its 4-cycle edge components plus uniquely absorbed buried non-square edges form disjoint-open-interior convex cells. Exact price decomposes through the ordinary local price function and selection of shared roots, including noncut roots. This genuinely refines biconnected blocks; pieces are non-induced and owner-filtering is essential. Feasibility requires CC AND all cell feasibility, not CC alone. Arbitrary local square-cell prices remain open; no general free-placement convex-cell upper.
+
+Root reviewed the separate square-hull, connected interior, singleton intrusion, owner filtering and gluing arguments. Independent geometric-lane hostile audit examined all these points and found no gap. Root regenerated both native outputs: 132941 CC-passing geometry observations; 712 actual rotations normalized/extracted/reglued, 1924 local modules including 25 owner-sensitive cases, both parsed JSON MATCH. The finite controls are not a substitute for the all-size analytic proofs.
