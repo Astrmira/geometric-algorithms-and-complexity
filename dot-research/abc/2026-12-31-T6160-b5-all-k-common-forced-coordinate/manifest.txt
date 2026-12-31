@@ -1,0 +1,12 @@
+All-k common forced coordinate for pairwise crossing demands with compatible sources
+Flat paths PREFIX + "-" + filename:
+PREFIX=/agent_notes/geometry_campaign/abc-resume-20261229/b5-all-k-pairwise-crossing-compatible-sources-common-coordinate
+Five files (physical exact control and two optional explorations):
+proof.md 15000 335e9ecb48353ab07db99d348b642102b84f9e2a92c6a6deb0cc54ac7e94ac60
+physical-replay.js 5103 2fd0b7d6a5bfc5346a064d342785722fcc8ced7d152f7c1145244aaa65121068
+physical-native.json 1554 81513dcfeab65a7d3ef1e15127008017e3960e971dc9507fd7e445e498e59aac
+convex-order-search.js 1936 92ec1cb913ae574e09b4e841fb44ac8852b5f57d4aa8d8b969bc699b71add670
+wiring-order-search.js 1877 c2daf9042f1dae2f50f090605d1f4031c1d45af188e7625b90045d3c27a0ab0e
+
+Main analytic all-k induction proof, not conditional on any finite search. Physical replay stock Node exit0 repeated exact native 22024 actual disks (all reduced wiring k3/4/5, deterministic larger k6..10),402072 paid,3800192 actual darts,1747064 exact old pairs,88292 Boolean legal rows,556664 full-row pair checks; every stock common forced pair, 4645 unique full common coords. Optional executable convex-order and wiring-order explorations: convex k4..12 stocks3600 orientations304000; wiring all reduced k4/5 (16,768), sample k6/7=1000 words each, k8..11=250 each, respectively 128,12288,32000,64000,32000,64000,128000,256000 orientation tests; zero counterexamples in both (main native is independent actual physical proof control).
+Theorem general k pairwise alternating demand endpoints, pairwise COMPATIBLE sources A, arbitrary sink graph B, actual no-direct common disk: some paid coord forced by every A and opposite by every B. Crosscut induction via new P and old hub side: if both endpoint types on far side old hub extends; all A or all B use last/first prefix/suffix meeting along P. Extends earlier T4790 common-three/contiguous results. No all-size arbitrary-H feasibility sufficiency claim. 
