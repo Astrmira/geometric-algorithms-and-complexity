@@ -1,0 +1,41 @@
+{
+  "scope": "Candidate complete sharp GLOBAL fixed analytic nonellipse mean physical all-pairs free SPD palette Theta(n^(6/5)/log^(1/5)), lower whp upper O_p. Uniform short chord physical SPD and all-outside scaling, analytic support/tangency coordinates, scaled helper sweep exact residue cancellation, area/load factors, refined variable rank cover, true global double dyadic sum. Parent strict audit pending; not uniform over curves; no leading constant or u>1 same-log moment claim.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final",
+    "c4_log_rank_epoch_sharp_all_scale_local_final",
+    "c4_all_scale_local_log_fifth_upper_final",
+    "c4_nonreflection_analytic_sharp_local_final",
+    "c4_reflection_bands_fixed_separation_sharp_final",
+    "c4_global_coarser_scale_log_fifth_lower_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "203f76c8a244ffc833f884fac2d2050fa0773712a2913c4038e91be41ed9d60c",
+      "size": 20080
+    },
+    "proof_part2.md": {
+      "sha256": "5bc00c64f5f84185b587ad6e1350d3ed21bb67119a15e2c73beaa0a91a16107b",
+      "size": 13735
+    },
+    "proof_part3.md": {
+      "sha256": "c8341ee4509f9821c378dc732acff402ce00f4e36da80efe3f7ecffa2246ca3c",
+      "size": 14952
+    },
+    "proof_part4.md": {
+      "sha256": "61a4b5342a7b195ae4dcd6c51113ac9cbc88131d099e1207070a2466d3e25c62",
+      "size": 13152
+    },
+    "check.py": {
+      "sha256": "9f97fe2e673b129392af19de7d8bb97ff5172117b0ab0eb4001bf9f74b32ad95",
+      "size": 6803
+    },
+    "result.txt": {
+      "sha256": "3ebf45350d9bc1baa15c121aed84023a70800d0a5ae4607b7c43359efae35eff",
+      "size": 46
+    }
+  },
+  "proof_concat_sha256": "5b1d9fc278d0c934fc079781b10cec283cff038533294b08b0e24730c428bf66",
+  "proof_concat_size": 61919,
+  "replay": "python check.py",
+  "expected": "MATCH 792 37962 3564 396 3150 350 490 8330 20"
+}
