@@ -258,7 +258,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "activation_colors_late_exponents_and_directional_derivatives",
          "contact_selectors_masks_and_homogeneous_recovery",
          "number_field_ratios_partial_covers_and_rowwise_moments",
-         "contact_elimination_limiting_bases_and_tuple_profiles")
+         "contact_elimination_limiting_bases_and_tuple_profiles",
+         "two_sided_rank_contact_and_flag_derivations")
 
 
 def main():
