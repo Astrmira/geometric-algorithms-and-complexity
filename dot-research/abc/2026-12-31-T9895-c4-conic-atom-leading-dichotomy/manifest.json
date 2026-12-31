@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "Exact C4 conic-atom rank-defect identity and global physical iid leading-order dichotomy; no sharp log/constant, no C3 identity.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "b799283023a45d82e2c3f492c7572063e9a075911aff5216615f8c2ed6ac30ee",
+      "bytes": 23409
+    },
+    {
+      "name": "check.py",
+      "sha256": "967e9f7303774129671ddfab82bbeb853b01f16827e88dd0d7048bb664b728ae",
+      "bytes": 5193
+    },
+    {
+      "name": "result.txt",
+      "sha256": "bc7f97f1bd938d14e348540b5d3fb6e83c187eb461a7219d44bf1278b8e3c298",
+      "bytes": 50
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 300 2355 11775 2340 3774 24000 275 3575 275",
+  "controls": "300 exact rational affine frames, 2355 same-conic pairs, 11775 jet zero identities, 2340 nonparallel lambda/frame identities, 3774 mixed-conic negative comparisons, 24000 canonical coefficient evaluations, 275 actual SPD conic selectors with 3575 exact outsider signs and 275 Vieta/phase checks.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_global_analytic_little_o_final/proof.md",
+    "c4_nonellipse_oval_loglog_lower_final/proof.md"
+  ]
+}
