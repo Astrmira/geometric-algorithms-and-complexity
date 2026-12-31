@@ -263,7 +263,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "projected_roots_exterior_products_and_weighted_peeling",
          "critical_rectangles_weights_and_vertical_prefixes",
          "growing_degree_partition_roots_and_triangular_dimensions",
-         "three_column_cancellation_and_late_polynomial_pivots")
+         "three_column_cancellation_and_late_polynomial_pivots",
+         "dual_differences_homogeneous_slopes_and_common_roots")
 
 
 def main():
