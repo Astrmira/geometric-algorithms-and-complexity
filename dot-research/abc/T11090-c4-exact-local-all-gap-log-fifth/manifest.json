@@ -1,0 +1,33 @@
+{
+  "scope": "Independent weighted cover theorem rank<=c logM via rank-halving epochs; refined bounded-degree factorial component upper (1+M^-beta) exp(C r²|G∩H|/(M lambda)); exact complete all-gap-scale local physical palette expectation Theta(n^(6/5)/log^(1/5)), lower whp, upper O_p. No global rank-degenerate all-oval claim.",
+  "dependencies": [
+    "c4_growing_rank_cover_sharp_local_final",
+    "c4_all_scale_local_log_fifth_upper_final",
+    "c4_global_coarser_scale_log_fifth_lower_final",
+    "c4_positive_curvature_oval_power_final",
+    "c4_physical_interior_strips_and_conic_patch_final",
+    "c4_generic_macro_log_saving_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "a58c5621d16da609b97a4579703dbea7625bedeb022480e870888ee007404416",
+      "size": 20663
+    },
+    "proof_part2.md": {
+      "sha256": "5c5b70046eb339d868d17d379629a67404d2a6354ce3e55e5391e4c214863759",
+      "size": 14489
+    },
+    "check.py": {
+      "sha256": "2d7042b62cd9108f2ec0ae0d53e0defe386f38e000871daf72cac42dec78dde0",
+      "size": 5106
+    },
+    "result.txt": {
+      "sha256": "6d20e0d45d7d69d31baedc51ed18401b81ca306b9fcb9ed640bdb564c5877316",
+      "size": 66
+    }
+  },
+  "proof_concat_sha256": "e4191d46fe89d7d9f871b2283dab5b5ea7331102b2c14d9514fdcfaafb05b926",
+  "proof_concat_size": 35152,
+  "replay": "python check.py",
+  "expected": "MATCH 112 16813 1008 4256 9999 487228 76 27812 559892 165132 5714"
+}

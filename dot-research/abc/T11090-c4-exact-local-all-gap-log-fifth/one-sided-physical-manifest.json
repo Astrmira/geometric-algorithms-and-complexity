@@ -1,0 +1,33 @@
+{
+  "scope": "Complete actual all-gap-scale cross-pair palette on fixed generic separated macro arcs, mean O(n^(6/5)(loglog/log)^(1/5)), lower Omega(n^(6/5)/log^(1/5)) whp. One-sided large-gap witnesses, moving level pencil, varying load lambda=n^6 h^5, high-rank physical cover. No global rank-degenerate all-oval claim.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final",
+    "c4_physical_interior_strips_and_conic_patch_final",
+    "c4_generic_macro_log_saving_final",
+    "c4_quantitative_analytic_log_saving_final",
+    "c4_growing_rank_cover_sharp_local_final",
+    "c4_global_coarser_scale_log_fifth_lower_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "850b40e881297e8978963d8d7c11143e9acddff8642333c3c3fa482db13c2fc0",
+      "size": 21054
+    },
+    "proof_part2.md": {
+      "sha256": "cca329d6be9fd2bbfdd40085b797b5c3964915f6713777fc449182271d5acdda",
+      "size": 5719
+    },
+    "check.py": {
+      "sha256": "cdcc34fdded7f86a97c946cf8c947b5b0c8121ba5a950a7df37b202c684abf4e",
+      "size": 3651
+    },
+    "result.txt": {
+      "sha256": "3d23fc64897f4955cbccee00c6bbaf421dcd05334653c0cf6f471ab335186506",
+      "size": 36
+    }
+  },
+  "proof_concat_sha256": "da1829965a3cc8321e49c0ff092390997dc2df7aac88de25c97b05b2b0234b6c",
+  "proof_concat_size": 26773,
+  "replay": "python check.py",
+  "expected": "MATCH 1343 12087 1200 3600 15750 63"
+}
