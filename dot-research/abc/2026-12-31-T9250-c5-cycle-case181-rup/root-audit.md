@@ -1,0 +1,2 @@
+# Root independent exact proof
+Native regenerated full necessary common CNF 777310 vars, 6862539 clauses, body SHA a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283 and full DIMACS SHA de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed. Verified raw orbit and local link clauses, 1635 retained base indices, 1543 original units, 190 mapped core and 10 lifted RUP additions to empty. Case181 only one orbit/five raw masks. Cumulative108/185 orbits and 278/451 masks excluded;77/173 remain. No unrestricted H16 closure.

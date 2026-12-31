@@ -1,0 +1,33 @@
+{
+  "scope": "Case181, one symmetry orbit of 5 labelled raw masks of low-induced-C5; exact necessary actual prime min6 no-safe-five full25+page+local true link constraints.",
+  "case": 181,
+  "orbit_size": 5,
+  "base_vars": 777310,
+  "base_clauses": 6862539,
+  "literal_occurrences": 23417039,
+  "base_body_sha256": "a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283",
+  "base64_length": 17464,
+  "raw_bytes": 32926,
+  "raw_sha256": "ae713b0ff6d9da21f36e9f39d20b02089a9de7b399ede772be10839ba2106d23",
+  "local_sha256": "2c30c813d3615f2f870b3dc5050bd0bbcc453fb34de667b85c0b102cb2173b9f",
+  "local_clauses": 1629,
+  "local_vars": 19,
+  "trimmed_unit_witnesses": 1543,
+  "core_clauses": 190,
+  "rup_additions": 10,
+  "chunks": [
+    {
+      "file": "proof-part-00.b64",
+      "length": 17464,
+      "sha256": "01a49a267bb3d33d8a77467d4798284d4e1f9343ce9b5d12a0c5e5de5d0461df"
+    }
+  ],
+  "reps_file": "low-reps.json",
+  "high_file": "high-masks.b64",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "pysat_version": "1.9.dev28",
+  "base_full_dimacs_sha256": "de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed",
+  "retained_base_clause_indices": 1635
+}
