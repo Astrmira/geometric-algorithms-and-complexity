@@ -1,0 +1,3 @@
+# Review
+
+Root checked actual strict Apollonius bad query inequalities, guard singleton witnesses, full retained halfspace-polyhedron exact projection via strictly positive KKT multipliers, positive disk-distance margin across real 0<epsilon≤1/20, and spherical midpoint closeness. Native exact JSON MATCH 2,238 assertions and exhaustive size-five masks on the specified rational controls. This is a genuine Euclidean counterexample to inferring collective minimum from individually mandatory count: 3 versus 5. It does not refute the worst-case higher-dimensional spherical packing conjecture P. All scope as stated.
