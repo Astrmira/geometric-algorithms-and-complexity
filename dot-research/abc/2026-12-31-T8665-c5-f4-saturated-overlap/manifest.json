@@ -1,0 +1,19 @@
+{
+  "scope": "Actual full F4 max-star saturation in physical R3, n=48, not H16.",
+  "raw_file": "physical.json",
+  "raw_bytes": 1355,
+  "raw_sha256": "3c4bb99025a48f407ba82a1f799bb79cbf3e73a79a2ca9b03326cab296441ab6",
+  "replay_file": "replay.json",
+  "replay_bytes": 187,
+  "replay_sha256": "824f2a9ed82e6baacafd67faedc375611662d129857bf44f9ddc33ee46bd026d",
+  "verifier_sha256": "c67e0895542c4e718d1eb5b335771a4e0e8fd127dd6218288bf99c91b49f0650",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "sources": [
+    "proof.md",
+    "verify.py",
+    "physical.json",
+    "replay.json"
+  ]
+}
