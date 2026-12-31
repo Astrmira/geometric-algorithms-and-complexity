@@ -1,0 +1,32 @@
+{
+  "scope": "Quantitative global log-power saving for every fixed real-analytic positively curved nonelliptic oval, actual free SPD strict pair palette, comparable iid law, all scales. Analytic L removable diagonal, compact power sublevel, polynomial anchors and uniform high factorial moments, no best-log claim.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final",
+    "c4_physical_interior_strips_and_conic_patch_final",
+    "c4_generic_macro_log_saving_final",
+    "c4_global_analytic_little_o_final",
+    "c4_nonellipse_oval_loglog_lower_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "9efed2953d6fcb233aedb28eddf9a1152bd7360cdac107aa3047c5eb15b8dfb0",
+      "size": 20258
+    },
+    "proof_part2.md": {
+      "sha256": "8b0556f29e1c363892c01fde7a16e1245771f4ba4e05dbcb4553d9833862f9ef",
+      "size": 19549
+    },
+    "check.py": {
+      "sha256": "d72dad922ba00edaf82dfb5c41be97f833b9a6697a3e2d2e38c036104fff47e4",
+      "size": 5945
+    },
+    "result.txt": {
+      "sha256": "c59a48aed675a6cf097e598e5e2456bea824a602d731ac472c3506fbd00652fd",
+      "size": 43
+    }
+  },
+  "proof_concat_sha256": "e987e2b6def95afaeab89ac086257d3b2f440fd76f1787e86d7dc457b12d3149",
+  "proof_concat_size": 39807,
+  "replay": "python check.py",
+  "expected": "MATCH 51 512 272 5632 79288 3500 74948 840"
+}
