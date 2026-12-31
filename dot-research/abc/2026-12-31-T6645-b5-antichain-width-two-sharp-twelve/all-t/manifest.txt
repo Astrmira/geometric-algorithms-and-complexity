@@ -1,0 +1,10 @@
+B5 free width-two antichain PIP all-t upper min(t+2,12), inactive-only <=7.
+Replay node -e "$(cat random-plane-replay.js)" and node -e "$(cat reduced-eight-replay.js)".
+Native both exit0. Analytic proof uses earlier actual degree2 local Jordan claim, independent F mandatory edge and folded minor arguments.
+No all-PIP or sharp 12 claim.
+UTF-8 bytes and SHA256:
+proof.md 21802 ca57528d28bee278c091bb6c1a0cff8ce11e00ecbbbcfa2e6c66defa027f3004
+random-plane-replay.js 6315 e4ea7c40e8c54212e6b505fb1f0391ac1e67507008206cd88221e4de8239ac88
+random-plane-native.json 1939 984d7d46e9c1963c42400effb3762246a469f68d222e58a01968b90181368711
+reduced-eight-replay.js 4987 c95c0415f7b533a528e6a5df0ad7b5ee616cafeaaf762147e03618705b85540a
+reduced-eight-native.json 631 df65bc0402386e556e23304bef43c08bc239bd1244418b4e8ff6579ab7347f16

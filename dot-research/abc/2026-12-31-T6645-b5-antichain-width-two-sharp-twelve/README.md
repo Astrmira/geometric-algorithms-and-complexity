@@ -1,0 +1,3 @@
+# B5: analytic antichain-PIP width-two all-t bound and sharp high-budget threshold
+
+Original free actual-pole planar model, no old-old direct wires; antichain PIP means bank is exactly independent sets of graph F after sign renaming. Analytic n≤min(t+2,12), with inactive-only old word n≤7. Actual A cycles even and only4/6; no mixed leaf on C6 or when multiple cycles. Exact c_ind,2(10)=10, c_ind,2(11)=11, c_ind,2(t≥12)=12; literal t12 positive plane construction and exact first threshold. Root proof reviewed, all four standard Node native JSONs independently matched. Not arbitrary PIP posets or arbitrary width-two model (earlier complete t≤6 results separate). Two subfolders with exact replay sources and manifests.
