@@ -1,0 +1,37 @@
+# Collision boundary of reciprocal direction consistency: four separated references suffice, exact three-class obstruction
+
+This is a geometry-only refinement of the five-direction cotangent circle theorem and its quantitative stability. It pinpoints the source of nonuniform stability when directions collide. It is not a claim about actual chord-stock realizability or a new global C4 numerical bound.
+
+Use the exact-anchor model with fixed T>2, q=T/2, k=sqrt(q²−1), m≥4 non-anchor points P_i=(x_i,y_i), z_i=T x_i−y_i, all x_i in [-M,M], M≥1 and distinct. Full pair circle residuals are bounded by ε: if y=c_ij x−b_ij joins P_i,P_j, then |(c_ij−q)²+b_ij²−k²|≤ε. Unlike the earlier stable theorem, **do not impose a positive separation on every direction**.
+
+## Four mutually separated references give uniform linear stability
+
+Suppose merely four labels have pairwise separated x-coordinates ≥s>0. Apply the earlier four-reference complete-pair linear stability theorem to just these four, giving an exact circle line c',b' with their errors ≤L_s(T,M,s) ε (use the earlier sparse constant, valid also on four labels).
+
+For a remaining P_j, at most one of the four references has |x_j−x_i|<s/2. Thus choose three references at distance ≥s/2 from it. The completed-square lemma at P_j yields two of the three incident slopes within τ=sqrt(2ε). Their reference-reference gap is ≥s. The exact interpolation argument gives vertical distance to the line of these references ≤4M² τ/s; their common-circle fit gives an additional ≤4M L_s ε/s. Hence for ε≤1 the error to the same exact reference line is ≤B sqrt(ε), and for ε≥1 it is ≤B ε, with B=max(L_s,(6M²+4M L_s)/s).
+
+For ε≤1, refine by the actual circle tangent using only one far reference contact with |g_i|≥γ, where d=c'−q, g_i=d+b'x_i, γ=k/[1+2(M+1)/(s/2)]. Such a contact exists among three mutually s-separated reference coordinates by the previous two-point g bound. At that pair |x_i−x_j|≥s/2, so the squared tangent correction terms are at most D_0 ε, D_0=4(1+M²)B²/(s/2)². The exact pair circle identity then gives |g_i e_j−g_j e_i|≤M(1+D_0)ε. Since the reference error |e_i|≤L_s ε and |g_j|≤k(M+1), we have
+
+|e_j| ≤ [M(1+D_0)+k(M+1)L_s]ε/γ.
+
+Together with ε≥1 and the reference bounds, the exact common reciprocal line fits every y,z with a linear constant depending **only** on T,M and the four-reference separation s, not the smallest x-gap of the remaining labels. This is equivalent to the prior sparse/outlier extension with near contacts discarded; the point here is that arbitrarily severe collisions among other directions do not worsen the constant if four well-separated anchor directions persist. No condition or residual requirement on reference-to-reference projective order beyond the exact pair equations is added.
+
+## Complete compact collision obstruction classification
+
+Fix m≥4 and consider any sequence of distinct non-anchor x coordinates bounded by M, exact anchor sums, full circle residual upper bounds ε_j→0, and traces T_j in a compact interval [2,U] (each T_j>2). The fitted-error distance is the minimum over the true parameter circle of max vertical residual |y_i−(cx_i−b)|.
+
+All pair line parameters are bounded uniformly, since (c_ij−q_j)²+b_ij²≤k_j²+ε_j and T_j is bounded. Consequently all y,z are bounded too (each point lies on a pair line) and if two x-coordinates approach equality, their y-coordinates approach equality because y_i−y_l=c_il(x_i−x_l), and z differences likewise. Pass to a convergent subsequence of all labels and traces. The limit is grouped unambiguously into distinct x-classes; the whole triple coincides within each class. Between any distinct classes, the pair line parameters have an ordinary limit (base denominator nonzero) and satisfy the exact circle identity for the limiting trace T_*.
+
+If there are at least four distinct classes, their legal-pair graph is complete, so the exact five-direction result makes them lie on one legal line. If there are two distinct classes their single legal line is enough. If there is only one class, choose any two distinct original indices and take a further subsequence of their bounded circle-near parameters; the limiting parameters lie on the circle and the limiting common point lies on that line. If T_*=2 the limiting circle is a single point (c,b)=(1,0) and the same conclusion holds for every number of classes. With exactly three distinct classes, if they are collinear, they likewise lie on a legal line.
+
+The only exceptional limit is therefore **exactly three distinct non-anchor slope classes forming a noncollinear legal triangle, at T_*>2**. Every such triangle is the earlier sharp four-direction exception including the anchor. There is no other compact collision obstruction in this bounded cotangent chart.
+
+For precision, fitted-error distance is continuous on the compact bounded domain when the circle is parametrized by (c,b)=(q+k cosφ,k sinφ), since the finite maximum error is continuous jointly in data and φ uniformly over its compact parameter interval. Thus a subsequence whose fitted error is bounded away from zero must have exactly the exceptional triangle limit just described; every nonexceptional limiting bank has fitted error tending to zero along that subsequence. This is a qualitative uniformity classification, not a claimed global rate when the four-reference separation itself vanishes.
+
+The obstruction is fully natural and not restricted to a single duplication. From any noncollinear legal triangle with consistent strict x,y,z orders, assign arbitrary positive cluster multiplicities summing to m. At each of its three points, choose either incident legal side and place the cluster's distinct copies along that side at horizontal offsets λj (including the original point), for λ>0 tending to zero. The side's slope c and complementary a=T−c are both positive, so all orders are preserved within each cluster and, for small λ, between clusters. Intracluster pair residuals are exactly zero; intercluster pair lines converge to the corresponding triangle side with nonzero limiting x-difference, so their circle residuals tend to zero. The original noncollinear triangle stays in every bank, giving positive common-fit error uniformly. This realizes every cluster multiplicity pattern as a true ray-direction obstruction; rational parameters and rational triangle side slopes give rational rays. No point-stock chord realization is asserted.
+
+## Independent controls
+
+The four-reference near-collision bank uses exact reference x=-3,-1,1,3, exact rational perturbed y=2x+h x², z=(5/2)x−y, and arbitrarily near copies of each reference, down to minimum x-gap 10^-12. Independent rational pair residual, far-contact two-slope, and tangent identities check 22 stocks, 4180 actual pair residuals and 352 uniform nonreference fits using a constant determined by the separated four references, not the vanishing gap. 
+
+Separately construct genuine rational three-cluster direction failures with all original triangle vertices retained and eight distinct cluster multiplicity patterns, across eight shrinking scales. 64 true stocks, 5608 intracluster pairs exactly valid, 3416 intercluster pair residuals tending to zero; all orders agree. The original triangle's exact second difference forces common affine fit error ≥3/8 throughout. All controls exit0. This gives both a uniform positive structural result and a complete compact limiting obstruction for the unseparated direction model; it does not close any G11 physical chart by itself.
