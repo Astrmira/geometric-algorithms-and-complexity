@@ -1,0 +1,17 @@
+'use strict';const assert=require('assert/strict'),crypto=require('crypto');let t=Number(process.argv[1]||6),k=t+3,n=1<<t,pairs=[];for(let i=0;i<t;i++)for(let j=i+1;j<t;j++)pairs.push([i,j]);function perms(A){if(A.length<=1)return[A];let out=[];for(let i=0;i<A.length;i++)for(let Q of perms(A.slice(0,i).concat(A.slice(i+1))))out.push([A[i],...Q]);return out;}let Pm=perms(Array.from({length:t},(_,i)=>i)),pmIdx=new Map(pairs.map(([a,b],i)=>[a+','+b,i]));
+function pop(x){let c=0;while(x){x&=x-1n;c++;}return c;}
+function bankPack(B,W,k){let total=pop(B),V=[...new Set(W.map(([X])=>X&B).filter(x=>x&&pop(x)<=total-k+1))],m=V.length;if(m<k)return false;let A=V.map((x,i)=>V.reduce((s,y,j)=>i!==j&&!(x&y)?s|1n<<BigInt(j):s,0n));function exp(S,h){if(h===0)return true;if(pop(S)<h)return false;let U=S,order=[],colors=[],c=0;while(U){c++;let Q=U;while(Q){let bit=Q&-Q,i=bit.toString(2).length-1;U&=~bit;Q&=~bit&~A[i];order.push(i);colors.push(c);}}for(let j=order.length-1;j>=0;j--){if(colors[j]<h)return false;let i=order[j],bit=1n<<BigInt(i);if(exp(S&A[i],h-1))return true;S&=~bit;}return false;}return exp((1n<<BigInt(m))-1n,k);}
+let L=Array.from({length:2*t},(_,a)=>{let M=0n;for(let r=0;r<n;r++)if((r>>(a>>1)&1)===(a&1))M|=1n<<BigInt(r);return M;}),W=[];for(let a=0;a<2*t;a++){W.push([L[a],[a]]);for(let b=a+1;b<2*t;b++)if((a>>1)!==(b>>1))W.push([L[a]&L[b],[a,b]]);}
+let seenP=new Set,types=0,sortedPosets=0,closedC=0,modelsLarge=0,variants=0,bankTypes=0,abstractCandidates=[],hist={},histC={},maxC=0;
+for(let m=0;m<1<<pairs.length;m++){
+let U=Array.from({length:t},(_,i)=>1<<i),D=Array.from({length:t},(_,i)=>1<<i);for(let j=0;j<pairs.length;j++)if(m>>j&1){let[a,b]=pairs[j];U[a]|=1<<b;D[b]|=1<<a;}
+let ok=true;for(let i=0;i<t;i++)for(let j=0;j<t;j++)if(U[i]>>j&1&&(U[i]|U[j])!==U[i])ok=false;if(!ok)continue;sortedPosets++;if(seenP.has(m))continue;types++;
+// mark all sorted representatives of this unlabeled poset
+for(let p of Pm){let mm=0,ok=true;for(let j=0;j<pairs.length;j++)if(m>>j&1){let[a,b]=pairs[j],x=p[a],y=p[b];if(x>y){ok=false;break;}mm|=1<<pmIdx.get(x+','+y);}if(ok)seenP.add(mm);}
+// allowed inconsistent pairs, and down-closure masks
+let A=pairs.filter(([a,b])=>(D[a]&D[b])===0),ix=new Map(A.map(([a,b],i)=>[a+','+b,i])),need=A.map(([a,b])=>{let z=0;for(let i=0;i<t;i++)if(D[a]>>i&1)for(let j=0;j<t;j++)if(D[b]>>j&1){let k=ix.get(Math.min(i,j)+','+Math.max(i,j));assert(k!==undefined);z|=1<<k;}return z;});
+let upRows=[];for(let r=0;r<n;r++)if(U.every((u,i)=>!(r>>i&1)||(r&u)===u))upRows.push(r);
+for(let c=0;c<1<<A.length;c++){variants++;if(need.some((z,i)=>(c>>i&1)&&(c&z)!==z))continue;closedC++;let F=A.filter((_,i)=>c>>i&1),R=upRows.filter(r=>F.every(([a,b])=>!(r>>a&1)||!(r>>b&1)));if(R.length<k)continue;modelsLarge++;let B=R.reduce((s,r)=>s|(1n<<BigInt(r)),0n);for(let i=0;i<t;i++){assert(R.some(r=>r>>i&1));for(let j=0;j<t;j++){assert.equal(R.every(r=>!(r>>i&1)||r>>j&1),!!(U[i]>>j&1));if(i<j)assert.equal(R.every(r=>!(r>>i&1&&r>>j&1)),F.some(([a,b])=>a===i&&b===j));}}
+if(bankPack(B,W,k)){abstractCandidates.push({m,c,U,F,R});hist[R.length]=(hist[R.length]||0)+1;histC[F.length]=(histC[F.length]||0)+1;}}
+}
+let result={t,k,types,sortedPosets,seenP:seenP.size,variants,closedC,modelsLarge,nCand:abstractCandidates.length,hist,histC,candidates:abstractCandidates.map(x=>[x.m,x.c])};let sha=crypto.createHash('sha256').update(JSON.stringify(result)).digest('hex');console.log(JSON.stringify({...result,sha}));

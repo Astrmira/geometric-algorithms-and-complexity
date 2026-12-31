@@ -1,0 +1,19 @@
+B5 free width-two clique exact at six paid pairs; PIP finite classifier + actual physical minors.
+Mandatory replays:
+node -e "$(cat logical-replay.js)" 6
+node -e "$(cat physical-replay.js)"
+node -e "$(cat verify-certificates.js)" logical-native.json certificates-part1.json certificates-part2.json certificates-part3.json
+All standard Node, physical verifier independently reads complete candidate IDs and raw cert parts, no minor finder.
+Concatenate JSON arrays part1,part2,part3 in order (320,320,299 records); compact whole JSON SHA256 0c48ff50e9f006eb4d4d87daf0afc7c09d92936a13c9a16b3a40b6000cec30cd.
+Primary logical ~20s, physical ~1.2s, verifier ~0.9s, all native exit0. Additional independent poset / logical pack enumeration under way, not required as a proof dependency.
+UTF-8 bytes and SHA256:
+proof.md 23087 b140d460ee74eff66e7f6cf67495aa281596b341c428ba6e839440c495ea4b61
+logical-replay.js 3436 431a12ea5ac1a17955805c56a9678a5eb4afa2e22126e6580ab342cc22dace85
+logical-native.json 5450 4daee043a57f5d16617368315e843d8debcbe2f6038c6f5251245a6832d2d779
+physical-replay.js 10303 3e3b72a415cdff9dcd9de3435c38c74bb4ba7bc6ad42aa56b360c548e99494ee
+physical-native.log 1094 af22d1685d310c886d78d99f84fd8e7614a08b32c7eb88f05f8496631a3dd64a
+verify-certificates.js 3645 fcbdb145e1f4663fdfa82ec02f959622f6f85afc8be823ebe4c9cf15cdfdca7a
+verify-native.json 229 49312ed22b82d18da2e546ef9552241f2f337fa419c7502c3c3c112ebe4d983d
+certificates-part1.json 20515 5169ac333af5b0427db69491a294d014197feee0ab8dcefde40b871c7592ab9c
+certificates-part2.json 20709 5ebf62adf4bcc8357a17efb2536b4eeedefe2b23a691fba1785ed0e31dd35436
+certificates-part3.json 19078 ffbb0788575a372aef674e00a26121b22cd0840643c9488b5642c411c5f47069
