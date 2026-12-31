@@ -1,0 +1,2 @@
+# Independent audit
+Root checked the purchased rooted forest, cut-disk chord alternation and order equivalence, wrapping extremum attainment, state glue and exact cost DP. Native replay returned the same 685252 assertions, 60 stocks, 1808 forests, 90490 chord crossing comparisons, 3100 abstract DP calls. The guarantee is XP in the number of strictly interior sites, not FPT or unrestricted general-position polynomial time. Weak boundary/internal collinearities are handled without perturbing exact strict improvement tests.
