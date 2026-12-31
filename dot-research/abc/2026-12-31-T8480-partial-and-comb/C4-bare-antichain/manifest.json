@@ -1,0 +1,23 @@
+{
+  "title": "Deterministic multiscale bare-antichain comb counterexample",
+  "scope": "Finite real circular stocks n=m²; strict physical E>=Omega(n^1.5), n+max disjoint bare active 3-bin sum windows over all dyadic levels and three ordinary shifts O(n log n), even mixed shifts. Distinct from fixed-measure sup-spectrum counterexample; no random law claim.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 7624,
+      "sha256": "81511ec93f96828ff6c0ea642389baa68e27a5ffe290c7d04022af4a5d0f5188"
+    },
+    {
+      "file": "check-comb.py",
+      "bytes": 3203,
+      "sha256": "12d193537d4f0a3e21c8f02918b7540495161ef188b7886adbc75e356c270ca9"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 518,
+      "sha256": "dd2b47cc8d842b4fc91aa64686283178a372f01ac2a84f940baa84da3e55cc69"
+    }
+  ],
+  "replay": "python3 -B check-comb.py",
+  "dependencies": "Exact circular pair Voronoi-sum criterion."
+}

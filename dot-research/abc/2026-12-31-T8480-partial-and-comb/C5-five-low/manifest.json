@@ -1,0 +1,41 @@
+{
+  "scope": "Five low label exact necessary mask inventory; 451 complete masks/185 full orbits, 86 orbits excluded/99 unresolved. NOT complete H16.",
+  "low": {
+    "bytes": 148,
+    "sha256": "477ba2a764d21ee856bd9a72de0eb7d8fc3b44a140b7e439568e9aeba6259b16"
+  },
+  "high": {
+    "file": "high-rows.b64",
+    "bytes": 24294,
+    "sha256": "ed5e957343d33cfd77f3f677d7b0dd48082883dfb9451f4b44c7595e3813a0f5"
+  },
+  "high2": {
+    "file": "high-independent.b64",
+    "bytes": 17063,
+    "sha256": "2ec683ddbad71a56c986a76faf704f815e2dda24679f4e580f6797e238aad29c"
+  },
+  "propagation": {
+    "file": "propagation.b64",
+    "bytes": 154414,
+    "sha256": "a7d068f27159253a24394214d292ba9c1786c1077ca6cdb777035fe7127beb5a"
+  },
+  "commands": [
+    "python -B verify-low.py input.json",
+    "python -B verify-high.py input.json",
+    "python -B verify-high-independent.py input.json high-rows.b64",
+    "python -B verify-propagation.py high-rows.b64 input.json"
+  ],
+  "sources": [
+    "proof.md",
+    "input.json",
+    "verify-low.py",
+    "verify-high.py",
+    "verify-high-independent.py",
+    "verify-propagation.py",
+    "experimental-gf2.py",
+    "experimental-link.py",
+    "experimental-topology.py",
+    "experimental-branch.py",
+    "link-bank.py"
+  ]
+}
