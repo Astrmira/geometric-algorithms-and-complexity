@@ -1,0 +1,5 @@
+# T8440 — decision rigidity, precision entropy and physical nonlocality
+
+A1: exact decision cells iff positive parallel redrawings; rigid unit simplicial hulls d>=3; circle parity moduli and nonsimplicial boxes. Local decision information dimension n(d−1), planar even n−1. Nonlinear thick-edge tilt bracket L/4 <= d_dec <= 2L + real top-three ambiguity mass. Transfer of Ball's known L1 subspace volume ratio yields lifted-feature ellipsoid overhead O(r_R), not intrinsic dimension. Separate conjectures on intrinsic finite-scale elliptic coding and atlas are explicitly unproved. Both native exact controls independently match.
+
+C1: true small-cluster hierarchy uniformly at most four partially contacted children even arbitrary sphere parameters; child full-containment bounded VC, exact disjoint parent-piece decomposition. For local width O(log mass) and <=S parent pieces, energy O(S² log² N), so M full-log scales in a polynomial window require a witness with at least Omega(sqrt M) contributing parents unless width cap fails. No unrestricted ball theorem. Root exact physical control matched.
