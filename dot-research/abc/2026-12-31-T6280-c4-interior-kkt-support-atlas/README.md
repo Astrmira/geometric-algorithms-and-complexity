@@ -1,0 +1,3 @@
+# C4 eight-point nondegenerate interior KKT support atlas
+
+Necessary positive-multiplier support types reduce from 1695 to 71, by true contact ellipse normal balance, signed tangent-cone constraints, two-contact tangency nesting, and axis-order sign conditions. Zero-multiplier active walls and degenerate globally limiting regimes are not classified. No claim of global minimum or stationary realization of all types. Root independently executed the standard-library checker: text byte MATCH and generated survivor JSON parsed MATCH.
