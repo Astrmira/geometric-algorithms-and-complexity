@@ -1,0 +1,3 @@
+# C5 new true integer fourteen-site critical stock
+
+144 actual strict three-label ordinary-ball traces, all 2002 five-subsets truly covered, no safe five. All affine-four and lifted-five minors nonzero; independent catalogue oracles agree. The known H(14,3) value is unchanged, and this does not resolve free H16. It is a new physical seed from the virtual11/first-order12/13 investigative progression. Root independently regenerated the complete solver-free replay; output SHA identical to manifest. Generated physical witness table is reproducible in full.
