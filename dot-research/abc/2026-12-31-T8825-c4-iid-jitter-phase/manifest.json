@@ -1,0 +1,22 @@
+{
+  "scope": "Fixed-amplitude iid uniform angular jitter physical circle pair palettes: stochastic left-hand staircase at exact small δ resonances, same continuous coefficient .5<δ<1, critical δ1 n log n, δ>1 n^(6/5). All relevant probability/mean statements separate from deterministic worst.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 26655,
+      "sha256": "80771d8049b456222dda9805964d91fa1366b96057c6e9ba032b6b81d0268fd8"
+    },
+    {
+      "file": "check-jitter.py",
+      "bytes": 8577,
+      "sha256": "2210b1bac85747246d226228080bc102136a4bd047b3414955861c1b460eab43"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 481,
+      "sha256": "cbf8c6ff6b4dd2cdad060a358e3cff11d4b37eb2190c13891fb14093e41454c7"
+    }
+  ],
+  "replay": "python3 -B check-jitter.py",
+  "result": "MATCH 128 static exact stocks/5088 physical cells/32688 critical grid pairs/574 close triple witnesses/4010 matching banks and 113052 independent opportunities/874 critical annulus pairs/177 disjoint bins/132 supercritical motif centers/60162 bin pair checks/216 disjoint bins/84 resampling controls/220 protected local type pairs. Controls do not substitute for stochastic proof."
+}
