@@ -1,0 +1,3 @@
+# T8460 — canonical clock quotient and generic graphic matroid union
+
+At fixed real clock, relative interior of weak feasible cone simultaneously realizes universal zero sets and minimal multiplicities; merging universally identical labels gives unique finest compressed physical word. Generic linear switch equality rows of degree d form union of d+1 graphic matroids; forced identity iff a vertex subset containing the pair packs d+1 disjoint spanning trees. Strict local induced sparsity iff generic pure-equality distinctness. Not sufficient for winner inequalities or a bound for freely chosen nongeneric switch clocks. 794 independent graph controls, 7,417 pair checks; root exact replay MATCH.
