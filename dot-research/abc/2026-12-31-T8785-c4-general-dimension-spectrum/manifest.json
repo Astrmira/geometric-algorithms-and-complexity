@@ -1,0 +1,35 @@
+{
+  "scope": "General reciprocal-slope parameter Hausdorff spectrum based on attributed Karimov/Ibragimova renormalization; strict monotonic, continuous, parabolic limit 1 and large slope asymptotic through second term. Physical C4 uses a=2 only; no claim all a arise physically.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 18838,
+      "sha256": "c326ab0269f91c2cc3cb871e94c6127e4b5446ae69c8c1575c18731eb2cf947d"
+    },
+    {
+      "file": "check-spectrum.py",
+      "bytes": 3080,
+      "sha256": "5ffd5a72e185ad9421a6a86dba257c16c23622f5f1dcc569987bd5e6ab96330b"
+    },
+    {
+      "file": "replay-spectrum.txt",
+      "bytes": 355,
+      "sha256": "267e0fab4962b0261de36d1761c966c9cb85f1c5c58d8c0315f262bc8dd5ff65"
+    },
+    {
+      "file": "check-pressure-slices.py",
+      "bytes": 1604,
+      "sha256": "0b33943f7c165e88d0405d309287004e7b526285c8784282916f8122fb08265f"
+    },
+    {
+      "file": "replay-pressure-slices.txt",
+      "bytes": 796,
+      "sha256": "becbbd566c15cc949d6ddf564148efb7765d953fd9cd6853b744a3ed192df175"
+    }
+  ],
+  "replay": [
+    "python3 -B check-spectrum.py",
+    "python3 -B check-pressure-slices.py"
+  ],
+  "result": "MATCH 28080 signed matrix derivative identities, 23400 strict slope comparisons, 3136 induced pairs, 56 induced words, 40 exact parabolic shell partitions. Six rigorous finite/infinite signed pressure controls show d(3)∈(.84,.87), d(4)∈(.80,.84), d(9)∈(.70,.74)."
+}
