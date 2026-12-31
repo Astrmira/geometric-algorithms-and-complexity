@@ -1,0 +1,5 @@
+# T8520 — exact extreme box free energy and physical focal-contact filtration
+
+A1: historical extreme-rank entropy variational conjecture resolved. Exact integer rank r_f=ceil((1−e^-gamma f)2^f), logarithmic transverse volume F=lim log(f!V_f)/f, mean-one variational law and unique diffuse Gibbs optimizer. Explicit F(gamma)=sup_beta>0[log S(beta)−beta gamma], S=sum 2^-k beta/(beta+k), endpoint asymptotics and strict exponential exclusion of sublinear-coordinate condensates. Finite-grid type upper controls all heavy volume, independent lower rate and entropy-typical lower. Sequential fixed-stock small-margin then coefficient limit, not all-scale atlas theorem. Root exact control MATCH.
+
+C1: actual smooth bounded-positive-density compact chart; O_lambda(R) partial net leaves only genuine heavy balls with >=half near-zero power/gradient and small Hessian min singular value. No-focal normalized closure => true linear nets, including sample all-prefix/all thresholds. Actual curvature focal interpretation via 2(aG−t'II), no ambient planar proxy; unrestricted focal case and general rectifiability conjecture open. Root exact geometry replay and proof hash matched.
