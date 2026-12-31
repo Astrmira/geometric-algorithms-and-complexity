@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed the randomly translated quotient partitions with invariant boundary error, two-tube invocation and lossless sequence norm summation, double-coset/trilinear symmetries and approximate support entropy. Also verified Latin-rectangle row/column injection, discrete Young by three-factor Hölder, exact escort collision identity and finite-label entropy chain identities, including arbitrary number of components and tail mixtures. Both independent native outputs matched. The one-sided rank-one global forward/reverse/EPI addendum was reviewed separately. No unrestricted singular subgroup localization or sharp higher-codimension reverse is claimed. These extend T9675 in their precise support and symmetry scopes.

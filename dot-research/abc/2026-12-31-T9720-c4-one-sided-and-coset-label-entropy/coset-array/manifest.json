@@ -1,0 +1,23 @@
+{
+  "scope": "Arbitrary finite arrays of compatible coset tubes, actual Rényi and Shannon product-label collision penalties, and approximate support extensions",
+  "files": {
+    "proof.md": {
+      "sha256": "7f437d2256ced53e8370e416f237f4cc1d9cee9b2b54b2d8aefce3eaa626cbd5",
+      "bytes": 11591
+    },
+    "check_labels.py": {
+      "sha256": "05e77301839fc27b12dc098a7c58e3bff07e5cb1f4ed78b133edef3cb5e65274",
+      "bytes": 3917
+    },
+    "replay.txt": {
+      "sha256": "556726d385193ce7ad94352ebc9005868d1ea1f2709e156fae48b0dc710bd4df",
+      "bytes": 163
+    }
+  },
+  "replay": "python3 check_labels.py",
+  "dependencies": [
+    "nonabelian_uniform_tube_forward_young_final/proof.md",
+    "nonabelian_uniform_tube_entropy_and_reverse_lower_final/proof.md"
+  ],
+  "controls": "252 nonabelian coset banks, 2544 product rectangle cells, 29 intersecting product stocks; 252 integer Young and 5292 rational collision checks; 252 numerical label entropy controls."
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Sharp one-sided subgroup tube forward Young; one-sided entropy and reverse lower via earlier positive interpolation, approximate support",
+  "files": {
+    "proof.md": {
+      "sha256": "e7520a4ff4bce4719b10ae7cc9e776cc63bdc17e7b82722d9151f2cdee5b9993",
+      "bytes": 9292
+    },
+    "check_partition.py": {
+      "sha256": "18ed693380216a8cb59091f074c4edee570d336171217d722ed8f2a800eb79d5",
+      "bytes": 3014
+    },
+    "replay.txt": {
+      "sha256": "eca3dd5cd07408b7f3162a751d1fd08a0b09c25e61cc6ac1797dcf908074c0d2",
+      "bytes": 131
+    }
+  },
+  "replay": "python3 check_partition.py",
+  "dependencies": [
+    "nonabelian_uniform_tube_forward_young_final/proof.md",
+    "nonabelian_uniform_tube_entropy_and_reverse_lower_final/proof.md"
+  ],
+  "controls": "144 partition banks, 30222 exact quotient-close pairs, 1008 uniformly shifted bad-set identities, 144 weighted averaging controls."
+}
