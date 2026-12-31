@@ -1,0 +1,108 @@
+{
+  "scope": "Partial nonisolated low-row necessary formula source66, covers two raw orbits by explicit target-to-source symmetry maps, isolated low row omitted. Actual min6 prime no-safe-five only.",
+  "case": 66,
+  "orbit_size": 2,
+  "base_vars": 777310,
+  "base_clauses": 6862539,
+  "literal_occurrences": 23417039,
+  "base_body_sha256": "a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283",
+  "base64_length": 8404,
+  "raw_bytes": 15832,
+  "raw_sha256": "bd928ac56413fac083f1abf73633ec03be35cebd2e2a5f5e02d318a4de485132",
+  "local_sha256": "2de30da6e0f9f75f57f114332c55aaa613da41a2d08a5288470afcae3175eb66",
+  "local_clauses": 9580,
+  "local_vars": 163,
+  "trimmed_unit_witnesses": 759,
+  "core_clauses": 86,
+  "rup_additions": 7,
+  "chunks": [
+    {
+      "file": "proof-part-00.b64",
+      "length": 8404,
+      "sha256": "4145c67b09113acddce0c863a3eac86d4b9da01ceb239a27629f09d28f55b8ea"
+    }
+  ],
+  "reps_file": "low-reps.json",
+  "high_file": "high-masks.b64",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "pysat_version": "1.9.dev28",
+  "base_full_dimacs_sha256": "de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed",
+  "targets": [
+    {
+      "case": 66,
+      "orbit_size": 2,
+      "rows": [
+        16864,
+        35168,
+        4032,
+        61824,
+        65024
+      ],
+      "target_to_source": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "actual_low_degrees": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "case": 77,
+      "orbit_size": 2,
+      "rows": [
+        33632,
+        5056,
+        7584,
+        57792,
+        65024
+      ],
+      "target_to_source": [
+        1,
+        0,
+        3,
+        2,
+        4,
+        15,
+        6,
+        7,
+        8,
+        5,
+        12,
+        13,
+        14,
+        9,
+        10,
+        11
+      ],
+      "actual_low_degrees": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    }
+  ],
+  "group_masks": 4,
+  "retained_base_clause_indices": 807
+}

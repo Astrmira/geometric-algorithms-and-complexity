@@ -1,0 +1,2 @@
+# Root exact original-index review
+Native regenerated full common necessary formula and exact DIMACS SHA de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed; raw target bijections reconstruct the exact two full orbits and four masks while all isolated-row assumptions omitted. TARGET_MAPS_VERIFIED 2 4; 807 retained original indices,759 units,86 mapped core,7 lifted RUP to empty. Source66 and target77 only. Cumulative117/185,302/451 raw masks excluded;68 orbits/149 masks open. The global free H16 problem remains open.
