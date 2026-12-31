@@ -1,0 +1,3 @@
+# A1: deterministic mixed-radix exact greedy on true lines and circles
+
+Arbitrary nonuniform actual sites, all queries/starts/tie choices, O(n) symmetric arc count and O(log log n) strict best-neighbor hops for fixed radix exponent θ∈(0,1); row-order binary searches take O(log n) total comparisons. Maximum degree O(n^θ), not bounded. Proof of actual block confinement plus exact local sinks. Independent native Node replay matched both JSON objects (17 line banks / 13 circle banks, approximately 8.565 million true query-source rows). This is not faster than direct 1D binary search, nor a general high-dimensional ANN performance claim; it illustrates that multistep greedy can bypass the stronger one-step storage obstruction.

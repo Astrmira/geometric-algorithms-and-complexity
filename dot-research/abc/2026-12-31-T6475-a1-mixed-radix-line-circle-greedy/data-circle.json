@@ -1,0 +1,569 @@
+{
+  "stats": {
+    "asserts": 9297750,
+    "banks": 13,
+    "sites": 5592,
+    "arcs": 23592,
+    "blocks": 5199,
+    "structuralArcs": 23592,
+    "queryRays": 22201,
+    "queryRows": 4140828,
+    "neighborComparisons": 17235464,
+    "strictTransitions": 4113480,
+    "tiedStates": 671,
+    "sinks": 28019,
+    "ascent": 4016721,
+    "same": 28052,
+    "descent": 68707,
+    "fullArcTraps": 735065
+  },
+  "banks": [
+    {
+      "n": 2,
+      "type": "arc",
+      "large": false,
+      "Q": [
+        1,
+        2
+      ],
+      "B": [
+        2
+      ],
+      "arcs": 2,
+      "maxDegree": 1,
+      "queries": 5,
+      "maxH": 1,
+      "hopBound": 3,
+      "localTies": 0,
+      "localSinks": 8,
+      "deep": {
+        "start": 1,
+        "q": [
+          "-1",
+          "0"
+        ],
+        "path": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "type": "regularish",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4
+      ],
+      "B": [
+        2,
+        2
+      ],
+      "arcs": 6,
+      "maxDegree": 2,
+      "queries": 13,
+      "maxH": 1,
+      "hopBound": 5,
+      "localTies": 3,
+      "localSinks": 18,
+      "deep": {
+        "start": 0,
+        "q": [
+          "1",
+          "0"
+        ],
+        "path": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "type": "mixed",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "B": [
+        2,
+        2,
+        2
+      ],
+      "arcs": 22,
+      "maxDegree": 5,
+      "queries": 85,
+      "maxH": 3,
+      "hopBound": 7,
+      "localTies": 15,
+      "localSinks": 98,
+      "deep": {
+        "start": 1,
+        "q": [
+          "89",
+          "11"
+        ],
+        "path": [
+          1,
+          2,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "type": "powers",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "B": [
+        2,
+        2,
+        2
+      ],
+      "arcs": 26,
+      "maxDegree": 5,
+      "queries": 113,
+      "maxH": 4,
+      "hopBound": 7,
+      "localTies": 18,
+      "localSinks": 128,
+      "deep": {
+        "start": 7,
+        "q": [
+          "32",
+          "-1"
+        ],
+        "path": [
+          7,
+          6,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "type": "arc",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "arcs": 30,
+      "maxDegree": 6,
+      "queries": 145,
+      "maxH": 4,
+      "hopBound": 9,
+      "localTies": 21,
+      "localSinks": 162,
+      "deep": {
+        "start": 1,
+        "q": [
+          "338",
+          "249"
+        ],
+        "path": [
+          1,
+          2,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "type": "regularish",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "arcs": 90,
+      "maxDegree": 8,
+      "queries": 825,
+      "maxH": 6,
+      "hopBound": 9,
+      "localTies": 66,
+      "localSinks": 872,
+      "deep": {
+        "start": 7,
+        "q": [
+          "1",
+          "1"
+        ],
+        "path": [
+          7,
+          6,
+          4,
+          0,
+          16,
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "n": 25,
+      "type": "mixed",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 96,
+      "maxDegree": 9,
+      "queries": 1193,
+      "maxH": 7,
+      "hopBound": 11,
+      "localTies": 71,
+      "localSinks": 1242,
+      "deep": {
+        "start": 17,
+        "q": [
+          "-51",
+          "-11"
+        ],
+        "path": [
+          17,
+          18,
+          20,
+          24,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 31,
+      "type": "powers",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 120,
+      "maxDegree": 9,
+      "queries": 1861,
+      "maxH": 7,
+      "hopBound": 11,
+      "localTies": 89,
+      "localSinks": 1922,
+      "deep": {
+        "start": 9,
+        "q": [
+          "-8388608",
+          "1"
+        ],
+        "path": [
+          9,
+          10,
+          12,
+          16,
+          0,
+          28,
+          26,
+          25
+        ]
+      }
+    },
+    {
+      "n": 64,
+      "type": "arc",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 254,
+      "maxDegree": 12,
+      "queries": 8065,
+      "maxH": 9,
+      "hopBound": 11,
+      "localTies": 190,
+      "localSinks": 8192,
+      "deep": {
+        "start": 9,
+        "q": [
+          "6301",
+          "7873"
+        ],
+        "path": [
+          9,
+          10,
+          12,
+          16,
+          24,
+          48,
+          56,
+          60,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "n": 65,
+      "type": "mixed",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 260,
+      "maxDegree": 12,
+      "queries": 8317,
+      "maxH": 9,
+      "hopBound": 11,
+      "localTies": 195,
+      "localSinks": 8446,
+      "deep": {
+        "start": 33,
+        "q": [
+          "27",
+          "-715"
+        ],
+        "path": [
+          33,
+          34,
+          36,
+          40,
+          48,
+          0,
+          8,
+          12,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "n": 257,
+      "type": "regularish",
+      "large": true,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120,
+        1320
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5,
+        11
+      ],
+      "arcs": 1068,
+      "maxDegree": 20,
+      "queries": 461,
+      "maxH": 10,
+      "hopBound": 13,
+      "localTies": 0,
+      "localSinks": 717,
+      "deep": {
+        "start": 39,
+        "q": [
+          "-133",
+          "2754"
+        ],
+        "path": [
+          39,
+          38,
+          36,
+          32,
+          24,
+          0,
+          240,
+          168,
+          152,
+          156,
+          155
+        ]
+      }
+    },
+    {
+      "n": 1000,
+      "type": "mixed",
+      "large": true,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120,
+        1320
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5,
+        11
+      ],
+      "arcs": 4214,
+      "maxDegree": 26,
+      "queries": 557,
+      "maxH": 11,
+      "hopBound": 13,
+      "localTies": 2,
+      "localSinks": 1556,
+      "deep": {
+        "start": 801,
+        "q": [
+          "-43890740",
+          "102619"
+        ],
+        "path": [
+          801,
+          802,
+          804,
+          808,
+          816,
+          840,
+          960,
+          984,
+          992,
+          996,
+          998,
+          999
+        ]
+      }
+    },
+    {
+      "n": 4097,
+      "type": "regularish",
+      "large": true,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120,
+        1320,
+        48840
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5,
+        11,
+        37
+      ],
+      "arcs": 17404,
+      "maxDegree": 41,
+      "queries": 561,
+      "maxH": 12,
+      "hopBound": 15,
+      "localTies": 1,
+      "localSinks": 4658,
+      "deep": {
+        "start": 159,
+        "q": [
+          "503332",
+          "617799"
+        ],
+        "path": [
+          159,
+          158,
+          156,
+          152,
+          144,
+          120,
+          0,
+          2640,
+          2280,
+          2232,
+          2240,
+          2244,
+          2243
+        ]
+      }
+    }
+  ]
+}

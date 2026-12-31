@@ -1,0 +1,755 @@
+{
+  "stats": {
+    "asserts": 10031657,
+    "banks": 17,
+    "sites": 8933,
+    "arcs": 37442,
+    "rows": 8933,
+    "structuralEdges": 37442,
+    "queryCells": 24375,
+    "queryRows": 4424137,
+    "neighborComparisons": 17935626,
+    "strictTransitions": 4400284,
+    "tiedStates": 1073,
+    "sinkStates": 24926,
+    "ascent": 4232064,
+    "same": 63299,
+    "descent": 104921,
+    "trappingChecks": 940234,
+    "largeBanks": 4
+  },
+  "banks": [
+    {
+      "n": 2,
+      "type": "uniform",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4
+      ],
+      "B": [
+        2,
+        2
+      ],
+      "arcs": 2,
+      "maxDegree": 1,
+      "queries": 7,
+      "maxH": 1,
+      "hopBound": 3,
+      "localTransitions": 6,
+      "localTies": 0,
+      "localSink": 8,
+      "deep": {
+        "start": 2,
+        "q": "-1",
+        "queryScale": 4,
+        "path": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "type": "powers",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4
+      ],
+      "B": [
+        2,
+        2
+      ],
+      "arcs": 4,
+      "maxDegree": 2,
+      "queries": 13,
+      "maxH": 2,
+      "hopBound": 3,
+      "localTransitions": 24,
+      "localTies": 0,
+      "localSink": 15,
+      "deep": {
+        "start": 3,
+        "q": "3",
+        "queryScale": 4,
+        "path": [
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "type": "mixed",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "B": [
+        2,
+        2,
+        2
+      ],
+      "arcs": 16,
+      "maxDegree": 4,
+      "queries": 57,
+      "maxH": 4,
+      "hopBound": 5,
+      "localTransitions": 340,
+      "localTies": 4,
+      "localSink": 63,
+      "deep": {
+        "start": 7,
+        "q": "-4497",
+        "queryScale": 4,
+        "path": [
+          7,
+          6,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "type": "uniform",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "arcs": 22,
+      "maxDegree": 5,
+      "queries": 31,
+      "maxH": 4,
+      "hopBound": 7,
+      "localTransitions": 218,
+      "localTies": 8,
+      "localSink": 38,
+      "deep": {
+        "start": 7,
+        "q": "-1",
+        "queryScale": 4,
+        "path": [
+          7,
+          6,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "type": "clusters",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "arcs": 24,
+      "maxDegree": 5,
+      "queries": 49,
+      "maxH": 4,
+      "hopBound": 7,
+      "localTransitions": 392,
+      "localTies": 8,
+      "localSink": 57,
+      "deep": {
+        "start": 7,
+        "q": "-1",
+        "queryScale": 4,
+        "path": [
+          7,
+          6,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "type": "mirrorPowers",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 84,
+      "maxDegree": 8,
+      "queries": 601,
+      "maxH": 7,
+      "hopBound": 9,
+      "localTransitions": 13838,
+      "localTies": 38,
+      "localSink": 624,
+      "deep": {
+        "start": 23,
+        "q": "-33554433",
+        "queryScale": 4,
+        "path": [
+          23,
+          22,
+          20,
+          16,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 25,
+      "type": "uniform",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 86,
+      "maxDegree": 8,
+      "queries": 99,
+      "maxH": 7,
+      "hopBound": 9,
+      "localTransitions": 2390,
+      "localTies": 38,
+      "localSink": 123,
+      "deep": {
+        "start": 23,
+        "q": "-1",
+        "queryScale": 4,
+        "path": [
+          23,
+          22,
+          20,
+          16,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 26,
+      "type": "mixed",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 90,
+      "maxDegree": 8,
+      "queries": 701,
+      "maxH": 7,
+      "hopBound": 9,
+      "localTransitions": 17540,
+      "localTies": 40,
+      "localSink": 726,
+      "deep": {
+        "start": 23,
+        "q": "-295147905179419948545",
+        "queryScale": 4,
+        "path": [
+          23,
+          22,
+          20,
+          16,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 31,
+      "type": "powers",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 106,
+      "maxDegree": 8,
+      "queries": 993,
+      "maxH": 7,
+      "hopBound": 9,
+      "localTransitions": 29806,
+      "localTies": 46,
+      "localSink": 1023,
+      "deep": {
+        "start": 23,
+        "q": "3",
+        "queryScale": 4,
+        "path": [
+          23,
+          22,
+          20,
+          16,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 63,
+      "type": "clusters",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 232,
+      "maxDegree": 11,
+      "queries": 439,
+      "maxH": 9,
+      "hopBound": 9,
+      "localTransitions": 27264,
+      "localTies": 108,
+      "localSink": 501,
+      "deep": {
+        "start": 63,
+        "q": "-1",
+        "queryScale": 4,
+        "path": [
+          63,
+          62,
+          60,
+          56,
+          48,
+          24,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 64,
+      "type": "mixed",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 242,
+      "maxDegree": 11,
+      "queries": 4123,
+      "maxH": 9,
+      "hopBound": 9,
+      "localTransitions": 259802,
+      "localTies": 116,
+      "localSink": 4186,
+      "deep": {
+        "start": 63,
+        "q": "-7496241717214470809",
+        "queryScale": 4,
+        "path": [
+          63,
+          62,
+          60,
+          56,
+          48,
+          24,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 65,
+      "type": "uniform",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5
+      ],
+      "arcs": 244,
+      "maxDegree": 11,
+      "queries": 259,
+      "maxH": 9,
+      "hopBound": 9,
+      "localTransitions": 16628,
+      "localTies": 116,
+      "localSink": 323,
+      "deep": {
+        "start": 63,
+        "q": "-1",
+        "queryScale": 4,
+        "path": [
+          63,
+          62,
+          60,
+          56,
+          48,
+          24,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 127,
+      "type": "mixed",
+      "large": false,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120,
+        1320
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5,
+        11
+      ],
+      "arcs": 502,
+      "maxDegree": 14,
+      "queries": 16073,
+      "maxH": 9,
+      "hopBound": 11,
+      "localTransitions": 2025322,
+      "localTies": 250,
+      "localSink": 16199,
+      "deep": {
+        "start": 63,
+        "q": "-1213648191876534091569493",
+        "queryScale": 4,
+        "path": [
+          63,
+          62,
+          60,
+          56,
+          48,
+          24,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 257,
+      "type": "mixed",
+      "large": true,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120,
+        1320
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5,
+        11
+      ],
+      "arcs": 1044,
+      "maxDegree": 19,
+      "queries": 227,
+      "maxH": 10,
+      "hopBound": 11,
+      "localTransitions": 58112,
+      "localTies": 1,
+      "localSink": 228,
+      "deep": {
+        "start": 159,
+        "q": "-10484379936948106784",
+        "queryScale": 4,
+        "path": [
+          159,
+          158,
+          156,
+          152,
+          144,
+          120,
+          24,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 1000,
+      "type": "clusters",
+      "large": true,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120,
+        1320
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5,
+        11
+      ],
+      "arcs": 4180,
+      "maxDegree": 25,
+      "queries": 225,
+      "maxH": 11,
+      "hopBound": 11,
+      "localTransitions": 224825,
+      "localTies": 98,
+      "localSink": 273,
+      "deep": {
+        "start": 279,
+        "q": "-1000000000",
+        "queryScale": 4,
+        "path": [
+          279,
+          278,
+          276,
+          272,
+          264,
+          240,
+          120,
+          24,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "n": 3125,
+      "type": "mixed",
+      "large": true,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120,
+        1320,
+        48840
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5,
+        11,
+        37
+      ],
+      "arcs": 13208,
+      "maxDegree": 39,
+      "queries": 241,
+      "maxH": 13,
+      "hopBound": 13,
+      "localTransitions": 752884,
+      "localTies": 0,
+      "localSink": 241,
+      "deep": {
+        "start": 2799,
+        "q": "-8103740563892636785782868",
+        "queryScale": 4,
+        "path": [
+          2799,
+          2798,
+          2796,
+          2792,
+          2784,
+          2760,
+          2640,
+          1320,
+          360,
+          264,
+          280,
+          284,
+          286,
+          287
+        ]
+      }
+    },
+    {
+      "n": 4097,
+      "type": "uniform",
+      "large": true,
+      "Q": [
+        1,
+        2,
+        4,
+        8,
+        24,
+        120,
+        1320,
+        48840
+      ],
+      "B": [
+        2,
+        2,
+        2,
+        3,
+        5,
+        11,
+        37
+      ],
+      "arcs": 17356,
+      "maxDegree": 40,
+      "queries": 237,
+      "maxH": 13,
+      "hopBound": 13,
+      "localTransitions": 970893,
+      "localTies": 202,
+      "localSink": 298,
+      "deep": {
+        "start": 2799,
+        "q": "-1000000000",
+        "queryScale": 4,
+        "path": [
+          2799,
+          2798,
+          2796,
+          2792,
+          2784,
+          2760,
+          2640,
+          1320,
+          120,
+          24,
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    }
+  ]
+}
