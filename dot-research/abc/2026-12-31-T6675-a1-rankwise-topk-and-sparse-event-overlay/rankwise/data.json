@@ -1,0 +1,466 @@
+{
+  "stats": {
+    "rankwiseSetChecks": 55561,
+    "earlyExactRankChecks": 34357,
+    "earlyIncludedLabelChecks": 34357,
+    "zeroRankChecks": 1412,
+    "nonexactRankChecks": 8653,
+    "partialFinalCuts": 1433,
+    "centerCutoffTies": 736,
+    "tiedQueryControls": 290,
+    "tiedRankRequests": 790,
+    "prefixMassChecks": 799,
+    "partialClusterOutputs": 50035,
+    "actualScoreRequests": 52576,
+    "seedChecks": 911,
+    "topRequests": 5439,
+    "centerEnumerations": 20393,
+    "centerScores": 113083,
+    "countCalls": 18665,
+    "earlyCountNo": 2895,
+    "countBrackets": 15770,
+    "zeroCases": 248,
+    "rootFar": 525,
+    "lowGapCertificates": 4623,
+    "gapSearches": 4623,
+    "bigGapSearches": 310,
+    "additiveRankChecks": 50035,
+    "weakFactorChecks": 55561,
+    "rootFarCertificates": 525,
+    "asserts": 594905,
+    "banks": 9,
+    "sites": 173,
+    "events": 70,
+    "activeNodes": 799,
+    "minPairChecks": 6218,
+    "priorityChecks": 164,
+    "eventMassChecks": 799,
+    "dropEdges": 164,
+    "chainChecks": 173,
+    "eventSeparationChecks": 6218,
+    "gapSeparationChecks": 70,
+    "eventAncestorChecks": 3765,
+    "eventEqualityDrops": 164,
+    "chargePairs": 1173,
+    "sameDropPackingChecks": 6526,
+    "intervalRecords": 2346,
+    "intervalNodes": 646,
+    "intervalBalanceChecks": 646,
+    "intervalQueries": 243650,
+    "intervalEndpointChecks": 4692,
+    "intervalAllStateChecks": 3420,
+    "intervalOutput": 291877,
+    "explicitUnionArcs": 3045,
+    "pairInclusionChecks": 4312,
+    "queryControls": 0,
+    "queryRows": 0,
+    "localScales": 0,
+    "queryProbes": 0,
+    "badRows": 0,
+    "approxChoices": 0,
+    "strongProgress": 0,
+    "badToBad": 0,
+    "smallerScales": 0,
+    "ancestorChanges": 0,
+    "ancestorScoreChecks": 0,
+    "chainTransitions": 0,
+    "maxBadH": 0
+  },
+  "banks": [
+    {
+      "name": "grid2",
+      "n": 25,
+      "d": 2,
+      "A": "256",
+      "events": 4,
+      "maxChain": 3,
+      "intervalRecords": 600,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "64"
+      ],
+      "q": {
+        "queries": 108,
+        "topRequests": 756,
+        "gapSearches": 585,
+        "bigGapSearches": 0,
+        "maxHops": 1,
+        "maxCountCalls": 3,
+        "maxProbeScores": 49,
+        "rootFar": 140,
+        "zeroCases": 31
+      }
+    },
+    {
+      "name": "random3",
+      "n": 22,
+      "d": 3,
+      "A": "1024",
+      "events": 6,
+      "maxChain": 3,
+      "intervalRecords": 462,
+      "eventScalesSq": [
+        "0",
+        "874",
+        "3496",
+        "13984",
+        "55936",
+        "223744",
+        "894976"
+      ],
+      "q": {
+        "queries": 102,
+        "topRequests": 714,
+        "gapSearches": 552,
+        "bigGapSearches": 0,
+        "maxHops": 1,
+        "maxCountCalls": 3,
+        "maxProbeScores": 43,
+        "rootFar": 140,
+        "zeroCases": 22
+      }
+    },
+    {
+      "name": "spread4",
+      "n": 24,
+      "d": 4,
+      "A": "256",
+      "events": 20,
+      "maxChain": 2,
+      "intervalRecords": 336,
+      "eventScalesSq": [
+        "0",
+        "183361",
+        "1344121",
+        "10341825",
+        "41367300",
+        "403928449",
+        "1615713796",
+        "6462855184",
+        "25851420736",
+        "103405682944",
+        "413622731776",
+        "1736805566209",
+        "6947222264836",
+        "1452753736992513",
+        "5811014947970052",
+        "23244059791880208",
+        "176418876161033985",
+        "111385278531936225025",
+        "445541114127744900100",
+        "1782164456510979600400",
+        "7128657826043918401600"
+      ],
+      "q": {
+        "queries": 104,
+        "topRequests": 728,
+        "gapSearches": 655,
+        "bigGapSearches": 0,
+        "maxHops": 3,
+        "maxCountCalls": 6,
+        "maxProbeScores": 35,
+        "rootFar": 49,
+        "zeroCases": 24
+      }
+    },
+    {
+      "name": "sharedLine",
+      "n": 35,
+      "d": 2,
+      "A": "1024",
+      "events": 20,
+      "maxChain": 4,
+      "intervalRecords": 438,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "64",
+        "256",
+        "1099511627776",
+        "72057594037927936",
+        "4722366482869645213696",
+        "309485009821345068724781056",
+        "20282409603651670423947251286016",
+        "1329227995784915872903807060280344576",
+        "87112285931760246646623899502532662132736",
+        "5708990770823839524233143877797980545530986496",
+        "374144419156711147060143317175368453031918731001856",
+        "24519928653854221733733552434404946937899825954937634816",
+        "1606938044258990275541962092341162602522202993782792835301376",
+        "105312291668557186697918027683670432318895095400549111254310977536",
+        "6901746346790563787434755862277025452451108972170386555162524223799296",
+        "452312848583266388373324160190187140051835877600158453279131187530910662656",
+        "29642774844752946028434172162224104410437116074403984394101141506025761187823616"
+      ],
+      "q": {
+        "queries": 118,
+        "topRequests": 826,
+        "gapSearches": 774,
+        "bigGapSearches": 0,
+        "maxHops": 2,
+        "maxCountCalls": 6,
+        "maxProbeScores": 38,
+        "rootFar": 14,
+        "zeroCases": 38
+      }
+    },
+    {
+      "name": "deepAspect",
+      "n": 21,
+      "d": 2,
+      "A": "256",
+      "events": 8,
+      "maxChain": 4,
+      "intervalRecords": 312,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "64",
+        "256",
+        "13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096",
+        "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+        "20815864389328798163850480654728171077230524494533409610638224700807216119346720596024478883464648369684843227908562015582767132496646929816279813211354641525848259018778440691546366699323167100945918841095379622423387354295096957733925002768876520583464697770622321657076833170056511209332449663781837603694136444406281042053396870977465916057756101739472373801429441421111406337458176"
+      ],
+      "q": {
+        "queries": 104,
+        "topRequests": 728,
+        "gapSearches": 695,
+        "bigGapSearches": 310,
+        "maxHops": 2,
+        "maxCountCalls": 4,
+        "maxProbeScores": 35,
+        "rootFar": 0,
+        "zeroCases": 33
+      }
+    },
+    {
+      "name": "cluster3",
+      "n": 10,
+      "d": 3,
+      "A": "4096",
+      "events": 5,
+      "maxChain": 2,
+      "intervalRecords": 42,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "100000000",
+        "40000000000",
+        "160000000000"
+      ],
+      "q": {
+        "queries": 90,
+        "topRequests": 540,
+        "gapSearches": 470,
+        "bigGapSearches": 0,
+        "maxHops": 2,
+        "maxCountCalls": 3,
+        "maxProbeScores": 12,
+        "rootFar": 60,
+        "zeroCases": 10
+      }
+    },
+    {
+      "name": "binaryClusters",
+      "n": 32,
+      "d": 2,
+      "A": "256",
+      "events": 5,
+      "maxChain": 5,
+      "intervalRecords": 152,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "65536",
+        "4294967296",
+        "281474976710656",
+        "18446744073709551616"
+      ],
+      "q": {
+        "queries": 115,
+        "topRequests": 805,
+        "gapSearches": 675,
+        "bigGapSearches": 0,
+        "maxHops": 3,
+        "maxCountCalls": 4,
+        "maxProbeScores": 11,
+        "rootFar": 98,
+        "zeroCases": 32
+      }
+    },
+    {
+      "name": "singleton",
+      "n": 1,
+      "d": 2,
+      "A": "256",
+      "events": 0,
+      "maxChain": 0,
+      "intervalRecords": 0,
+      "eventScalesSq": [
+        "0"
+      ],
+      "q": {
+        "queries": 84,
+        "topRequests": 84,
+        "gapSearches": 0,
+        "bigGapSearches": 0,
+        "maxHops": 0,
+        "maxCountCalls": 0,
+        "maxProbeScores": 1,
+        "rootFar": 0,
+        "zeroCases": 41
+      }
+    },
+    {
+      "name": "strict-nonexact-control",
+      "n": 3,
+      "d": 2,
+      "A": "256",
+      "events": 2,
+      "maxChain": 1,
+      "intervalRecords": 4,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "100000000"
+      ],
+      "q": {
+        "queries": 86,
+        "topRequests": 258,
+        "gapSearches": 217,
+        "bigGapSearches": 0,
+        "maxHops": 2,
+        "maxCountCalls": 2,
+        "maxProbeScores": 5,
+        "rootFar": 24,
+        "zeroCases": 17
+      }
+    }
+  ],
+  "nonexactWitness": {
+    "A": "256",
+    "points": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "2",
+        "0"
+      ],
+      [
+        "3",
+        "0"
+      ],
+      [
+        "4",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "1"
+      ],
+      [
+        "3",
+        "1"
+      ],
+      [
+        "4",
+        "1"
+      ],
+      [
+        "0",
+        "2"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "2"
+      ],
+      [
+        "4",
+        "2"
+      ],
+      [
+        "0",
+        "3"
+      ],
+      [
+        "1",
+        "3"
+      ],
+      [
+        "2",
+        "3"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "3"
+      ],
+      [
+        "0",
+        "4"
+      ],
+      [
+        "1",
+        "4"
+      ],
+      [
+        "2",
+        "4"
+      ],
+      [
+        "3",
+        "4"
+      ],
+      [
+        "4",
+        "4"
+      ]
+    ],
+    "query": [
+      "100",
+      "0"
+    ],
+    "den": "1",
+    "k": 1,
+    "seed": 17,
+    "output": [
+      24
+    ],
+    "rank": 1,
+    "trueDistSqNumerator": "9216",
+    "outputDistSqNumerator": "9232"
+  }
+}
