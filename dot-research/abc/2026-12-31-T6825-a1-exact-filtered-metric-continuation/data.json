@@ -1,0 +1,408 @@
+{
+  "stats": {
+    "exactReusedGapCenters": 62433,
+    "exactReuseExtraCenterScores": 0,
+    "exactThresholdChecks": 6883,
+    "exactCandidateSets": 6883,
+    "exactCandidateLabels": 52895,
+    "exactCandidateCoverChecks": 81768,
+    "exactMandatoryReads": 23076,
+    "exactActualReads": 23076,
+    "exactCachedSingletons": 29771,
+    "exactRankKeyChecks": 44907,
+    "exactBoundaryTies": 1179,
+    "exactStoppedEarly": 1299,
+    "exactFullEligibleTotals": 81768,
+    "exactRootThresholds": 125,
+    "exactZeroThresholds": 262,
+    "filterSets": 1880,
+    "filterEmptyCases": 988,
+    "filterOversizedCases": 2626,
+    "filterZeroRequests": 1633,
+    "filterRequests": 6883,
+    "filterSeedExcluded": 4796,
+    "filterExcludedZero": 3249,
+    "filterRareRequests": 1593,
+    "filterRankCalls": 686182,
+    "filterRankChecks": 686182,
+    "filterSelectedLabels": 59601,
+    "filterCountTests": 20374,
+    "filterEmptyStateTests": 442,
+    "filterAdjacentGaps": 6496,
+    "filterRankwiseChecks": 44907,
+    "filterEarlyIncluded": 21949,
+    "filterRangeChecks": 9400,
+    "filterRangeOutputs": 16462,
+    "filterRangeZero": 2898,
+    "filterDynamicUpdates": 799,
+    "filterDynamicRankChecks": 19148,
+    "filterDynamicSelectChecks": 9201,
+    "filterDynamicReportChecks": 3995,
+    "metricForcedArcs": 5334,
+    "euclideanForcedArcs": 5334,
+    "oracleTranscriptChecks": 126,
+    "stockTriangleChecks": 98292,
+    "queryTriangleChecks": 163080,
+    "expansionBoundChecks": 149,
+    "sortedStockPairs": 1828,
+    "sortedPairPops": 1737,
+    "sortedConflictPairs": 414,
+    "sortedComponents": 76,
+    "sortedStageChecks": 38,
+    "metricRouteRows": 6208,
+    "metricBadRows": 5452,
+    "metricApproxChoices": 5492,
+    "metricBadTransitions": 2241,
+    "metricProgressChecks": 5492,
+    "sparseStateRecords": 0,
+    "sparseNeighborEntries": 0,
+    "sparseStateAudits": 0,
+    "sparseMassAudits": 0,
+    "sparseStateCountTests": 0,
+    "sparseEmptyCountTests": 0,
+    "sparseGroupTests": 0,
+    "sparseRowTests": 0,
+    "sparseRawTests": 0,
+    "sparseNonstateGaps": 0,
+    "rankwiseSetChecks": 0,
+    "earlyExactRankChecks": 0,
+    "earlyIncludedLabelChecks": 0,
+    "zeroRankChecks": 0,
+    "nonexactRankChecks": 0,
+    "partialFinalCuts": 0,
+    "centerCutoffTies": 0,
+    "tiedQueryControls": 0,
+    "tiedRankRequests": 0,
+    "prefixMassChecks": 0,
+    "partialClusterOutputs": 0,
+    "actualScoreRequests": 182355,
+    "seedChecks": 247,
+    "topRequests": 0,
+    "centerEnumerations": 0,
+    "centerScores": 0,
+    "countCalls": 0,
+    "earlyCountNo": 0,
+    "countBrackets": 0,
+    "zeroCases": 0,
+    "rootFar": 0,
+    "lowGapCertificates": 0,
+    "gapSearches": 0,
+    "bigGapSearches": 0,
+    "additiveRankChecks": 0,
+    "weakFactorChecks": 0,
+    "rootFarCertificates": 0,
+    "asserts": 1986166,
+    "banks": 7,
+    "sites": 156,
+    "events": 38,
+    "activeNodes": 470,
+    "minPairChecks": 4085,
+    "priorityChecks": 149,
+    "eventMassChecks": 470,
+    "dropEdges": 149,
+    "chainChecks": 156,
+    "eventSeparationChecks": 4085,
+    "gapSeparationChecks": 38,
+    "eventAncestorChecks": 1866,
+    "eventEqualityDrops": 149,
+    "chargePairs": 1152,
+    "sameDropPackingChecks": 7645,
+    "intervalRecords": 2304,
+    "intervalNodes": 421,
+    "intervalBalanceChecks": 421,
+    "intervalQueries": 171640,
+    "intervalEndpointChecks": 4608,
+    "intervalAllStateChecks": 1554,
+    "intervalOutput": 419590,
+    "explicitUnionArcs": 2460,
+    "pairInclusionChecks": 3656,
+    "queryControls": 0,
+    "queryRows": 0,
+    "localScales": 0,
+    "queryProbes": 0,
+    "badRows": 0,
+    "approxChoices": 0,
+    "strongProgress": 0,
+    "badToBad": 0,
+    "smallerScales": 0,
+    "ancestorChanges": 0,
+    "ancestorScoreChecks": 0,
+    "chainTransitions": 0,
+    "maxBadH": 0
+  },
+  "banks": [
+    {
+      "name": "rare-filter-huge-line",
+      "n": 9,
+      "queryPoints": 5,
+      "A": "1024",
+      "expansion": [
+        "9",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "1853020188851841",
+        "1"
+      ],
+      "events": 7,
+      "intervalRecords": 28,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "1606938044258990275541962092341162602522202993782792835301376",
+        "2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "6668014432879854274079851790721257797144758322315908160396257811764037237817632071521432200871554290742929910593433240445888801654119365080363356052330830046095157579514014558463078285911814024728965016135886601981690748037476461291163877376",
+        "20815864389328798163850480654728171077230524494533409610638224700807216119346720596024478883464648369684843227908562015582767132496646929816279813211354641525848259018778440691546366699323167100945918841095379622423387354295096957733925002768876520583464697770622321657076833170056511209332449663781837603694136444406281042053396870977465916057756101739472373801429441421111406337458176"
+      ],
+      "q": {
+        "queries": 5,
+        "filters": 37,
+        "requests": 120,
+        "excludedZero": 37,
+        "rare": 45,
+        "rangeOutputs": 181,
+        "maxScoreRequests": 8
+      }
+    },
+    {
+      "name": "Manhattan-grid",
+      "n": 25,
+      "queryPoints": 31,
+      "A": "256",
+      "expansion": [
+        "5",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "6103515625",
+        "1"
+      ],
+      "events": 4,
+      "intervalRecords": 600,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "64"
+      ],
+      "q": {
+        "queries": 31,
+        "filters": 243,
+        "requests": 905,
+        "excludedZero": 563,
+        "rare": 186,
+        "rangeOutputs": 2421,
+        "maxScoreRequests": 24
+      }
+    },
+    {
+      "name": "Chebyshev-grid",
+      "n": 25,
+      "queryPoints": 31,
+      "A": "1024",
+      "expansion": [
+        "9",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "1853020188851841",
+        "1"
+      ],
+      "events": 3,
+      "intervalRecords": 600,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16"
+      ],
+      "q": {
+        "queries": 31,
+        "filters": 243,
+        "requests": 905,
+        "excludedZero": 563,
+        "rare": 186,
+        "rangeOutputs": 2728,
+        "maxScoreRequests": 24
+      }
+    },
+    {
+      "name": "weighted-tree-external",
+      "n": 24,
+      "queryPoints": 47,
+      "A": "256",
+      "expansion": [
+        "7",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "678223072849",
+        "1"
+      ],
+      "events": 9,
+      "intervalRecords": 174,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "100",
+        "400",
+        "1600",
+        "6400",
+        "115792089237316195423570985008687907890701045026943795020428790825407632903121",
+        "13407807929942597099574024998205846127479365820592393377723561443721764030089757869295098565526203365591248165285943848706943561777470631707541487155680036"
+      ],
+      "q": {
+        "queries": 47,
+        "filters": 353,
+        "requests": 1295,
+        "excludedZero": 522,
+        "rare": 282,
+        "rangeOutputs": 2752,
+        "maxScoreRequests": 23
+      }
+    },
+    {
+      "name": "cycle-geodesic",
+      "n": 25,
+      "queryPoints": 37,
+      "A": "256",
+      "expansion": [
+        "5",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "6103515625",
+        "1"
+      ],
+      "events": 9,
+      "intervalRecords": 600,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "64",
+        "256",
+        "1024",
+        "4096",
+        "16384",
+        "65536"
+      ],
+      "q": {
+        "queries": 37,
+        "filters": 284,
+        "requests": 1050,
+        "excludedZero": 538,
+        "rare": 222,
+        "rangeOutputs": 1986,
+        "maxScoreRequests": 24
+      }
+    },
+    {
+      "name": "ultrametric-huge-gaps",
+      "n": 32,
+      "queryPoints": 64,
+      "A": "1024",
+      "expansion": [
+        "2",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "65536",
+        "1"
+      ],
+      "events": 5,
+      "intervalRecords": 62,
+      "eventScalesSq": [
+        "0",
+        "1267650600228229401496703205376",
+        "1606938044258990275541962092341162602522202993782792835301376",
+        "2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376",
+        "2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "3273390607896141870013189696827599152216642046043064789483291368096133796404674554883270092325904157150886684127560071009217256545885393053328527589376"
+      ],
+      "q": {
+        "queries": 64,
+        "filters": 480,
+        "requests": 1760,
+        "excludedZero": 694,
+        "rare": 384,
+        "rangeOutputs": 4462,
+        "maxScoreRequests": 31
+      }
+    },
+    {
+      "name": "equilateral-spike-oracle",
+      "n": 16,
+      "queryPoints": 32,
+      "A": "256",
+      "expansion": [
+        "16",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "72057594037927936",
+        "1"
+      ],
+      "events": 1,
+      "intervalRecords": 240,
+      "eventScalesSq": [
+        "0",
+        "4"
+      ],
+      "q": {
+        "queries": 32,
+        "filters": 240,
+        "requests": 848,
+        "excludedZero": 332,
+        "rare": 288,
+        "rangeOutputs": 1932,
+        "maxScoreRequests": 15
+      }
+    }
+  ],
+  "nonexactWitness": null,
+  "lower": [
+    {
+      "n": 2,
+      "metricForcedArcs": 2,
+      "euclideanForcedArcs": 2,
+      "allNoHitBudgetChecks": 2
+    },
+    {
+      "n": 4,
+      "metricForcedArcs": 12,
+      "euclideanForcedArcs": 12,
+      "allNoHitBudgetChecks": 4
+    },
+    {
+      "n": 8,
+      "metricForcedArcs": 56,
+      "euclideanForcedArcs": 56,
+      "allNoHitBudgetChecks": 8
+    },
+    {
+      "n": 16,
+      "metricForcedArcs": 240,
+      "euclideanForcedArcs": 240,
+      "allNoHitBudgetChecks": 16
+    },
+    {
+      "n": 32,
+      "metricForcedArcs": 992,
+      "euclideanForcedArcs": 992,
+      "allNoHitBudgetChecks": 32
+    },
+    {
+      "n": 64,
+      "metricForcedArcs": 4032,
+      "euclideanForcedArcs": 4032,
+      "allNoHitBudgetChecks": 64
+    }
+  ]
+}
