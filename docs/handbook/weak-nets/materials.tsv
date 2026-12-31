@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	b0ea6483fdae353f2976fd9afd380e754f92ee26e5d7f1b89839a9c0b7d96791	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	f62743d05caf757caa8b42038443f150613af3946737d3e6b535fd5519b0934d	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1390,6 +1390,13 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	b0
 2365	笔记	notes/2365_matching_logarithmic_power_for_rational_abscissae.md	有理横坐标时每个前缀的奇异值有反向界，精度主幂恰为一	2253,2364	-	40feccacf05b878c2436826bffdbfe41155df46114b691a98f228c46f43cce00	-	-
 2366	笔记	notes/2366_one_small_vertical_direction_after_fixing_the_abscissae.md	一般平面临界早图上，固定横坐标后只剩一个小的非仿射方向	1655,2249,2364,2092	-	01d8f6d07d7f05457ce69b3e4f491b98aee6ca6adb39066a6fcc7d2c79a301ba	-	-
 2367	笔记	notes/2367_the_positive_singular_value_tracking_late_chord_heights.md	依次加入后段弦高，只有一个正奇异值跟着升高	1884,2366	-	d8d1aaa7f9bb47fa50b8bc9e343df6e305b857bcc36f323e02ee4cf612d88805	-	-
+2368	笔记	notes/2368_stable_linewise_interpolation_to_nearly_linear_degree.md	逐行给多项式，次数可以一直长到比行长低任意固定幂	1831,1832,2351,2366,2369,2370,2371,2372,2373	-	2d2088a125b257eb11545d4095767565216c6e5d9ea6e282ddb771f1acfcfc9d	-	-
+2369	笔记	notes/2369_complex_polydiscs_from_separated_stars.md	同一束中避开复根，给大多数点留出固定负幂半径的复邻域	2368	-	5bed6625a8fe907a1fcb348c1c7cb0573eab29b11bcf47b11f0c21ebf91c75dc	-	-
+2370	笔记	notes/2370_weighted_partitioning_for_growing_line_degrees.md	按行内次数给新增坐标计权，方程关于读数本身的次数可以很低	1903,2368,2369	-	abb2b0c323cc07426b8cd9fccd4ff61d7e97771a74899dd63db305b39e2f3202	-	-
+2371	笔记	notes/2371_relative_motion_of_algebraic_roots_without_a_separation_assumption.md	代数根即使几乎重合，在小圆盘中仍可按距离比例一起追踪	2370	-	35d7a9d6e324f27899abf6a46cb6e257029574600d0b6ee38a46eaf3dae7453d	-	-
+2372	笔记	notes/2372_a_common_taylor_polynomial_on_all_good_directions.md	一条代数分支的 Taylor 多项式可以同时还原一个点周围的全部好行	2369,2370,2371	-	107d569a658ed43bf1bcb8c657abae4d93b669d128cfe0b914fd33582426edf0	-	-
+2373	笔记	notes/2373_merging_neighboring_centers_and_extending_to_all_labels.md	先合并有共同好行的中心，再用原图把误差带到全部标号	2368,2370,2372	-	8f4267dcfa0193c97741bb0f505c4fe8f46e2232f4eb65ab90a08dc498090b68	-	-
+2374	笔记	notes/2374_a_triangular_spectral_count_at_every_sublinear_power.md	每个增长次数都能从原矩阵的谱上读出完整的三角数	2362,2366,2368	-	be8537ec731a998a888c6d2d4a51fad4570570437e0fe324350e12e110d66f74	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1847,4 +1854,5 @@ contact_elimination_limiting_bases_and_tuple_profiles.py	复算	experiments/hand
 two_sided_rank_contact_and_flag_derivations.py	复算	experiments/handbook_20261223/two_sided_rank_contact_and_flag_derivations.py	2345–2351 两端的秩、截断接触、交替方向导数和加权次数核	2345,2346,2347,2348,2349,2350,2351	-	c75197437caaf0c85044bb97189b2c77e1a8f59952e68668a2d6c9bdf6f740fe	experiments/handbook_20261223/全量复算.txt#L2010-L2015	d63911f10d06f714e7b857e377c5935c5fe9ba5306e814ef23a6023ec2f45725
 projected_roots_exterior_products_and_weighted_peeling.py	复算	experiments/handbook_20261223/projected_roots_exterior_products_and_weighted_peeling.py	2352–2358 投影近重根、有限组梯度与外积、两端分别计费的剥离	2352,2353,2354,2355,2356,2357,2358	-	6cbd51b7f2d74312d76adbf1b2fdc07616aa754a745b40ed6226b7e75a81ba63	experiments/handbook_20261223/全量复算.txt#L2017-L2020	83c73fe2d0ee288c66f29afd20e47a321fa99c66f1ccbd077596a5984268f1f0
 critical_rectangles_weights_and_vertical_prefixes.py	复算	experiments/handbook_20261223/critical_rectangles_weights_and_vertical_prefixes.py	2359–2367 矩形临界幂、配权换行、前缀体积与种子压缩后的竖直核	2359,2360,2361,2362,2363,2364,2365,2366,2367	-	f7017e3cd82670d0e3585ad68cc535b2e7cd382e77b65088f3ce8531506cb140	experiments/handbook_20261223/全量复算.txt#L2022-L2023	90743a6bca1bce3f6d9f2e866a74160bdfa6b6fd6ae23e6daf5571d7051bc581
+growing_degree_partition_roots_and_triangular_dimensions.py	复算	experiments/handbook_20261223/growing_degree_partition_roots_and_triangular_dimensions.py	2368–2374 加权次数、双中心齐次恢复、极近代数根的相对误差与逐行核维数	2368,2369,2370,2371,2372,2373,2374	-	9b9f23af7ebaee3f08e8c4d2ad361ce5981992cd50cd2025b6832bb278f73a8a	experiments/handbook_20261223/全量复算.txt#L2025-L2026	0b346fd53ac9ffd3b08e2ea3b5b939312726ab76b25ea0d7794c709830276ad6
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

@@ -261,7 +261,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "contact_elimination_limiting_bases_and_tuple_profiles",
          "two_sided_rank_contact_and_flag_derivations",
          "projected_roots_exterior_products_and_weighted_peeling",
-         "critical_rectangles_weights_and_vertical_prefixes")
+         "critical_rectangles_weights_and_vertical_prefixes",
+         "growing_degree_partition_roots_and_triangular_dimensions")
 
 
 def main():
