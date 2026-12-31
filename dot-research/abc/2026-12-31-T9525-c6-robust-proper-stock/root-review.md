@@ -1,0 +1,3 @@
+# Independent geometry review
+
+Native full JSON MATCH for both stock and metric; 2,522 real segment/properness assertions and 3,666 exact normalized metric assertions. Checked the affine invariance C transforms as A C Aᵀ, exact Mahalanobis product via adjugate and sample covariance, convex quadratic closed-segment distance including boundary and parallel cases, and exact squared angle sine. New g²>100 old, s²>16 old; descriptive square root ratios 40.28× and 8.29×. This demonstrates a genuinely different and more separated proper straight stock, still profile [1,6,6,1]. No new full-dimensional tetrahedron packing, no residual count change from the separately verified four-conflict bank, and no guarantee that separation alone resolves HJ(4,3).
