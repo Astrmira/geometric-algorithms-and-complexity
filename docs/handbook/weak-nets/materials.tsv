@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	6164df555b86b12f4ec6b1afdb134530adc2f6222f21d73b49e08f3c647713fe	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c561512021235e56249922d5e7a916b2d1db2ba0e44f945108236f86ef441b2d	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1485,6 +1485,14 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	61
 2460	笔记	notes/2460_reserving_external_points_for_two_rank_tests_on_late_rows.md	从同一条后段行里分出负责数高度的点和负责测弦高的点	953,2359,2458,2461,1818	-	a137102f7d416078dadcd4110857264bd6ed71c17aae1e5ff421dec6afa6fcf3	-	-
 2461	笔记	notes/2461_separating_chord_heights_in_order_and_counting_narrow_pencils.md	用后段原顺序隔开实际弦高，同时排除集中的直线束	2377,2379,2460,1818,2458,1303,2359	-	f3f5d0caf14552d58d0b6c309224d690f138e874f8cd719c48c045474dde6c57	-	-
 2462	笔记	notes/2462_repeated_spectral_growth_for_critical_powers_above_four_thirds.md	低于四次的点数规模下，同一组小奇异值也须反复跨越分开的区间	2378,2380,2459,2460,2461,2452,2377	-	f39b21a9219b00cac51aa6b101b4f85af2c67dd7d540e8a255d95aaf85f280ca	-	-
+2463	笔记	notes/2463_rotating_the_abscissa_to_bound_each_positive_singular_value.md	转动一次横坐标，除纯一元式外的每个小方向都有弦高幂次下界	2366,2374,2386,2368,2464,2377,2470,2466,2467,2468,2469	-	06b7a2c4fa30e00bff94959cdfbf367f7f9bd63deb273ba8fec1b684b4bdc569	-	-
+2464	笔记	notes/2464_short_interpolation_trees_for_a_pencil_of_coordinates.md	用亚幂个点值插出一批完整行，转动参数的分子分母仍只有亚幂次	1883,2368,2463,2366,2369	-	6e752f84aacaab523d2cda11631d0048ffd6af83832b34b26ef7ebcd3946ebdf	-	-
+2465	笔记	notes/2465_continuation_of_several_columns_with_one_surviving_minor.md	从许多方向的小残差同时延续多列，保住一份非零子式	2368,2463,2464	-	d5516b25f89952e0a455ecd72929adeb439a79988a0901e663136a3d2473ee93	-	-
+2466	笔记	notes/2466_reading_chord_height_powers_in_a_rotating_determinant.md	把一条行转到横坐标即将压扁的位置，逐次读出弦高的幂	2465,2464	-	b5611802852129b915e171d5aaa62301bb676bf3f0d4c5a6bad5703fb7a2abfe	-	-
+2467	笔记	notes/2467_two_divisibility_tests_from_truncated_reversion.md	一条弯曲行上的形式求逆，给出两个次数很低的整除检验	2466,2464	-	4690077b8e289e58c758ed71afcbec2850b8dba8611d0887ab001150108e9d93	-	-
+2468	笔记	notes/2468_root_clusters_bound_the_number_of_surviving_derivatives.md	一行能继续到第 k 阶的导数，至多占满 d 减 k 维	2466,2467,2464	-	75b97d8849a96652e6e719c8f2e3b08056b1ccfae094b21c0db374d688d904a4	-	-
+2469	笔记	notes/2469_a_triangular_loss_from_polynomial_minor_ratios.md	把每条检测行上少掉的次数加成一个三角数	2465,2466,2468,2463	-	7ef45b374649a1af8ca87b92420534dae80951cc4d00b49520d4920508aad381	-	-
+2470	笔记	notes/2470_subpower_many_exceptional_projection_directions.md	在原早图上选方向，真核只剩一元式的例外方向至多亚幂个	1818,1833,2379,2380,2463,2469,2366,2464,2369,2465,2377,2378	-	6880acd81e28bb1ff3ddd9c9f7c6bda11a676a90b1a66faf454df51e9b5e2541	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1957,4 +1965,5 @@ random_exposure_multiple_exits_and_uniform_word_layers.py	复算	experiments/han
 section_spectra_and_balanced_prefix_cost.py	复算	experiments/handbook_20261223/section_spectra_and_balanced_prefix_cost.py	2439–2443 核对模四截面、字符相关、平均平移二次矩与近等长三列的费用	2439,2440,2441,2442,2443	-	4d4f6bcee676b5d6df63156d31a89a36d2b560321cab75109b691ef0130567cb	experiments/handbook_20261223/全量复算.txt#L2067-L2068	6895389971f00de4259ef30aae63249d252ddf8d9c760edc4f1f4db8c68a63bd
 long_flag_tubes_tangent_recovery_and_truncated_jets.py	复算	experiments/handbook_20261223/long_flag_tubes_tangent_recovery_and_truncated_jets.py	2444–2451 核对两管换元、隐式根递推、连续符号段与截断矩阵	2444,2445,2446,2447,2448,2449,2450,2451	-	6e9ce66adbc565c98806d03fdeb71dd9b81e20387699e1970c74184bc66e29a1	experiments/handbook_20261223/全量复算.txt#L2070-L2071	8c85174d709a8ba22edc497bc546d925ee52ee04ac71ab3e1173db4abc0731e3
 weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py	复算	experiments/handbook_20261223/weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py	2452–2462 移动展开点与纵向缩放、逐级分量费用、方格真核及附加行的限制秩	2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462	-	724ee21b839c8daca83c1d6c3bcecfeb87926480207ae0dceed411fa051befe0	experiments/handbook_20261223/全量复算.txt#L2073-L2074	8d615551bb261d79a9e58598d53ac111127cd5bf3e0fc63c449ec711d5f2073d
+rotating_abscissae_minor_continuation_and_row_reversion.py	复算	experiments/handbook_20261223/rotating_abscissae_minor_continuation_and_row_reversion.py	2463–2470 锚点子式的拼接、转动行列式、弧线上形式求逆的前几阶与弯曲方格的核维数	2463,2464,2465,2466,2467,2468,2469,2470	-	0bf989fed3a783bb8007ac5a3eaa012bf28cf2852d62f2bbab1250e350a90011	experiments/handbook_20261223/全量复算.txt#L2076-L2077	b13a4ee6bb0606314c27664044d5ef9b302c3d8672d14f209340dbeb0bec8188
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

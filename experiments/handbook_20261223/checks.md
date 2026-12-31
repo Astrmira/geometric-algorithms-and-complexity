@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 348 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 349 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -364,7 +364,7 @@
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
 
-## 第 316 至 348 组
+## 第 316 至 349 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -401,3 +401,4 @@
 | 346 | [section_spectra_and_balanced_prefix_cost.py](section_spectra_and_balanced_prefix_cost.py) | 2439–2443　核对模四截面、字符相关、平均平移二次矩与近等长三列的费用 | [记录](全量复算.txt#L2067-L2068) |
 | 347 | [long_flag_tubes_tangent_recovery_and_truncated_jets.py](long_flag_tubes_tangent_recovery_and_truncated_jets.py) | 2444–2451　核对两管换元、隐式根递推、连续符号段与截断矩阵 | [记录](全量复算.txt#L2070-L2071) |
 | 348 | [weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py](weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py) | 2452–2462　移动展开点与纵向缩放、逐级分量费用、方格真核及附加行的限制秩 | [记录](全量复算.txt#L2073-L2074) |
+| 349 | [rotating_abscissae_minor_continuation_and_row_reversion.py](rotating_abscissae_minor_continuation_and_row_reversion.py) | 2463–2470　锚点子式的拼接、转动行列式、弧线上形式求逆的前几阶与弯曲方格的核维数 | [记录](全量复算.txt#L2076-L2077) |

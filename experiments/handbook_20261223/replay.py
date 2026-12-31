@@ -276,7 +276,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "random_exposure_multiple_exits_and_uniform_word_layers",
          "section_spectra_and_balanced_prefix_cost",
          "long_flag_tubes_tangent_recovery_and_truncated_jets",
-         "weighted_jets_multilevel_gluing_and_ordered_spectral_growth")
+         "weighted_jets_multilevel_gluing_and_ordered_spectral_growth",
+         "rotating_abscissae_minor_continuation_and_row_reversion")
 
 
 def main():
