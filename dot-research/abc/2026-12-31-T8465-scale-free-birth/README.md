@@ -1,0 +1,3 @@
+# T8465 — universal scale-free circle gap-birth spectrum
+
+For every nonatomic measure, actual gap births locally measurable in three-bin neighborhoods give expectation lower c(n+sup B_k(n/2)) and upper C_b(n+sum B_k(2n)). Sum finite O(n²) regardless of mass-decay, counting each observation birth once and disjoint Poisson events. No sum/sup equality, birth monotonicity, or antichain characterization. Root independent exact replay and original SHA256 matched.

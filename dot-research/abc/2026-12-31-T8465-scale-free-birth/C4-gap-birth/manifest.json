@@ -1,0 +1,23 @@
+{
+  "title": "Universal scale-free physical birth-spectrum upper",
+  "scope": "All nonatomic circle laws. Expected palette between c(n+sup_k B_k(n/2)) and C_b(n+sum_k B_k(2n)), finite sum <=O(n²); true gap births local. No equality of sum/sup; no monotonicity of birth score.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 11201,
+      "sha256": "753d78909fe886fdda80649a42764e7c180ebbd69e9f7077726c54821ae9e80c"
+    },
+    {
+      "file": "check-birth.py",
+      "bytes": 3107,
+      "sha256": "97bcc180b0bbb878bbc61213b22d6017c5cc5f276e918813386930cd591ce521"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 130,
+      "sha256": "d6902a7ea83550b07efe745722923228c026d0e318dd5da3ef89e0ab27307513"
+    }
+  ],
+  "replay": "python3 -B check-birth.py",
+  "dependencies": "Prior circular exact pair Voronoi-sum criterion; otherwise standalone."
+}
