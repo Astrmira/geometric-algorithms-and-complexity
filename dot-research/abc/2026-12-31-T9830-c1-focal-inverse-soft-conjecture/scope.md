@@ -1,0 +1,1 @@
+The inverse and arbitrary-slow-rate statements are proofs building on the archived chart estimates and the main finite profile. The two-soft-directions principle is separately unproved. No general C1 closure; no uniform rate or higher-dimensional claim here.
