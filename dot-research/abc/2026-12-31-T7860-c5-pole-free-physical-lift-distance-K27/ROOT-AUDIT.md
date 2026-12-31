@@ -1,0 +1,3 @@
+# Independent root audit
+
+2026-12-31: all 54 compressed pieces assembled; all source manifest file bytes and SHA-256 values matched. The uncompressed 6,245,585-byte JSON SHA-256 matched `f1ace2d0c5166850f5286b9618f3864138c15a19bea43a3ee5af6a6aed9e0afd`. Executed `python -B unpack.py > certificate.json` and `python -B verify.py dependency certificate.json` on the independent literal bank dependency (same files included here); exit 0 and the complete REPLAY JSON equals replay.json. The conclusion is at least 28 changed original-site signs to cover the seven old safe five-sets, not unrestricted H(16,3).
