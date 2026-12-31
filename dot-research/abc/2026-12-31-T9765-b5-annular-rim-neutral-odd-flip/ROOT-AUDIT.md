@@ -1,0 +1,3 @@
+# Independent review
+
+Reviewed annular radial geometry, adjacent connector marker order, contiguous literal splits, exact input/output zone path argument and pure core-port attachment. It realizes the triple false-twin blowup of a physically feasible H with its boundary cycle adjoined, at t+4n (matching splice t+3n). The original odd triple phases are erased by the actual rim; both rational straight coordinate banks and the true one-flip topological pair have identical complete H and no self, so the stronger H-determines-odd-chirality conjecture is genuinely false. Native 116 independent physical grafts, 77,008 rotation darts and full literal reach controls matched. General fiber connectivity remains unproved; no unrelated graph-complexity claim.
