@@ -1,0 +1,18 @@
+{
+  "scope": "Four fixed-center/radius complete actual partial inversion banks; all 262144 physical stocks ordinary and signed min safe5 exactly13; ordinary unique identity and signed two complementary minima per bank. No arbitrary center/radius claim.",
+  "files": [
+    "proof.md",
+    "seed.json",
+    "cert.json",
+    "verify.js",
+    "verify-samples.py"
+  ],
+  "counts": {
+    "configs": 4,
+    "stocks": 262144,
+    "local_determinant_states": 675584,
+    "direct_sample_stocks": 52
+  },
+  "command": "node verify.js seed.json cert.json [optional case index 0..3]",
+  "independent_samples": "python3 verify-samples.py seed.json"
+}
