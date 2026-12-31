@@ -1,0 +1,3 @@
+# C6 bounded weak-contact degeneracy and genuine cycle controls
+
+Companions to T6330 and T6370. The strict rank-one tangent-pair graph bound extends to a weak support with at most h contacted macros, O(sqrt(h) m^(3/2)+m), subquadratic when h=o(m); no K33 assertion for weak case. Separate actual rational C5–C8 macro cycles with true four-contact inscribed tetrahedra remain possible on open macro neighborhoods, so the generic planarity theorem cannot be strengthened to forests. Root read both arguments and independently ran both exact native checkers; parsed JSONL outputs MATCH. This is not an unrestricted C6 independence bound.
