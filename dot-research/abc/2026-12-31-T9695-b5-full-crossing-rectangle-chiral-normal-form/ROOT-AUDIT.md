@@ -1,0 +1,3 @@
+# Independent review
+
+Reviewed the triple sign necessity, complete consistent order assignments for the small five-strand obstruction, four-strand chirality propagation, arbitrary-size Jordan-region phase walk restrictions and the three explicit transversals. Independently replayed all 54,444 sign/layout pairs plus actual rational straight-cluster controls and exact learned old relation. This is a theorem for a single full-crossing signed clique with pairwise single intersections, not a claim about simultaneous overlapping cliques or arbitrary B5. No general straightening of an arbitrary topology is inferred.
