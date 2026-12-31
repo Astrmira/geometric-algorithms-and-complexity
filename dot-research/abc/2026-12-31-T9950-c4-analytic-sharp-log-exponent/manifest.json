@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "scope": "All actual fixed-size iid analytic nonellipse palette upper M((loglog)^3/log)^1/5; sharp log exponent -1/5 in mean/in probability together with scale lower; not exact loglog factor, coefficient, or sharp high-moment exponent.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "635b6c98e64aac822289d1109e86589876ee0688bc1968f1c0f2b000978bd754",
+      "bytes": 33501
+    },
+    {
+      "name": "check.py",
+      "sha256": "9b71036b2c51c1a9278c22c23b33bb670f083b7b5e60acd129b676747c21049e",
+      "bytes": 4411
+    },
+    {
+      "name": "result.txt",
+      "sha256": "662c207d706501fd6e86c12d721a1155b8e7b5a9d1af4c8fbd12f5cf3523899e",
+      "bytes": 37
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 240 2400 240 20 40 2178 60 900",
+  "controls": "240 actual signed asymmetric guarded SPD selectors with 2400 exact outsider signs, 240 rational weighted strip normalization checks, 20 short/long chord analytic cancellation controls, 40 common-edge projective overlap checks among 2178 comparisons, 60 exact incidence-mass banks and 900 deficient anchors. Prior factorial and actual geometry controls reused by dependencies.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_physical_interior_strips_and_conic_patch_final/proof.md",
+    "c4_generic_macro_log_saving_final/proof.md",
+    "c4_global_analytic_little_o_final/proof.md",
+    "c4_scale_optimized_log_lower_final/proof.md"
+  ]
+}
