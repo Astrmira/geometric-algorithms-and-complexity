@@ -1,0 +1,22 @@
+{
+  "scope": "Counterexample only to stock-derived shape-bank extension of semialgebraic repertoire universality, not fixed free Θ. Exact optimum pruned Cartesian tree; arbitrary irrational expected/typical exponent and optional typical nonexistence; monotonic obstacle to exact free embedding.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 17946,
+      "sha256": "f1d5f88f8d91e0d69f71563b48dce8d5f7e720cb1b8b42e39401b3749a3f3f2c"
+    },
+    {
+      "file": "check-boundary.py",
+      "bytes": 3679,
+      "sha256": "5c74f967ce24509aca1d4b5933c34a88dba8c6efb68452afdc9faf174f7e86f0"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 469,
+      "sha256": "d0c7e087feb02489665fd728d34a8ddd2c95cf17eb2029339ed3c3834192d73d"
+    }
+  ],
+  "replay": "python3 -B check-boundary.py",
+  "result": "MATCH 800 exact stocks and independent bitset optimal cover/pruning, 123200 direct predicate tests/427246 outsider tests, 8400 insertion-prefix controls, 60 exact distribution recurrences and 540 further mean equalities. Martingale typical proof separate."
+}
