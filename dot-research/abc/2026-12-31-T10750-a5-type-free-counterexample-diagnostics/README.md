@@ -1,0 +1,1 @@
+Independent finite floating-point diagnostics supplement T10745's analytical asymptotic counterexample. These six banks use larger fixed slack than the strict counterexample constant; their checked Gram/pair errors are numerical diagnostics, not exact strict-cost finite witnesses. The exact rational target PSD and Schur controls and proof are in T10745.
