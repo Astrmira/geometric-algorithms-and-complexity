@@ -1,0 +1,6 @@
+const U=[[11,0,0,9,0],[0,11,0,0,9],[0,0,12,4,4]],V=[[11,9,0,0,0],[0,0,12,0,8],[0,2,0,13,5]],W=[[11,0,9,0,0],[0,11,0,9,0],[0,0,3,4,13]];
+let assertions=0;function ok(a){assertions++;if(!a)throw Error('assert '+assertions)}let I=Array.from({length:5},(_,j)=>Array.from({length:5},(_,i)=>i===j?20:0));function tab(A,s=0,t=0){return I.concat(A).map(row=>{let r=row.slice();if(s)[r[0],r[1]]=[r[1],r[0]];if(t)[r[3],r[4]]=[r[4],r[3]];return r})}
+const all=[[tab(U),2596],...[0,1].flatMap(s=>[0,1].map(t=>[tab(V,s,t),234])),...[0,1].map(t=>[tab(W,0,t),1582])];
+const energy=Array(5).fill(0n),den=6696n;let Wtot=0n,vecs=[];for(let [A,w] of all){ok(A.length===8);let m=Array(5).fill(0),e=Array(5).fill(0);for(const r of A){ok(r.every(x=>Number.isInteger(x)&&x>=0));ok(r.reduce((a,b)=>a+b,0)===20);for(let i=0;i<5;i++){m[i]+=r[i];e[i]+=r[i]**2;}}ok(m.join()==='31,31,32,33,33');Wtot+=BigInt(w);for(let i=0;i<5;i++)energy[i]+=BigInt(e[i]*w);vecs.push({weight:w,vector:e})}ok(Wtot===den);for(const e of energy){ok(e*31n===16073n*den);ok((e*125n-162n*400n*den)*62000n===13n*125n*400n*den)}
+function eu(M,T){let e=0;while(T){e+=Math.floor(M/T)*T**3;[M,T]=[T,M%T]}return e;}ok(eu(8,5)===162);
+console.log(JSON.stringify({assertions,weightsDen:6696,vecs,uniform:'162/125',fair:'16073/12400',difference:'13/62000'}));
