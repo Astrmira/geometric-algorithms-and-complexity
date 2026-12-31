@@ -1,0 +1,3 @@
+# Independent review
+
+Reviewed preprocessing necessity against the earlier ordinary fixed-circle geometric results, interlacing matching and high/low parity compression, lifting from an arbitrary feasible reduced stock using the true bank, and the finite rotation/facial-ring enumeration. Replayed all 157,228 small exact graph checks and six actual geometric repumps independently; JSON matched. The induced old kernel has at most 6m−3 representatives, with m the active false-twin type count. Only ordinary B5 is addressed. The exhaustive core enumeration is a scoped parameterized procedure, not an unrestricted polynomial algorithm.
