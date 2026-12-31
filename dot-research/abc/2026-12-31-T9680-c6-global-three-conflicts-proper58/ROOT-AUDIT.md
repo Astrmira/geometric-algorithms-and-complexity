@@ -1,0 +1,3 @@
+# Independent root review
+
+Independent native exact replay of both rational banks: 61 nonzero volumes, 1827/1830 strict positive pairs, 1458 disjoint-label pairs, exactly the three indicated shared-label conflicts. Selected 58 all 1653 proper comparisons and 1655 checks in each bank. All long/short positive separator records matched supplied data. Recomputed 240 forbidden regions and all archived positive outside evaluations for both long and short witnesses, 725 assertions each. Replayed full new search (all 15 archived rows match ignoring timings), and old search (all 5 archived final rows match; native also produced earlier three rows). Native proof and exact short-bank repeat establish 58 in this actual fixed bank; neither all61 nor general HJ closure.
