@@ -1,0 +1,33 @@
+{
+  "scope": "Analytic nonellipse all actual pairs at ANY FIXED positive separation threshold, no angle exclusions: O(n^(6/5)/log^(1/5)) mean full physical palette. Finite reflection directions handled by analytic angular factor and polynomially shrinking bands with exact uniform normalized root sweep, small-ball deletion and direct rank-one band mesh. Matching lower if target contains open macro patch. Near-diagonal shrinking separation remains open.",
+  "dependencies": [
+    "c4_nonreflection_analytic_sharp_local_final",
+    "c4_log_rank_epoch_sharp_all_scale_local_final",
+    "c4_all_scale_local_log_fifth_upper_final",
+    "c4_physical_interior_strips_and_conic_patch_final",
+    "c4_positive_curvature_oval_power_final",
+    "c4_global_coarser_scale_log_fifth_lower_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "11ac41cff323c51b64f1d126a303458cc0a68f30067531eea5cdd31b36f753f4",
+      "size": 16525
+    },
+    "proof_part2.md": {
+      "sha256": "fd5235c841ff83d58248747fdbcb60b1b53855c5e8eeee9045eaac6018e4514f",
+      "size": 14883
+    },
+    "check.py": {
+      "sha256": "ef937b5df069b29b6a7a120c5f84e8db557d722b8b6d43bdaaaa3ba7022ed578",
+      "size": 2763
+    },
+    "result.txt": {
+      "sha256": "0132b474465d01573628c9324ae3cafce07c4c32df4afbd64967a61d6b34a111",
+      "size": 29
+    }
+  },
+  "proof_concat_sha256": "13c088f2e3590a31f686b9cdd0900507d63abc310d37d1d24ddc61fbaa077611",
+  "proof_concat_size": 31408,
+  "replay": "python check.py",
+  "expected": "MATCH 2056 2056 168 841 3015"
+}
