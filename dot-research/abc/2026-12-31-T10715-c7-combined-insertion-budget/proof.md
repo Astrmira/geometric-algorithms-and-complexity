@@ -1,0 +1,28 @@
+# Combined endpoint and inside-gap insertion packing budget
+
+Two previously proved abstract DS3 extension mechanisms are exactly compatible.
+
+Let S,T,D be the endpoint defect sets of the crossing-DAG source/sink theorem. That theorem constructs a legal extension by |S∪T|+|D| boundary insertions, with the original labels and pair runs as the basis of its side assignment. Let G be the conflict graph of all admissible original inside-gap insertion cuts. Its proved independent-set theorem constructs, for every independent candidate subset J, a length-|J| extension strictly inside original label gaps, ordering same-slot labels in decreasing original first rank.
+
+The inside-gap theorem preserves the ENTIRE compressed projection of every unordered label pair, not only the absence of forbidden runs: the pair cases in its proof keep each original run exactly (same leading/trailing labels and number of alternating runs). Every inserted observation is strictly inside its own original lifespan, hence none changes any label's first or final observation identity, first/last relative rank order, or the identity of actual global first and last observations. Consequently all pair crossing relations and strict lifespan containment, and therefore S,T,D, are unchanged by this inside-gap operation. The same endpoint prepend/append sets and orders from the endpoint theorem may then be applied to this longer word. Their legality depends only on those preserved pair projections/orders and its actual first and last labels. Thus for every independent set J the two consecutive operations give a new DS3 word of length exactly
+    L + |J| + |S∪T| + |D|.
+They need not commute in observation indexing; the order “inside first, then endpoint” suffices. Taking a largest independent subset proves the new combined necessary budget under any known ABSTRACT DS3 upper U(n):
+    α(G) + |S∪T| + |D| <= U(n)−L.
+
+In particular at L=U−1, if the cut candidate set is nonempty (even a single cut), no extra source or sink can exist: all labels must satisfy the extremal crossing endpoint rule, final label is rank n−1. Conversely if any endpoint defect exists, every original gap must be indecomposable (the entire candidate set is empty). For the case of all labels repeated at least twice, previously established connectedness remains required in either situation. This is strictly stronger than merely testing the two independent budgets separately at slack one.
+
+The budget includes each nonhandoff endpoint echo that is an inside-gap candidate, but no extra additivity claim is made for unrelated handoff expansions or insertions outside lifespans beyond the endpoint sets already specified.
+
+## Prefix integration at slack one
+
+The earlier two-component state keeps the global candidate clique ledger (firstT etc.) and detects permanent first cuts in open gaps. The earlier endpoint state tracks badUsed for a true retired label that used its one defect. New additional necessary checks are:
+* If the ledger is nonempty, future endpoint defects are impossible, including on the retirement that itself closes a gap with its first candidate (must check before terminal processing). Enforce final rank n−1 for all remaining final-mode tests.
+* If badUsed is true, reject any future candidate-producing closure, and reject any permanently decomposable first component already detected in an open gap. A permanent cut will still exist when that required active label closes, regardless of later observations, so this is safe even before the ledger becomes nonempty.
+* A state with both badUsed and a nonempty ledger is impossible.
+These tests use existing memo state data only. The optional native flag65536 requires flags8192 (slack-one candidate ledger) and16384 (endpoint union budget); those flags already assert U−L=1 and preserve the needed combination data in their extended key. It is compatible with exact dead-state memo under prior restrictions. The code checks a current candidate-producing retirement together with its endpoint defect immediately, so a terminal combined violation cannot escape via terminal-before-early-filter ordering.
+
+## Exact controls and scope
+
+word-check.js enumerates normalized DS3 words on <=4 labels through12, <=5 through17, <=6 through11. The first two domains exhaust all candidate subsets that are independent; the third tests the empty and every single candidate. It directly checks that inside insertion preserves original pair compressions, then applies the source/sink endpoint assignment and independently checks all pair runs and length gain. Totals 49,107 original words and 264,239 combined legal insertions, including 173,742 cases that use both a nonempty inside-gap set and a positive endpoint budget. Every near-upper word present obeys the mutual exclusion of endpoint defects and candidates. No exception. The six-label bank is truncated.
+
+quota-check.js compares original vs separate necessary filters together vs new combined budget vs new filters with extended memo on four complete constrained near-upper quota banks. Counts remain n4/11=2,n5/16=225,n6/21=8,n7/26=266. Visits for n5 were 11021 original,10623 separate,9963 combined,7108 combined-memo; combined-specific direct rejection counter 176. For n7 27495/27388/26580/15116; direct combined-specific counter175. These are constrained allocation branch-path counts, not distinct-word census. The optional quota31-combined-budget.cpp adds the new native flag atop previous source/graph filters; requires independent compilation and replay. It does not prove existence of a physical 162-envelope or resolve 31-label abstract upper/lower beyond the known 163 upper.
