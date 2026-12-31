@@ -1,0 +1,3 @@
+# B5: complete bipartite fixed-rim price for arbitrary permitted direct wires
+
+r runs per color; r≥3 exact r for all D (old no-direct case not new), odd crossing family/even two families + physical SCC run weight. r=1 star exception; r=2 four singleton cycle price residual vertex cover; one long run exact 1 iff both inactive singleton sides permitted, otherwise 2; two or more long runs exact 2. Root proof reviewed, independent native replay matched 1155 physical stocks, 236896 signed relations and 171 weighted-profile controls (566472 states). The source theorem is the earlier compatible-source all-k common physical coordinate theorem. Not arbitrary-H or free placement.
