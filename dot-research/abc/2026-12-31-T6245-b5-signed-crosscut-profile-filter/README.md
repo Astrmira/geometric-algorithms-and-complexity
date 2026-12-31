@@ -1,0 +1,3 @@
+# B5 pairwise signed-profile crosscut constraint
+
+The necessary disjunction is a strict filter for proposed profile pairs, not a sufficient H-level test. Root independently replayed the two strict pair enumeration programs (both parsed exact MATCH). The optional larger sampled search log records prior agent execution, including interrupted/capped rows and honest absence of graph-level infeasibility or price improvement; these optional scans were not rerun by root.
