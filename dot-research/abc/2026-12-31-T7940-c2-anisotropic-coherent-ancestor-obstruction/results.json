@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "physical": {
+    "planeBanks": 12,
+    "lineBanks": 12,
+    "actualBallComparisons": 6480,
+    "rescaledCenterLineIdentities": 216,
+    "exactMetricSecantChecks": 6480,
+    "actualPhysicalApertureTiny": 24,
+    "rescaledApertureChecks": 24,
+    "farMatchingProjectionBounds": 408,
+    "projectedChordBounds": 408,
+    "stableLimitingSigns": 6480,
+    "limitingSignFailures": 0,
+    "plannedFlatTermIdentity": 6480
+  },
+  "negative": {
+    "limitFalsePositive": {
+      "actualPower": -1,
+      "rankLimitPower": 8
+    },
+    "singleFlatDirection": {
+      "projection": 0,
+      "normalizedMetricRatioSquaredGreaterThan": 10000,
+      "actualInside": true
+    }
+  },
+  "note": "integer identities use physical scaling factor D; no discarded square inferred safe without actual margin"
+}
