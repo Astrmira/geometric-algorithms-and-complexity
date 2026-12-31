@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "profileCases": 4249,
+    "heavyProfiles": 3352,
+    "stripProfiles": 336,
+    "squareProfiles": 2044,
+    "lowerProfiles": 388,
+    "upperProfiles": 584,
+    "binProfileRounding": 1492,
+    "extremeProfileRounding": 40
+  },
+  "sparseBanks": [
+    {
+      "m": 6,
+      "layers": [
+        0,
+        4,
+        6
+      ],
+      "N": 64000,
+      "queries": 192,
+      "lowerRadiusLayers": 2,
+      "upperRadiusLayers": 1,
+      "exactRadiusBins": 3,
+      "strictCorners": 768,
+      "commonChecks": 128,
+      "integerPowers": 192000,
+      "independentPowers": 24,
+      "minActualHits": 20,
+      "maxActualHits": 54
+    },
+    {
+      "m": 8,
+      "layers": [
+        0,
+        2,
+        5,
+        8
+      ],
+      "N": 204800,
+      "queries": 1024,
+      "lowerRadiusLayers": 2,
+      "upperRadiusLayers": 2,
+      "exactRadiusBins": 4,
+      "strictCorners": 4096,
+      "commonChecks": 512,
+      "integerPowers": 819200,
+      "independentPowers": 32,
+      "minActualHits": 11,
+      "maxActualHits": 45
+    }
+  ],
+  "sparsePaths": [
+    {
+      "m": 2,
+      "t": 4,
+      "orderedSamples": 65536,
+      "endpointCovers": 576
+    },
+    {
+      "m": 2,
+      "t": 5,
+      "orderedSamples": 1048576,
+      "endpointCovers": 57600
+    }
+  ]
+}
