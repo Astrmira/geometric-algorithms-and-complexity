@@ -1,0 +1,3 @@
+# A4 fixed-data hidden-height convexification counterexample
+
+All projection coordinates and eleven original exposed heights fixed; varying the two hidden heights to expose all necessarily raises maximum containing-pair depth from four to at least five; a depth-five witness exists. It is not a global delta_down improvement or a result allowing all coordinates to vary. Root independently regenerated the complete 367-cell records, summary and local infinitesimal exposure replay, parsed exact MATCH.
