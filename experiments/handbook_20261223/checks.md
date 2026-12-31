@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 311 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 312 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 311 组
+## 第 281 至 312 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -359,3 +359,4 @@
 | 309 | [terminal_forks_two_triangles_and_weighted_quarter_bound.py](terminal_forks_two_triangles_and_weighted_quarter_bound.py) | 2220–2224　分叉投影、两向三角形禁形、倒数权及四分之一等号 | [记录](全量复算.txt#L1895-L1897) |
 | 310 | [four_transverse_arcs_flattening_and_popular_differences.py](four_transverse_arcs_flattening_and_popular_differences.py) | 2225–2230　微格分组、四弧三阶混合导数、共同拉直与频繁差路径 | [记录](全量复算.txt#L1899-L1900) |
 | 311 | [block_design_pruning_and_projective_rescalings.py](block_design_pruning_and_projective_rescalings.py) | 2231–2236　分块删行与不交基、秩亏、补行、跨行比例和投影行列式 | [记录](全量复算.txt#L1902-L1903) |
+| 312 | [two_splices_and_the_cost_of_a_shared_marker.py](two_splices_and_the_cost_of_a_shared_marker.py) | 2237–2239　双拼接的恢复、重抽后的投影数、交叉余量和逆一次误差 | [记录](全量复算.txt#L1905-L1909) |
