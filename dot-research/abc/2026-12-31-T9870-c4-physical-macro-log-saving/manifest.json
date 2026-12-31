@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "Actual fixed-size iid local separated guarded rare-pair physical upper only; no global all-pairs closure.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "5c4db4bcf61813a2deabf76526cc98ddfa29a503f0afdfba661cfdc552287cf0",
+      "bytes": 23186
+    },
+    {
+      "name": "check.py",
+      "sha256": "8b64af89e4292c0b33440602851381389949a79f6f63b459c97c2da92bcafae5",
+      "bytes": 6958
+    },
+    {
+      "name": "result.txt",
+      "sha256": "2f8d90e1ad6be078b2bef50544606df8720cec21cfd1fac742d4c6b927696007",
+      "bytes": 44
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 45 20160 566679 5040 13 54 87 9048 87",
+  "controls": "45 exact factorial-moment banks, 20160 active states, 566679 ordered tuple classifications, 5040 conditional inequalities, 13 exact multinomial DP comparisons, 54 rational nonconic shape lines, 87 physical selectors / 9048 actual outsider signs, 87 shared anchor incidence counts. Finite controls, not empirical asymptotic evidence.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_physical_interior_strips_and_conic_patch_final/proof.md",
+    "c4_nonellipse_oval_loglog_lower_final/proof.md"
+  ]
+}
