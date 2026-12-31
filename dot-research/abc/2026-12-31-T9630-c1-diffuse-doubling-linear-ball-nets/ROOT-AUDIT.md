@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed the convex-boundary relative porosity lemma via tangent-cone lineality growth and compactness, mass porosity iteration under doubling, controlled quadratic shear of arbitrary sphere envelopes, reverse-doubling summable mass ratios, and Poisson low/intermediate/high block moment estimates with common all-prefix/all-k probability-one quantifier. Independent native replay matches all 594,238 exact geometry assertions; these are controls, not substitutes for the measure proof. Constants depend on diffuseness, doubling, dimension and support, and do not give a uniform bound over all finite point stocks. Arbitrary doubling and arbitrary singular supports outside these hypotheses remain open.
