@@ -1,0 +1,3 @@
+# Independent root audit
+
+2026-12-31: exact T8060 regenerated prime inventory used as input. Independent compression-replay.js finished; all native JSON fields equal compression-native.json (formatting differs only). Proof checked for SCC mate contraction, old-face sector contraction, Euler break counts, literal path decomposition and physical equality ring reconstruction. Disk controls: 1,109 actual input networks, 46,227 intermediate checks and 8,418,030 darts, final physical exact projection. General fixed embedding theorem analytic, not an empirical extension. Universal bounded cost, not optimal formula.
