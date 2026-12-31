@@ -1,0 +1,3 @@
+# C6: generic top-down spherical refinement all-facet graph cover
+
+Single small ε, fixed generic tangent increment vectors, arbitrary strictly increasing exponents down each chain. Actual general position via finite polynomial rank/tie exclusions; pure-macro first-divergence exact paraboloid lifting; terminal branch edge orthogonal circle enumerates possible physical leaf pairs. All facets hit by graph, E≤(36BH+B)N+b0²/2; binary E≤2HN+b0²/2. Near-linear independence for bounded branching/log depth/fixed top macro counts. Root proof reviewed, native Python JSONL matched 7,916 actual GP5 determinants and all 223 strict actual facets. Not a bound on correlated nongeneric curvature-tree constructions, arbitrary scale-dependent direction families, or unrestricted C6.
