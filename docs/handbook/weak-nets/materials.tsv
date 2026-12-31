@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c0c970b35b49883f7d3087a0b057b21958fa9656d0c9e7f977ff0f31c6722a5d	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	d35b88eab87061371c202dbd6c2c85591fd043b8fdd65fabfb6626b33d281677	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1293,6 +1293,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c0
 2268	笔记	notes/2268_whole_rows_given_a_fixed_common_table.md	共同给出一份接近一次幂的表后，少量额外输入仍只能预测极少整行	2263,1928,2252,1929,2254	-	967ea7acd1e6e7d778cc97240224af68394e4076430017ecff2b7294e35c5f1c	-	-
 2269	笔记	notes/2269_identifying_groups_recoverable_from_one_point.md	把可以从一个成员恢复的点组当作一个点，早段不可能普遍有大组	2268,2253,2263	-	caf8ba39064b188c0a23df2602f1d99bb73988a6cf86d5c5a6d74ae0251d8201	-	-
 2270	笔记	notes/2270_common_vertical_shifts_and_affine_partners.md	固定一份辅助数据后，单个纵坐标通常找不到很多短仿射伙伴	2269,2268,2263	-	600065325495e2fbe964fab9c82c3c59bfee16703e05e9240419058b8bd62b5e	-	-
+2271	笔记	notes/2271_sample_entire_input_batches_at_the_leaves.md	只在叶位抽整批输入，典型点的单批上限降到一次幂	2268,2253,2269,2263	-	e90fc4a738a2e73dde015a89d32c59fed19b7b146728164e1b00e9d0743aa36d	-	-
+2272	笔记	notes/2272_row_capacity_and_two_kinds_of_terminal_labels.md	单批可知点数给出整行上界，树的两种叶子共用同一余量	2252,2254,424,1928,1927	-	1b0c37063c4a21b5bc1735b3d545186ef3dc9e70d833915e494c15d2601668c7	-	-
+2273	笔记	notes/2273_the_two_fifths_cost_of_incomplete_binary_trees.md	满孩子连续出现的代价，二分支合并后恰可收回五分之二	2272	-	8b3b883e57c05bcabd5517ef03a71513f8a47f984affed13d29a4896e08defa6	-	-
+2274	笔记	notes/2274_typical_point_counts_for_power_sized_input_batches.md	每批另给 $m^u$ 个实数，典型点数至多有 $1+5u/3$ 次幂	2263,2271,2272,2273,2268,2252,1928	-	acbf91cb4c28dc84dced8d8b9751b570d7df970a3e3415e1a3bf93a57c09b707	-	-
+2275	笔记	notes/2275_near_linear_dependence_on_the_input_exponent.md	输入指数趋零时，预测点数的指数与逐行读取只差指数小量	2273,2274,2263	-	f0f9df1e0db1080e22c26aafbf628c55e02cfcf3b4673098921fb9797bb04457	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1735,4 +1740,5 @@ specified_states_closed_sums_and_denominators.py	复算	experiments/handbook_202
 early_batches_marginals_and_torus_decoding.py	复算	experiments/handbook_20261223/early_batches_marginals_and_torus_decoding.py	2252–2257 两点激活的分批覆盖、叶位掩码、两侧名单与模一逐字母读出	2252,2253,2254,2255,2256,2257	-	be7412a908aa085fc5259d3c800c561421d4d40d29effcbd69a8b406b422d0db	experiments/handbook_20261223/全量复算.txt#L1924-L1928	70b5bfe4625eba931950211203812842569002a0f320131c4f38f88380ab5501
 common_heights_phase_synchronization_and_modular_rank.py	复算	experiments/handbook_20261223/common_heights_phase_synchronization_and_modular_rank.py	2258–2262 短频率的逐层消去、归一化核、单字母恢复和矩阵小式的整除	2258,2259,2260,2261,2262	-	cd6ea546ae233c9468d0bcfeff3b634550cf8480a37a49993882627650ccab4e	experiments/handbook_20261223/全量复算.txt#L1930-L1934	28ad6c9d8d9f13b3377d9d2491c1cc0f81e7666493ab4bc91dd2930bd175582e
 random_early_points_pinned_inputs_and_reversible_groups.py	复算	experiments/handbook_20261223/random_early_points_pinned_inputs_and_reversible_groups.py	2263–2270 随机点的系数反解、单位阵和零位置、合组恢复的误差与重交	2263,2264,2265,2266,2267,2268,2269,2270	-	f27cdde954f3637c00d98bcf192d2cf062a4b0da93d1b43959e1a1bdfec219e2	experiments/handbook_20261223/全量复算.txt#L1936-L1940	167711c678f2c562b607888530a6bef77960fa30e09755975e676c7d70aecad8
+whole_leaf_batches_runs_of_full_children_and_small_exponents.py	复算	experiments/handbook_20261223/whole_leaf_batches_runs_of_full_children_and_small_exponents.py	2271–2275 叶批抽样、两类掩码、五分之二的等号递推与小指数余量	2271,2272,2273,2274,2275	-	b88dbe2fe49689a45fafef2d4cdabe6a050db3389e449b293d281341efe27327	experiments/handbook_20261223/全量复算.txt#L1942-L1946	cfdd05a65b0abdd012083b9a5cef59d83d04d1da0f5933d0e19759e83f1a294e
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
