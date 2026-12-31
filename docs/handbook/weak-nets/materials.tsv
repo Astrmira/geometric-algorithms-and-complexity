@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	cc4d220aeab9a265db546d4cc039d61871346428aade3e1a26e2816f8effc2a6	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	67c8b321d71d8ba5f6909d0ef4eb355dc9fbef4b6c30c335088be20c23ef252b	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1322,6 +1322,13 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	cc
 2297	笔记	notes/2297_alternating_rows_in_a_recovery_tree.md	约束行和普通行交替恢复，每片叶可省二加普通行换出指数	2253,2296,2289,2252	-	6b724603cb0b0171609f3e874270ce2cf30c5459321a7a4d17402ee800f61984	-	-
 2298	笔记	notes/2298_concentrated_labels_and_the_extra_bit_factor.md	输入费用乘位数比一次少固定幂时，单约束界省回整个位数因子	2297,2296,2290,2291,2292	-	644bf8c3c72613fb31da2fcae1628a0cc86be755517416a44fcd8b9b0fe26da6	-	-
 2299	笔记	notes/2299_power_precision_and_rank_defect_after_short_lifts.md	把随机相位的精度提高到幂次位，相对秩误差也降到负幂	2298,2294,2262,2252,2293,2296,2265,2259,2260,2266	-	a2c4924af158273783b827e064fe418ab39c2008097acd2c0fa0a8817b1f6a33	-	-
+2300	笔记	notes/2300_short_relations_and_the_height_of_the_restricted_kernel.md	短整关系在另一张表上仍为零，任意有理子空间能多出多少秩	2284,2299	-	61636ffeb6cec52eaa88511261cc5d2034f75521fd207d3b40b876f9d14871ff	-	-
+2301	笔记	notes/2301_rational_rank_with_all_surviving_target_directions.md	留下整张系数表的有效方向，直接得到有理秩比较	2300,2299,2294,2262	-	2f58a1adeca51d17028f9168f9223d6086dc1e743b8eccf0e0b8b409f43e90eb	-	-
+2302	笔记	notes/2302_slotwise_substitution_in_short_polynomial_identities.md	读法之间的短多项式恒等式可以逐层换成目标恒等式	2301,2294	-	028bb8430988381ab867a2a2e039ced3fc06a5d8109c842d13a82c11bfbda2de	-	-
+2303	笔记	notes/2303_relative_dimension_of_translated_polynomial_families.md	把目标方向加回原读法后，整族多项式的秩只增加负幂比例	2300,2302	-	4592241861a5b105897adf5844b69e82602a27a242d111f094b0a1dc700b14c2	-	-
+2304	笔记	notes/2304_short_integer_columns_close_to_the_original_space.md	所有短整关系的公共零空间，由贴近原空间的短整向量覆盖	2259,2300	-	c1243df7d8c1ae377e221bf268152e3623a251adee7199950d5599e52fac04cb	-	-
+2305	笔记	notes/2305_order_of_vanishing_under_short_integral_extension.md	高阶消失可以抵消高次数和大系数的开销	2304,2302,2301,2303	-	12a872413c2205cf0ae7197b7d1fdb47eaf1cf41d880d582c8dc42ccf75f7832	-	-
+2306	笔记	notes/2306_maximum_rank_of_polynomial_matrices_under_translation.md	对任何短多项式矩阵比较最大秩，矩阵大小只按对数付费	2305,2301,2300	-	16bc228c0e81d50a573056a389b3e5e9f98f3ea02bab84361e2757b129132f84	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1769,4 +1776,5 @@ paired_transitions_repeated_flags_and_path_masks.py	复算	experiments/handbook_
 packed_inputs_rational_heights_and_torus_returns.py	复算	experiments/handbook_20261223/packed_inputs_rational_heights_and_torus_returns.py	2282–2288 不等长批的合并、最大行列式坐标内的子集和与有理直线的精确回返时间窗	2282,2283,2284,2285,2286,2287,2288	-	4dadc3b53f3c475171be68542e9ec2ca4b6bd3454decf11584c56698305661cf	experiments/handbook_20261223/全量复算.txt#L1953-L1956	fd0168e1f0257bee40ee0f249ade9c54299b51e61d9e645621b4171b2680d78a
 one_row_constraint_two_paths_and_two_symbols.py	复算	experiments/handbook_20261223/one_row_constraint_two_paths_and_two_symbols.py	2289–2294 双锚点的单一例外、双向路径逐位置约束、两符号逐点对解码	2289,2290,2291,2292,2293,2294	-	22871e0711a37867258d2f677a4055fd3955b6477ce3ef6deeae1a00a6692e5c	experiments/handbook_20261223/全量复算.txt#L1958-L1962	2150482280178ecd5c72ba73a89842b62f9dfcaf3f48dd5dcaaa592925f5ef7d
 wide_digit_bins_alternating_masks_and_power_precision_rank.py	复算	experiments/handbook_20261223/wide_digit_bins_alternating_masks_and_power_precision_rank.py	2295–2299 宽档数字串、交替树逐叶掩码、幂次位精度的整数秩核对	2295,2296,2297,2298,2299	-	8a857981e59684e1608afaf62b931ecd1e55f52020834cf059649099963bd07b	experiments/handbook_20261223/全量复算.txt#L1964-L1968	726420819d259a0a9b821104a132f8bd782f3141f75d7c344e9eee55761a9326
+short_relations_nearby_columns_and_determinant_orders.py	复算	experiments/handbook_20261223/short_relations_nearby_columns_and_determinant_orders.py	2300–2306 关系格体积、圆核逐频比较、短列补维及限制后子式消失阶数	2300,2301,2302,2303,2304,2305,2306	-	bebafd6f61c029f00309c9bcc31d7fa076124bad94d775ff9bea492338f97995	experiments/handbook_20261223/全量复算.txt#L1970-L1975	869afb4a2eac316dc114b5ddffde340cf8c2fa5d31a041384eea1b579ed98ffe
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

@@ -251,7 +251,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "paired_transitions_repeated_flags_and_path_masks",
          "packed_inputs_rational_heights_and_torus_returns",
          "one_row_constraint_two_paths_and_two_symbols",
-         "wide_digit_bins_alternating_masks_and_power_precision_rank")
+         "wide_digit_bins_alternating_masks_and_power_precision_rank",
+         "short_relations_nearby_columns_and_determinant_orders")
 
 
 def main():
