@@ -1,0 +1,23 @@
+{
+  "title": "Sharp logarithmic corrected circle/disk contamination phase",
+  "scope": "For fixed 0<gamma<1, Gamma<=2/5 gives Theta(n^((4-gamma)/3) log^(1/3)n), Gamma>2/5 gives Theta(n^(6/5)), both whp/mean. Uses independent previously frozen geometry and residual estimates.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 18364,
+      "sha256": "043583cc657becf2b3d299132298c2241e767b367f6220408bcfa53ed50e3286"
+    },
+    {
+      "file": "check-sharp.py",
+      "bytes": 1603,
+      "sha256": "4dd630831d327de62b6218f4ea100c76fee485496b7da3fd6443b9e9058932f7"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 120,
+      "sha256": "d250e1c36b0338d15304e6969bcf0bb68569a7d2a77bf2689e5505029449e9a9"
+    }
+  ],
+  "replay": "python3 -B check-sharp.py",
+  "dependencies": "c4_sparse_contamination_counterexample_final/proof.md; c4_sparse_contamination_upper_final/proof.md; prior random circle pair law."
+}
