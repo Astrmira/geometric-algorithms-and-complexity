@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	a01f888395906576630748b5ce66633c03845567111e772b748845f1e0271658	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	a221c806343b4cb0df1ab33461c4baac28b61af206ceefb742175d81d7bc9716	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1438,6 +1438,14 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	a0
 2413	笔记	notes/2413_sharp_adaptive_seed_exponents_in_bipartite_graphs.md	看完全图以后再挑种子，恢复树的指数也可能最优	1932,2412	-	b63037dc6db92060f60d7d2caff364428e8e15d2dcfaf0485946a41da1b7e2c3	-	-
 2414	笔记	notes/2414_total_small_singular_value_cost_for_rational_row_polynomials.md	逐行多项式的有理方程，只对种子规模支付小奇异值的总费用	2362,2365,2412,2252	-	8a920f4a9b9de8ee51bf1966d566ea66c7208d1055321108cd04103b2c24247e	-	-
 2415	笔记	notes/2415_lower_degree_corrections_after_taking_fractional_parts.md	一批相位先各自取小数部分，再合成一个多项式，进位只牵涉低次项	2265,2299,2412,2414,2252	-	ded93846fa46721b351621b197a30a4a992ea599fedca057be5a9ecc3774212c	-	-
+2416	笔记	notes/2416_sampling_reachable_labels_with_unequal_neighbor_thresholds.md	两侧门槛各自增大时，按邻居带回的不同编号抽子图	1652,1701	-	0a492ec320ed60b57fc23bff24155f7d26795f878ed711b80bf527639c945b80	-	-
+2417	笔记	notes/2417_weighted_seed_cost_for_growing_thresholds_on_secant_graphs.md	双向割线图上增长的两种门槛，按较省的一侧付种子费用	1701,2416	-	804a647123806fbc5ce43048b794f984b4aff17c7567684792574b8dae3dcfb0	-	-
+2418	笔记	notes/2418_singular_counts_with_growing_flag_bidegrees.md	两端的插值次数一起增长，极小奇异值至多有两个次数平方的乘积	1832,2358,2368,2417,2369	-	5f5311689656e4a4886f67182e3dd5c0320c520480480e79dbef959a275c303e	-	-
+2419	笔记	notes/2419_a_joint_polynomial_relation_for_two_additional_flag_values.md	两个额外旗读数不能在原有三个坐标上保持低次独立	2369,2418,2368	-	f003bad0dcb1f13b0e92db4e1fa18894d0cb2c91db3c072b45a70380aba9c702	-	-
+2420	笔记	notes/2420_finite_contact_jets_by_divisibility_at_zero_and_one.md	旗上两种高阶导数的共同核，用一个一元式的两个零点计算	1831,2351,2418	-	f8ec54d5aa25a236b06a403d489c54b760af10a84a2b0312cf4dc25a648f4f5e	-	-
+2421	笔记	notes/2421_tracking_higher_derivatives_of_nearby_algebraic_branches.md	同时追踪代数根和两种高阶导数，即使判别式极小	2369,2371,2420,2418,2368	-	cbd4eb60e06a400c750c974889ebcc041bbae9df7be0bb2fb9fd9294a290f31d	-	-
+2422	笔记	notes/2422_single_algebraic_flag_reads_are_global_biforms.md	只有一个额外旗读数时，低次近似方程迫使它来自全局双次数多项式	2372,2373,2420,2421,2371,2418	-	58af1b03af9541d95f6759ae04985216108a423557e94d9a78e34135f1cfdec4	-	-
+2423	笔记	notes/2423_a_single_excess_direction_is_a_fourth_independent_coordinate.md	两端次数为亚幂时，偏离全局空间的一个方向会补出第四个独立坐标	2418,2419,2422	-	15a0921a616813ed1c20f46aed0e8f7b5fe8ce3a4144912f6b98284f721a497d	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1904,4 +1912,5 @@ simultaneous_line_models_and_a_robust_spectral_floor.py	复算	experiments/handb
 height_quantiles_and_affine_widths_of_algebraic_roots.py	复算	experiments/handbook_20261223/height_quantiles_and_affine_widths_of_algebraic_roots.py	2403–2408 核对时序切开、极点差商、重根分量、尺度与独立选根后的带宽	2403,2404,2405,2406,2407,2408	-	57455c4531c2934c557bbd4fbcdbf53d4d1a313c36b6a68c7117daf15ce9176a	experiments/handbook_20261223/全量复算.txt#L2047-L2049	8b0c231698f5d015ab7bda88269c5c12f6fadb5ba771229242877e93916698e1
 sparse_power_envelopes_and_tensor_elimination_on_three_roots.py	复算	experiments/handbook_20261223/sparse_power_envelopes_and_tensor_elimination_on_three_roots.py	2409–2411 核对凹链内点弦高、稀疏指数的主项区间和三根消去中的重根与仿射加项	2409,2410,2411	-	ce96d0493aaa5d14df56a0f89799054895c77f9bbbf7e611c1474ade6e97f785	experiments/handbook_20261223/全量复算.txt#L2051-L2053	fd34a10baef43ea0d1e2c3d3aa8a48d4ec16218915a58b8027e994334956033c
 branching_trees_adaptive_seeds_and_polynomial_carries.py	复算	experiments/handbook_20261223/branching_trees_adaptive_seeds_and_polynomial_carries.py	2412–2415 核对不同分叉树的叶位、两步阈值、首次使用的边及有理插值中的低次进位	2412,2413,2414,2415	-	bbd66955813dc01a0eb9bf9cbfaae7b354ac5fae376a7f504b03618318456a55	experiments/handbook_20261223/全量复算.txt#L2055-L2056	39cb2cd209b176ffbe3ea559b7eac234ad9d077d52a5f2099749347dc4427352
+two_thresholds_contact_jets_and_implicit_derivatives.py	复算	experiments/handbook_20261223/two_thresholds_contact_jets_and_implicit_derivatives.py	2416–2423 核对双侧递归费用、重复编号、有限展开共同核、额外读数项数及近根隐式导数	2416,2417,2418,2419,2420,2421,2422,2423	-	c44c247705c5c9c772eebaf55b0a9e825c5de8973b1bca9a09919bc6b1738940	experiments/handbook_20261223/全量复算.txt#L2058-L2059	a9bd46fb00ad202bcee56300f7b07902db3102bd4937aed53f02bfe20a2a6e6e
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
