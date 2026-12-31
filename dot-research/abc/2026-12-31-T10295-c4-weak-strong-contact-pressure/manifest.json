@@ -1,0 +1,27 @@
+{
+  "title": "Weak-to-strong conic contact compatibility and exact local decorated pressure equality",
+  "scope": "Fixed C² strict positive-curvature oval, generic true conic origin contacts. At fixed shape/index countable extra-contact origins except handled round center; weak allowed fiber intervals and atomless interior thresholds. Finite local marked Poisson covers weak vs strong SPD infima exactly equal including opposite-sign hyperbolas, all weights. Actual finite robust guard transfer condition. Global arbitrary multi-atom physical pressure transport sufficiency not asserted.",
+  "files": {
+    "proof.md": {
+      "sha256": "3c5a381510cfe8241b56e29ac171e47efcf629765ecbfbe56d96f6b1140dcfc5",
+      "bytes": 35290
+    },
+    "check.py": {
+      "sha256": "0a3bea9ff3c725cf565ee120907a3e5f788635fd2bd400c50c7f4faaeaa4c994",
+      "bytes": 1723
+    },
+    "result.txt": {
+      "sha256": "c9a095dd05acabe23199e3c7b9eb6fa7dccb67c13f80c6547e4ce1d25838bb79",
+      "bytes": 26
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 342 361 810 75 5652",
+  "controls": "342 ellipse squared contact identities,361 parabola,810 hyperbola,75 exact finite threshold inequalities,5652 forbidden union boundary endpoint checks",
+  "dependencies": [
+    "c4_conic_atom_leading_decomposition_final",
+    "c4_marked_shape_transport_lower_final",
+    "c4_projective_pencil_transversality_final",
+    "c4_three_atom_physical_pressure_strict_lp_final"
+  ]
+}
