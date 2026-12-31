@@ -1,0 +1,81 @@
+{
+  "stats": {
+    "asserts": 237032,
+    "banks": 183,
+    "fullCompletions": 20059,
+    "subsetProjectionAssignments": 72809,
+    "readSubsets": 3272,
+    "coordinateExtrema": 14248,
+    "pairExtrema": 63736,
+    "scoredCertificateChecks": 3272,
+    "idCertificateChecks": 3272,
+    "weightedOptima": 183,
+    "inferredWinnerCertificates": 156,
+    "rankPairSynergy": 1,
+    "tiedActualRanks": 55,
+    "zeroQueryControls": 1
+  },
+  "synergy": {
+    "coordinates": [
+      0,
+      8,
+      1,
+      9
+    ],
+    "queryDistances": [
+      5,
+      6,
+      4,
+      7
+    ],
+    "eligible": [
+      0,
+      1
+    ],
+    "readAnchors": [
+      2,
+      3
+    ],
+    "upperWinner": 5,
+    "lowerLoser": 6,
+    "bestIdCost": 2
+  },
+  "inference": {
+    "coordinates": [
+      0,
+      6,
+      -1,
+      1
+    ],
+    "queryDistances": [
+      2,
+      8,
+      1,
+      3
+    ],
+    "eligible": [
+      0,
+      1
+    ],
+    "readAnchors": [
+      2,
+      3
+    ],
+    "exactWinner": 2,
+    "lowerLoser": 6,
+    "bestScoreCost": 2
+  },
+  "zero": {
+    "coordinates": [
+      0,
+      3,
+      7
+    ],
+    "queryDistances": [
+      3,
+      0,
+      4
+    ],
+    "bestScoreCost": 1
+  }
+}
