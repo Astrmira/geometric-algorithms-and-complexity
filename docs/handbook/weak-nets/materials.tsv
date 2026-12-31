@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	abd069edfa2e0eca87d1a8480afde010aeed70c1e91c06bc73cca84198dc160b	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	5f087a7a2feb8ec4921aea3411611092eefe96132f644524879ea6d4825efc33	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1461,6 +1461,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	ab
 2436	笔记	notes/2436_an_entropy_threshold_for_exit_lists.md	越界位置能认出标记时，按实际词熵收费，不限词长和标记交叠	2432,2433,2435	-	ac88a18054c3bb3cb916bfd9fa5bf727f57e9ef455e7a4d87d95a7654d8aa6c0	-	-
 2437	笔记	notes/2437_nonuniform_prices_for_locally_identifiable_markers.md	记录可以偏爱少数标记，仍能按每层的参考最大概率计费	2213,2436,2431	-	bca29f56a729aa41b24234e70cf204a673f3e150ca5e4e32878e2e0fb10c5b82	-	-
 2438	笔记	notes/2438_sharp_prefix_cost_for_multivalued_exit_codes.md	一次可改任意固定多个位置的多值词，按越界名单识别时仍有相同的最优前缀费用	1779,2097,2213,2214,2437,2434,2436,2433	-	130faa870c2515041bed1d177234923687f7a852019f5198cc25a11ee9d27339	-	-
+2439	笔记	notes/2439_few_active_positions_for_large_translation_overlaps.md	两端的平方根有显著重合，所有平移合用的位置数就有上界	-	-	52bcf314de7e9a9c55a59984a66d86a9261a3fcb1132f5f651460849a19a4b5f	-	-
+2440	笔记	notes/2440_information_cost_of_conditional_fourier_peaks_on_sections.md	移后词由奇偶串决定时，先看少量信息只能抬高少数方向的傅里叶均值	2439	-	f7c4866e697613898814eff1c1b86d98c4363ee4973fd5c8d331783596b89ff3	-	-
+2441	笔记	notes/2441_halving_the_norm_at_each_sparse_direction_threshold.md	模四截面上，稀疏方向数每多越过一个维数的幂，平均平移的二范数再折半	2431,2439,2440	-	12730c00e8ca6f5a492955402a04b8140de5c0563a0e1c18aa748d03e07278af	-	-
+2442	笔记	notes/2442_biased_cost_from_the_section_spectrum_and_unique_decoding.md	模四整词解码的单层费用，越过两档时还要用一次偏权估计	2215,2437,2439,2441,2440,2097	-	1877089c684cd4584ef6e003b87953eaf66402d49dfa563f51a69baf26689b3d	-	-
+2443	笔记	notes/2443_a_balanced_state_correction_for_mod_four_prefixes.md	整个模四词一起解码，稀疏平移仍需原来的前缀费用	1779,2097,2214,2438,2442	-	d77529417a90418e2f9e41a7214f40f54304436ff093840abdc222a358101c68	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1930,4 +1935,5 @@ branching_trees_adaptive_seeds_and_polynomial_carries.py	复算	experiments/hand
 two_thresholds_contact_jets_and_implicit_derivatives.py	复算	experiments/handbook_20261223/two_thresholds_contact_jets_and_implicit_derivatives.py	2416–2423 核对双侧递归费用、重复编号、有限展开共同核、额外读数项数及近根隐式导数	2416,2417,2418,2419,2420,2421,2422,2423	-	c44c247705c5c9c772eebaf55b0a9e825c5de8973b1bca9a09919bc6b1738940	experiments/handbook_20261223/全量复算.txt#L2058-L2059	a9bd46fb00ad202bcee56300f7b07902db3102bd4937aed53f02bfe20a2a6e6e
 moving_minors_implicit_flows_and_three_step_boxes.py	复算	experiments/handbook_20261223/moving_minors_implicit_flows_and_three_step_boxes.py	2424–2430 移动子式、隐式导数、外推和三步路径分格	2424,2425,2426,2427,2428,2429,2430	-	c4e99a82dd2d198dbabb61e8bbfb38459b24b39c5cb4d4793adccab027f64624	experiments/handbook_20261223/全量复算.txt#L2061-L2062	5538253a0757372fec28196970f71bf774a668b61755547be893acc46385a849
 random_exposure_multiple_exits_and_uniform_word_layers.py	复算	experiments/handbook_20261223/random_exposure_multiple_exits_and_uniform_word_layers.py	2431–2438 先读少量位置，计数多值词的越界名单并核对多层费用	2431,2432,2433,2434,2435,2436,2437,2438	-	e3577bfc8cfd671240cf03e4f490be0a205b679cc0cf0d20d2402c6770e547ed	experiments/handbook_20261223/全量复算.txt#L2064-L2065	d3e9cd55faafe7616bb0bdaddc63e4648d8180ac57e3e794546103edd7dbbe3c
+section_spectra_and_balanced_prefix_cost.py	复算	experiments/handbook_20261223/section_spectra_and_balanced_prefix_cost.py	2439–2443 核对模四截面、字符相关、平均平移二次矩与近等长三列的费用	2439,2440,2441,2442,2443	-	4d4f6bcee676b5d6df63156d31a89a36d2b560321cab75109b691ef0130567cb	experiments/handbook_20261223/全量复算.txt#L2067-L2068	6895389971f00de4259ef30aae63249d252ddf8d9c760edc4f1f4db8c68a63bd
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

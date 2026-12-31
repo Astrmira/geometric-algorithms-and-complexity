@@ -273,7 +273,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "branching_trees_adaptive_seeds_and_polynomial_carries",
          "two_thresholds_contact_jets_and_implicit_derivatives",
          "moving_minors_implicit_flows_and_three_step_boxes",
-         "random_exposure_multiple_exits_and_uniform_word_layers")
+         "random_exposure_multiple_exits_and_uniform_word_layers",
+         "section_spectra_and_balanced_prefix_cost")
 
 
 def main():
