@@ -1,0 +1,1 @@
+Reviewed exact fragment slot and fair diagonal certificates at 11/7 and 13/8, strict raw cross overlap above infinite integer translation threshold therefore all integer levels. Native full real sparse table JSON matches, 915,245 exact checks. Genuine lower competitor bounds, not optimal D.
