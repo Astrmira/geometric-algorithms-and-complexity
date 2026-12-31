@@ -1,0 +1,22 @@
+{
+  "scope": "Exact asymptotic ordered circular perturbation palette coefficient for 1/2<δ<1 via continuous PL comparison lift, approximating strict actual templates and all-n physical packing; quadratic threshold δ=1. No unordered labeling or finite exact coefficient claim.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 19270,
+      "sha256": "a2f0af6f31374db23bea74dc20bcefb6c59c19d6db993dd768da43ba7e4f2fcc"
+    },
+    {
+      "file": "check-large-perturbation.py",
+      "bytes": 9765,
+      "sha256": "75bceac28fc4cc2e6f9b7880a9893183979c8812d62d34b673c06a303286a1d1"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 587,
+      "sha256": "70b96fe12879891559e5e0073622eacdb4627528156eb2d094f88b7e5e59d90f"
+    }
+  ],
+  "replay": "python3 -B check-large-perturbation.py",
+  "result": "MATCH 194 independent exact LP queries, 7678 feasible vertex checks, 304 induced return controls, 360 exact small stocks/17301 full map checks, 174522 actual strict template cells/938842 exact typed pair residues/20 direct map checks, 385133 actual disjoint repeated-stock windows and 1052 pairwise disjoint true center windows at δ=1."
+}
