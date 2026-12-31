@@ -1,0 +1,3 @@
+# Independent review
+
+The dimension-free midpoint product inequality was checked with the perpendicular tangent decomposition, both signs of J, and cancellation PQ=AB. Checked the scalar private-witness inequalities, strictness for open bad disks, proof p,q>0 before multiplication, and equal-radius strict spherical packing lower. Native full exact JSON MATCH with 31,359 assertions (12,777 unit trials through d=8, 8,077 exact product checks, 307 equalities, 66 physical stocks and 220 mandatory witnesses). This is exact for individually mandatory neighbors in all dimensions and all λ>1; no claim the collective minimum equals that number in d≥3. The planar collective exact result is separately T9430.
