@@ -1,0 +1,36 @@
+{
+  "scope": "Full C² positive-curvature oval physical palette n^(6/5) coefficient equal to continuous weak weighted local pressure transport, finite atoms and countable supremum; includes singular graph lifts and PSD cells; actual all-outsider.",
+  "files": {
+    "proof.md": {
+      "sha256": "0de10cd213cdc85dd00e5e430e7b8768ded7d8c8092921de1c51c59c28b5ad48",
+      "bytes": 42366
+    },
+    "proof_part2.md": {
+      "sha256": "8b1f9dc7ceb3722ad3e264ae0efbe50f34a24f6d4b15325c875c4c107cf23b91",
+      "bytes": 22216
+    },
+    "check.py": {
+      "sha256": "fe3f6779a862314f369569af007540a55fc7bd28c853ee7e5061e99fccf4879c",
+      "bytes": 6370
+    },
+    "result.txt": {
+      "sha256": "f9b11a3457ebfdffc26dbbfac3050c4a69036ca45b44074530e87a5145982f0a",
+      "bytes": 39
+    }
+  },
+  "proof_order": [
+    "proof.md",
+    "proof_part2.md"
+  ],
+  "concatenated_proof_sha256": "08ddbba7ed1c9c5883544cf5890a477ab171ae25715129e76199dd720cf3d960",
+  "replay": "python check.py",
+  "dependencies": [
+    "c4_continuous_weak_pressure_lower_final",
+    "c4_conic_atom_leading_decomposition_final",
+    "c4_projective_pencil_transversality_final",
+    "c4_weak_strict_contact_local_pressure_final",
+    "c4_contact_threshold_absolute_continuity_final",
+    "c4_correlated_two_block_transport_final",
+    "c4_stochastic_nonlinear_submersion_transport_final"
+  ]
+}

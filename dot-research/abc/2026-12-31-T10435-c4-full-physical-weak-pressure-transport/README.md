@@ -1,0 +1,3 @@
+# Full physical leading coefficient
+
+Complete variational closure for the fixed C² strictly positively curved oval and sampling law comparable to arclength, including arbitrary countable positive-mass conic atoms, singular weak shape supply and true full-stock outsider exclusions. Read proof.md followed by proof_part2.md. The matching lower is T10365. This result is an exact variational characterization of the n^(6/5) leading coefficient, not an elementary or efficient numerical formula. Root independently audited all ten sections and the earlier physical conic decomposition, and replayed check.py, matching all seven reported counts. No claim is made for non-C² or nonpositive-curvature ovals.
