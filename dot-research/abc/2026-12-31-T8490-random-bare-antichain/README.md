@@ -1,0 +1,3 @@
+# T8490 — fixed-measure random bare antichain counterexample
+
+Single fixed absolutely continuous nonatomic circle law, along subsequence n_j, actual physical ellipse palette >=n_j^(5/4−o(1)) with high probability and in mean, while n_j+max disjoint bare shifted all-scale 3-bin sum windows <=n_j^(6/5+o(1)) with high probability. Stage/matched singleton geometry and old/future occupancy controls. Distinct from deterministic comb T8480 and lone-sup T8450. No decorated-window equality claimed. Root native exact replay and manifest SHA256 matched.

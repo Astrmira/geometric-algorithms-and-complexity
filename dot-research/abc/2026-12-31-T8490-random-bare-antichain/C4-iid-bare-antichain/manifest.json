@@ -1,0 +1,23 @@
+{
+  "title": "Fixed absolutely continuous iid counterexample to bare all-scale antichain",
+  "scope": "Single fixed nonatomic law, n_j sequence. True E>=n_j^(5/4-o) whp/mean while n_j+bare all-scale shifted-window antichain <=n_j^(6/5+o) whp. Separate from deterministic comb and single-scale sup counterexamples. Does not address decorated invariants.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 14968,
+      "sha256": "c1aefe870b2e73ebc78c1aff272b3831d87ac00c81c179e3ef9f43755b7e3dc4"
+    },
+    {
+      "file": "check-random-comb.py",
+      "bytes": 2855,
+      "sha256": "0eda31054ac4fde27e9e900d90f264d6300c7107723b71684a19a60a9d3f7b29"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 354,
+      "sha256": "f1fe9a3bf04633fbbf5d82d8a4f6de8c7b37e091a059aade04f395551420adba"
+    }
+  ],
+  "replay": "python3 -B check-random-comb.py",
+  "dependencies": "Exact circular pair criterion; old bounded-density circle pair upper; deterministic comb geometry."
+}
