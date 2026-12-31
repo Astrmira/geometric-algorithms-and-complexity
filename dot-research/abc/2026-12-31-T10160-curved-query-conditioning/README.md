@@ -1,0 +1,3 @@
+# Curved query support and approximate projective Lorentz conditioning
+
+A1: true external ANN local degree over a supplied curved query direction support with bounded occupied radius-ring count, via exact convex envelope and derivative quantile bisection; BV tangent extension included. No measured graph speed or recall. C2: for a fixed calibration bank and explicit common inverse projective normalization error ≤ε, actual R3 paraboloid pullback must approach the nonnegative axis-ellipse pencil and condition number is at least Ω(ε^-1/2), with sharp normal forms including endpoint rays. This is not a theorem about arbitrary finite trace realizations or a general bit lower bound. Both proofs independently audited with native controls matched.
