@@ -242,7 +242,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "block_design_pruning_and_projective_rescalings",
          "two_splices_and_the_cost_of_a_shared_marker",
          "opposite_chain_orders_and_single_tail_cost",
-         "private_balance_tables_and_additive_energy_of_ratios")
+         "private_balance_tables_and_additive_energy_of_ratios",
+         "specified_states_closed_sums_and_denominators")
 
 
 def main():
