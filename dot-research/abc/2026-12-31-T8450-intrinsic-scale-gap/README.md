@@ -1,0 +1,5 @@
+# T8450 — intrinsic precision theorem and failure of single-scale occupancy
+
+A1: resolves the first intrinsic tangent-coordinate ellipsoid conjecture from T8440 in its stated resolved-margin regime delta>=M_R. Lévy spherical isoperimetric collar bounds total thick interface area by the real multiway margin mass, so nonlinear tilt error is absorbed. Ball's known L1 volume-ratio bound then gives uniformly safe original-coordinate ellipsoid and B_opt(delta)+O(n(d−1)) bits (at absolute constant-factor error). Below-M_R atlas and near-unit constant remain open. Root native exact replay MATCH.
+
+C4: one fixed absolutely continuous law violates every positive Frostman bound and separates the isolated maximum occupancy spectrum S<=n^(4/3+o(1)) from true palette E>=n^(5/3−o(1)) along a subsequence. Distinct stage/group scales, genuine microinterval triple witnesses and old/current/future cross controls. No contradiction to the Frostman theorem in T8425; no replacement multiscale equality claimed. Original hashes and native exact replay MATCH.

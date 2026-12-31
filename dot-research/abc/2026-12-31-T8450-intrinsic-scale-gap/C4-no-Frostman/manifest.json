@@ -1,0 +1,23 @@
+{
+  "title": "One fixed absolutely continuous non-Frostman law: multiscale occupancy-sup counterexample",
+  "scope": "Fixed measure stages n_j; S(n_j)<=n_j^(4/3+o(1)), E(P_nj)>=n_j^(5/3-o(1)) whp/mean. Refutes extending Frostman single-scale supremum theorem without a positive mass-decay assumption. Does not claim replacement antichain theorem.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 11608,
+      "sha256": "6a1fe3ea50ddb5c292706142ae8af692dd079c283706c83024ad55e627e98e2c"
+    },
+    {
+      "file": "check-scales.py",
+      "bytes": 2746,
+      "sha256": "121c8d94a6171bdb24bf38ddc36c1380f917ec175db033a2f7a53662f4bc5dcf"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 217,
+      "sha256": "ba8bbd3aa50a2c0c6ebcc903e713f2b2b07dd924569c73705ac57dd7e6452dfa"
+    }
+  ],
+  "replay": "python3 -B check-scales.py",
+  "dependencies": "Definition of saturated geometric spectrum; exact circular pair criterion; proof otherwise standalone."
+}
