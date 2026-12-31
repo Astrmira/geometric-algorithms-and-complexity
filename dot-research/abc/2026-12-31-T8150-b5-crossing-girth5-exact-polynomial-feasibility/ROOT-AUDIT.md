@@ -1,0 +1,3 @@
+# Full root replay
+
+2026-12-31: proof read incl forced boundary order, local closure certificate completeness for repeated old endpoints, isolated K5 pentagram and arbitrary path shortening. All five independent modes `cert`, `census6`, `census7`, `forest6`, `forest7` finished exit 0 and exact JSON equality to the full agent native summaries/certificates, including all explicit local witnesses. Complete girth≥5 labelled n6/n7 controls 6351/79928 positives, all erroneous initial girth5 assignments repaired solely in isolated K5. Applies crossing graph girth, not old H girth; girth≥6 all local assignments exact, girth5 feasibility algorithm with repair, semantic sign relation itself not bijunctive. No girth4 or arbitrary-H theorem.
