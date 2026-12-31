@@ -1,0 +1,3 @@
+# C2 bounded point-pair-codegree common-projection height entropy
+
+This removes dependence on actual height spread and input bit length for note 102's common-projection entropy mechanism, with stronger relative common-projection precision. It does not resolve 103's full geometric grouping/localization or C2 as a whole. Root read the relative split and privacy arguments and independently executed the exact native Node checker; parsed JSON MATCH. Physical bank cutoff differs from conservative theorem cutoff as explained in proof; abstract incidence-control tests are not physical sphere instances.

@@ -1,0 +1,52 @@
+{
+  "physicalBanks": 2,
+  "rows": 122,
+  "actualLabels": 999477,
+  "ringCenters": 8192,
+  "ringNormChecks": 8192,
+  "lineDispersionDeterminantCertificates": 1,
+  "actualCentralSigns": 122,
+  "factorizedActualRingSigns": 62291968,
+  "individuallyEvaluatedRingSigns": 38020,
+  "actualMidpointSigns": 2652,
+  "overlapComparisons": 7482,
+  "pairCodegreeBounds": 2,
+  "exactHeightOrderChecks": 356,
+  "nonparallelSeparators": 244,
+  "tripleGradientChecks": 118,
+  "regularNodes": 7,
+  "combNodes": 10,
+  "terminalLeaves": 20,
+  "privateColorChecks": 81920,
+  "zeroCombDisagreementChecks": 10,
+  "relativeDisagreementChecks": 6,
+  "repeatClassifications": 2367,
+  "physicalResidualPairRepeats": 0,
+  "abstractCodegreeChecks": 729,
+  "candidateCutsExamined": 7,
+  "badCutMultiplicativeChecks": 9,
+  "fullParameterCutChecks": 1,
+  "largestHeightDenominatorBits": 36544,
+  "banks": [
+    {
+      "name": "mixed regular branches and 10 extreme-scale peels",
+      "m": 70,
+      "K": 8193,
+      "lambda": 1,
+      "physical": true,
+      "terminalCutoffControlOnly": 6,
+      "prunedRows": 10,
+      "denominatorBits": 36544
+    },
+    {
+      "name": "actual adjacent midpoint shares, point-pair codegree two",
+      "m": 52,
+      "K": 8193,
+      "lambda": 2,
+      "physical": true,
+      "terminalCutoffControlOnly": 6,
+      "prunedRows": 0,
+      "denominatorBits": 9
+    }
+  ]
+}
