@@ -1,0 +1,2 @@
+# Root independent audit
+Verified actual open-circle arc cover-packing gap at most one with strict endpoint treatment, common-refinement direction capacity, monotonicity and local deletion affecting only endpoints/neighbors, sum Δ≤6ν and Δ≤3n, deletion Efron–Stein, all-moment induction and log lower-tail dichotomy. Native checker MATCH 118 actual stocks, 867 exact deletions, 8646 unchanged arcs, 4058 direction capacity and cover trials, 475 packed arcs. Scope any nonatomic circular law, not arbitrary noncircle shape repertoires or existence of limiting exponent.
