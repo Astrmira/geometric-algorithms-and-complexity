@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 321 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 351 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -364,7 +364,7 @@
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
 
-## 第 316 至 321 组
+## 第 316 至 350 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -374,3 +374,38 @@
 | 319 | [whole_leaf_batches_runs_of_full_children_and_small_exponents.py](whole_leaf_batches_runs_of_full_children_and_small_exponents.py) | 2271–2275　叶批抽样、两类掩码、五分之二的等号递推与小指数余量 | [记录](全量复算.txt#L1942-L1946) |
 | 320 | [paired_transitions_repeated_flags_and_path_masks.py](paired_transitions_repeated_flags_and_path_masks.py) | 2276–2281　两步及五步联合转移、十步路径、按树高付费和漏一片叶时的余量 | [记录](全量复算.txt#L1948-L1951) |
 | 321 | [packed_inputs_rational_heights_and_torus_returns.py](packed_inputs_rational_heights_and_torus_returns.py) | 2282–2288　不等长批的合并、最大行列式坐标内的子集和与有理直线的精确回返时间窗 | [记录](全量复算.txt#L1953-L1956) |
+| 322 | [one_row_constraint_two_paths_and_two_symbols.py](one_row_constraint_two_paths_and_two_symbols.py) | 2289–2294　双锚点的单一例外、双向路径逐位置约束、两符号逐点对解码 | [记录](全量复算.txt#L1958-L1962) |
+| 323 | [wide_digit_bins_alternating_masks_and_power_precision_rank.py](wide_digit_bins_alternating_masks_and_power_precision_rank.py) | 2295–2299　宽档数字串、交替树逐叶掩码、幂次位精度的整数秩核对 | [记录](全量复算.txt#L1964-L1968) |
+| 324 | [short_relations_nearby_columns_and_determinant_orders.py](short_relations_nearby_columns_and_determinant_orders.py) | 2300–2306　关系格体积、圆核逐频比较、短列补维及限制后子式消失阶数 | [记录](全量复算.txt#L1970-L1975) |
+| 325 | [triangular_translations_first_order_rank_and_sampled_loss.py](triangular_translations_first_order_rank_and_sampled_loss.py) | 2307–2310　三角平移消元、导数块增秩、坏方向抽样损失的精确积分 | [记录](全量复算.txt#L1977-L1979) |
+| 326 | [quadratic_stationarity_parametric_vertices_and_flag_predictions.py](quadratic_stationarity_parametric_vertices_and_flag_predictions.py) | 2311–2318　双齐次消元矩阵的满秩与退化、参数多面体的两种消元、逐旗双向代换 | [记录](全量复算.txt#L1981-L1984) |
+| 327 | [activation_colors_late_exponents_and_directional_derivatives.py](activation_colors_late_exponents_and_directional_derivatives.py) | 2319–2323　重色与异点配对计数、插值种子费用、退化偏导在逐线微扰后的读取 | [记录](全量复算.txt#L1986-L1989) |
+| 328 | [contact_selectors_masks_and_homogeneous_recovery.py](contact_selectors_masks_and_homogeneous_recovery.py) | 2324–2331　高阶接触、选择多项式求值秩、全部叶位指定递推、齐次插值和线性修正 | [记录](全量复算.txt#L1991-L1995) |
+| 329 | [number_field_ratios_partial_covers_and_rowwise_moments.py](number_field_ratios_partial_covers_and_rowwise_moments.py) | 2332–2337　二次数域换基、共线记录与有序三元组计数、子集覆盖和逐行命中数矩 | [记录](全量复算.txt#L1997-L2001) |
+| 330 | [contact_elimination_limiting_bases_and_tuple_profiles.py](contact_elimination_limiting_bases_and_tuple_profiles.py) | 2338–2344　接触矩阵的最高项配对、连续乘方、极限选基、参数命中指数和分离折线 | [记录](全量复算.txt#L2003-L2008) |
+| 331 | [two_sided_rank_contact_and_flag_derivations.py](two_sided_rank_contact_and_flag_derivations.py) | 2345–2351　两端的秩、截断接触、交替方向导数和加权次数核 | [记录](全量复算.txt#L2010-L2015) |
+| 332 | [projected_roots_exterior_products_and_weighted_peeling.py](projected_roots_exterior_products_and_weighted_peeling.py) | 2352–2358　投影近重根、有限组梯度与外积、两端分别计费的剥离 | [记录](全量复算.txt#L2017-L2020) |
+| 333 | [critical_rectangles_weights_and_vertical_prefixes.py](critical_rectangles_weights_and_vertical_prefixes.py) | 2359–2367　矩形临界幂、配权换行、前缀体积与种子压缩后的竖直核 | [记录](全量复算.txt#L2022-L2023) |
+| 334 | [growing_degree_partition_roots_and_triangular_dimensions.py](growing_degree_partition_roots_and_triangular_dimensions.py) | 2368–2374　加权次数、双中心齐次恢复、极近代数根的相对误差与逐行核维数 | [记录](全量复算.txt#L2025-L2026) |
+| 335 | [three_column_cancellation_and_late_polynomial_pivots.py](three_column_cancellation_and_late_polynomial_pivots.py) | 2375–2380　三列相消、行残差乘法、逐次选行和体积增长 | [记录](全量复算.txt#L2028-L2029) |
+| 336 | [dual_differences_homogeneous_slopes_and_common_roots.py](dual_differences_homogeneous_slopes_and_common_roots.py) | 2381–2385　对偶差分体积、齐次参数代入、分离输入与公共根处的命中数 | [记录](全量复算.txt#L2031-L2032) |
+| 337 | [directional_jets_curve_recovery_and_plane_models.py](directional_jets_curve_recovery_and_plane_models.py) | 2386–2392　核对真核计数、加权切向系数、简单根恢复与平面逆式 | [记录](全量复算.txt#L2034-L2035) |
+| 338 | [six_readings_and_the_ninth_translation_moment.py](six_readings_and_the_ninth_translation_moment.py) | 2393–2396　核对平移秩界、熵增长、九次混合矩和计数反例 | [记录](全量复算.txt#L2037-L2041) |
+| 339 | [simultaneous_line_models_and_a_robust_spectral_floor.py](simultaneous_line_models_and_a_robust_spectral_floor.py) | 2397–2402　核对共同乘法表、循环限制的等号、极点坐标与有理读数的仿射归一 | [记录](全量复算.txt#L2043-L2045) |
+| 340 | [height_quantiles_and_affine_widths_of_algebraic_roots.py](height_quantiles_and_affine_widths_of_algebraic_roots.py) | 2403–2408　核对时序切开、极点差商、重根分量、尺度与独立选根后的带宽 | [记录](全量复算.txt#L2047-L2049) |
+| 341 | [sparse_power_envelopes_and_tensor_elimination_on_three_roots.py](sparse_power_envelopes_and_tensor_elimination_on_three_roots.py) | 2409–2411　核对凹链内点弦高、稀疏指数的主项区间和三根消去中的重根与仿射加项 | [记录](全量复算.txt#L2051-L2053) |
+| 342 | [branching_trees_adaptive_seeds_and_polynomial_carries.py](branching_trees_adaptive_seeds_and_polynomial_carries.py) | 2412–2415　核对不同分叉树的叶位、两步阈值、首次使用的边及有理插值中的低次进位 | [记录](全量复算.txt#L2055-L2056) |
+| 343 | [two_thresholds_contact_jets_and_implicit_derivatives.py](two_thresholds_contact_jets_and_implicit_derivatives.py) | 2416–2423　核对双侧递归费用、重复编号、有限展开共同核、额外读数项数及近根隐式导数 | [记录](全量复算.txt#L2058-L2059) |
+| 344 | [moving_minors_implicit_flows_and_three_step_boxes.py](moving_minors_implicit_flows_and_three_step_boxes.py) | 2424–2430　移动子式、隐式导数、外推和三步路径分格 | [记录](全量复算.txt#L2061-L2062) |
+| 345 | [random_exposure_multiple_exits_and_uniform_word_layers.py](random_exposure_multiple_exits_and_uniform_word_layers.py) | 2431–2438　先读少量位置，计数多值词的越界名单并核对多层费用 | [记录](全量复算.txt#L2064-L2065) |
+| 346 | [section_spectra_and_balanced_prefix_cost.py](section_spectra_and_balanced_prefix_cost.py) | 2439–2443　核对模四截面、字符相关、平均平移二次矩与近等长三列的费用 | [记录](全量复算.txt#L2067-L2068) |
+| 347 | [long_flag_tubes_tangent_recovery_and_truncated_jets.py](long_flag_tubes_tangent_recovery_and_truncated_jets.py) | 2444–2451　核对两管换元、隐式根递推、连续符号段与截断矩阵 | [记录](全量复算.txt#L2070-L2071) |
+| 348 | [weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py](weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py) | 2452–2462　移动展开点与纵向缩放、逐级分量费用、方格真核及附加行的限制秩 | [记录](全量复算.txt#L2073-L2074) |
+| 349 | [rotating_abscissae_minor_continuation_and_row_reversion.py](rotating_abscissae_minor_continuation_and_row_reversion.py) | 2463–2470　锚点子式的拼接、转动行列式、弧线上形式求逆的前几阶与弯曲方格的核维数 | [记录](全量复算.txt#L2076-L2077) |
+| 350 | [seven_motions_of_quadratic_incidence_drawings.py](seven_motions_of_quadratic_incidence_drawings.py) | 2471–2479　六个一阶限制、两个二阶余项、有理求交和两张方格上七维运动的检验 | [记录](全量复算.txt#L2079-L2080) |
+
+## 第 351 至 351 组
+
+| 顺序 | 复算脚本 | 核对范围 | 输出 |
+|---|---|---|---|
+| 351 | [brackets_partitions_and_merging_of_flag_potentials.py](brackets_partitions_and_merging_of_flag_potentials.py) | 2480–2486　点行两侧的交换子秩、方格闭路矩阵及合并前后的指数核算 | [记录](全量复算.txt#L2082-L2083) |
