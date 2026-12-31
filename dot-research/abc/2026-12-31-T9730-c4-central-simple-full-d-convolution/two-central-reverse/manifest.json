@@ -1,0 +1,27 @@
+{
+  "scope": "Exact full-dimensional global singular reverse Young and central palette threshold for two conjugation-invariant profiles on compact connected simple Lie groups, using classical invariant wrapping and proved global center localization",
+  "files": {
+    "proof.md": {
+      "sha256": "749eac07cff9e663b742b3cfa582b9e0fd89482ce240bf68e77ce7cfa0a7f22f",
+      "bytes": 9630
+    },
+    "check_wrap.py": {
+      "sha256": "a12636b1f52acd48c5389184719ba92e6f03121aaf13c555df452c96ef828efd",
+      "bytes": 1944
+    },
+    "replay.txt": {
+      "sha256": "0aeb496325b91867573048634c376f206636a635333797fc513bc292ffada88b",
+      "bytes": 156
+    }
+  },
+  "replay": "python3 check_wrap.py",
+  "dependencies": [
+    "central_simple_singular_young_entropy_final/proof.md"
+  ],
+  "primary": [
+    "Dooley–Wildberger DOI:10.1007/BF01768664 Thm2",
+    "https://maths.anu.edu.au/files/CMAproc39-dooley.pdf eq1.2",
+    "https://arxiv.org/pdf/1005.4746 Thm2"
+  ],
+  "controls": "36 independent SU2 spherical-angle vs Euclidean radial numerical normalization checks, relative error .000225, 600 exact finite-center convolution associativities."
+}

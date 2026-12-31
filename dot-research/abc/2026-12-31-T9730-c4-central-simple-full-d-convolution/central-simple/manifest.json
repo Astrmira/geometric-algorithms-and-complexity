@@ -1,0 +1,28 @@
+{
+  "scope": "Sharp global full ambient dimension singular Young and Shannon EPI for one conjugation-invariant input on compact connected simple Lie groups; full-d nonsharp reverse lower; center localization at bounded entropy/reverse gain",
+  "files": {
+    "proof.md": {
+      "sha256": "a790a72562f3e3a3da975611972b73ec6fb188c3abdf21f27046e6903484d7ba",
+      "bytes": 18945
+    },
+    "check_roots.py": {
+      "sha256": "9dcdc545a7df4a7bd26c613d13e0e701184fa954e0f388fef6d1233656153c63",
+      "bytes": 3570
+    },
+    "replay.txt": {
+      "sha256": "89de90a6235ec099df81e180a1491dcf368ef50a0f54c663a19e02ee5cad19e0",
+      "bytes": 187
+    }
+  },
+  "replay": "python3 check_roots.py",
+  "dependencies": [
+    "nonabelian_one_sided_tube_young_final/proof.md",
+    "nonabelian_uniform_tube_entropy_and_reverse_lower_final/proof.md",
+    "global_rankone_single_singular_input_addendum/proof.md"
+  ],
+  "primary": [
+    "Hare, Studia Math. 129(1998), DOI:10.4064/sm-129-1-1-18",
+    "Hare–Wilson–Yee, J. Austral. Math. Soc. 69(2000), DOI:10.1017/S1446788700001841"
+  ],
+  "controls": "32 root systems, 1870 roots, 969 Dynkin paths/2945 prefix checks, 30648 proper phase subsystems/173817 missing-direction checks, 32 exact Fourier exponents, 25200 exact SU2 character inequalities."
+}
