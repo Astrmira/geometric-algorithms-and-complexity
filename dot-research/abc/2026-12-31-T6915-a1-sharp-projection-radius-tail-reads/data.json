@@ -1,0 +1,258 @@
+{
+  "stats": {
+    "asserts": 89158,
+    "boxes": 350,
+    "capChecks": 350,
+    "actualDirectionChecks": 2894,
+    "subsetBanks": 350,
+    "subsets": 16377,
+    "tailBounds": 2894,
+    "midtight": 1663,
+    "topDerivedTight": 17,
+    "scoreBanks": 160,
+    "scoreRows": 3029,
+    "scoreIntervalChecks": 2534,
+    "reads": 1036,
+    "mandatoryOutputReads": 334,
+    "loserReads": 702,
+    "nearMarginLoserBudget": 1491,
+    "availableLosers": 2549,
+    "singletonScores": 1048,
+    "exhaustedNoRead": 41,
+    "pythagoreanCases": 10
+  },
+  "pyth": [
+    {
+      "t": 4,
+      "boxRadius2": [
+        "31",
+        "256"
+      ],
+      "midpointRadius2": [
+        "1",
+        "512"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "t": 8,
+      "boxRadius2": [
+        "511",
+        "65536"
+      ],
+      "midpointRadius2": [
+        "1",
+        "131072"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "t": 12,
+      "boxRadius2": [
+        "8191",
+        "16777216"
+      ],
+      "midpointRadius2": [
+        "1",
+        "33554432"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "t": 16,
+      "boxRadius2": [
+        "131071",
+        "4294967296"
+      ],
+      "midpointRadius2": [
+        "1",
+        "8589934592"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "t": 20,
+      "boxRadius2": [
+        "2097151",
+        "1099511627776"
+      ],
+      "midpointRadius2": [
+        "1",
+        "2199023255552"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "t": 24,
+      "boxRadius2": [
+        "33554431",
+        "281474976710656"
+      ],
+      "midpointRadius2": [
+        "1",
+        "562949953421312"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "t": 28,
+      "boxRadius2": [
+        "536870911",
+        "72057594037927936"
+      ],
+      "midpointRadius2": [
+        "1",
+        "144115188075855872"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "t": 32,
+      "boxRadius2": [
+        "8589934591",
+        "18446744073709551616"
+      ],
+      "midpointRadius2": [
+        "1",
+        "36893488147419103232"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "t": 36,
+      "boxRadius2": [
+        "137438953471",
+        "4722366482869645213696"
+      ],
+      "midpointRadius2": [
+        "1",
+        "9444732965739290427392"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "t": 40,
+      "boxRadius2": [
+        "2199023255551",
+        "1208925819614629174706176"
+      ],
+      "midpointRadius2": [
+        "1",
+        "2417851639229258349412352"
+      ],
+      "tail": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "replayRows": [
+    {
+      "i": 0,
+      "n": 8,
+      "k": 1,
+      "m": 1,
+      "D": 5,
+      "reads": 0,
+      "losers": 0,
+      "budget": 7
+    },
+    {
+      "i": 20,
+      "n": 28,
+      "k": 1,
+      "m": 5,
+      "D": 9,
+      "reads": 0,
+      "losers": 0,
+      "budget": 1
+    },
+    {
+      "i": 40,
+      "n": 25,
+      "k": 1,
+      "m": 1,
+      "D": 5,
+      "reads": 0,
+      "losers": 0,
+      "budget": 11
+    },
+    {
+      "i": 60,
+      "n": 22,
+      "k": 1,
+      "m": 5,
+      "D": 9,
+      "reads": 1,
+      "losers": 0,
+      "budget": 0
+    },
+    {
+      "i": 80,
+      "n": 19,
+      "k": 1,
+      "m": 1,
+      "D": 5,
+      "reads": 0,
+      "losers": 0,
+      "budget": 4
+    },
+    {
+      "i": 100,
+      "n": 16,
+      "k": 1,
+      "m": 5,
+      "D": 9,
+      "reads": 1,
+      "losers": 0,
+      "budget": 0
+    },
+    {
+      "i": 120,
+      "n": 13,
+      "k": 1,
+      "m": 1,
+      "D": 5,
+      "reads": 0,
+      "losers": 0,
+      "budget": 6
+    },
+    {
+      "i": 140,
+      "n": 10,
+      "k": 1,
+      "m": 5,
+      "D": 9,
+      "reads": 1,
+      "losers": 0,
+      "budget": 0
+    }
+  ]
+}
