@@ -1,0 +1,24 @@
+{
+  "title": "C4 sharp logarithmic random planar interior pair palette",
+  "scope": "Theta(n^(4/3) (log n)^(1/3)) both expectation and fixed-constant high probability for bounded compactly supported planar density locally bounded below on a disk; arbitrary adaptive SPD shapes; pair selection only.",
+  "files": [
+    {
+      "file": "sharp-proof.md",
+      "bytes": 19139,
+      "sha256": "4e09e6000bef2f40e28006f9af084a25e20e4a08f90339cb7a3e557a1f2bdd7c"
+    },
+    {
+      "file": "check-area.py",
+      "bytes": 3355,
+      "sha256": "37bf76103d9f43465f0ccc9e868288745d81d4667deff6a5c2719a1c3a2b4d29"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 250,
+      "sha256": "d14a82b12762070def29bc139a8aecc2634d826af9cecb97446b4f08442694b7"
+    }
+  ],
+  "replay": "python3 -B check-area.py",
+  "dependencies": "None outside this manifest; sharp-proof.md references its superseded preliminary proof.md only as attribution, and proves the sharper statement from scratch.",
+  "control": "Exact rational guard signs and overlap exponent arithmetic; control is not a simulation of asymptotic iid constants."
+}
