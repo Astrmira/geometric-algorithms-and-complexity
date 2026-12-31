@@ -1,0 +1,68 @@
+{
+  "scope": "Clique noncap triangle in affine-GP convex 4D lift with no signed deletion repair; exact partner lower 3m-10 and equality, physical sharp controls. Not free H(16,3).",
+  "files": [
+    "proof.md",
+    "cert.json",
+    "verify.py"
+  ],
+  "cases": [
+    {
+      "m": 5,
+      "kind": "P4",
+      "partners": 5,
+      "physical_n": 8
+    },
+    {
+      "m": 6,
+      "kind": "P4",
+      "partners": 8,
+      "physical_n": 9
+    },
+    {
+      "m": 6,
+      "kind": "C4",
+      "partners": 8,
+      "physical_n": 9
+    },
+    {
+      "m": 7,
+      "kind": "P4",
+      "partners": 11,
+      "physical_n": 10
+    },
+    {
+      "m": 8,
+      "kind": "P4",
+      "partners": 14,
+      "physical_n": 11
+    },
+    {
+      "m": 9,
+      "kind": "P4",
+      "partners": 17,
+      "physical_n": 12
+    },
+    {
+      "m": 13,
+      "kind": "P4",
+      "partners": 29,
+      "physical_n": 16
+    },
+    {
+      "m": 17,
+      "kind": "P4",
+      "partners": 41,
+      "physical_n": 20
+    }
+  ],
+  "counts": {
+    "GP4": 8022,
+    "GP5": 21686,
+    "projection_pair_checks": 339,
+    "radon_checks": 1191,
+    "parity_checks": 3361,
+    "actual_pair_balls": 24
+  },
+  "command": "python3 verify.py",
+  "expected": "SHARP 13 P4 29 degree 3 GP 1820 4368 attempts 1"
+}
