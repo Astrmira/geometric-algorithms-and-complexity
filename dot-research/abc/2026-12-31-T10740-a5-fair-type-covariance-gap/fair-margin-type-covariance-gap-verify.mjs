@@ -1,0 +1,13 @@
+let assertions=0;function ok(x){assertions++;if(!x)throw Error('assert '+assertions)}
+const U=[[11,0,0,9,0],[0,11,0,0,9],[0,0,12,4,4]],V=[[11,9,0,0,0],[0,0,12,0,8],[0,2,0,13,5]],W=[[11,0,9,0,0],[0,11,0,9,0],[0,0,3,4,13]],I=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>i===j?20:0)),ws=[649n,234n,791n],typ=[0,0,1,2,2],n=[2,1,2];let B=Array.from({length:3},()=>Array(3).fill(0n));
+function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a||1n}
+function q(a,b=1n){a=BigInt(a);b=BigInt(b);if(b<0n){a=-a;b=-b;}let g=gcd(a,b);return[a/g,b/g]}
+const plus=(x,y)=>q(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),minus=(x,y)=>plus(x,[-y[0],y[1]]),times=(x,y)=>q(x[0]*y[0],x[1]*y[1]),div=(x,y)=>q(x[0]*y[1],x[1]*y[0]),fmt=x=>x[0]+"/"+x[1],same=(x,y)=>x[0]===y[0]&&x[1]===y[1];
+let m=[q(31,20),q(32,20),q(33,20)],e0=q(16073,12400),eu=q(162,125);
+for(let k=0;k<3;k++){let tab=I.concat([U,V,W][k]);ok(tab.every(r=>r.reduce((s,x)=>s+x,0)===20));for(let i=0;i<5;i++)ok(tab.reduce((s,r)=>s+r[i],0)===[31,31,32,33,33][i]);for(let rr of tab){let A=[0,0,0];rr.forEach((x,i)=>A[typ[i]]+=x);for(let i=0;i<3;i++)for(let j=0;j<3;j++)B[i][j]+=ws[k]*BigInt(A[i]*A[j]);}}
+let Br=B.map(r=>r.map(x=>q(x,1674n*400n))),Bi=B.map((r,i)=>r.map((_,j)=>plus(times(q(n[i]*n[j],8),times(m[i],m[j])),times(e0,q((i===j?5*n[i]:0)-n[i]*n[j],5))))),D=Bi.map((r,i)=>r.map((v,j)=>minus(v,Br[i][j]))),Exp=[[q(11791,124000),q(-5741,372000),q(-926,11625)],[q(-5741,372000),q(3767,62000),q(-16861,372000)],[q(-926,11625),q(-16861,372000),q(46493,372000)]];
+for(let i=0;i<3;i++){ok(D[i].reduce(plus,q(0))[0]===0n);ok(D[i][i][0]>0n);for(let j=0;j<3;j++){ok(same(D[i][j],Exp[i][j]));if(i!==j)ok(D[i][j][0]<0n);}}
+let C=Br.map((r,i)=>r.map((x,j)=>minus(x,times(q(n[i]*n[j],8),times(m[i],m[j])))));for(let i=0;i<3;i++)ok(C[i].reduce(plus,q(0))[0]===0n); // positive rank2 directly via leading principal minors
+ok(C[0][0][0]>0n);ok(minus(times(C[0][0],C[1][1]),times(C[0][1],C[1][0]))[0]>0n);
+ok(same(minus(e0,eu),q(13,62000)));let C0=div(q(8,5),e0),CU=div(q(8,5),eu),cost=minus(CU,q(1,10000)),theta=q(99999,100000);ok(same(C0,q(19840,16073)));ok(minus(CU,cost)[0]>0n);ok(minus(times(cost,times(theta,theta)),C0)[0]>0n);
+console.log(JSON.stringify({assertions,B:Br.map(r=>r.map(fmt)),D:D.map(r=>r.map(fmt)),center:C.map(r=>r.map(fmt)),e0:fmt(e0),uniform:fmt(eu),candidateCost:fmt(cost),uniformCost:fmt(CU),potentialLimit:fmt(C0),theta:fmt(theta)}));
