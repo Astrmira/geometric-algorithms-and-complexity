@@ -1,0 +1,3 @@
+# C6: bottom-up fixed-child template all-facet independence obstruction
+
+Fixed child shapes and ordinary stereo charts in affine general position; parent scale chosen sufficiently small after children frozen. Mixed repeated-macro facets are hit by actual planar child hull edges, pure facets transfer by projective map, four distinct macro facets at most one per old oriented facet. Graph cover gives α≥N/(6H+2B+1) and weak χ≤6H+B²+1. Actual full facet inventory restricted to this architecture, not arbitrary hierarchical/top-down or unrestricted inscribed polytopes. Root native Python JSONL matched 117,215 determinant checks and 526 actual facets, all root cover controls.
