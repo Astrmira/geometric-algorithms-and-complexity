@@ -1,0 +1,2 @@
+# Root audit
+Checked supporting-edge section aff(S), exact page ray fibers and quotient chamber directions, degree-five bipyramid local Radon 3+3 versus 2+4, and all occupancy possibilities in the prime no-safe-five three-page case. Root native replay reproduced 52106 exact quotient pair determinants, 7272 outsider chamber assignments, 86 actual degree-five tests (31 vs 55 Radon types), 2603 support checks, SHA c4d0ea31e8fefe724fb62949efdb629a1945c2dc7dba6ba63394c6cae757f2bf. At-most-two pages requires minimum degree six as in residual 81, not arbitrary free H16.
