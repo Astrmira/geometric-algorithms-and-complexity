@@ -1,0 +1,5 @@
+# T8470 — exact multiway query margins and rational fixed-clock certificates
+
+A1: for fixed full-dimensional simplicial unit stocks, actual top-r score-gap mass has exact leading r t^(r−1) sum of exposed simplex normal-face measures divided by transverse Gram volumes (2<=r<=d), also continuous query density and exact regular tetrahedron illustration. No uniform degeneration remainder or all-scale atlas proof. Root 1,316,065 exact physical assertion replay MATCH.
+
+C7: rational prescribed switch clock and strict no-interior-tie real feasibility imply rational/integer score bank via a common finite Bernstein LP elevation. Whole line/rays compactified exactly; independent actual strict integer clock/bank examples. Arbitrarily high per-polynomial elevation delay is not a general bank nonexistence certificate. Classical Bernstein positivity distinguished; no claim for isolated ties/free clock/global finite hierarchy. Root independent 602,877-coefficient replay MATCH; independently suggested in parallel research, then worker proof/replay frozen.
