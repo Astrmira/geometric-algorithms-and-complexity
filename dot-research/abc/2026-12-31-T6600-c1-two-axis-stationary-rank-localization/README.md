@@ -1,0 +1,3 @@
+# C1/C3: two-axis stationary-rank localization for fixed-format separable tests
+
+Arbitrary precision/ties, bounded semialgebraic format D including parameter dimension, degrees/description complexity and cut counts; not arbitrary pairs of monotone functions. O((R/α)(1+log B+loglog(R/α))) common strong net for queries with αk hits outside their own stationary gaps on either axis. For full-log expense and small B=R^δ, residual traces have >3k/4 simultaneous hits in both axis bad-gap unions, and c_D k true hits in one actual product cell. Actual ellipse and parabolic-cylinder balls, no nonseparable/free 3D claim. Root native BigInt JSON matched 65,664 true signs, pole/equality and 2,368 two-axis intersections. General cell residual remains open.
