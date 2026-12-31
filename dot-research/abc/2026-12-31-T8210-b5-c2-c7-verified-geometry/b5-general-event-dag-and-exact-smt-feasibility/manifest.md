@@ -1,0 +1,8 @@
+# B5 arbitrary H exact event-DAG geometry and polynomial-size SMT encoding
+
+Prefix `/agent_notes/geometry_campaign/abc-resume-20261229/b5-general-event-dag-and-exact-smt-feasibility-`. For ANY fixed lensless boundary matching and triangle chirality bits, exact arrangement iff event precedence DAG acyclic; constructive any-toposort adjacent-wire sweep; necessary all0 ref forward DAG via balanced YB preservation. General H exact polynomial-size rank/chirality/sign/reach guarded SMT, not polynomial-time satisfiability claim. Prior pseudochord normal form dependency. Native local15 matchings/16 layouts/23 extensions; all2…5 wire layout sets event-vs-flip exact; 296 actual n10 split-port rot; arbitrary n5/6 all old graphs exact543/6742 physical; explicit SMT model evaluator positives all assertions true, wrong signs/chiralities forbidden reach contradicted. `event-replay.js export/order/geometry/witness` generic graph JSON, physical matching/rotation and SMT-LIB. `local/layout/split/general5/general6/smt-controls` replay. Optional separate exploratory parity code: arbitrary fixed chirality fiber can disconnect, actual sign-parity fibers all6 + sampled7 connected; no general parity theorem. Hashes raw UTF8 only.
+
+- proof.md: 23141 bytes, SHA256 5aa18126af2e0b0d50ec59c50c8548fdaa0b8e8e2071319779e1620bfeafb071.
+- event-replay.js: 35987 bytes, SHA256 6dff919eed47cbe344ee3f8173d7557cb5d429f6450daec78b3c29399910f07e.
+- parity-exploration.js: 12090 bytes, SHA256 2a5dae11778efc588c00ba6e82787d9a7b8253f1e133f9c47c468449e798d624.
+- native-summary.json: 15902 bytes, SHA256 e1dc1ac447ebdbe84b3dfc50b5cc417fe3bea535fa229d91cfaefcc73b861561.
