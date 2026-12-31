@@ -1,0 +1,3 @@
+# T8530 — generic contact regularity via precolored forests
+
+Strict local switch multigraph sparsity implies at generic ordered clocks existence of one pure equality-contact bank with every difference degree d and squarefree roots, no unintended pair equality at any designated contact. Rank-preserving anchor specialization and Edmonds mixed forest contractions. For actual weak physical cone, full equality-kernel span iff completely regular physical bank; at such bank clock map submersion implies open realizable clock neighborhood. Pure equality regularity alone does not enforce winner signs or physical feasibility. Root independent exact control byte MATCH.
