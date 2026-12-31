@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 336 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 337 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -364,7 +364,7 @@
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
 
-## 第 316 至 336 组
+## 第 316 至 337 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -389,3 +389,4 @@
 | 334 | [growing_degree_partition_roots_and_triangular_dimensions.py](growing_degree_partition_roots_and_triangular_dimensions.py) | 2368–2374　加权次数、双中心齐次恢复、极近代数根的相对误差与逐行核维数 | [记录](全量复算.txt#L2025-L2026) |
 | 335 | [three_column_cancellation_and_late_polynomial_pivots.py](three_column_cancellation_and_late_polynomial_pivots.py) | 2375–2380　三列相消、行残差乘法、逐次选行和体积增长 | [记录](全量复算.txt#L2028-L2029) |
 | 336 | [dual_differences_homogeneous_slopes_and_common_roots.py](dual_differences_homogeneous_slopes_and_common_roots.py) | 2381–2385　对偶差分体积、齐次参数代入、分离输入与公共根处的命中数 | [记录](全量复算.txt#L2031-L2032) |
+| 337 | [directional_jets_curve_recovery_and_plane_models.py](directional_jets_curve_recovery_and_plane_models.py) | 2386–2392　核对真核计数、加权切向系数、简单根恢复与平面逆式 | [记录](全量复算.txt#L2034-L2035) |

@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	aa3ac283252604f448e9fac4ed8b675814607c8d3cf6310b7e2473ce8ec2b596	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	54e64bdbb0df3832df25204ff943f9079f92a7f4b50948fcf09a3d077fb28c3e	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1408,6 +1408,13 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	aa
 2383	笔记	notes/2383_all_nontrivial_dual_singular_values_rise_together.md	全部 d(d+1)/2 个方向同时经过近 m/d 个倍增位置	2379,2380,2381,2382,2374	-	7e02f8c42a12ed070c7e61e83688edef13587363534282af5844dd8ed5396961	-	-
 2384	笔记	notes/2384_freely_reassigned_late_complex_slopes_must_approach_common_roots.md	后段可以完全重选复斜率，只有把许多行挤向同一批根才能避开检验	2368,2369,2379,2381	-	6f0fb123a4369804852f2f0cf41635ae998de54134651b0c6e01691672aac6f4	-	-
 2385	笔记	notes/2385_a_cubic_per_degree_bound_for_individual_late_hits.md	后段只数成功的单面旗，参数不集中时总量至多是 d 乘三次幂	1818,2379,2384	-	9d10acb03d7f4e3558c4a18192bab16a016fb3b7e2292a803486d036f5e193e1	-	-
+2386	笔记	notes/2386_half_square_bound_for_exact_polynomial_kernels.md	逐行真核达到四分之一平方以上，就会逼出同横坐标的直线画法	2249,2374,2376,2366,2380,2387,2388,2389,2390,2391,2392	-	d1d86edfed9148ae4bc9b99c4cc21fac2a0835369edb8dd7fd03216b1f30970a	-	-
+2387	笔记	notes/2387_tangent_slopes_as_a_third_free_coordinate.md	用一根非平凡的真核列，把一阶切向变成第三个可检验的坐标	2368,2369,2386,2374	-	50c877084239e47ab3be21e1aed5ed084b4f57ea6c94dabb4a3e4416d9a987b5	-	-
+2388	笔记	notes/2388_recovering_lifted_columns_from_one_surface.md	一个三元方程加上系数方向的导数，足够读回所有提升坐标	2374,2387	-	3fea59e25c148630bcab9a23a71c21c73645df10305120b76bd52ff1f03d6d04	-	-
+2389	笔记	notes/2389_weighted_directional_jets_force_full_curve_equations.md	在一个切向上消去四分之一平方个系数，得到整条曲线的方程	2386,2388	-	67ed93391f68fc34d7563d2f0067c369d2fcd6514e1ef736cc157d7df4a18f0e	-	-
+2390	笔记	notes/2390_a_simple_root_recovers_a_covering_family.md	一次简单根和五个变量足够恢复一个至少二维的覆盖曲线族	2387,2389	-	3b56238d0801a18a2d70644118e4655f69327e7e4bfc5e6c9a3c02761c535e22	-	-
+2391	笔记	notes/2391_restricting_sections_on_the_moving_rational_curves.md	曲面上逐次限制截面，过大的维数只允许直线模型	1541,2389,2390,2388	-	0b38b20c7b6ab68010f21b4468889dd55309b32ae842df805a9c07ac0f35cf07	-	-
+2392	笔记	notes/2392_returning_the_plane_model_to_actual_flags.md	从复平面的直线族回到实际早旗，横坐标逐个不变	2249,2386,2391,2390,2388,2387	-	9ca12fe2523c54d36f370619aab705e7b3ca6d9a94955599165bfadf53045345	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1868,4 +1875,5 @@ critical_rectangles_weights_and_vertical_prefixes.py	复算	experiments/handbook
 growing_degree_partition_roots_and_triangular_dimensions.py	复算	experiments/handbook_20261223/growing_degree_partition_roots_and_triangular_dimensions.py	2368–2374 加权次数、双中心齐次恢复、极近代数根的相对误差与逐行核维数	2368,2369,2370,2371,2372,2373,2374	-	9b9f23af7ebaee3f08e8c4d2ad361ce5981992cd50cd2025b6832bb278f73a8a	experiments/handbook_20261223/全量复算.txt#L2025-L2026	0b346fd53ac9ffd3b08e2ea3b5b939312726ab76b25ea0d7794c709830276ad6
 three_column_cancellation_and_late_polynomial_pivots.py	复算	experiments/handbook_20261223/three_column_cancellation_and_late_polynomial_pivots.py	2375–2380 三列相消、行残差乘法、逐次选行和体积增长	2375,2376,2377,2378,2379,2380	-	d533a44be2d914ca91e1d868e969eba770b9483fa282212122ae93e231859e12	experiments/handbook_20261223/全量复算.txt#L2028-L2029	f8cd46da4bd4af2b70c28d182047516ab5f9650b726dd5c16b201a7ad9a5cd34
 dual_differences_homogeneous_slopes_and_common_roots.py	复算	experiments/handbook_20261223/dual_differences_homogeneous_slopes_and_common_roots.py	2381–2385 对偶差分体积、齐次参数代入、分离输入与公共根处的命中数	2381,2382,2383,2384,2385	-	37f726e5fc280a9b92de3f5391e41860887c1bb9b9a0601f1f0ffba47e0c07df	experiments/handbook_20261223/全量复算.txt#L2031-L2032	0970cc03585ef5fb4ec96f8a2cec980c696ec98e270710569c5c5a857b740c2a
+directional_jets_curve_recovery_and_plane_models.py	复算	experiments/handbook_20261223/directional_jets_curve_recovery_and_plane_models.py	2386–2392 核对真核计数、加权切向系数、简单根恢复与平面逆式	2386,2387,2388,2389,2390,2391,2392	-	d992c71cfd98334b6fc490e4428b763c8eb82f98ca545eacc53cc019167c0ce7	experiments/handbook_20261223/全量复算.txt#L2034-L2035	cd86dffbd118ed8d074b9da3b4755f05e21f5ff33e2e10d3cb4d4e0d55d5712c
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
