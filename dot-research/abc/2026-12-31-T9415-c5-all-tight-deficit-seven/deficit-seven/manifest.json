@@ -1,0 +1,41 @@
+{
+  "scope": "Actual prime simplicial convex GP 4-polytope hypothetical no-safe-five 16 stock, all-tight D>=7. General vertex-supported single bad cycle parity n-1 ≡ D mod 2. No free H16 closure.",
+  "preceding": "../deficit-six/manifest.json",
+  "patterns": [
+    [
+      0,
+      6,
+      0,
+      24
+    ],
+    [
+      1,
+      7,
+      0,
+      360
+    ],
+    [
+      1,
+      7,
+      1,
+      72
+    ],
+    [
+      2,
+      8,
+      0,
+      12
+    ]
+  ],
+  "total_patterns": 468,
+  "empty_intersection_excluded": 24,
+  "witness_raw_bytes": 1010,
+  "witness_sha256": "0d67c3722ce1bd5ceb7d90b16ec1a7c3671be8ad354031c63fba4f9de52f6276",
+  "files": [
+    "proof.md",
+    "verify.py"
+  ],
+  "commands": [
+    "python -B verify.py"
+  ]
+}

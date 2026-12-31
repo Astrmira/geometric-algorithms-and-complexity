@@ -1,0 +1,26 @@
+{
+  "scope": "All-tight facet incidence deficit D=2f3−3t>=6 under actual prime no-safe-five H16 min5; D6 common-edge excluded, general D6 open. Arithmetic remainder bound actual min5. No unrestricted H16 closure.",
+  "physical_file": "physical.b64",
+  "physical_bytes": 33367,
+  "physical_sha256": "8bb30a2f4d715ad3d8a97bf1625082700e5d0a730d658e17a0d6ab498c9994ad",
+  "joins_file": "joins.b64",
+  "joins_bytes": 3853,
+  "joins_sha256": "c2af8477893abfb1cf3dd2836d674039556228d308c460ff4dbac2972c1b2471",
+  "join3_file": "join3.b64",
+  "join3_bytes": 370,
+  "join3_sha256": "372b755cffff561fdff371cf64e7fe782465477c54dea876208d149dba704ffe",
+  "replay_file": "replay.b64",
+  "replay_bytes": 22337,
+  "replay_sha256": "903af9f1ceeb8628dda6dfebb1793d32f1a9a8c38a314e6e60de9b22ae752d39",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "files": [
+    "proof.md",
+    "verify.py",
+    "physical.b64",
+    "joins.b64",
+    "join3.b64",
+    "replay.b64"
+  ]
+}
