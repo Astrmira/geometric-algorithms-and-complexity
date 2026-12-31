@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 341 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 342 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -364,7 +364,7 @@
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
 
-## 第 316 至 341 组
+## 第 316 至 342 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -394,3 +394,4 @@
 | 339 | [simultaneous_line_models_and_a_robust_spectral_floor.py](simultaneous_line_models_and_a_robust_spectral_floor.py) | 2397–2402　核对共同乘法表、循环限制的等号、极点坐标与有理读数的仿射归一 | [记录](全量复算.txt#L2043-L2045) |
 | 340 | [height_quantiles_and_affine_widths_of_algebraic_roots.py](height_quantiles_and_affine_widths_of_algebraic_roots.py) | 2403–2408　核对时序切开、极点差商、重根分量、尺度与独立选根后的带宽 | [记录](全量复算.txt#L2047-L2049) |
 | 341 | [sparse_power_envelopes_and_tensor_elimination_on_three_roots.py](sparse_power_envelopes_and_tensor_elimination_on_three_roots.py) | 2409–2411　核对凹链内点弦高、稀疏指数的主项区间和三根消去中的重根与仿射加项 | [记录](全量复算.txt#L2051-L2053) |
+| 342 | [branching_trees_adaptive_seeds_and_polynomial_carries.py](branching_trees_adaptive_seeds_and_polynomial_carries.py) | 2412–2415　核对不同分叉树的叶位、两步阈值、首次使用的边及有理插值中的低次进位 | [记录](全量复算.txt#L2055-L2056) |
