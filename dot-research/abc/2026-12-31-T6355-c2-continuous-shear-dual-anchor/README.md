@@ -1,0 +1,3 @@
+# C2 continuous shear grouping through fixed dual anchors
+
+Two canonical stock libraries (physical rank boxes, then fixed per-label dual-line anchors) remove absolute slope/width/position codes for compatible dispersed marks. True affine coordinates are recovered before using exclusive separation and height entropy. Requires the specified marked-incidence slope-span compatibility across the entire counted bank, not just within unknown original scale classes. It does not close general 103 or C2. Root independently reviewed the proof and executed both exact physical/grouping banks; parsed JSON MATCH, including a real failure-of-premise comparison.
