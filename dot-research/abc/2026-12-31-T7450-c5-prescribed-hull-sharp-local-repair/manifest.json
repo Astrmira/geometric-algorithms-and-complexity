@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 11691,
+      "sha256": "c1d970e64877f355688e756f45d8edbe745de002b2945ece506a83382874f12c"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 5944,
+      "sha256": "a6312c972eab1cd396e1be127e56268fba6b039f7c015c11679a4e71b2aa3310"
+    }
+  ],
+  "dependency": "All-k sharp Euclidean splits: construct.py, polar.py, codim.py, core.py on PYTHONPATH",
+  "entry": "python -B verify.py --emit",
+  "generated": {
+    "file": "replay.json",
+    "bytes": 62820,
+    "sha256": "8e3033d993428ea82c7d7685668306784fe70b1a50692a212f6d309b6fe0896a"
+  },
+  "counts": {
+    "stocks": 8,
+    "physical_score_comparisons": 9898,
+    "full_masks": 2304,
+    "radon_circuits": 282,
+    "minimal_targets": 13,
+    "strict_individual_repairs": 17
+  }
+}
