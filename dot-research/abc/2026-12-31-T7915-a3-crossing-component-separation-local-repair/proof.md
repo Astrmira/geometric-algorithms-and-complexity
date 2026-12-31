@@ -1,0 +1,33 @@
+# A3: arbitrary crossing components completely separate their endpoint chord systems
+
+Consider a strictly convex planar stock and any residual chord set R of a feasible F+R all-demand solution. Let crossing components be the connected components of the graph on R whose edges are proper crossings. For a component G, let S_G be its distinct original endpoints, k_G=|S_G|, W_G its purchased weight.
+
+## 1. All possible internal chords of distinct components are jointly noncrossing
+
+**Separation lemma.** If G is crossing-connected and a stock chord f crosses none of its original chords, then f cannot properly cross any chord uv whose two endpoints belong to S_G. Take a crossing-graph path from an original chord incident to u to one incident to v. Traversing this chain using the proper intersection points gives a continuous path from u to v in the original segments, touching the boundary of the whole convex hull only at u and v. Consecutive crossing points lie in relative interiors, so intermediate visits to other boundary stock sites can be avoided; the singleton component case is immediate. If f crossed uv, u and v would lie on strictly opposite sides of the supporting line of f, so this continuous path would meet that line in the interior of the stock convex hull. Because f has endpoints on the strictly convex boundary, the intersection of its line with the entire convex hull is exactly f. The meeting is away from its endpoints. The path's original chord at the meeting properly crosses f (no distinct stock chords are collinear); contradiction.
+
+Apply this lemma twice. Every internal chord of S_G is noncrossing with every original chord of any other crossing component H. Applying the lemma to H then shows that every possible internal chord of S_H is noncrossing with that chosen internal chord of S_G. Thus **any independently selected plane graphs on the endpoint sets of the crossing components can be simultaneously drawn plane**. The endpoint sets need not be disjoint; shared boundary endpoints do not invalidate the proof. This statement is stronger than the four-endpoint matching separation and applies to arbitrarily large crossing components.
+
+## 2. An exact parameterized local repair-certificate algorithm
+
+Remove F temporarily and assign every ordered row not paid by F to one serving original residual edge. This gives each component a list of marked (source,target) rows; targets need not be in its endpoint set. In a component, restrict all new initial helpers to S_G. At least one plane cover exists: any Delaunay triangulation of S_G supplies an improving incident helper to the source on every marked row, since an original helper from S_G already improves that row. The closed Voronoi facet-halfplane argument also works when the target is external to S_G and under degenerate Delaunay choices. This is the same fact used in main chapter 19-length.
+
+Enumerate all triangulations of the convex k_G-gon and all four directed marking statuses of each edge: unused, one endpoint used, the other endpoint used, both endpoints used. Test whether each originally marked row is served by some required directed helper. Give an edge initial price w(e) if one endpoint has marks and √2 w(e) if both endpoints have marks. Select the cheapest valid marked statuses across all triangulations. This is the exact minimum **conservative finishing certificate** among plane internal marked covers (every such graph extends to a triangulation), not the exact true plane optimum after further shortening. For k_G=2 use the single segment. There are ≤4^k triangulations and 2k−3 edges in each, so enumeration takes at most 2^{O(k_G)} times the number of relevant row checks.
+
+Merge the component covers; section 1 guarantees noncrossing without any cross-component search. Apply the earlier visible single-source-bundle shortening with F still removed, and put F back only once all chords are admissible. Per-edge finishing prices are valid by that lemma, even if identical geometric edges selected by distinct component covers coalesce: preserving separate source mark provenance or summing their separate charges only overcounts. Thus the sum of independently optimized local prices is a true global plane solution bound.
+
+This supplies a fixed-parameter algorithm in maximum crossing-component endpoint count, with at most Σ_G 2^{O(k_G)} polynomial row-check work plus the previous visible shortening. It directly reduces the search for a universal stronger length bound to controlling one crossing-connected component with marked rows and external targets. One cannot assume the original optimal R is self-noncrossing (see the genuine six-site obstruction).
+
+## 3. An explicit analytic cap by component size
+
+The connected segment union of G projects, in any unoriented direction θ, to a continuous interval containing all projections of S_G. Its width therefore is at most the sum of the original projected segment lengths. Integrating over θ∈[0,π] gives convex-hull perimeter ≤2W_G (Cauchy width integral; each segment's absolute projection integrates to twice its length). Also every pair of endpoints has distance ≤W_G by the same projection argument, or by a simple path along the crossing chain.
+
+A Delaunay triangulation of S_G has hull cost ≤2W_G and k_G−3 interior diagonals, each of length ≤W_G, for k_G≥3. Its total weight is ≤(k_G−1)W_G. Its conservative finishing price is at most √2 times that. Hence
+
+    C−W₀ ≤ √2 Σ_G (k_G−1)W_G.
+
+For singleton components this is the former √2 bound. For matching crossing pairs the earlier sharper 2√2 priced result applies; one may take per-component minima. The bound is useful for small intersection components and a different route to construction, not a uniform improvement on the main 41.64 when components are large. No actual arbitrary degree uniform constant is asserted.
+
+## Controls
+
+An independent deterministic integer replay examines 2,320 arbitrary residual trials over 598 strict convex stocks. It physically finds 5,349 crossing components (1,835 nonsingletons, up to ten distinct endpoints), checks 64,256 internal-chord versus outside-original-chord separations and 44,246 all-chord versus all-chord separations between components, then verifies actual marked-row coverage by a local triangulation (8,863 candidates tried). It also enumerates 200 small directed-flag certificate banks, checking 19,856 feasible patterns. After merging independently chosen local covers, 72 visible transfers restore compatibility with F. All 1,251 initially complete all-demand trials remain complete and plane. The analytic component separation is independent of these fixed controls.
