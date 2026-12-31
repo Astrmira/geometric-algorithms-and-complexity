@@ -1,0 +1,163 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 12517,
+      "sha256": "c1b9a2db456ed021c99498b4e57a0d58e73e0395fd78ee98f629d9b548e7fd2e"
+    },
+    {
+      "file": "discover.py",
+      "bytes": 6017,
+      "sha256": "9e0590217ea14512bd32ce59a886912d7a6aff1c25bc5b08cd2b883dcfcc32c1"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 5060,
+      "sha256": "9c4c0b441edd35345ae9a338d7b3649037d7a94992c2ff3c0ff161000c22efbb"
+    },
+    {
+      "file": "unpack.py",
+      "bytes": 364,
+      "sha256": "3f2663fc82388145c361dbaa68b74eeb232317a583c6ce06e43e4e4418df3c0a"
+    },
+    {
+      "file": "replay.json",
+      "bytes": 566,
+      "sha256": "0167084a89a2a06c38e8b994b2bedaaa174b2151a9b28a19a9fd057f26d5bf53"
+    }
+  ],
+  "certificate_parts": [
+    {
+      "file": "certificate-00.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-01.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-02.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-03.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-04.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-05.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-06.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-07.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-08.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-09.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-10.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-11.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-12.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-13.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-14.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-15.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-16.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-17.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-18.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-19.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-20.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-21.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-22.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-23.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-24.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-25.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-26.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-27.b64",
+      "bytes": 24001
+    },
+    {
+      "file": "certificate-28.b64",
+      "bytes": 21441
+    }
+  ],
+  "certificate": {
+    "file": "certificate.json",
+    "bytes": 3773406,
+    "sha256": "160d19aaa95c4a6ed75cc8fd57d4782402e71f0de97b06110f8d75b13569d268",
+    "base64_characters": 693440
+  },
+  "entries": [
+    "python -B unpack.py > certificate.json",
+    "python -B verify.py PATH_TO_POLAR_PACKET certificate.json"
+  ],
+  "dependency": [
+    "polar banks.json index 0",
+    "core.py",
+    "codim.py"
+  ],
+  "scope": "K26 excluded; physical-only rank-five sign-distance lower bound 27, no free H16 closure"
+}
