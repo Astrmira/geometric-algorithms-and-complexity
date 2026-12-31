@@ -1,0 +1,2 @@
+# Root independent exact proof
+Regenerated full necessary CNF 777310 vars, 6862539 clauses, bodySHA a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283 and full DIMACS SHA de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed. Verified 1547 retained original clause indices, 1145 unit witnesses, 519 mapped core and 31 lifted RUP additions ending empty. Case180 only one orbit/one raw mask. Cumulative107/185 orbits and 273/451 masks excluded;78/178 open. No unrestricted H16 solution claimed.
