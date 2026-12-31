@@ -1,0 +1,404 @@
+{
+  "summary": [
+    {
+      "n": 2,
+      "decor": 5,
+      "pts": 3,
+      "groups": 4,
+      "multiple": 0,
+      "incomparable": 0,
+      "maxMin": 1,
+      "rankChecks": 8,
+      "rankBad": 0,
+      "necklaceChecks": 4,
+      "necklaceBad": 0,
+      "meetChecks": 0,
+      "meetBad": 0,
+      "meetExample": null
+    },
+    {
+      "n": 3,
+      "decor": 16,
+      "pts": 14,
+      "groups": 24,
+      "multiple": 0,
+      "incomparable": 0,
+      "maxMin": 1,
+      "rankChecks": 144,
+      "rankBad": 0,
+      "necklaceChecks": 24,
+      "necklaceBad": 0,
+      "meetChecks": 0,
+      "meetBad": 0,
+      "meetExample": null
+    },
+    {
+      "n": 4,
+      "decor": 65,
+      "pts": 63,
+      "groups": 148,
+      "multiple": 4,
+      "incomparable": 0,
+      "maxMin": 1,
+      "rankChecks": 1776,
+      "rankBad": 0,
+      "necklaceChecks": 148,
+      "necklaceBad": 0,
+      "meetChecks": 4,
+      "meetBad": 0,
+      "meetExample": null
+    },
+    {
+      "n": 5,
+      "decor": 326,
+      "pts": 324,
+      "groups": 1060,
+      "multiple": 100,
+      "incomparable": 0,
+      "maxMin": 1,
+      "rankChecks": 21200,
+      "rankBad": 0,
+      "necklaceChecks": 1060,
+      "necklaceBad": 0,
+      "meetChecks": 150,
+      "meetBad": 10,
+      "meetExample": {
+        "n": 5,
+        "key": "24,7569408",
+        "left": {
+          "P": [
+            1,
+            3,
+            4,
+            0,
+            2
+          ],
+          "fixedMask": 0,
+          "I": [
+            5,
+            6,
+            12,
+            24,
+            17
+          ],
+          "B": [
+            5,
+            6,
+            9,
+            10,
+            12,
+            17,
+            18,
+            20,
+            24
+          ]
+        },
+        "right": {
+          "P": [
+            3,
+            2,
+            4,
+            0,
+            1
+          ],
+          "fixedMask": 0,
+          "I": [
+            3,
+            10,
+            12,
+            24,
+            17
+          ],
+          "B": [
+            3,
+            5,
+            9,
+            10,
+            12,
+            17,
+            18,
+            20,
+            24
+          ]
+        },
+        "intersection": [
+          5,
+          9,
+          10,
+          12,
+          17,
+          18,
+          20,
+          24
+        ],
+        "least": {
+          "P": [
+            1,
+            2,
+            4,
+            0,
+            3
+          ],
+          "fixedMask": 0,
+          "I": [
+            9,
+            10,
+            12,
+            24,
+            17
+          ],
+          "B": [
+            9,
+            10,
+            12,
+            17,
+            18,
+            20,
+            24
+          ]
+        }
+      }
+    },
+    {
+      "n": 6,
+      "decor": 1957,
+      "pts": 1955,
+      "groups": 8674,
+      "multiple": 1682,
+      "incomparable": 0,
+      "maxMin": 1,
+      "rankChecks": 260220,
+      "rankBad": 0,
+      "necklaceChecks": 8674,
+      "necklaceBad": 0,
+      "meetChecks": 4826,
+      "meetBad": 738,
+      "meetExample": {
+        "n": 6,
+        "key": "48,15267266560",
+        "left": {
+          "P": [
+            0,
+            2,
+            4,
+            5,
+            1,
+            3
+          ],
+          "fixedMask": 0,
+          "I": [
+            10,
+            10,
+            12,
+            24,
+            48,
+            34
+          ],
+          "B": [
+            10,
+            12,
+            18,
+            20,
+            24,
+            34,
+            36,
+            40,
+            48
+          ]
+        },
+        "right": {
+          "P": [
+            0,
+            4,
+            3,
+            5,
+            1,
+            2
+          ],
+          "fixedMask": 0,
+          "I": [
+            6,
+            6,
+            20,
+            24,
+            48,
+            34
+          ],
+          "B": [
+            6,
+            10,
+            18,
+            20,
+            24,
+            34,
+            36,
+            40,
+            48
+          ]
+        },
+        "intersection": [
+          10,
+          18,
+          20,
+          24,
+          34,
+          36,
+          40,
+          48
+        ],
+        "least": {
+          "P": [
+            0,
+            2,
+            3,
+            5,
+            1,
+            4
+          ],
+          "fixedMask": 0,
+          "I": [
+            18,
+            18,
+            20,
+            24,
+            48,
+            34
+          ],
+          "B": [
+            18,
+            20,
+            24,
+            34,
+            36,
+            40,
+            48
+          ]
+        }
+      }
+    },
+    {
+      "n": 7,
+      "decor": 13700,
+      "pts": 13698,
+      "groups": 78414,
+      "multiple": 24206,
+      "incomparable": 0,
+      "maxMin": 1,
+      "rankChecks": 3293388,
+      "rankBad": 0,
+      "necklaceChecks": 78414,
+      "necklaceBad": 0,
+      "meetChecks": 173320,
+      "meetBad": 45710,
+      "meetExample": {
+        "n": 7,
+        "key": "96,124107374985216",
+        "left": {
+          "P": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            2,
+            4
+          ],
+          "fixedMask": 0,
+          "I": [
+            20,
+            20,
+            20,
+            24,
+            48,
+            96,
+            68
+          ],
+          "B": [
+            20,
+            24,
+            36,
+            40,
+            48,
+            68,
+            72,
+            80,
+            96
+          ]
+        },
+        "right": {
+          "P": [
+            0,
+            1,
+            5,
+            4,
+            6,
+            2,
+            3
+          ],
+          "fixedMask": 0,
+          "I": [
+            12,
+            12,
+            12,
+            40,
+            48,
+            96,
+            68
+          ],
+          "B": [
+            12,
+            20,
+            36,
+            40,
+            48,
+            68,
+            72,
+            80,
+            96
+          ]
+        },
+        "intersection": [
+          20,
+          36,
+          40,
+          48,
+          68,
+          72,
+          80,
+          96
+        ],
+        "least": {
+          "P": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            2,
+            5
+          ],
+          "fixedMask": 0,
+          "I": [
+            36,
+            36,
+            36,
+            40,
+            48,
+            96,
+            68
+          ],
+          "B": [
+            36,
+            40,
+            48,
+            68,
+            72,
+            80,
+            96
+          ]
+        }
+      }
+    }
+  ],
+  "example": null
+}
