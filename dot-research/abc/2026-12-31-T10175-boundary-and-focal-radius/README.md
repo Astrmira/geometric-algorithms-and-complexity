@@ -1,0 +1,3 @@
+# Exact finite boundary reconstruction and entire largest-principal focal radius line
+
+C2: exact finite all-axis-ellipse trace realization forces actual target sphere through each independent generic ≤4 boundary labels with all other strict signs, and a unique circumsphere for four. The dense projective normal-form conjecture is explicitly unproved. C5: every largest-principal focal curvature R k1=1, k2<k1 admits a local ten-point no-safe-five witness with all physical radii exactly R; subcritical, opposite focal and opposite supercritical branches and exact rational controls. Open quantified regimes are sufficient not optimal. Both proofs and native controls independently audited; no general C5/H16 closure.
