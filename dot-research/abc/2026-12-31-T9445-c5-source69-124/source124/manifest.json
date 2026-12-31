@@ -1,0 +1,37 @@
+{
+  "scope": "One actual five-low raw necessary-condition orbit (rep6, case124) excluded by independently verified local link catalogue and full CNF/RUP. No H16 closure.",
+  "case": 124,
+  "base64_length": 11940,
+  "raw_bytes": 22480,
+  "raw_sha256": "aab700b8b154184f5bd71b23473dd378520546d860ba46ff68b03ca9ec8ac157",
+  "base_vars": 777310,
+  "base_clauses": 6862539,
+  "literal_occurrences": 23417039,
+  "base_body_sha256": "a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283",
+  "base_full_dimacs_sha256": "de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed",
+  "retained_base_clause_indices": 1142,
+  "reps_file": "low-reps.json",
+  "high_file": "high-masks.b64",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "orbit_size": 1,
+  "local_sha256": "7ee05aa543732dcf0c45ad9fa524df389969521eb5a5331a520fe4f368b9f3ae",
+  "chunks": [
+    {
+      "file": "proof.b64",
+      "length": 11940,
+      "sha256": "d2c543231841d869e8c23cac33f19bb8fbdaf1808b4cb682ce36cac31f0c5d54"
+    }
+  ],
+  "unit_steps": 1131,
+  "core_clauses": 80,
+  "rup_steps": 19,
+  "files": [
+    "proof.md",
+    "verify.py",
+    "proof.b64",
+    "low-reps.json",
+    "high-masks.b64"
+  ]
+}
