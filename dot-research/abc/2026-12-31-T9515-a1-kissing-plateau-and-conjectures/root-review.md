@@ -1,0 +1,7 @@
+# Review, plus explicit d=3 corollary
+
+Root independently checked the exact double-inversion equivalence (open balls), equality containment is sufficient because the inner ball is open, sorted-by-radius retained-center angular separation, and compactness with strict packing below classical non-strict 60° kissing angle. Native full JSON MATCH 31,759 assertions; 78 physical rational stocks, 779 containment checks, 6 open-ball equality cases and 570 original-space checks; shell lower controls are not kissing upper proofs. The all-parameter sandwich is exact whenever both spherical packing values agree; large-λ plateau threshold depends on dimension.
+
+For d=3 let θ13 be the exact Tammes 13-point optimal minimum angle (Musin–Tarasov, [The strong thirteen spheres problem](https://arxiv.org/pdf/1002.1439), Theorem 1, whose exact optimum is approximately 57.1367°). The proven upper angle β(k) is ≥θ13 whenever k≤1−sqrt(2−2cos θ13). At equality strict packing still excludes 13; 12 classic kissing directions meet the lower angle α<60°. Hence D3(λ)=12 for every λ≥[1−sqrt(2−2cos θ13)]^−1, numerically about 22.943 (the expression, not rounded value, is the rigorous sufficient threshold). This is not necessarily the sharp beginning of that plateau. 
+
+The bold conjectures are explicitly unproved beyond the stated cases; the intrinsic midpoint-patch and changing-stock rigidity are genuinely stronger than the main global integer staircase. Prior genuine 3D collective cycle is an obstruction, not a disproof of it.
