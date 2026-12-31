@@ -1,0 +1,53 @@
+{
+  "scope": "General differential clone criterion and exact robust local exclusion for the explicit 12-point physical no-safe-five stock only",
+  "files": [
+    "proof.md",
+    "input.json",
+    "verify.py",
+    "replay.txt"
+  ],
+  "dependency": "T10685-c5-physical-12-no-safe-five (previous exact physical stock)",
+  "counts": {
+    "physical_gp4": 495,
+    "physical_gp5": 792,
+    "traces": 794,
+    "pairs": 40,
+    "triples": 82,
+    "excluded_combinatorial": 11,
+    "cones": 24,
+    "extreme_rays": 49,
+    "critical_fives": 70,
+    "core_fives": [
+      [
+        3,
+        4,
+        6,
+        9,
+        11
+      ],
+      [
+        1,
+        5,
+        8,
+        10,
+        11
+      ],
+      [
+        2,
+        5,
+        9,
+        10,
+        11
+      ]
+    ],
+    "antipodal_vertices": 1035,
+    "antipodal_chambers": 1093,
+    "full_samples": 8508,
+    "boundary_samples": 5289,
+    "best_full": 63,
+    "best_boundary": 64
+  },
+  "command": "python3 verify.py input.json",
+  "replay": "ALL_SPLIT_NEIGHBORHOODS_EXCLUDED",
+  "warning": "No H(16,3) closure and no assertion about other 12-point stocks."
+}
