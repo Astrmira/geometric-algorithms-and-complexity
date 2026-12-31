@@ -1,0 +1,1 @@
+Root verified exact physical row-mass covariance identity, diagonal rank-one inertia cap at 1/(r+1), finite-to-limit coefficient sign when h≤4r, and strict >4(r+1) for h≤r+1. Native exact JSON matched 12,998 assertions. Positive defects allowed; unrestricted fixed-r exact formula still open.
