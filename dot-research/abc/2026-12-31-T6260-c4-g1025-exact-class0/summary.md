@@ -1,0 +1,1 @@
+G41/4 class0 complete independent proof:221412 rows incl box,903 exact leaves227 splits53726 weights0 holes. Compact1130 records raw1326670 SHA 3a33e9d2d5bbb23bf016d464fa48ac287e2626840646501bd3398224eae27641; XZ317452 SHA 226b4860e220703f88c1a945a4abccb3ccaccada82fd85d2a1fd571bc24053cb. 36 chunks grouped4, input header 0 36, checker sibling c4_g1025_exact_class4. No global.
