@@ -1,0 +1,27 @@
+{
+  "scope": "Five-low 99 residual exact necessary face-core+support budgets, 0 new closures, one substantive orbit reduction. Not H16 closure.",
+  "high_file": "high.b64",
+  "high_raw_bytes": 24294,
+  "high_raw_sha256": "ed5e957343d33cfd77f3f677d7b0dd48082883dfb9451f4b44c7595e3813a0f5",
+  "reps_file": "reps.json",
+  "ids_file": "ids.json",
+  "replay_file": "replay.b64",
+  "replay_bytes": 199441,
+  "replay_sha256": "c383fd8ffc023c1015c92f2255529b22d47be066274d8fce1ab6f7c685c3f856",
+  "baseline_file": "baseline.b64",
+  "baseline_bytes": 141641,
+  "baseline_sha256": "ecae039cf81c3d5bda44da0b48fd7a10912316b9c0aa759f4d0fabf034fcfcd0",
+  "verifier_sha256": "2f7d8f2ba924b62ecaa181ca8d871078e962d484f566395957b42b64a07e1e6a",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "sources": [
+    "proof.md",
+    "high.b64",
+    "reps.json",
+    "ids.json",
+    "replay.b64",
+    "baseline.b64",
+    "verify.py"
+  ]
+}
