@@ -1,0 +1,3 @@
+# A4 rank-domain Euler identities and pair-hole charging
+
+Exact arbitrary-lift downward containing-cap topological decomposition under the stated projection/space genericity. Rank domains are open and ties counted at full multiplicity. The pair-hole charge ≤(k−2) individual holes and small k vanish; a true family achieves k−3. Hidden-domain component counts remain a real unsolved contribution, so no general F4 or global delta_down numerical claim. Root independently read the Euler and charge arguments and ran the complete 22-bank exact native replay: merged split data JSON MATCH.
