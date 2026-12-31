@@ -1,0 +1,34 @@
+{
+  "entry": "python verify.py > replay.json",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 7776,
+      "sha256": "5cc98cba88b9b91e1d13e31e7a4500c7232f30ca61a409085c1de003f9841ee2",
+      "stored_note": true
+    },
+    {
+      "name": "certificates.json",
+      "bytes": 4314,
+      "sha256": "6dd25eb45c93c056e4de11427aa55b5b2292b40f6bac95b50973559ea37169bf",
+      "stored_note": true
+    },
+    {
+      "name": "verify.py",
+      "bytes": 3625,
+      "sha256": "89c3f3bbc611a9d6a970035ff5cb3d0ebdc759b1ceab226b05554a71224d2bd6",
+      "stored_note": true
+    },
+    {
+      "name": "replay.json",
+      "bytes": 69419,
+      "sha256": "9ac76613a484f074dc7e7147af710f52159828d3f8b0e7f8795fd2cc989c9199",
+      "stored_note": false
+    }
+  ],
+  "dependencies": [
+    "core.py",
+    "circuits.py"
+  ],
+  "scope": "Sharp 11 threshold on ordered four-segment boundary with four corners labeled; genuine 10-site 48-triple counterexample. No free H16 claim."
+}

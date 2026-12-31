@@ -1,0 +1,3 @@
+# C5 sharp eleven-label quadrilateral-boundary omission
+
+All four corners must be actual labels. For arbitrary four-edge distributions there is a safe five on eleven labels, sharp via the exact ten-site skew tetrahedral-cycle witness with 48 real strict traces and zero safe fives. No conclusion for virtual unlabeled corners (separate work), and no global H16 resolution. Root checked the interval/crossing proof and regenerated complete replay SHA exactly, including the independent ball/circuit catalogue and 252 witness covers.
