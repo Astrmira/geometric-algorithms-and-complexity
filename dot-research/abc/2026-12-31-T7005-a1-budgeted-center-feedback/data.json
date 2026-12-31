@@ -1,0 +1,103 @@
+{
+  "stats": {
+    "asserts": 93739,
+    "abstractBanks": 1500,
+    "physicalBanks": 8,
+    "baseExpansions": 17304,
+    "refinedExpansions": 16748,
+    "baseLeafReads": 11044,
+    "refinedLeafReads": 9311,
+    "proxyReads": 2013,
+    "proxyCost": 4619,
+    "staleRefreshes": 3863,
+    "expansionSubsetChecks": 1508,
+    "leafSubsetChecks": 1508,
+    "strictExpansionGains": 283,
+    "noExpansionGains": 1225,
+    "feedbackIntervalChecks": 8,
+    "physicalUseful": 4,
+    "physicalNoBenefit": 4
+  },
+  "physical": [
+    {
+      "n": 8,
+      "name": "useful",
+      "baseExp": 7,
+      "refinedExp": 1,
+      "baseReads": 8,
+      "refinedReads": 0,
+      "proxy": 1,
+      "cost": 1
+    },
+    {
+      "n": 8,
+      "name": "no-benefit",
+      "baseExp": 7,
+      "refinedExp": 7,
+      "baseReads": 8,
+      "refinedReads": 8,
+      "proxy": 1,
+      "cost": 1
+    },
+    {
+      "n": 16,
+      "name": "useful",
+      "baseExp": 15,
+      "refinedExp": 1,
+      "baseReads": 16,
+      "refinedReads": 0,
+      "proxy": 1,
+      "cost": 1
+    },
+    {
+      "n": 16,
+      "name": "no-benefit",
+      "baseExp": 15,
+      "refinedExp": 15,
+      "baseReads": 16,
+      "refinedReads": 16,
+      "proxy": 1,
+      "cost": 1
+    },
+    {
+      "n": 32,
+      "name": "useful",
+      "baseExp": 31,
+      "refinedExp": 1,
+      "baseReads": 32,
+      "refinedReads": 0,
+      "proxy": 1,
+      "cost": 1
+    },
+    {
+      "n": 32,
+      "name": "no-benefit",
+      "baseExp": 31,
+      "refinedExp": 31,
+      "baseReads": 32,
+      "refinedReads": 32,
+      "proxy": 1,
+      "cost": 1
+    },
+    {
+      "n": 64,
+      "name": "useful",
+      "baseExp": 63,
+      "refinedExp": 1,
+      "baseReads": 64,
+      "refinedReads": 0,
+      "proxy": 1,
+      "cost": 1
+    },
+    {
+      "n": 64,
+      "name": "no-benefit",
+      "baseExp": 63,
+      "refinedExp": 63,
+      "baseReads": 64,
+      "refinedReads": 64,
+      "proxy": 1,
+      "cost": 1
+    }
+  ]
+}
