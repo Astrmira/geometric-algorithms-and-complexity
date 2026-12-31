@@ -279,7 +279,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "weighted_jets_multilevel_gluing_and_ordered_spectral_growth",
          "rotating_abscissae_minor_continuation_and_row_reversion",
          "seven_motions_of_quadratic_incidence_drawings",
-         "brackets_partitions_and_merging_of_flag_potentials")
+         "brackets_partitions_and_merging_of_flag_potentials",
+         "rescaled_flag_boxes_and_central_derivatives")
 
 
 def main():
