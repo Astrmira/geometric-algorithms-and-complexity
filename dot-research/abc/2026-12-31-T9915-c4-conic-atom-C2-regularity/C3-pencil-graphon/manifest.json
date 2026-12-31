@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "Exact C3 affine-second-jet pencil graphon conic atom identity and resulting all physical palette dichotomy; supersedes C4 regularity requirement, not C2.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "f25dcdc469cd993a6040e70fe884129fab2558ee734c11c4540258ac629f00dd",
+      "bytes": 15233
+    },
+    {
+      "name": "check.py",
+      "sha256": "530e2c23bb2f8e95860663ce69aaff156e03f148a789c7374e91760a818a5ca2",
+      "bytes": 4401
+    },
+    {
+      "name": "result.txt",
+      "sha256": "33e042fa6f26c7ad07c58786520ceb3a51ad41ac3ae24e30d807ace5ccd96a64",
+      "bytes": 46
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 104 2288 5720 5720 65 3575 486 210 3056",
+  "controls": "104 rational actual tangents, 2288 nonconcurrent tangent triples, 5720 independent squared-covector quadruples / homogeneous 4-cycle kernels, 65 rational true conic frames, 3575 actual common-pencil cycles, 486 exact Euclidean-to-affine derivative checks, 210 weighted step-graphon banks / 3056 edge-positive C4 kernels.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_global_analytic_little_o_final/proof.md",
+    "c4_conic_atom_dichotomy_final/proof.md"
+  ]
+}

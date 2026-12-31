@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "scope": "C2 rank-defect conic atom identity with relative affine tangent recovery. Physical leading Theta vs little-o extends C2; NOT atomless 6/5 lower or sharp log.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "5446842c061292e25596545c28a4385ee1cb775e5dcb61f14d5d6f5b6ec71067",
+      "bytes": 16594
+    },
+    {
+      "name": "check.py",
+      "sha256": "05a7614c8906aad1d5db37d41525e5625d169c4d3bebdaf6a9522e5c3279c41a",
+      "bytes": 2808
+    },
+    {
+      "name": "result.txt",
+      "sha256": "283ef55cb46fcd16ad7f46d081850dd459fb57507493f1d299631b42e6b6c5b1",
+      "bytes": 33
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 4290 4290 195 390 200 1268",
+  "controls": "4290 rational actual two-anchor field recoveries and directional derivative identities, 195 area-one second-contact plane checks, 390 common-conic gradient pair identities, 200 weighted step-graphon banks / 1268 positive-degree vertices.",
+  "dependencies": [
+    "c4_c3_pencil_graphon_conic_identity_final/proof.md",
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_physical_interior_strips_and_conic_patch_final/proof.md",
+    "c4_generic_macro_log_saving_final/proof.md",
+    "c4_global_analytic_little_o_final/proof.md",
+    "c4_conic_atom_dichotomy_final/proof.md"
+  ]
+}
