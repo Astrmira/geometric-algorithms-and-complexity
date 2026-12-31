@@ -1,0 +1,2 @@
+# Root review and replay
+Checked monotone concept-grid boundary path exclusions, optimizing the two axes and mass convexity, trip monotonicity/reducedness and E−internal-vertices dimension count. Native replay independently produced 494 small +500 random +648 extremal stocks, 179598 trip darts, 62286 crossings, 26210 concepts, exact dimension and extrema. The sharp price only applies to the specified balanced family; no general B5 or unrestricted maximum paid price claim.
