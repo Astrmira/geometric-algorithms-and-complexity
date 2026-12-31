@@ -1,0 +1,3 @@
+# C2: one robust exact quadratic shear within each horizontally dispersed shallow near-line row
+
+Actual true-ball shallow marks and horizontal dispersion; four-dimensional Helly anchors withstand any bounded deletion, quantile ratio intervals yield one rowwise t (and in nonzero ratio spread one positive-length common interval) for a constant fraction of marks, with exact projected barycenter and variance bound. Native exact physical zigzag sphere replay matches frozen controls. The bank-wide common shear/coding cost remains open, as does extremely collapsed geometry. This result alone does not close a general incidence bound.
