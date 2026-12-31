@@ -1,0 +1,3 @@
+# Independent root verification
+
+2026-12-31: full source proofs read, terminal ear and stacked secant arguments checked. The needed universal strict cubic-leading-gap property of prior four-label primitives is separately justified by all-positive sparse gap polynomials plus concrete nonzero leading coefficients in the additive T7985 supplement; ternary primitive has explicit strict secant slope. Independent `node check.mjs` completed exact byte-identical results.jsonl, full inventory 17,421 with 17,374 actual physical universal and 47 forbidden, six maximal templates checked on 144 exact full-rank banks with 17,856 Sturm/endpoint tests. Not an arbitrary alphabet theorem.
