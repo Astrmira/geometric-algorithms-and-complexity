@@ -1,0 +1,5 @@
+# T8535 — partial-core filter audit and all-radius analytic rotational surface nets
+
+C5 incremental partial verified repair-core contraction filter: actual 52 GP stocks/416,416 six-sets, 15,116 extra impossible candidates removed, 2,180 newly unique true partitions and no false deletion. Across all 99 unresolved five-low classes, 38,320 more prunes but ZERO new contradiction; 86/185 old exclusion remains. Root both canonical replay hashes reproduced exactly (23079 and 141641 bytes). No H16 closure.
+
+C1 fixed positive analytic surface-of-revolution profile, full rectangle parameter domain, density bounded above/below: genuine all-radius sphere traces admit finite contained rectangle approximation with fixed o-minimal shatter exponent4; many ghost samples handle every k>=kappa log N. Measure nets O(R), iid a.s. O_kappa(R loglog R) there and vanishing normalized full-log overhead uniformly all thresholds. No general curved patch/holes claim. Root exact arithmetic check and proof hash matched.
