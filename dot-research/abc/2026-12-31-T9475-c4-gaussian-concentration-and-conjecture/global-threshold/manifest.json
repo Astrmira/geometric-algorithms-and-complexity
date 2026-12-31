@@ -1,0 +1,30 @@
+{
+  "title": "Sharp Gaussian concentration threshold for arbitrary circular density sequences",
+  "scope": "Physical C4 leading density functional for all L3 circle densities; arbitrary TV→1 sequences. Separate analytic extension to p>1 and compact connected nontrivial Abelian groups, not a physical geometry result.",
+  "status": "Analytical rearrangement and sharp reverse Young transfer, explicit attribution; exact arithmetic controls; general near-threshold rigidity not proved.",
+  "replay": "python3 check_constants.py",
+  "files": {
+    "proof.md": {
+      "sha256": "d67c23bf6b07cbc0f611caf27f4fa6a944a48b22ffb1fec9425403c13d4e5ec1",
+      "bytes": 11215
+    },
+    "check_constants.py": {
+      "sha256": "e4634481c4b5fae010ae17634b14e8113431a6448e2085e09e1fd37f40afa9d9",
+      "bytes": 1291
+    },
+    "replay.txt": {
+      "sha256": "c92de74bd8bf46b3814010cf05a6b96ffd97614c5720fd120d966358d5ad8bb9",
+      "bytes": 127
+    }
+  },
+  "dependencies": [
+    "c4_circle_l3_density_constant_final/proof.md",
+    "c4_l3_functional_quantitative_structure_final/proof.md"
+  ],
+  "primary_sources": [
+    "https://arxiv.org/pdf/1808.08368",
+    "https://doi.org/10.1080/17476938908814351",
+    "https://arxiv.org/pdf/math/9704210",
+    "https://doi.org/10.1016/0001-8708(76)90184-5"
+  ]
+}
