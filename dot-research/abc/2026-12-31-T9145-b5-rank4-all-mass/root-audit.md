@@ -1,0 +1,2 @@
+# Independent root replay
+Reviewed exact gap compression, pairwise crossing-closure CSP, cyclic quotient, 15-row-subset exact cover table and affine inversion dimension. Native full independent run exactly matched the entire frozen summary, including 4,187,904 compatible complete tuples, 987,570 canonical active stocks and all tabulated maxima. The all-mass conclusion follows by prior adjacent parallel extension; general rank≥5 and minimum price remain open.
