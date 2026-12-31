@@ -1,0 +1,10 @@
+All-degree exact high-girth line-graph common-rim price (analytic theorem with independent finite controls)
+Prefix: /agent_notes/geometry_campaign/abc-resume-20261229/b5-high-girth-line-graph-all-degree-exact-capacitated-price
+Five files: 
+proof.md 20577 8be217e099113f956575a4422cfb7edb64662bb86b67d34e4c3d747f0787d2d6
+physical-replay.js 12180 01e125a795ceb934f4633693fb21abb86dc0ad0f5cc92fe760200d73e65b0b7b
+physical-native.json 432 dfc3cf1ad382f3f8407722b4af2648ea2f76bc497958a3710385cc23e9cfbd8b
+quartet-replay.js 2055 16ff3041d71ac1422912cc517b37ac8ea25a06fa1a949c4c33aa20d289a0aac3
+quartet-native.jsonl 2560 8f7f91aaea1ddb85dd9f55776ce87addd11a2dab8ca62dc97e4f863b50c32ce3
+
+Run the two JavaScript files with stock Node (node physical-replay.js; node quartet-replay.js). No external packages required. Physical replay completed exit 0 and emits one JSON record; quartet replay completed exit 0 (9 JSONL rows, n4..11 plus n8 without nonshattering). The n11 quartet search had 538,840 recursive nodes and takes several minutes; no capped outputs were used. Each file above is complete. The main theorem is analytic; the finite quartet rank search and actual physical controls are logically independent checks. Exact result: for any original girth>=5 G at any realizable marked common-rim order, with no direct old-old comparisons, t_min=sum(d_v-1)-nu_c, c_v=min(2,d_v-1) on nonisolated vertices. The proof relies on the prior active-clique rank, actual anchored matching-route/Jordan and high-girth line graph fixed-order feasibility, all previously archived. The threshold spine designated two endpoint ports construction handles arbitrary degrees. Distinguish from free placement clique capacity 2t and triangle/square original graphs.
