@@ -1,0 +1,28 @@
+// Exact cut decomposition construction and controls. Node 18+, no dependencies.
+function stock(words,d){let names=[...new Set(words)],n=names.length,id=new Map(names.map((a,i)=>[a,i])),A=words.map(a=>id.get(a)),G=Array.from({length:n},()=>Array(n).fill(0));for(let i=1;i<A.length;i++)if(A[i]!==A[i-1]){G[A[i]][A[i-1]]++;G[A[i-1]][A[i]]++;}return{names,A,G};}
+// Stoer-Wagner contraction, returning actual original-label side.
+function minCut(G){let n=G.length,A=G.map(r=>r.slice()),v=Array.from({length:n},(_,i)=>i),parts=v.map(i=>[i]),best=Infinity,side=[];
+while(v.length>1){let w=Array(n).fill(0),used=new Set,prev=-1;for(let step=0;step<v.length;step++){let x=-1;for(let y of v)if(!used.has(y)&&(x<0||w[y]>w[x]))x=y;if(step===v.length-1){if(w[x]<best){best=w[x];side=parts[x].slice()}for(let y of v)if(y!==prev&&y!==x){A[y][prev]+=A[y][x];A[prev][y]+=A[x][y]}parts[prev].push(...parts[x]);v=v.filter(y=>y!==x);break;}used.add(x);prev=x;for(let y of v)if(!used.has(y))w[y]+=A[x][y];}}
+return {best,side};}
+function brute(G){let n=G.length,best=Infinity;for(let mask=1;mask<(1<<(n-1));mask++){let x=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if((mask>>i&1)!==(mask>>j&1))x+=G[i][j];best=Math.min(best,x)}return best;}
+function split(word,d,stats){let S=stock(word,d),n=S.names.length;stats.nodes++;if(n<2)return{kind:"leaf",name:S.names[0]};let z=minCut(S.G);if(n<=10&&z.best!==brute(S.G))throw Error("mincut mismatch");stats.cutchecks++;let side=new Set(z.side.map(i=>S.names[i])),bits=word.map(a=>side.has(a)?1:0);let m=bits.slice(1).filter((b,i)=>b!==bits[i]).length;if(m!==z.best)throw Error("wrong trace");
+if(m>d)return {kind:"core",word,cut:m,size:n};
+return {kind:"split",side:[...side],left:split(word.filter(a=>side.has(a)),d,stats),right:split(word.filter(a=>!side.has(a)),d,stats),changes:m};}
+function maxcore(t){return t.kind==="leaf"?1:t.kind==="core"?t.size:Math.max(maxcore(t.left),maxcore(t.right));}
+function mul(P,Q){let C=Array(P.length+Q.length-1).fill(0n);P.forEach((a,i)=>Q.forEach((b,j)=>C[i+j]+=a*b));return C;}
+function ev(P,t){return P.reduceRight((s,v)=>s*t+v,0n)}
+function realize(t,w,T,d){if(t.kind==="core")throw Error("nondecomposable");if(t.kind==="leaf")return new Map([[t.name,Array(d+1).fill(0n)]]);
+let S=new Set(t.side),A=[],B=[],ta=[],tb=[];w.forEach((x,i)=>{if(S.has(x)){A.push(x);ta.push(T[i]);}else{B.push(x);tb.push(T[i]);}});let a=realize(t.left,A,ta,d),b=realize(t.right,B,tb,d),all=new Map([...a,...b]),H=[1n];for(let i=1;i<w.length;i++)if(S.has(w[i])!==S.has(w[i-1]))H=mul(H,[-(T[i]+T[i-1]),2n]);if((ev(H,T[0])>0n)!==S.has(w[0]))H=H.map(v=>-v);
+let M=0n;for(let P of all.values())for(let x of T){let y=ev(P,x);if(y<0n)y=-y;if(y>M)M=y;}let scale=2n*M+1n;for(let [name,P] of a)for(let j=0;j<H.length;j++)P[j]+=H[j]*scale;for(let i=0;i<w.length;i++)if((ev(H,T[i])>0n)!==S.has(w[i])||!ev(H,T[i]))throw Error("separator wrong");return all;}
+function validate(w,T,P){let m=0;for(let i=0;i<w.length;i++){let p=ev(P.get(w[i]),T[i]);for(let [a,Q]of P)if(a!==w[i]){if(p<=ev(Q,T[i]))throw Error("winner wrong");m++;}}return m;}
+function extremal(n,d){let w=[0];for(let a=1;a<n;a++){let x=w[0],newW=[];for(let i=0;i<=d;i++)newW.push((d-i)%2? a:x);w=[...newW,...w.slice(1)]}return w;}
+let stats={nodes:0,cutchecks:0},rows=[],seed=20261231;function rand(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n;}
+for(let d=1;d<=7;d++)for(let n=2;n<=14;n++){let w=extremal(n,d),t=split(w,d,stats);if(maxcore(t)!==1||w.length!==d*(n-1)+1)throw Error("sharpness");let T=[-100n];while(T.length<w.length)T.push(T.at(-1)+1n+BigInt(rand(100)));rows.push(validate(w,T,realize(t,w,T,d)));}
+for(let h=0;h<150;h++){let n=3+rand(7),d=1+rand(6),w=Array.from({length:8+rand(18)},()=>rand(n));let t=split(w,d,stats);if(maxcore(t)===1){let T=w.map((_,i)=>BigInt(i*i+3*i));rows.push(validate(w,T,realize(t,w,T,d)));}}
+console.log(JSON.stringify({stage:"general exact decomposition",sharp_banks:7*13,realized_banks:rows.length,subproblem_nodes:stats.nodes,independent_bruteforce_cuts:stats.cutchecks,strict_actual_winner_comparisons:rows.reduce((a,b)=>a+b,0),maximum_d7_n14_runs:92}));
+
+const W25="0102324205052543161636465",W5="0120302414234";
+function run(n,minL){let N=n*(n-1)/2,edges=Array.from({length:n},()=>[]),M=0;for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){edges[a].push([M,1]);edges[b].push([M,2]);M++}let hist=[],last=new Int8Array(N),len=new Int8Array(N),entries=new Int8Array(n*(n-1)),sides=new Int8Array(n*(n-1));for(let i=0;i<n;i++)for(let j=0;j<n-1;j++){entries[i*(n-1)+j]=edges[i][j][0];sides[i*(n-1)+j]=edges[i][j][1];}
+let W=new Uint8Array(100),save=new Uint8Array(100*n),old=new Uint8Array(100*n),calls=0,candidates=[],all=0;
+function dfs(k,L){calls++;if(k===n){all++;hist[L]=(hist[L]||0)+1;if(L>=minL){let s="";for(let i=0;i<L;i++)s+=W[i];candidates.push(s)}}for(let x=0;x<k+(k<n);x++){if(L&&W[L-1]===x)continue;let pos=L*n,ok=true,from=x*(n-1),end=from+n-1;for(let j=from;j<end;j++){let e=entries[j],s=sides[j];if(last[e]!==s){if(len[e]===4){ok=false;break}save[pos]=e;old[pos++]=last[e];last[e]=s;len[e]++;}}if(ok){W[L]=x;dfs(Math.max(k,x+1),L+1)}while(pos>L*n){let e=save[--pos];last[e]=old[pos];len[e]--;}}}dfs(0,0);return {hist,calls,all,candidates};}
+let h={},st={nodes:0,cutchecks:0};for(let s of run(7,25).candidates){let r=maxcore(split([...s].map(Number),3,st));h[r]=(h[r]||0)+1;}if(h[6]!==44||h[7]!==3843)throw Error("seven core distribution");console.log(JSON.stringify({stage:"long seven-label DS3 stock, cut core sizes",hist:h,seven_label_25_word_core:maxcore(split([...W25].map(Number),3,st)),five_label_obstruction_core:maxcore(split([...W5].map(Number),3,st)),cutchecks:st.cutchecks}));
