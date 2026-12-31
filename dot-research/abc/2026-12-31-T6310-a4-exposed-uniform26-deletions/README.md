@@ -1,0 +1,3 @@
+# A4 uniform all-lower-exposed forest recipe: first possible size 26
+
+Uses the convex-position two-sided shallow-pair bound in [arXiv:2611.19600v1 §6.1 Eq.10](https://arxiv.org/html/2611.19600v1#S6.SS1) as an upper bound for downward through-pairs. Root checked the primary preprint directly. The counting obstruction applies only to the stated recipe and strictly lower-exposed uniform stock; not arbitrary hidden sites. At N=26 the hard graph must be a spanning tree, but all 378 exact two-site deletions of the particular X28 stock fail; the nine tight cases have cycles. Root independently ran exact interval mask/deletion replay, parsed JSON MATCH. No claim that every 26-point stock fails.
