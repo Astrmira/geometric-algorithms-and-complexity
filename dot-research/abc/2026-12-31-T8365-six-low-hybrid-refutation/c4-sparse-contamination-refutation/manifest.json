@@ -1,0 +1,23 @@
+{
+  "title": "Hybrid boundary/bulk guard refutes sparse contamination conjecture",
+  "scope": "Lower only: mixture interior mass n^-gamma, 0<gamma<1; Omega(n^((4-gamma)/3)) with high probability/mean. Explicit refutation of prior gamma=1/5 conjecture for 0<gamma<2/5. No sharp upper asserted in this packet.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 10636,
+      "sha256": "c068c00ee5ca2f39d327cd67d22bc25a0ad07805f4a8c3e7004e0602e7763203"
+    },
+    {
+      "file": "check-hybrid.py",
+      "bytes": 1824,
+      "sha256": "2a7c55bfc41764487639595f573f34dfdfc57e4eb9c6d2b41ebd66351b5dc034"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 118,
+      "sha256": "bd1153e6dbf0b2e4f25f84221c5ebb94bd7a903bb0e12b914751db815ccf2485"
+    }
+  ],
+  "replay": "python3 -B check-hybrid.py",
+  "dependencies": "Physical proof standalone. References earlier falsified conjecture as historical motivation."
+}
