@@ -1,0 +1,1 @@
+This addendum depends on the preceding T6870 angular cross-unlocker packet. Restore its replay.json and copy input.json, replay.json, shell.py, core.py, circuits.py to this packet before running charge.py; charge-manifest.json checks their exact hashes. restore-charge.py recovers the complete exact output. The bound is for generic angular equality cases, not global H16.
