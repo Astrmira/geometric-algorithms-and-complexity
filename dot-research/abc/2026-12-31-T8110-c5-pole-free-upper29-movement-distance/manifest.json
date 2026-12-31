@@ -1,0 +1,162 @@
+{
+  "raw_groups": [
+    {
+      "name": "k4",
+      "raw_bytes": 284024,
+      "raw_sha256": "50fe2bb8baa9504cca75435d566681d7c812a3d0183150aa446e2b0d302876ab",
+      "gzip_base64_chars": 134532,
+      "parts": [
+        {
+          "file": "k4-00.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k4-01.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k4-02.b64",
+          "chars": 44532,
+          "bytes": 44533
+        }
+      ]
+    },
+    {
+      "name": "k5",
+      "raw_bytes": 1136091,
+      "raw_sha256": "6ff972a4ae0b5ef26cdd3f794dcd8e4a656526fea88ed9567768b596a077f583",
+      "gzip_base64_chars": 546288,
+      "parts": [
+        {
+          "file": "k5-00.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-01.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-02.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-03.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-04.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-05.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-06.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-07.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-08.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-09.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-10.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-11.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "k5-12.b64",
+          "chars": 6288,
+          "bytes": 6289
+        }
+      ]
+    },
+    {
+      "name": "qbelow",
+      "raw_bytes": 84098,
+      "raw_sha256": "abf901b3862d044b82f89edc86ec14ff593058fb68ba73130fd790d10c536d32",
+      "gzip_base64_chars": 49744,
+      "parts": [
+        {
+          "file": "qbelow-00.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "qbelow-01.b64",
+          "chars": 4744,
+          "bytes": 4745
+        }
+      ]
+    },
+    {
+      "name": "above",
+      "raw_bytes": 178443,
+      "raw_sha256": "92f5ded1579541436decf6b0e8caad4d4033ba00e1eb41d86c0fd83cb8f169ea",
+      "gzip_base64_chars": 91900,
+      "parts": [
+        {
+          "file": "above-00.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "above-01.b64",
+          "chars": 45000,
+          "bytes": 45001
+        },
+        {
+          "file": "above-02.b64",
+          "chars": 1900,
+          "bytes": 1901
+        }
+      ]
+    }
+  ],
+  "joint": {
+    "file": "joint.json",
+    "raw_bytes": 1512,
+    "raw_sha256": "c5eea3ffccffcbaac7ab347b52a70c3b374b1d12ae9cfcbf26b41d453243a53b"
+  },
+  "files": [
+    "proof.md",
+    "verify.py",
+    "unpack.py",
+    "replay.json",
+    "joint.json",
+    "discover-k4-screen.py",
+    "discover-k4-exact.py",
+    "discover-k5.py",
+    "discover-q-screen.py",
+    "discover-q-exact.py",
+    "discover-above-screen.py",
+    "discover-above-exact.py",
+    "discover-joint.py"
+  ],
+  "scope": "fixed main7 coordinates to specific old-cover D29 abstract sign table, at least 6 moved labels; no arbitrary physical D29 nonrealization or H16 closure"
+}
