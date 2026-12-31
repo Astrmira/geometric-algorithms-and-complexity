@@ -1,0 +1,35 @@
+{
+  "scope": "Attributed published renormalization IFS (Karimov/Ibragimova arXiv:2612.47837 §4) specialized to exact Hausdorff pressure law and certified bracket 0.90<d<0.92 for physical C4 ordered-perturbation exceptional parameter spectrum; no novelty claim for prior completeness theorem.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 15577,
+      "sha256": "21445709e46ceed42b2c65d453ca4f945d2926b78d906dd55e426e5664ac9629"
+    },
+    {
+      "file": "check-pressure.py",
+      "bytes": 1438,
+      "sha256": "8f9385b56e007ca08020da5ac28b76aec87a71f9588e68a6436225711a619fbd"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 510,
+      "sha256": "5fa7d96d982572d9b032f0401cf793027bee5e3ffb1267e26701c8f86ff099b6"
+    },
+    {
+      "file": "check-matrices.py",
+      "bytes": 1241,
+      "sha256": "b1f6ff8a68af9588e57006aaac0ccbf9fe8b930c2eb6d8e824f62361320b046c"
+    },
+    {
+      "file": "replay-matrices.txt",
+      "bytes": 281,
+      "sha256": "0dd392048eb52d0d5bb728b0d22f1d896239e4575a6c629f24bdc974ccb0e59d"
+    }
+  ],
+  "replay": [
+    "python3 -B check-matrices.py",
+    "python3 -B check-pressure.py"
+  ],
+  "result": "Both exit0: 23,400 exact word/chain derivative checks, finite transfer independent enumeration depths 1–4. Lower finite alphabet N512 G256 depth17 at s=9/10 gives I≥100698714/1e8>1; upper infinite alphabet N512 G256 depth34 at s=23/25 gives S≤99910711/1e8<1, scaled tail 316407; power comparisons and outward integer DP."
+}
