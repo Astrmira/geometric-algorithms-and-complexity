@@ -1,0 +1,3 @@
+# C2 Heisenberg reciprocal-comb countercontrol
+
+Real integer Heisenberg row-parameter trajectories satisfy exact contact, robust reciprocal spans and point-pair codegree one; assigned true planar projected incidences are collinear but extremely lacunar. Fixed-degree polynomial intercept rigidity forces ordinary affine intercepts by horizontal commutators, so this architecture cannot provide fixed horizontal dispersion under that hypothesis. No assertion of actual ball hits, arbitrary intercept rigidity, or a counterexample to true C2. Root independently read the orbit/pruning count and commutator proof and ran the exact native parameter/incidence and modular-rank control: parsed JSON MATCH.
