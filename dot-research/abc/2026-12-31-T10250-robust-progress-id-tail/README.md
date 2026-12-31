@@ -1,0 +1,3 @@
+# Robust angular fractional progress and indefinite branch contrast tails
+
+A1: log-free fractional true source-local progress for a supplied smooth query-direction curve when selected neighbor must strictly improve every angular chord perturbation ≤δ/8 at fixed radius. Integer range lifting increases ambient dimension by one; no arbitrary high-dimensional log-free integer theorem. C5: explicit sufficient entire open contrast tails for indefinite/positive and opposite indefinite fixed forms (ratios from 2 and4 respectively sufficient), with exact chamber links and true fixed-radius local positive-sum transfer. Neither remaining contrast interval nor every curvature regime is asserted closed. Proofs independently audited and native exact replays passed.
