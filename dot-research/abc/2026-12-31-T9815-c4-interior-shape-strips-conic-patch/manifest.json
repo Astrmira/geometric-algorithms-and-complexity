@@ -1,0 +1,24 @@
+{
+  "scope": "Actual interior SPD feasible strips for separated oval pairs; conic-patch exact random palette order; analytic nonconic log dichotomy explicitly conjecture",
+  "files": {
+    "proof.md": {
+      "sha256": "9c4bb4c50f40d423e1af0a95edadc254b88bb327b7322b5d67ad51eaa17afe1c",
+      "bytes": 11091
+    },
+    "check_strips.py": {
+      "sha256": "a755adbbde0dac59e807d5e198920344e4fbd1afa36a4b792a14f0a12596ebbf",
+      "bytes": 2242
+    },
+    "replay.txt": {
+      "sha256": "6a4afa6402b5ebb71689c4aa6377e8f6a33532025319f5734715502ebcb1948c",
+      "bytes": 130
+    }
+  },
+  "replay": "python3 check_strips.py",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_nonellipse_oval_loglog_lower_final/proof.md",
+    "c4_uniform_circle_all_moments_final/proof.md"
+  ],
+  "controls": "135 rational nonconic physical stocks, 2025 exact SPD pair selector checks, 90945 outsider inequalities; 11383 restricted sum residue checks."
+}
