@@ -1,0 +1,35 @@
+{
+  "scope": "Small-set nonabelian normalized energy ceiling via full actual asymmetric small-set Brunn–Minkowski; exact finite rational dual certificates. Not full Gaussian conjecture.",
+  "files": {
+    "proof.md": {
+      "sha256": "b2a9cc137fde276cf3e8e789c059055c074c5cf4115b952412d65fa290811eee",
+      "bytes": 10108
+    },
+    "certificate.json": {
+      "sha256": "abde4f815534a508650758e93d81173275f6f11aefac9a5ea6d47236770001d9",
+      "bytes": 22743
+    },
+    "check_certificate.py": {
+      "sha256": "c95c97557d08fb813fac3ac4b9f27413d75e505068b30cb740f64f0afeb786d0",
+      "bytes": 2151
+    },
+    "replay.txt": {
+      "sha256": "f5f3215615e893f1966e8aad9cca6574e8e5a58d559c1551292f7cc253cd66ed",
+      "bytes": 260
+    }
+  },
+  "replay": "python3 check_certificate.py",
+  "dependencies": [
+    "nonabelian_codimension_energy_ceiling_final/proof.md",
+    "nonabelian_rankone_threshold_and_rigidity_final/proof.md",
+    "nonabelian_subgroup_gaussian_concentration_conjecture/conjecture.md"
+  ],
+  "primary": [
+    "https://arxiv.org/pdf/2401.14062v5 theorem 1.3"
+  ],
+  "results": {
+    "k2": "761255953/1500000000",
+    "k3": "751585369/1500000000",
+    "k4": "30031957/60000000"
+  }
+}

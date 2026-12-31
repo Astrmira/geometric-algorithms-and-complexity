@@ -1,0 +1,27 @@
+{
+  "title": "A dimension-sensitive small-set additive-energy ceiling from sharp Lie-group doubling",
+  "scope": "Analytic compact connected Lie group fixed; normalized small-set additive energy upper via actual autocorrelation balls. Explicit uniform-on-set density lower. Not sharp general density threshold.",
+  "status": "Analytical proof with imported Machado sharp small doubling and prior noncommutative energy inequality; exact arithmetic controls.",
+  "replay": "python3 check_constants.py",
+  "files": {
+    "proof.md": {
+      "sha256": "83f517bf6aface433274c25870962235719271295c63bbbfff7b8202a0e43ca0",
+      "bytes": 7347
+    },
+    "check_constants.py": {
+      "sha256": "15de1002899dcf429bb2c5a0417108e6a7f9644cd97aa9b1f9644f405e3818e9",
+      "bytes": 1044
+    },
+    "replay.txt": {
+      "sha256": "635917e245fe263415f9760069ee9e9edc3ae4ed115075fd6f81c4b4022ebc3f",
+      "bytes": 107
+    }
+  },
+  "dependencies": [
+    "nonabelian_rankone_threshold_and_rigidity_final/proof.md",
+    "nonabelian_subgroup_gaussian_concentration_conjecture/conjecture.md"
+  ],
+  "primary_sources": [
+    "https://arxiv.org/pdf/2401.14062"
+  ]
+}

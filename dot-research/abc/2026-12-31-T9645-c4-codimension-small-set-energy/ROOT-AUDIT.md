@@ -1,0 +1,3 @@
+# Independent root review
+
+Both fixed compact connected Lie group small-set energy bounds reviewed, including actual autocorrelation pseudometric balls and Machado's primary small-product Brunn–Minkowski theorem (arXiv:2401.14062v5), layer identities, dyadic stochastic domination, and almost-everywhere superadditivity with Fubini/one-sided residual interval constraints. Native exact dyadic checks and asymmetric rational dual verifier matched: 329 nonnegative rows, 1110 updates, 360 residual cells. Finite dual certificates give upper bounds, not numerical optimality or the full Gaussian concentration conjecture. The uniform density functional bound pertains only to uniform-on-set probabilities.
