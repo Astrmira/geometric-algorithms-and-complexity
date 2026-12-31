@@ -1,0 +1,3 @@
+# Planar workload arc degree and true identical-radius local ball traces
+
+A1: for a planar query direction arc of angular length L, the worst minimum external λ-sink degree is Θ(1+sqrt(L/(1−λ^-2))), uniformly; complete collective upper through mutual-failure graph and weighted hull rounding. Arbitrary direction sets and thin line tubes included. C5: exact local fixed-R trace family via two normal branches under explicit genericity, and actual 30-ball identical radius R=1 no-safe-five ten-point rational supercritical saddle stock. Exact fixed-radius theorem is not claimed uniform in R. Root audits and both exact native replays matched.
