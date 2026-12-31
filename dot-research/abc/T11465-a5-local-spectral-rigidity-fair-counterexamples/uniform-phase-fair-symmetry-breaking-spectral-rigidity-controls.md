@@ -1,0 +1,7 @@
+# Exact replay
+
+Run python -B uniform-phase-fair-symmetry-breaking-spectral-rigidity-verify.py with SymPy installed. All concrete comparisons are exact Fraction rational; symbolic algebra independently verifies the formal Taylor terms, variance identity, simplified bounds and positive coefficient polynomial.
+
+388 banks cover n=4 through 100, both perturbation directions and two scales. Every bank has true positive column-fragment margins, exact fair proportions, matching row supply, strictly higher energy than Euclidean uniform, and strict covariance failure already at q=0; checked monotonic cross thresholds through q=100. Native replay additionally constructs every actual residual row and entry of the T=2520 witness: 560 rows, 2800 entries, 1120/1400 type columns (57/223 split). It checks each column's actual mass and degree, each row's mass, exact average fair energy per type and raw cross. Literal pure-core translations q=1,2,3 are checked on the full arrays. Total 41,835 exact checks.
+
+This is a finite diagnostic supplement to the all-real perturbative theorem and infinite integer n≥4 family. It does not establish any genuine dominated-fair improvement, and it intentionally verifies strict covariance failure. The local rigidity argument is limited to the n-unsplit plus one residual per row, m residual fragments per split column architecture and fixed finite deviation labels/weights. The fair-only counterexample gives no unrestricted D value.
