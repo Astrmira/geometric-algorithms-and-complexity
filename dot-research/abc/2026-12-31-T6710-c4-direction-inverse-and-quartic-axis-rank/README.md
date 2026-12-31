@@ -1,0 +1,1 @@
+Exact direction-only inverse and quartic common-axis consistency. Each replay independently reproduces its reference stdout excluding the final exit0 annotation. These do not prove data point realizability, shared r automatically from rank alone, ellipse ownership, or the global G10.5 bound.
