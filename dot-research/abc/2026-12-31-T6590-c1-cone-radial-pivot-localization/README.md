@@ -1,0 +1,3 @@
+# C1/C3: exact cone radial-pivot rank localization
+
+Actual fixed right circular cone stock, arbitrary coordinates/opening, vertex-containing ball strong nets O(R loglog R), no precision/aspect. B radial anchors plus true radial monotone tails yield O((R/α)(1+log B+loglog(R/α))) common net for queries with ≥αk actual hits outside own inversion-radius gap. If full-log expense, residual balls have >k/2 in own gap of O(N/R^δ) labels. General inside-gap family remains unresolved. Root proof read and native BigInt JSON MATCH, including genuine non-pseudodisk four-crossing control; ordered packing and uniform sampling/repair are used with full restricted traces, no bit assumptions.
