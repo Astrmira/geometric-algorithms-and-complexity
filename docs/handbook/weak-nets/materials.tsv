@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	ebf255f69f9767ccb0bd5efa49d4967a375288d4e72fd83d448dba80eb10b311	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	17b688d84fe5dac2a9b1c92f62243ed614ef69a1c2210c89c5a20a0a927e7da9	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1232,6 +1232,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	eb
 2207	笔记	notes/2207_few_independent_jacobian_rows_even_for_equations_using_the_whole_walk.md	方程可以用整条路，独立的一阶约束只占任意小的比例	2205,2206	-	0d75eb36162903a0d7d51dde07237261815244bb4873d6f32f00eade160bd326	-	-
 2208	笔记	notes/2208_one_extra_normal_per_gap_after_removing_the_incidence_equations.md	全部坐标一起求导，扣掉原来的关联法向后每个缺口只余一列	2204,2205,2206,2207	-	c5dc871c2594533ee722695fef66e02823681f3adf55408ce7b5d224eb48523c	-	-
 2209	笔记	notes/2209_simultaneous_finite_order_deformations_of_all_short_exact_equations.md	任意固定阶的变形，整路方程可同时保持	2205,2207	-	962b088670ea8077f0c0a13b082e7b844f0f81aef1d8fe847c583bd7085df473	-	-
+2210	笔记	notes/2210_entropy_of_signed_bit_changes_from_the_smaller_endpoint.md	标记翻动任意多个二进位，按用过的词数限制标记熵	1779	-	a6862c269c9d028834567c767e50f1998ac0a4784342dce2424cd01ecf4c8023	-	-
+2211	笔记	notes/2211_a_short_list_for_fewer_than_t_bit_changes.md	标记数越过一次幂门槛，就多付一次完整的二元熵	2210	-	759e690da6d3477132c8076eccea18a78427544566a92f3a998dfcce246cfd21	-	-
+2212	笔记	notes/2212_sharp_weighted_matchings_for_signed_binary_differences.md	二进差标号的部分匹配，任意权下逐级取到最佳常数	1779,2211	-	1462bf3dea061abf28a12ecc1d098356376c7ddcd11021184208bffaa0e11d93	-	-
+2213	笔记	notes/2213_conditional_bit_readings_in_adaptive_marker_layers.md	联合编码的每一层都可以换槽，费用仍按整次翻动累加	1813,2104,2210,2211,1779,2212	-	678871fd42fe5c87ef3a4f857af343d7433fcb8533c470e6adfc74fc3292cdd4	-	-
+2214	笔记	notes/2214_optimal_prefix_cost_with_arbitrary_marker_growth.md	把词长改成实际用词数，任意快慢的排层仍有同一个临界费用	2093,2097,2213,1779	-	65d4b7a2517114270365904d055dffa19e182c02169277cff2f3bf97d3ff814f	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1662,4 +1667,5 @@ an_order_cut_and_two_records_with_the_same_terminal_line.py	复算	experiments/h
 forest_marginals_normals_and_taylor_coefficients_by_height.py	复算	experiments/handbook_20261223/forest_marginals_normals_and_taylor_coefficients_by_height.py	2201–2203 分叉抽样、入边法向和按层展开的梯度估计	2201,2202,2203	-	d2bb74f588a1c663b6f68e7361608c1e3aedc33177cb57add4468340f94caa2c	experiments/handbook_20261223/全量复算.txt#L1869-L1873	99a7a8a65e5ce15d2835e8e2125f1a4015191c2b616ef9098828a9191c18a6ca
 stationary_windows_cycle_weights_and_three_step_buffers.py	复算	experiments/handbook_20261223/stationary_windows_cycle_weights_and_three_step_buffers.py	2204–2205 平稳分段、闭路总权和固定两端的概率密度	2204,2205	-	4304356b854aa9681fa5fc4907be4bf789adc8356b229dfae742493375b03b12	experiments/handbook_20261223/全量复算.txt#L1875-L1878	b24dc820661c4707e60a064cf039b39a03ef3b0f45f5851886c3e794326e86de
 local_pivots_incidence_normals_and_mixed_jets.py	复算	experiments/handbook_20261223/local_pivots_incidence_normals_and_mixed_jets.py	2206–2209 局部选基、三步反解及不交换算子的混合项	2206,2207,2208,2209	-	d34abbfc8f58341524226243f96997ef1dd9d61522361a5be051036d52f55af1	experiments/handbook_20261223/全量复算.txt#L1880-L1883	31f548794d6dc0b6b4dce09b996f469f0b5d30ab4ba79366203ac4e4cef4d37c
+conditional_bit_changes_matching_weights_and_prefix_growth.py	复算	experiments/handbook_20261223/conditional_bit_changes_matching_weights_and_prefix_growth.py	2210–2214 逐位信息分解、条件短名单、带权匹配与三列重排	2210,2211,2212,2213,2214	-	0d7f4909bc1807dd14a7403bd4db590c0fb63be4cad9c95b428811911af1614e	experiments/handbook_20261223/全量复算.txt#L1885-L1886	1a25ddc871c39b8965d4fdfd4ff4b588fbcdb69f8b306870c6104428f9e06c08
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
