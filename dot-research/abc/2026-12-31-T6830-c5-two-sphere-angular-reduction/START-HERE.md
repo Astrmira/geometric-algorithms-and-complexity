@@ -1,0 +1,1 @@
+Run python restore-evidence.py to recover all three exact, hash-pinned result files. The separate native commands listed in manifest.json regenerate them; root independently checked all three bytes/SHA. Only two-sphere balanced residual reduced, not solved; no free H(16,3) conclusion.
