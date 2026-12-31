@@ -1,0 +1,78 @@
+{
+  "DP": {
+    "stocks": 7,
+    "degenerate": 1,
+    "extremeVertices": 28,
+    "pairEdges": 118,
+    "shortestArcs": 23,
+    "exhaustiveMasks": 211,
+    "interiorGap": 1,
+    "fullVerification": 6
+  },
+  "I": {
+    "oracles": 364,
+    "edges": 551,
+    "systems": 2427,
+    "constantRejects": 1568,
+    "rootProducts": 649,
+    "rootCount": 2040,
+    "rootSplits": 3455,
+    "samples": 2585,
+    "failed": 294,
+    "safe": 70,
+    "witnessChecks": 290,
+    "vertexFiniteChecks": 0,
+    "denseChecks": 0,
+    "narrowMiss": 0,
+    "degenerate": 4,
+    "maxProductDegree": 16
+  },
+  "assertions": 33952,
+  "records": [
+    {
+      "kind": "interior-gap",
+      "lambda": [
+        "5",
+        "4"
+      ],
+      "extreme": 6,
+      "unrestricted": 4
+    },
+    {
+      "kind": "mixed",
+      "n": 4,
+      "extreme": 2,
+      "selected": 2
+    },
+    {
+      "kind": "mixed",
+      "n": 5,
+      "extreme": 4,
+      "selected": 1
+    },
+    {
+      "kind": "mixed",
+      "n": 6,
+      "extreme": 3,
+      "selected": 3
+    },
+    {
+      "kind": "mixed",
+      "n": 4,
+      "extreme": 4,
+      "selected": 4
+    },
+    {
+      "kind": "mixed",
+      "n": 5,
+      "extreme": 5,
+      "selected": 4
+    },
+    {
+      "kind": "mixed",
+      "n": 6,
+      "extreme": 4,
+      "selected": 3
+    }
+  ]
+}
