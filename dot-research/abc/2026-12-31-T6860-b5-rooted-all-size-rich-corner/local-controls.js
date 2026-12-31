@@ -1,0 +1,19 @@
+'use strict';const assert=require('assert/strict'),crypto=require('crypto');
+function rows(t,F,W){let R=[];for(let r=0;r<1<<t;r++)if(F.every(([a,b])=>!(r>>a&1&&r>>b&1)))R.push(r);let Q=W.map(w=>R.filter(r=>w.every(([i,s])=>(r>>i&1)===s)));assert(Q.every(x=>x.length));for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++)assert(!Q[i].some(r=>Q[j].includes(r)));return{rows:R,traceSizes:Q.map(x=>x.length)};}
+function faces(R){let D=new Set,F=[];for(let u=0;u<R.length;u++)for(let v of R[u]){assert(R[v].includes(u));if(D.has(u+','+v))continue;let a=u,b=v,f=[];do{let k=a+','+b;assert(!D.has(k));D.add(k);f.push(a);let P=R[b],c=P[(P.indexOf(a)+P.length-1)%P.length];a=b;b=c;}while(a!==u||b!==v);F.push(f);}assert.equal(R.length-D.size/2+F.length,2);return{faces:F.length,darts:D.size};}
+function keepPhysical(R,t,P,C,W){let chk=faces(R),occ=0,rich=0,ret=R.slice(0,2*t).map((Q,i)=>Q.filter(j=>j===(i^1)||j>=2*t)),deg=ret.map(x=>x.length-1);
+for(let i=0;i<W.length;i++){let [a,b]=W[i],o=2*t+i,pa=ret[a],pb=ret[b],j=pa.indexOf(o),k=pb.indexOf(o);assert(j>=0&&k>=0);let an=pa[(j+1)%pa.length],ap=pa[(j+pa.length-1)%pa.length],bn=pb[(k+1)%pb.length],bp=pb[(k+pb.length-1)%pb.length];assert(an===(a^1)||bp===(b^1));assert(bn===(b^1)||ap===(a^1));occ+=2;if(deg[a]>=2&&deg[b]>=2){assert(an===(a^1)||ap===(a^1));assert(bn===(b^1)||bp===(b^1));rich++;}}
+let edgeSet=new Set;for(let i=0;i<R.length;i++)for(let j of R[i])if(i<j)edgeSet.add(i+','+j);let expected=[...P,...C,...W.flatMap(([a,b],i)=>[[a,2*t+i],[b,2*t+i]])].map(([a,b])=>Math.min(a,b)+','+Math.max(a,b));assert.deepEqual([...edgeSet].sort(),expected.sort());return{...chk,cornerTests:occ,rich};}
+function subdivide(R,a,b,x){assert(R[a].includes(b)&&R[b].includes(a));R[a][R[a].indexOf(b)]=x;R[b][R[b].indexOf(a)]=x;R[x]=[a,b];}
+let R=[[1,2,3],[0,3,2],[0,1,3],[0,2,1]],W=[[0,2],[0,3],[1,2],[1,3]];W.forEach(([a,b],i)=>subdivide(R,a,b,4+i));let path=keepPhysical(R,2,[[0,1],[2,3]],[],W);let pathRows=rows(2,[],[[[0,1],[1,1]],[[0,1],[1,0]],[[0,0],[1,1]],[[0,0],[1,0]]]);
+// Actual A-cycle: p=0,q=2,x=4,y=6 active, matches adjacent 1,3,5,7.
+// Sphere cycle p-x-q-y; insert p-P-Q-q path in one disk, x-X-Y-y in other.
+R=Array.from({length:8},()=>[]);R[0]=[6,1,4];R[4]=[0,5,2];R[2]=[4,3,6];R[6]=[2,7,0]; // Need opposite-side rotations for crosscut path at x/y
+R[4]=[0,2,5];R[6]=[2,0,7];R[1]=[0,3];R[3]=[1,2];R[5]=[4,7];R[7]=[5,6];faces(R);W=[[0,4],[2,4],[2,6],[0,6]];W.forEach(([a,b],i)=>subdivide(R,a,b,8+i));let cyc=keepPhysical(R,4,[[0,1],[2,3],[4,5],[6,7]],[[1,3],[5,7]],W),cycRows=rows(4,[[0,1],[2,3]],[[[0,1],[2,1]],[[1,1],[2,1]],[[1,1],[3,1]],[[0,1],[3,1]]]);
+// Explicit abstract bad cycle+mixed and star+3 mixed, both have valid disjoint words.
+let Cbad=rows(5,[[0,1],[2,3],[2,4],[3,4]],[[[0,1],[2,1]],[[1,1],[2,1]],[[1,1],[3,1]],[[0,1],[3,1]],[[0,1],[4,1]],[[4,1],[0,0]]]);
+let Sbad=rows(4,[[1,2],[1,3],[2,3]],[[[0,1],[1,1]],[[0,1],[2,1]],[[0,1],[3,1]],[[1,1],[0,0]],[[2,1],[0,0]],[[3,1],[0,0]]]);
+function perms(A){return A.length<=1?[A]:A.flatMap((x,i)=>perms(A.filter((_,j)=>j!==i)).map(P=>[x,...P]));}
+// Local rotation enumeration: center has M and 3 old paths; three neighbors each M, chosen path, another old contact.
+let cases=0,pass=0,totalBad=0;for(let p of perms([0,1,2])){let center=[-1,...p];for(let s=0;s<8;s++){cases++;let bad=0;for(let i=0;i<3;i++){let j=center.indexOf(i),cn=center[(j+1)%4]===-1,cp=center[(j+3)%4]===-1;let nn=!!(s>>i&1),np=!nn;bad+=+!(cn||np)+ +!(nn||cp);}assert(bad>=1);totalBad+=bad;if(!bad)pass++;}}assert.equal(pass,0);
+let result={path,pathRows,cyc,cycRows,Cbad,Sbad,localRotations:{cases,pass,totalBad}};let sha=crypto.createHash('sha256').update(JSON.stringify(result)).digest('hex');console.log(JSON.stringify({...result,sha}));
