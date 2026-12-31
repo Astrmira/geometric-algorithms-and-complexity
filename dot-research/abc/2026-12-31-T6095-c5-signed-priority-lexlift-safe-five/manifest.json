@@ -1,0 +1,61 @@
+{
+  "name": "C5 all signed-priority infinitesimal parabolic lifts: safe five for every label pole, \u22656/21 original pole quantitative",
+  "entry": "python verify.py > replay.json; python dp.py; g++ -O3 -std=c++17 brute.cpp -o brute && ./brute > brute.txt; python check-counts.py",
+  "replay_shards": [
+    "replay-00.b64"
+  ],
+  "uncompressed_replay_bytes": 556050,
+  "uncompressed_replay_sha256": "14dfe42dcf2d6613cf55965e697a45c29e876aa41f928b768e9c418bc4603d96",
+  "two_native_geometry_replays_equal": true,
+  "independent_count_methods": 2,
+  "files": {
+    "proof.md": {
+      "bytes": 18486,
+      "sha256": "144b52142d5ca2d6e28c83df353da15152c472c04c5a275b60cc6da0de06693c"
+    },
+    "inputgen.py": {
+      "bytes": 814,
+      "sha256": "efd3dc38996a2130e977f858cc7a5e432a5fb2c19e2fde6b47663daedb9c2421"
+    },
+    "input.json": {
+      "bytes": 5774,
+      "sha256": "2a0194d8a9caa75e9d4f1f9adeefea4469e264d4c5f1ae69f67dbece3332198e"
+    },
+    "verify.py": {
+      "bytes": 5348,
+      "sha256": "a2ef96a5e3631645562ad7eb02898c0fddf0c1b5d967f7326e6c03014ae24b16"
+    },
+    "dp.py": {
+      "bytes": 1481,
+      "sha256": "c42f6bf3c11737573ccfa8225a8de863505af3a9625eed86b8698178828c574d"
+    },
+    "dp-result.json": {
+      "bytes": 13218,
+      "sha256": "2f6644a074ec2515be92370bde1f5088d35404f9d5ab790ceb31d5e5f37a4c1b"
+    },
+    "brute.cpp": {
+      "bytes": 1093,
+      "sha256": "09fff7d6ef8cbc254bb1f99f8ded6c611c8b3968b4be559ce42336290a3d446e"
+    },
+    "brute.txt": {
+      "bytes": 160,
+      "sha256": "20462587766497d718791cc781c9c05e3d784fb2700641e30236012f76bcc5c8"
+    },
+    "check-counts.py": {
+      "bytes": 926,
+      "sha256": "6c42fd2c7dc8d97e57a9682fd931272da58a3c340d62a1c169705ef6d23f37f3"
+    },
+    "count-replay.json": {
+      "bytes": 141,
+      "sha256": "cb0de2950c201e24d205fde86a077b341c5d508186669226dace3d1e614a82b7"
+    },
+    "summary.json": {
+      "bytes": 7719,
+      "sha256": "87ec258765dd7e06320a9eb87fd325a315dc2f5cb75d4269c8d7d951938c405e"
+    },
+    "replay-00.b64": {
+      "bytes": 17229,
+      "sha256": "8a57426cc35399660b46ff6ac80646a8786b27a9c0082d3a26adca0df17a8fe3"
+    }
+  }
+}
