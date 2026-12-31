@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "Global fixed law C3 first-rank defect a.e. absent; analytic nonconic leading little-o, all positive moments; no claimed sharp log or uniform in curve.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "c794ff09c4bb178e920214923334a5504d7d41f694c7a098b7db9d7c969f941f",
+      "bytes": 16376
+    },
+    {
+      "name": "check.py",
+      "sha256": "b3e5dc32b132668413b50b27e4d218dd8521d9176bc7dca4fb3906cbb258df9f",
+      "bytes": 1850
+    },
+    {
+      "name": "result.txt",
+      "sha256": "21c69b160b3db081fd280ac2cdbaaecaf5db688f4c58c8fd08f6caaef2e1f95b",
+      "bytes": 29
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 900 1954500 4500 10000",
+  "controls": "900 exact guard triple shift assignments, 1,954,500 total finite shift-bank sizes (not enumerated samples), 4500 stock endpoint checks, 10000 distinct witness list counts. Local actual physical control in dependency.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_generic_macro_log_saving_final/proof.md",
+    "c4_nonellipse_oval_loglog_lower_final/proof.md",
+    "c4_physical_interior_strips_and_conic_patch_final/proof.md"
+  ]
+}
