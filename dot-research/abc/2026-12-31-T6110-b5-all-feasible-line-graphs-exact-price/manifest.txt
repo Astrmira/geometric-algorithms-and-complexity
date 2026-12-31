@@ -1,0 +1,15 @@
+UNIVERSAL feasible line graph fixed marked rim exact paid price
+All paths flat PREFIX + "-" + listed filename:
+PREFIX=/agent_notes/geometry_campaign/abc-resume-20261229/b5-all-feasible-line-graphs-fixed-rim-exact-paid-price
+Eight complete files (proof two parts; read in order):
+proof-part1.md 32088 cb7d9cf56a2ca54646274e73b393ea6640203fa3ba1a136cf7fdabcef429b964
+proof-part2.md 19513 a994797332efafec3ba8344e850923012c4c2c90e51a6ba3bebd035d2d5b179e
+physical-replay.js 18813 c633163b91d9ca1160e651d92f285251a939b29140117ed19fab81de4359e4cf
+physical-native.json 1331 515be74ddc4260bde453cf74b632726e899234193ad7178fb2e1a4d9483d86e5
+dual-order-table-replay.js 1062 80b1902c0690a1ab0c845780753ce1dfb98a7f69e5efb53699c1424faebb6532
+dual-order-table-native.jsonl 258 2c8b47e7beccc0ada718c6c99692e897e46eed783fef0d9fc830734a2135c55d
+isolated-blocks-replay.js 4558 829da02673ce8d9be79c3b69917fa8353acb5d463e7c89b0a92d97ca2890249d
+isolated-blocks-native.json 220 43386c7750d5e6168279c994901deb257106ffbc0655e215f11300b895cf5dbb
+
+Three native stock Node runs exit0, exact deterministic (physical-replay.js, dual-order-table-replay.js, isolated-blocks-replay.js). Main 196 actual disks,762 diamonds incl396 dual/193 dual-center,6370 paid,250970 exact pair checks,28056 explicit rows,4553 full row pair checks,23 brute capacity selections. Dual local 720-order each exact: four survivors each type, zero mixed. Isolated order control all144 fixed-first orders,56 physically realizable actual disks,16 diamond H K122 all2,40 K222 (16 all contiguous price3,24 split price2),760 exact relations,384 two-active-coordinate middle-row obstruction checks.
+Analytic theorem assumes prior actual line-graph feasibility classification (only original bridge/cycle/diamond/K4 blocks, same-type cut vertices on diamond, K4 isolated); all nonisolated blocks exact 2|D|+|M|+Σ u_v−ν_c using both center incidences in a_v and tip incidences in b_v, full original d, retain cactus-only edges excluding M, isolated components as in proof. Core new proof dual tip wide duplicate compensation, dual center common-split and normal orientation allocations, explicit four-pair actual gadget, isolated block price and full component additivity via active counts. NO claim general arbitrary demand graph, free placement, or B2. This closes exact paid price for all feasible marked line graphs if independently accepted.
