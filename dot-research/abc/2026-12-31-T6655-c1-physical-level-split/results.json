@@ -1,0 +1,309 @@
+{
+  "banks": [
+    {
+      "m": [
+        2,
+        2
+      ],
+      "mixed": false,
+      "points": 4,
+      "queries": 16,
+      "signs": 64,
+      "direct": 64,
+      "cases": [
+        [
+          28,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          8
+        ]
+      ]
+    },
+    {
+      "m": [
+        2,
+        3
+      ],
+      "mixed": true,
+      "points": 7,
+      "queries": 36,
+      "signs": 252,
+      "direct": 252,
+      "cases": [
+        [
+          114,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          36,
+          0
+        ],
+        [
+          65,
+          25
+        ]
+      ]
+    },
+    {
+      "m": [
+        3,
+        3
+      ],
+      "mixed": true,
+      "points": 12,
+      "queries": 81,
+      "signs": 972,
+      "direct": 972,
+      "cases": [
+        [
+          432,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          162,
+          0
+        ],
+        [
+          258,
+          66
+        ]
+      ]
+    },
+    {
+      "m": [
+        2,
+        2,
+        2
+      ],
+      "mixed": false,
+      "points": 12,
+      "queries": 64,
+      "signs": 768,
+      "direct": 41,
+      "cases": [
+        [
+          320,
+          0
+        ],
+        [
+          64,
+          0
+        ],
+        [
+          160,
+          0
+        ],
+        [
+          176,
+          48
+        ]
+      ]
+    },
+    {
+      "m": [
+        2,
+        3,
+        2
+      ],
+      "mixed": true,
+      "points": 20,
+      "queries": 144,
+      "signs": 2880,
+      "direct": 152,
+      "cases": [
+        [
+          1212,
+          0
+        ],
+        [
+          228,
+          0
+        ],
+        [
+          648,
+          0
+        ],
+        [
+          656,
+          136
+        ]
+      ]
+    },
+    {
+      "m": [
+        3,
+        2,
+        3
+      ],
+      "mixed": true,
+      "points": 33,
+      "queries": 324,
+      "signs": 1500,
+      "direct": 73,
+      "cases": [
+        [
+          649,
+          0
+        ],
+        [
+          102,
+          0
+        ],
+        [
+          364,
+          0
+        ],
+        [
+          337,
+          48
+        ]
+      ]
+    },
+    {
+      "m": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "mixed": true,
+      "points": 32,
+      "queries": 256,
+      "signs": 1500,
+      "direct": 80,
+      "cases": [
+        [
+          632,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          400,
+          0
+        ],
+        [
+          320,
+          48
+        ]
+      ]
+    },
+    {
+      "m": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "mixed": true,
+      "points": 52,
+      "queries": 576,
+      "signs": 1200,
+      "direct": 53,
+      "cases": [
+        [
+          501,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          338,
+          0
+        ],
+        [
+          237,
+          24
+        ]
+      ]
+    }
+  ],
+  "points": 172,
+  "queries": 1497,
+  "simplifiedChecks": 9136,
+  "directPowerChecks": 1687,
+  "caseHitMiss": [
+    [
+      3888,
+      0
+    ],
+    [
+      664,
+      0
+    ],
+    [
+      2116,
+      0
+    ],
+    [
+      2065,
+      403
+    ]
+  ],
+  "noncancellationExponentChecks": 1323,
+  "reversalMaskBanks": [
+    {
+      "m": 2,
+      "d": 2,
+      "n": 4,
+      "N": 4,
+      "masks": 16,
+      "binaryHalfMarkChecks": 11
+    },
+    {
+      "m": 2,
+      "d": 3,
+      "n": 8,
+      "N": 12,
+      "masks": 4096,
+      "binaryHalfMarkChecks": 2510
+    },
+    {
+      "m": 3,
+      "d": 2,
+      "n": 9,
+      "N": 12,
+      "masks": 4096,
+      "binaryHalfMarkChecks": 0
+    },
+    {
+      "m": 2,
+      "d": 4,
+      "n": 16,
+      "N": 32,
+      "masks": 80,
+      "binaryHalfMarkChecks": 80
+    },
+    {
+      "m": 4,
+      "d": 2,
+      "n": 16,
+      "N": 24,
+      "masks": 80,
+      "binaryHalfMarkChecks": 0
+    }
+  ],
+  "upperChecks": 5030
+}
