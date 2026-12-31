@@ -271,7 +271,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "height_quantiles_and_affine_widths_of_algebraic_roots",
          "sparse_power_envelopes_and_tensor_elimination_on_three_roots",
          "branching_trees_adaptive_seeds_and_polynomial_carries",
-         "two_thresholds_contact_jets_and_implicit_derivatives")
+         "two_thresholds_contact_jets_and_implicit_derivatives",
+         "moving_minors_implicit_flows_and_three_step_boxes")
 
 
 def main():
