@@ -1,0 +1,22 @@
+{
+  "scope": "Empty invariant-coset degeneration, polynomial singular forward decay and reverse blowup; explicit nontransitive outer twisted conjugation SU(n) example",
+  "files": {
+    "proof.md": {
+      "sha256": "b7984b6253ee95b2de34a127be94a07c95ee6cf556ca9388a18014d67597e988",
+      "bytes": 9851
+    },
+    "check_rates.py": {
+      "sha256": "bf11ab7491828c0df24c6813ebf92015ccfafaf17065386d455262559158fc49",
+      "bytes": 1872
+    },
+    "replay.txt": {
+      "sha256": "dd6f53a8c154aa088e21d2235c5bb089028a5317c42744b3df1d3dc8432c9dba",
+      "bytes": 91
+    }
+  },
+  "replay": "python3 check_rates.py",
+  "dependencies": [
+    "compact_symmetry_orbit_smoothing_localization_final/proof.md"
+  ],
+  "controls": "132 exact reverse exponent controls, 300 numerical twisted unitary trace invariance controls."
+}

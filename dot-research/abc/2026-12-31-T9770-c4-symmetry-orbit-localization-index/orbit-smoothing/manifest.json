@@ -1,0 +1,24 @@
+{
+  "scope": "General compact connected group, connected left-right symmetry S: full-generating orbit analytic smoothing, degeneration localization, Σ empty and single invariant coset exact cases",
+  "files": {
+    "proof.md": {
+      "sha256": "6473b9cdb0995a8e7c749bb503abf06088c18386242dcb1f5dab6ba3e1ead10e",
+      "bytes": 21514
+    },
+    "check_orbits.py": {
+      "sha256": "2f5c0ef748694406abd178aad2342b3fbf312aa5dee213573e22d66881dc5461",
+      "bytes": 3921
+    },
+    "replay.txt": {
+      "sha256": "f2486e4c7526e0edc30df07610cb531b8f628ae87dc8322f0b7128ccb2c344a6",
+      "bytes": 180
+    }
+  },
+  "replay": "python3 check_orbits.py",
+  "dependencies": [
+    "central_simple_singular_young_entropy_final/proof.md",
+    "nonabelian_one_sided_tube_young_final/proof.md",
+    "global_rankone_single_singular_input_addendum/proof.md"
+  ],
+  "controls": "80 finite action banks, 1200 exact minimal orbit-coset identities, 10000 proper-coset candidates; 23 exact actual SO3 loop-rank stocks/1179 derivative vectors; 410 polynomial sublevel controls."
+}

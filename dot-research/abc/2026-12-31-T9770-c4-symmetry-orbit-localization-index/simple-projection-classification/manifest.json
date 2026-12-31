@@ -1,0 +1,23 @@
+{
+  "scope": "Exact proper/full projection classification for simple compact Lie symmetry degeneration; maximal matched subgroup exact analytic laws and unmatched vanishing",
+  "files": {
+    "proof.md": {
+      "sha256": "b666fc29417be6d57433fa1317b2e383b46f1d3762493e2ccaa1e851d74b8a95",
+      "bytes": 9837
+    },
+    "check_projection.py": {
+      "sha256": "15c6de734f75b6acd877a09ab070d42cf376b74d740d1d1d37fd18422bc9e79f",
+      "bytes": 2917
+    },
+    "replay.txt": {
+      "sha256": "f134cd92288bebf3f0d754c40c3a14a592c237c3d57d0352d9a4d453e182585e",
+      "bytes": 172
+    }
+  },
+  "replay": "python3 check_projection.py",
+  "dependencies": [
+    "compact_symmetry_orbit_smoothing_localization_final/proof.md",
+    "symmetry_empty_degeneration_rates_outer_conjugation_final/proof.md"
+  ],
+  "controls": "A5 59 subgroups/21 maximal; 100 actual correlated proper projection banks/6000 point checks; 780 full projection, 26460 maximal compatibility exact checks (finite algebra checks, not connected Lie estimates)."
+}
