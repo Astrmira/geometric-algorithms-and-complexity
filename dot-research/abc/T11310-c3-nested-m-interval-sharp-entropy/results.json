@@ -1,0 +1,396 @@
+{
+  "scope": "exact integer phase partitions and full-window breakpoint max, exhaustive finite nested insertion DP; asymptotic proof analytical",
+  "counter": {
+    "assertions": 12015782,
+    "seedBanks": 5,
+    "exactPhaseRootChecks": 328,
+    "largeThresholdCases": 20,
+    "splitBreakpointCandidates": 113588,
+    "integerGapFeasibilityChecks": 11674500,
+    "largeThresholdNets": 113588,
+    "smallDPInstances": 24,
+    "smallDPStates": 16128,
+    "smallDPEdges": 81408,
+    "smallRecoveredThresholdChecks": 156
+  },
+  "large": [
+    {
+      "log2N": 24,
+      "m": "1",
+      "thresholdCandidates": 588,
+      "maxRatioExact": "524287/262144",
+      "maxRatioApprox": 1.9999961853027344,
+      "worstThreshold": "64"
+    },
+    {
+      "log2N": 24,
+      "m": "2",
+      "thresholdCandidates": 599,
+      "maxRatioExact": "255/127",
+      "maxRatioApprox": 2.0078740157480315,
+      "worstThreshold": "262144"
+    },
+    {
+      "log2N": 24,
+      "m": "5",
+      "thresholdCandidates": 572,
+      "maxRatioExact": "1023/511",
+      "maxRatioApprox": 2.0019569471624266,
+      "worstThreshold": "163840"
+    },
+    {
+      "log2N": 24,
+      "m": "8",
+      "thresholdCandidates": 547,
+      "maxRatioExact": "1023/511",
+      "maxRatioApprox": 2.0019569471624266,
+      "worstThreshold": "262144"
+    },
+    {
+      "log2N": 40,
+      "m": "1",
+      "thresholdCandidates": 1621,
+      "maxRatioExact": "2147483647/1073741824",
+      "maxRatioApprox": 1.9999999990686774,
+      "worstThreshold": "1024"
+    },
+    {
+      "log2N": 40,
+      "m": "2",
+      "thresholdCandidates": 1641,
+      "maxRatioExact": "4095/2047",
+      "maxRatioApprox": 2.0004885197850513,
+      "worstThreshold": "1073741824"
+    },
+    {
+      "log2N": 40,
+      "m": "5",
+      "thresholdCandidates": 1642,
+      "maxRatioExact": "16383/8191",
+      "maxRatioApprox": 2.0001220852154806,
+      "worstThreshold": "671088640"
+    },
+    {
+      "log2N": 40,
+      "m": "32",
+      "thresholdCandidates": 1623,
+      "maxRatioExact": "65535/32767",
+      "maxRatioApprox": 2.000030518509476,
+      "worstThreshold": "1073741824"
+    },
+    {
+      "log2N": 56,
+      "m": "1",
+      "thresholdCandidates": 3193,
+      "maxRatioExact": "46079/29313",
+      "maxRatioApprox": 1.571964657319278,
+      "worstThreshold": "2458157144726"
+    },
+    {
+      "log2N": 56,
+      "m": "2",
+      "thresholdCandidates": 3194,
+      "maxRatioExact": "184319/117254",
+      "maxRatioApprox": 1.5719634298190253,
+      "worstThreshold": "1229078572362"
+    },
+    {
+      "log2N": 56,
+      "m": "5",
+      "thresholdCandidates": 3194,
+      "maxRatioExact": "184319/117254",
+      "maxRatioApprox": 1.5719634298190253,
+      "worstThreshold": "3072696430905"
+    },
+    {
+      "log2N": 56,
+      "m": "128",
+      "thresholdCandidates": 3192,
+      "maxRatioExact": "377487359/240137540",
+      "maxRatioApprox": 1.571963129962937,
+      "worstThreshold": "38408705280"
+    },
+    {
+      "log2N": 80,
+      "m": "1",
+      "thresholdCandidates": 6481,
+      "maxRatioExact": "6758399/4573920",
+      "maxRatioApprox": 1.4775944922517228,
+      "worstThreshold": "264308420305522916"
+    },
+    {
+      "log2N": 80,
+      "m": "2",
+      "thresholdCandidates": 6482,
+      "maxRatioExact": "6758399/4573920",
+      "maxRatioApprox": 1.4775944922517228,
+      "worstThreshold": "528616840611045832"
+    },
+    {
+      "log2N": 80,
+      "m": "5",
+      "thresholdCandidates": 6482,
+      "maxRatioExact": "13516799/9147841",
+      "maxRatioApprox": 1.4775944400432846,
+      "worstThreshold": "660771050763807290"
+    },
+    {
+      "log2N": 80,
+      "m": "1024",
+      "thresholdCandidates": 6482,
+      "maxRatioExact": "1730150399/1170923761",
+      "maxRatioApprox": 1.477594405909404,
+      "worstThreshold": "1057233681222090752"
+    },
+    {
+      "log2N": 128,
+      "m": "1",
+      "thresholdCandidates": 16513,
+      "maxRatioExact": "1137512022015/785938244392",
+      "maxRatioApprox": 1.447330028957907,
+      "worstThreshold": "432963237695381331358096937"
+    },
+    {
+      "log2N": 128,
+      "m": "2",
+      "thresholdCandidates": 16514,
+      "maxRatioExact": "1137512022015/785938244392",
+      "maxRatioApprox": 1.447330028957907,
+      "worstThreshold": "865926475390762662716193874"
+    },
+    {
+      "log2N": 128,
+      "m": "5",
+      "thresholdCandidates": 16514,
+      "maxRatioExact": "1137512022015/785938244392",
+      "maxRatioApprox": 1.447330028957907,
+      "worstThreshold": "2164816188476906656790484685"
+    },
+    {
+      "log2N": 128,
+      "m": "65536",
+      "thresholdCandidates": 16514,
+      "maxRatioExact": "582406155272191/402400381129122",
+      "maxRatioApprox": 1.4473300289576736,
+      "worstThreshold": "55419294425008810413836402688"
+    }
+  ],
+  "small": [
+    {
+      "n": 6,
+      "m": 1,
+      "window": [
+        2,
+        5
+      ],
+      "optimalNestedRatio": "3/3"
+    },
+    {
+      "n": 6,
+      "m": 2,
+      "window": [
+        2,
+        5
+      ],
+      "optimalNestedRatio": "5/5"
+    },
+    {
+      "n": 6,
+      "m": 3,
+      "window": [
+        2,
+        5
+      ],
+      "optimalNestedRatio": "5/5"
+    },
+    {
+      "n": 6,
+      "m": 4,
+      "window": [
+        2,
+        5
+      ],
+      "optimalNestedRatio": "5/5"
+    },
+    {
+      "n": 7,
+      "m": 1,
+      "window": [
+        2,
+        6
+      ],
+      "optimalNestedRatio": "3/2"
+    },
+    {
+      "n": 7,
+      "m": 2,
+      "window": [
+        2,
+        6
+      ],
+      "optimalNestedRatio": "6/6"
+    },
+    {
+      "n": 7,
+      "m": 3,
+      "window": [
+        2,
+        6
+      ],
+      "optimalNestedRatio": "6/6"
+    },
+    {
+      "n": 7,
+      "m": 4,
+      "window": [
+        2,
+        6
+      ],
+      "optimalNestedRatio": "6/6"
+    },
+    {
+      "n": 8,
+      "m": 1,
+      "window": [
+        2,
+        7
+      ],
+      "optimalNestedRatio": "3/2"
+    },
+    {
+      "n": 8,
+      "m": 2,
+      "window": [
+        2,
+        7
+      ],
+      "optimalNestedRatio": "4/3"
+    },
+    {
+      "n": 8,
+      "m": 3,
+      "window": [
+        2,
+        7
+      ],
+      "optimalNestedRatio": "7/7"
+    },
+    {
+      "n": 8,
+      "m": 4,
+      "window": [
+        2,
+        7
+      ],
+      "optimalNestedRatio": "7/7"
+    },
+    {
+      "n": 9,
+      "m": 1,
+      "window": [
+        2,
+        8
+      ],
+      "optimalNestedRatio": "3/2"
+    },
+    {
+      "n": 9,
+      "m": 2,
+      "window": [
+        2,
+        8
+      ],
+      "optimalNestedRatio": "5/4"
+    },
+    {
+      "n": 9,
+      "m": 3,
+      "window": [
+        2,
+        8
+      ],
+      "optimalNestedRatio": "8/8"
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "window": [
+        2,
+        8
+      ],
+      "optimalNestedRatio": "8/8"
+    },
+    {
+      "n": 10,
+      "m": 1,
+      "window": [
+        2,
+        9
+      ],
+      "optimalNestedRatio": "3/2"
+    },
+    {
+      "n": 10,
+      "m": 2,
+      "window": [
+        2,
+        9
+      ],
+      "optimalNestedRatio": "5/4"
+    },
+    {
+      "n": 10,
+      "m": 3,
+      "window": [
+        2,
+        9
+      ],
+      "optimalNestedRatio": "9/9"
+    },
+    {
+      "n": 10,
+      "m": 4,
+      "window": [
+        2,
+        9
+      ],
+      "optimalNestedRatio": "9/9"
+    },
+    {
+      "n": 11,
+      "m": 1,
+      "window": [
+        2,
+        10
+      ],
+      "optimalNestedRatio": "3/2"
+    },
+    {
+      "n": 11,
+      "m": 2,
+      "window": [
+        2,
+        10
+      ],
+      "optimalNestedRatio": "4/3"
+    },
+    {
+      "n": 11,
+      "m": 3,
+      "window": [
+        2,
+        10
+      ],
+      "optimalNestedRatio": "4/3"
+    },
+    {
+      "n": 11,
+      "m": 4,
+      "window": [
+        2,
+        10
+      ],
+      "optimalNestedRatio": "10/10"
+    }
+  ]
+}
