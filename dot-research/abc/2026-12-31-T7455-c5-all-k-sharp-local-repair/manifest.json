@@ -1,0 +1,63 @@
+{
+  "title": "Exact local split capacities for every target cardinality in ordinary Euclidean GP stocks",
+  "entry": "python -B construct.py && python -B audit.py",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 13173,
+      "sha256": "e696dcec726bb6c8960ebf0de22b2fd21ad9ba0648b7b2cc010f13af63a2b6e6"
+    },
+    {
+      "file": "construct.py",
+      "bytes": 13320,
+      "sha256": "a23c881d03f8a5d8addb6d472aca9a1e42e7a7aa0d866588be42d7f838848a59"
+    },
+    {
+      "file": "audit.py",
+      "bytes": 2782,
+      "sha256": "0cd6a5959d960c381ea8dc3e4b29591bc532e99019c102647636e6fd48223bea"
+    },
+    {
+      "file": "polar.py",
+      "bytes": 9740,
+      "sha256": "47febd00f5e6dbc57229f79bcc1e56211b0b15f29fafd203a0c8bfe5133c40b0"
+    },
+    {
+      "file": "core.py",
+      "bytes": 4809,
+      "sha256": "5e9ecaa4fbc32ed0e38d371fe9d14c6188a2bc82de47016861bd306b9a190edc"
+    },
+    {
+      "file": "codim.py",
+      "bytes": 7125,
+      "sha256": "91ea7028d120c744fb4af23dc8baafe9facec51e6fa37fc4aa5985d57acdc496"
+    }
+  ],
+  "generated": [
+    {
+      "file": "replay.json",
+      "bytes": 2322768,
+      "sha256": "7f1bf5c7f8348b8d334ea97413ad8ce4f01f9b826e6f006d20135f85117964a1"
+    },
+    {
+      "file": "audit.json",
+      "bytes": 5589,
+      "sha256": "eab1b019a34416285793decdd99a0efbb6fd3fed54a3b20d410245e49a592895"
+    }
+  ],
+  "counts": {
+    "literal_controls": 20,
+    "affine_gp": 1016,
+    "lifted_gp": 504,
+    "lower_full_simplices": 184,
+    "minimal_absent_targets": 42,
+    "proper_repair_score_witnesses": 61,
+    "ord_score_comparisons": 23874,
+    "masks": 7040,
+    "independent_circuits": 504,
+    "independent_repair_signs": 514,
+    "polar_pair_checks": 118,
+    "noncrossing_checks": 32
+  },
+  "scope": "Local, not summed or unrestricted H16."
+}

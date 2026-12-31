@@ -1,0 +1,3 @@
+# Independent root replay
+
+The complete generated replay is split into 18 consecutive base64 fragments of its XZ-compressed bytes. Concatenate `part-00.b64` through `part-17.b64` in numeric order, base64-decode, and XZ-decompress to `replay.json`. Compressed SHA256: `f4b00e27573cd51980f27f0124d52c09b2ff8d74d9d16c474d87a17ab94939a4` (800796 bytes). Raw SHA256: `7f1bf5c7f8348b8d334ea97413ad8ce4f01f9b826e6f006d20135f85117964a1` (2322768 bytes). `audit.json` SHA256: `eab1b019a34416285793decdd99a0efbb6fd3fed54a3b20d410245e49a592895` (5589 bytes). Re-run the constructor and independent audit using the manifest entry. Both hashes matched in root's native run. Scope is local, not an unrestricted H(16,3) witness.
