@@ -1,0 +1,11 @@
+All-size exact triangular-windmill marked price and arbitrary selected-port clique lemma
+Prefix: /agent_notes/geometry_campaign/abc-resume-20261229/b5-triangle-windmill-all-size-marked-price-and-selected-port-cliques
+Five files:
+proof.md 27498 a70e04401450665508be3fe6cbc4256b3856d340cafef8a37ebcbe54ba27abb1
+physical-replay.js 5509 1ac0d176b46653afec7a6f6a6b1fdddfa0e134266a2d8f9f51349116c4b3da9b
+physical-native.json 3328 5cdda889e31a3a242f8f8ecd5be08ad3992111d5364d1bdc4bf229ea0b895461
+relaxation-replay.js 2602 539e38357a36faf28d53b3af4766969fca9bc28edf111e870225a36eef3ccc9d
+relaxation-native.jsonl 3136 2fa0d3c71e1fc7581153bd88c0fd73318878be98e805aaa7bcced60f8052a1d6
+
+Run stock Node: node physical-replay.js; node relaxation-replay.js. Both native exit 0 on repeated runs, exact deterministic output. Physical control 441 disks (all ternary block orientations through r5, random r6..18), 6450 paid pairs, 81562 darts, 86031 exact relations, 78203 legal Boolean rows, 32895 explicit row pair checks. Relaxation exact necessary cover search: all crossing masks r2..3, all-cross r4, 13 completed stocks, no caps. Larger ordinary r4 and r>=5 optional brute relaxation was stopped and is not used. All-size proof analytic.
+Theorem: Original windmill of r triangles sharing one vertex, no further original attachments. All feasible marked orders have contiguous 3-label blocks. Let x=# blocks with c at end (crossed). Exact price r1=2,r2=4; r>=3: 3r-2 if x<=1, 3r-3 if x>=2. General selected-port common-rim clique lemma: m roots, k specified one-literal distinct external selected ports; exact extra private pairs max(0,m-1-min(2,k)) at any marked order. Scope no direct old-old comparisons, common disk rim; not arbitrary triangle-containing cactus prices. Dependencies: earlier circular active-clique rank, no-shatter, matched conflict routes and all-degree quartet rank, and ordinary quartet force-tree equivalence (reproved locally).

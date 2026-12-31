@@ -1,0 +1,28 @@
+'use strict';const assert=require('assert/strict'),H=require('crypto').createHash('sha256');
+function alt(a,b,c,d){if(new Set([a,b,c,d]).size<4)return false;if(a>b)[a,b]=[b,a];return (a<c&&c<b)!==(a<d&&d<b);}
+function cycles(R){let seen=new Set,F=[];for(let a=0;a<R.length;a++)for(let b of R[a])if(!seen.has(a+','+b)){let u=a,v=b,L=[];do{let key=u+','+v;assert(!seen.has(key));seen.add(key);L.push(u);let j=R[v].indexOf(u);assert(j>=0);[u,v]=[v,R[v][(j+R[v].length-1)%R[v].length]];}while(u!==a||v!==b);F.push(L);}assert.equal(R.length-R.reduce((s,x)=>s+x.length,0)/2+F.length,2);return F;}
+function outer(F,n){return F.length===2*n&&F.every((a,j)=>a<2*n&&F[(j+1)%F.length]===(a<n?n+(a+n-1)%n:a-n));}
+function addOp(R,op,n){let Fs=cycles(R),out=[];for(let F of Fs){if(outer(F,n))continue;for(let i=0;i<F.length;i++)if(F[i]===op.a){let js=op.b===null?[-1]:F.flatMap((v,j)=>v===op.b?[j]:[]);for(let j of js){let Q=R.map(r=>r.slice()),path=[op.a,...op.mid,...(op.b===null?[]:[op.b])];while(Q.length<=Math.max(...path))Q.push([]);let insert=(k,v)=>{let root=F[k],u=F[(k+F.length-1)%F.length],z=Q[root].indexOf(u);assert(z>=0);if(Q[root].includes(v))return false;Q[root].splice(z,0,v);return true;};if(!insert(i,path[1]))continue;if(j>=0&&!insert(j,path.at(-2)))continue;for(let l=1;l<path.length-(j>=0?1:0);l++){let v=path[l];assert(!Q[v].length);Q[v]=[path[l-1],...(l+1<path.length?[path[l+1]]:[])];}let F2=cycles(Q);assert(F2.some(f=>outer(f,n)));out.push(Q);}}}return out;}
+
+
+
+
+function run(r,kind,flip,mode,T){let n=3*r,N=2*n,R=Array.from({length:N},()=>[]);for(let i=0;i<n;i++){R[i]=[n+i,n+(i+n-1)%n];R[n+i]=[(i+1)%n,i];}
+let next=N,group=[],ops=[],snap=[],pair=()=>{let p=next;next+=2;return[p,p+1]},edge=(a,b)=>ops.push({a,b,mid:[]}),S=[],x=kind.filter(Boolean).length,y=r-x,chosen=x===0?mode%r:-1;
+for(let i=0;i<r;i++){
+if(kind[i]){let [a,b,c]=flip[i]?[3*i+1,3*i+2,3*i]:[3*i,3*i+1,3*i+2],[p,q]=pair();group.push({a,b,c,p,q,cross:true});ops.push({a,b:c,mid:[p,q]});edge(b,p);ops.push({a,b,mid:pair()});S.push({v:q,sel:true});}
+else{let [a,c,b]=[3*i,3*i+1,3*i+2];group.push({a,b,c,cross:false});if(i===chosen){let [p,q]=pair();ops.push({a,b:c,mid:[p,q]});S.push({v:q,sel:true});let [u,w]=pair();ops.push({a:b,b:c,mid:[u,w]});S.push({v:w,sel:true});}
+else{let [p,q]=pair();ops.push({a,b:c,mid:[q,p]});edge(b,q);S.push({v:a,sel:false},{v:b,sel:false});}}}
+snap.push({i:ops.length,X:S.map(z=>z.v)});
+while(S.length>3){let k=S.filter(z=>z.sel).length,J=[];for(let j=0;j<S.length-1;j++){let a=S[j],b=S[j+1];if(!a.sel&&!b.sel)continue;if(k===2&&a.sel&&b.sel)continue;J.push(j);}assert(J.length);let j=J[mode%J.length],[a,b]=S.slice(j,j+2),[p,q]=pair();ops.push({a:a.v,b:b.v,mid:[p]});edge(a.v,b.v);ops.push({a:p,b:null,mid:[q]});S.splice(j,2,{v:q,sel:true});snap.push({i:ops.length,X:S.map(z=>z.v)});}
+for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){let a=S[i],b=S[j];if(!a.sel&&!b.sel)ops.push({a:a.v,b:b.v,mid:pair()});else edge(a.v,b.v);}
+let states=0;function dfs(A,i){states++;let h=snap.find(x=>x.i===i);if(h&&!cycles(A).some(f=>!outer(f,n)&&h.X.every(z=>f.includes(z))))return null;if(i===ops.length)return A;for(let B of addOp(A,ops[i],n)){let z=dfs(B,i+1);if(z)return z;}return null;}
+let Q=dfs(R,0);assert(Q,'no rotation '+r+','+kind+','+flip+','+mode);assert(cycles(Q).some(f=>outer(f,n)));let K=(Q.length-N)/2,price=r===1?2:r===2?4:x<=1?3*r-2:3*r-3;assert.equal(K,price);let cls=Array(n),isLeg=Array(n);for(let i=0;i<r;i++){let G=group[i];for(let v of [G.a,G.b,G.c])cls[v]=i;isLeg[G.a]=isLeg[G.b]=true;isLeg[G.c]=false;}
+let W=Q.slice(0,n).map(A=>A.filter(z=>z>=N).map(z=>z-N)),E=Array.from({length:2*K},()=>[]);for(let a=N;a<Q.length;a++)for(let b of Q[a])if(b>a&&(a-N>>1)!==(b-N>>1)){E[(a-N)^1].push(b-N);E[(b-N)^1].push(a-N);}
+let C=W.map(A=>{let U=new Set(A),L=[...U];for(let j=0;j<L.length;j++)for(let z of E[L[j]])if(!U.has(z)){U.add(z);L.push(z);}assert(L.every(z=>!U.has(z^1)));return U;});
+let want=(a,b)=>cls[a]===cls[b]||isLeg[a]&&isLeg[b];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){assert.equal(W[i].some(z=>C[j].has(z^1)),want(i,j));T.relations++;}
+for(let i=0;i<r;i++)if(kind[i]){let h=group[i].p-N;for(let v of [group[i].a,group[i].b])assert(C[v].has(h));assert(C[group[i].c].has(h^1));for(let j=0;j<r;j++)if(i!==j)for(let v of [group[j].a,group[j].b])assert(C[v].has(h^1));}
+if(K<=15){let tr=W.map(()=>[]);for(let z=0;z<1<<K;z++){let yes=h=>(z>>(h>>1)&1)===(h&1?0:1);if(E.some((L,a)=>yes(a)&&L.some(b=>!yes(b))))continue;T.rows++;for(let i=0;i<n;i++)if(W[i].every(yes))tr[i].push(z);}for(let i=0;i<n;i++){assert(tr[i].length);for(let j=i+1;j<n;j++){assert.equal(!tr[i].some(z=>tr[j].includes(z)),want(i,j));T.fullRelations++;}}}
+T.stocks++;T.maxR=Math.max(T.maxR,r);T.paid+=K;T.darts+=Q.reduce((s,A)=>s+A.length,0);T.faceStates+=states;let key=r+','+x;T.count[key]=(T.count[key]||0)+1;H.update(JSON.stringify({r,kind,flip,mode,Q}));if(r<=3&&!T.small.some(b=>b.r===r&&b.x===x))T.small.push({r,x,K,Q,kind,flip});}
+let T={stocks:0,maxR:0,paid:0,darts:0,relations:0,rows:0,fullRelations:0,faceStates:0,count:{},small:[]};for(let r=1;r<=5;r++){let K=3**r;for(let m=0;m<K;m++){let L=Array.from({length:r},(_,i)=>Math.floor(m/3**i)%3),kind=L.map(z=>z>0),flip=L.map(z=>z===2);run(r,kind,flip,m,T);}}
+let seed=824123;function rand(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n;}for(let r=6;r<=18;r++)for(let z=0;z<6;z++)run(r,Array.from({length:r},()=>rand(3)>0),Array.from({length:r},()=>rand(2)),rand(100),T);console.log(JSON.stringify({T,sha:H.digest('hex')}));
