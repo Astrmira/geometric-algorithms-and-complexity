@@ -1,0 +1,5 @@
+# B5 universal biconnected-block prepaid-port decomposition (fixed marked rim)
+
+For arbitrary H in the original no-direct old-old comparison model, the exact global price decomposes into local biconnected block port prices plus a single bit at each cut root. Feasibility iff each block is realizable in its inherited rim and no cross-block chord crossing occurs. Local port prices for general biconnected blocks remain unknown; no arbitrary-H price algorithm is implied.
+
+Root independently read the full proof and regenerated the 699 actual rotation controls: parsed JSON MATCH. Independent geometric-lane hostile reviewer also checked the unit implication, productive pruning, unique shared-center connected branch, physical contraction, row extension, route localization, and upper hull gluing without finding a gap. A minor explicit endpoint case: if selected a has no own shared prefix on the route and its first original direct contact reaches a q-side in branch B_b, the new edge q_a OR q_b directly gives p_a ⇒ q_b, preserving that conflict (symmetric endpoint case). This is already covered by Section 5's transfer rules. No new claim beyond the stated model.
