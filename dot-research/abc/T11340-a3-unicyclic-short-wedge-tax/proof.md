@@ -1,0 +1,25 @@
+# A3 unicyclic residual coefficient improves to 2(1+M)
+
+Let M=2.19606131416... denote the previously frozen sharp diameter/non-Gabriel-edge ratio in a strict greedy cycle (a3-cycle-gabriel-scale-sharp). In particular every cycle with a closed-Gabriel-defective edge e=su satisfies diam(C)<=M|e| (distance ties permitted). Keeping all earlier hypotheses of a3-unicyclic-tax (finite distinct planar sites, no three collinear, ties allowed), replace the prior cost coefficient 4M~8.784 by **2(1+M)~6.392**. More exactly for any strict navigating G of cycle rank beta=1, its only cyclic block C, residual bridges R_b, residual internal edges R_C, and defective internal edges Q, there is a plane strict navigating graph J retaining every original bridge cut and every original strong Gabriel edge with:
+
+length(J)-W_0 <= W(R_b)+W(R_C minus Q)+2(1+M) W(Q).
+
+This is a refinement of the earlier constructive upper, not a claimed optimal cost constant. beta=0 remains exact equality.
+
+## Short true first-wedge lemma
+
+For some source s and common visible true helper u (length ell), use the constrained Delaunay triangulation of the true block sites and distant auxiliary constraints from the earlier simultaneous bridge-cut completion. If su is present as a real edge, buy it. Otherwise the initial triangle wedge at s around the su ray has other endpoints v,w. Let s be origin. Nonnegative coefficients alpha,beta express u=alpha v+beta w. They are strictly positive by no-three-collinear. The local convex lift along visible su guarantees
+
+ell^2 >= alpha |v|^2 + beta |w|^2 .
+
+This is exactly the earlier directional wedge inheritance proof (paraboloid interpolation at the first supporting affine facet, equivalently nondecreasing lift slopes along visible su). It implies min(|v|,|w|)<=ell: if both were >ell then the right side would exceed ell(alpha|v|+beta|w|), which is at least ell|u|=ell² by the triangle inequality. Moreover at least one SHORT endpoint is TRUE, since every auxiliary z was chosen farther from any actual target s than all actual source points of the block. In particular |z-s|>|u-s|. Thus if both wedge endpoints true, their sum of lengths is <=ell+D, where D is the true block diameter. If exactly one true, its length <=ell (the other endpoint is a distant auxiliary). The earlier wedge inheritance property already proves that keeping all true wedge edges covers every actual target assigned to u despite excluding fake points. There is no need to alter triangulation or the target assignment.
+
+The same proof applies to artificial-vertex high-lift wedges when the auxiliary lifted heights have been raised sufficiently beyond ell² in source-anchored comparisons: then each such vertex contributes an effective height >ell|z|, and the contradiction goes through with positive coefficients. This is a general local short-real-edge mechanism but the only new global constant claimed here is the unicyclic one.
+
+## Proof of new bound
+
+Each non-Gabriel original cycle edge e=su was handled at both directed endpoints by the previous sparse bridge-cut procedure: if rays block su, all inward gates improve all targets previously covered by that direction, and protected triangle descent gives one common visible true helper no longer than L=|e|. If unblocked, helper u itself has length L. Apply the preceding length-refined wedge bound to each direction. The cost of all bought (true) first-wedge edges for this direction is <= L+D. Deduplication and edges already retained can only reduce the total charge. Therefore charge per removed defective *undirected* edge is <=2(L+D)<=2(1+M)L by the sharp cycle diameter theorem. All other old edges are preserved, strict navigation and actual plane embedding are exactly the earlier construction. Summing proves the claimed block-local residual bound. Since defective edges are residual and all original residual bridges retained, the multiplicative constant relative to unrestricted optimum cycle rank1 is at most 2(1+M). This strictly improves 4M since M>1.
+
+## Exact control
+
+check.js is the former unicyclic-tax native replay with additional checks of each actual first wedge. It runs the same 806 integer stocks and 4806 input graph attempts (1266 trees/unicyclic graphs admitted). For every nontrivial wedge the positive angular coefficients and alpha|v|²+beta|w|²<=ell² are checked directly in BigInt after using the integer orientation denominator; every virtual endpoint's distance >ell also checked. All 1292 directed replacement records have a true edge with length<=helper, including 385 with two true wedge edges and 907 with just one. There are426 explicit rational lift inequalities and41 auxiliary-long comparisons, 16 actual blocked/shortened helper cases. The original global navigation, plane/cut and prior diameter<=3L checks remain: 39056 original rows,20455 cut pairs,19649 sparse pair intersection checks. The sharper M is invoked from the previously frozen analytic exact diameter proof, not estimated from these random stocks.
