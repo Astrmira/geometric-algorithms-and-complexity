@@ -1,0 +1,22 @@
+{
+  "scope": "Ordered/unordered angular anchor matching equivalence for δ≤1, distinct n≥4, including wrap; editorial correction to HD proof R nondecreasing.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 3559,
+      "sha256": "6ff7756170bec034fd3dd4abcd7342b5c643fee1eae81d8b644b4f5b083f7d52"
+    },
+    {
+      "file": "check-swap.py",
+      "bytes": 974,
+      "sha256": "844bcea6bbdff36a29052e0f22159666c58d40aa8917dd1bd5699e027e0d63be"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 95,
+      "sha256": "f0b6d0176fdaca4d0005dc5697d18eec1d4700e0232d9052cbdc0335d8070433"
+    }
+  ],
+  "replay": "python3 -B check-swap.py",
+  "result": "MATCH 4209 distinct stocks, 2352 adjacent swaps including 123 cyclic wrap swaps."
+}

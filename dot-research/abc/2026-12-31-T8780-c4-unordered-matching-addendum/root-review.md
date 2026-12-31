@@ -1,0 +1,1 @@
+Root checked that nonadjacent inversions impossible for distinct n≥4 at δ≤1, simultaneous disjoint adjacent swaps preserve each anchor bound and cyclic wrap order. Native exact replay matches 4,209 stocks, 2,352 swaps, 123 wraps. Ordered angular perturbation coefficients extend to unordered bijective matching under same bound through δ=1 only; no δ>1 claim.
