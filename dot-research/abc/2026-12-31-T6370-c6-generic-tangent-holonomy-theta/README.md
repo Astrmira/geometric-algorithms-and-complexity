@@ -1,0 +1,3 @@
+# C6 generic spherical tangent-line coplanarity via holonomy
+
+Chord Householder reflection transports a projective tangent line, triangular detours realize arbitrary reflections, and generic forbidden-theta common invariant axis constraints are proper algebraic sets. For generic distinct macro stock uniformly over all tangent assignments, blocks with at least five vertices are cycles; the entire tangent coplanarity graph is planar and four-colorable even before strict support selection. This does not apply to nongeneric macro stocks or all C6 facets. Root independently reviewed the reflection surjectivity, path parity, rank-polynomial and block arguments and ran all rational native holonomy controls: parsed JSONL MATCH.
