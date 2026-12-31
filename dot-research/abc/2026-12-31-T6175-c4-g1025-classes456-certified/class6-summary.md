@@ -1,0 +1,1 @@
+G=41/4 class6 complete independent checker: 223080 rows incl box,72 leaves,18 splits,3721 weights,0 holes. 90 records raw104268 SHA 154ef9d8f90a0ebf9b463cc4fa4083e5b9c80194870b01b4196bea1e059c12ee; XZ27252 SHA 6f154de4dd8e6c8a1b173f4cf990bb8913cddc718d7d43d0f736df38e3f5d846. Check sibling c4_g1025_exact_class4 checker.py header 6 4. No global.

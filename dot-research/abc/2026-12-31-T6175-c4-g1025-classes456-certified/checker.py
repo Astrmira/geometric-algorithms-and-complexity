@@ -1,0 +1,329 @@
+import itertools,math,collections,functools,sys,json,hashlib
+from fractions import Fraction as F
+holes=[]
+branchpack=[]
+Cmb=itertools.combinations
+W=[215983604105390,247415886053887,247965641867775,1653244581380607,9081999628173343,9081999632367647,9082137067126815]
+inds=range(8); edges=list(Cmb(inds,2));tris=sorted(Cmb(inds,3),key=lambda t:(t[2],t[0]));tn={t:i for i,t in enumerate(tris)}; en={t:i for i,t in enumerate(edges)}
+qsets=list(Cmb(inds,4))
+N=28;ID=84;M=86;K=87
+def label(i,j):return en[tuple(sorted((i,j)))]
+def parity(t):return sum(a>b for a,b in Cmb(t,2))%2
+def code(w,p):return sum((((w>>tn[tuple(sorted(p[i] for i in t))])&1)^parity(tuple(p[i] for i in t)))<<j for j,t in enumerate(tris))
+def valid(code):
+ for q in qsets:
+  zz=[(code>>tn[t])&1 for t in Cmb(q,3)]
+  if sum(x!=y for x,y in zip(zz,zz[1:]))>1:return False
+ return True
+TS=[(p,[(tn[tuple(sorted(p[i] for i in t))],parity(tuple(p[i] for i in t))) for t in tris]) for p in itertools.permutations(inds)]
+def tints(graph):
+ colors={};parts={}
+ for e in graph:
+  if e in colors:continue
+  colors[e]=0;todo=[e]
+  while todo:
+   u=todo.pop();parts[u]=e
+   for v in graph[u]:
+    if v not in colors:colors[v]=1-colors[u];todo.append(v)
+    elif colors[v]==colors[u]:raise AssertionError
+ return colors,parts
+def atlas8(w):
+ codes={}
+ for p,t in TS:
+  v=sum((((w>>i)&1)^s)<<j for j,(i,s) in enumerate(t))
+  if valid(v):codes[p]=v
+ possible={}
+ for a,b in Cmb(inds,2):
+  transitions=set()
+  for p,v in codes.items():
+   i=p.index(a)
+   if i==7 or p[i+1]!=b:continue
+   q=p[:i]+(b,a)+p[i+2:]
+   if q not in codes:continue
+   k=min(i,5)
+   flag=((v>>tn[k,k+1,k+2])&1)^int(i<6)
+   transitions.add((v,label(i,i+1),flag))
+  if transitions:possible[a,b]=sorted(transitions)
+ key=min(possible,key=lambda p:(len(possible[p]),p))
+ cases=possible[key];assert len(cases)==2
+ a,b=key;seen=set()
+ def trans(p,v):
+  i=p.index(a);k=min(i,5)
+  return (v,label(i,i+1),((v>>tn[k,k+1,k+2])&1)^int(i<6))
+ for p,v in codes.items():
+  i=p.index(a)
+  if i==7 or p[i+1]!=b:continue
+  q=p[:i]+(b,a)+p[i+2:]
+  if q not in codes:continue
+  pp=q[::-1];assert pp in codes
+  r,t=trans(p,v),trans(pp,codes[pp])
+  assert r in cases and t in cases and r!=t
+  seen.add((r,t))
+ assert len(seen)==2
+ return key,cases,len(codes)
+AT=[atlas8(w) for w in W]
+print('projection cases',[(a,len(b),c) for a,b,c in AT],flush=True)
+# Get the original chart routine source and conform dimension constants.
+src="\"\"\"复核七点双度量下界的枚举、分枝证书、四元多项式和上界构造用到的根区间。\"\"\"\nfrom pathlib import Path\nimport json\n\nHERE = Path(__file__).resolve().parent\nif not __debug__:\n    raise RuntimeError(\"请保留断言\")\n\n\ndef certificate(name):\n    return (HERE / \"certificates\" / name).read_text(encoding=\"utf-8-sig\")\n\n# 对所有三元组符号按次序回溯。每补一个符号就核对刚好补全的四元组，并禁止同一度量的两条相交对角线。\nimport math, itertools, collections, base64, zlib, functools\nfrom fractions import Fraction as F\n\nCmb = itertools.combinations\ninds = range(7)\nedges = list(Cmb(inds, 2))\ntris = sorted(Cmb(inds, 3), key=lambda t: (t[2], t[0]))\ntn = {t: i for i, t in enumerate(tris)}\nen = {t: i for i, t in enumerate(edges)}\n\n\ndef label(i, j):\n    return en[tuple(sorted((i, j)))]\n\n\ndef blocks(p, v):\n    return [tuple(p[i] for i in t) for t in Cmb(range(len(p)), v)]\n\n\ndef parity(v):\n    return sum(i > j for i, j in Cmb(v, 2)) % 2\n\n\nqsets = list(Cmb(inds, 4))\ncloses = [[] for _ in tris]\nfor q in qsets:\n    a, b, c, d = q\n    st = [tn[t] for t in Cmb(q, 3)]\n    closes[max(st)].append((st, (label(a, c), label(b, d)), (label(a, d), label(b, c))))\n\n\ndef tints(graph):\n    colors = {}\n    parts = {}\n    for e in graph:\n        if e in colors:\n            continue\n        root = e\n        todo = [e]\n        colors[e] = 0\n        while todo:\n            u = todo.pop()\n            parts[u] = root\n            for v in graph[u]:\n                if v not in colors:\n                    colors[v] = 1 - colors[u]\n                    todo.append(v)\n                elif colors[v] == colors[u]:\n                    return None, None\n    return colors, parts\n\n\ndef test_signatures():\n    res = set()\n    b = [0] * 35\n\n    def visit(i, graph):\n        if i == 35:\n            res.add(sum(x << j for j, x in enumerate(b)))\n            return\n        for bit in [0, 1]:\n            b[i] = bit\n            g = graph.copy()\n            for st, one, two in closes[i]:\n                z = [b[j] for j in st]\n                if sum(x != y for x, y in zip(z, z[1:])) > 1:\n                    break\n                if z[0] == z[3]:\n                    l, r = one\n                elif z[1] != z[2]:\n                    l, r = two\n                else:\n                    continue\n                g[l] = g.get(l, ()) + (r,)\n                g[r] = g.get(r, ()) + (l,)\n            else:\n                if not closes[i] or tints(g)[0] != None:\n                    visit(i + 1, g)\n\n    visit(0, {})\n    return sorted(res, key=lambda s: (s % 2**20, s >> 20))\n\n\ndef tra(p):\n    for t in tris:\n        a = tuple(p[i] for i in t)\n        yield tn[tuple(sorted(a))], parity(a)\n\n\ndef test_atlas():\n    codes = test_signatures()\n    assert len(codes) == 2268, len(codes)\n    inventory = set(codes)\n    taken = {}\n    T = {p: list(tra(p)) for p in itertools.permutations(inds)}\n    pairs = json.loads(certificate(\"plan.json\"))\n    atlas = json.loads(certificate(\"replay-atlas.json\"))[\"orbits\"]\n    assert len(pairs) == len(atlas) == 31\n    for j, idx, a, b in pairs:\n        known = atlas[j]\n        w = codes[idx]\n        assert idx == next(i for i, s in enumerate(codes) if s not in taken)\n        assert w == known[\"rep\"][0] + (known[\"rep\"][1] << 20)\n        labels = {}\n        low = 2**35\n        for p, t in T.items():\n            v = sum((((w >> k) & 1) ^ z) << i for i, (k, z) in enumerate(t))\n            rev = int(f\"{v:035b}\"[::-1], 2)\n            low = min(low, rev, rev ^ ((1 << 35) - 1))\n            if v in inventory:\n                assert taken.setdefault(v, j) == j\n                labels[p] = v\n        assert str(low) == known[\"canon\"]\n        transitions = set()\n        for p, u in labels.items():\n            i = p.index(a)\n            if i == 6 or p[i + 1] != b:\n                continue\n            q = p[:i] + (b, a) + p[i + 2 :]\n            if q not in labels:\n                continue\n            k = min(i, 4)\n            flag = ((u >> tn[k, k + 1, k + 2]) & 1) ^ int(i < 5)\n            transitions.add((u, label(i, i + 1), flag))\n        assert transitions == {\n            (row[\"s\"][0] + (row[\"s\"][1] << 20), row[\"e\"], row[\"bound\"]) for row in known[\"sw\"]\n        }\n    assert set(taken) == inventory\n    for j, idx, *_ in pairs:\n        assert taken[codes[idx] ^ ((1 << 35) - 1)] == atlas[j][\"mirror\"]\n    print(\n        \"七点方向符号与交换全表\",\n        len(codes),\n        len(pairs),\n        sum(len(y[\"sw\"]) for y in atlas),\n        flush=True,\n    )\n    return atlas\n\n\natlas = test_atlas()\n\n\n# 用稀疏整数线性形式重建三个方向坐标系中的必要不等式。每一条都约去正公因子。\ndef tangent_rows(G):\n    @functools.lru_cache(None)\n    def arc(y):\n        if y > 1:\n            lo, hi = arc(1 / y)\n            return p0 / 2 - hi, p1 / 2 - lo\n        if y > F(1, 2):\n            lo, hi = arc((1 - y) / (1 + y))\n            return p0 / 4 - hi, p1 / 4 - lo\n        # 24 项后为正余项。\n        s = sum(y ** (4 * i + 1) / (4 * i + 1) - y ** (4 * i + 3) / (4 * i + 3) for i in range(12))\n        return s, s + y**49 / 49\n\n    a, b = arc(F(1, 5))\n    c, d = arc(F(1, 239))\n    p0, p1 = 16 * a - 4 * d, 16 * b - 4 * c\n    assert F(314, 100) < p0 < p1 < F(355, 113)\n    out = [(G, 0), (1 / G, 1 - 1 / G)]\n    for n in [200, 190, 180, 160, 140, 120, 100, 80, 60, 55, 50]:\n        slope = F(n, 100)\n        t2 = (G - slope) / (G * (slope * G - 1))\n        T = 10**11\n        lo = F(math.isqrt((T * T * t2) // 1), T)\n        hi = lo + F(1, T)\n        assert lo * lo <= t2 < hi * hi\n        v = 2 * (arc(hi * G)[1] - slope * arc(lo)[0]) / p0\n        z = F(math.ceil(10000 * v), 10000)\n        assert z >= v\n        out.append((slope, z))\n    return out\n\n\nG0 = F(101, 50)\nr0 = F(711, 500)\nq0 = (r0 + 1 / r0) / 2\nassert r0 * r0 > G0 and F(1192, 1000) ** 2 < r0\nassert (r0 - 1) / (2 * F(1192, 1000)) < F(57, 1000) * F(314, 100)\nassert (q0 - 1) / 2 < F(1, 100) * F(314, 100)\nassert F(489, 493) > F(199, 200) ** 2\ntans = tangent_rows(G0)\n\n\ndef unit(c):\n    return ((c, 1),)\n\n\ndef times(r, fac=-1):\n    return tuple((e, w * fac) for e, w in r)\n\n\ndef diff(i, j):\n    return unit(i) + times(unit(j))\n\n\ndef form(*args):\n    v = [0] * 67\n    D = math.lcm(*(c.denominator for row in args for j, c in row))\n    for row in args:\n        for j, c in row:\n            v[j] += c.numerator * (D // c.denominator)\n    g = math.gcd(*v)\n    if g > 1:\n        v = [w // g for w in v]\n    return tuple(v)\n\n\none0 = unit(66)\nmargin = unit(65)\n\n\ndef charts(code, vertical, bound):\n    # 第一个坐标系为中点，另两个分别针对两种度量。\n    sig = {t: 1 if (code >> tn[t]) & 1 else -1 for t in tris}\n    base = set()\n    graph = collections.defaultdict(list)\n    arcs = []\n    quads = []\n    rank = {}\n    adj = [1 << i for i in range(21)]\n    for t in tris:\n        a, b, c = t\n        names = [label(a, b), label(a, c), label(b, c)][:: sig[t]]\n        for i, j in Cmb(names, 2):\n            rank[i, j] = 1\n            rank[j, i] = 0\n            adj[i] |= 1 << j\n        for off in (0, 21, 42):\n            for i, j in zip(names, names[1:]):\n                base.add(form(diff(off + i, off + j), margin))\n    for k in range(21):\n        for i in range(21):\n            if (adj[i] >> k) & 1:\n                adj[i] |= adj[k]\n    for i in range(21):\n        for off in [0, 21, 42]:\n            r = unit(i + off)\n            base.add(form(r, times(one0)))\n            if i == vertical:\n                for k in [-1, 1]:\n                    base.add(form(times(r, k), times(one0, -bound * k)))\n            else:\n                base.add(form(r, margin, times(one0)))\n                base.add(form(margin, times(r)))\n        u = diff(21 + i, i) + diff(66, 63)\n        v = diff(42 + i, i) + diff(66, 64)\n        for row, h in ((u, F(57, 1000)), (v, F(57, 1000)), (u + v, F(1, 100))):\n            for sg in [1, -1]:\n                base.add(form(times(row, sg), times(one0, -h)))\n    for i, j in Cmb(range(21), 2):\n        if not (adj[i] >> j) & 1:\n            if not (adj[j] >> i) & 1:\n                continue\n            i, j = j, i\n        a = diff(j, i)\n        d = diff(j + 21, i + 21)\n        e = diff(j + 42, i + 42)\n        for u, v, w in [(a, d, e), (one0 + times(a), one0 + times(d), one0 + times(e))]:\n            for t in [v, w]:\n                base.add(form(t, times(u, -r0)))\n                base.add(form(times(u, 1 / r0), times(t)))\n            for h, k in (\n                (v + times(u), r0 - 1),\n                (w + times(u), r0 - 1),\n                (w + times(v), r0 - 1 / r0),\n                (v + w + times(u, -2), 2 * (q0 - 1)),\n            ):\n                for sg in [1, -1]:\n                    base.add(form(times(h, sg), times(u, -k)))\n    for a, b, c, d in qsets:\n        z = [sig[t] for t in Cmb((a, b, c, d), 3)]\n        if z[0] != z[3] and z[1] == z[2]:\n            continue\n        pairs = ((label(a, b), label(c, d)), (label(a, c), label(b, d)), (label(a, d), label(b, c)))\n        e, f = pairs[1 if z[0] == z[3] else 2]\n        graph[e].append(f)\n        graph[f].append(e)\n        quads.append((e, f))\n        for (i, t), (j, k) in itertools.permutations(pairs, 2):\n            for p, r in [(j, k), (k, j)]:\n                U = diff(i, p) + times(one0, rank[i, p])\n                V = diff(r, t) + times(one0, rank[r, t])\n                phase = diff(i, t) + diff(p, r) + times(one0, rank[i, p] - rank[r, t])\n                arcs.append((U, V, phase))\n                for slope, y0 in tans:\n                    base.add(form(U, times(V, -slope), times(one0, -y0)))\n    col, parts = tints(graph)\n    roots = list(dict.fromkeys(parts.values()))\n\n    def inscribed(a, b, j, off):\n        i, k = label(a, j), label(b, j)\n        if rank[k, i]:\n            i, k = k, i\n        return one0 + diff(off + i, off + k) if a < j < b else diff(off + k, off + i)\n\n    def owner(e, f, o):\n        return form(*(inscribed(*edges[e], j, o) for j in edges[f]), times(one0))\n\n    for mix in itertools.product([0, 1], repeat=len(roots) - 1):\n        cs = (0,) + mix\n        restr = set()\n        for e, f in quads:\n            if col[e] ^ cs[roots.index(parts[e])]:\n                e, f = f, e\n            restr.update([owner(e, f, 21), owner(f, e, 42)])\n        yield cs, sorted(base | restr), arcs\n\n\ndef rankproof(atlas):\n    def readcert(t):\n        return json.loads(certificate(t + \".json\"))\n\n    certs = readcert(\"base-certificates\")\n    for f in (\"nonlinear-2\", \"nonlinear-29a\", \"nonlinear-29b\"):\n        for enc in readcert(f):\n            defl = zlib.decompressobj()\n            obj = defl.decompress(base64.b64decode(enc, validate=True), 4000000)\n            assert defl.eof and not defl.unused_data\n            certs.append(json.loads(obj))\n    recovered = set()\n    counts = collections.Counter()\n\n    def walk(lst, arcs, t):\n        if t[0] == \"L\":\n            den, weights = t[1]\n            target = [0] * 67\n            assert int(den) > 0\n            counts[\"叶片\"] += 1\n            for i, a in weights:\n                assert 0 <= i < len(lst) and int(a) > 0\n                counts[\"正系数项\"] += 1\n                for j, b in enumerate(lst[i]):\n                    target[j] += b * int(a)\n            assert min(target) >= 0 and target[65] >= int(den), (target, den)\n            return\n        tp, i, w, d, branches = t\n        assert tp == \"B\" and len(branches) == 5 and 0 <= i < len(arcs)\n        w = F(w)\n        d = F(d)\n        assert 0 < d < F(1, 2) and w > 1\n        y = F(355, 113) * d\n        # 排除越过正弦函数最大值后取较小上界的情形。\n        assert y < F(157, 100)\n        high = sum((-1) ** k * y ** (2 * k + 1) / math.factorial(2 * k + 1) for k in range(9))\n        assert high**2 < F(199, 200) ** 2 * G0 / w * ((w - 1) / (G0 - 1)) ** 2\n        u, v, z = arcs[i]\n        s = u + times(v, -w)\n        walk(lst + [form(s)], arcs, branches[0])\n        for j, child in zip(range(-2, 2), branches[1:]):\n            walk(\n                lst\n                + [\n                    form(times(s)),\n                    form(times(z), times(one0, 2 * (j + d))),\n                    form(z, times(one0, -2 * (j + 1 - d))),\n                ],\n                arcs,\n                child,\n            )\n\n    for c in certs:\n        j = int(c[\"k\"].split(\"-\")[0])\n        assert c[\"G\"] == [[a] for a in inds]\n        assert any(\n            all(item[k] == c[k] for k in (\"s\", \"e\", \"bound\", \"G\")) for item in atlas[j][\"sw\"]\n        )\n        key = (j, tuple(c[\"s\"]), c[\"e\"], c[\"bound\"])\n        assert key not in recovered\n        recovered.add(key)\n        cases = list(charts(c[\"s\"][0] + (c[\"s\"][1] << 20), c[\"e\"], c[\"bound\"]))\n        assert len(cases) == len(c[\"cases\"])\n        for (mix, lst, arcs), item in zip(cases, c[\"cases\"]):\n            counts[\"着色\"] += 1\n            assert tuple(item[\"mask\"]) == mix\n            walk(lst, arcs, item.get(\"tree\", [\"L\", item.get(\"cert\")]))\n    direct = {x[0] for x in recovered}\n    assert all(sum(t[0] == j for t in recovered) == len(atlas[j][\"sw\"]) for j in direct)\n    rest = set(range(31)) - direct - {atlas[j][\"mirror\"] for j in direct}\n    assert rest == {21, 30} and all(atlas[j][\"canon\"] == \"35619836\" for j in rest)\n    assert (len(recovered), counts[\"着色\"], counts[\"叶片\"], counts[\"正系数项\"]) == (54, 78, 370, 7959)\n    print(\"七点线性证书\", len(recovered), dict(counts), \"余下方向类\", rest, flush=True)\n\n\nrankproof(atlas)\n\ndef last_case():\n    # 用原序表的位序（先末标，再首标和中标）恢复两轴、分离符号和九组相交对角线。\n    assert atlas[21][\"rep\"] == [254, 31231] and atlas[21][\"mirror\"] == 30\n    code = 254 + (31231 << 20)\n\n    def sign(a, b, c):\n        row = (a, b, c)\n        bit = (code >> tn[tuple(sorted(row))]) & 1\n        return (2 * bit - 1) * (-1) ** parity(row)\n\n    assert max(sign(2, 5, i) for i in (0, 1)) < 0 < min(sign(2, 5, i) for i in (3, 4, 6))\n    assert max(sign(3, 4, i) for i in (1, 2, 5)) < 0 < min(sign(3, 4, i) for i in (0, 6))\n    assert sign(2, 6, 0) == sign(2, 6, 4) == sign(0, 5, 3) == 1\n    cuts = set()\n    for quad in qsets:\n        coeff = [(-1)**i * sign(*(quad[:i]+quad[i+1:])) for i in range(4)]\n        if sum(coeff) == 0:\n            pair = [''.join(str(v) for v, a in zip(quad, coeff) if a == b) for b in (1, -1)]\n            cuts.add('/'.join(sorted(pair)))\n    assert cuts == set(\"02/15 03/16 04/16 04/36 14/23 14/35 24/35 26/35 26/45\".split())\n    print(\"剩余类的两轴分离及九组交叉通过\")\n\n\nlast_case()\n\n# 对余下有向类的同一个无向构型，直接重建两个多项式并自选二分顺序。\nimport sympy as sy\n\n\ndef verify_poly(polys):\n    for name, p in polys:\n        shape = tuple(d + 1 for d in p.degree_list())\n        den, grid = p.clear_denoms(convert=True)\n        grid = grid.as_dict()\n        points = list(itertools.product(*map(range, shape)))\n        for a, d in enumerate(shape):\n            div = math.lcm(*(math.comb(d - 1, i) for i in range(d)))\n            new = {}\n            for key in points:\n                t = key[a]\n                new[key] = sum(\n                    int(grid.get(key[:a] + (i,) + key[a + 1 :], 0))\n                    * math.comb(t, i)\n                    * (div // math.comb(d - 1, i))\n                    for i in range(t + 1)\n                )\n            grid = new\n            den = int(den) * div\n\n        def split(g, a):\n            n = shape[a] - 1\n            p = {}\n            q = {}\n            for key in points:\n                if key[a] != 0:\n                    continue\n                l = [g[key[:a] + (i,) + key[a + 1 :]] for i in range(n + 1)]\n                for t in range(n + 1):\n                    p[key[:a] + (t,) + key[a + 1 :]] = l[0] << (n - t)\n                    q[key[:a] + (n - t,) + key[a + 1 :]] = l[-1] << (n - t)\n                    l = [v + w for v, w in zip(l, l[1:])]\n            return (p, q)\n\n        passed = []\n\n        def dfs(g, den, depth):\n            if min(g.values()) > 0:\n                passed.append((depth, sy.Rational(min(g.values()), den)))\n                return\n            assert depth < 15\n            choices = []\n            for a in range(4):\n                n = shape[a] - 1\n                p, q = split(g, a)\n                score = (\n                    sum(v <= 0 for v in p.values()) + sum(v <= 0 for v in q.values()),\n                    -min(min(p.values()), min(q.values())) / 2**n,\n                )\n                choices.append((score, a, p, q))\n            score, a, p, q = min(choices)\n            for side in (p, q):\n                dfs(side, den << (shape[a] - 1), depth + 1)\n\n        dfs(grid, den, 0)\n        print(\n            name,\n            p.degree_list(),\n            len(passed),\n            \"块，最大深度\",\n            max(t[0] for t in passed),\n            \"全局正下界\",\n            min(t[1] for t in passed),\n        )\n\n\nx, y, z, w = X = sy.symbols(\"x y z w\")\nx, y, z, w = [sy.Poly(v, *X, domain=sy.QQ) for v in X]\nK = sy.Rational(101, 50) ** 2\nh = K / (K - 1)\nC = h + (K - h) * x\ns = h + (C - h) * y\nr = 1 + ((K - 1) * s * (1 / K) - 1) * z\nJ = 1 + w * (r - 1)\nD0 = 2 * s * (K * (K - 1) * s - (K**2 - 1) * r)\nN = r * (\n    J * s * s\n    + r * C\n    + K * (r - J) * s * (s - r)\n    - K * s * ((K - 1) * s - K * r) * ((r - 2) * C - J)\n)\nP = (K - 1) ** 2 * N**2 - r * J * D0**2 * ((K - 1) ** 2 * C - K * (C - 1) ** 2)\nverify_poly([(\"N\", N), (\"P\", P)])\n\n# 单独检查 7DR 采用的代数值，只核对给出的式子和区间，不将受限族极值当作原问题的全局下界。\nzeta = sy.symbols(\"zeta\")\nM0 = sy.Poly(116 * zeta**4 - 648 * zeta**3 + 360 * zeta**2 - 92 * zeta + 9, zeta)\nassert M0.count_roots(0, 1) == 1\n(lo, hi) = next(v for v, cnt in M0.intervals(eps=sy.Rational(1, 10**30)) if 0 < v[0] < v[1] < 1)\n\n\ndef ratio(t):\n    return (t + 1 / t) ** 2\n\n\nll = (-54346 * hi**3 + 298049 * lo**2 - 115939 * hi + 33741) / 2835\nrr = (-54346 * lo**3 + 298049 * hi**2 - 115939 * lo + 33741) / 2835\nassert ratio(sy.Rational(\"2.36550083843849\")) < ll <= rr < ratio(sy.Rational(\"2.36550083843853\"))\nprint(\"受限族代数值的有理区间通过。\")\n"
+assert hashlib.sha256(src.encode()).hexdigest()=='b269328458ac2cce0fbd997da63ffc416c68b464963c6930f3adce4aef93569c'
+tangent=src[src.index('def tangent_rows'):src.index('G0 = F(101, 50)')]
+assert tangent.count('def tangent_rows(G):')==1
+tangent=tangent.replace('def tangent_rows(G):','def tangent_rows(G,special):')
+assert tangent.count('for n in [200, 190, 180, 160, 140, 120, 100, 80, 60, 55, 50]:')==1
+tangent=tangent.replace('for n in [200, 190, 180, 160, 140, 120, 100, 80, 60, 55, 50]:','for n in special:')
+exec(tangent)
+def unit(c):return ((c,1),)
+def times(r,fac=-1):return tuple((e,w*fac) for e,w in r)
+def diff(i,j):return unit(i)+times(unit(j))
+@functools.lru_cache(maxsize=200000)
+def form(*args):
+    D=math.lcm(*(c.denominator for row in args for j,c in row))
+    g=0;v={}
+    for row in args:
+        for j,c in row:v[j]=v.get(j,0)+c.numerator*(D//c.denominator)
+    g=math.gcd(*v.values())
+    return tuple(v.get(i,0)//g if g>1 else v.get(i,0) for i in range(88))
+one0=unit(87);margin=unit(86)
+def make_constants(G):
+ global G0,r0,q0,hm,hz,tans,rtans
+ G0=F(G);r0=F(math.isqrt((10**8*G0)//1)+1,10**4);q0=(r0+1/r0)/2
+ rlow=F(math.isqrt((10**12*r0)//1),10**6)
+ def arct_upper(x):return sum((-1)**k*x**(2*k+1)/(2*k+1) for k in range(9))
+ pilo=16*sum((-1)**k*F(1,5)**(2*k+1)/(2*k+1) for k in range(8))-4*arct_upper(F(1,239))
+ assert pilo>F(314159,100000)
+ hm=F(math.ceil(10**6*arct_upper((r0-1)/(2*rlow))/pilo),10**6)
+ hz=F(math.ceil(10**6*arct_upper((q0-1)/2)/pilo),10**6)
+ assert rlow**2<=r0 and r0**2>G0 and 0<(r0-1)/(2*rlow)<1 and 0<(q0-1)/2<1
+ tans=tangent_rows(G0,[n for n in range(20,401,10) if 1/G0<F(n,100)<G0])
+ rtans=tangent_rows(r0,[n for n in range(20,301,5) if 1/r0<F(n,100)<r0])
+chart=src[src.index('def charts'):src.index('def rankproof')]
+# TOKENIZE only the dimension literals, and replace original displacement constants.
+import re
+chart=re.sub(r'\b(21|42|63|64|65|66|67)\b',lambda m:str({21:28,42:56,63:84,64:85,65:86,66:87,67:88}[int(m[0])]),chart)
+chart=chart.replace("F(57, 1000)","hm").replace("F(1, 100)","hz")
+chart=chart.replace('for t in [v, w]:\n                base.add', 'for t in [v, w]:\n                for sl,ix in rtans[2:]:\n                    base.add(form(t,times(u,-sl),times(one0,-ix)))\n                    base.add(form(u,times(t,-sl),times(one0,-ix)))\n                base.add')
+chart=chart.replace('for h, k in (', 'for sl,ix in tans[2:]:\n                base.add(form(v,times(w,-sl),times(one0,-ix)))\n                base.add(form(w,times(v,-sl),times(one0,-ix)))\n            for h, k in (')
+exec(chart)
+
+
+
+def mkcomp(code):
+ sig={t:1 if (code>>tn[t])&1 else -1 for t in tris};rank={}
+ for t in tris:
+  a,b,c=t;names=[label(a,b),label(a,c),label(b,c)][::sig[t]]
+  for i,j in Cmb(names,2):rank[i,j]=1;rank[j,i]=0
+ def inscribed(a,b,j,off):
+  i,k=label(a,j),label(b,j)
+  if rank[k,i]:i,k=k,i
+  return one0+diff(off+i,off+k) if a<j<b else diff(off+k,off+i)
+ out={}
+ for off in (0,28,56):
+  comp=[]
+  for a,b,c in tris:
+   A=[(label(a,b),inscribed(a,b,c,off)),(label(a,c),inscribed(a,c,b,off)),(label(b,c),inscribed(b,c,a,off))]
+   for (i,u),(j,v) in Cmb(A,2):
+    row=u+times(v)
+    comp.append((i,j,row))
+  out[off]=comp
+ return out
+make_constants('10')
+assert [(a,len(b),c) for a,b,c in AT]==[((0,6),2,108),((0,5),2,126),((0,1),2,102),((0,1),2,90),((0,6),2,180),((0,2),2,108),((0,3),2,108)]
+# Physical reversal of the covector interchanges the two transition charts, so
+# the first chart of each pair is necessary for any actual realization.
+def sinc_bounds(x):
+ if not x:return F(1),F(1)
+ assert 0<x<F(314159,100000)
+ hi=sum((-1)**k*x**(2*k)/math.factorial(2*k+1) for k in range(9))
+ lo=hi-x**18/math.factorial(19)
+ assert lo>0 and lo<=hi
+ return lo,hi
+@functools.lru_cache(None)
+def ratio_coeff(s):
+ assert s>1
+ if s*s-4*s+1<=0:return F(1)
+ N=128;hi=F(355,113)/(s+1)
+ assert s*hi<F(314159,100000)
+ best=F(1)
+ for j in range(N):
+  a=hi*j/N;b=hi*(j+1)/N
+  l=sinc_bounds((s-1)*b)[0];u=sinc_bounds(s*a)[1]*sinc_bounds(a)[1]
+  best=min(best,l*l/u)
+ return best
+
+
+terms=0;leaves=0;splits=0
+# Shared immutable base rows with a small per-path suffix; indexing is identical
+# to literal base + suffix concatenation, but avoids copying >220k references
+# at every branch.
+class RowBank:
+ def __init__(self,base,extra=()):
+    self.base=base;self.extra=tuple(extra)
+ def __len__(self):return len(self.base)+len(self.extra)
+ def __getitem__(self,i):
+    if i<len(self.base):return self.base[i]
+    return self.extra[i-len(self.base)]
+ def __add__(self,extra):return RowBank(self.base,self.extra+tuple(extra))
+def checkcert(rows,cert):
+ global terms,leaves
+ den=int(cert["den"]);target=[0]*88
+ co=cert.get("coord",87)
+ assert den>0 and co in (86,87)
+ for i,v in cert["weights"]:
+  assert type(i)==int and 0<=i<len(rows) and int(v)>0
+  ww=int(v)
+  for j,a in enumerate(rows[i]):
+   if a:target[j]+=a*ww
+  terms+=1
+ assert min(target)>=0 and target[co]>=den
+ assert [[j,str(v)] for j,v in enumerate(target) if v]==cert["target"]
+ leaves+=1
+def walk(rows,arcs,comps,c,path,seenb,seenl):
+ global splits
+ if path in c["bank"]:
+  assert path not in seenl and path not in c["branches"];seenl.add(path)
+  checkcert(rows,c["bank"][path]);return
+ if path not in c["branches"]:
+  if partial:holes.append((c["cls"],path));return
+  raise AssertionError(("missing exact subtree",c["cls"],path))
+ assert path not in seenb;seenb.add(path);splits+=1
+ kind,*arg=c['branches'][path]
+ if kind in ('cycle','cycle_prefix'):
+  off,C=arg;assert off in (0,28,56) and len(C)>=2
+  arcs0=[];children=[]
+  for ci,sg in C:
+   assert type(ci)==int and 0<=ci<len(comps[off]) and sg in (-1,1)
+   i,j,row=comps[off][ci]
+   if sg==1:arcs0.append((j,i))
+   else:arcs0.append((i,j));row=times(row)
+   children.append([form(row)])
+  starts=[a for a,b in arcs0];ends=[b for a,b in arcs0]
+  assert len(set(starts))==len(C) and sorted(starts)==sorted(ends)
+  D=dict(arcs0);v=starts[0];seen=set()
+  while v not in seen:seen.add(v);v=D[v]
+  assert v==starts[0] and len(seen)==len(C)
+  prefix=[]
+  for i,rr in enumerate(children):
+   walk(rows+prefix+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+   if kind=='cycle_prefix':prefix=prefix+[tuple(-q for q in rr[0])]
+  return
+
+ if kind in ('sine_cycle_prefix','sine_cycle_prefix_tight'):
+  off,C,P,S=arg
+  assert type(off)==int and off in (0,28,56)
+  k=len(C)
+  assert k>=3 and len(set(C))==k and all(type(j)==int and 0<=j<28 for j in C)
+  assert len(P)==k and all(type(j)==int for j in P) and sorted(P)==list(range(k))
+  assert len(S)==k and all(type(j)==int and j in (0,1) for j in S)
+  code=int(c['s'])
+  sig={t:1 if (code>>tn[t])&1 else -1 for t in tris};rank={}
+  for t in tris:
+   a,b,d=t;names=[label(a,b),label(a,d),label(b,d)][::sig[t]]
+   for i,j in Cmb(names,2):rank[i,j]=1;rank[j,i]=0
+  def ins(a,b,j):
+   i,l=label(a,j),label(b,j)
+   if rank[l,i]:i,l=l,i
+   return one0+diff(off+i,off+l) if a<j<b else diff(off+l,off+i)
+  N=[];D=[]
+  for e,f in zip(C,C[1:]+C[:1]):
+   a,b=edges[e],edges[f]
+   assert len(set(a)&set(b))==1
+   tr=set(a)|set(b);assert len(tr)==3
+   N.append(ins(*b,next(iter(tr-set(b)))))
+   D.append(ins(*a,next(iter(tr-set(a)))))
+  rr=[]
+  for i in range(k):
+   alpha=N[i];beta=D[P[i]]
+   if S[i]:beta=one0+times(beta)
+   rr.append(form(alpha,times(beta)))
+   if kind!='sine_cycle_prefix_tight' or P[i]!=i or S[i]:rr.append(form(one0,times(alpha),times(beta)))
+  prefix=[]
+  for i,q in enumerate(rr):
+   walk(rows+prefix+[q],arcs,comps,c,path+'.'+str(i),seenb,seenl)
+   prefix.append(tuple(-x for x in q))
+  return
+ assert kind=='ratio'
+ k,sg,s,d=arg;s,d=F(s),F(d)
+ assert type(k)==int and 0<=k<len(arcs) and sg in (0,1) and s>1 and 0<d<F(1,2)
+ zz=F(355,113)*d;assert zz<F(1571,1000)
+ high=sum((-1)**j*zz**(2*j+1)/math.factorial(2*j+1) for j in range(9))
+ assert high**2<ratio_coeff(s)*G0/s*((s-1)/(G0-1))**2
+ u,v,z=arcs[k]
+ if sg:u,v=v,u
+ row=u+times(v,-s)
+ children=[[form(row)]]+[[form(times(row)),form(times(z),times(one0,2*(j+d))),form(z,times(one0,-2*(j+1-d)))] for j in range(-2,2)]
+ for i,rr in enumerate(children):walk(rows+rr,arcs,comps,c,path+"."+str(i),seenb,seenl)
+
+import base64,lzma
+make_constants('10.25')
+partial=True
+def compress(rows,cert):
+ w={int(i):int(a) for i,a in cert['weights']}
+ t=[0]*88
+ for i,a in w.items():
+   for j,v in enumerate(rows[i]):
+    if v:t[j]+=a*v
+ assert min(t)>=0 and t[int(cert['coord'])]>0
+ if t[87]==0:return cert
+ B={j:2 if j in (84,85) else 1 for j in range(87)}
+ # Uniform scaling, integer rounding, then compensate using literal box rows.
+ # Scaled target constant L dominates worst possible lost constant and all negative variable coefficients.
+ error=sum(abs(rows[i][87])+sum(B[j]*abs(rows[i][j]) for j in range(87)) for i in w)
+ L=2*error+1
+ v={i:a*L//t[87] for i,a in w.items()}
+ v={i:a for i,a in v.items() if a}
+ x=[0]*88
+ for i,a in v.items():
+    for j,z in enumerate(rows[i]):
+       if z:x[j]+=a*z
+ for j in range(87):
+    if x[j]<0:
+       q=-x[j];i=boxstart+j
+       v[i]=v.get(i,0)+q;x[87]-=B[j]*q;x[j]=0
+ assert min(x)>=0 and x[87]>0
+ g=math.gcd(*v.values());v={i:a//g for i,a in v.items()};x=[z//g for z in x]
+ return {'coord':87,'den':'1','weights':[[i,str(a)] for i,a in sorted(v.items())],'target':[[i,str(a)] for i,a in enumerate(x) if a]}
+# Preserve independent checker semantics but compress only after validating
+# each original integer combination, then independently validate the smaller one.
+orig_check=checkcert
+COMPACT={}
+def checkcert(rows,cert):
+ orig_check(rows,cert)
+ cc=compress(rows,cert)
+ tar=[0]*88
+ for i,a in cc['weights']:
+   assert 0<=i<len(rows) and int(a)>0
+   for j,z in enumerate(rows[i]):
+      if z:tar[j]+=int(a)*z
+ assert min(tar)>=0 and tar[cc.get('coord',87)]>=int(cc['den'])
+ assert [[j,str(z)] for j,z in enumerate(tar) if z]==cc['target']
+ COMPACT[id(cert)]=cc
+PACK={}
+while True:
+ line=sys.stdin.readline()
+ if not line:break
+ cl,*counts=map(int,line.split())
+ if cl==-2:
+   print('DUMP',counts[0],counts[1],PACK[counts[0]][counts[1]],flush=True);continue
+ if cl<0:break
+ rr={}
+ for n in counts:
+    raw=lzma.decompress(base64.b64decode(''.join(sys.stdin.readline().strip() for _ in range(n))))
+    for l in raw.splitlines():
+      r=json.loads(l);assert r['path'] not in rr;rr[r['path']]=r
+ w,e,b=AT[cl][1][0]
+ _,rows,arcs=next(charts(w,e,b));boxstart=len(rows)
+ for j in range(87):
+    r=[0]*88;r[j]=1;r[87]=-2 if j in (84,85) else -1;rows.append(tuple(r))
+ c={'s':str(w),'cls':cl,'bank':{p:r['cert'] for p,r in rr.items() if r['kind']=='leaf'},'branches':{p:r['branch'] for p,r in rr.items() if r['kind']=='branch'}}
+ before=(leaves,splits,terms,len(holes));seenb=set();seenl=set()
+ COMPACT={}
+ walk(RowBank(rows),arcs,mkcomp(w),c,'root',seenb,seenl)
+ assert seenb==set(c['branches']) and seenl==set(c['bank'])
+ print('checked class',cl,'rows including box',len(rows),'leaves',leaves-before[0],'splits',splits-before[1],'weights',terms-before[2],'holes',len(holes)-before[3],flush=True)
+ for r in rr.values():
+    if r['kind']=='leaf':r['cert']=COMPACT[id(r['cert'])]
+ raw=('\n'.join(json.dumps(z,separators=(',',':')) for z in rr.values())+'\n').encode()
+ enc=lzma.compress(raw,preset=6);bb=base64.b64encode(enc).decode()
+ ps=[bb[i:i+12000] for i in range(0,len(bb),12000)];PACK[cl]=ps
+ print('READY',cl,len(ps),len(rr),len(raw),hashlib.sha256(raw).hexdigest(),len(enc),hashlib.sha256(enc).hexdigest(),flush=True)
+ form.cache_clear()
