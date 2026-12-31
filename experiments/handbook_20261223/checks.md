@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 304 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 306 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 304 组
+## 第 281 至 306 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -352,3 +352,5 @@
 | 302 | [sampling_paths_and_bracketing_crossings_on_contact_sheets.py](sampling_paths_and_bracketing_crossings_on_contact_sheets.py) | 2191–2195　三步区间抽样、双侧反求交点和接触曲面的两个坐标图 | [记录](全量复算.txt#L1857-L1861) |
 | 303 | [an_order_cut_and_two_records_with_the_same_terminal_line.py](an_order_cut_and_two_records_with_the_same_terminal_line.py) | 2196–2200　同末行配对、共同切口和高低敏感度消元 | [记录](全量复算.txt#L1863-L1867) |
 | 304 | [forest_marginals_normals_and_taylor_coefficients_by_height.py](forest_marginals_normals_and_taylor_coefficients_by_height.py) | 2201–2203　分叉抽样、入边法向和按层展开的梯度估计 | [记录](全量复算.txt#L1869-L1873) |
+| 305 | [stationary_windows_cycle_weights_and_three_step_buffers.py](stationary_windows_cycle_weights_and_three_step_buffers.py) | 2204–2205　平稳分段、闭路总权和固定两端的概率密度 | [记录](全量复算.txt#L1875-L1878) |
+| 306 | [local_pivots_incidence_normals_and_mixed_jets.py](local_pivots_incidence_normals_and_mixed_jets.py) | 2206–2209　局部选基、三步反解及不交换算子的混合项 | [记录](全量复算.txt#L1880-L1883) |
