@@ -1,0 +1,29 @@
+$ python3 -B check-instability.py
+theta 1/2 R 12 n 12 all-pair checks 54 disjoint narrow 6 exact broad/narrow (8, 14)
+theta 1/2 R 12 n 18 all-pair checks 135 disjoint narrow 15 exact broad/narrow (14, 27)
+theta 1/2 R 12 n 27 all-pair checks 324 disjoint narrow 36 exact broad/narrow (27, 54)
+theta 1/2 R 12 n 36 all-pair checks 594 disjoint narrow 66 exact broad/narrow not needed
+theta 1/2 R 12 n 48 all-pair checks 1080 disjoint narrow 120 exact broad/narrow not needed
+theta 999/1000 R 7996 n 12 all-pair checks 54 disjoint narrow 6 exact broad/narrow (8, 13)
+theta 999/1000 R 7996 n 18 all-pair checks 135 disjoint narrow 15 exact broad/narrow (14, 26)
+theta 999/1000 R 7996 n 27 all-pair checks 324 disjoint narrow 36 exact broad/narrow (27, 53)
+theta 999/1000 R 7996 n 36 all-pair checks 594 disjoint narrow 66 exact broad/narrow not needed
+theta 999/1000 R 7996 n 48 all-pair checks 1080 disjoint narrow 120 exact broad/narrow not needed
+theta 1001/1000 R 8004 n 12 all-pair checks 54 disjoint narrow 6 exact broad/narrow (6, 8)
+theta 1001/1000 R 8004 n 18 all-pair checks 135 disjoint narrow 15 exact broad/narrow (11, 16)
+theta 1001/1000 R 8004 n 27 all-pair checks 324 disjoint narrow 36 exact broad/narrow (17, 37)
+theta 1001/1000 R 8004 n 36 all-pair checks 594 disjoint narrow 66 exact broad/narrow not needed
+theta 1001/1000 R 8004 n 48 all-pair checks 1080 disjoint narrow 120 exact broad/narrow not needed
+theta 3/2 R 20 n 12 all-pair checks 54 disjoint narrow 6 exact broad/narrow (4, 8)
+theta 3/2 R 20 n 18 all-pair checks 135 disjoint narrow 15 exact broad/narrow (6, 16)
+theta 3/2 R 20 n 27 all-pair checks 324 disjoint narrow 36 exact broad/narrow (9, 37)
+theta 3/2 R 20 n 36 all-pair checks 594 disjoint narrow 66 exact broad/narrow not needed
+theta 3/2 R 20 n 48 all-pair checks 1080 disjoint narrow 120 exact broad/narrow not needed
+Distortion control totals: 8748 complete pairs; 972 narrow center windows
+prime 3 n 27 complete true pairs 324 distinct color-sums 9 max multiplicity 1 lower 9/2
+prime 5 n 75 complete true pairs 2700 distinct color-sums 45 max multiplicity 2 lower 25
+prime 7 n 147 complete true pairs 10584 distinct color-sums 140 max multiplicity 2 lower 147/2
+prime 11 n 363 complete true pairs 65340 distinct color-sums 572 max multiplicity 2 lower 605/2
+prime 13 n 507 complete true pairs 127764 distinct color-sums 923 max multiplicity 2 lower 507
+prime 17 n 867 complete true pairs 374544 distinct color-sums 2159 max multiplicity 2 lower 1156
+Two-sided control totals: 581256 complete pairs; 3848 disjoint target windows

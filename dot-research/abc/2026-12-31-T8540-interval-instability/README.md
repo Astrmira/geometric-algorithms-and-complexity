@@ -1,0 +1,3 @@
+# T8540 — sharp physical circle palette interval distortion instability
+
+For every fixed concentric radius distortion theta!=1, even exact true midpoint cannot preserve the exponent: deterministic n-point circles separate Theta(n) and Theta(n²) in either contraction/expansion direction. Two-sided max individual-half-gap compression also fails (Omega(n^1.5) packing vs actual Theta(n)) via explicit prime-field coloring and modular carry counts, with symmetric center cells. No algorithmic lower bound for all approximate or exact methods. Root independent 8,748 distortion and 581,256 true-pair grid replays matched after excluding archived shell prompt, exact raw SHA256 MATCH.

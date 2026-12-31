@@ -1,0 +1,22 @@
+{
+  "scope": "Deterministic circle actual physical palette versus concentric scaled windows, and symmetric/per-side maximum half-gap windows. Distinct from previous dominant signed N2 refutation.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 11469,
+      "sha256": "22cdb3849dce75437f514f0fecc6171b68f39f3345b2fb302cf9fe48948caf55"
+    },
+    {
+      "file": "check-instability.py",
+      "bytes": 5728,
+      "sha256": "a1505b65809fd3b4793bb7a69dd40cdb63698439969c88500ceddf8441815297"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 2569,
+      "sha256": "18c6e6098c410f0c35407c25caff81105a99fb6e4df979be5c928e32308e2b97"
+    }
+  ],
+  "replay": "python3 -B check-instability.py",
+  "result": "MATCH: 8,748 complete distortion pair checks and 972 narrow targets; 581,256 full true pair grid checks and 3,848 two-sided disjoint targets. Includes 0.1% expansion/contraction and prime p=17, n=867."
+}
