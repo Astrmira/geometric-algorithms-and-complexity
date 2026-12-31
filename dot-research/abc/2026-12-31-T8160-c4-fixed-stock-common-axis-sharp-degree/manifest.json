@@ -1,0 +1,31 @@
+{
+  "id": "C4-rational-fixed-stock-two-ellipse-shapes-common-axis-sharp",
+  "files": {
+    "proof.md": {
+      "sha256": "cd2e5f2178115ad1e3b50b7398a43eedd6ea09b200df4f0173719bb18fc481b4",
+      "bytes": 7485
+    },
+    "fixed-stock-reciprocal-threshold.py": {
+      "sha256": "e07f062e92413089f1061ca65085ddac64fede8261e4079de275a2180f483d93",
+      "bytes": 9397
+    },
+    "common-axis-sharp-degree.py": {
+      "sha256": "e79afe95c7ae7d83173308d1c25023343ec47604e1dc33fc9b4ef870fb28a0ed",
+      "bytes": 8570
+    },
+    "common-axis-degree-cases.json": {
+      "sha256": "25200931068f09342926e6df109ae725848bb3d78665503e16eaa6921843f8ae",
+      "bytes": 8641
+    },
+    "replay.txt": {
+      "sha256": "0e9406985c6a61ee69d998b43519e63bb679e9fd0838dc7010dda57886585c39",
+      "bytes": 1177
+    }
+  },
+  "commands": [
+    "python3 -B fixed-stock-reciprocal-threshold.py",
+    "python3 -B common-axis-sharp-degree.py common-axis-degree-cases.json"
+  ],
+  "dependencies": "Python standard library only. Do not run with -O. Python scripts and data in one directory.",
+  "result": "Reciprocal fixed Euclidean midpoint: rational squared radius threshold. Two shapes with shared Euclidean principal axes and free midpoint: finite optimal squared contrast algebraic degree ≤6 and optimal contrast degree ≤12, both attained as degrees on the same five-integer-point inventory. Strict feasibility does not attain the nontrivial contrast infimum. This is not the unconstrained noncommuting two-shape model. No free-stock optimum and no new native G11 root claimed."
+}
