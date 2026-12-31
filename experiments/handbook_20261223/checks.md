@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 332 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 333 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -364,7 +364,7 @@
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
 
-## 第 316 至 332 组
+## 第 316 至 333 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -385,3 +385,4 @@
 | 330 | [contact_elimination_limiting_bases_and_tuple_profiles.py](contact_elimination_limiting_bases_and_tuple_profiles.py) | 2338–2344　接触矩阵的最高项配对、连续乘方、极限选基、参数命中指数和分离折线 | [记录](全量复算.txt#L2003-L2008) |
 | 331 | [two_sided_rank_contact_and_flag_derivations.py](two_sided_rank_contact_and_flag_derivations.py) | 2345–2351　两端的秩、截断接触、交替方向导数和加权次数核 | [记录](全量复算.txt#L2010-L2015) |
 | 332 | [projected_roots_exterior_products_and_weighted_peeling.py](projected_roots_exterior_products_and_weighted_peeling.py) | 2352–2358　投影近重根、有限组梯度与外积、两端分别计费的剥离 | [记录](全量复算.txt#L2017-L2020) |
+| 333 | [critical_rectangles_weights_and_vertical_prefixes.py](critical_rectangles_weights_and_vertical_prefixes.py) | 2359–2367　矩形临界幂、配权换行、前缀体积与种子压缩后的竖直核 | [记录](全量复算.txt#L2022-L2023) |

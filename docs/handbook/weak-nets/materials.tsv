@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	503a216c7fc327a4835f31ee29a15eb9287e887bcf11c517b90cef4f77ce3e63	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	b0ea6483fdae353f2976fd9afd380e754f92ee26e5d7f1b89839a9c0b7d96791	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1381,6 +1381,15 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	50
 2356	笔记	notes/2356_alternating_at_two_ends_with_a_shared_precision_budget.md	两端之间有误差，仍可在整段路径上保住固定维数	2345,2353,2354,2355	-	98cac7de045c6928b8aad81c045f950bb4dcdc73bdad8d12f83532e4ae7f9172	-	-
 2357	笔记	notes/2357_all_edge_components_with_approximate_low_rank_at_both_ends.md	两端近似低秩也能保留全部边，精度的主幂损失可任意小	2349,2352,2355,2356	-	4ddaaafafb1e84c4bb12540aff9c27cc98ac2bc99f7d064c78bf973974a3b5c4	-	-
 2358	笔记	notes/2358_numerical_nullity_for_fixed_size_endpoint_systems.md	两端各有任意固定个未知量，极小奇异值的个数仍按度数三次方计	1695,1901,2350,2357	-	01b4f8757985746041046a801ec236e70b92e0114b4f9dd9788ef54818e85166	-	-
+2359	笔记	notes/2359_rectangle_expansion_for_any_superlinear_critical_depth_table.md	临界深度表的每个矩形都扩张，任意超线性主幂都适用	1818,1929,2357,2252,1816	-	3a0b82b4a54fb4a051578dd60154885911d6a4ec1468daa7427546ef1a22040f	-	-
+2360	笔记	notes/2360_balancing_many_columns_using_one_row_exchanges.md	支撑图有扩张时，平衡端点行只需沿对数多个层次比较权重	1695	-	3d5e6956ce15f298b0469cbf5ea97ef9a16988e68a49b5546600d0410dbe8dae	-	-
+2361	笔记	notes/2361_growing_local_widths_in_the_full_critical_table.md	临界深度表上每端的未知量可以增长，极小奇异值仍只有亚幂多个	2018,2020,2359,2360	-	193ec183b8afb343d43e75f1e6861f7bc35217ac590408cbe7c5ac377284134c	-	-
+2362	笔记	notes/2362_simultaneous_approximation_of_products_on_the_point_side.md	一组行内插值条件同时限制所有乘积，行与行可用不同参数	2361,1929,1901	-	e0b40c61abfe4b840adc25fb36cb85b429a879fde5e2fe2efbaa4968558b4e6d	-	-
+2363	笔记	notes/2363_prefix_volumes_on_one_small_singular_subspace.md	后加一行读数突然变大时，正奇异值乘积要付多少	2362	-	b7a28caaf7ba51e3c9d711116f9b7499a9cf743aae2a7bda019b6755ba03b22a	-	-
+2364	笔记	notes/2364_small_positive_singular_values_for_almost_all_late_prefixes.md	短横坐标的临界表在几乎每个后段前缀都要有极小的正奇异值	1929,2252,2362,2363,2359	-	5ab2c8d00b49a4014c636146eec0a13450874cf440808a535881d04ec08a2b1e	-	-
+2365	笔记	notes/2365_matching_logarithmic_power_for_rational_abscissae.md	有理横坐标时每个前缀的奇异值有反向界，精度主幂恰为一	2253,2364	-	40feccacf05b878c2436826bffdbfe41155df46114b691a98f228c46f43cce00	-	-
+2366	笔记	notes/2366_one_small_vertical_direction_after_fixing_the_abscissae.md	一般平面临界早图上，固定横坐标后只剩一个小的非仿射方向	1655,2249,2364,2092	-	01d8f6d07d7f05457ce69b3e4f491b98aee6ca6adb39066a6fcc7d2c79a301ba	-	-
+2367	笔记	notes/2367_the_positive_singular_value_tracking_late_chord_heights.md	依次加入后段弦高，只有一个正奇异值跟着升高	1884,2366	-	d8d1aaa7f9bb47fa50b8bc9e343df6e305b857bcc36f323e02ee4cf612d88805	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1837,4 +1846,5 @@ number_field_ratios_partial_covers_and_rowwise_moments.py	复算	experiments/han
 contact_elimination_limiting_bases_and_tuple_profiles.py	复算	experiments/handbook_20261223/contact_elimination_limiting_bases_and_tuple_profiles.py	2338–2344 接触矩阵的最高项配对、连续乘方、极限选基、参数命中指数和分离折线	2338,2339,2340,2341,2342,2343,2344	-	677095278f1c830c41646a482749c41db871ab4a13ccff542e06610dfc9c4bd9	experiments/handbook_20261223/全量复算.txt#L2003-L2008	41fa691265110c71ad66503204c494fcdd3e3a7676aa3da1c7ef9ac5e6156f1a
 two_sided_rank_contact_and_flag_derivations.py	复算	experiments/handbook_20261223/two_sided_rank_contact_and_flag_derivations.py	2345–2351 两端的秩、截断接触、交替方向导数和加权次数核	2345,2346,2347,2348,2349,2350,2351	-	c75197437caaf0c85044bb97189b2c77e1a8f59952e68668a2d6c9bdf6f740fe	experiments/handbook_20261223/全量复算.txt#L2010-L2015	d63911f10d06f714e7b857e377c5935c5fe9ba5306e814ef23a6023ec2f45725
 projected_roots_exterior_products_and_weighted_peeling.py	复算	experiments/handbook_20261223/projected_roots_exterior_products_and_weighted_peeling.py	2352–2358 投影近重根、有限组梯度与外积、两端分别计费的剥离	2352,2353,2354,2355,2356,2357,2358	-	6cbd51b7f2d74312d76adbf1b2fdc07616aa754a745b40ed6226b7e75a81ba63	experiments/handbook_20261223/全量复算.txt#L2017-L2020	83c73fe2d0ee288c66f29afd20e47a321fa99c66f1ccbd077596a5984268f1f0
+critical_rectangles_weights_and_vertical_prefixes.py	复算	experiments/handbook_20261223/critical_rectangles_weights_and_vertical_prefixes.py	2359–2367 矩形临界幂、配权换行、前缀体积与种子压缩后的竖直核	2359,2360,2361,2362,2363,2364,2365,2366,2367	-	f7017e3cd82670d0e3585ad68cc535b2e7cd382e77b65088f3ce8531506cb140	experiments/handbook_20261223/全量复算.txt#L2022-L2023	90743a6bca1bce3f6d9f2e866a74160bdfa6b6fd6ae23e6daf5571d7051bc581
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
