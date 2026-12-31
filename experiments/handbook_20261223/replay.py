@@ -247,7 +247,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "early_batches_marginals_and_torus_decoding",
          "common_heights_phase_synchronization_and_modular_rank",
          "random_early_points_pinned_inputs_and_reversible_groups",
-         "whole_leaf_batches_runs_of_full_children_and_small_exponents")
+         "whole_leaf_batches_runs_of_full_children_and_small_exponents",
+         "paired_transitions_repeated_flags_and_path_masks")
 
 
 def main():
