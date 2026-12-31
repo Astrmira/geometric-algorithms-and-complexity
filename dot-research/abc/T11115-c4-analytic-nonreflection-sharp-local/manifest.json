@@ -1,0 +1,33 @@
+{
+  "scope": "Any fixed separated non-affine-reflection chord of analytic nonellipse has complete local physical pair-palette Theta(n^(6/5)/log^(1/5)) mean, including D=0. Finite reflection directions, nonconstant root analytic finite-order sublevels, projective small-ball demand deletion; fixed separation/direction neighborhoods only, no global shrinking exclusions.",
+  "dependencies": [
+    "c4_log_rank_epoch_sharp_all_scale_local_final",
+    "c4_all_scale_local_log_fifth_upper_final",
+    "c4_growing_rank_cover_sharp_local_final",
+    "c4_positive_curvature_oval_power_final",
+    "c4_physical_interior_strips_and_conic_patch_final",
+    "c4_global_coarser_scale_log_fifth_lower_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "aea944e440cae969e6341609a11cae48cc1840eb0d10ff7e92c2ea99ae4b5d5d",
+      "size": 15131
+    },
+    "proof_part2.md": {
+      "sha256": "41a1c3542938811608a0fd562e92246fb39c774c1e15f145aca32d8d3064c265",
+      "size": 15546
+    },
+    "check.py": {
+      "sha256": "e7f30c54c3742c2a866e5219db40946531e04522ebf3587a39ada0a2544e236a",
+      "size": 3989
+    },
+    "result.txt": {
+      "sha256": "17f01986ce49e8f9b9662b4013d6557761dd7b3f6099c5d8b2ddab426c755961",
+      "size": 28
+    }
+  },
+  "proof_concat_sha256": "52c0610b6ceb86f8ae8deb3f2954cf7f088d80570fb9c5bf32d9ac8a9b4b7d19",
+  "proof_concat_size": 30677,
+  "replay": "python check.py",
+  "expected": "MATCH 1800 3900 20170915 90"
+}
