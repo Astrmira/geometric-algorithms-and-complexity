@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "claim": "Independent coordinate projections of the FULL finite native angular LP cannot encode joint physical feasibility, even with the actual single real 8-site stock, all 56 strict triples and 1 reciprocal SPD per sample. Two genuine C3 ancestors. No G11 roots closed by this obstruction.",
+  "dependencies": [
+    {
+      "name": "incremental-audit.py",
+      "sha256": "be57082a1534b04b82f53125e8d2bee0caab70561beb7763d3ddc36402e962df",
+      "source": "G11 native v1/delta04 pinned core"
+    },
+    {
+      "name": "parent3-00.b64",
+      "source": "G11 physical branch sidecar C3 native ancestor context",
+      "raw_bytes": 342893,
+      "raw_sha256": "7b2099fa9a3330a6798683e34d8d17de523ba508507cc77be17673ffa8519f52",
+      "xz_bytes": 21944,
+      "xz_sha256": "352789f72ca956247d5852c2064d743ac28fbccdbe9b9d79c235f8a0cdaf02f9"
+    }
+  ],
+  "files": [
+    {
+      "name": "exact-projection-obstruction.md",
+      "bytes": 2933,
+      "sha256": "32116d303d2e59af805cd291b6d22dee75c14c0c7fbe2e2f11ce27ae2b4600ad"
+    },
+    {
+      "name": "check-true-projection.py",
+      "bytes": 7063,
+      "sha256": "550e34ea8498f983d87eca8d269627bf8d951863ad580d85d7107b5665ecd6ae"
+    },
+    {
+      "name": "audit-projection-margins.py",
+      "bytes": 2866,
+      "sha256": "6a0ffdab32edcba1d6abd95e7638805429d7cfb4de8a42be2583fadbc31d6da8"
+    },
+    {
+      "name": "true-projection-stock-0.b64",
+      "bytes": 16329,
+      "sha256": "b0c79e2aad59b67aa4a2e006310624e43a0ec74a283517a764821d221e0b1a30"
+    },
+    {
+      "name": "true-projection-stock-1.b64",
+      "bytes": 18477,
+      "sha256": "6713f195a9089a67aa19fdf3864c36d6c394be96c1499db003d1a3964f4c185a"
+    },
+    {
+      "name": "true-projection-margins-0.b64",
+      "bytes": 12225,
+      "sha256": "3b167e1456292eef9bcc9b22a01781208b6d1c799b71d8d89b76cda7e2787979"
+    },
+    {
+      "name": "true-projection-margins-1.b64",
+      "bytes": 12425,
+      "sha256": "05a2e5be6c143425d4d1c86878e4b70891ac1e44774a9cedef0e0bf52429ce14"
+    }
+  ],
+  "cases": [
+    {
+      "class": 3,
+      "ancestor": "root.0.3.0.3.0.2.2.3.1.0.3",
+      "native_violated_row": 88372,
+      "strict_violation_over_pi": "38438567/268435456",
+      "physical_stock_file": "true-projection-stock-0.b64",
+      "stock_raw_sha256": "1ce3eb942fcc7d8928905589114258c10d511cf6d3c89e6279201cab8a7a1aac",
+      "stock_raw_bytes": 49378,
+      "stock_xz_sha256": "e32a2e5e381ac00488616d7baf76d8360b6fc954f1d8c926b1682c7b16900d3b",
+      "stock_xz_bytes": 12244,
+      "strict_lp_points": 16,
+      "complete_individual_native_row_tests": 3641472,
+      "complete_row_count_at_ancestor": 227592,
+      "projection_margin_file": "true-projection-margins-0.b64",
+      "strict_sides": 162,
+      "strict_triples": 56,
+      "margin_raw_sha256": "8a8b92d42cb9ba984620a89288acc61db21aa8e96b86309934abb3b2210e7b3e",
+      "margin_raw_bytes": 42002,
+      "margin_xz_bytes": 9168,
+      "margin_xz_sha256": "ae4a415059822bf18235ab9b2e85097e167eefbb85c90b5913c4fbaa954bacf9",
+      "min_certified_physical_to_true_lp_support": "372469236144592967011/1374389534720000000000000",
+      "min_certified_physical_to_inner_cap": "595947270279304979/2199023255552000000000",
+      "min_inner_cap_to_lp_witness_coordinate": "102963/100000000000000"
+    },
+    {
+      "class": 3,
+      "ancestor": "root.0.3.0.3.4.4.1.0.4.0.0",
+      "native_violated_row": 113591,
+      "strict_violation_over_pi": "611811/4194304",
+      "physical_stock_file": "true-projection-stock-1.b64",
+      "stock_raw_sha256": "96c94ab36a9465a51f24b2c4622ee16e559d0a33169fd35877061a92c06ffbc4",
+      "stock_raw_bytes": 55568,
+      "stock_xz_sha256": "13233c2903a17620c20edf67d7b3093d9fb96e2f4ad2a9f0048d6e958373fb89",
+      "stock_xz_bytes": 13856,
+      "strict_lp_points": 18,
+      "complete_individual_native_row_tests": 4096692,
+      "complete_row_count_at_ancestor": 227594,
+      "projection_margin_file": "true-projection-margins-1.b64",
+      "strict_sides": 162,
+      "strict_triples": 56,
+      "margin_raw_sha256": "11ea2491b72c64cac9ab021e984e212411e0ba8f4df8558755340c1660793bae",
+      "margin_raw_bytes": 42157,
+      "margin_xz_bytes": 9316,
+      "margin_xz_sha256": "5a6f207bd6b76027ee3fe2948b4806bdf8762febfc43c3b7084acd73c8c793e7",
+      "min_certified_physical_to_true_lp_support": "30933977749425830931/858993459200000000000000",
+      "min_certified_physical_to_inner_cap": "9898586407559207/274877906944000000000",
+      "min_inner_cap_to_lp_witness_coordinate": "2013/2000000000000"
+    }
+  ],
+  "margin_columns": [
+    "frame (0..2)",
+    "edge (0..27, excluding 22)",
+    "side 0 lower / 1 upper",
+    "0-based support LP vector in case file",
+    "inner rational cap",
+    "original feasible LP support point coordinate",
+    "strict dyadic lower of physical angle/pi",
+    "strict dyadic upper of physical angle/pi",
+    "inner cap to LP witness coordinate",
+    "certified physical to inner cap",
+    "certified physical to LP support coordinate"
+  ],
+  "replay": [
+    "python3 -B check-true-projection.py incremental-audit.py parent3-00.b64 true-projection-stock-0.b64 true-projection-stock-1.b64",
+    "python3 -B audit-projection-margins.py true-projection-stock-0.b64 true-projection-stock-1.b64",
+    "Pass --json to the second command to reproduce full 162-row-per-case tables. Their canonical UTF-8 JSON+newline raw SHA256 is printed before each table. All checks standard library only."
+  ]
+}
