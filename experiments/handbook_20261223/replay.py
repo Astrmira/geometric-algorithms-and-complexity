@@ -245,7 +245,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "private_balance_tables_and_additive_energy_of_ratios",
          "specified_states_closed_sums_and_denominators",
          "early_batches_marginals_and_torus_decoding",
-         "common_heights_phase_synchronization_and_modular_rank")
+         "common_heights_phase_synchronization_and_modular_rank",
+         "random_early_points_pinned_inputs_and_reversible_groups")
 
 
 def main():

@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 317 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 318 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -364,9 +364,10 @@
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
 
-## 第 316 至 317 组
+## 第 316 至 318 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
 | 316 | [early_batches_marginals_and_torus_decoding.py](early_batches_marginals_and_torus_decoding.py) | 2252–2257　两点激活的分批覆盖、叶位掩码、两侧名单与模一逐字母读出 | [记录](全量复算.txt#L1924-L1928) |
 | 317 | [common_heights_phase_synchronization_and_modular_rank.py](common_heights_phase_synchronization_and_modular_rank.py) | 2258–2262　短频率的逐层消去、归一化核、单字母恢复和矩阵小式的整除 | [记录](全量复算.txt#L1930-L1934) |
+| 318 | [random_early_points_pinned_inputs_and_reversible_groups.py](random_early_points_pinned_inputs_and_reversible_groups.py) | 2263–2270　随机点的系数反解、单位阵和零位置、合组恢复的误差与重交 | [记录](全量复算.txt#L1936-L1940) |
