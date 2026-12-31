@@ -1,0 +1,92 @@
+{
+  "stats": {
+    "asserts": 48585,
+    "abstractBanks": 1300,
+    "physicalBanks": 4,
+    "eligibleLabels": 5621,
+    "certSubsetChecks": 24389,
+    "alternativeAssignmentChecks": 1356,
+    "offlineDPChecks": 1300,
+    "witnessCertChecks": 8704,
+    "dualWitnesses": 2626,
+    "reads": 2740,
+    "costOnline": 18765,
+    "costOffline": 17429,
+    "zeroCostBanks": 244,
+    "unreadWinnerCount": 551,
+    "effectiveUnreadWinnerCount": 366,
+    "generatedNodes": 10243,
+    "expandedNodes": 4809,
+    "earlyCertifications": 3070,
+    "leafPairs": 2626,
+    "physicalUnreadNonSingleton": 4,
+    "physicalScoredMandatory": 4,
+    "actualScoreIntervalChecks": 240
+  },
+  "physical": [
+    {
+      "n": 16,
+      "generated": 3,
+      "reads": 0,
+      "winnerInterval": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "5",
+          "8"
+        ]
+      ],
+      "scoredSDKMandatory": 1
+    },
+    {
+      "n": 32,
+      "generated": 3,
+      "reads": 0,
+      "winnerInterval": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "5",
+          "8"
+        ]
+      ],
+      "scoredSDKMandatory": 1
+    },
+    {
+      "n": 64,
+      "generated": 3,
+      "reads": 0,
+      "winnerInterval": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "5",
+          "8"
+        ]
+      ],
+      "scoredSDKMandatory": 1
+    },
+    {
+      "n": 128,
+      "generated": 3,
+      "reads": 0,
+      "winnerInterval": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "5",
+          "8"
+        ]
+      ],
+      "scoredSDKMandatory": 1
+    }
+  ]
+}
