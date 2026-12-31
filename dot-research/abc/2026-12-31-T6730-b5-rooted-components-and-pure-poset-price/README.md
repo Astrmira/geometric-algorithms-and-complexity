@@ -1,0 +1,1 @@
+Rooted unique-minimal-ancestor components: actual free no-direct width-two old clique at most t+4 (t+3 with inactive-only word), not claimed sharp. Pure F-empty poset bank: sharp t+2 for t≥2 across class. Independent actual and logical replay results match. No arbitrary interacting PIP closure.
