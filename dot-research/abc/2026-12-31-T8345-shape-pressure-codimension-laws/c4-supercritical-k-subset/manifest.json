@@ -1,0 +1,23 @@
+{
+  "title": "Supercritical k-subset ellipsoid palette",
+  "scope": "All fixed k>=2 and d>=k+1, bounded support and bounded density locally positive on a ball. Typical and mean n^(k-1+o(1)); arbitrary SPD adaptation. k>=d+1 obstruction noted. Critical d=k excluded.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 12137,
+      "sha256": "42fb3672e8947c46cea8b861828a1b3699c60d041bde7b2281993fd80b6ca5fa"
+    },
+    {
+      "file": "check-k.py",
+      "bytes": 2024,
+      "sha256": "4e7f8ddaed99bc49ea79caae4afdbf3c0dd93d201397ab9b8b4dbb88e6bffd11"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 126,
+      "sha256": "c0cd5ca60af21eed509ce08bc9d7bdcb584c60640f49640bf19fdcf49c8c8583"
+    }
+  ],
+  "replay": "python3 -B check-k.py",
+  "dependencies": "Standalone proof; references earlier pair-dimensional work as context."
+}

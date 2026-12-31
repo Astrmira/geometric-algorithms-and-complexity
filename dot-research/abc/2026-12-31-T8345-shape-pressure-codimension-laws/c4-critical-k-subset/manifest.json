@@ -1,0 +1,23 @@
+{
+  "title": "Critical d=k sharp k-subset ellipsoid palette",
+  "scope": "All fixed k=d>=2, bounded compact support bounded density locally positive. Typical and mean Theta(n^((k+2)(k-1)/(k+1)) log^((k-1)/(k+1)) n). Fully physical arbitrary SPD; no simultaneous selected-boundary assumption; separate from d>=k+1.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 24549,
+      "sha256": "39833367b8a7ffebc0dac31a65aee15755ab996caee00352e0d9c05300c2c33d"
+    },
+    {
+      "file": "check-critical.py",
+      "bytes": 5385,
+      "sha256": "37f0fb299de3cc443f349de8fa89ea6c710aff3771a8f6bde4c62bc19d1ed6c4"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 245,
+      "sha256": "e57dabc29ccc685b73a088fd22dd6d0be51a307c5273f84c4b11849f08790fc5"
+    }
+  ],
+  "replay": "python3 -B check-critical.py",
+  "dependencies": "Standalone. Extends earlier k=2 area law and contrasts with independent supercritical result."
+}

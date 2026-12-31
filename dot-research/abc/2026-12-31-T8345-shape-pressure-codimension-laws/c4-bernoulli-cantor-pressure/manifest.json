@@ -1,0 +1,38 @@
+{
+  "title": "No-carry Bernoulli Cantor ellipse-palette pressure",
+  "scope": "All finite integer digit alphabets and positive iid digit probabilities, no carry, circular short-arc support. Typical/mean n^alpha+o(1), pressure root sum (sum_{a+c=s}(p_a p_c)^3)^(alpha/6)=1. Uniform formula and equal-dimension examples.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 14205,
+      "sha256": "468ccb39834247fe6bb34828a6dec3d010096268c0bec66658b1ae6ee8db5eba"
+    },
+    {
+      "file": "weighted-pressure.md",
+      "bytes": 9138,
+      "sha256": "9cbe590415a3f78a50a7efa3d47ebd0729e5819f3130ddf9faceb75b98e041f0"
+    },
+    {
+      "file": "check-cantor.py",
+      "bytes": 3284,
+      "sha256": "10bec3a12495386193cc4f6ee7487ec45877cca982389118351cd07705e450f2"
+    },
+    {
+      "file": "check-weighted.py",
+      "bytes": 1187,
+      "sha256": "e29934ad4b7bc5394481c0902d4a9bf62aa25824d0729317c76370cf13436360"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 314,
+      "sha256": "2b475a7079d6febfe9ff1cba362d1cea572b5204d691a9dec777fdaa5ab720ba"
+    },
+    {
+      "file": "weighted-replay.txt",
+      "bytes": 263,
+      "sha256": "99c927afd600ece81688f07cf9362700da49def85e3344203ac16ba597baa4df"
+    }
+  ],
+  "replay": "python3 -B check-cantor.py; python3 -B check-weighted.py",
+  "dependencies": "Exact circular pair Voronoi-sum criterion in c4_cyclic_palette_sumset_final/proof.md. The weighted proof builds on the prefix hierarchy and matching established in proof.md of this packet."
+}
