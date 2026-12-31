@@ -1,0 +1,3 @@
+# T8445 — exact prescribed-clock polynomial winner conic feasibility
+
+For an arbitrary specified real switch clock and adjacent-distinct cubic target word, whole-axis strict winner cells compressed across isolated ties iff one O(nL) SOCP. No isolated ties inside open runs iff one small-block SDP, via degree-six endpoint/ray barrier. Exact representations use classical Markov–Lukács polynomial positivity; novelty claim restricted to the physical word formulation, not those classical representations. No free-clock solution or complexity assertion for arbitrary degenerate exact conic feasibility. Root independent integer Gram replay byte MATCH.
