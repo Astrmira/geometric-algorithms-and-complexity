@@ -1,0 +1,1 @@
+Weak supermajorization exact sine product obstruction and conservative inward-rounded secant endpoints for exact branch generation. Standalone majorization replay matches; synthetic bound control prints optional debug candidate lines, final exact validated summary is 100 proposals, max integer coefficient 36 bits. No G10.5 full certificate.
