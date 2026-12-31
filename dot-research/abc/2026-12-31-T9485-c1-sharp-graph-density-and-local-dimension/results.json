@@ -1,0 +1,201 @@
+{
+  "scope": "exact rational true sphere arrangement and Bernoulli sample counts",
+  "out": [
+    {
+      "n": 6,
+      "arrangementTraces": 57,
+      "tetrahedra": 15,
+      "stats": [
+        {
+          "k": 2,
+          "exactKTraces": 14,
+          "shallowVertices": 15,
+          "expectedEdges": "237/64"
+        },
+        {
+          "k": 3,
+          "exactKTraces": 16,
+          "shallowVertices": 15,
+          "expectedEdges": "1210/729"
+        },
+        {
+          "k": 4,
+          "exactKTraces": 13,
+          "shallowVertices": 15,
+          "expectedEdges": "3833/4096"
+        },
+        {
+          "k": 5,
+          "exactKTraces": 6,
+          "shallowVertices": 15,
+          "expectedEdges": "9366/15625"
+        },
+        {
+          "k": 6,
+          "exactKTraces": 1,
+          "shallowVertices": 15,
+          "expectedEdges": "19429/46656"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "arrangementTraces": 99,
+      "tetrahedra": 35,
+      "stats": [
+        {
+          "k": 2,
+          "exactKTraces": 17,
+          "shallowVertices": 29,
+          "expectedEdges": "323/64"
+        },
+        {
+          "k": 3,
+          "exactKTraces": 25,
+          "shallowVertices": 35,
+          "expectedEdges": "5035/2187"
+        },
+        {
+          "k": 4,
+          "exactKTraces": 24,
+          "shallowVertices": 35,
+          "expectedEdges": "10687/8192"
+        },
+        {
+          "k": 5,
+          "exactKTraces": 17,
+          "shallowVertices": 35,
+          "expectedEdges": "65413/78125"
+        },
+        {
+          "k": 6,
+          "exactKTraces": 7,
+          "shallowVertices": 35,
+          "expectedEdges": "81491/139968"
+        },
+        {
+          "k": 7,
+          "exactKTraces": 1,
+          "shallowVertices": 35,
+          "expectedEdges": "352511/823543"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "arrangementTraces": 163,
+      "tetrahedra": 70,
+      "stats": [
+        {
+          "k": 2,
+          "exactKTraces": 22,
+          "shallowVertices": 44,
+          "expectedEdges": "1683/256"
+        },
+        {
+          "k": 3,
+          "exactKTraces": 32,
+          "shallowVertices": 62,
+          "expectedEdges": "6646/2187"
+        },
+        {
+          "k": 4,
+          "exactKTraces": 36,
+          "shallowVertices": 70,
+          "expectedEdges": "113419/65536"
+        },
+        {
+          "k": 5,
+          "exactKTraces": 34,
+          "shallowVertices": 70,
+          "expectedEdges": "434838/390625"
+        },
+        {
+          "k": 6,
+          "exactKTraces": 21,
+          "shallowVertices": 70,
+          "expectedEdges": "433849/559872"
+        },
+        {
+          "k": 7,
+          "exactKTraces": 8,
+          "shallowVertices": 70,
+          "expectedEdges": "3286258/5764801"
+        },
+        {
+          "k": 8,
+          "exactKTraces": 1,
+          "shallowVertices": 70,
+          "expectedEdges": "7327923/16777216"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "arrangementTraces": 256,
+      "tetrahedra": 126,
+      "stats": [
+        {
+          "k": 2,
+          "exactKTraces": 27,
+          "shallowVertices": 66,
+          "expectedEdges": "1065/128"
+        },
+        {
+          "k": 3,
+          "exactKTraces": 45,
+          "shallowVertices": 97,
+          "expectedEdges": "76331/19683"
+        },
+        {
+          "k": 4,
+          "exactKTraces": 49,
+          "shallowVertices": 117,
+          "expectedEdges": "145245/65536"
+        },
+        {
+          "k": 5,
+          "exactKTraces": 52,
+          "shallowVertices": 126,
+          "expectedEdges": "2788851/1953125"
+        },
+        {
+          "k": 6,
+          "exactKTraces": 40,
+          "shallowVertices": 126,
+          "expectedEdges": "2506403/2519424"
+        },
+        {
+          "k": 7,
+          "exactKTraces": 24,
+          "shallowVertices": 126,
+          "expectedEdges": "29546835/40353607"
+        },
+        {
+          "k": 8,
+          "exactKTraces": 8,
+          "shallowVertices": 126,
+          "expectedEdges": "18830019/33554432"
+        },
+        {
+          "k": 9,
+          "exactKTraces": 1,
+          "shallowVertices": 126,
+          "expectedEdges": "171895595/387420489"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "strictPerturbAllSites": 3936,
+    "vertexLocalTrace": 3936,
+    "realRadius": 3903,
+    "traceCountBound": 30,
+    "directRealBallTracePresent": 2048,
+    "actualTetsLEEdges": 960,
+    "actualBernoulliTetraIdentity": 26,
+    "vertexProbabilityLower": 26,
+    "sharpTraceCountUse": 26
+  },
+  "total": 14891
+}
