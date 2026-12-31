@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 4016,
+      "sha256": "50bfd4da4d14529fb957966132778b580bc96dd3ed9966a99bc46bddda60c5c2"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 2555,
+      "sha256": "36198d0e921685c76bde0bc4fe716b8ab094cfb5249f28e1a03dfb1a3e2ef59c"
+    },
+    {
+      "file": "replay.json",
+      "bytes": 2926,
+      "sha256": "8b49066421b1a340d7a24ecca77442df9733f406e7d871fe9a107a1a9cdf74e8"
+    },
+    {
+      "file": "old-points.json",
+      "bytes": 451,
+      "sha256": "415c0987b904e26cfd10129fbe2b504d641352e845532e7f43a758c3b732bcb4"
+    },
+    {
+      "file": "old-upper29.json",
+      "bytes": 384,
+      "sha256": "abb341d4024275bd6d454c3ed5e7d6c846f27845cbcb20177adad7a98148210d"
+    }
+  ],
+  "entry": "python -B verify.py PATH_TO_POLAR_PACKET old-points.json old-upper29.json",
+  "scope": "Exact necessary physical-only abstract old-hole sign relaxation minimum29, upper not physically realized, 43 new holes."
+}
