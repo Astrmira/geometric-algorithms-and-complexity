@@ -1,0 +1,63 @@
+{
+  "scope": "Case178, one symmetry orbit of 5 labelled raw masks of low-induced-C5; exact independent unsatisfiability certificate under necessary actual prime min6 no-safe-five full25+page+local true link constraints. No other case closure asserted.",
+  "case": 178,
+  "orbit_size": 5,
+  "base_vars": 777310,
+  "base_clauses": 6862539,
+  "literal_occurrences": 23417039,
+  "base_body_sha256": "a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283",
+  "base64_length": 272900,
+  "raw_bytes": 685163,
+  "raw_sha256": "9355b23c2f92c14a24b23093282be053786f578b71502fc56cbf7df507d51455",
+  "local_sha256": "b7038e42f82d39344bce996edd43339647353796c662b3b9280d5723468ac25d",
+  "local_clauses": 1685,
+  "local_vars": 20,
+  "trimmed_unit_witnesses": 13707,
+  "core_clauses": 9890,
+  "rup_additions": 661,
+  "chunks": [
+    {
+      "file": "proof-part-00.b64",
+      "length": 40000,
+      "sha256": "04788e82f1cf18ce025d0ce618176e27a219ebb8275d74db53279f58d6a3e77f"
+    },
+    {
+      "file": "proof-part-01.b64",
+      "length": 40000,
+      "sha256": "7a814079c5779ec264a9e94decaeb82b12dcb2077bb9d61c6180b39622177ff4"
+    },
+    {
+      "file": "proof-part-02.b64",
+      "length": 40000,
+      "sha256": "2fde383e2a00b7d75f82d4763f38aa249c12523d853620829bc79face3827c3f"
+    },
+    {
+      "file": "proof-part-03.b64",
+      "length": 40000,
+      "sha256": "71fdd8abc2dff8fbb5fe4ca33a4dc9179cacd5bf320893a5c2c33b2decdc9100"
+    },
+    {
+      "file": "proof-part-04.b64",
+      "length": 40000,
+      "sha256": "33a5d1948cd00a3bd3eb63cc606505b973fdbb8c97054d86f71f296506debe4e"
+    },
+    {
+      "file": "proof-part-05.b64",
+      "length": 40000,
+      "sha256": "3f32ab653c366a674d7c708558e0995bd5b264ae351643047904fa522b621cd4"
+    },
+    {
+      "file": "proof-part-06.b64",
+      "length": 32900,
+      "sha256": "bb8836b6af43f0b6c9c0200e34ef3583dfd5f1aad4fd7fdb38ca4987b9c8a2d4"
+    }
+  ],
+  "reps_file": "low-reps.json",
+  "high_file": "high-masks.b64",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "pysat_version": "1.9.dev28",
+  "base_full_dimacs_sha256": "de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed",
+  "retained_base_clause_indices": 23382
+}
