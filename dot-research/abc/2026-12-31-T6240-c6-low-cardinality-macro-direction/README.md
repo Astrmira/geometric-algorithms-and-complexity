@@ -1,0 +1,3 @@
+# C6 low-cardinality macro coordinates and direction-localized four-contact blockers
+
+The count-based projection deliberately has vertical equal-count fibers, excluded from positive-transverse-curvature pairs by the guard estimate; nonvertical designated line structure and rank are retained. Original-four-contact pure generators compress and nonparallel generator directions cannot be exposed. This is not a count on all auxiliary generators or a resolution of the 5D no-simplex mixed triangle-edge residue. Root read the arguments and independently replayed both exact rational banks; parsed JSONL MATCH.
