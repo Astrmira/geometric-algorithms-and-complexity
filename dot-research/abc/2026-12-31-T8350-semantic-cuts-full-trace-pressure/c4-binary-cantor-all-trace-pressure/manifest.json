@@ -1,0 +1,23 @@
+{
+  "title": "No-carry Cantor full-trace pressure",
+  "scope": "All positive iid digit alphabets no carry for four sums: distinct-cell pressure lower and max five partition pressures upper. Exact root for arbitrary binary p,q, full trace exponent 2.840115... at equal probabilities, tends 4 under concentration. General partition dominance open.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 17759,
+      "sha256": "0bb66bba59685ece6b4be89349cf5804da73d43c4e75b505641d0fec81cf025c"
+    },
+    {
+      "file": "check-full.py",
+      "bytes": 3949,
+      "sha256": "707aeefbee09883a44f7c8b7296bf9c59356af79d9b2053f732b308d0b562082"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 519,
+      "sha256": "0b4cf77a036bbf4ad118df0ffffd9a5f233d25c35813b263451ea47cf4b4b42c"
+    }
+  ],
+  "replay": "python3 -B check-full.py",
+  "dependencies": "Prior exact circular four-gap full-trace criterion (2026-12-30 theorem); independent prefix pressure and matching techniques from c4_cantor_pressure_palette_final."
+}
