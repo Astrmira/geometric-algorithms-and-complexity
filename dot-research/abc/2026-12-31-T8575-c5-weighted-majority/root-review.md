@@ -1,0 +1,1 @@
+Root read complete proof and reproduced exact native replay SHA256 7668b3afb0d1990996869364f10f92319d00c5a7cf56f6491bad9ccf29d144de. Two disjoint projected strict supports prove opposite-pair repair core empty; strictly minimal winning coalitions give all other minimal noncaps. Complete weighted signed simplex class only, no H16 conclusion.
