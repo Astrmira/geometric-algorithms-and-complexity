@@ -1,0 +1,3 @@
+# T8415 — physical conflict-atom thermal pressure bands
+
+For a fixed shared bounded-arity atom dictionary and possibly overlapping local physical scaffold blocks, obtain a true natural-rate activation pressure convolution, max-plus bound and quadratic entropy leakage. In a polynomial dictionary, many full-log-hard scales require many distinct real mass bands of polynomial pressure. Correct dyadic cutoff k/(16b). Root normalized native result exactly matches archived JSON. No global short-bit theorem or full C1/C2/C3 closure.
