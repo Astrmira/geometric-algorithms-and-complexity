@@ -1,0 +1,1 @@
+Run python restore-replay.py for all 1,556,314 bytes of complete exact replay, or python verify.py to regenerate independently. Both actual stock catalogues and GP conditional abstract sign predictions are checked; none of the abstract GP-pass patterns is claimed physically realizable without a supplied literal stock.
