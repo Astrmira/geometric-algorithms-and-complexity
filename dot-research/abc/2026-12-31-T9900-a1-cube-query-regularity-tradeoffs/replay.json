@@ -1,0 +1,368 @@
+{
+  "I": {
+    "internalDimBanks": 9,
+    "internalRankRows": 2052,
+    "internalStepChecks": 1697,
+    "hypergeomMassRows": 42992,
+    "internalMasks": 1636,
+    "actualInternalTargetRows": 4350,
+    "regularWeightBanks": 184,
+    "exactRankDP": 188,
+    "exactLayerProbabilityRows": 172,
+    "bernoulliDominanceRows": 1032,
+    "tiltBanks": 30,
+    "tiltMomentRows": 30,
+    "zeroProjectionRows": 76,
+    "hardComparisonRows": 4,
+    "siteGapLayerRows": 864,
+    "siteGapActualLayers": 60
+  },
+  "assertions": 13053,
+  "rec": [
+    {
+      "internal": 8,
+      "worstProbability": 0.375,
+      "worstK": 3,
+      "winningSize": 1,
+      "maxRequiredDistanceReduction": 4
+    },
+    {
+      "internal": 12,
+      "worstProbability": 0.28354978354978344,
+      "worstK": 6,
+      "winningSize": 6,
+      "maxRequiredDistanceReduction": 6
+    },
+    {
+      "internal": 16,
+      "worstProbability": 0.30963480963480944,
+      "worstK": 8,
+      "winningSize": 8,
+      "maxRequiredDistanceReduction": 8
+    },
+    {
+      "internal": 32,
+      "worstProbability": 0.17099555061179086,
+      "worstK": 13,
+      "winningSize": 4,
+      "maxRequiredDistanceReduction": 16
+    },
+    {
+      "internal": 64,
+      "worstProbability": 0.1441445695147441,
+      "worstK": 24,
+      "winningSize": 4,
+      "maxRequiredDistanceReduction": 32
+    },
+    {
+      "internal": 128,
+      "worstProbability": 0.1243686726659169,
+      "worstK": 45,
+      "winningSize": 4,
+      "maxRequiredDistanceReduction": 64
+    },
+    {
+      "internal": 256,
+      "worstProbability": 0.11881242825784898,
+      "worstK": 88,
+      "winningSize": 4,
+      "maxRequiredDistanceReduction": 128
+    },
+    {
+      "internal": 512,
+      "worstProbability": 0.11432635951344781,
+      "worstK": 173,
+      "winningSize": 4,
+      "maxRequiredDistanceReduction": 256
+    },
+    {
+      "internal": 1024,
+      "worstProbability": 0.10956589404926578,
+      "worstK": 476,
+      "winningSize": 64,
+      "maxRequiredDistanceReduction": 512
+    },
+    {
+      "regular": 8,
+      "minLayerHit": 0.013888888888888892,
+      "hardLayerHit": 0.013888888888888892,
+      "hardCutoff": 2,
+      "weightBanks": 36,
+      "lowExamples": [
+        {
+          "C": 1,
+          "k": 1,
+          "prob": 0.013888888888888892,
+          "t": 1,
+          "rLog": 0
+        },
+        {
+          "C": 2,
+          "k": 1,
+          "prob": 0.013888888888888892,
+          "t": 1,
+          "rLog": 0
+        },
+        {
+          "C": 8,
+          "k": 1,
+          "prob": 0.017857142857142863,
+          "t": 2,
+          "rLog": 1.584962500721156
+        }
+      ]
+    },
+    {
+      "regular": 16,
+      "minLayerHit": 0.003676470588235295,
+      "hardLayerHit": 0.0026737967914438492,
+      "hardCutoff": 3,
+      "weightBanks": 44,
+      "lowExamples": [
+        {
+          "C": 1,
+          "k": 1,
+          "prob": 0.003676470588235295,
+          "t": 1,
+          "rLog": 0
+        },
+        {
+          "C": 2,
+          "k": 1,
+          "prob": 0.003676470588235295,
+          "t": 1,
+          "rLog": 0
+        },
+        {
+          "C": 8,
+          "k": 1,
+          "prob": 0.005742296918767506,
+          "t": 1,
+          "rLog": 2.584962500721156
+        }
+      ]
+    },
+    {
+      "regular": 32,
+      "minLayerHit": 0.0009469696969696965,
+      "hardLayerHit": 0.00003972668043858255,
+      "hardCutoff": 6,
+      "weightBanks": 44,
+      "lowExamples": [
+        {
+          "C": 1,
+          "k": 1,
+          "prob": 0.0009469696969696965,
+          "t": 1,
+          "rLog": 0
+        },
+        {
+          "C": 2,
+          "k": 1,
+          "prob": 0.0009469696969696965,
+          "t": 1,
+          "rLog": 0
+        },
+        {
+          "C": 8,
+          "k": 1,
+          "prob": 0.0014723851417399799,
+          "t": 1,
+          "rLog": 3.9068905956085187
+        }
+      ]
+    },
+    {
+      "regular": 64,
+      "minLayerHit": 0.0002403846153846154,
+      "hardLayerHit": 7.917113328737396e-9,
+      "hardCutoff": 13,
+      "weightBanks": 44,
+      "lowExamples": [
+        {
+          "C": 1,
+          "k": 1,
+          "prob": 0.0002403846153846154,
+          "t": 1,
+          "rLog": 0
+        },
+        {
+          "C": 2,
+          "k": 1,
+          "prob": 0.0002403846153846154,
+          "t": 1,
+          "rLog": 0
+        },
+        {
+          "C": 8,
+          "k": 1,
+          "prob": 0.0003728238607270868,
+          "t": 1,
+          "rLog": 5.491853096329675
+        }
+      ]
+    },
+    {
+      "siteGap": 8,
+      "b": 0.25,
+      "lowerExponent": 0.7661603771181208,
+      "bestLayerCoverExponent": 0.7661603771181208,
+      "hardK": 4,
+      "optimalMaskSize": 4,
+      "analyticLimit": 0.5062152409272129
+    },
+    {
+      "siteGap": 8,
+      "b": 0.5,
+      "lowerExponent": 0.6009193652572005,
+      "bestLayerCoverExponent": 0.6009193652572005,
+      "hardK": 2,
+      "optimalMaskSize": 2,
+      "analyticLimit": 0.2715533031636118
+    },
+    {
+      "siteGap": 8,
+      "b": 0.75,
+      "lowerExponent": 0.375,
+      "bestLayerCoverExponent": 0.375,
+      "hardK": 1,
+      "optimalMaskSize": 1,
+      "analyticLimit": 0.1150664358835809
+    },
+    {
+      "siteGap": 12,
+      "b": 0.25,
+      "lowerExponent": 0.7459403929139143,
+      "bestLayerCoverExponent": 0.7459403929139143,
+      "hardK": 4,
+      "optimalMaskSize": 4,
+      "analyticLimit": 0.5062152409272129
+    },
+    {
+      "siteGap": 12,
+      "b": 0.5,
+      "lowerExponent": 0.5036995099465378,
+      "bestLayerCoverExponent": 0.5036995099465378,
+      "hardK": 2,
+      "optimalMaskSize": 2,
+      "analyticLimit": 0.2715533031636118
+    },
+    {
+      "siteGap": 12,
+      "b": 0.75,
+      "lowerExponent": 0.29874687506009634,
+      "bestLayerCoverExponent": 0.29874687506009634,
+      "hardK": 1,
+      "optimalMaskSize": 1,
+      "analyticLimit": 0.1150664358835809
+    },
+    {
+      "siteGap": 20,
+      "b": 0.25,
+      "lowerExponent": 0.6275201622832387,
+      "bestLayerCoverExponent": 0.6621140475151222,
+      "hardK": 8,
+      "optimalMaskSize": 7,
+      "analyticLimit": 0.5062152409272129
+    },
+    {
+      "siteGap": 20,
+      "b": 0.5,
+      "lowerExponent": 0.39249817637618417,
+      "bestLayerCoverExponent": 0.4167695177346962,
+      "hardK": 6,
+      "optimalMaskSize": 4,
+      "analyticLimit": 0.2715533031636118
+    },
+    {
+      "siteGap": 20,
+      "b": 0.75,
+      "lowerExponent": 0.22605908807976297,
+      "bestLayerCoverExponent": 0.2492446553804896,
+      "hardK": 4,
+      "optimalMaskSize": 2,
+      "analyticLimit": 0.1150664358835809
+    },
+    {
+      "siteGap": 40,
+      "b": 0.25,
+      "lowerExponent": 0.5674537606771993,
+      "bestLayerCoverExponent": 0.593188496458438,
+      "hardK": 16,
+      "optimalMaskSize": 15,
+      "analyticLimit": 0.5062152409272129
+    },
+    {
+      "siteGap": 40,
+      "b": 0.5,
+      "lowerExponent": 0.3254853801095964,
+      "bestLayerCoverExponent": 0.3561320859615992,
+      "hardK": 12,
+      "optimalMaskSize": 9,
+      "analyticLimit": 0.2715533031636118
+    },
+    {
+      "siteGap": 40,
+      "b": 0.75,
+      "lowerExponent": 0.16996275700807964,
+      "bestLayerCoverExponent": 0.18657351011036089,
+      "hardK": 8,
+      "optimalMaskSize": 3,
+      "analyticLimit": 0.1150664358835809
+    },
+    {
+      "siteGap": 80,
+      "b": 0.25,
+      "lowerExponent": 0.5377555873177803,
+      "bestLayerCoverExponent": 0.5584701256046689,
+      "hardK": 28,
+      "optimalMaskSize": 26,
+      "analyticLimit": 0.5062152409272129
+    },
+    {
+      "siteGap": 80,
+      "b": 0.5,
+      "lowerExponent": 0.2969619132193627,
+      "bestLayerCoverExponent": 0.3197135068718218,
+      "hardK": 22,
+      "optimalMaskSize": 16,
+      "analyticLimit": 0.2715533031636118
+    },
+    {
+      "siteGap": 80,
+      "b": 0.75,
+      "lowerExponent": 0.13859376363184078,
+      "bestLayerCoverExponent": 0.15708736157503012,
+      "hardK": 20,
+      "optimalMaskSize": 8,
+      "analyticLimit": 0.1150664358835809
+    },
+    {
+      "siteGap": 128,
+      "b": 0.25,
+      "lowerExponent": 0.5254799483537866,
+      "bestLayerCoverExponent": 0.5409121223030722,
+      "hardK": 48,
+      "optimalMaskSize": 45,
+      "analyticLimit": 0.5062152409272129
+    },
+    {
+      "siteGap": 128,
+      "b": 0.5,
+      "lowerExponent": 0.287072196714664,
+      "bestLayerCoverExponent": 0.3043705722617859,
+      "hardK": 38,
+      "optimalMaskSize": 28,
+      "analyticLimit": 0.2715533031636118
+    },
+    {
+      "siteGap": 128,
+      "b": 0.75,
+      "lowerExponent": 0.12891371658583795,
+      "bestLayerCoverExponent": 0.14378091615418676,
+      "hardK": 32,
+      "optimalMaskSize": 13,
+      "analyticLimit": 0.1150664358835809
+    }
+  ]
+}
