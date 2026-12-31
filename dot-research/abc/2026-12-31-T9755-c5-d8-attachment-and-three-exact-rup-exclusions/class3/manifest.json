@@ -1,0 +1,35 @@
+{
+  "scope": "Full attachment disjunction class3 exact necessary geometry CNF, independently RUP verified. Excludes all 8 attachment states of actual D8 empty-common class3, no free H16 closure.",
+  "case": 3,
+  "state_count": 8,
+  "base_vars": 94808,
+  "base_clauses": 487787,
+  "literal_occurrences": 2866702,
+  "base_body_sha256": "29e009565d6ed91dde9e7b843f797c424e795586f4a548d299158454e607102b",
+  "base_full_dimacs_sha256": "3327ea4c9d7f869f60fd75240899283fd8ffe0c50335f2143ebc7ac6843d9e4b",
+  "raw_bytes": 141794,
+  "raw_sha256": "c182a6a9105aa4097390f6e9bbee18f86235de765c967f75a33027f254eeda87",
+  "base64_length": 58912,
+  "core_clauses": 4509,
+  "rup_steps": 655,
+  "chunks": [
+    {
+      "file": "proof-0.b64",
+      "length": 20000,
+      "sha256": "a774f036add3bce702e250e126b18202d67f758c0000a03995603190b8634981"
+    },
+    {
+      "file": "proof-1.b64",
+      "length": 20000,
+      "sha256": "d69ea28fe5f44f4b56d55354ccda91f039cf0145f4f8a371e69d51a6b3c77b17"
+    },
+    {
+      "file": "proof-2.b64",
+      "length": 18912,
+      "sha256": "e812ec1c32650d9486de25fc11864620f98c628412d1a2709ce934feac2263c1"
+    }
+  ],
+  "commands": [
+    "python -B verify.py manifest.json"
+  ]
+}

@@ -1,0 +1,20 @@
+# Exact compact CNF local-geometry and attachment-bank audit
+
+## The all-good B6 pair necessity
+
+In the hypothetical prime convex GP 16-stock with no safe five, let w belong to no bad tetrahedron. Suppose d(w)=14 with eight incident genuine tight edges. The eight tight neighbors A have degree three in the 2-sphere L(w), are independent, and every link triangle contains exactly one A. Their equator triangles on the six remaining non-tight neighbors B are distinct, since duplicate equators give a closed triangular bipyramid exhausting L(w). Delete the A ears and replace each cone by its equator triangle. This is inverse stellar subdivision of a simplicial triangulated 2-sphere K on B (in particular planar); K has exactly 12 edges. Every K edge e is genuine tight, being complementary to an incident tight edge wa in a good tetrahedron. Moreover w is one of the three labels in the true cyclic link of e.
+
+The complement of K on B has three pairs and is triangle-free: three independent vertices in K would be joined to each of the other three vertices because there are only three missing K edges. That would put K3,3 in the planar K. Hence every B triple contains some K tight edge e. If all three pairs of a B triple e+z are actual true E and the triple is a cap, primeness forces true triangular face T(e,z). Then z and w are both genuine link vertices of e and its triangular link forces Q(e,z,w). Since w is all-good, complementary wz is tight, contradiction to z in B being non-tight at w. Consequently any true five-clique of E in B is safe. As no safe five exists, the actual missing E graph on B has no cover by one vertex. It is a subgraph of the three-pair triangle-free complement of K. Any family of pairwise intersecting edges in a triangle-free graph has a common endpoint (take two intersecting edges ab, ac; any edge meeting both but not a would have to be bc, a triangle). Thus it contains at least two genuinely missing disjoint E pairs. The compact CNF's at-least-two and additional pair condition are weaker consequences.
+
+For d(w)=11 the same contraction gives five B labels and nine K edges. Exactly one omitted K pair exists. Every B triple contains a K edge, so a true B5 clique would be safe by the same argument. Hence its sole missing K pair is also missing E; all nine K edges are genuine tight. The d8 case's tetrahedral K is treated separately by the outside-degree-eight screen. In every case the number of genuine tight links containing w equals the K edge count: any L[w,e] corresponds to true triangle we, which has no incident tight edge at w because no adjacent tight edges occur; in its good cofacets complementary wa creates an A ear and e lies in K. Conversely each K edge gives that genuine link vertex w.
+
+## Exact complete attachment bank identity
+The common compact generator's embedded compressed PART string is byte-for-byte identical to published `attachment/PARTITIONS.b64` (11684 base64 characters). Its decompressed SHA-256 is 70b78eb4a4a353ecb84a3c2131d044458afd1f0e9b1a0a587cf6b8b2f462b316. The witness-independent attachment enumeration was rerun using the separately archived generator, and each reconstructed structural ordered list (all Q,H,N,assignment records) was compared with the embedded bank, not only counts. Results:
+class3: 8, SHA d43c6d39d9dccfe705ba4770cc8dbe27ccb2dd2b06dc1c99f3e6a5a9c2ebc05f;
+class4: 11, SHA 15c89d38b939f3ecc327509a5a7fe4731bcbd9ced517fcad1c98697e4bef97ed;
+class5: 20, SHA d7576f729eaf38b44f017c9d4696b9c8f0adc7d82a6190bc8238e7f9865088c7;
+class6: 55, SHA ce9faf1055df1b349cf25ea17085d2a84cebf247b76dfc27f0dff08ca812343c;
+class7: 42, SHA cafe3758f6a13fba9ecebeaadad4c5708c743b1d759f7fd99df089fa9ad3f609;
+class8: 82, SHA d7c45845444f07acb0045b531afc78813a4249b7770518dc239aadceb6f9d5cd;
+class9: 106, SHA 6322ac353909f88c15c1ededc2d0cdd8b131668ff9b59d864ee7684cfbd013c4.
+Every class emitted EMBEDDED_BANK_IDENTICAL. No visibility filtering is used by compact proofs. Independent geometry justification and possible further cases remain distinct from proof-log checking.

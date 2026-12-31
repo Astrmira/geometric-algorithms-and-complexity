@@ -1,0 +1,16 @@
+{
+  "scope": "Necessary exact attachment partitions and convex-Q topological visibility footprints for D8 single-C8 classes3..9. No new global exclusion by visibility; exact raw state banks.",
+  "files": [
+    "proof.md",
+    "verify_internal.py",
+    "verify_partitions.py",
+    "verify_visibility.py",
+    "PARTITIONS.b64",
+    "COMP.b64"
+  ],
+  "commands": [
+    "python -B verify_internal.py",
+    "python -B verify_partitions.py",
+    "python -B verify_visibility.py"
+  ]
+}
