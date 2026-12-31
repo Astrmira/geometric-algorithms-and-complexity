@@ -1,0 +1,90 @@
+{
+  "target": "11",
+  "global_claim": false,
+  "predecessor": "delta-02-tail.json",
+  "totals": {
+    "leaves": 24258,
+    "splits": 14314,
+    "positive_weights": 1786668,
+    "unknown_holes": 3689
+  },
+  "additions": [
+    {
+      "class": 2,
+      "label": "batch9-transfer",
+      "records": 28,
+      "lines": 3,
+      "raw_bytes": 80717,
+      "raw_sha256": "9d62b8343a53b7d7b6edbc463172d3b055ff581c9178e89ddfe86cd6bc33f10b",
+      "xz_bytes": 21416,
+      "xz_sha256": "694c853d3a8807b4f9672537e2d0fb5eb27eb5aa85ebd9512fbc519376c45bee",
+      "parts": [
+        {
+          "path": "c2-batch9-transfer-0-2.b64",
+          "line_begin": 0,
+          "line_end": 2,
+          "lengths": [
+            12000,
+            12000,
+            4556
+          ]
+        }
+      ],
+      "expected": {
+        "base_rows": 225062,
+        "leaves": 9889,
+        "splits": 5958,
+        "positive_weights": 759644,
+        "unknown_holes": 1539
+      },
+      "audit": {
+        "old_roots": 28,
+        "new_counts": [
+          28,
+          0,
+          2287
+        ],
+        "base_sha": "7303767cae5ba12fff1d630472a690ef61922689b2d815debfffcd3517af2329",
+        "hole_sha": "1302d9d5d57766171afe388fb4e67ab8ffb7f65a0692475093ab92a8fe838238"
+      }
+    },
+    {
+      "class": 3,
+      "label": "batch10-transfer",
+      "records": 24,
+      "lines": 1,
+      "raw_bytes": 25415,
+      "raw_sha256": "49bc9089caafd92e4dba1924e777a940930e227552382aea956c5e52a0419cde",
+      "xz_bytes": 7456,
+      "xz_sha256": "ec4d66936193059d56fc52f6d7379f8453af143bbed9abc5a7a017c97caaeeb2",
+      "parts": [
+        {
+          "path": "c3-batch10-transfer-0-0.b64",
+          "line_begin": 0,
+          "line_end": 0,
+          "lengths": [
+            9944
+          ]
+        }
+      ],
+      "expected": {
+        "base_rows": 227564,
+        "leaves": 11812,
+        "splits": 7112,
+        "positive_weights": 834125,
+        "unknown_holes": 2150
+      },
+      "audit": {
+        "old_roots": 24,
+        "new_counts": [
+          24,
+          0,
+          798
+        ],
+        "base_sha": "9e09c123e7e39a682500527db77aabdf4bb328cb958c41f28038d43454600bd0",
+        "hole_sha": "d6cc13975a05e4d4604e07d2b34f06d7d4f89639d777d9591828fd765a7a027f"
+      }
+    }
+  ],
+  "method": "Exhaustive whole-bank transport of positive integer certificates to open roots in the identical semantic class. The generator also checks dominant parallel rows from the local or base bank; in this run all 52 transfers used exact local literal rows with possible index changes, no strict replacements. No branching. Independent exact replay used the immutable incremental auditor with full per-class initializations before each ordered update. Not a global G11 proof."
+}

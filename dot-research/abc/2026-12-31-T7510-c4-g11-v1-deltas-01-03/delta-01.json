@@ -1,0 +1,167 @@
+{
+  "target": "11",
+  "global_claim": false,
+  "base_snapshot_sha256": "a4661535ed9f7154521fb977bf1e9a6beaa87454c1946b91fdf366ea5c3da7ae",
+  "totals": {
+    "leaves": 24187,
+    "splits": 14291,
+    "positive_weights": 1781771,
+    "unknown_holes": 3755
+  },
+  "additions": [
+    {
+      "class": 2,
+      "label": "batch7",
+      "records": 300,
+      "lines": 16,
+      "xz_bytes": 137616,
+      "xz_sha256": "700a2461d978fb496263eb6656f0a4af7681f46d696ad55c16eccd98474d263c",
+      "raw_bytes": 535342,
+      "raw_sha256": "65fc56142230e1a04ab3d6727d8144434878d090d8eb02c4cb67c02d307cae63",
+      "parts": [
+        {
+          "path": "c2-batch7-0-3.b64",
+          "line_begin": 0,
+          "line_end": 3,
+          "lengths": [
+            12000,
+            12000,
+            12000,
+            12000
+          ]
+        },
+        {
+          "path": "c2-batch7-4-7.b64",
+          "line_begin": 4,
+          "line_end": 7,
+          "lengths": [
+            12000,
+            12000,
+            12000,
+            12000
+          ]
+        },
+        {
+          "path": "c2-batch7-8-11.b64",
+          "line_begin": 8,
+          "line_end": 11,
+          "lengths": [
+            12000,
+            12000,
+            12000,
+            12000
+          ]
+        },
+        {
+          "path": "c2-batch7-12-15.b64",
+          "line_begin": 12,
+          "line_end": 15,
+          "lengths": [
+            12000,
+            12000,
+            12000,
+            3488
+          ]
+        }
+      ],
+      "expected": {
+        "base_rows": 225062,
+        "leaves": 9842,
+        "splits": 5935,
+        "positive_weights": 755545,
+        "unknown_holes": 1581
+      },
+      "audit": {
+        "old_roots": 151,
+        "new_counts": [
+          151,
+          149,
+          13890
+        ],
+        "base_sha": "7303767cae5ba12fff1d630472a690ef61922689b2d815debfffcd3517af2329",
+        "hole_sha": "f6cfe1926884937aa228e8cb09799efc7f688f80b05f69a25ca8d400bda712c5"
+      }
+    },
+    {
+      "class": 3,
+      "label": "batch9",
+      "records": 259,
+      "lines": 17,
+      "xz_bytes": 147656,
+      "xz_sha256": "80bc4b9c522ba1e12dcead552326abeb3ea7a03b0412b7ee934359739d911b2a",
+      "raw_bytes": 478752,
+      "raw_sha256": "22b27f4fd749328b26a9e90aef8d8fea7ea47c23c498cd493dcd8cfa47c7aeae",
+      "parts": [
+        {
+          "path": "c3-batch9-0-3.b64",
+          "line_begin": 0,
+          "line_end": 3,
+          "lengths": [
+            12000,
+            12000,
+            12000,
+            12000
+          ]
+        },
+        {
+          "path": "c3-batch9-4-7.b64",
+          "line_begin": 4,
+          "line_end": 7,
+          "lengths": [
+            12000,
+            12000,
+            12000,
+            12000
+          ]
+        },
+        {
+          "path": "c3-batch9-8-11.b64",
+          "line_begin": 8,
+          "line_end": 11,
+          "lengths": [
+            12000,
+            12000,
+            12000,
+            12000
+          ]
+        },
+        {
+          "path": "c3-batch9-12-15.b64",
+          "line_begin": 12,
+          "line_end": 15,
+          "lengths": [
+            12000,
+            12000,
+            12000,
+            12000
+          ]
+        },
+        {
+          "path": "c3-batch9-16-16.b64",
+          "line_begin": 16,
+          "line_end": 16,
+          "lengths": [
+            4876
+          ]
+        }
+      ],
+      "expected": {
+        "base_rows": 227564,
+        "leaves": 11788,
+        "splits": 7112,
+        "positive_weights": 833327,
+        "unknown_holes": 2174
+      },
+      "audit": {
+        "old_roots": 96,
+        "new_counts": [
+          109,
+          150,
+          10782
+        ],
+        "base_sha": "9e09c123e7e39a682500527db77aabdf4bb328cb958c41f28038d43454600bd0",
+        "hole_sha": "681c2f3a86504a6df5a137caf3075a29665cdbc717685798560c5baeea87e6ec"
+      }
+    }
+  ]
+}

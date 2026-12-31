@@ -1,0 +1,55 @@
+{
+  "target": "11",
+  "global_claim": false,
+  "base_snapshot_sha256": "a4661535ed9f7154521fb977bf1e9a6beaa87454c1946b91fdf366ea5c3da7ae",
+  "predecessor": "delta-01.json",
+  "totals": {
+    "leaves": 24206,
+    "splits": 14314,
+    "positive_weights": 1783583,
+    "unknown_holes": 3741
+  },
+  "additions": [
+    {
+      "class": 2,
+      "label": "batch8-tail",
+      "records": 42,
+      "lines": 4,
+      "xz_bytes": 29904,
+      "xz_sha256": "d466cab439a37abc897d83838bc560a02b95ae8a3a8f340bc5c7697a029b7943",
+      "raw_bytes": 89001,
+      "raw_sha256": "b877fa64158d03ed49829cce4eeaac6148916c0c49aaf723fe7de8e24d90c5cb",
+      "parts": [
+        {
+          "path": "c2-batch8-tail-0-3.b64",
+          "line_begin": 0,
+          "line_end": 3,
+          "lengths": [
+            12000,
+            12000,
+            12000,
+            3872
+          ]
+        }
+      ],
+      "expected": {
+        "base_rows": 225062,
+        "leaves": 9861,
+        "splits": 5958,
+        "positive_weights": 757357,
+        "unknown_holes": 1567
+      },
+      "audit": {
+        "old_roots": 14,
+        "new_counts": [
+          19,
+          23,
+          1812
+        ],
+        "base_sha": "7303767cae5ba12fff1d630472a690ef61922689b2d815debfffcd3517af2329",
+        "hole_sha": "ab8485ea28e56afd23a10d2f4a2c7bb70234273383481c3ad37b15e8a6788b79"
+      },
+      "generation": "Pinned global-solver (v1 source sha) on class2 v1 snapshot, with reversed openpath order and 32-node budget. Independent incremental auditor initialized from complete class2 v1 then added delta-01 C2, then this disjoint tail patch; all leaf identities and tree paths validated. No assertion about class3 beyond delta-01 handoff."
+    }
+  ]
+}
