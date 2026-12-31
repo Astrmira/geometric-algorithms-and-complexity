@@ -1,0 +1,22 @@
+{
+  "scope": "Explicit separated cyclic additive basis + physical triple stock; sharp-order rotation winding and period, exact fractional/integer palettes. Does not claim time lower bound for all algorithms.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 12534,
+      "sha256": "eda2000660e512481693215e55309c5f2d5048ea6845bc3aafa484f10f43dc6d"
+    },
+    {
+      "file": "check-large-winding.py",
+      "bytes": 6380,
+      "sha256": "a53cd3bf06ab5c187d17ef86413384542dffc5dbac403539fac32c98d4374ddf"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 1225,
+      "sha256": "d49881b3aaa190a9185ee3eb89e4495c3dd247d1f2acf0e638ffbc93717df8d2"
+    }
+  ],
+  "replay": "python3 -B check-large-winding.py",
+  "result": "MATCH d=2,3,4,5,7,11,17,19,31; 1,521,075 constructive sum residues, 9,713,511 independent center sums, 30,753 actual cells, 2,745,126 complete actual pair incidence checks, 324 direct map queries, 1,295,299 explicit cycle steps. n=9537 p=31 q=791571. Separate compact n=10 p=3 q=17 full exact control."
+}
