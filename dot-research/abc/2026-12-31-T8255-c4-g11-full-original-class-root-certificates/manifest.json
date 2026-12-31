@@ -1,0 +1,133 @@
+{
+  "format": "Whole bare native G11 C2 and C3 class roots by common true edge-length/triangle-area log lift",
+  "contrast_cap": "11",
+  "scope": "Strict complete-pair eight planar stock in the original C4 two-shape relative-contrast model. At the two former residual classes both root paths are excluded, not an intersection with an old wave/frontier. Full atlas conclusion additionally requires the listed earlier certificates.",
+  "packets": [
+    {
+      "cl": 2,
+      "path": "root",
+      "xz_bytes": 53156,
+      "xz_sha256": "7c3beb0a868bb93720991188b5e6c132de38cb2bb34a444065acde39f42deb94",
+      "raw_bytes": 183110,
+      "raw_sha256": "339910c01fa941570a32bbd669a53b1ecd7b150fa189ba12c643d2a2c2e99427",
+      "covered_before_any_sidecar": 1534,
+      "certified_sides": 86,
+      "original_cap_weights": 6419,
+      "parts": [
+        "c2-7c3beb0a868b-00.b64",
+        "c2-7c3beb0a868b-01.b64",
+        "c2-7c3beb0a868b-02.b64"
+      ]
+    },
+    {
+      "cl": 3,
+      "path": "root",
+      "xz_bytes": 49000,
+      "xz_sha256": "1a976e3a119e49291423adc29afaf1e667e5e63095e5c7196585ac35477e4ece",
+      "raw_bytes": 164184,
+      "raw_sha256": "91012efc71e4481f1ba3db29c10ff482d81c3e0a1037704d436ccdb0913e44ca",
+      "covered_before_any_sidecar": 2148,
+      "certified_sides": 74,
+      "original_cap_weights": 5685,
+      "parts": [
+        "c3-1a976e3a119e-00.b64",
+        "c3-1a976e3a119e-01.b64",
+        "c3-1a976e3a119e-02.b64"
+      ]
+    }
+  ],
+  "root_only_checker": "check-roots.py",
+  "run": "python3 -B check-roots.py manifest.json incremental-audit.py 2 ; python3 -B check-roots.py manifest.json incremental-audit.py 3",
+  "native_core": {
+    "file": "incremental-audit.py",
+    "sha256": "be57082a1534b04b82f53125e8d2bee0caab70561beb7763d3ddc36402e962df",
+    "wave2_copy": "Direct binary concatenation of native-audit-0.part and native-audit-1.part"
+  },
+  "endpoints": {
+    "2": {
+      "canonical": "247965641867775",
+      "chart": "562937067976513",
+      "base_rows": 225062,
+      "base_sha256": "7303767cae5ba12fff1d630472a690ef61922689b2d815debfffcd3517af2329",
+      "selected": 44,
+      "tangents": 50,
+      "secants": 43
+    },
+    "3": {
+      "canonical": "1653244581380607",
+      "chart": "3588788773021710",
+      "base_rows": 227564,
+      "base_sha256": "9e09c123e7e39a682500527db77aabdf4bb328cb958c41f28038d43454600bd0",
+      "selected": 38,
+      "tangents": 40,
+      "secants": 37
+    }
+  },
+  "dependency_old_five_classes": {
+    "version": "G11 unified v1 (5 closed classes unchanged by delta04 or wave2)",
+    "native_compact_snapshot_sha256": "a4661535ed9f7154521fb977bf1e9a6beaa87454c1946b91fdf366ea5c3da7ae",
+    "global_audit_sha256": "be72b152ad53c9008c6e24f177b400a7af4da4fa403b546141da63c5be57cc45",
+    "original_inputs": {
+      "audit-c0.in": "916316685e290c4a63140d3c382975bbbe176cd7548d85a8f6a25babd6c48876",
+      "audit-c45.in": "a1cc3e8a7bfff81e718a625b81748ab56b8d70b9afc29c43349683881e890571",
+      "audit-c61.in": "bc6729e7b5101a8ee5574aa5986d69789480a4fb68909d17d276e15d49a54316"
+    },
+    "leaves_splits_weights": {
+      "0": [
+        1661,
+        832,
+        123769
+      ],
+      "1": [
+        575,
+        286,
+        46852
+      ],
+      "4": [
+        77,
+        25,
+        5156
+      ],
+      "5": [
+        93,
+        31,
+        6111
+      ],
+      "6": [
+        151,
+        70,
+        11011
+      ]
+    },
+    "remaining": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "dependency_atlas": {
+    "id": "T6595",
+    "atlas_sha256": "b942e314419cf12fb7883eda8d1f257597f4af5686eb1c526d3176e8a1d18a8c",
+    "atlas_replay_sha256": "59e50848773c0e5d77b8bf8f7a6540f8613a7190eca773f26b27dcb9b5ccec15",
+    "orbit_counts": [
+      216,
+      252,
+      204,
+      180,
+      360,
+      216,
+      216
+    ],
+    "total": 1644,
+    "uncovered": 0
+  },
+  "dependency_prior_contrast": {
+    "id": "T6975",
+    "contrast": "g<=21/2",
+    "theorem_sha256": "7d115d9017fce27fc3cdf31192038b85b2fbef0205ab92ed29f5f6e4e9e8bc06",
+    "verify_all_sha256": "1f6458c5b6c46900dc371db400a560ee23b0723833cb95a25aa57766b97733ee"
+  },
+  "safe_conclusion": "When joined to the earlier atlas, interval exclusion and other five original classes, strict complete K8 is infeasible for g<=11. g8*>=11 and equality g=11 is infeasible; no assertion of a strictly larger infimum, exact optimum, weak-trace degeneracy, or new upper construction."
+}

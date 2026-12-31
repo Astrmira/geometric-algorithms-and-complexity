@@ -1,0 +1,131 @@
+{
+  "format": "c4-g11-common-real-log-nozzle-v1",
+  "scope": "four entire native original ancestors (not whole class C2, class C3 or global G11)",
+  "parent": "pinned G=11 delta04, overlay on audited ancestor-wave2 v7",
+  "proof": "proof.md",
+  "checker": "check-log-ancestors.py",
+  "original_core_sha256": "be57082a1534b04b82f53125e8d2bee0caab70561beb7763d3ddc36402e962df",
+  "wave2_checker_sha256": "2c3e6f336acc652d7ed546f4923ba4cad49420d58af239dca1fc057a40c094b6",
+  "packets": [
+    {
+      "cl": 2,
+      "path": "root.2.2.2.2.1",
+      "xz_bytes": 42732,
+      "xz_sha256": "2c3a570a26fdc67a6625d3e57ea5c5a90cb80efb5d803819bc944a6801b9f9cd",
+      "raw_bytes": 158193,
+      "raw_sha256": "109fe7abfd3e94a627f9d544e40f1a6fc7dddc1f75c8005e662e232e414d80b0",
+      "covered_before_any_sidecar": 12,
+      "certified_sides": 74,
+      "original_cap_weights": 5672,
+      "parts": [
+        "c2-2c3a570a26fd-00.b64",
+        "c2-2c3a570a26fd-01.b64"
+      ]
+    },
+    {
+      "cl": 3,
+      "path": "root.0.3.0.3.0.2.2.3.1.0.3",
+      "xz_bytes": 49660,
+      "xz_sha256": "1042f5963db32883094f76c1b8457036e0fd500c4d288651af32041065582ab4",
+      "raw_bytes": 173869,
+      "raw_sha256": "9b37eaf38f3041156d9c2081d307ef63a7fc21a383c15acb5eb228d3f8d0980b",
+      "covered_before_any_sidecar": 10,
+      "certified_sides": 82,
+      "original_cap_weights": 6132,
+      "parts": [
+        "c3-1042f5963db3-00.b64",
+        "c3-1042f5963db3-01.b64",
+        "c3-1042f5963db3-02.b64"
+      ]
+    },
+    {
+      "cl": 3,
+      "path": "root.0.3.0.3.4.4.1.0.4.0.0",
+      "xz_bytes": 57112,
+      "xz_sha256": "a277614761e5e56561afa4546bef1078d654ede8507385ec421dc96f157af825",
+      "raw_bytes": 203313,
+      "raw_sha256": "8475dab33c61474ad51ef4024eb2e7fc39893e28ba8b93d602b251d2c12bf791",
+      "covered_before_any_sidecar": 6,
+      "certified_sides": 90,
+      "original_cap_weights": 6988,
+      "parts": [
+        "c3-a277614761e5-00.b64",
+        "c3-a277614761e5-01.b64",
+        "c3-a277614761e5-02.b64"
+      ]
+    },
+    {
+      "cl": 3,
+      "path": "root.3.3.1.2.4.3.2.0.4.1.0.1.2.4.1.0.4.0",
+      "xz_bytes": 125256,
+      "xz_sha256": "15e096daadaaafbb0ca95a40a50e60d05874db313f7eeb379f043e0f8c801913",
+      "raw_bytes": 386335,
+      "raw_sha256": "5cf0bb69bfbc70a88b2c792aa95390e288bc5aa2a75ec6b590ab003df8f44f72",
+      "covered_before_any_sidecar": 12,
+      "certified_sides": 102,
+      "original_cap_weights": 10275,
+      "parts": [
+        "c3-15e096daadaa-00.b64",
+        "c3-15e096daadaa-01.b64",
+        "c3-15e096daadaa-02.b64",
+        "c3-15e096daadaa-03.b64",
+        "c3-15e096daadaa-04.b64",
+        "c3-15e096daadaa-05.b64"
+      ]
+    }
+  ],
+  "wave2_overlay": {
+    "2": {
+      "baseline": 1240,
+      "after": 1230,
+      "after_sha256": "3d67b4896532ecfcc6e984758cf9504aa44a143a3a10f6bd23e94fd35bba63cb",
+      "ancestor_rows": [
+        [
+          "root.2.2.2.2.1",
+          12,
+          10,
+          74,
+          5672
+        ]
+      ],
+      "distinct_delta04_descendants": 12,
+      "distinct_removed": 10
+    },
+    "3": {
+      "baseline": 1857,
+      "after": 1835,
+      "after_sha256": "b2c8d61e338ff4ebea500fa1b0c384bf210b3a22b18a9776187fb946ebd5db94",
+      "ancestor_rows": [
+        [
+          "root.0.3.0.3.0.2.2.3.1.0.3",
+          10,
+          6,
+          82,
+          6132
+        ],
+        [
+          "root.0.3.0.3.4.4.1.0.4.0.0",
+          6,
+          5,
+          90,
+          6988
+        ],
+        [
+          "root.3.3.1.2.4.3.2.0.4.1.0.1.2.4.1.0.4.0",
+          12,
+          11,
+          102,
+          10275
+        ]
+      ],
+      "distinct_delta04_descendants": 28,
+      "distinct_removed": 22
+    }
+  },
+  "scope_note": "all 348 cap proofs are original angular Farkas certificates; do not add overlaps with later waves",
+  "independent_physical_five_control": [
+    "physical-five-controls.py",
+    "physical-five-controls.json",
+    "controls-replay.txt"
+  ]
+}

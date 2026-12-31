@@ -1,0 +1,3 @@
+# Root independent verification
+
+New former residual bare roots C2/C3 each independently replayed with the supplied second Taylor checker; strict rational margins positive. Fresh independent old 0/1/4/5/6 global verifier outputs byte-identical with prior exact logs, all zero holes. Earlier T6975 complete seven-class contrast ≤21/2 and T6595 atlas independently verified at the pinned hashes; previous strict replay attached (fresh rerun also in progress at packet preparation). The closure uses strict original model with same-axis two shapes and complete-pair eight points. At g≤11 impossible; g8*≥11, endpoint infeasible; no stronger infimum inequality, no arbitrary noncoaxial pair claim.
