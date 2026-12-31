@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	24d994986531e220ff54871dc8ae760625536d18fcb7c6cc7b2a00c1b75e1f15	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	fd62707c59fa5f2213e30b9bdd21cd96d53de3768773ef59620a03555a869f06	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1274,6 +1274,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	24
 2249	笔记	notes/2249_exact_intersections_on_seven_steps_force_many_terminal_states.md	在每条边上精确求交，走七步以后回不到少数指定值	1881,1892,2248,1895,1900,1891,1863	-	36aa2f62c63818f7b10b1bb92fa357711d97d295f85148531c4b295fab3b748f	-	-
 2250	笔记	notes/2250_many_distinct_tiny_sums_even_for_the_bilinear_coboundary.md	极窄的闭路和仍须取很多不同值，横坐标和斜率都能重选	1939,1942,2249,1941,2248	-	95fbf8da796aee35f08816161b2dfae5e4aa9459235ee65a16b3eb9adafb6c8a	-	-
 2251	笔记	notes/2251_four_abscissae_and_four_slopes_bound_the_denominator_price.md	八步闭路给出双边有理逼近的显式门槛	2250	-	404500a535ce3ff472d4c9508e668afed1b4423f6f15831cd40e8f10d4cac864	-	-
+2252	笔记	notes/2252_batch_activation_of_early_rows_requires_cubically_many_batches.md	短横坐标若达到 $5/4$，分批激活也须至少立方多批	1929,1893	-	d3a2b5e28bce788f4985086837aa6eb2371fac820a72ac448014e763228f9d2e	-	-
+2253	笔记	notes/2253_local_activation_from_the_product_of_degrees.md	一个稠密子图内部，点度与行长的乘积可以用两次	2252,1932	-	980855d6d9252a43fc87d2d62d6c8a5cf46195b60f0982536fa70da6ba85462f	-	-
+2254	笔记	notes/2254_asymmetric_weighted_transfer_on_early_rows.md	点传到行可削去三分之一，行传到点可削去一半	2252,2253,1929	-	76d5af67ed7a58736ad909536e51de65dfb4592631b8315a81b8619f1be444c6	-	-
+2255	笔记	notes/2255_two_marginals_of_a_binary_interpolation_tree.md	把一棵插值树的全部叶子分给两侧，每侧单独看几乎不能定位树根	2254,2252	-	5cf809b9c4811a272c574e66a447ee66f3ab834050e375494f05a961cf6865d7	-	-
+2256	笔记	notes/2256_many_matchings_at_separated_reading_scales.md	短横坐标达到 $5/4$ 就能让两个位置各读一个数来区分许多刻度	1929,2255,1435,2164	-	97473163ef4db6fee8b7defb0872e1665d810f52bbfd7aa915104765041b2560	-	-
+2257	笔记	notes/2257_large_alphabets_and_discounted_height_costs.md	区分许多刻度，会同时给出长字母的两位置读法和无法消去的低次费用	2256,2164,2166,1908	-	0d1f71d1b87513a109652682c16db3d8168cba217b477b1b32794e1705996ac1	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1713,4 +1719,5 @@ two_splices_and_the_cost_of_a_shared_marker.py	复算	experiments/handbook_20261
 opposite_chain_orders_and_single_tail_cost.py	复算	experiments/handbook_20261223/opposite_chain_orders_and_single_tail_cost.py	2240–2242 单份尾部见证、条件选列、段内正反读序与增长余量	2240,2241,2242	-	2c8968e115b7359651efbae16873026dc83a6ef5ae464e4be74a467cf88dadee	experiments/handbook_20261223/全量复算.txt#L1911-L1914	7fb73c4d127ead361659c5310c9e9baed4c6f7db64e9b024a46aa0b0086329fc
 private_balance_tables_and_additive_energy_of_ratios.py	复算	experiments/handbook_20261223/private_balance_tables_and_additive_energy_of_ratios.py	2243–2247 点私表分块、频繁差路径、三点分比和带重数四项碰撞	2243,2244,2245,2246,2247	-	a4ca4e9d2319d9ba6a40e50023333a3b97df0f30b31dc0b99243023085a20807	experiments/handbook_20261223/全量复算.txt#L1916-L1919	b1636f647e6df627e44cc4a9f442c3d9c0348c998984ee5f4ee36c59aba723c3
 specified_states_closed_sums_and_denominators.py	复算	experiments/handbook_20261223/specified_states_closed_sums_and_denominators.py	2248–2251 路径按态拼接、局部求交、八步分母与相位平均	2248,2249,2250,2251	-	1c7e1ff470a516ecadbf680f40f36142d8bb881f0f24b3da94f22d36bedb79f4	experiments/handbook_20261223/全量复算.txt#L1921-L1922	de6cb89bd2f21178166ac8118c730b46119d47cf25219213c47a2251205956b9
+early_batches_marginals_and_torus_decoding.py	复算	experiments/handbook_20261223/early_batches_marginals_and_torus_decoding.py	2252–2257 两点激活的分批覆盖、叶位掩码、两侧名单与模一逐字母读出	2252,2253,2254,2255,2256,2257	-	be7412a908aa085fc5259d3c800c561421d4d40d29effcbd69a8b406b422d0db	experiments/handbook_20261223/全量复算.txt#L1924-L1928	70b5bfe4625eba931950211203812842569002a0f320131c4f38f88380ab5501
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
