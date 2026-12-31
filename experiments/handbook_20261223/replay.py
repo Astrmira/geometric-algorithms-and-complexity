@@ -238,7 +238,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "conditional_bit_changes_matching_weights_and_prefix_growth",
          "sparse_marker_copies_overlap_and_three_slot_prefixes",
          "terminal_forks_two_triangles_and_weighted_quarter_bound",
-         "four_transverse_arcs_flattening_and_popular_differences")
+         "four_transverse_arcs_flattening_and_popular_differences",
+         "block_design_pruning_and_projective_rescalings")
 
 
 def main():
