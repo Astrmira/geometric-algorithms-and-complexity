@@ -1,0 +1,3 @@
+# A4 exact blocker mask nerve and rank-four hole defect
+
+Convex open paid-mask cover with feasible intersections gives exact good-cover nerve; at first appearance components equal minimal paid sets. Rank-four hole count equals T3 (depth-three pairs with three admissible singleton paid labels), bounded by the actual lower triangulation F2 deficit A1 using the geometric capacity-charge proof. This cancels a rank-four Euler hole term, but does not close general F4 or change unrestricted delta_down. Root reviewed the blocker geometry and charge and independently regenerated all 18 actual banks plus exact GF(2) nerve vs affine-domain topology controls: parsed JSON MATCH.
