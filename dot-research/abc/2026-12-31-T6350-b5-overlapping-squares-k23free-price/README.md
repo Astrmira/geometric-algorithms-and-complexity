@@ -1,0 +1,3 @@
+# B5 triangle-free K2,3-free overlapping-square exact marked price
+
+Under common marked rim and arbitrary direct permission D, CC is equivalent to feasibility for this class; every demand edge has at most one proper crossing partner. Crossed squares can share noncrossing edges. Price |M|+τ(R\D), where M is all crossed squares and R deletes their full edge union. Root reviewed the switched-spoke crossing proof, equivalence-class charging and split-hub upper, and independently executed the complete native exact control: parsed JSON MATCH (6766 actual disks, 3387 independent weighted covers, including long ladders). Not arbitrary H, not free placement.
