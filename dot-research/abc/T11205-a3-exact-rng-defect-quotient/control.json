@@ -1,0 +1,161 @@
+{
+  "totals": {
+    "cases": 244,
+    "qvertices": 1341,
+    "qedges": 3800,
+    "actualStations": 8941,
+    "virtualTreeEdges": 8697,
+    "metricRows": 407644,
+    "distances": 203822,
+    "defects": 3800,
+    "rank": 2703,
+    "mergeSteps": 1097,
+    "treeMetricPairs": 203822,
+    "gabrielBoundaryWitnesses": 5406,
+    "exactGoodGabriel": 7600,
+    "equalityCases": 83,
+    "extraCrossEdges": 1606,
+    "negativeControls": 3,
+    "maxStations": 89
+  },
+  "special": [
+    {
+      "k": 1,
+      "q": 0,
+      "beta": 0,
+      "N": 1,
+      "certificate": [],
+      "actualEdgeCount": 0
+    },
+    {
+      "k": 2,
+      "q": 2,
+      "beta": 1,
+      "N": 6,
+      "certificate": [
+        {
+          "X": [
+            1
+          ],
+          "Y": [
+            0
+          ],
+          "ed": [
+            0,
+            1
+          ]
+        }
+      ],
+      "actualEdgeCount": 6
+    },
+    {
+      "k": 4,
+      "q": 6,
+      "beta": 3,
+      "N": 16,
+      "certificate": [
+        {
+          "X": [
+            1
+          ],
+          "Y": [
+            0
+          ],
+          "ed": [
+            0,
+            1
+          ]
+        },
+        {
+          "X": [
+            3
+          ],
+          "Y": [
+            2
+          ],
+          "ed": [
+            2,
+            3
+          ]
+        },
+        {
+          "X": [
+            2,
+            3
+          ],
+          "Y": [
+            0,
+            1
+          ],
+          "ed": [
+            4,
+            5
+          ]
+        }
+      ],
+      "actualEdgeCount": 18
+    },
+    {
+      "k": 5,
+      "q": 9,
+      "beta": 5,
+      "N": 23,
+      "certificate": [
+        {
+          "X": [
+            1
+          ],
+          "Y": [
+            0
+          ],
+          "ed": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "X": [
+            3
+          ],
+          "Y": [
+            2
+          ],
+          "ed": [
+            3,
+            4
+          ]
+        },
+        {
+          "X": [
+            4
+          ],
+          "Y": [
+            2,
+            3
+          ],
+          "ed": [
+            5,
+            6
+          ]
+        },
+        {
+          "X": [
+            2,
+            3,
+            4
+          ],
+          "Y": [
+            0,
+            1
+          ],
+          "ed": [
+            7,
+            8
+          ]
+        }
+      ],
+      "actualEdgeCount": 27
+    }
+  ]
+}
