@@ -1,0 +1,3 @@
+# Review
+
+Root reviewed the actual tight/non-tight attachment statuses, cyclic reuse restriction, B5/B6 local sphere skeleton and genuine missing-edge requirements, degree9 induced W-edge obstruction, exact cross and within-W missing degree counts, and contradiction in all three possible p=0 degree14-only cases. Native exact matching enumeration reproduced 29 matchings and every eligible degree9 subset count: a≤2, and if r=3 then a≤1. The outside all-degree14 case is impossible, so at least one exterior degree11 vertex required. These are constraints only in the hypothetical fixed n=16 D=7 common-zero no-safe-five branch; neither D=7 nor unrestricted H(16,3) closed.
