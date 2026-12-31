@@ -1,0 +1,143 @@
+{
+  "stats": {
+    "asserts": 33809,
+    "boxCases": 900,
+    "infeasible": 60,
+    "minNormBoundary": 12,
+    "linearCorner": 68,
+    "activeRoots": 760,
+    "plateauRoots": 0,
+    "plateauCandidates": 1,
+    "sweepIntervals": 5750,
+    "rootCandidates": 1512,
+    "activeSetEnumerations": 319308,
+    "validActiveSets": 1569,
+    "strictUpperImprovements": 618,
+    "strictLowerImprovements": 614,
+    "feasibleSampleChecks": 23950,
+    "quantizedStockCases": 240,
+    "quantizedCoordChecks": 838,
+    "actualDirectionChecks": 240,
+    "actualF32QuantizedCases": 53,
+    "pinnedScoreHullChecks": 53,
+    "pinnedScoreSingletons": 0
+  },
+  "examples": [
+    {
+      "name": "strict-clamped-bound",
+      "type": "root",
+      "max": [
+        2.4,
+        5.76
+      ],
+      "negativeMin": [
+        -2.4,
+        5.76
+      ],
+      "naiveMax": [
+        0,
+        25
+      ],
+      "lambda2": [
+        "400",
+        "9"
+      ]
+    },
+    {
+      "name": "one-free-one-clipped",
+      "type": "root",
+      "max": [
+        0.7,
+        4.08
+      ],
+      "negativeMin": [
+        -0.7,
+        4.08
+      ],
+      "naiveMax": [
+        0,
+        9
+      ],
+      "lambda2": [
+        "800",
+        "51"
+      ]
+    },
+    {
+      "name": "zero-residual-plateau",
+      "type": "root",
+      "max": [
+        1.6,
+        0.36
+      ],
+      "negativeMin": [
+        -0.6,
+        0
+      ],
+      "naiveMax": [
+        0,
+        5
+      ],
+      "lambda2": [
+        "25",
+        "9"
+      ]
+    },
+    {
+      "name": "zero-residual-active",
+      "type": "root",
+      "max": [
+        0,
+        2
+      ],
+      "negativeMin": [
+        0,
+        0
+      ],
+      "naiveMax": [
+        0,
+        2
+      ],
+      "lambda2": [
+        "2",
+        "1"
+      ]
+    },
+    {
+      "name": "zero-residual-corner",
+      "type": "corner",
+      "max": [
+        0.6666666666666666,
+        0
+      ],
+      "negativeMin": [
+        0,
+        0
+      ],
+      "naiveMax": [
+        0.6666666666666666,
+        0
+      ]
+    },
+    {
+      "name": "boundary-only",
+      "type": "boundary",
+      "max": [
+        3.6,
+        0
+      ],
+      "negativeMin": [
+        -3.6,
+        0
+      ],
+      "naiveMax": [
+        0,
+        20
+      ]
+    },
+    {
+      "name": "infeasible",
+      "type": "infeasible"
+    }
+  ]
+}
