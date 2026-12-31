@@ -1,0 +1,38 @@
+{
+  "title": "Quasi-Bernoulli additive pressure including carries",
+  "scope": "Full-support quasi-Bernoulli ordinary integer-base digit laws (all positive Markov transitions included), arbitrary digit subset and arithmetic carries. Pair palette n^(6 q_*+o(1)) typical and mean, q_* unique zero of weighted representation pressure, equivalent cyclic/smoothed. No-carry precursor also included.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 11141,
+      "sha256": "5d9ee4e484d5f524fcfdfb64336dbdd97913f4777dc40ab3459c62ae1ce48897"
+    },
+    {
+      "file": "carry-pressure.md",
+      "bytes": 13805,
+      "sha256": "b9458449f12313262a264a09d70f5fd287a103174d4457df169cddb886c58fb0"
+    },
+    {
+      "file": "check-quasi.py",
+      "bytes": 1818,
+      "sha256": "e773854a100b70d37505658ffe4e9367601f5a36ed696dc2b63d32e51fda80e7"
+    },
+    {
+      "file": "check-carry.py",
+      "bytes": 3807,
+      "sha256": "37d4896a330e0e44a2de7d6e802b372b68b5e1be61f257b77981a29408bac839"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 466,
+      "sha256": "2d6bf95d15a10d0c11176e3d16fbe903ee88a68f816735e163db1edba8978e92"
+    },
+    {
+      "file": "carry-replay.txt",
+      "bytes": 141,
+      "sha256": "b27a07aa0e1165a8b5ef7ae57c867a78290e152bbfc11b05275525bbf86836a3"
+    }
+  ],
+  "replay": "python3 -B check-quasi.py; python3 -B check-carry.py",
+  "dependencies": "Prior exact circular pair Voronoi sum criterion; long-block type lower builds on weighted pressure proof in c4_cantor_pressure_palette_final but explicitly supplies correlation and carry loss analysis."
+}

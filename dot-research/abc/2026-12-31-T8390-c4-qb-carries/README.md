@@ -1,0 +1,3 @@
+# T8390 — correlated circular pair-palette pressure
+
+Full-support quasi-Bernoulli ordinary integer-base digit distributions, including true arithmetic carries and positive Markov processes: exact typical and mean exponent 6 q*, with the pressure zero of ordinary weighted pair representations. Cyclic sums and neighboring-bin smoothing preserve this root. The long-block proof controls carry multiplicity and uses actual circle Voronoi cells. Both independent exact rational replays matched. General non-QB laws remain open; no claims for other C1 or C4 original questions.
