@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	bebdcc2710cbf3609b649fefd7d5803b590f3aaa8eb9d2ff555738c97483f2ac	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	ed39d4642200df596b04d786477fcc9e0513a1819581365788ae5cf405e6617e	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1419,6 +1419,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	be
 2394	笔记	notes/2394_entropy_growth_of_global_and_local_translation_laws.md	只看全部平移与逐条平移的加法增长	1764,2393,1755	-	4f988d7a0f961d4d6db0d0ba1e3daefdca22442976ea5214589e90d821578aea	-	-
 2395	笔记	notes/2395_sharp_nine_quarters_with_small_translation_entropy_growth.md	四列平移的差熵增长很小时，任意平移率的精确下限为 $9/4$	1743,2056,2394	-	eec28242630d21503d130153824303a8587985cdbe69a74c3fbf1019f5ec0518	-	-
 2396	笔记	notes/2396_a_ninth_moment_for_nonunique_signed_sum_codes.md	四列平移的九次混合矩与拆法的四分之一次幂	1751,2395,1742,1766	-	168b60da94ee4e3f303a09c7130bc7e997307f0357aad4c28bd17db9b2a5becc	-	-
+2397	笔记	notes/2397_a_robust_floor_for_the_positive_small_singular_values.md	从一般早图的四分之一平方个正小值读出定量下限	2366,2374,2386,2376,2368,2398,2399,2400,2401,2402	-	c927e5a032c7dd3beba53a000adb3e8059dc5093cbbb592043e49ecf21b66928	-	-
+2398	笔记	notes/2398_rounding_a_shared_product_table_and_private_polynomial_rows.md	所有行共用乘法表，各行独立校正，精度代价只随次数增长	1894,2374,2397	-	7a7abda4d55f7d44f96f835da801d55978fad7ea5c2393198f7cf9229774075b	-	-
+2399	笔记	notes/2399_independence_after_separate_corrections_at_each_flag.md	同一点允许各行分别微调，哪些零点计数仍能共用	2369,2387,2398,2368	-	664a223013f3e5804b97cedd1ec8dc85dff880c32f53cb5b5be6acaf4cd8bd2e	-	-
+2400	笔记	notes/2400_several_line_models_from_separately_corrected_curves.md	同一点有多份读数时，把几乎所有行一起送进有限个直线族	2388,2390,2391,2399,2389,2392	-	75483c9a987bf32de51121831fb0a2e5790bf900a01fa66cc75b6f57b8b9684b	-	-
+2401	笔记	notes/2401_sharp_dimension_for_several_polynomial_line_models.md	同一组多项式能容许几套直线坐标，交替限制给出精确维数	2397,2400	-	408ad9f75b317dbce08fe9c588d667f737c235a5a58fce62860fc20f2e732afe	-	-
+2402	笔记	notes/2402_normalizing_three_numerators_on_the_original_points.md	归一三份分子，再从逐行精确关系回到同一个点值	2397,2398,2399,2400,2401,2366,2374	-	bd8a64fafd2c5fa486242ac23d2cbe611d9c7265734ab263ed215708d289df57	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1881,4 +1887,5 @@ three_column_cancellation_and_late_polynomial_pivots.py	复算	experiments/handb
 dual_differences_homogeneous_slopes_and_common_roots.py	复算	experiments/handbook_20261223/dual_differences_homogeneous_slopes_and_common_roots.py	2381–2385 对偶差分体积、齐次参数代入、分离输入与公共根处的命中数	2381,2382,2383,2384,2385	-	37f726e5fc280a9b92de3f5391e41860887c1bb9b9a0601f1f0ffba47e0c07df	experiments/handbook_20261223/全量复算.txt#L2031-L2032	0970cc03585ef5fb4ec96f8a2cec980c696ec98e270710569c5c5a857b740c2a
 directional_jets_curve_recovery_and_plane_models.py	复算	experiments/handbook_20261223/directional_jets_curve_recovery_and_plane_models.py	2386–2392 核对真核计数、加权切向系数、简单根恢复与平面逆式	2386,2387,2388,2389,2390,2391,2392	-	d992c71cfd98334b6fc490e4428b763c8eb82f98ca545eacc53cc019167c0ce7	experiments/handbook_20261223/全量复算.txt#L2034-L2035	cd86dffbd118ed8d074b9da3b4755f05e21f5ff33e2e10d3cb4d4e0d55d5712c
 six_readings_and_the_ninth_translation_moment.py	复算	experiments/handbook_20261223/six_readings_and_the_ninth_translation_moment.py	2393–2396 核对平移秩界、熵增长、九次混合矩和计数反例	2393,2394,2395,2396	-	bc7e0f86af303167d7bd9e87967ad2a32384a9f64194da1effcc8e977b4d62ad	experiments/handbook_20261223/全量复算.txt#L2037-L2041	582b3f08510ab28146cc14bcb0b5acf1d417aae83848a31063bdaebc436435d5
+simultaneous_line_models_and_a_robust_spectral_floor.py	复算	experiments/handbook_20261223/simultaneous_line_models_and_a_robust_spectral_floor.py	2397–2402 核对共同乘法表、循环限制的等号、极点坐标与有理读数的仿射归一	2397,2398,2399,2400,2401,2402	-	df0790e14e1650e3620335577d026bf0d64ee055487cda1bd6fcf969333fef8c	experiments/handbook_20261223/全量复算.txt#L2043-L2045	22ba050a656709f2e22309d5d8457aedf6d6c0077a11571c228788e0643d73d9
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

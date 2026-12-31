@@ -266,7 +266,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "three_column_cancellation_and_late_polynomial_pivots",
          "dual_differences_homogeneous_slopes_and_common_roots",
          "directional_jets_curve_recovery_and_plane_models",
-         "six_readings_and_the_ninth_translation_moment")
+         "six_readings_and_the_ninth_translation_moment",
+         "simultaneous_line_models_and_a_robust_spectral_floor")
 
 
 def main():
