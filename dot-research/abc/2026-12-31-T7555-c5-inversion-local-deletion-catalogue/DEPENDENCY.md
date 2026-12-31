@@ -1,0 +1,3 @@
+# Reproduction dependency
+
+Restore or regenerate the [T7330 codimension-two repair-link packet](../2026-12-31-T7330-c5-general-dimensional-codim2-repair-link-chords/), then copy its `replay.json` as `codim-replay.json` into a local copy of [T7380 polar regular repair split compatibility](../2026-12-31-T7380-c5-polar-regular-repair-split-compatibility/). That directory contains `banks.json`, `codim.py` and `core.py`. Pass the local restored directory as the first argument to this packet's verifier, as in the manifest. The root independently reran this verifier on those ordinary geometric coordinate banks and verified the generated raw evidence SHA. Do not use the private example path in the manifest literally.

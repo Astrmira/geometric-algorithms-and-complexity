@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 17731,
+      "sha256": "c60945354627f929b88840af7ba5f63e23cd5f2020d0fbb26e0b957a0ce569a3"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 8198,
+      "sha256": "d2a022ad1d023aa006d74b17de84cab30c2c2109189d50fd6a0e81a406b735b7"
+    },
+    {
+      "file": "replay.json.gz.b64",
+      "bytes": 16009,
+      "sha256": "e28f3a7b016f87d4181258435f267d778748164b087b96e2d309888e56ddb6cf"
+    }
+  ],
+  "entry": "python -B verify.py /tmp/c5_polar_splits --emit",
+  "output": {
+    "file": "replay.json",
+    "bytes": 94078,
+    "sha256": "106873878090c321ba734a1560e26208ee8d5138ef5a9a587cb4ceb58f780995"
+  },
+  "dependencies": [
+    "banks.json",
+    "codim-replay.json",
+    "codim.py",
+    "core.py"
+  ]
+}
