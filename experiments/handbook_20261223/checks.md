@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 313 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 314 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 313 组
+## 第 281 至 314 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -361,3 +361,4 @@
 | 311 | [block_design_pruning_and_projective_rescalings.py](block_design_pruning_and_projective_rescalings.py) | 2231–2236　分块删行与不交基、秩亏、补行、跨行比例和投影行列式 | [记录](全量复算.txt#L1902-L1903) |
 | 312 | [two_splices_and_the_cost_of_a_shared_marker.py](two_splices_and_the_cost_of_a_shared_marker.py) | 2237–2239　双拼接的恢复、重抽后的投影数、交叉余量和逆一次误差 | [记录](全量复算.txt#L1905-L1909) |
 | 313 | [opposite_chain_orders_and_single_tail_cost.py](opposite_chain_orders_and_single_tail_cost.py) | 2240–2242　单份尾部见证、条件选列、段内正反读序与增长余量 | [记录](全量复算.txt#L1911-L1914) |
+| 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
