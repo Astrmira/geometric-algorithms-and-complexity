@@ -268,7 +268,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "directional_jets_curve_recovery_and_plane_models",
          "six_readings_and_the_ninth_translation_moment",
          "simultaneous_line_models_and_a_robust_spectral_floor",
-         "height_quantiles_and_affine_widths_of_algebraic_roots")
+         "height_quantiles_and_affine_widths_of_algebraic_roots",
+         "sparse_power_envelopes_and_tensor_elimination_on_three_roots")
 
 
 def main():

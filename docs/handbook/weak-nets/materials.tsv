@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	60cfe4cc7351a772f097c8711ee2323ad9b8354c15be6c906866eeb1084548df	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	732891084eaedc9e8eb83b88e46752cec7a3b88825f2261ba050f4cd15d49815	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1431,6 +1431,9 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	60
 2406	笔记	notes/2406_a_common_scale_list_for_independently_chosen_algebraic_roots.md	逐点另选代数根，扣去仿射式后的宽度只有少数尺度	2405	-	6e9c0ecafa19588bb6eddc2e27e6a8102413fa1f6c32155af2ca6d802e237d9d	-	-
 2407	笔记	notes/2407_testing_one_coefficient_per_root_cluster.md	按根的连通分量检验一次，每行只删三倍次数平方项	2406	-	c589a8b0853ae14ef4c89286370a7e7380978a9d6b555c6504a5a1211f440b2b	-	-
 2408	笔记	notes/2408_affine_translates_of_a_common_algebraic_curve_need_large_degree.md	同一条隐式曲线容许逐行仿射平移，覆盖全部后段需要哪些次数	2404,2405,2406,2407	-	84bb24fdbe426fd6f703422d161929ab024cf7aa919c3a8d6ee47ab4edbd67c3	-	-
+2409	笔记	notes/2409_sparse_powers_and_private_polynomials_on_late_stars.md	在每个点的邻行中检验二元式，只按出现的幂和系数次数收费	1818,2379	-	25d9257fe4d57513d51afecfcdd705741126857ce2d2cee7cf94353dfd12b247	-	-
+2410	笔记	notes/2410_quantitative_four_coordinate_independence_at_chord_height.md	后段四个真实坐标的定量独立性，读到单个弦高而不必取幂	2369,2379,2409	-	cbc0c2b23c47d5a5f2f25bce386d95ed96b6330692c8b7df5e1fdd9830d8f9f3	-	-
+2411	笔记	notes/2411_a_shared_equation_with_slope_intercept_and_affine_offsets.md	同一方程可以读每条行自己的方向和截距，再给该行任意仿射加项	2405,2408,2409,2410,2379,2369	-	fa4fe9e3a3158ba7f7fd88f1096c0a8b5b85858ac32deb1d2df6a6281b7fe15d	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1895,4 +1898,5 @@ directional_jets_curve_recovery_and_plane_models.py	复算	experiments/handbook_
 six_readings_and_the_ninth_translation_moment.py	复算	experiments/handbook_20261223/six_readings_and_the_ninth_translation_moment.py	2393–2396 核对平移秩界、熵增长、九次混合矩和计数反例	2393,2394,2395,2396	-	bc7e0f86af303167d7bd9e87967ad2a32384a9f64194da1effcc8e977b4d62ad	experiments/handbook_20261223/全量复算.txt#L2037-L2041	582b3f08510ab28146cc14bcb0b5acf1d417aae83848a31063bdaebc436435d5
 simultaneous_line_models_and_a_robust_spectral_floor.py	复算	experiments/handbook_20261223/simultaneous_line_models_and_a_robust_spectral_floor.py	2397–2402 核对共同乘法表、循环限制的等号、极点坐标与有理读数的仿射归一	2397,2398,2399,2400,2401,2402	-	df0790e14e1650e3620335577d026bf0d64ee055487cda1bd6fcf969333fef8c	experiments/handbook_20261223/全量复算.txt#L2043-L2045	22ba050a656709f2e22309d5d8457aedf6d6c0077a11571c228788e0643d73d9
 height_quantiles_and_affine_widths_of_algebraic_roots.py	复算	experiments/handbook_20261223/height_quantiles_and_affine_widths_of_algebraic_roots.py	2403–2408 核对时序切开、极点差商、重根分量、尺度与独立选根后的带宽	2403,2404,2405,2406,2407,2408	-	57455c4531c2934c557bbd4fbcdbf53d4d1a313c36b6a68c7117daf15ce9176a	experiments/handbook_20261223/全量复算.txt#L2047-L2049	8b0c231698f5d015ab7bda88269c5c12f6fadb5ba771229242877e93916698e1
+sparse_power_envelopes_and_tensor_elimination_on_three_roots.py	复算	experiments/handbook_20261223/sparse_power_envelopes_and_tensor_elimination_on_three_roots.py	2409–2411 核对凹链内点弦高、稀疏指数的主项区间和三根消去中的重根与仿射加项	2409,2410,2411	-	ce96d0493aaa5d14df56a0f89799054895c77f9bbbf7e611c1474ade6e97f785	experiments/handbook_20261223/全量复算.txt#L2051-L2053	fd34a10baef43ea0d1e2c3d3aa8a48d4ec16218915a58b8027e994334956033c
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
