@@ -1,0 +1,19 @@
+{
+  "scope": "Actual hypothetical no-safe-five min5 n16, D=7 residual classification. 3420→876 patterns, common2 excluded, common0 cyclic7 induced embedded solid torus; common1 necessary color counts/degrees. No D>=8 or H16 closure.",
+  "patterns_before": 3420,
+  "patterns_after": 876,
+  "common_two_excluded": 12,
+  "common_zero_patterns": 24,
+  "common_one_patterns": 840,
+  "replay_bytes": 23112,
+  "replay_sha256": "3f6abd5c7e154c1264b560de3a4c14995c5bc642615ca130da1ab19c98ea965b",
+  "files": [
+    "proof.md",
+    "verify.py",
+    "verify_torus.py"
+  ],
+  "commands": [
+    "python -B verify.py",
+    "python -B verify_torus.py"
+  ]
+}
