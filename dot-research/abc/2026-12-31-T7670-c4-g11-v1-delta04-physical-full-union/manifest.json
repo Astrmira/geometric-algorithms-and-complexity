@@ -1,0 +1,160 @@
+{
+  "scope": "Partial G=11 eight-site physical branch sidecar, no G=11 theorem.",
+  "edition": "quad-deciles-frozen",
+  "parent": {
+    "snapshot_sha256": "a4661535ed9f7154521fb977bf1e9a6beaa87454c1946b91fdf366ea5c3da7ae",
+    "files_in_order": [
+      "index.json",
+      "delta-01.json",
+      "delta-02-tail.json",
+      "delta-03-transfer.json",
+      "delta-04-pairtransfer.json"
+    ],
+    "last": "delta-04-pairtransfer.json",
+    "source_inventory": "parent-source-inventory.json",
+    "totals": {
+      "leaves": 24265,
+      "splits": 14314,
+      "positive_weights": 1787173,
+      "unknown_holes": 3682
+    },
+    "five_other_orbit_classes_remain_complete": true
+  },
+  "native_core_parts": [
+    "native-audit-0.part",
+    "native-audit-1.part"
+  ],
+  "core_sha256": "be57082a1534b04b82f53125e8d2bee0caab70561beb7763d3ddc36402e962df",
+  "classes": [
+    {
+      "class": 2,
+      "parent_context": {
+        "class": 2,
+        "holes": 1534,
+        "ancestor_branches": 3111,
+        "raw_bytes": 285247,
+        "raw_sha256": "a039032c0ead3c43b01fc0d54bacf46c72a1debe3200362e1a0f03d9b85858e7",
+        "xz_bytes": 19208,
+        "xz_sha256": "c08b898fa50fc388e0ee96ef8ab823fed6362d0eab64337afd1862bc78b0493a",
+        "length": 25612,
+        "parts": [
+          "parent2-00.b64"
+        ]
+      },
+      "new_packets": [
+        {
+          "id": "quad-deciles",
+          "raw_bytes": 195352,
+          "raw_sha256": "7364c7805cabff2b169760d7e4d0d956bcb728451d993561eedc1a9cd3dc6aea",
+          "xz_bytes": 62292,
+          "xz_sha256": "cd43beb425755f0f6b9e6b715f19b554f67659426f4f1653e0a6c0860aaf6cf3",
+          "parts": [
+            "c2-physical-00-03.b64",
+            "c2-physical-04-06.b64"
+          ]
+        }
+      ],
+      "expected_replay": {
+        "class": 2,
+        "packets": {
+          "quad-deciles": {
+            "covered_roots": [
+              "root.2.2.4.1.0.1.3.2.4.1.0.0.0",
+              "root.2.2.4.1.4.0.2.0.0.3.7.1.1.1",
+              "root.2.4.2.0.5.4.4.2.0.0.0.4.4.0",
+              "root.4.2.1.0.2.0.3.4.0.2.0",
+              "root.4.2.3.0.1.2.2.2.4.4.0",
+              "root.4.4.0.2.2.2.0.2.0.0.1.3",
+              "root.4.4.1.0.2.4.0.2.1.0.0.0"
+            ],
+            "remaining_inside": [
+              "root.4.2.1.0.2.0.3.4.0.2.0.1",
+              "root.4.4.0.2.2.2.0.2.0.0.1.3.6",
+              "root.4.4.1.0.2.4.0.2.1.0.0.0.9"
+            ],
+            "whole_roots_closed": 4
+          }
+        },
+        "roots": 7,
+        "residual": [
+          "root.4.2.1.0.2.0.3.4.0.2.0.1",
+          "root.4.4.0.2.2.2.0.2.0.0.1.3.6",
+          "root.4.4.1.0.2.4.0.2.1.0.0.0.9"
+        ],
+        "added_leaves": 67,
+        "added_splits": 7,
+        "positive_weights": 6058,
+        "old_ancestor_branches": 71,
+        "remaining": 1530,
+        "remaining_sha256": "d5f82b91c701789a96bf73baa538c9164199b6b5ff495c64b96fe95ed5a75cc4",
+        "base_sha256": "7303767cae5ba12fff1d630472a690ef61922689b2d815debfffcd3517af2329"
+      }
+    },
+    {
+      "class": 3,
+      "parent_context": {
+        "class": 3,
+        "holes": 2148,
+        "ancestor_branches": 3652,
+        "raw_bytes": 342893,
+        "raw_sha256": "7b2099fa9a3330a6798683e34d8d17de523ba508507cc77be17673ffa8519f52",
+        "xz_bytes": 21944,
+        "xz_sha256": "352789f72ca956247d5852c2064d743ac28fbccdbe9b9d79c235f8a0cdaf02f9",
+        "length": 29260,
+        "parts": [
+          "parent3-00.b64"
+        ]
+      },
+      "new_packets": [
+        {
+          "id": "quad-deciles",
+          "raw_bytes": 96883,
+          "raw_sha256": "5c58143052756f72fafb8e380095e6829541bba98e55426c4742d6803976353c",
+          "xz_bytes": 31360,
+          "xz_sha256": "54e2f6ffdbfa0cb7f733ceb0f6e3e1bfa1aab90b4c2d9e08574039f1fce70f13",
+          "parts": [
+            "c3-physical-00-03.b64"
+          ]
+        }
+      ],
+      "expected_replay": {
+        "class": 3,
+        "packets": {
+          "quad-deciles": {
+            "covered_roots": [
+              "root.3.3.1.2.4.0.0.0.0.0.5.0.0.4.2",
+              "root.3.3.1.2.4.3.0.2.2.0.1.1.0.0",
+              "root.3.3.1.2.4.3.2.0.4.1.1.1.0.4.0.0.0.2",
+              "root.3.4.0.0.3.0.4.5.0.2.0"
+            ],
+            "remaining_inside": [
+              "root.3.3.1.2.4.3.0.2.2.0.1.1.0.0.3",
+              "root.3.3.1.2.4.3.2.0.4.1.1.1.0.4.0.0.0.2.0",
+              "root.3.4.0.0.3.0.4.5.0.2.0.5"
+            ],
+            "whole_roots_closed": 1
+          }
+        },
+        "roots": 4,
+        "residual": [
+          "root.3.3.1.2.4.3.0.2.2.0.1.1.0.0.3",
+          "root.3.3.1.2.4.3.2.0.4.1.1.1.0.4.0.0.0.2.0",
+          "root.3.4.0.0.3.0.4.5.0.2.0.5"
+        ],
+        "added_leaves": 37,
+        "added_splits": 4,
+        "positive_weights": 2932,
+        "old_ancestor_branches": 43,
+        "remaining": 2147,
+        "remaining_sha256": "4c2745e39ac7fa9c3f8369d9b79ea8887089331a4622d3d712d1b01466628207",
+        "base_sha256": "9e09c123e7e39a682500527db77aabdf4bb328cb958c41f28038d43454600bd0"
+      }
+    }
+  ],
+  "audited_overlay_totals": {
+    "leaves": 24369,
+    "splits": 14325,
+    "positive_weights": 1796163,
+    "unknown_holes": 3677
+  }
+}

@@ -1,0 +1,592 @@
+ D,K=arg;assert len(D)==len(K) and len(D) in (1,2,3)
+ assert len({tuple(q) for q in D})==len(D)
+ assert all(type(j)==int and -4<=j<=4 for j in K) and K[0]==0
+ A=[];rows=[]
+ for d,k in zip(D,K):
+  L,U,Z=axis_interval_forms(code,d)
+  if type(Z)==list:rows.extend(form(q) for q in Z)
+  elif Z is not None:rows.append(form(Z))
+  A.append((L+times(one0,k),U+times(one0,k)))
+ a,b=A[0]
+ if len(D)==1:rows.append(form(a,times(b)))
+ elif len(D)==2:
+  c,d=A[1]
+  rows.extend((form(c,times(b)),form(a,one0,times(d))))
+ else:
+  c,d=A[1];e,f=A[2]
+  rows.extend((form(e,times(b)),form(a,one0,times(d)),form(c,one0,times(f))))
+ out=[];pre=[]
+ for u in rows:
+  out.append(pre+[u]);pre=pre+[tuple(-x for x in u)]
+ return tuple(out)
+
+
+# Exact outward trig and directly coupled scale/directed-axis constraints.
+# Rational normalized units: every angle is a rational multiple of pi.
+@functools.lru_cache(None)
+def direct_pi():
+ def small(x):
+  assert 0<=x<=F(1,2)
+  a=sum((-1)**i*x**(2*i+1)/(2*i+1) for i in range(32))
+  return a,a+x**65/65
+ a,b=small(F(1,5));c,d=small(F(1,239));p,q=16*a-4*d,16*b-4*c
+ lo=F(3141592653589793,10**15);hi=F(3141592653589794,10**15)
+ assert lo<p<q<hi
+ return lo,hi
+def iadd(a,b):return a[0]+b[0],a[1]+b[1]
+def iscale(a,c):return min(a[0]*c,a[1]*c),max(a[0]*c,a[1]*c)
+def isub(a,b):return iadd(a,iscale(b,-1))
+def imul(a,b):
+ v=[p*q for p in a for q in b];return min(v),max(v)
+@functools.lru_cache(maxsize=8192)
+def direct_sincos(t):
+ assert isinstance(t,F) and abs(t)<=2
+ p,q=direct_pi();x=(p+q)*t/2;xx=x*x
+ # Taylor through sin degree 47 and cos 46, plus Lagrange remainder.
+ y=sum((-1)**j*x*xx**j/math.factorial(2*j+1) for j in range(24))
+ z=sum((-1)**j*xx**j/math.factorial(2*j) for j in range(24))
+ e=abs(t)*(q-p)/2
+ es=abs(x)**48/math.factorial(48)+e;ec=abs(x)**47/math.factorial(47)+e
+ return (max(F(-1),y-es),min(F(1),y+es)),(max(F(-1),z-ec),min(F(1),z+ec))
+def direct_sin(a,b):
+ assert -2<=a<=b<=2
+ if -F(1,2)<=a<=b<=F(1,2):
+  return direct_sincos(a)[0][0],direct_sincos(b)[0][1]
+ c=(a+b)/2;x=direct_sincos(c)[0];er=direct_pi()[1]*(b-a)/2
+ return max(F(-1),x[0]-er),min(F(1),x[1]+er)
+def direct_cos(a,b):
+ assert -2<=a<=b<=2
+ c=(a+b)/2;x=direct_sincos(c)[1];er=direct_pi()[1]*(b-a)/2
+ return max(F(-1),x[0]-er),min(F(1),x[1]+er)
+@functools.lru_cache(maxsize=8192)
+def direct_tan(t):
+ assert 0<t<F(1,2)
+ S,C=direct_sincos(t);assert 0<S[0]<=S[1] and 0<C[0]<=C[1]
+ return S[0]/C[1],S[1]/C[0]
+def direct_box(B):
+ assert type(B)==list and len(B)==4 and all(type(s)==str for s in B)
+ a,b,c,d=map(F,B);assert 0<a<b<F(1,2) and 0<c<d<F(1,2) and b+d<F(1,2)
+ return a,b,c,d
+def direct_scale(B):
+ a,b,c,d=direct_box(B)
+ p=(direct_tan(a)[0],direct_tan(b)[1]);q=(direct_tan(c)[0],direct_tan(d)[1])
+ z=imul(p,q);assert 0<z[0]<=z[1]<1
+ K=(p[0]/q[1],p[1]/q[0]);g=lambda x:x+1/x
+ m=F(2) if K[0]<=1<=K[1] else min(map(g,K))
+ M=max(map(g,K))
+ return (m+2*z[0])/(1-z[0]),(M+2*z[1])/(1-z[1])
+def direct_row(B,sg):
+ a,b,c,d=direct_box(B);assert sg in (-1,1)
+ X=iscale(imul(direct_sin(a,b),direct_sin(c,d)),-2*sg)
+ Y=direct_sin(a-d,b-c)
+ return X,Y
+def direct_axis(B,E,sg,tg,G):
+ assert type(G)==list and len(G)==2 and all(type(s)==str for s in G)
+ l,h=map(F,G);assert -1<=l<h<=1
+ x,y=direct_row(B,sg);u,v=direct_row(E,tg)
+ D=isub(imul(x,v),imul(y,u));P=iadd(imul(x,u),imul(y,v))
+ S=direct_sin(2*l,2*h);C=direct_cos(2*l,2*h)
+ return iadd(imul(C,D),imul(S,P)),isub(imul(C,P),imul(S,D))
+def direct_metric_args(kind,arg):
+ if kind=='direct_metric_scale_bound':
+  e,sg,B=arg;assert type(e)==type(sg)==int and 0<=e<28 and sg in (-1,1)
+  V=direct_scale(B);assert V[0]>r0+1/r0
+  pairs=[(e,sg,B)];R=[]
+ else:
+  assert kind in ('direct_metric_scale_gap','direct_metric_axis_gap')
+  e,f,sg,tg,B,E,*G=arg;assert all(type(i)==int for i in (e,f,sg,tg))
+  assert 0<=e<28 and 0<=f<28 and e!=f and sg in (-1,1) and tg in (-1,1)
+  pairs=[(e,sg,B),(f,tg,E)];R=[]
+  if kind=='direct_metric_scale_gap':
+   assert not G
+   P,Q=direct_scale(B),direct_scale(E)
+   assert P[1]<Q[0] or Q[1]<P[0]
+  else:
+   assert len(G)==1
+   D,P=direct_axis(B,E,sg,tg,G[0]);assert D[0]>0 or D[1]<0 or P[1]<=0
+   l,h=map(F,G[0]);R=[form(diff(f,e),times(one0,-l)),form(times(diff(f,e)),times(one0,h))]
+ rows=[]
+ for e,sg,B in pairs:
+  a,b,c,d=direct_box(B)
+  u=diff(28+e,e)+diff(87,84);v=diff(56+e,e)+diff(87,85)
+  X=times(u,-sg);Y=times(v,sg)
+  rows.extend([form(X,times(one0,-a)),form(times(X),times(one0,b)),form(Y,times(one0,-c)),form(times(Y),times(one0,d))])
+ rows+=R;out=[];pre=[]
+ for u in rows:
+  out.append(pre+[u]);pre=pre+[tuple(-x for x in u)]
+ return tuple(out)
+
+
+# A shared lower scale from one direction forces a lower motion secant in another.
+@functools.lru_cache(None)
+def scale_lower_segments(k):
+ assert k>1
+ def small(x):
+  assert 0<=x<=F(1,2)
+  a=sum((-1)**i*x**(2*i+1)/(2*i+1) for i in range(32))
+  return a,a+x**65/65
+ p,q=direct_pi()
+ def atan(t):
+  if t>1:
+   a,b=atan(1/t);return p/2-b,q/2-a
+  if t>F(1,2):
+   a,b=small((1-t)/(1+t));return p/4-b,q/4-a
+  return small(t)
+ def ang(t):
+  a,b=atan(t);return a/q,b/p
+ T=list(map(F,['1','5/4','3/2','2','3','4','6','8','12','20','40','100']))
+ B=[((F(0),F(0)),(F(0),F(0)))]
+ for t in reversed(T):
+  a,b=ang((k-1)*t/(k+t*t)),ang((k-1)*t/(1+k*t*t))
+  S=iadd(a,b);D=(F(0),F(0)) if t==1 else isub(a,b)
+  assert S[0]>0 and D[0]>=0
+  B.append((S,D))
+ out=[]
+ for (s0,d0),(s1,d1) in zip(B,B[1:]):
+  assert s0[1]<s1[0]
+  m=((d1[0]+d1[1])/2-(d0[0]+d0[1])/2)/((s1[0]+s1[1])/2-(s0[0]+s0[1])/2)
+  m=F(round(m*10**6),10**6)
+  h=min(d0[0]-max(m*s0[0],m*s0[1]),d1[0]-max(m*s1[0],m*s1[1]))
+  h=F(math.floor(h*10**7),10**7)
+  lo=F(math.ceil(10**7*s0[1]),10**7);hi=F(math.floor(10**7*s1[0]),10**7)
+  if lo<hi:out.append((lo,hi,m,h))
+ for s,d in B[1:-1]:
+  m=F(math.floor(d[0]/s[1]*10**6),10**6)
+  hi=F(math.floor(10**7*s[0]),10**7)
+  if hi>0:out.append((F(0),hi,m,F(0)))
+ return tuple(out)
+def common_scale_args(arg):
+ e,f,sg,tg,k0,W,J=arg;k=F(k0)
+ assert all(type(i)==int for i in (e,f,sg,tg,J)) and 0<=e<28 and 0<=f<28 and e!=f
+ assert sg in (-1,1) and tg in (-1,1) and 1<k<=r0
+ U=motion_convex_tangents(k);V=scale_lower_segments(k)
+ assert 0<=J<len(V)
+ def uv(i):
+  return diff(28+i,i)+diff(87,84), diff(56+i,i)+diff(87,85)
+ u,v=uv(e);x,y=uv(f)
+ S=times(v+times(u),sg);D=u+v
+ T=times(y+times(x),tg);E=x+y
+ l,h,m,b=V[J]
+ assert 0<=l<h
+ if W==['sum']:
+  R=[form(S,times(one0,-U[1]))]
+ elif W[0]=='ratio':
+  assert len(W)==2 and W[1] in (0,1)
+  a,b0=times(u,-sg),times(v,sg)
+  if W[1]:a,b0=b0,a
+  R=[form(S),form(a,times(b0,-k))]
+ else:
+  assert W[0]=='tangent' and len(W)==3
+  _,i,s=W;assert type(i)==type(s)==int and 0<=i<len(U[0]) and s in (-1,1)
+  mm,hh=U[0][i]
+  R=[form(S),form(times(D,s),times(S,-mm),times(one0,-hh))]
+ R.extend([form(T,times(one0,-l)),form(times(T),times(one0,h)),form(times(T,m),times(one0,b),E),form(times(T,m),times(one0,b),times(E))])
+ out=[];pre=[]
+ for q in R:out.append(pre+[q]);pre=pre+[tuple(-x for x in q)]
+ return tuple(out)
+
+# Sine-product equality contradicted by weak supermajorization of acute forms.
+def sine_majorize_args(code,arg):
+ off,C,PN,SN,PD,SD=arg
+ assert type(off)==int and off in (0,28,56)
+ k=len(C);assert 3<=k<=8 and len(set(C))==k and all(type(j)==int and 0<=j<28 for j in C)
+ assert all(type(P)==list and len(P)==k and all(type(j)==int for j in P) and sorted(P)==list(range(k)) for P in (PN,PD))
+ assert all(type(S)==list and len(S)==k and all(type(j)==int and j in (0,1) for j in S) for S in (SN,SD))
+ sig={t:1 if (code>>tn[t])&1 else -1 for t in tris};rank={}
+ for t in tris:
+  a,b,d=t;names=[label(a,b),label(a,d),label(b,d)][::sig[t]]
+  for i,j in Cmb(names,2):rank[i,j]=1;rank[j,i]=0
+ def ins(a,b,j):
+  i,l=label(a,j),label(b,j)
+  if rank[l,i]:i,l=l,i
+  return one0+diff(off+i,off+l) if a<j<b else diff(off+l,off+i)
+ N=[];D=[]
+ for e,f in zip(C,C[1:]+C[:1]):
+  a,b=edges[e],edges[f];assert len(set(a)&set(b))==1
+  tr=set(a)|set(b);assert len(tr)==3
+  N.append(ins(*b,next(iter(tr-set(b)))))
+  D.append(ins(*a,next(iter(tr-set(a)))))
+ A=[one0+times(N[i]) if SN[i] else N[i] for i in PN]
+ B=[one0+times(D[i]) if SD[i] else D[i] for i in PD]
+ rows=[]
+ def add(q):
+  r=form(q)
+  if any(r):rows.append(r);return 1
+  return 0
+ for q in A:add(times(one0,F(1,2))+times(q))
+ for p,q in zip(A,A[1:]):add(q+times(p))
+ U=();V=();strict=0
+ for p,q in zip(A,B):
+  U+=p;V+=q;strict+=add(U+times(V))
+ assert strict>=1
+ out=[];pre=[]
+ for q in rows:
+  out.append(pre+[q]);pre=pre+[tuple(-x for x in q)]
+ return tuple(out)
+
+
+# Direct one-sided rational cutoff contradiction of actual sine-cycle equality.
+def sine_product_cut_args(code,arg):
+ off,C,swap,L0,U0,S=arg
+ assert type(off)==type(swap)==int and off in (0,28,56) and swap in (0,1)
+ k=len(C);assert 3<=k<=8 and len(set(C))==k and all(type(j)==int and 0<=j<28 for j in C)
+ assert len(L0)==len(U0)==len(S)==k and all(type(j)==str for j in L0+U0)
+ assert all(type(j)==int and j in (0,1) for j in S)
+ L=list(map(F,L0));U=list(map(F,U0))
+ assert all(0<l<F(1,2) for l in L) and all(0<u<=F(1,2) for u in U)
+ PL=[direct_sincos(l)[0][0] for l in L];PU=[direct_sincos(u)[0][1] for u in U]
+ assert all(z>0 for z in PL+PU) and math.prod(PL)>math.prod(PU)
+ sig={t:1 if (code>>tn[t])&1 else -1 for t in tris};rank={}
+ for t in tris:
+  a,b,d=t;names=[label(a,b),label(a,d),label(b,d)][::sig[t]]
+  for i,j in Cmb(names,2):rank[i,j]=1;rank[j,i]=0
+ def ins(a,b,j):
+  i,l=label(a,j),label(b,j)
+  if rank[l,i]:i,l=l,i
+  return one0+diff(off+i,off+l) if a<j<b else diff(off+l,off+i)
+ N=[];D=[]
+ for e,f in zip(C,C[1:]+C[:1]):
+  a,b=edges[e],edges[f];assert len(set(a)&set(b))==1
+  tr=set(a)|set(b);assert len(tr)==3
+  N.append(ins(*b,next(iter(tr-set(b)))))
+  D.append(ins(*a,next(iter(tr-set(a)))))
+ if swap:N,D=D,N
+ rows=[]
+ for q,l in zip(N,L):
+  rows.extend([form(q,times(one0,-l)),form(times(q),times(one0,1-l))])
+ for q,u,s in zip(D,U,S):
+  if u==F(1,2):continue
+  if s:q=one0+times(q)
+  rows.append(form(times(q),times(one0,u)))
+ out=[];pre=[]
+ for q in rows:
+  out.append(pre+[q]);pre=pre+[tuple(-x for x in q)]
+ return tuple(out)
+
+
+
+# Reciprocal-angle pair cotangent identity: G11 only uses prior exact G10.5.
+L=F(32403,10000);U=F(33167,10000)
+assert L*L<F(21,2)<F(11)<U*U
+TRACE=(L+1/L,U+1/U)
+@functools.lru_cache(maxsize=8192)
+def cot_endpoint(t):
+ assert isinstance(t,F) and 0<t<1
+ S,C=direct_sincos(t)
+ assert S[0]>0
+ return imul(C,(1/S[1],1/S[0]))
+def cot_box(a,b):
+ assert 0<a<b<1
+ return cot_endpoint(b)[0],cot_endpoint(a)[1]
+def cot_residual(B):
+ assert len(B)==6
+ a,b,c,d,e,f=map(F,B)
+ return isub(iadd(cot_box(c,d),cot_box(e,f)),imul(TRACE,cot_box(a,b)))
+def cot_excluded(B):
+ lo,hi=cot_residual(B)
+ return lo>0 or hi<0
+
+
+@functools.lru_cache(maxsize=None)
+def atan_box(x):
+ assert x>=0
+ p,h=direct_pi()
+ if x>1:
+  a,b=atan_box(1/x);return p/2-b,h/2-a
+ if x>F(1,2):
+  a,b=atan_box((1-x)/(1+x));return p/4-b,h/4-a
+ a=sum((-1)**k*x**(2*k+1)/(2*k+1) for k in range(32))
+ return a,a+x**65/65
+@functools.lru_cache(None)
+def sum_tangent_bank(q):
+ p,_=direct_pi();B=[(q,F(0))]
+ for t in map(F,['1/32','1/16','1/8','1/4','1/2','3/4','1','3/2','2','4','8','16','32']):
+  m=q*(1+t*t)/(1+q*q*t*t)
+  h=2*(atan_box(q*t)[1]-m*atan_box(t)[0])/p
+  assert h>=0
+  b=F(math.ceil(10**8*h),10**8)
+  B.append((m,b))
+ B.append((1/q,1-1/q))
+ return tuple(B)
+
+def pair_cot_args(code,arg):
+ e,f,B=arg
+ assert type(e)==type(f)==int and 0<=e<28 and 0<=f<28 and e!=f
+ assert direction_rank(code)[e]>>f&1
+ assert G0==F(11) and L*L<F(21,2)<G0<U*U
+ assert type(B)==list and len(B)==6 and all(type(t)==str for t in B)
+ assert cot_excluded(B)
+ V=list(map(F,B));rows=[]
+ for j,off in enumerate((0,28,56)):
+  a,b=V[2*j:2*j+2];d=diff(off+f,off+e)
+  rows.extend([form(d,times(one0,-a)),form(times(d),times(one0,b))])
+ out=[];pre=[]
+ for u in rows:
+  out.append(pre+[u]);pre=pre+[tuple(-z for z in u)]
+ return tuple(out)
+def pair_sum_args(code,arg):
+ e,f,sg,j,which=arg
+ assert all(type(x)==int for x in arg)
+ assert 0<=e<28 and 0<=f<28 and e!=f and direction_rank(code)[e]>>f&1
+ assert sg in (0,1) and which in (0,1)
+ bank=sum_tangent_bank(q0);assert 0<=j<len(bank);m,h=bank[j]
+ A=times(diff(f,e),2);B=diff(28+f,28+e)+diff(56+f,56+e)
+ side=form(one0,times(A)) if sg==0 else form(A,times(one0))
+ if sg:A=times(one0,2)+times(A);B=times(one0,2)+times(B)
+ if which:A,B=B,A
+ row=form(B,times(A,-m),times(one0,-h))
+ return ([side],[tuple(-z for z in side),row])
+
+
+
+@functools.lru_cache(None)
+def sum_global_bank(q):
+ assert q>1
+ B=[(m,h) for m,h in sum_tangent_bank(q) if m>=1]
+ n=10**12;u=F(math.isqrt((n*n*q)//1)+1,n)
+ assert u*u>q and u>1
+ p,_=direct_pi()
+ h=F(math.ceil(10**8*2*(atan_box(u)[1]-atan_box(1/u)[0])/p),10**8)
+ B.append((F(1),h))
+ return tuple(B)
+
+def pair_sum_global_args(code,arg):
+ (bank,)=arg
+ assert type(bank)==list and 1<=len(bank)<=64 and len(set(map(tuple,bank)))==len(bank)
+ M=sum_global_bank(q0);adj=direction_rank(code);out=[]
+ for e,f,j,mode in bank:
+  assert all(type(x)==int for x in (e,f,j,mode))
+  assert 0<=e<28 and 0<=f<28 and e!=f and adj[e]>>f&1 and 0<=j<len(M) and 0<=mode<4
+  m,h=M[j];assert m>=1
+  A=times(diff(f,e),2);B=diff(28+f,28+e)+diff(56+f,56+e)
+  if mode>=2:A=times(one0,2)+times(A);B=times(one0,2)+times(B)
+  if mode%2:A,B=B,A
+  out.append(form(B,times(A,-m),times(one0,-h)))
+ return (out,)
+
+
+def walk(rows,arcs,comps,c,path,seenb,seenl):
+ global splits
+ if path in c["bank"]:
+  assert path not in seenl and path not in c["branches"];seenl.add(path)
+  checkcert(rows,c["bank"][path]);return
+ if path not in c["branches"]:
+  if partial:
+   holes.append((c["cls"],path))
+   assert path not in CURRENT_HOLES and isinstance(rows,RowBank)
+   CURRENT_HOLES[path]=rows.extra
+   return
+  raise AssertionError(("missing exact subtree",c["cls"],path))
+ assert path not in seenb;seenb.add(path);splits+=1
+ kind,*arg=c['branches'][path]
+ if kind=='sine_product_cut':
+  for i,rr in enumerate(sine_product_cut_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='sine_majorize_prefix':
+  for i,rr in enumerate(sine_majorize_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='reciprocal_pair_sum_global':
+  for i,rr in enumerate(pair_sum_global_args(int(c['s']),arg)):walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind in ('reciprocal_pair_cot_box','reciprocal_pair_sum_tangent'):
+  children=pair_cot_args(int(c['s']),arg) if kind=='reciprocal_pair_cot_box' else pair_sum_args(int(c['s']),arg)
+  for i,rr in enumerate(children):walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='common_scale_lower_gap':
+  for i,rr in enumerate(common_scale_args(arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind in ('direct_metric_scale_bound','direct_metric_scale_gap','direct_metric_axis_gap'):
+  for i,rr in enumerate(direct_metric_args(kind,arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='axis_intervals_disjoint':
+  for i,rr in enumerate(axis_interval_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='crossing_angle_ratio':
+  for i,rr in enumerate(crossing_angle_ratio_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='peak_valley_cover':
+  for i,rr in enumerate(peak_valley_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='signed_pair_tangent':
+  for i,rr in enumerate(signed_pair_tangent_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='sinusoid_four':
+  for i,rr in enumerate(sinusoid_four_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='motion_convex_hull_all':
+  for i,rr in enumerate(motion_convex_hull_args(arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='common_motion_radial':
+  for i,rr in enumerate(common_motion_radial_args(arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='reciprocal_motion_convex':
+  for i,rr in enumerate(reciprocal_motion_convex_args(arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='reciprocal_motion_ratio':
+  for i,rr in enumerate(reciprocal_motion_ratio_args(arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='crossing_motion_compare':
+  for i,rr in enumerate(crossing_motion_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='opposite_motion':
+  for i,rr in enumerate(opposite_motion_args(arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='axis_semicircle_triple':
+  for i,rr in enumerate(axis_triple_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='projective_sine_prefix':
+  for i,rr in enumerate(projective_args(int(c['s']),arg)):
+   walk(rows+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+  return
+ if kind=='direction_order':
+  i,j=arg;assert type(i)==type(j)==int and 0<=i<j<28
+  R=[form(diff(off+i,off+j)) for off in (0,28,56)]
+  walk(rows+R,arcs,comps,c,path+'.0',seenb,seenl)
+  walk(rows+[tuple(-a for a in r) for r in R],arcs,comps,c,path+'.1',seenb,seenl)
+  return
+ if kind in ('cycle','cycle_prefix'):
+  off,C=arg;assert off in (0,28,56) and len(C)>=2
+  arcs0=[];children=[]
+  for ci,sg in C:
+   assert type(ci)==int and 0<=ci<len(comps[off]) and sg in (-1,1)
+   i,j,row=comps[off][ci]
+   if sg==1:arcs0.append((j,i))
+   else:arcs0.append((i,j));row=times(row)
+   children.append([form(row)])
+  starts=[a for a,b in arcs0];ends=[b for a,b in arcs0]
+  assert len(set(starts))==len(C) and sorted(starts)==sorted(ends)
+  D=dict(arcs0);v=starts[0];seen=set()
+  while v not in seen:seen.add(v);v=D[v]
+  assert v==starts[0] and len(seen)==len(C)
+  prefix=[]
+  for i,rr in enumerate(children):
+   walk(rows+prefix+rr,arcs,comps,c,path+'.'+str(i),seenb,seenl)
+   if kind=='cycle_prefix':prefix=prefix+[tuple(-q for q in rr[0])]
+  return
+
+ if kind in ('sine_cycle_prefix','sine_cycle_prefix_tight'):
+  off,C,P,S=arg
+  assert type(off)==int and off in (0,28,56)
+  k=len(C)
+  assert k>=3 and len(set(C))==k and all(type(j)==int and 0<=j<28 for j in C)
+  assert len(P)==k and all(type(j)==int for j in P) and sorted(P)==list(range(k))
+  assert len(S)==k and all(type(j)==int and j in (0,1) for j in S)
+  code=int(c['s'])
+  sig={t:1 if (code>>tn[t])&1 else -1 for t in tris};rank={}
+  for t in tris:
+   a,b,d=t;names=[label(a,b),label(a,d),label(b,d)][::sig[t]]
+   for i,j in Cmb(names,2):rank[i,j]=1;rank[j,i]=0
+  def ins(a,b,j):
+   i,l=label(a,j),label(b,j)
+   if rank[l,i]:i,l=l,i
+   return one0+diff(off+i,off+l) if a<j<b else diff(off+l,off+i)
+  N=[];D=[]
+  for e,f in zip(C,C[1:]+C[:1]):
+   a,b=edges[e],edges[f]
+   assert len(set(a)&set(b))==1
+   tr=set(a)|set(b);assert len(tr)==3
+   N.append(ins(*b,next(iter(tr-set(b)))))
+   D.append(ins(*a,next(iter(tr-set(a)))))
+  rr=[]
+  for i in range(k):
+   alpha=N[i];beta=D[P[i]]
+   if S[i]:beta=one0+times(beta)
+   rr.append(form(alpha,times(beta)))
+   if kind!='sine_cycle_prefix_tight' or P[i]!=i or S[i]:rr.append(form(one0,times(alpha),times(beta)))
+  prefix=[]
+  for i,q in enumerate(rr):
+   walk(rows+prefix+[q],arcs,comps,c,path+'.'+str(i),seenb,seenl)
+   prefix.append(tuple(-x for x in q))
+  return
+ assert kind=='ratio'
+ k,sg,s,d=arg;s,d=F(s),F(d)
+ assert type(k)==int and 0<=k<len(arcs) and sg in (0,1) and s>1 and 0<d<F(1,2)
+ zz=F(355,113)*d;assert zz<F(1571,1000)
+ high=sum((-1)**j*zz**(2*j+1)/math.factorial(2*j+1) for j in range(9))
+ assert high**2<ratio_coeff(s)*G0/s*((s-1)/(G0-1))**2
+ u,v,z=arcs[k]
+ if sg:u,v=v,u
+ row=u+times(v,-s)
+ children=[[form(row)]]+[[form(times(row)),form(times(z),times(one0,2*(j+d))),form(z,times(one0,-2*(j+1-d)))] for j in range(-2,2)]
+ for i,rr in enumerate(children):walk(rows+rr,arcs,comps,c,path+"."+str(i),seenb,seenl)
+
+
+import base64,lzma,gc
+make_constants('11');partial=True
+STATE={}
+def base_digest(rows):
+ h=hashlib.sha256()
+ for row in rows:h.update((','+','.join(map(str,row))+'\n').encode())
+ return h.hexdigest()
+def class_rows(cl):
+ w,e,b=AT[cl][1][0];_,rows,arcs=next(charts(w,e,b))
+ for j in range(87):
+  r=[0]*88;r[j]=1;r[87]=-2 if j in (84,85) else -1;rows.append(tuple(r))
+ return w,rows,arcs,mkcomp(w)
+def pathok(p):
+ if type(p)!=str:return False
+ t=p.split('.')
+ return t[0]=='root' and all(a.isascii() and a.isdigit() and str(int(a))==a for a in t[1:])
+while True:
+ line=sys.stdin.readline()
+ if not line:break
+ v=line.split()
+ if v==['STOP']:break
+ mode=v[0];cl=int(v[1]);counts=list(map(int,v[2:]))
+ assert mode in ('INIT','ADD') and 0<=cl<7 and counts and min(counts)>0
+ rr={}
+ for n in counts:
+  vals=[sys.stdin.readline().strip() for _ in range(n)];assert all(vals)
+  raw=lzma.decompress(base64.b64decode(''.join(vals),validate=True))
+  for l in raw.splitlines():
+   r=json.loads(l);p=r['path'];assert pathok(p) and p not in rr and r['kind'] in ('leaf','branch');rr[p]=r
+ assert rr
+ w,rows,arcs,comps=class_rows(cl);dg=base_digest(rows)
+ c={'s':str(w),'cls':cl,'bank':{p:r['cert'] for p,r in rr.items() if r['kind']=='leaf'},'branches':{p:r['branch'] for p,r in rr.items() if r['kind']=='branch'}}
+ before=(leaves,splits,terms);seenb=set();seenl=set();holes.clear()
+ if mode=='INIT':
+  assert cl not in STATE
+  CURRENT_HOLES={}
+  walk(RowBank(rows),arcs,comps,c,'root',seenb,seenl)
+  roots=['root'];old=(0,0,0)
+ else:
+  assert cl in STATE
+  state=STATE[cl];assert (len(rows),dg)==state['base']
+  oldholes=state['holes'];CURRENT_HOLES=dict(oldholes);roots=set()
+  # Each new record must descend from exactly one old audited unknown root.
+  # The old hole set was generated by a complete recursive audit and is an antichain.
+  for p in rr:
+   q=p
+   while q not in oldholes:
+    assert '.' in q,('new record not in an old hole',p)
+    q=q.rsplit('.',1)[0]
+   roots.add(q)
+  assert roots<=set(rr),('missing old-hole root record',roots-set(rr))
+  for p in sorted(roots):
+   suffix=CURRENT_HOLES.pop(p)
+   walk(RowBank(rows,suffix),arcs,comps,c,p,seenb,seenl)
+  old=state['totals']
+ assert seenb==set(c['branches']) and seenl==set(c['bank'])
+ delta=(leaves-before[0],splits-before[1],terms-before[2])
+ totals=tuple(a+b for a,b in zip(old,delta))
+ hd=hashlib.sha256(('\n'.join(sorted(CURRENT_HOLES))+'\n').encode()).hexdigest()
+ STATE[cl]={'base':(len(rows),dg),'holes':CURRENT_HOLES,'totals':totals}
+ print('INC AUDIT',cl,mode,len(rows),'leaves',totals[0],'splits',totals[1],'weights',totals[2],'holes',len(CURRENT_HOLES),'roots',len(roots),'delta',delta,'base_sha',dg,'hole_sha',hd,flush=True)
+ del rr,c,rows,arcs,comps,raw,vals
+ form.cache_clear();gc.collect()
