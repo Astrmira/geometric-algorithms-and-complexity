@@ -1,0 +1,187 @@
+{
+  "complete": true,
+  "fixture": {
+    "scope": "counterfactual filtering of supplied logical trace; page layout/LRU simulation, not measured physical I/O",
+    "audit": {
+      "queries": 6,
+      "oracleSupplied": 5,
+      "baselineEqualsOracle": 4,
+      "maskContainsOracle": 4,
+      "maskMissingOracle": 1,
+      "maskUnavailable": 0,
+      "oracleUnavailable": 1,
+      "exactModelTraceCompatible": 3,
+      "otherModelOpportunityOnly": 1,
+      "filteredDiagnosticQueries": 4,
+      "fallbackQueries": 2,
+      "queriesSavingLogicalRequests": 4,
+      "queriesSavingSharedPages": 3,
+      "queriesSavingNoSharedPagesDespiteLogical": 1,
+      "queriesIncreasingSharedPages": 1
+    },
+    "storage": {
+      "physicalVectors": 7,
+      "storedMasks": 7,
+      "allStoredMaskIDEntries": 16,
+      "uniqueIDsAcrossStoredMasks": 7,
+      "usedMasks": 4,
+      "usedMaskIDEntries": 5
+    },
+    "distinctVectorIDsAcrossWorkload": {
+      "baseline": 7,
+      "filteredDiagnostic": 3
+    },
+    "baseline": {
+      "coldPerQuery": {
+        "logicalVectorRequests": 16,
+        "uniqueVectorsWithinQueries": 15,
+        "knownVectorPayloadBytes": 3440,
+        "unknownPayloadRequests": 0,
+        "logicalPageReferences": 19,
+        "windowDistinctPageRequests": 16,
+        "cachePageHits": 0,
+        "simulatedPageMissReads": 16,
+        "simulatedFullPageBytes": 65536,
+        "simulatedContiguousReadRuns": 10,
+        "nonemptyWindows": 6
+      },
+      "sharedLRU": {
+        "logicalVectorRequests": 16,
+        "uniqueVectorsWithinQueries": 15,
+        "knownVectorPayloadBytes": 3440,
+        "unknownPayloadRequests": 0,
+        "logicalPageReferences": 19,
+        "windowDistinctPageRequests": 16,
+        "cachePageHits": 8,
+        "simulatedPageMissReads": 8,
+        "simulatedFullPageBytes": 32768,
+        "simulatedContiguousReadRuns": 5,
+        "nonemptyWindows": 6
+      }
+    },
+    "filteredDiagnostic": {
+      "coldPerQuery": {
+        "logicalVectorRequests": 10,
+        "uniqueVectorsWithinQueries": 9,
+        "knownVectorPayloadBytes": 1600,
+        "unknownPayloadRequests": 0,
+        "logicalPageReferences": 12,
+        "windowDistinctPageRequests": 11,
+        "cachePageHits": 0,
+        "simulatedPageMissReads": 11,
+        "simulatedFullPageBytes": 45056,
+        "simulatedContiguousReadRuns": 7,
+        "nonemptyWindows": 6
+      },
+      "sharedLRU": {
+        "logicalVectorRequests": 10,
+        "uniqueVectorsWithinQueries": 9,
+        "knownVectorPayloadBytes": 1600,
+        "unknownPayloadRequests": 0,
+        "logicalPageReferences": 12,
+        "windowDistinctPageRequests": 11,
+        "cachePageHits": 7,
+        "simulatedPageMissReads": 4,
+        "simulatedFullPageBytes": 16384,
+        "simulatedContiguousReadRuns": 2,
+        "nonemptyWindows": 6
+      }
+    },
+    "baselineMinusDiagnostic": {
+      "coldPerQuery": {
+        "logicalVectorRequests": 6,
+        "uniqueVectorsWithinQueries": 6,
+        "knownVectorPayloadBytes": 1840,
+        "unknownPayloadRequests": 0,
+        "logicalPageReferences": 7,
+        "windowDistinctPageRequests": 5,
+        "cachePageHits": 0,
+        "simulatedPageMissReads": 5,
+        "simulatedFullPageBytes": 20480,
+        "simulatedContiguousReadRuns": 3,
+        "nonemptyWindows": 0
+      },
+      "sharedLRU": {
+        "logicalVectorRequests": 6,
+        "uniqueVectorsWithinQueries": 6,
+        "knownVectorPayloadBytes": 1840,
+        "unknownPayloadRequests": 0,
+        "logicalPageReferences": 7,
+        "windowDistinctPageRequests": 5,
+        "cachePageHits": 1,
+        "simulatedPageMissReads": 4,
+        "simulatedFullPageBytes": 16384,
+        "simulatedContiguousReadRuns": 3,
+        "nonemptyWindows": 0
+      }
+    },
+    "maximumPerQuery": {
+      "logicalVectorRequestsRemoved": 2,
+      "sharedPageReadsRemoved": 2,
+      "sharedPageReadsAdded": 2
+    }
+  },
+  "samePage": {
+    "coldPerQuery": {
+      "logicalVectorRequests": 1,
+      "uniqueVectorsWithinQueries": 1,
+      "knownVectorPayloadBytes": 20,
+      "unknownPayloadRequests": 0,
+      "logicalPageReferences": 1,
+      "windowDistinctPageRequests": 0,
+      "cachePageHits": 0,
+      "simulatedPageMissReads": 0,
+      "simulatedFullPageBytes": 0,
+      "simulatedContiguousReadRuns": 0,
+      "nonemptyWindows": 0
+    },
+    "sharedLRU": {
+      "logicalVectorRequests": 1,
+      "uniqueVectorsWithinQueries": 1,
+      "knownVectorPayloadBytes": 20,
+      "unknownPayloadRequests": 0,
+      "logicalPageReferences": 1,
+      "windowDistinctPageRequests": 0,
+      "cachePageHits": 0,
+      "simulatedPageMissReads": 0,
+      "simulatedFullPageBytes": 0,
+      "simulatedContiguousReadRuns": 0,
+      "nonemptyWindows": 0
+    }
+  },
+  "warmTransfer": {
+    "savings": {
+      "coldPerQuery": {
+        "logicalVectorRequests": 1,
+        "uniqueVectorsWithinQueries": 1,
+        "knownVectorPayloadBytes": 10,
+        "unknownPayloadRequests": 0,
+        "logicalPageReferences": 1,
+        "windowDistinctPageRequests": 1,
+        "cachePageHits": 0,
+        "simulatedPageMissReads": 1,
+        "simulatedFullPageBytes": 4096,
+        "simulatedContiguousReadRuns": 0,
+        "nonemptyWindows": 0
+      },
+      "sharedLRU": {
+        "logicalVectorRequests": 1,
+        "uniqueVectorsWithinQueries": 1,
+        "knownVectorPayloadBytes": 10,
+        "unknownPayloadRequests": 0,
+        "logicalPageReferences": 1,
+        "windowDistinctPageRequests": 1,
+        "cachePageHits": 1,
+        "simulatedPageMissReads": 0,
+        "simulatedFullPageBytes": 0,
+        "simulatedContiguousReadRuns": -1,
+        "nonemptyWindows": 0
+      }
+    },
+    "addedLater": 1
+  },
+  "preloadCold": 1,
+  "preloadWarm": 0,
+  "randomQueries": 1134,
+  "independentAggregateChecks": 288
+}
