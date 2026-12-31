@@ -1,0 +1,1 @@
+Independent native Node replay matched all 85,393 exact assertions, all exact counts, and ratioMin. The reported floating-point sanity diagnostic ratioMax differed by 1.1e-15 (1.0717284448291566 vs 1.0717284448291577); both are within the analytically proved dimension-only bounds. No theorem relies on this floating diagnostic.
