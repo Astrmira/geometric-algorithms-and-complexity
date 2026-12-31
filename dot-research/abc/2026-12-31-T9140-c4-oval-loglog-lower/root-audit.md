@@ -1,0 +1,2 @@
+# Root review
+Checked enlarged-rectangle margin, strong directional implicit graph, bounded number of root domains, same-sign second derivative whenever slope is small, O(M/D^2) degree-tail and two-stage conditional Chernoff. Native checker MATCH 252 curved graph controls, 13889 rational degree tails and 146556 rows. This gives the sharper lower by loglog factor only, no matching log upper or further moment exponent claim.
