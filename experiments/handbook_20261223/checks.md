@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 322 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 323 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -364,7 +364,7 @@
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
 
-## 第 316 至 322 组
+## 第 316 至 323 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -375,3 +375,4 @@
 | 320 | [paired_transitions_repeated_flags_and_path_masks.py](paired_transitions_repeated_flags_and_path_masks.py) | 2276–2281　两步及五步联合转移、十步路径、按树高付费和漏一片叶时的余量 | [记录](全量复算.txt#L1948-L1951) |
 | 321 | [packed_inputs_rational_heights_and_torus_returns.py](packed_inputs_rational_heights_and_torus_returns.py) | 2282–2288　不等长批的合并、最大行列式坐标内的子集和与有理直线的精确回返时间窗 | [记录](全量复算.txt#L1953-L1956) |
 | 322 | [one_row_constraint_two_paths_and_two_symbols.py](one_row_constraint_two_paths_and_two_symbols.py) | 2289–2294　双锚点的单一例外、双向路径逐位置约束、两符号逐点对解码 | [记录](全量复算.txt#L1958-L1962) |
+| 323 | [wide_digit_bins_alternating_masks_and_power_precision_rank.py](wide_digit_bins_alternating_masks_and_power_precision_rank.py) | 2295–2299　宽档数字串、交替树逐叶掩码、幂次位精度的整数秩核对 | [记录](全量复算.txt#L1964-L1968) |

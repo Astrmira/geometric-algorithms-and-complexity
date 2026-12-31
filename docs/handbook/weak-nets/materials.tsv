@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	f1ff240c792add25fcee573db59f060dcdc446db3c8bd0f3debd9bbef29063a7	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	cc4d220aeab9a265db546d4cc039d61871346428aade3e1a26e2816f8effc2a6	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1317,6 +1317,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	f1
 2292	笔记	notes/2292_cubic_total_cost_for_one_constraint_per_row.md	一个自由量覆盖整批早行，所需总费用恰在三次幂	2289,2291,2285	-	8711612cd0da8b13b09e46b80dd333856e5d83c7b2bb6da87f4872ea2c777ecc	-	-
 2293	笔记	notes/2293_simultaneous_anchor_relations_on_random_rows.md	随机早行的两锚点同时出现短关系，概率主幂由真实相交达到	2292,2264,2289,2288	-	6cabfa92432145922f0de3ac67b404e063ba79a1a0c3e4f66b7cae408a4e2f15	-	-
 2294	笔记	notes/2294_any_two_positions_recover_two_independent_letters.md	每条抽中的行独立给两个字母，行上任意两点都能读回	2293,2266,2260,2259,2265	-	3c533378bd017523a353f26a518db0ea2409dfe06ce2219da5952d7e71733cca	-	-
+2295	笔记	notes/2295_wide_bins_and_integer_digit_sums.md	系数允许多项式位数时，分子分母按宽档一起计数	2284	-	0236c2f4a264c4259e9071cbc488e702a98353bbf8271d760da5d8061f14bb50	-	-
+2296	笔记	notes/2296_prediction_budget_with_polynomial_coefficient_bit_length.md	自由量按位数收费，整行预测保留四次以下的总费用界	2295,2285,2292,2252,2289,2263,2282,2291,2290	-	790ad6507b2c8e97fba5c4e38e101c4439f5b62ab9e849b8659ed7c01cd31e15	-	-
+2297	笔记	notes/2297_alternating_rows_in_a_recovery_tree.md	约束行和普通行交替恢复，每片叶可省二加普通行换出指数	2253,2296,2289,2252	-	6b724603cb0b0171609f3e874270ce2cf30c5459321a7a4d17402ee800f61984	-	-
+2298	笔记	notes/2298_concentrated_labels_and_the_extra_bit_factor.md	输入费用乘位数比一次少固定幂时，单约束界省回整个位数因子	2297,2296,2290,2291,2292	-	644bf8c3c72613fb31da2fcae1628a0cc86be755517416a44fcd8b9b0fe26da6	-	-
+2299	笔记	notes/2299_power_precision_and_rank_defect_after_short_lifts.md	把随机相位的精度提高到幂次位，相对秩误差也降到负幂	2298,2294,2262,2252,2293,2296,2265,2259,2260,2266	-	a2c4924af158273783b827e064fe418ab39c2008097acd2c0fa0a8817b1f6a33	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1763,4 +1768,5 @@ whole_leaf_batches_runs_of_full_children_and_small_exponents.py	复算	experimen
 paired_transitions_repeated_flags_and_path_masks.py	复算	experiments/handbook_20261223/paired_transitions_repeated_flags_and_path_masks.py	2276–2281 两步及五步联合转移、十步路径、按树高付费和漏一片叶时的余量	2276,2277,2278,2279,2280,2281	-	dcc754c90ebe0df91adcd3d38e0fbfe9fdac7b79a05427ea5c48e79c86806d32	experiments/handbook_20261223/全量复算.txt#L1948-L1951	1cfa34ae9fc92b5a34ad38ded3f9f431ee1bc3844ad4866bd51f469d4cdb3d2c
 packed_inputs_rational_heights_and_torus_returns.py	复算	experiments/handbook_20261223/packed_inputs_rational_heights_and_torus_returns.py	2282–2288 不等长批的合并、最大行列式坐标内的子集和与有理直线的精确回返时间窗	2282,2283,2284,2285,2286,2287,2288	-	4dadc3b53f3c475171be68542e9ec2ca4b6bd3454decf11584c56698305661cf	experiments/handbook_20261223/全量复算.txt#L1953-L1956	fd0168e1f0257bee40ee0f249ade9c54299b51e61d9e645621b4171b2680d78a
 one_row_constraint_two_paths_and_two_symbols.py	复算	experiments/handbook_20261223/one_row_constraint_two_paths_and_two_symbols.py	2289–2294 双锚点的单一例外、双向路径逐位置约束、两符号逐点对解码	2289,2290,2291,2292,2293,2294	-	22871e0711a37867258d2f677a4055fd3955b6477ce3ef6deeae1a00a6692e5c	experiments/handbook_20261223/全量复算.txt#L1958-L1962	2150482280178ecd5c72ba73a89842b62f9dfcaf3f48dd5dcaaa592925f5ef7d
+wide_digit_bins_alternating_masks_and_power_precision_rank.py	复算	experiments/handbook_20261223/wide_digit_bins_alternating_masks_and_power_precision_rank.py	2295–2299 宽档数字串、交替树逐叶掩码、幂次位精度的整数秩核对	2295,2296,2297,2298,2299	-	8a857981e59684e1608afaf62b931ecd1e55f52020834cf059649099963bd07b	experiments/handbook_20261223/全量复算.txt#L1964-L1968	726420819d259a0a9b821104a132f8bd782f3141f75d7c344e9eee55761a9326
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
