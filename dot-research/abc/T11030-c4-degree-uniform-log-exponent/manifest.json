@@ -1,0 +1,23 @@
+{
+  "scope": "Degree-only explicit beta_d=1/[60000(d+1)^2] global actual physical mean log-power saving, fixed nonsingular irreducible positively curved algebraic nonellipse; constants not uniform. Polynomial D numerator degree 8d+2, elementary product vanishing-order bound 4d(8d+2), explicit main-loss ledger zeta^-75 delta^-34.",
+  "dependencies": [
+    "c4_quantitative_analytic_log_saving_final",
+    "c4_positive_curvature_oval_power_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "aec9898bfe993d760984658dd2b8b00492ca4a2dabd42a05f0512a93edc829cc",
+      "size": 18118
+    },
+    "check.py": {
+      "sha256": "f71d311697829cbd035b6968f695047485b5c67f17f6fed16748ac17f1cdb9c7",
+      "size": 4655
+    },
+    "result.txt": {
+      "sha256": "ca999aaa6be1152d988dc6ff0408e056da77b84b32978bef0f703586315ba24a",
+      "size": 23
+    }
+  },
+  "replay": "python check.py",
+  "expected": "MATCH 1260 420 800 999"
+}
