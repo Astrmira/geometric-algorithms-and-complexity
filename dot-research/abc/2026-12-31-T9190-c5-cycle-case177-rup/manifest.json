@@ -1,0 +1,63 @@
+{
+  "scope": "Case177, one symmetry orbit of 5 labelled raw masks in low-induced-C5 class; exact independent UNSAT of necessary physical prime min6 no-safe5 full25+page+local true link constraints. No other case closure asserted.",
+  "case": 177,
+  "orbit_size": 5,
+  "base_vars": 777310,
+  "base_clauses": 6862539,
+  "literal_occurrences": 23417039,
+  "base_body_sha256": "a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283",
+  "base64_length": 275924,
+  "raw_bytes": 663174,
+  "raw_sha256": "028c25db1470bcebe5e73db9703a17572525f5ef1908e321927814fbdcaeebc1",
+  "local_sha256": "d38c3cae1e697592796808a7d55618026a388e523c5044b2101f37f157f47e53",
+  "local_clauses": 1685,
+  "local_vars": 20,
+  "trimmed_unit_witnesses": 13859,
+  "core_clauses": 10720,
+  "rup_additions": 512,
+  "chunks": [
+    {
+      "file": "proof-part-00.b64",
+      "length": 40000,
+      "sha256": "7c9df68a193881a22b66dca52d362c9c4bb83a12aaa78a3207d122f4cbfad7e2"
+    },
+    {
+      "file": "proof-part-01.b64",
+      "length": 40000,
+      "sha256": "ca59354b20a436df7ad5ef81c0413b2b33ea256e2e9955b1da6141a98c2919bf"
+    },
+    {
+      "file": "proof-part-02.b64",
+      "length": 40000,
+      "sha256": "6ac132b7064796ee693bd26030945d90a06bba3dd88fca980d599c7932d50f50"
+    },
+    {
+      "file": "proof-part-03.b64",
+      "length": 40000,
+      "sha256": "d1a5c9ed71e4bec56a5decb7197e110c32bfa09b6843c56896ae9e0c2df364ed"
+    },
+    {
+      "file": "proof-part-04.b64",
+      "length": 40000,
+      "sha256": "95e13d8e7e322a40c2f83d23c76a1bb3ac2b80bbb1792efd851d3c70ff3451db"
+    },
+    {
+      "file": "proof-part-05.b64",
+      "length": 40000,
+      "sha256": "795c35773802683973ef6167352df649fba9ee83da2eb22677550a70f3b17bb2"
+    },
+    {
+      "file": "proof-part-06.b64",
+      "length": 35924,
+      "sha256": "61a7a7a945eaef571cff3762777a6ae83c2ea7b1017e52116997732b5589792f"
+    }
+  ],
+  "reps_file": "low-reps.json",
+  "high_file": "high-masks.b64",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "pysat_version": "1.9.dev28",
+  "base_full_dimacs_sha256": "de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed",
+  "retained_base_clause_indices": 24370
+}
