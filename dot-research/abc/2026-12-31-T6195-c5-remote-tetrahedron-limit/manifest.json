@@ -1,0 +1,70 @@
+{
+  "entry": "python core.py > core.replay.json; python interior.py > interior.replay.json; python limit.py > limit.replay.json; python circuits.py > circuits.replay.txt",
+  "native_replay": "FINAL_MATCH all four generated outputs byte-identical, twice",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "94ed3977fd4e5b185fcd21c636607fa25140ea91ffb77ccc8bce56735387f960",
+      "bytes": 18080,
+      "stored_note": true
+    },
+    {
+      "name": "core.py",
+      "sha256": "5e9ecaa4fbc32ed0e38d371fe9d14c6188a2bc82de47016861bd306b9a190edc",
+      "bytes": 4809,
+      "stored_note": true
+    },
+    {
+      "name": "interior.py",
+      "sha256": "6367498dc4634bc4699b4759abc2010d12b28b34d38de0557d692cc0ae7491a6",
+      "bytes": 2760,
+      "stored_note": true
+    },
+    {
+      "name": "limit.py",
+      "sha256": "9241e6e947d7345db7ebe990c9a1411a96dc1e369124132a276661b4d8b57fa8",
+      "bytes": 4920,
+      "stored_note": true
+    },
+    {
+      "name": "circuits.py",
+      "sha256": "5219821cc620207f3b4d3b4d2370c46f94980a10e67fdd801fdc894b85532977",
+      "bytes": 1806,
+      "stored_note": true
+    },
+    {
+      "name": "input.json",
+      "sha256": "940af3fe0d8a6f39656961ff3a4ff530d4a19fcc0af47c4df6b43d7d35669a4b",
+      "bytes": 3722,
+      "stored_note": true
+    },
+    {
+      "name": "interior.replay.json",
+      "sha256": "222a4d5fd06a17b5eceab92a6f635daec0eee1ade849592f40d912a78fb2b47a",
+      "bytes": 4413,
+      "stored_note": true
+    },
+    {
+      "name": "circuits.replay.txt",
+      "sha256": "6a03231481a61b3cf8ec2a437084c05a28c9df34618e104a47a76abc84df209b",
+      "bytes": 112,
+      "stored_note": true
+    },
+    {
+      "name": "core.replay.json",
+      "sha256": "ff658afa2a2c9313a5ee7b55dcfb55d322b4fa9ee853e141b488d413890c428d",
+      "bytes": 135310,
+      "stored_note": false
+    },
+    {
+      "name": "limit.replay.json",
+      "sha256": "25ec2bcb26da390fb360185a05f7759dceae307e07f05e8a6a5f9db3682021a7",
+      "bytes": 77663,
+      "stored_note": false
+    }
+  ],
+  "generated_only": [
+    "core.replay.json",
+    "limit.replay.json"
+  ]
+}

@@ -1,0 +1,3 @@
+# Remote insertion and eventual true triple-trace catalogue
+
+Scope: actual finite ordinary balls, a fixed core with six strict interior sites, generic remote tetrahedral halo; not all H(16,3). Root checked the convex-containment/compactness argument, strict weak-limit repair in GP, and six-point circuit argument. All four native replay files were independently regenerated; SHA-256 exactly matches manifest. The two larger JSON outputs are deterministic generated evidence; run the specified commands to reproduce them without third-party packages.
