@@ -1,0 +1,3 @@
+# Focal sphere localization and minimal exact ellipse embedding
+
+C5: the same 26 strict triple traces produce a ten-point no-safe-five witness simultaneously for all nonumbilic curvature types, with every witness sphere arbitrarily near a common tangent focal sphere. The physical scale is chosen after anisotropic stretching; radii are not required to be identical. C1: exact full m-dimensional ellipsoid trace representation by ordinary balls requires ambient dimension at least binom(m+2,2)-2; the explicit minimal rational R4 map for planar ellipses has exact bit-height bounds. Both proofs and native controls were independently audited and replayed. No unrestricted C1 or C5 original problem closure is asserted.
