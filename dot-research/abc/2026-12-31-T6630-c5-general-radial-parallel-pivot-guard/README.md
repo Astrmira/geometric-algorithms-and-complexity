@@ -1,0 +1,4 @@
+# C5: general pivot guard for common-origin rays, parallel lines, and ordinary inversion
+
+Every R³ stock N≥r+8 on r occupied common-origin rays has a safe five (apex present or absent); R⁴ analog N≥r+9. Same general bound for arbitrary r occupied parallel lines. One excluded guard per ray/line, shared neighboring product/sum cut, balanced affine missing triple among six near/left (seven in R⁴) plus two far/right, no mixed trace. Thus every 16-site ≤8-ray or ≤8-parallel-line stock has τ≤11; prior actual eight-pair example gives sharp radial subclass. Invert at a *physical excluded* label O to transfer common-tangent or two-common-point circle families, with inverse occupied line/ray count and apex convention. Three exact standard-library native runs and all manifests independently MATCH. Free H(16,3) remains 11/12, not globally closed.
+Run `cd radial && python verify.py`; similarly `parallel/` and `inversion/` (independent local files).
