@@ -1,0 +1,27 @@
+{
+  "scope": "No degree≤7 eight-set in actual physical H16 counterexample (using proved GP prime). No H16 closure.",
+  "files": [
+    "proof.md",
+    "verify-low.py",
+    "verify-high.py",
+    "reps.json",
+    "replay-low.json",
+    "replay-high.json"
+  ],
+  "row_replay": {
+    "bytes": 207,
+    "sha256": "bc5221ba7c00c1ecccce7760dc12cdce6c5c62947967404cf4413153009ec85d"
+  },
+  "high_replay": {
+    "bytes": 1054,
+    "sha256": "27ffbc78e84235e0734f7f1fc36937beb297e6de6c964b8eeb59dbe9b7a7640b"
+  },
+  "labeled_total": 7392,
+  "labeled_necessary_survivors": 4476,
+  "low_isomorphism_classes": 5,
+  "high_prefix_survivors": 0,
+  "commands": [
+    "python -B verify-low.py reps.json replay-low.json",
+    "python -B verify-high.py reps.json replay-high.json"
+  ]
+}
