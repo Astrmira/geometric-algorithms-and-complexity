@@ -1,0 +1,35 @@
+function orientationClosure(verbose=false){
+ const P=[["-43541078421308","73755248213092"],["-5968358377008","23899163415198"],["-5968475847095","23898762358671"],["-5968096105183","23900058846718"],["-65455933408249","3234461616877"],["-65455275321073","3234009382199"],["-65455134472388","3233912600158"],["-5688953286781","24862766121693"],["-5689281680236","24861599126288"],["-5689543505350","24860668702641"],["126911682523964","-136385416994996"],["126911706262116","-136385445365977"],["126911817559414","-136385578384303"],["123542157536189","-132394276422612"],["123540861150661","-132392749470942"],["123542030042455","-132394126253617"],["-29741226526550","-14067115485000"],["-29741309229663","-14065846231360"],["-29741210829441","-14067356335637"],["-29534668687474","-16333863678967"],["-29534887171270","-16332037303774"],["-29534610561068","-16334349567602"],["-59168471584685","140738966607051"],["-59168144055706","140737946295714"],["-59168661005917","140739556636561"],["-11356070835532","32692337730257"],["-11355893082812","32692115314032"],["-11356540064489","32692924859856"]].map(p=>p.map(BigInt)),n=P.length,
+       HEADS=[[21],[4,12],[0,12],[4,12],[2,14],[9,14],[7,14],[5,12],[5,12],[4,12],[17,27],[17,27],[17,26],[17,27],[0,17],[17,27],[7,22],[7,22],[7,23],[7,23],[7,23],[7,23],[2,18],[2],[2,17],[11,21],[11,21],[14,21]],
+       B=[1,3,0,1,0,2,1,1,5,1,5,1,3,1,0,1,2,1,0,0,1,0,1,4,0,0,2,2,2,0,2,1,2,2,1,2,1,3,0,3,0,0,3,1,1,2,3,1,0,4,2,2,2,5];
+ const chk=(b,w)=>{if(!b)throw Error(w)},pop=m=>m.toString(2).split('1').length-1,sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+ function pairPencil(i,j){let d=sub(P[j],P[i]),v=[-d[1],d[0]],ev=[],mask=(1<<i)|(1<<j),O=[];for(let k=0;k<n;k++)if(k!==i&&k!==j){let B=dot(sub(P[k],P[i]),sub(P[k],P[j])),S=2n*dot(sub(P[k],P[i]),v),b=1<<k;if(S===0n){if(B<=0n)mask|=b;}else{if(S<0n)mask|=b;ev.push([S>0n?B:-B,S>0n?S:-S,b,S>0n]);}}
+ ev.sort((a,b)=>a[0]*b[1]<b[0]*a[1]?-1:a[0]*b[1]>b[0]*a[1]?1:0);O.push(mask);for(let k=0;k<ev.length;){let l=k+1;while(l<ev.length&&ev[l][0]*ev[k][1]===ev[k][0]*ev[l][1])l++;for(let h=k;h<l;h++){let e=ev[h];if(e[3])mask|=e[2];else mask&=~e[2]}O.push(mask);k=l}return O}
+ let edges=[],need=Array(n).fill(0),ordinaryPairs=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let mn=Math.min(...pairPencil(i,j).map(pop));if(mn>6){chk(mn===7,'critical pair min7');edges.push([i,j]);need[i]|=1<<j;need[j]|=1<<i}else ordinaryPairs++}
+ function normalsBank(P){
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],sq=a=>dot(a,a),abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){let r=a%b;a=b;b=r}return a||1n},canon=v=>{if(v[0]===0n&&v[1]===0n)return null;let g=gcd(...v),a=v[0]/g,b=v[1]/g;if(a<0n||a===0n&&b<0n){a=-a;b=-b}return [a,b]},cr=(a,b)=>a[0]*b[1]-a[1]*b[0],n=P.length,ret=[];
+ for(let i=0;i<n;i++){let D=P.map(p=>sub(p,P[i])),Q=D.map(sq),events=new Map();let add=v=>{let u=canon(v);if(u)events.set(u.join(','),u)};for(let j=0;j<n;j++)if(j!==i){add([-D[j][1],D[j][0]]);for(let k=0;k<j;k++)if(k!==i){let d=[Q[j]*D[k][0]-Q[k]*D[j][0],Q[j]*D[k][1]-Q[k]*D[j][1]];add([-d[1],d[0]])}}
+  let E=[...events.values()].sort((a,b)=>cr(a,b)>0n?-1:cr(a,b)<0n?1:0),opts=[],seen=new Set();
+  for(let z=0;z<E.length;z++){let A=E[z],B=z+1<E.length?E[z+1]:E[0].map(x=>-x),v=canon([A[0]+B[0],A[1]+B[1]]);if(!v)continue;let mags=D.map(d=>2n*dot(v,d)),masks=[];
+   for(let j=0;j<n;j++){if(j===i||!mags[j]){masks.push(0);continue}let den=mags[j],num=Q[j];if(den<0n){den=-den;num=-num}let m=0;for(let l=0;l<n;l++)if(l!==i){let val=Q[l]*den-num*mags[l];if(val<0n||(val===0n&&num*mags[l]>0n))m|=1<<l}if(!(m>>j&1))throw Error('j missing');masks.push(m)}
+   let key=masks.join(',');if(seen.has(key))continue;seen.add(key);opts.push({v:v.map(String),masks})
+  }ret.push({i,events:E.length,options:opts})
+ }return ret
+}
+ let Norm=normalsBank(P),D=Norm.map((b,i)=>{let opts=new Map();for(let o of b.options){let mask=0,pat=[];for(let j=0;j<n;j++)if(need[i]>>j&1&&o.masks[j]&&pop(o.masks[j])<=6){mask|=1<<j;pat.push([j,o.masks[j]])}let key=pat.map(x=>x.join(':')).join(',');if(!opts.has(key))opts.set(key,{mask,pat})}return [...opts.values()]});
+ let stats={ordinaryPairs,criticalPairs:edges.length,globalOrientationTests:0,feasible:0,infeasible:0,infeasibleRoot:0,nodes:0,propagations:0,maxNodes:0},records=[];
+ function feasible(requirement){let A=D.map((d,i)=>requirement.i===i?d.filter(o=>o.pat.some(z=>z[0]===requirement.j&&z[1]===requirement.m)):d),stack=[{D:A,depth:0}],nodes=0,prop=0,closed=[];
+ while(stack.length){let {D:a,depth}=stack.pop();nodes++;if(a.some(d=>!d.length)){closed.push({depth,why:'empty root'});continue}let changed=true,ok=true,why=null,path=[];while(changed&&ok){changed=false;for(let [i,j] of edges){let ai=a[i].filter(o=>o.mask>>j&1).length,aj=a[j].filter(o=>o.mask>>i&1).length;if(!ai&&!aj){ok=false;why=[i,j];break}if(!ai&&aj<a[j].length){let old=a[j];a[j]=a[j].filter(o=>o.mask>>i&1);changed=true;prop++;path.push({v:j,must:i,before:old.map(o=>o.mask),after:a[j].map(o=>o.mask)})}if(!aj&&ai<a[i].length){let old=a[i];a[i]=a[i].filter(o=>o.mask>>j&1);changed=true;prop++;path.push({v:i,must:j,before:old.map(o=>o.mask),after:a[i].map(o=>o.mask)})}}}
+ if(!ok){closed.push({depth,why,path});continue}
+ let e=edges.find(([i,j])=>!a[i].every(o=>o.mask>>j&1)&&!a[j].every(o=>o.mask>>i&1));if(!e)return {ok:true,nodes,prop,closed};let [i,j]=e,B=a.slice(),C=a.slice();B[i]=B[i].filter(o=>o.mask>>j&1);C[j]=C[j].filter(o=>o.mask>>i&1);stack.push({D:C,depth:depth+1},{D:B,depth:depth+1})}
+ return {ok:false,nodes,prop,closed};
+ }
+ let forced=[],heads=new Set(HEADS.flatMap((J,i)=>J.map(j=>i+','+j)));
+ for(let [i,j] of edges){let options=[];for(let [a,b] of [[i,j],[j,i]]){let M=[...new Set(D[a].flatMap(o=>o.pat.filter(x=>x[0]===b).map(x=>x[1])))];for(let m of M){let f=feasible({i:a,j:b,m});stats.globalOrientationTests++;stats.nodes+=f.nodes;stats.propagations+=f.prop;stats.maxNodes=Math.max(stats.maxNodes,f.nodes);if(f.ok){stats.feasible++;options.push({tail:a,head:b,mask:m})}else{stats.infeasible++;if(f.nodes===1)stats.infeasibleRoot++}records.push({i:a,j:b,m,ok:f.ok,nodes:f.nodes,prop:f.prop,closed:verbose?f.closed:f.closed.map(c=>({depth:c.depth,why:c.why,propagations:c.path?.length||0}))})}}
+ chk(options.length===1,'exact unique orientation and mask');chk(heads.has(options[0].tail+','+options[0].head),'matches prior orientation');forced.push(options[0])}
+ let by=new Map(forced.map(o=>[o.tail+','+o.head,o.mask])),loads=Array(n).fill(0),i0=0;
+ for(let i=0;i<n;i++)for(let j of HEADS[i]){let m=by.get(i+','+j),b=B[i0++];chk(m!==undefined&&pop(m)===6,'forced mask actual');for(let k=0;k<n;k++)if(m>>k&1)loads[k]+=b}
+ chk(loads.every(x=>x===18)&&B.reduce((s,x)=>s+x,0)===84,'uniform dual load');
+ return {stats,normalIntervals:Norm.reduce((s,v)=>s+v.events,0),domainSizes:D.map(d=>d.length),forced,loads,records}
+}
+console.log(JSON.stringify(orientationClosure(typeof process!=='undefined'&&process.argv.includes('--full')),null,2))
