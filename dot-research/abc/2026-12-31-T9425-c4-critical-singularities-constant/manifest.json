@@ -1,0 +1,27 @@
+{
+  "title": "Exact leading palette constant for finitely many critical non-L3 angular singularities",
+  "scope": "Physical strict circular SPD pair repertoire. Fixed probability density continuous off finitely many sites; bounded or asymptotic critical regularly varying branches; divergent total cube integral. No arbitrary singular support or stronger power claims.",
+  "status": "Analytical proof; exact arithmetic coefficient/scaling control (not empirical asymptotic evidence)",
+  "replay": "python3 check_constants.py",
+  "files": {
+    "proof.md": {
+      "sha256": "6b7f420cc9e63598f3ac05945ff6d1c881001eba9899c1f732fc8f3c6f9980e7",
+      "bytes": 32697
+    },
+    "check_constants.py": {
+      "sha256": "54ba9e82e6964044bf941c7379ff525aeff9ca6bdb0e12a85289ea21f75e7857",
+      "bytes": 2425
+    },
+    "replay.txt": {
+      "sha256": "a90e0b42b55a1f6788d9469b862fd9c7644ed1ed811a9068217d494db060b0e5",
+      "bytes": 92
+    }
+  },
+  "dependencies": [
+    "c4_palette_circle_rotation_final/proof.md",
+    "c4_uniform_circle_renewal_constant_final/proof.md",
+    "c4_circle_l3_density_constant_final/proof.md",
+    "c4_circle_critical_modulation_integral_final/proof.md",
+    "c4_circle_distribution_free_self_bounding_final/proof.md"
+  ]
+}
