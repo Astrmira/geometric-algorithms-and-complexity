@@ -1,0 +1,3 @@
+# A1: true planar Euclidean exact greedy separator shortcuts
+
+Every real planar point stock (affine-plane embeddings, all degeneracies and actual distance ties), all queries and starts: O(n log n) undirected edges, O(log n) strict best-neighbor hops, no aspect dependence. Strong Voronoi base graph plus Lipton–Tarjan separator closure. Root verified greedy phase and storage proof including physically connected contractions and B–B deduplication; independent native replay matches frozen JSON (13 banks, 949,984 physical query-source rows, 520 arbitrary score controls). This is a hop/storage theorem: unrestricted-degree row scans are not O(log n) comparisons; no high-dimensional or practical ANN benchmark claim.
