@@ -1,0 +1,29 @@
+'use strict';const assert=require('assert/strict'),crypto=require('crypto');let seed=57319661;function rnd(){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return seed>>>0;}function pop(x){let n=0;for(;x;x&=x-1n)n++;return n;}
+let T={banks:0,coords:0,mergeCoords:0,rows:0,words:0,crossChecks:0,rootChecks:0,packTests:0,states:0,sharp:0,sharpNoMerge:0,sharpMerge:0,mergeAmongSharp:null,origZeroTogether:0,histMerge:{}};
+function atLeast(W,k){let r=W.filter(w=>w.X&&pop(w.X)<=W.rows-k+1),V=[],names=[];for(let w of r)if(!V.includes(w.X)){V.push(w.X);names.push(w.signs);}let m=V.length;if(m<k)return null;let A=V.map((x,i)=>V.reduce((s,y,j)=>i!==j&&!(x&y)?s|1n<<BigInt(j):s,0n));function go(S,h,P){T.states++;if(!h)return P;if(pop(S)<h)return null;let U=S,O=[],C=[],c=0;while(U){c++;let Q=U;while(Q){let b=Q&-Q,i=b.toString(2).length-1;U&=~b;Q&=~b&~A[i];O.push(i);C.push(c);}}for(let j=O.length-1;j>=0;j--){if(C[j]<h)return null;let i=O[j],b=1n<<BigInt(i),q=go(S&A[i],h-1,P.concat(i));if(q)return q;S&=~b;}return null;}let p=go((1n<<BigInt(m))-1n,k,[]);return p?p.map(i=>names[i]):null;}
+for(let trial=0;trial<2200;trial++){let a=1+rnd()%4,b=1+rnd()%4,c=rnd()%6,t=a+b+c,G=Array.from({length:t},(_,i)=>i<a?0:i<a+b?1:2),roots=[0,a],imp=[],F=[];
+for(let i=0;i<t;i++)for(let j=i+1;j<t;j++){if(G[i]===G[j]){if((G[i]<2&&i===roots[G[i]])||rnd()%4===0)imp.push([i,j]);}else if(G[j]===2&&(i===roots[G[i]]||rnd()%4===0))imp.push([i,j]);else if(G[i]===0&&G[j]===1&&rnd()%7===0)F.push([i,j]);}
+let R=[];for(let x=0;x<1<<t;x++)if(imp.every(([i,j])=>!(x>>i&1)||x>>j&1)&&F.every(([i,j])=>!(x>>i&1&&x>>j&1)))R.push(x);assert(R[0]===0);let U=Array.from({length:t},(_,i)=>R.filter(x=>x>>i&1).reduce((z,x)=>z&x,(1<<t)-1));
+for(let i=0;i<t;i++){assert(R.some(x=>x>>i&1));assert(R.some(x=>!(x>>i&1)));let rootSet=roots.reduce((z,r,k)=>U[r]>>i&1?z|1<<k:z,0);assert.equal(rootSet,G[i]===2?3:1<<G[i]);assert(U.every((u,j)=>!(u>>i&1)||i===j||!(U[i]>>j&1)));T.rootChecks++;}
+let M=G.reduce((z,g,j)=>g===2?z|1<<j:z,0);assert(R.includes(M));let R2=R.map(x=>x^M);for(let g=0;g<3;g++){let row=G.reduce((s,j,i)=>j===g?s|1<<i:s,0);assert(R2.includes(row));}
+let U2=Array.from({length:t},(_,i)=>R2.filter(x=>x>>i&1).reduce((z,x)=>z&x,(1<<t)-1));for(let i=0;i<t;i++)for(let j=0;j<t;j++)if(G[i]!==G[j]){assert(!(U2[i]>>j&1));T.crossChecks++;}
+let L=Array.from({length:2*t},(_,p)=>R.reduce((z,x,i)=>(x>>(p>>1)&1)===(p&1)?z|1n<<BigInt(i):z,0n));assert.equal(new Set(L).size,2*t);let W=[];for(let i=0;i<2*t;i++){W.push({X:L[i],signs:[i]});for(let j=i+1;j<2*t;j++)if((i>>1)!==(j>>1))W.push({X:L[i]&L[j],signs:[i,j]});}W.rows=R.length;T.banks++;T.coords+=t;T.mergeCoords+=c;T.rows+=R.length;T.words+=W.length;T.histMerge[c]=(T.histMerge[c]||0)+1;
+T.packTests++;assert(!atLeast(W,t+3));T.packTests++;let p=atLeast(W,t+2);if(p){T.sharp++;if(c){T.sharpMerge++;if(!T.mergeAmongSharp)T.mergeAmongSharp={a,b,c,imp,F,R,words:p};}else T.sharpNoMerge++;}
+}
+// Exact explicit cubic four-partite logical counterexample with three original minima. No plane claim.
+let lifted=[];for(let m of [2,3,4,5,8,12,20]){let t=4*m+3,roots=[4*m,4*m+1,4*m+2],E=[],N=Array.from({length:4*m},()=>new Set);for(let g=0;g<4;g++)for(let h=g+1;h<4;h++){let d=g===0?0:1;for(let j=0;j<m;j++){let a=g*m+j,b=h*m+(j+d)%m;E.push([a,b]);N[a].add(b);N[b].add(a);}}
+let groups=Array.from({length:t},(_,i)=>i<4*m?Math.floor(i/m):i-4*m),merge=Array.from({length:m},(_,j)=>3*m+j);
+let imp=[],F=[];for(let g=0;g<3;g++)for(let j=0;j<m;j++)imp.push([roots[g],g*m+j]);
+for(let i=0;i<3*m;i++)for(let h of merge)if(!N[i].has(h))imp.push([i,h]);
+for(let i=0;i<3*m;i++)for(let j=i+1;j<3*m;j++)if(groups[i]!==groups[j]&&!N[i].has(j))F.push([i,j]);
+let U=Array.from({length:t},(_,i)=>new Set([i]));for(let [i,j]of imp)U[i].add(j);let changed=true;while(changed){changed=false;for(let i=0;i<t;i++)for(let j of [...U[i]])for(let k of U[j])if(!U[i].has(k)){U[i].add(k);changed=true;}}
+let hasF=A=>F.some(([i,j])=>A.has(i)&&A.has(j)),unit=(req)=>{let A=new Set;for(let p of req)if(p[1])for(let j of U[p[0]])A.add(j);return req.every(([i,s])=>s||!A.has(i))&&!hasF(A);};
+for(let i=0;i<t;i++){assert(unit([[i,0]])&&unit([[i,1]]));let R=roots.filter(r=>U[r].has(i));assert.equal(R.length,groups[i]===3?3:1);if(groups[i]!==3)assert.equal(R[0],roots[groups[i]]);for(let j=i+1;j<t;j++){assert(!(U[i].has(j)&&U[j].has(i)));assert(unit([[i,0],[j,0]]));}}
+let base=merge.map(i=>[i,1]);for(let i=0;i<3*m;i++)base.push([i,0]);for(let r of roots)base.push([r,0]);assert(unit(base));
+let sign=i=>[i,+(groups[i]!==3)],W=E.map(([a,b])=>[sign(a),sign(b)]),pairChecks=0,triangles=0,compat=0;
+for(let i=0;i<4*m;i++)for(let j=i+1;j<4*m;j++){let yes=unit([sign(i),sign(j)]);assert.equal(yes,groups[i]===groups[j]||N[i].has(j));compat++;if(N[i].has(j))for(let k of N[i])if(j<k&&N[j].has(k))triangles++;}
+assert.equal(triangles,0);assert(N.every(a=>a.size===3));
+for(let i=0;i<W.length;i++){assert(unit(W[i]));for(let j=i+1;j<W.length;j++){assert(!unit(W[i].concat(W[j])));pairChecks++;}}
+let primitive=0,legal=0,seenWords=Array(W.length).fill(0);if(t<=19){for(let x=0;x<1<<t;x++){primitive++;if(imp.every(([i,j])=>!(x>>i&1)||x>>j&1)&&F.every(([i,j])=>!(x>>i&1&&x>>j&1))){legal++;let k=0;for(let j=0;j<W.length;j++)if(W[j].every(([i,s])=>(x>>i&1)===s)){k++;seenWords[j]++;}assert(k<=1);}}assert(seenWords.every(x=>x>0));}
+lifted.push({m,t,words:W.length,excess:W.length-t,imp:imp.length,F:F.length,compat,pairChecks,primitive,legal,seenWords:t<=19?seenWords:[],roots:roots.length,allMergeAncestors:3,nonleafCubic:N.length});}
+let z={T,lifted};let sha=crypto.createHash('sha256').update(JSON.stringify(z)).digest('hex');console.log(JSON.stringify({...z,sha}));
