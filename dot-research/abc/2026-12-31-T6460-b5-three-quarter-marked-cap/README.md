@@ -1,0 +1,3 @@
+# B5 leading-3/4 general marked finite cap refinement
+
+Companion to T6425/T6430. Delete only reduced actual physical DIRECT-old bridges for counting, then count outer-walk old transitions and subtract zero-hidden paths. This yields g(m)=floor((3m²−7m+2)/4), m≥5, small sizes 0,1,3,6, for any marked-feasible instance with all direct wires replaceable by matched pairs. No sharpness or free-placement assertion. Root independently checked bridge productivity, outer occurrence/Euler and superadditivity arguments and ran all 608 actual native controls, parsed JSON MATCH. Improves finite local enumeration cap only.
