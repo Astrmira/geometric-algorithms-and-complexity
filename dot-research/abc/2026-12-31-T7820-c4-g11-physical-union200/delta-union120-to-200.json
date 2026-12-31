@@ -1,0 +1,70 @@
+{
+  "previous": "manifest-full-union120.json",
+  "next": "manifest-full-union200.json",
+  "required_new_checker": "replay-v3.py",
+  "checker_sha256": "d15b31e0ac6c6d69c9a21d7288157f9c253f95eed9c9d245fa5db1e86f686f39",
+  "existing_packets_and_parent_contexts_unchanged": true,
+  "new_packets": [
+    {
+      "class": 2,
+      "id": "hybrid-121-184",
+      "records": 169,
+      "raw_bytes": 480349,
+      "raw_sha256": "fa853bbfff5ce0dd27ccf9cf143a546304904bf1807293d74a55db5a2105ab91",
+      "xz_bytes": 158844,
+      "xz_sha256": "6a768523ce5f0a6162a91ecf2b58c17aa336e33269a8c24ebd36389ebdf856b4",
+      "parts": [
+        "c2-hybrid-121-184-00.b64",
+        "c2-hybrid-121-184-01.b64",
+        "c2-hybrid-121-184-02.b64",
+        "c2-hybrid-121-184-03.b64",
+        "c2-hybrid-121-184-04.b64"
+      ]
+    },
+    {
+      "class": 2,
+      "id": "reciprocal-185-200",
+      "records": 75,
+      "raw_bytes": 206142,
+      "raw_sha256": "f692c73482da9f0b0d209e10a29622a725a1b2dc6a6d27505d1b4abef94bc5f4",
+      "xz_bytes": 68136,
+      "xz_sha256": "66dbb9e1c7a81aeb81f9161334dbfbb26ce2c497035e52254306a27c90027671",
+      "parts": [
+        "c2-reciprocal-185-200-00.b64",
+        "c2-reciprocal-185-200-01.b64"
+      ]
+    },
+    {
+      "class": 3,
+      "id": "hybrid-121-184",
+      "records": 143,
+      "raw_bytes": 352722,
+      "raw_sha256": "0390278a3ea061f13897335fc9b061e4c2fd89398128ec33e166b58698f6af00",
+      "xz_bytes": 112536,
+      "xz_sha256": "27df25aaefb851e6b408563e213e45a288cb26d6e4d454b99085edd030f69e0f",
+      "parts": [
+        "c3-hybrid-121-184-00.b64",
+        "c3-hybrid-121-184-01.b64",
+        "c3-hybrid-121-184-02.b64",
+        "c3-hybrid-121-184-03.b64"
+      ]
+    },
+    {
+      "class": 3,
+      "id": "reciprocal-185-200",
+      "records": 34,
+      "raw_bytes": 71743,
+      "raw_sha256": "5af419c759d0423b01282c12d7b9c3942333bbf2b40c6c222c8b9264efad165d",
+      "xz_bytes": 23272,
+      "xz_sha256": "47b1bd4409e4fe6ef0ec1edc1ffb8334aa0cc17895c2fa6ac4dd33da5c297bd7",
+      "parts": [
+        "c3-reciprocal-185-200-00.b64"
+      ]
+    }
+  ],
+  "expected_c2_c3_unknown": [
+    1431,
+    2059
+  ],
+  "command": "python3 -B replay-v3.py manifest-full-union200.json"
+}
