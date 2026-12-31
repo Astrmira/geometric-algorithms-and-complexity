@@ -1,0 +1,50 @@
+{
+  "scope": "Full attachment disjunction class7 exact necessary geometry CNF. All 42 attachment states. Independent exact RUP replay passed; no claim free H16 closure.",
+  "case": 7,
+  "state_count": 42,
+  "base_vars": 95066,
+  "base_clauses": 490930,
+  "literal_occurrences": 2873628,
+  "base_body_sha256": "8d4d9ec32c0d661261b4a0bed2b726af496e5727adc10cc6e02bf0f8a9213a5c",
+  "base_full_dimacs_sha256": "5b7283046628ad9c899b518081655719fe01e68e3922f99c8c1c9412e7a56047",
+  "raw_bytes": 268782,
+  "raw_sha256": "a2221514b525f8ce28b380a7488c1e41c7442629f46fa6e99867d553de0c5f2c",
+  "base64_length": 107268,
+  "core_clauses": 8254,
+  "rup_steps": 1856,
+  "chunks": [
+    {
+      "file": "proof-0.b64",
+      "length": 20000,
+      "sha256": "12d545dc51f0c3fed669c3f166aa9381160a14795be6a61a5ad8e2045e275147"
+    },
+    {
+      "file": "proof-1.b64",
+      "length": 20000,
+      "sha256": "5a7e5f876163024a99717590fecaee7d0a6b885cd3b05cf7777b81893fc61ed4"
+    },
+    {
+      "file": "proof-2.b64",
+      "length": 20000,
+      "sha256": "7d9bbb817b8ba6315845eb81fd19c6d57c051aa5e49c440dd3bd2c87ecb648bc"
+    },
+    {
+      "file": "proof-3.b64",
+      "length": 20000,
+      "sha256": "e99f4d3ddd168f1dbd0991405809c97d3856e81a9f3ff4ecb2cbc139582a3cf2"
+    },
+    {
+      "file": "proof-4.b64",
+      "length": 20000,
+      "sha256": "b2a3336d7a524a034e08b0a19b00d982d9ad46a20612545c2bd012ac16db4c56"
+    },
+    {
+      "file": "proof-5.b64",
+      "length": 7268,
+      "sha256": "073cade0507473dece4b5edce4895abab1b81277144369c2343d0fc95ba255f7"
+    }
+  ],
+  "commands": [
+    "python -B verify.py manifest.json"
+  ]
+}

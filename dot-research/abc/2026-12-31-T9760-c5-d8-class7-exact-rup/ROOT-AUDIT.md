@@ -1,0 +1,3 @@
+# Independent class7 exact exclusion
+
+Uses the exact same necessary geometry generator and fully independently verified PART attachment bank from T9755 (42 class7 states). The compact CNF necessity, including all-good outside degree B5/B6 constraints, was reviewed in T9755. Independently replayed ORIGINAL_CNF 7 95066 variables 490930 clauses 2873628 literals, matching full original SHA 5b7283046628ad9c899b518081655719fe01e68e3922f99c8c1c9412e7a56047; exact indexed core8254 and final contradiction via1856 RUP additions. No solver needed. Excludes class7; D8 single-cycle classes4,8,9 remain pending. Not unrestricted H16 closure.
