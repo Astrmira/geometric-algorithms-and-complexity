@@ -1,0 +1,18 @@
+{
+  "scope": "Exact local physical two-ellipse ordered pressure coefficient L=C_B+max(A−B), minimum rankone mass mu_A(D), AC optimum iff mu_A(D)=0; arbitrary AC pressure profiles on retained short arcs; not general multi-group.",
+  "files": {
+    "proof.md": {
+      "sha256": "b63d811b1bbd8abc01fa6eaa250c7be282f63862cc682646777058baf996571f",
+      "bytes": 28656
+    },
+    "check.py": {
+      "sha256": "5b4524b065f5d406a23da98f4601e1e5ad555cf48942a9281c121d5a6f8f956e",
+      "bytes": 4133
+    },
+    "result.txt": {
+      "sha256": "f818f72f4b9577b13553b0db6d74150ff60c9943b1dec27b13503608a9fb8260",
+      "bytes": 38
+    }
+  },
+  "replay": "python check.py"
+}
