@@ -1,0 +1,1 @@
+Six exact literal coordinate witness rows from Moritz Firsching public Apache-2.0 catalogue (license included); root independently reran all six and complete pinned 431-stock source, exact JSON MATCH. The 5-macro universal matching link orders are physically noncommon, not a scalable independent-number result. See proof for public source and pinned blob.
