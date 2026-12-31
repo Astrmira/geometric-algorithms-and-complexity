@@ -1,0 +1,3 @@
+# Independent result audit
+
+All six exact all-space active core replays matched 2,699,863 assertions and 8,320,512 sign probes; all twelve fixed-face tests matched. Independently checked every stored core excludes both tetrahedron indices from the OTHER original residual conflict, and the two bad-pair vertex unions are disjoint. Hence whichever endpoint of the unaffected residual is deleted, the relevant impossibility core remains necessary, even if earlier good relations are not preserved. This proves a one-label local obstruction to any proper 60 subfamily in this precise frozen short 59 stock. It does not bound arbitrary 60 stocks or simultaneous moves. Native core-check emits one JSON object per line; compare their array to core-result.json.
