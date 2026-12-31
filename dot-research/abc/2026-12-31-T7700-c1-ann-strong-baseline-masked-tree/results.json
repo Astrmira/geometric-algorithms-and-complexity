@@ -1,0 +1,210 @@
+{
+  "complete": true,
+  "sheet": {
+    "queries": 2450,
+    "k": 8,
+    "n": 144,
+    "D": 7,
+    "cells": 50,
+    "proofEligible": 2450,
+    "independentExactPrefixChecks": 12250,
+    "thresholdReadIdentities": 9800,
+    "offline": {
+      "cellRawIDs": 1999,
+      "cellPrunedIDs": 1368,
+      "dominancePairs": 70126,
+      "cellVertexOccurrences": 150,
+      "vertexToSiteDistances": 21600,
+      "globalTrees": {
+        "projected": {
+          "nodes": 287,
+          "buildTouches": 1184,
+          "splitComparisons": 2845
+        },
+        "radial": {
+          "nodes": 287,
+          "buildTouches": 1184,
+          "splitComparisons": 2845
+        }
+      },
+      "localTrees": {
+        "nodes": 2686,
+        "buildTouches": 7976,
+        "splitComparisons": 11502
+      }
+    },
+    "online": {
+      "fullScanReads": 352800,
+      "cellOnlyReads": 67109,
+      "globalProjected": {
+        "reads": 20216,
+        "boxes": 99212,
+        "pops": 71047
+      },
+      "globalRadial": {
+        "reads": 20006,
+        "boxes": 99024,
+        "pops": 70743
+      },
+      "localRadial": {
+        "reads": 20006,
+        "boxes": 96088,
+        "pops": 69275
+      },
+      "maskedGlobalRadial": {
+        "reads": 20006,
+        "boxes": 92827,
+        "pops": 70701,
+        "splitComparisons": 130328
+      }
+    },
+    "distribution": {
+      "localFewerThanGlobalRadial": 0,
+      "same": 2450,
+      "localMore": 0,
+      "largestReadsSaved": 0,
+      "localFewerBoxes": 1256,
+      "localMoreBoxes": 981,
+      "globalRadialMaxReads": 10,
+      "localRadialMaxReads": 10
+    }
+  },
+  "shadowRays": {
+    "queries": 260,
+    "k": 4,
+    "n": 128,
+    "D": 11,
+    "cells": 1,
+    "proofEligible": 260,
+    "independentExactPrefixChecks": 1300,
+    "thresholdReadIdentities": 1040,
+    "offline": {
+      "cellRawIDs": 128,
+      "cellPrunedIDs": 32,
+      "dominancePairs": 6800,
+      "cellVertexOccurrences": 3,
+      "vertexToSiteDistances": 384,
+      "globalTrees": {
+        "projected": {
+          "nodes": 255,
+          "buildTouches": 1024,
+          "splitComparisons": 1705
+        },
+        "radial": {
+          "nodes": 255,
+          "buildTouches": 1024,
+          "splitComparisons": 1477
+        }
+      },
+      "localTrees": {
+        "nodes": 63,
+        "buildTouches": 192,
+        "splitComparisons": 306
+      }
+    },
+    "online": {
+      "fullScanReads": 33280,
+      "cellOnlyReads": 8320,
+      "globalProjected": {
+        "reads": 33280,
+        "boxes": 66300,
+        "pops": 66300
+      },
+      "globalRadial": {
+        "reads": 21712,
+        "boxes": 44492,
+        "pops": 43944
+      },
+      "localRadial": {
+        "reads": 7888,
+        "boxes": 16380,
+        "pops": 16055
+      },
+      "maskedGlobalRadial": {
+        "reads": 7888,
+        "boxes": 16900,
+        "pops": 16575,
+        "splitComparisons": 21580
+      }
+    },
+    "distribution": {
+      "localFewerThanGlobalRadial": 144,
+      "same": 116,
+      "localMore": 0,
+      "largestReadsSaved": 96,
+      "localFewerBoxes": 260,
+      "localMoreBoxes": 0,
+      "globalRadialMaxReads": 128,
+      "localRadialMaxReads": 32
+    }
+  },
+  "noConcentration": {
+    "queries": 316,
+    "k": 4,
+    "n": 26,
+    "D": 16,
+    "cells": 4,
+    "proofEligible": 316,
+    "independentExactPrefixChecks": 1580,
+    "thresholdReadIdentities": 1264,
+    "offline": {
+      "cellRawIDs": 104,
+      "cellPrunedIDs": 104,
+      "dominancePairs": 2600,
+      "cellVertexOccurrences": 12,
+      "vertexToSiteDistances": 312,
+      "globalTrees": {
+        "projected": {
+          "nodes": 51,
+          "buildTouches": 150,
+          "splitComparisons": 147
+        },
+        "radial": {
+          "nodes": 51,
+          "buildTouches": 150,
+          "splitComparisons": 147
+        }
+      },
+      "localTrees": {
+        "nodes": 204,
+        "buildTouches": 600,
+        "splitComparisons": 588
+      }
+    },
+    "online": {
+      "fullScanReads": 8216,
+      "cellOnlyReads": 8216,
+      "globalProjected": {
+        "reads": 8216,
+        "boxes": 16116,
+        "pops": 16116
+      },
+      "globalRadial": {
+        "reads": 8216,
+        "boxes": 16116,
+        "pops": 16116
+      },
+      "localRadial": {
+        "reads": 8216,
+        "boxes": 16116,
+        "pops": 16116
+      },
+      "maskedGlobalRadial": {
+        "reads": 8216,
+        "boxes": 16116,
+        "pops": 16116,
+        "splitComparisons": 18328
+      }
+    },
+    "distribution": {
+      "localFewerThanGlobalRadial": 0,
+      "same": 316,
+      "localMore": 0,
+      "largestReadsSaved": 0,
+      "localFewerBoxes": 0,
+      "localMoreBoxes": 0,
+      "globalRadialMaxReads": 26,
+      "localRadialMaxReads": 26
+    }
+  }
+}
