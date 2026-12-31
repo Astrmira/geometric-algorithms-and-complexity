@@ -1,0 +1,22 @@
+{
+  "scope": "min6 prime physical no-safe-five two-page missing triangles biject tight edges; general min5 singleton 7-facet exact exception. No H16 global closure.",
+  "physical_file": "physical.b64",
+  "physical_bytes": 33367,
+  "physical_sha256": "8bb30a2f4d715ad3d8a97bf1625082700e5d0a730d658e17a0d6ab498c9994ad",
+  "join_file": "joins.b64",
+  "join_bytes": 3853,
+  "join_sha256": "c2af8477893abfb1cf3dd2836d674039556228d308c460ff4dbac2972c1b2471",
+  "replay_file": "replay.b64",
+  "replay_bytes": 29698,
+  "replay_sha256": "f92b0f3375e2640be40ac5ae6238998d6f6b2fca5791dc0d23c24e712060bdf4",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "files": [
+    "proof.md",
+    "verify.py",
+    "physical.b64",
+    "joins.b64",
+    "replay.b64"
+  ]
+}
