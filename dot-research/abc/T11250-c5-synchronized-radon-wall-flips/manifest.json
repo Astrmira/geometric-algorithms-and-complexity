@@ -1,0 +1,84 @@
+{
+  "scope": "Isolated actual lift wall: four synchronized T_A star changes, exact vertex conservation, six rational 3D paths. Not H16 closure.",
+  "files": [
+    "proof.md",
+    "cert.json",
+    "verify.py"
+  ],
+  "counts": {
+    "paths": 6,
+    "physical_endpoints": 12,
+    "polynomial_controls": 15202,
+    "row_entry_comparisons": 716800,
+    "changed_entries": 168
+  },
+  "command": "python3 verify.py",
+  "cases": [
+    {
+      "n": 8,
+      "mode": "support",
+      "side": "pair",
+      "eps": "1/1000",
+      "flips": 12,
+      "R2": [
+        8,
+        11
+      ]
+    },
+    {
+      "n": 8,
+      "mode": "mixed",
+      "side": "triple",
+      "eps": "1/100",
+      "flips": 12,
+      "R2": [
+        9,
+        10
+      ]
+    },
+    {
+      "n": 12,
+      "mode": "support",
+      "side": "triple",
+      "eps": "1/1000",
+      "flips": 28,
+      "R2": [
+        278,
+        271
+      ]
+    },
+    {
+      "n": 12,
+      "mode": "mixed",
+      "side": "pair",
+      "eps": "1/1000",
+      "flips": 28,
+      "R2": [
+        336,
+        335
+      ]
+    },
+    {
+      "n": 16,
+      "mode": "support",
+      "side": "pair",
+      "eps": "1/1000",
+      "flips": 44,
+      "R2": [
+        3104,
+        3115
+      ]
+    },
+    {
+      "n": 16,
+      "mode": "mixed",
+      "side": "triple",
+      "eps": "1/1000",
+      "flips": 44,
+      "R2": [
+        2928,
+        2929
+      ]
+    }
+  ]
+}
