@@ -1,0 +1,334 @@
+{
+  "scope": "G11 partial full union, no global 11 theorem. Old delta04 original-root/remaining-name hashes bind disjointness.",
+  "parent": "manifest-full-union200.json",
+  "new": "manifest-full-union400.json",
+  "baseline": {
+    "leaves": 25348,
+    "splits": 14436,
+    "positive_weights": 1882774,
+    "unknown_holes": 3490
+  },
+  "totals": {
+    "leaves": 26700,
+    "splits": 14581,
+    "positive_weights": 1999377,
+    "unknown_holes": 3280
+  },
+  "classes": [
+    {
+      "class": 2,
+      "unknown_before": 1431,
+      "unknown_after": 1327,
+      "remaining_sha256": "36da7a17fae39c31b6fa0b0875a9ee5b31025831e206bdf4402d9962c729d773",
+      "old_root_disjoint_count": 290,
+      "additional_old_roots": 148,
+      "additional_positive_integer_Farkas_leaves": 483,
+      "additional_geometric_branches": 69,
+      "additional_positive_weights": 42751
+    },
+    {
+      "class": 3,
+      "unknown_before": 2059,
+      "unknown_after": 1953,
+      "remaining_sha256": "4b5e70dd536e3f7da9b5b7e28a2da2e8a91e9ef267729124496e48ebe597631f",
+      "old_root_disjoint_count": 261,
+      "additional_old_roots": 140,
+      "additional_positive_integer_Farkas_leaves": 869,
+      "additional_geometric_branches": 76,
+      "additional_positive_weights": 73852
+    }
+  ],
+  "checker": {
+    "name": "replay-v6.py",
+    "sha256": "30facc2494e93dbc1d7e4c42791c24c3e9dd55ca00d86cfc3ebc71e441532c5d",
+    "command": "python3 -B replay-v6.py manifest-full-union400.json",
+    "requires": "Python standard library only, all baseline sidecar files and these additional files. No numerical LP dependencies."
+  },
+  "sharp_physical_root": {
+    "class": 3,
+    "path": "root.0.3.0.3.2.3.3.2.0",
+    "single_metric": true,
+    "single_ordered_stock": true,
+    "full_metric_rectangles": 2,
+    "quartic_bernstein_subcells": 13,
+    "angular_outside_Farkas_leaves": 13,
+    "positive_weights": 1030,
+    "existing_site_intersection_not_double_counted": true
+  },
+  "changes": [
+    {
+      "class": 2,
+      "retained_immutable_ids": [
+        "quad-deciles",
+        "cycle-group-000",
+        "cycle-group-002",
+        "cycle-group-003",
+        "cycle-group-004",
+        "breadth-direct",
+        "cycle-21-68",
+        "hybrid-69-88",
+        "hybrid-89-120",
+        "hybrid-121-184",
+        "reciprocal-185-200"
+      ],
+      "new_packets": [
+        {
+          "id": "reciprocal-201-244",
+          "parts": [
+            "c2-reciprocal-201-244-00.b64",
+            "c2-reciprocal-201-244-01.b64",
+            "c2-reciprocal-201-244-02.b64"
+          ],
+          "raw_sha256": "aaa06fa02284d2259d8a8d185ed9c070f9cd3025011387cf6ddcf6d522169b29",
+          "xz_sha256": "cafe1cba3b7306054ca26ebf1d14d8a61420e4948d9e83fe792441459c4c55c3"
+        },
+        {
+          "id": "literal-direct-1-244",
+          "parts": [
+            "c2-literal-direct-1-244-00.b64"
+          ],
+          "raw_sha256": "5ae06cacd6ab3604e79552f93d4076b1dab5fc0885d083ec22e4124705262865",
+          "xz_sha256": "a14c0abf5ecb32defd6e5f516e9e6b752653209ead0efe3ea1a65b0caa9d3d44"
+        },
+        {
+          "id": "reciprocal-245-320",
+          "parts": [
+            "c2-reciprocal-245-320-00.b64",
+            "c2-reciprocal-245-320-01.b64",
+            "c2-reciprocal-245-320-02.b64",
+            "c2-reciprocal-245-320-03.b64",
+            "c2-reciprocal-245-320-04.b64"
+          ],
+          "raw_sha256": "4bd9df2ebf9ff2728e512d2ead600966c13bd19380782d83ab4aa6c3883090dc",
+          "xz_sha256": "358858871e7086ba8b84b00d7a15433377a743b20e5e91c4f50457244b3cfae9"
+        },
+        {
+          "id": "literal-direct-245-320",
+          "parts": [
+            "c2-literal-direct-245-320-00.b64"
+          ],
+          "raw_sha256": "70116b72ed935c34bb3199a2906d437eabcf1d4144a4717228dc399bb599e9bc",
+          "xz_sha256": "10a24a066bf178c8f1198e758e9021485a7bf46594c9c37c2b755328c409b9d6"
+        },
+        {
+          "id": "literal-direct-fresh-transfer",
+          "parts": [
+            "c2-literal-direct-fresh-transfer-00.b64"
+          ],
+          "raw_sha256": "2304c0bfe70623a556e6bf4a953bef11019f33424001d9d669e7f79253b9f948",
+          "xz_sha256": "8a6a631b69ee923661f15b7f5e5058173543089d7486ddf7d9d97bfa60cc1cae"
+        },
+        {
+          "id": "reciprocal-321-360",
+          "parts": [
+            "c2-reciprocal-321-360-00.b64",
+            "c2-reciprocal-321-360-01.b64",
+            "c2-reciprocal-321-360-02.b64"
+          ],
+          "raw_sha256": "4d7a7e58d629aa66842dea5bdeb0e44145cb07dfb4c6948276b9722a78f79c28",
+          "xz_sha256": "6d64a200d50ef18618d6d1186d0984d5d8c8423e85bc0330e94607a8fc3ca265"
+        },
+        {
+          "id": "reciprocal-361-400",
+          "parts": [
+            "c2-reciprocal-361-400-00.b64",
+            "c2-reciprocal-361-400-01.b64",
+            "c2-reciprocal-361-400-02.b64"
+          ],
+          "raw_sha256": "5bd5762c50faf1f06571cdd7cc26b864fca9e276aceae9bfecdb1ed2887a75a4",
+          "xz_sha256": "ea9592ce6f718ec3815d57843035b624a35790059f464a72f954e97780b9aa46"
+        },
+        {
+          "id": "literal-direct-321-400",
+          "parts": [
+            "c2-literal-direct-321-400-00.b64"
+          ],
+          "raw_sha256": "feb6df20df58f79bdebe19d29cd8795ef56a8edf0fb92c9a4fd9b3ccbe6ede3f",
+          "xz_sha256": "b4e04797b80fd89ba0c36ca1e7a42d19ff4486cdac6bd53ca5f92065331d09ea"
+        }
+      ]
+    },
+    {
+      "class": 3,
+      "retained_immutable_ids": [
+        "quad-deciles",
+        "cycle-group-000",
+        "cycle-group-002",
+        "cycle-group-004",
+        "breadth-direct",
+        "cycle-21-68",
+        "hybrid-69-88",
+        "hybrid-89-120",
+        "hybrid-121-184",
+        "reciprocal-185-200"
+      ],
+      "new_packets": [
+        {
+          "id": "reciprocal-201-244",
+          "parts": [
+            "c3-reciprocal-201-244-00.b64",
+            "c3-reciprocal-201-244-01.b64",
+            "c3-reciprocal-201-244-02.b64"
+          ],
+          "raw_sha256": "0608b6b04ce132460cbd1361feaca42781ffc9b94ccc96d3ef93a26ab594959d",
+          "xz_sha256": "39fd7c1e0411b8219bd93a2bc64283f56c4b83554b5f0de6ff4aee730a58c276"
+        },
+        {
+          "id": "literal-direct-1-244",
+          "parts": [
+            "c3-literal-direct-1-244-00.b64"
+          ],
+          "raw_sha256": "48b93bd275bc175acda9156c9b14c3db09e852f058daaa96a5e83f91587de42c",
+          "xz_sha256": "6b2565eb408ffc8758518f776f39df53936f02b778956e2d728adbd7f25ef824"
+        },
+        {
+          "id": "reciprocal-245-320",
+          "parts": [
+            "c3-reciprocal-245-320-00.b64",
+            "c3-reciprocal-245-320-01.b64",
+            "c3-reciprocal-245-320-02.b64",
+            "c3-reciprocal-245-320-03.b64"
+          ],
+          "raw_sha256": "ba84cb9a9131f93a9edf2fb9ebfbffebc453849aad1c1c5c9279a59b9fb9e53e",
+          "xz_sha256": "e9c43373885f2f5d7223ad596caf6b383324650696613f5d40b90332797885aa"
+        },
+        {
+          "id": "literal-direct-245-320",
+          "parts": [
+            "c3-literal-direct-245-320-00.b64"
+          ],
+          "raw_sha256": "f7e619af354298ed5bcd1e17ff4fb88e6b9340a0c392f7a2edecceeea4c6ed39",
+          "xz_sha256": "3b3803c5c568ee4f41bd9b3acbba36b5a551a810d6ba19b82ccd14c010347639"
+        },
+        {
+          "id": "literal-direct-fresh-transfer",
+          "parts": [
+            "c3-literal-direct-fresh-transfer-00.b64"
+          ],
+          "raw_sha256": "9cdeb1c95b04006a587ba2c65383427d9836299ba15319fea9ff7659e1703545",
+          "xz_sha256": "452d70f88a82f0f11dda7798b2d2f2095b97af4fd4fcf32398f1a20bf4750a05"
+        },
+        {
+          "id": "reciprocal-321-360",
+          "parts": [
+            "c3-reciprocal-321-360-00.b64",
+            "c3-reciprocal-321-360-01.b64"
+          ],
+          "raw_sha256": "ce2a2819459ac1caf410ba3f1b314cb34b349911accad41da7f571b4304bc005",
+          "xz_sha256": "c03ddf60d4bb8c15d3ed329e01f4e8832622f6bff0e68e8054938179b8286871"
+        },
+        {
+          "id": "reciprocal-361-400",
+          "parts": [
+            "c3-reciprocal-361-400-00.b64",
+            "c3-reciprocal-361-400-01.b64",
+            "c3-reciprocal-361-400-02.b64"
+          ],
+          "raw_sha256": "672d0667956769b5e7a8a152acffa74574ee248531f1e5e86ddc425e247b252b",
+          "xz_sha256": "784ce214cde8923a4fb3be8d37afbf882f1938062b9ff701e4166ca51f372cdb"
+        },
+        {
+          "id": "literal-direct-321-400",
+          "parts": [
+            "c3-literal-direct-321-400-00.b64"
+          ],
+          "raw_sha256": "3058f915f61b7f9fd34842487c28a48c9417b76541cbd2a537c87443dc825a34",
+          "xz_sha256": "e7a48278f9ef33a2f9a2b16cb199e36d39ad4fdcdf4d637735f7862fd1321439"
+        },
+        {
+          "id": "coupled-quartic-decile-c3",
+          "parts": [
+            "c3-coupled-quartic-decile-c3-00.b64"
+          ],
+          "raw_sha256": "b29d28996c917c352803971c4824f8d9a9d6f9cf7d95b9cf2175e36487785227",
+          "xz_sha256": "e44726241c11fbbb34d736fd721cd470e6779f6418b5a8fb5c4a057c965f81e3"
+        },
+        {
+          "id": "joint-quartic-envelope-a",
+          "parts": [
+            "c3-joint-quartic-envelope-a-00.b64"
+          ],
+          "raw_sha256": "4797a73226c173eac89c5c7a2fe2944f65c7de65cc8516c734e43d25e59940fb",
+          "xz_sha256": "692af89bb2092b186ea6846abb74adc3e865b660d7a9928069285e6863510fc8"
+        },
+        {
+          "id": "joint-quartic-envelope-b",
+          "parts": [
+            "c3-joint-quartic-envelope-b-00.b64",
+            "c3-joint-quartic-envelope-b-01.b64",
+            "c3-joint-quartic-envelope-b-02.b64"
+          ],
+          "raw_sha256": "768a1cc7e37d21a58856cf6fe07c0ba3b9a51f96c51a299f37b216d21f0c0310",
+          "xz_sha256": "635f10411dde65acf722e8ba6438d1f51d1fea098cf5e33ff5d44cf83b3bbc53"
+        },
+        {
+          "id": "joint-quartic-envelope-c",
+          "parts": [
+            "c3-joint-quartic-envelope-c-00.b64",
+            "c3-joint-quartic-envelope-c-01.b64",
+            "c3-joint-quartic-envelope-c-02.b64"
+          ],
+          "raw_sha256": "34d2e9856aa3ae5594d5279054b117cdf3a6892d588bdc51441af00083d7716d",
+          "xz_sha256": "7af05eb0ea4791efa6642582a7ed4ea9702e4e82d63275c19fb4d2067ffde52f"
+        },
+        {
+          "id": "joint-quartic-ancestor-pilot",
+          "parts": [
+            "c3-joint-quartic-ancestor-pilot-00.b64",
+            "c3-joint-quartic-ancestor-pilot-01.b64"
+          ],
+          "raw_sha256": "bafe5603e6df00bf3263dcc14102ef760bc4d5093e3f765a99303730ac3cb3ac",
+          "xz_sha256": "ec417c99d73c23263d615cec43c5dbcd953093ecc5e95323027dadcfdab8f5b0"
+        }
+      ]
+    }
+  ],
+  "new_files": [
+    "c2-reciprocal-201-244-00.b64",
+    "c2-reciprocal-201-244-01.b64",
+    "c2-reciprocal-201-244-02.b64",
+    "c2-literal-direct-1-244-00.b64",
+    "c2-reciprocal-245-320-00.b64",
+    "c2-reciprocal-245-320-01.b64",
+    "c2-reciprocal-245-320-02.b64",
+    "c2-reciprocal-245-320-03.b64",
+    "c2-reciprocal-245-320-04.b64",
+    "c2-literal-direct-245-320-00.b64",
+    "c2-literal-direct-fresh-transfer-00.b64",
+    "c2-reciprocal-321-360-00.b64",
+    "c2-reciprocal-321-360-01.b64",
+    "c2-reciprocal-321-360-02.b64",
+    "c2-reciprocal-361-400-00.b64",
+    "c2-reciprocal-361-400-01.b64",
+    "c2-reciprocal-361-400-02.b64",
+    "c2-literal-direct-321-400-00.b64",
+    "c3-reciprocal-201-244-00.b64",
+    "c3-reciprocal-201-244-01.b64",
+    "c3-reciprocal-201-244-02.b64",
+    "c3-literal-direct-1-244-00.b64",
+    "c3-reciprocal-245-320-00.b64",
+    "c3-reciprocal-245-320-01.b64",
+    "c3-reciprocal-245-320-02.b64",
+    "c3-reciprocal-245-320-03.b64",
+    "c3-literal-direct-245-320-00.b64",
+    "c3-literal-direct-fresh-transfer-00.b64",
+    "c3-reciprocal-321-360-00.b64",
+    "c3-reciprocal-321-360-01.b64",
+    "c3-reciprocal-361-400-00.b64",
+    "c3-reciprocal-361-400-01.b64",
+    "c3-reciprocal-361-400-02.b64",
+    "c3-literal-direct-321-400-00.b64",
+    "c3-coupled-quartic-decile-c3-00.b64",
+    "c3-joint-quartic-envelope-a-00.b64",
+    "c3-joint-quartic-envelope-b-00.b64",
+    "c3-joint-quartic-envelope-b-01.b64",
+    "c3-joint-quartic-envelope-b-02.b64",
+    "c3-joint-quartic-envelope-c-00.b64",
+    "c3-joint-quartic-envelope-c-01.b64",
+    "c3-joint-quartic-envelope-c-02.b64",
+    "c3-joint-quartic-ancestor-pilot-00.b64",
+    "c3-joint-quartic-ancestor-pilot-01.b64",
+    "replay-v6.py",
+    "manifest-full-union400.json"
+  ]
+}
