@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	856bf02d529b23f6cd9b6f5fb711e49edb697f668dbf3d8fabd5010c00223043	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	6164df555b86b12f4ec6b1afdb134530adc2f6222f21d73b49e08f3c647713fe	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1474,6 +1474,17 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	85
 2449	笔记	notes/2449_row_tangent_predictions_of_almost_linear_degree.md	每条行自选有理公式，次数离行长只差任意小的固定幂，仍很少猜中对端导数	2428,2446,2448,2423,2447,2371	-	25315f11b4ae35d8233968d145ea6b614883af3b548c86de647007462d848566	-	-
 2450	笔记	notes/2450_testing_polynomial_reads_by_truncated_identities.md	同一条行上，把各点的整份多项式代入一张表，前面一段系数就能排除共同方程	2371,2447,2448,2446	-	0f9d257d19866904410a6947ddabc695d8cec4b55375913c6a8639a83294cd9d	-	-
 2451	笔记	notes/2451_forced_contact_orders_and_robust_jet_rank.md	沿点纤维消失的方程，在几乎所有行上必须整段失去读数变量	2449,2450	-	c610903e3329d4e628150287b2885e749b0c8f877c45149f59ca1456ed98225f	-	-
+2452	笔记	notes/2452_stable_row_interpolation_below_fourth_power_size.md	逐行插值从三次规模推到严格低于四次，允许星上有重数	1818,2359,2368,2458,2369,2453,2454,2455,2456,2457	-	ce3a678a64a282bc66da50e977a2f1ff954a5ca9b1ae1f75a78fb09fbd6c34cf	-	-
+2453	笔记	notes/2453_a_weighted_vector_of_all_derivatives_of_the_cutting_polynomial.md	把辅助多项式的各阶偏导放在同一列，沿行只需避开一个多项式的根	2369,2452,2456	-	009cfbe7188ad0198d6ef4642c70b232dce3f4531a3cbf31c843623a241944e8	-	-
+2454	笔记	notes/2454_vertical_motion_of_the_level_and_transport_of_transverse_jets.md	改变水平时也读一次导数，消去沿曲线传递中的小分母	2453	-	ed5321ec0ca40ca5d531099400147034948be15d239d46b0a4600e9bda4ced46	-	-
+2455	笔记	notes/2455_transport_of_taylor_polynomials_across_possible_poles.md	同行两端的展开多项式怎样越过中间的奇点	2453,2454	-	508feba71e990326ff51b7243fb7f16582b455209cf18519baaf6418b23d6586	-	-
+2456	笔记	notes/2456_a_tree_of_low_degree_cuts_for_lifted_points.md	分很多次切三维点，每次只用低次曲面	1303,2446,2453,2455,2452,2454	-	7b0fb92eac11b1a0bc1e77a83cd7a395c0ac99cf76909f99cfd03065a831db60	-	-
+2457	笔记	notes/2457_gluing_child_components_by_counting_shared_rows.md	先在子节点合并，再按共享行计费，最后只留一个展开多项式	2373,2452,2456,2453	-	9ade798bad3067f8adf561c3f87b03f836035a7f1c1eeae7df3585c1486b3913	-	-
+2458	笔记	notes/2458_rank_dependent_star_multiplicities_at_any_superlinear_critical_power.md	在任意超线性临界主幂下，同一张早图可以按秩选精度与两侧重数	953,954,1818,2359,2452,1303,749,2457	-	4ad7854417801497988f6298b515393e96738121a16c0704c5b710d05f83a4d5	-	-
+2459	笔记	notes/2459_triangular_spectral_count_below_fourth_power_size.md	三角数个小奇异值及其中最后一个的尺度，适用于四次以下的表	2374,2375,2376,2452,2458,2366	-	a972b9ed689bd79d8054ee9d193b9406e5d21720ca294e9d4d4a2938283b9f11	-	-
+2460	笔记	notes/2460_reserving_external_points_for_two_rank_tests_on_late_rows.md	从同一条后段行里分出负责数高度的点和负责测弦高的点	953,2359,2458,2461,1818	-	a137102f7d416078dadcd4110857264bd6ed71c17aae1e5ff421dec6afa6fcf3	-	-
+2461	笔记	notes/2461_separating_chord_heights_in_order_and_counting_narrow_pencils.md	用后段原顺序隔开实际弦高，同时排除集中的直线束	2377,2379,2460,1818,2458,1303,2359	-	f3f5d0caf14552d58d0b6c309224d690f138e874f8cd719c48c045474dde6c57	-	-
+2462	笔记	notes/2462_repeated_spectral_growth_for_critical_powers_above_four_thirds.md	低于四次的点数规模下，同一组小奇异值也须反复跨越分开的区间	2378,2380,2459,2460,2461,2452,2377	-	f39b21a9219b00cac51aa6b101b4f85af2c67dd7d540e8a255d95aaf85f280ca	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1945,4 +1956,5 @@ moving_minors_implicit_flows_and_three_step_boxes.py	复算	experiments/handbook
 random_exposure_multiple_exits_and_uniform_word_layers.py	复算	experiments/handbook_20261223/random_exposure_multiple_exits_and_uniform_word_layers.py	2431–2438 先读少量位置，计数多值词的越界名单并核对多层费用	2431,2432,2433,2434,2435,2436,2437,2438	-	e3577bfc8cfd671240cf03e4f490be0a205b679cc0cf0d20d2402c6770e547ed	experiments/handbook_20261223/全量复算.txt#L2064-L2065	d3e9cd55faafe7616bb0bdaddc63e4648d8180ac57e3e794546103edd7dbbe3c
 section_spectra_and_balanced_prefix_cost.py	复算	experiments/handbook_20261223/section_spectra_and_balanced_prefix_cost.py	2439–2443 核对模四截面、字符相关、平均平移二次矩与近等长三列的费用	2439,2440,2441,2442,2443	-	4d4f6bcee676b5d6df63156d31a89a36d2b560321cab75109b691ef0130567cb	experiments/handbook_20261223/全量复算.txt#L2067-L2068	6895389971f00de4259ef30aae63249d252ddf8d9c760edc4f1f4db8c68a63bd
 long_flag_tubes_tangent_recovery_and_truncated_jets.py	复算	experiments/handbook_20261223/long_flag_tubes_tangent_recovery_and_truncated_jets.py	2444–2451 核对两管换元、隐式根递推、连续符号段与截断矩阵	2444,2445,2446,2447,2448,2449,2450,2451	-	6e9ce66adbc565c98806d03fdeb71dd9b81e20387699e1970c74184bc66e29a1	experiments/handbook_20261223/全量复算.txt#L2070-L2071	8c85174d709a8ba22edc497bc546d925ee52ee04ac71ab3e1173db4abc0731e3
+weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py	复算	experiments/handbook_20261223/weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py	2452–2462 移动展开点与纵向缩放、逐级分量费用、方格真核及附加行的限制秩	2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462	-	724ee21b839c8daca83c1d6c3bcecfeb87926480207ae0dceed411fa051befe0	experiments/handbook_20261223/全量复算.txt#L2073-L2074	8d615551bb261d79a9e58598d53ac111127cd5bf3e0fc63c449ec711d5f2073d
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
