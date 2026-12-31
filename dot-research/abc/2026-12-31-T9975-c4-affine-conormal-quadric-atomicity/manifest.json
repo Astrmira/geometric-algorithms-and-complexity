@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "Abstract finite-dimensional symplectic orthogonality graphon exact linear-fit atom decomposition; all-d C2 affine conormal genuine quadric atom identity; NOT higher-dimensional palette rate.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "17b50e63fb2f467ef4947cc1a3e6e7e16e1d36b02c29d549220ef4fede4561a0",
+      "bytes": 15526
+    },
+    {
+      "name": "check.py",
+      "sha256": "d6e22fbd0c3842b016f1db898b09d68e7aa15827e63f9c34cad4d1dca42e4cb5",
+      "bytes": 5452
+    },
+    {
+      "name": "result.txt",
+      "sha256": "382ab0ecbd105b7e3d51164c2866e3bc8190a47d7b7ff88f7bf9b63235a1944e",
+      "bytes": 38
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 20 100 400 1800 126 126 378 180",
+  "controls": "20 abstract rational moment-curve matrix banks, 100 anchor basis matrix recoveries, 400 nontranspose coefficient tests, 1800 exact transpose incidences, 126 rational sphere/elliptic-paraboloid/two-sheet-hyperboloid points in dimensions 2–7 under volume-one affine maps, 126 exact affine conormal curvature normalization checks, 378 common-quadric pair identities, 180 K_(k,2) weighted graphon Jensen banks.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_c2_relative_affine_graphon_final/proof.md",
+    "c4_c3_pencil_graphon_conic_identity_final/proof.md"
+  ],
+  "literature_note": "Prior global ellipsoid characterizations using conormal image (Tohoku Math J 1992 https://www.jstage.jst.go.jp/article/tmj1949/44/3/44_3_425/_article/-char/en) differ. No blanket novelty claim about ellipsoid rigidity."
+}
