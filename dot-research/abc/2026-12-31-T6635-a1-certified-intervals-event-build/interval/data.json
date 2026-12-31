@@ -1,0 +1,253 @@
+{
+  "stats": {
+    "asserts": 356414,
+    "banks": 6,
+    "sites": 87,
+    "levels": 804,
+    "netNodes": 3686,
+    "netChecks": 14462,
+    "dropEdges": 83,
+    "weightChecks": 83,
+    "clusterMassChecks": 3686,
+    "doublingChains": 90,
+    "ancestorChecks": 11029,
+    "ancestorJumps": 36922,
+    "portalRecords": 768,
+    "portalNodes": 304,
+    "nonemptyScales": 37,
+    "chargedPairs": 768,
+    "chargedScales": 223,
+    "explicitArcs": 926,
+    "pairCandidateChecks": 1660,
+    "queryControls": 0,
+    "queryRows": 0,
+    "bandBisections": 0,
+    "bandMatches": 0,
+    "scaleLookups": 0,
+    "probes": 0,
+    "badRows": 0,
+    "approxCandidates": 0,
+    "qualifyingBadChoices": 0,
+    "badToBad": 0,
+    "scaleDecreases": 0,
+    "ancestorChanges": 0,
+    "smallRChecks": 0,
+    "strongExcessChecks": 0,
+    "goodStops": 0,
+    "maxBadH": 0,
+    "chainChargeTransitions": 0,
+    "ancestorContradictionChecks": 0,
+    "intervalRoutes": 14625,
+    "intervalRows": 30561,
+    "currentRefines": 6786,
+    "currentZeroStops": 5418,
+    "expandedScaleChecks": 25143,
+    "extraScaleKeys": 332,
+    "exactKeyInclusions": 48957,
+    "intervalConservativeChecks": 100127,
+    "intervalCertifiedMoves": 7879,
+    "intervalCertifiedStops": 6866,
+    "intervalEmptyStops": 3610,
+    "fallbackRows": 10398,
+    "fallbackCandidates": 49384,
+    "strictFail": 3369,
+    "factorFail": 10392,
+    "preciseDichotomies": 8129,
+    "weightedBadSteps": 15105,
+    "weightedBadToBad": 3444,
+    "weightedAncestorCharges": 3444,
+    "weightedGapChecks": 15105,
+    "widenedOnlyMoves": 0,
+    "intervalGoodHorizon": 14625,
+    "abstractRows": 10000,
+    "abstractCertifiedMoves": 6538,
+    "abstractCertifiedStops": 3462,
+    "abstractFactorChecks": 10000,
+    "boundaryKeyControls": 1,
+    "targetedWidenedOnly": 1
+  },
+  "banks": [
+    {
+      "name": "boundaryScale",
+      "n": 2,
+      "d": 2,
+      "L2": [
+        "4",
+        "1"
+      ],
+      "A": "86",
+      "maxChain": 1,
+      "levels": 10,
+      "q": {
+        "queries": 39,
+        "routes": 234,
+        "certMoves": 21,
+        "certStops": 182,
+        "fallback": 86,
+        "widenedOnly": 0,
+        "extraKeys": 2,
+        "maxSteps": 1
+      }
+    },
+    {
+      "name": "grid2",
+      "n": 16,
+      "d": 2,
+      "L2": [
+        "121",
+        "100"
+      ],
+      "A": "369",
+      "maxChain": 3,
+      "levels": 15,
+      "q": {
+        "queries": 52,
+        "routes": 2496,
+        "certMoves": 900,
+        "certStops": 1377,
+        "fallback": 1163,
+        "widenedOnly": 0,
+        "extraKeys": 77,
+        "maxSteps": 1
+      }
+    },
+    {
+      "name": "random3",
+      "n": 12,
+      "d": 3,
+      "L2": [
+        "9",
+        "8"
+      ],
+      "A": "576",
+      "maxChain": 2,
+      "levels": 16,
+      "q": {
+        "queries": 48,
+        "routes": 1728,
+        "certMoves": 722,
+        "certStops": 913,
+        "fallback": 1229,
+        "widenedOnly": 0,
+        "extraKeys": 63,
+        "maxSteps": 1
+      }
+    },
+    {
+      "name": "nearOne2",
+      "n": 12,
+      "d": 2,
+      "L2": [
+        "1000001",
+        "1000000"
+      ],
+      "A": "64000064",
+      "maxChain": 2,
+      "levels": 46,
+      "q": {
+        "queries": 48,
+        "routes": 1728,
+        "certMoves": 748,
+        "certStops": 973,
+        "fallback": 1159,
+        "widenedOnly": 0,
+        "extraKeys": 20,
+        "maxSteps": 1
+      }
+    },
+    {
+      "name": "deepAspect",
+      "n": 13,
+      "d": 2,
+      "L2": [
+        "9",
+        "8"
+      ],
+      "A": "576",
+      "maxChain": 3,
+      "levels": 654,
+      "q": {
+        "queries": 49,
+        "routes": 1911,
+        "certMoves": 868,
+        "certStops": 901,
+        "fallback": 1080,
+        "widenedOnly": 0,
+        "extraKeys": 92,
+        "maxSteps": 2
+      }
+    },
+    {
+      "name": "binaryClusters",
+      "n": 32,
+      "d": 2,
+      "L2": [
+        "9",
+        "8"
+      ],
+      "A": "576",
+      "maxChain": 5,
+      "levels": 46,
+      "q": {
+        "queries": 68,
+        "routes": 6528,
+        "certMoves": 4620,
+        "certStops": 2520,
+        "fallback": 5681,
+        "widenedOnly": 0,
+        "extraKeys": 78,
+        "maxSteps": 3
+      }
+    }
+  ],
+  "targeted": {
+    "P": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "173",
+        "0"
+      ],
+      [
+        "171",
+        "0"
+      ]
+    ],
+    "q": [
+      "345",
+      "0"
+    ],
+    "L": [
+      "117649",
+      "1"
+    ],
+    "U": [
+      "119025",
+      "1"
+    ],
+    "exact": [
+      [
+        1,
+        9
+      ]
+    ],
+    "widened": [
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "chosen": 2,
+    "score": [
+      "119025",
+      "29584",
+      "30276"
+    ]
+  }
+}

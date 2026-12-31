@@ -1,0 +1,413 @@
+{
+  "stats": {
+    "asserts": 430436,
+    "banks": 9,
+    "sites": 262,
+    "levels": 1074,
+    "netNodes": 9044,
+    "netChecks": 84707,
+    "dropEdges": 253,
+    "weightChecks": 253,
+    "clusterMassChecks": 9044,
+    "doublingChains": 262,
+    "ancestorChecks": 29423,
+    "ancestorJumps": 106235,
+    "portalRecords": 3782,
+    "portalNodes": 1125,
+    "nonemptyScales": 111,
+    "chargedPairs": 3782,
+    "chargedScales": 893,
+    "explicitArcs": 5029,
+    "pairCandidateChecks": 9356,
+    "queryControls": 1342,
+    "queryRows": 41058,
+    "bandBisections": 280458,
+    "bandMatches": 40768,
+    "scaleLookups": 117074,
+    "probes": 276667,
+    "badRows": 27703,
+    "approxCandidates": 29868,
+    "qualifyingBadChoices": 29868,
+    "badToBad": 6846,
+    "scaleDecreases": 6846,
+    "ancestorChanges": 6846,
+    "smallRChecks": 6846,
+    "strongExcessChecks": 29868,
+    "goodStops": 10402,
+    "maxBadH": 3,
+    "chainChargeTransitions": 6846,
+    "ancestorContradictionChecks": 6846,
+    "uniqueCandidatePairs": 1825,
+    "sameDropPackingChecks": 11034,
+    "pairScaleMultiplicityChecks": 1825,
+    "maxPairLevels": 2,
+    "maxChargedPartners": 27
+  },
+  "banks": [
+    {
+      "name": "grid2",
+      "n": 25,
+      "d": 2,
+      "L2": [
+        "121",
+        "100"
+      ],
+      "A": "369",
+      "levels": 15,
+      "low": -11,
+      "high": 3,
+      "maxChain": 3,
+      "portalRecords": 600,
+      "portalNodes": 74,
+      "nonemptyScales": 3,
+      "explicitArcs": 600,
+      "chargeScaleCap": 10,
+      "q": {
+        "queries": 145,
+        "bad": 2020,
+        "maxBadH": 1,
+        "maxProbes": 24,
+        "maxScan": 3,
+        "badTransitions": 0,
+        "witness": {
+          "q": [
+            "0",
+            "0"
+          ],
+          "den": "1",
+          "nearest": 0,
+          "path": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "random3",
+      "n": 22,
+      "d": 3,
+      "L2": [
+        "9",
+        "8"
+      ],
+      "A": "576",
+      "levels": 18,
+      "low": -7,
+      "high": 10,
+      "maxChain": 3,
+      "portalRecords": 464,
+      "portalNodes": 68,
+      "nonemptyScales": 6,
+      "explicitArcs": 462,
+      "chargeScaleCap": 11,
+      "q": {
+        "queries": 142,
+        "bad": 2334,
+        "maxBadH": 1,
+        "maxProbes": 22,
+        "maxScan": 6,
+        "badTransitions": 0,
+        "witness": {
+          "q": [
+            "-114",
+            "-2",
+            "-221"
+          ],
+          "den": "1",
+          "nearest": 0,
+          "path": [
+            19,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "spread2",
+      "n": 28,
+      "d": 2,
+      "L2": [
+        "1000001",
+        "1000000"
+      ],
+      "A": "64000064",
+      "levels": 54,
+      "low": -21,
+      "high": 32,
+      "maxChain": 2,
+      "portalRecords": 756,
+      "portalNodes": 257,
+      "nonemptyScales": 20,
+      "explicitArcs": 756,
+      "chargeScaleCap": 27,
+      "q": {
+        "queries": 148,
+        "bad": 3996,
+        "maxBadH": 1,
+        "maxProbes": 27,
+        "maxScan": 18,
+        "badTransitions": 0,
+        "witness": {
+          "q": [
+            "2192",
+            "256"
+          ],
+          "den": "1",
+          "nearest": 0,
+          "path": [
+            13,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "spread4",
+      "n": 24,
+      "d": 4,
+      "L2": [
+        "2",
+        "1"
+      ],
+      "A": "128",
+      "levels": 34,
+      "low": -1,
+      "high": 32,
+      "maxChain": 2,
+      "portalRecords": 300,
+      "portalNodes": 110,
+      "nonemptyScales": 16,
+      "explicitArcs": 421,
+      "chargeScaleCap": 9,
+      "q": {
+        "queries": 144,
+        "bad": 2247,
+        "maxBadH": 2,
+        "maxProbes": 16,
+        "maxScan": 4,
+        "badTransitions": 347,
+        "witness": {
+          "q": [
+            "-464",
+            "356",
+            "352",
+            "456"
+          ],
+          "den": "1",
+          "nearest": 0,
+          "path": [
+            8,
+            6,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "spread5",
+      "n": 24,
+      "d": 5,
+      "L2": [
+        "4",
+        "1"
+      ],
+      "A": "86",
+      "levels": 33,
+      "low": 0,
+      "high": 32,
+      "maxChain": 1,
+      "portalRecords": 348,
+      "portalNodes": 143,
+      "nonemptyScales": 20,
+      "explicitArcs": 420,
+      "chargeScaleCap": 8,
+      "q": {
+        "queries": 144,
+        "bad": 2014,
+        "maxBadH": 2,
+        "maxProbes": 18,
+        "maxScan": 3,
+        "badTransitions": 295,
+        "witness": {
+          "q": [
+            "12451840",
+            "12451840",
+            "14024704",
+            "-8388608",
+            "-13107200"
+          ],
+          "den": "1",
+          "nearest": 0,
+          "path": [
+            5,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "sharedLine",
+      "n": 44,
+      "d": 2,
+      "L2": [
+        "4",
+        "1"
+      ],
+      "A": "86",
+      "levels": 183,
+      "low": -9,
+      "high": 173,
+      "maxChain": 4,
+      "portalRecords": 628,
+      "portalNodes": 166,
+      "nonemptyScales": 26,
+      "explicitArcs": 1242,
+      "chargeScaleCap": 8,
+      "q": {
+        "queries": 164,
+        "bad": 4826,
+        "maxBadH": 2,
+        "maxProbes": 21,
+        "maxScan": 3,
+        "badTransitions": 1210,
+        "witness": {
+          "q": [
+            "1",
+            "0"
+          ],
+          "den": "1",
+          "nearest": 1,
+          "path": [
+            24,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "deepAspect",
+      "n": 21,
+      "d": 2,
+      "L2": [
+        "9",
+        "8"
+      ],
+      "A": "576",
+      "levels": 654,
+      "low": -12,
+      "high": 641,
+      "maxChain": 4,
+      "portalRecords": 330,
+      "portalNodes": 96,
+      "nonemptyScales": 8,
+      "explicitArcs": 366,
+      "chargeScaleCap": 11,
+      "q": {
+        "queries": 141,
+        "bad": 1707,
+        "maxBadH": 2,
+        "maxProbes": 18,
+        "maxScan": 5,
+        "badTransitions": 213,
+        "witness": {
+          "q": [
+            "1",
+            "0"
+          ],
+          "den": "1",
+          "nearest": 1,
+          "path": [
+            18,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "cluster3",
+      "n": 10,
+      "d": 3,
+      "L2": [
+        "2",
+        "1"
+      ],
+      "A": "128",
+      "levels": 29,
+      "low": -9,
+      "high": 19,
+      "maxChain": 2,
+      "portalRecords": 44,
+      "portalNodes": 23,
+      "nonemptyScales": 6,
+      "explicitArcs": 58,
+      "chargeScaleCap": 9,
+      "q": {
+        "queries": 130,
+        "bad": 659,
+        "maxBadH": 2,
+        "maxProbes": 6,
+        "maxScan": 3,
+        "badTransitions": 45,
+        "witness": {
+          "q": [
+            "1",
+            "0",
+            "0"
+          ],
+          "den": "1",
+          "nearest": 1,
+          "path": [
+            5,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "binaryClusters",
+      "n": 64,
+      "d": 2,
+      "L2": [
+        "9",
+        "8"
+      ],
+      "A": "576",
+      "levels": 54,
+      "low": -12,
+      "high": 41,
+      "maxChain": 6,
+      "portalRecords": 312,
+      "portalNodes": 188,
+      "nonemptyScales": 6,
+      "explicitArcs": 704,
+      "chargeScaleCap": 11,
+      "q": {
+        "queries": 184,
+        "bad": 7900,
+        "maxBadH": 3,
+        "maxProbes": 2,
+        "maxScan": 1,
+        "badTransitions": 4736,
+        "witness": {
+          "q": [
+            "65537",
+            "0"
+          ],
+          "den": "1",
+          "nearest": 5,
+          "path": [
+            16,
+            0,
+            4,
+            5
+          ]
+        }
+      }
+    }
+  ]
+}

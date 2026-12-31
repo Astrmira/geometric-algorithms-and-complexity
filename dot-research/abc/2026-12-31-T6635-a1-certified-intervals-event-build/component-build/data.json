@@ -1,0 +1,177 @@
+{
+  "stats": {
+    "asserts": 529816,
+    "banks": 8,
+    "sites": 459,
+    "events": 132,
+    "naiveActiveNodes": 3739,
+    "naivePairComparisons": 75086,
+    "cpCalls": 344,
+    "cpBruteComparisons": 164721,
+    "cpTemporaryDeletes": 805,
+    "cpReinserts": 354,
+    "components": 212,
+    "processedLabels": 805,
+    "componentDrops": 451,
+    "bfsRangeCalls": 805,
+    "bfsCubeOutputs": 4602,
+    "actualConflictEdges": 2182,
+    "candidateRangeCalls": 451,
+    "candidateCubeOutputs": 14181,
+    "intervalPairs": 10406,
+    "canonicalKeys": 467283,
+    "canonicalMemberships": 498951,
+    "canonicalDeletes": 484718,
+    "canonicalProbes": 520265,
+    "rangeExactChecks": 1256,
+    "referenceStageMatches": 132,
+    "referenceWeights": 3288,
+    "referenceRecords": 10406
+  },
+  "banks": [
+    {
+      "name": "grid2",
+      "n": 100,
+      "d": 2,
+      "A": "86",
+      "naiveActiveNodes": 168,
+      "r": {
+        "events": 4,
+        "processed": 168,
+        "removed": 99,
+        "maxComp": 100,
+        "maxDegree": 8,
+        "cpCalls": 8,
+        "tempDeletes": 168,
+        "reinsert": 69,
+        "records": 4950
+      }
+    },
+    {
+      "name": "grid3",
+      "n": 64,
+      "d": 3,
+      "A": "86",
+      "naiveActiveNodes": 104,
+      "r": {
+        "events": 4,
+        "processed": 104,
+        "removed": 63,
+        "maxComp": 64,
+        "maxDegree": 15,
+        "cpCalls": 8,
+        "tempDeletes": 104,
+        "reinsert": 41,
+        "records": 2016
+      }
+    },
+    {
+      "name": "random2",
+      "n": 60,
+      "d": 2,
+      "A": "369",
+      "naiveActiveNodes": 278,
+      "r": {
+        "events": 7,
+        "processed": 102,
+        "removed": 59,
+        "maxComp": 29,
+        "maxDegree": 7,
+        "cpCalls": 30,
+        "tempDeletes": 102,
+        "reinsert": 43,
+        "records": 1770
+      }
+    },
+    {
+      "name": "spread4",
+      "n": 40,
+      "d": 4,
+      "A": "576",
+      "naiveActiveNodes": 482,
+      "r": {
+        "events": 20,
+        "processed": 62,
+        "removed": 39,
+        "maxComp": 5,
+        "maxDegree": 4,
+        "cpCalls": 43,
+        "tempDeletes": 62,
+        "reinsert": 23,
+        "records": 618
+      }
+    },
+    {
+      "name": "spread5",
+      "n": 40,
+      "d": 5,
+      "A": "128",
+      "naiveActiveNodes": 431,
+      "r": {
+        "events": 20,
+        "processed": 64,
+        "removed": 39,
+        "maxComp": 6,
+        "maxDegree": 5,
+        "cpCalls": 44,
+        "tempDeletes": 64,
+        "reinsert": 25,
+        "records": 492
+      }
+    },
+    {
+      "name": "manyEvents",
+      "n": 64,
+      "d": 2,
+      "A": "86",
+      "naiveActiveNodes": 2079,
+      "r": {
+        "events": 63,
+        "processed": 126,
+        "removed": 63,
+        "maxComp": 2,
+        "maxDegree": 1,
+        "cpCalls": 126,
+        "tempDeletes": 126,
+        "reinsert": 63,
+        "records": 125
+      }
+    },
+    {
+      "name": "deepAspect",
+      "n": 27,
+      "d": 2,
+      "A": "369",
+      "naiveActiveNodes": 71,
+      "r": {
+        "events": 8,
+        "processed": 53,
+        "removed": 26,
+        "maxComp": 24,
+        "maxDegree": 2,
+        "cpCalls": 16,
+        "tempDeletes": 53,
+        "reinsert": 27,
+        "records": 279
+      }
+    },
+    {
+      "name": "binaryClusters",
+      "n": 64,
+      "d": 2,
+      "A": "369",
+      "naiveActiveNodes": 126,
+      "r": {
+        "events": 6,
+        "processed": 126,
+        "removed": 63,
+        "maxComp": 2,
+        "maxDegree": 1,
+        "cpCalls": 69,
+        "tempDeletes": 126,
+        "reinsert": 63,
+        "records": 156
+      }
+    }
+  ]
+}
