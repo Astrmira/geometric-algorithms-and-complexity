@@ -1,0 +1,3 @@
+# B5 mixed supported blocks, exact fixed-rim price
+
+Extension of T6190 to arbitrary combinations of clique blocks, noncrossing blocks and edge-disjoint-square blocks with the required fixed-rim crossing conditions. Each block has exact private price after global shared cut-root selection. Not a price theorem for unsupported blocks or a general-H solver. Root read the analytic proof including equivalent-coordinate charging and geometric hull separation, and ran both actual native scripts: all 175 physical banks, 6368 independent exact lower profiles, and 1300 local conditional DP controls matched.
