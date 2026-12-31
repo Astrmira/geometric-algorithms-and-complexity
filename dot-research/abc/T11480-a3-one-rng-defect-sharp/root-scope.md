@@ -1,0 +1,1 @@
+This is a sharp residual-ratio bound for stocks whose unrestricted optimum admits an unicyclic one-RNG-defect witness; the repair theorem holds for all strict navigating G of that form. It is not a closure of general two-defect unicyclic optima. The earlier lower stock is an actual optimum.
