@@ -1,0 +1,65 @@
+{
+  "scope": "98 prior residual five-low raw-mask orbits after case63, true low degrees 5..7 (raw rows fix actual degree), high degree >=8; exact 17 additional unit-conflict certificates on necessary full25 CNF, no claim free H16 closure.",
+  "base_vars": 757710,
+  "base_clauses": 6137899,
+  "literal_occurrences": 18468879,
+  "base_body_sha256": "76d2f7c18f8ea7a4edb56fef483ef4361c7472a914ac9ecc28e62dcfe1d396a5",
+  "raw_bytes": 60620,
+  "raw_sha256": "f8a87e905b5977c8319702022817ceeb99144368eedaae2124f2bc8f9b721a96",
+  "closed_case_ids": [
+    41,
+    121,
+    125,
+    127,
+    129,
+    130,
+    131,
+    132,
+    141,
+    147,
+    150,
+    160,
+    163,
+    165,
+    168,
+    170,
+    172
+  ],
+  "closed_masks": 34,
+  "total_unit_witnesses": 1985,
+  "actual_low_degree_counts": {
+    "6": 8,
+    "7": 482
+  },
+  "remaining_after_this_packet_and_case63": {
+    "orbits": 81,
+    "masks": 189
+  },
+  "prior_inventory": {
+    "orbits": 185,
+    "masks": 451,
+    "previously_closed_orbits": 86,
+    "previously_closed_masks": 226,
+    "case63_closed_orbits": 1,
+    "case63_closed_masks": 2
+  },
+  "result_file": "result.b64",
+  "high_file": "high-masks.b64",
+  "reps_file": "low-reps.json",
+  "ids_file": "ids.json",
+  "pysat_version": "1.9.dev28",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "files": [
+    "proof.md",
+    "verify.py",
+    "discover.py",
+    "result.b64",
+    "high-masks.b64",
+    "low-reps.json",
+    "ids.json"
+  ],
+  "base_full_dimacs_sha256": "18cae1b08e13ea95412eb350802cf3b85244fa32876da19c381ff14cb1c07067",
+  "retained_original_clause_indices": 652
+}
