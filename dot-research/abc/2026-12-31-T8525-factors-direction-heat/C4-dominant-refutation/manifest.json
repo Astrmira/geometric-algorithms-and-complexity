@@ -1,0 +1,22 @@
+{
+  "scope": "Explicit deterministic physical circle counterexample to N2 (signed dominant half-gap packing), not a result for all compressed mark systems.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 7224,
+      "sha256": "f0bfca862bce34611c270c987ff1181bfb486c3e2717d77b1990cf00f99dd264"
+    },
+    {
+      "file": "check-dominant.py",
+      "bytes": 3135,
+      "sha256": "7109f24f4fea8b1b2fc50b719f76257346fd003e823ed15dd5f998309b4a6397"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 519,
+      "sha256": "ab1c7efb532c51c05f110235bb0bcbb9099e91a9851fa78aff6861f8a5c2405f"
+    }
+  ],
+  "replay": "python3 -B check-dominant.py",
+  "result": "MATCH, 3897 actual nonadjacent-pair grid coverage checks; max m=20 signed packing 229 vs E=60."
+}

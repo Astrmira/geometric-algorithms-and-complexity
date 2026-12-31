@@ -1,0 +1,1494 @@
+{
+  "abstract": [
+    {
+      "n": 1,
+      "h": 1,
+      "all": 4,
+      "selfReject": 1,
+      "trim": 3,
+      "removed": 3,
+      "active": 0,
+      "factors": 0,
+      "allowed": 0,
+      "unallowed": 0,
+      "hinges": 0,
+      "dag": 0,
+      "indChecks": 0,
+      "oldChecks": 3,
+      "boolChecks": 6,
+      "nontrivialSCC": 0
+    },
+    {
+      "n": 2,
+      "h": 1,
+      "all": 16,
+      "selfReject": 7,
+      "trim": 9,
+      "removed": 7,
+      "active": 2,
+      "factors": 2,
+      "allowed": 0,
+      "unallowed": 0,
+      "hinges": 0,
+      "dag": 0,
+      "indChecks": 0,
+      "oldChecks": 36,
+      "boolChecks": 36,
+      "nontrivialSCC": 0
+    },
+    {
+      "n": 2,
+      "h": 2,
+      "all": 4096,
+      "selfReject": 3452,
+      "trim": 644,
+      "removed": 1020,
+      "active": 268,
+      "factors": 232,
+      "allowed": 72,
+      "unallowed": 32,
+      "hinges": 32,
+      "dag": 0,
+      "indChecks": 104,
+      "oldChecks": 2576,
+      "boolChecks": 2576,
+      "nontrivialSCC": 36
+    },
+    {
+      "n": 3,
+      "h": 2,
+      "all": 65536,
+      "selfReject": 60952,
+      "trim": 4584,
+      "removed": 5352,
+      "active": 3816,
+      "factors": 3384,
+      "allowed": 864,
+      "unallowed": 576,
+      "hinges": 576,
+      "dag": 0,
+      "indChecks": 1440,
+      "oldChecks": 41256,
+      "boolChecks": 36672,
+      "nontrivialSCC": 432
+    }
+  ],
+  "random": {
+    "trials": 1500,
+    "selfReject": 255,
+    "denseReject": 252,
+    "actual": 993,
+    "trimRemoved": 0,
+    "active": 3347,
+    "factors": 3345,
+    "allowed": 3,
+    "unallowed": 485,
+    "hinges": 304,
+    "dag": 181,
+    "indChecks": 488,
+    "oldChecks": 43388,
+    "boolChecks": 136288,
+    "oddSCC": 1,
+    "examples": [
+      {
+        "n": 7,
+        "h": 6,
+        "E": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "C": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "L": [
+          [],
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          []
+        ],
+        "sign": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "D": [
+          [
+            0,
+            16
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            14,
+            12
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            17,
+            5
+          ]
+        ],
+        "rot": {
+          "o0": [
+            "o19",
+            "o13",
+            "h11:1",
+            "h7:1",
+            "h9:1"
+          ],
+          "o13": [
+            "o0",
+            "o1"
+          ],
+          "o1": [
+            "o13",
+            "o14",
+            "h7:0",
+            "h11:0"
+          ],
+          "o14": [
+            "o1",
+            "o2"
+          ],
+          "o2": [
+            "o14",
+            "o15",
+            "h8:1"
+          ],
+          "o15": [
+            "o2",
+            "o3"
+          ],
+          "o3": [
+            "o15",
+            "o16",
+            "h8:0"
+          ],
+          "o16": [
+            "o3",
+            "o4"
+          ],
+          "o4": [
+            "o16",
+            "o17",
+            "h12:1",
+            "h10:0"
+          ],
+          "o17": [
+            "o4",
+            "o5"
+          ],
+          "o5": [
+            "o17",
+            "o18",
+            "h9:0",
+            "h12:0"
+          ],
+          "o18": [
+            "o5",
+            "o6"
+          ],
+          "o6": [
+            "o18",
+            "o19",
+            "h9:0"
+          ],
+          "o19": [
+            "o6",
+            "o0"
+          ],
+          "h7:0": [
+            "o1",
+            "h8:1",
+            "h7:1"
+          ],
+          "h7:1": [
+            "h10:1",
+            "o0",
+            "h7:0"
+          ],
+          "h8:0": [
+            "o3",
+            "h10:0",
+            "h8:1"
+          ],
+          "h8:1": [
+            "h7:0",
+            "o2",
+            "h8:0"
+          ],
+          "h9:0": [
+            "o5",
+            "o6",
+            "h9:1"
+          ],
+          "h9:1": [
+            "o0",
+            "h10:1",
+            "h9:0"
+          ],
+          "h10:0": [
+            "h8:0",
+            "o4",
+            "h10:1"
+          ],
+          "h10:1": [
+            "h9:1",
+            "h7:1",
+            "h10:0"
+          ],
+          "h11:0": [
+            "o1",
+            "h11:1"
+          ],
+          "h11:1": [
+            "o0",
+            "h11:0"
+          ],
+          "h12:0": [
+            "o5",
+            "h12:1"
+          ],
+          "h12:1": [
+            "o4",
+            "h12:0"
+          ]
+        },
+        "r": {
+          "ok": true,
+          "n": 7,
+          "h": 6,
+          "removed": 0,
+          "factors": 4,
+          "allowed": 3,
+          "unallowed": 1,
+          "hinges": 1,
+          "dag": 0,
+          "indChecks": 4,
+          "oldChecks": 49,
+          "boolChecks": 128
+        }
+      }
+    ]
+  },
+  "plane": {
+    "records": [
+      {
+        "tag": "blow3",
+        "f": {
+          "ok": true,
+          "n": 6,
+          "h": 3,
+          "removed": 0,
+          "factors": 3,
+          "allowed": 0,
+          "unallowed": 3,
+          "hinges": 3,
+          "dag": 0,
+          "indChecks": 3,
+          "oldChecks": 36,
+          "boolChecks": 64
+        },
+        "v": {
+          "tag": "blow3",
+          "n": 6,
+          "h": 3,
+          "baseFaces": 8,
+          "liftFaces": 12,
+          "darts": 48,
+          "liftDarts": 96,
+          "odd": 4,
+          "components": 1,
+          "genus": 1,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                6,
+                10,
+                8
+              ],
+              "t": 3
+            }
+          ]
+        }
+      },
+      {
+        "tag": "blow5",
+        "f": {
+          "ok": true,
+          "n": 10,
+          "h": 5,
+          "removed": 0,
+          "factors": 5,
+          "allowed": 0,
+          "unallowed": 5,
+          "hinges": 5,
+          "dag": 0,
+          "indChecks": 5,
+          "oldChecks": 100,
+          "boolChecks": 1024
+        },
+        "v": {
+          "tag": "blow5",
+          "n": 10,
+          "h": 5,
+          "baseFaces": 12,
+          "liftFaces": 18,
+          "darts": 80,
+          "liftDarts": 160,
+          "odd": 6,
+          "components": 1,
+          "genus": 2,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                10,
+                18,
+                16,
+                14,
+                12
+              ],
+              "t": 5
+            }
+          ]
+        }
+      },
+      {
+        "tag": "blow6",
+        "f": {
+          "ok": true,
+          "n": 6,
+          "h": 6,
+          "removed": 0,
+          "factors": 6,
+          "allowed": 0,
+          "unallowed": 6,
+          "hinges": 6,
+          "dag": 0,
+          "indChecks": 6,
+          "oldChecks": 36,
+          "boolChecks": 64
+        },
+        "v": {
+          "tag": "blow6",
+          "n": 6,
+          "h": 6,
+          "baseFaces": 8,
+          "liftFaces": 10,
+          "darts": 60,
+          "liftDarts": 120,
+          "odd": 6,
+          "components": 1,
+          "genus": 2,
+          "pureOdd": 0,
+          "pureOne": 0,
+          "pureTurns": []
+        }
+      },
+      {
+        "tag": "grid1x1",
+        "f": {
+          "ok": true,
+          "n": 4,
+          "h": 1,
+          "removed": 0,
+          "factors": 1,
+          "allowed": 0,
+          "unallowed": 0,
+          "hinges": 0,
+          "dag": 0,
+          "indChecks": 0,
+          "oldChecks": 16,
+          "boolChecks": 16
+        },
+        "v": {
+          "tag": "grid1x1",
+          "n": 4,
+          "h": 1,
+          "baseFaces": 5,
+          "liftFaces": 8,
+          "darts": 26,
+          "liftDarts": 52,
+          "odd": 2,
+          "components": 1,
+          "genus": 0,
+          "pureOdd": 0,
+          "pureOne": 0,
+          "pureTurns": []
+        }
+      },
+      {
+        "tag": "grid2x2",
+        "f": {
+          "ok": true,
+          "n": 8,
+          "h": 4,
+          "removed": 0,
+          "factors": 4,
+          "allowed": 0,
+          "unallowed": 4,
+          "hinges": 2,
+          "dag": 2,
+          "indChecks": 4,
+          "oldChecks": 64,
+          "boolChecks": 256
+        },
+        "v": {
+          "tag": "grid2x2",
+          "n": 8,
+          "h": 4,
+          "baseFaces": 10,
+          "liftFaces": 18,
+          "darts": 64,
+          "liftDarts": 128,
+          "odd": 2,
+          "components": 1,
+          "genus": 0,
+          "pureOdd": 0,
+          "pureOne": 0,
+          "pureTurns": []
+        }
+      },
+      {
+        "tag": "grid2x3",
+        "f": {
+          "ok": true,
+          "n": 10,
+          "h": 6,
+          "removed": 0,
+          "factors": 6,
+          "allowed": 0,
+          "unallowed": 7,
+          "hinges": 3,
+          "dag": 4,
+          "indChecks": 7,
+          "oldChecks": 100,
+          "boolChecks": 1024
+        },
+        "v": {
+          "tag": "grid2x3",
+          "n": 10,
+          "h": 6,
+          "baseFaces": 13,
+          "liftFaces": 24,
+          "darts": 86,
+          "liftDarts": 172,
+          "odd": 2,
+          "components": 1,
+          "genus": 0,
+          "pureOdd": 0,
+          "pureOne": 0,
+          "pureTurns": []
+        }
+      },
+      {
+        "tag": "old-cross-with-self-no-fractional",
+        "f": {
+          "ok": false,
+          "self": 2
+        },
+        "v": {
+          "tag": "old-cross-with-self-no-fractional",
+          "n": 2,
+          "h": 2,
+          "baseFaces": 4,
+          "liftFaces": 6,
+          "darts": 20,
+          "liftDarts": 40,
+          "odd": 2,
+          "components": 1,
+          "genus": 0,
+          "pureOdd": 1,
+          "pureOne": 1,
+          "pureTurns": [
+            {
+              "face": [
+                2,
+                5,
+                4
+              ],
+              "t": 1
+            }
+          ]
+        }
+      },
+      {
+        "tag": "two-fractional-triangles-no-cross",
+        "f": {
+          "ok": false,
+          "self": 2
+        },
+        "v": {
+          "tag": "two-fractional-triangles-no-cross",
+          "n": 2,
+          "h": 2,
+          "baseFaces": 4,
+          "liftFaces": 6,
+          "darts": 20,
+          "liftDarts": 40,
+          "odd": 2,
+          "components": 1,
+          "genus": 0,
+          "pureOdd": 0,
+          "pureOne": 0,
+          "pureTurns": []
+        }
+      },
+      {
+        "tag": "odd-chip-3",
+        "f": {
+          "ok": true,
+          "n": 6,
+          "h": 12,
+          "removed": 0,
+          "factors": 6,
+          "allowed": 12,
+          "unallowed": 6,
+          "hinges": 3,
+          "dag": 3,
+          "indChecks": 18,
+          "oldChecks": 36,
+          "boolChecks": 0
+        },
+        "v": {
+          "tag": "odd-chip-3",
+          "n": 6,
+          "h": 12,
+          "baseFaces": 14,
+          "liftFaces": 24,
+          "darts": 96,
+          "liftDarts": 192,
+          "odd": 4,
+          "components": 1,
+          "genus": 1,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                10,
+                13,
+                12,
+                26,
+                29,
+                28,
+                18,
+                21,
+                20
+              ],
+              "t": 3
+            }
+          ]
+        }
+      },
+      {
+        "tag": "odd-chip-5",
+        "f": {
+          "ok": true,
+          "n": 10,
+          "h": 20,
+          "removed": 0,
+          "factors": 10,
+          "allowed": 20,
+          "unallowed": 10,
+          "hinges": 5,
+          "dag": 5,
+          "indChecks": 0,
+          "oldChecks": 100,
+          "boolChecks": 0
+        },
+        "v": {
+          "tag": "odd-chip-5",
+          "n": 10,
+          "h": 20,
+          "baseFaces": 22,
+          "liftFaces": 38,
+          "darts": 160,
+          "liftDarts": 320,
+          "odd": 6,
+          "components": 1,
+          "genus": 2,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                14,
+                17,
+                16,
+                46,
+                49,
+                48,
+                38,
+                41,
+                40,
+                30,
+                33,
+                32,
+                22,
+                25,
+                24
+              ],
+              "t": 5
+            }
+          ]
+        }
+      },
+      {
+        "tag": "odd-chip-7",
+        "f": {
+          "ok": true,
+          "n": 14,
+          "h": 28,
+          "removed": 0,
+          "factors": 14,
+          "allowed": 28,
+          "unallowed": 14,
+          "hinges": 7,
+          "dag": 7,
+          "indChecks": 0,
+          "oldChecks": 196,
+          "boolChecks": 0
+        },
+        "v": {
+          "tag": "odd-chip-7",
+          "n": 14,
+          "h": 28,
+          "baseFaces": 30,
+          "liftFaces": 52,
+          "darts": 224,
+          "liftDarts": 448,
+          "odd": 8,
+          "components": 1,
+          "genus": 3,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                18,
+                21,
+                20,
+                66,
+                69,
+                68,
+                58,
+                61,
+                60,
+                50,
+                53,
+                52,
+                42,
+                45,
+                44,
+                34,
+                37,
+                36,
+                26,
+                29,
+                28
+              ],
+              "t": 7
+            }
+          ]
+        }
+      },
+      {
+        "tag": "odd-chip-9",
+        "f": {
+          "ok": true,
+          "n": 18,
+          "h": 36,
+          "removed": 0,
+          "factors": 18,
+          "allowed": 36,
+          "unallowed": 18,
+          "hinges": 9,
+          "dag": 9,
+          "indChecks": 0,
+          "oldChecks": 324,
+          "boolChecks": 0
+        },
+        "v": {
+          "tag": "odd-chip-9",
+          "n": 18,
+          "h": 36,
+          "baseFaces": 38,
+          "liftFaces": 66,
+          "darts": 288,
+          "liftDarts": 576,
+          "odd": 10,
+          "components": 1,
+          "genus": 4,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                22,
+                25,
+                24,
+                86,
+                89,
+                88,
+                78,
+                81,
+                80,
+                70,
+                73,
+                72,
+                62,
+                65,
+                64,
+                54,
+                57,
+                56,
+                46,
+                49,
+                48,
+                38,
+                41,
+                40,
+                30,
+                33,
+                32
+              ],
+              "t": 9
+            }
+          ]
+        }
+      },
+      {
+        "tag": "odd-chip-15",
+        "f": {
+          "ok": true,
+          "n": 30,
+          "h": 60,
+          "removed": 0,
+          "factors": 30,
+          "allowed": 60,
+          "unallowed": 30,
+          "hinges": 15,
+          "dag": 15,
+          "indChecks": 0,
+          "oldChecks": 900,
+          "boolChecks": 0
+        },
+        "v": {
+          "tag": "odd-chip-15",
+          "n": 30,
+          "h": 60,
+          "baseFaces": 62,
+          "liftFaces": 108,
+          "darts": 480,
+          "liftDarts": 960,
+          "odd": 16,
+          "components": 1,
+          "genus": 7,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                34,
+                37,
+                36,
+                146,
+                149,
+                148,
+                138,
+                141,
+                140,
+                130,
+                133,
+                132,
+                122,
+                125,
+                124,
+                114,
+                117,
+                116,
+                106,
+                109,
+                108,
+                98,
+                101,
+                100,
+                90,
+                93,
+                92,
+                82,
+                85,
+                84,
+                74,
+                77,
+                76,
+                66,
+                69,
+                68,
+                58,
+                61,
+                60,
+                50,
+                53,
+                52,
+                42,
+                45,
+                44
+              ],
+              "t": 15
+            }
+          ]
+        }
+      },
+      {
+        "tag": "odd-chip-21",
+        "f": {
+          "ok": true,
+          "n": 42,
+          "h": 84,
+          "removed": 0,
+          "factors": 42,
+          "allowed": 84,
+          "unallowed": 42,
+          "hinges": 21,
+          "dag": 21,
+          "indChecks": 0,
+          "oldChecks": 1764,
+          "boolChecks": 0
+        },
+        "v": {
+          "tag": "odd-chip-21",
+          "n": 42,
+          "h": 84,
+          "baseFaces": 86,
+          "liftFaces": 150,
+          "darts": 672,
+          "liftDarts": 1344,
+          "odd": 22,
+          "components": 1,
+          "genus": 10,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                46,
+                49,
+                48,
+                206,
+                209,
+                208,
+                198,
+                201,
+                200,
+                190,
+                193,
+                192,
+                182,
+                185,
+                184,
+                174,
+                177,
+                176,
+                166,
+                169,
+                168,
+                158,
+                161,
+                160,
+                150,
+                153,
+                152,
+                142,
+                145,
+                144,
+                134,
+                137,
+                136,
+                126,
+                129,
+                128,
+                118,
+                121,
+                120,
+                110,
+                113,
+                112,
+                102,
+                105,
+                104,
+                94,
+                97,
+                96,
+                86,
+                89,
+                88,
+                78,
+                81,
+                80,
+                70,
+                73,
+                72,
+                62,
+                65,
+                64,
+                54,
+                57,
+                56
+              ],
+              "t": 21
+            }
+          ]
+        }
+      },
+      {
+        "tag": "odd-chip-31",
+        "f": {
+          "ok": true,
+          "n": 62,
+          "h": 124,
+          "removed": 0,
+          "factors": 62,
+          "allowed": 124,
+          "unallowed": 62,
+          "hinges": 31,
+          "dag": 31,
+          "indChecks": 0,
+          "oldChecks": 3844,
+          "boolChecks": 0
+        },
+        "v": {
+          "tag": "odd-chip-31",
+          "n": 62,
+          "h": 124,
+          "baseFaces": 126,
+          "liftFaces": 220,
+          "darts": 992,
+          "liftDarts": 1984,
+          "odd": 32,
+          "components": 1,
+          "genus": 15,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                66,
+                69,
+                68,
+                306,
+                309,
+                308,
+                298,
+                301,
+                300,
+                290,
+                293,
+                292,
+                282,
+                285,
+                284,
+                274,
+                277,
+                276,
+                266,
+                269,
+                268,
+                258,
+                261,
+                260,
+                250,
+                253,
+                252,
+                242,
+                245,
+                244,
+                234,
+                237,
+                236,
+                226,
+                229,
+                228,
+                218,
+                221,
+                220,
+                210,
+                213,
+                212,
+                202,
+                205,
+                204,
+                194,
+                197,
+                196,
+                186,
+                189,
+                188,
+                178,
+                181,
+                180,
+                170,
+                173,
+                172,
+                162,
+                165,
+                164,
+                154,
+                157,
+                156,
+                146,
+                149,
+                148,
+                138,
+                141,
+                140,
+                130,
+                133,
+                132,
+                122,
+                125,
+                124,
+                114,
+                117,
+                116,
+                106,
+                109,
+                108,
+                98,
+                101,
+                100,
+                90,
+                93,
+                92,
+                82,
+                85,
+                84,
+                74,
+                77,
+                76
+              ],
+              "t": 31
+            }
+          ]
+        }
+      },
+      {
+        "tag": "odd-chip-41",
+        "f": {
+          "ok": true,
+          "n": 82,
+          "h": 164,
+          "removed": 0,
+          "factors": 82,
+          "allowed": 164,
+          "unallowed": 82,
+          "hinges": 41,
+          "dag": 41,
+          "indChecks": 0,
+          "oldChecks": 6724,
+          "boolChecks": 0
+        },
+        "v": {
+          "tag": "odd-chip-41",
+          "n": 82,
+          "h": 164,
+          "baseFaces": 166,
+          "liftFaces": 290,
+          "darts": 1312,
+          "liftDarts": 2624,
+          "odd": 42,
+          "components": 1,
+          "genus": 20,
+          "pureOdd": 1,
+          "pureOne": 0,
+          "pureTurns": [
+            {
+              "face": [
+                86,
+                89,
+                88,
+                406,
+                409,
+                408,
+                398,
+                401,
+                400,
+                390,
+                393,
+                392,
+                382,
+                385,
+                384,
+                374,
+                377,
+                376,
+                366,
+                369,
+                368,
+                358,
+                361,
+                360,
+                350,
+                353,
+                352,
+                342,
+                345,
+                344,
+                334,
+                337,
+                336,
+                326,
+                329,
+                328,
+                318,
+                321,
+                320,
+                310,
+                313,
+                312,
+                302,
+                305,
+                304,
+                294,
+                297,
+                296,
+                286,
+                289,
+                288,
+                278,
+                281,
+                280,
+                270,
+                273,
+                272,
+                262,
+                265,
+                264,
+                254,
+                257,
+                256,
+                246,
+                249,
+                248,
+                238,
+                241,
+                240,
+                230,
+                233,
+                232,
+                222,
+                225,
+                224,
+                214,
+                217,
+                216,
+                206,
+                209,
+                208,
+                198,
+                201,
+                200,
+                190,
+                193,
+                192,
+                182,
+                185,
+                184,
+                174,
+                177,
+                176,
+                166,
+                169,
+                168,
+                158,
+                161,
+                160,
+                150,
+                153,
+                152,
+                142,
+                145,
+                144,
+                134,
+                137,
+                136,
+                126,
+                129,
+                128,
+                118,
+                121,
+                120,
+                110,
+                113,
+                112,
+                102,
+                105,
+                104,
+                94,
+                97,
+                96
+              ],
+              "t": 41
+            }
+          ]
+        }
+      }
+    ],
+    "negative": {
+      "tag": "one-turn-nonfacial-blossom",
+      "n": 2,
+      "h": 3,
+      "baseFaces": 4,
+      "liftFaces": 6,
+      "darts": 24,
+      "liftDarts": 48,
+      "odd": 2,
+      "components": 1,
+      "genus": 0,
+      "pureOdd": 1,
+      "pureOne": 0,
+      "pureTurns": [
+        {
+          "face": [
+            2,
+            4,
+            3,
+            7,
+            6
+          ],
+          "t": 3
+        }
+      ],
+      "faces": [
+        {
+          "Q": [
+            0,
+            9,
+            1,
+            8,
+            0,
+            5,
+            4,
+            2,
+            3,
+            4,
+            5
+          ],
+          "par": 1
+        },
+        {
+          "Q": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "par": 0
+        },
+        {
+          "Q": [
+            2,
+            6,
+            7,
+            3
+          ],
+          "par": 0
+        },
+        {
+          "Q": [
+            2,
+            4,
+            3,
+            7,
+            6
+          ],
+          "par": 1
+        }
+      ],
+      "E": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "rot": [
+        [
+          9,
+          8,
+          5
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          3,
+          6,
+          4
+        ],
+        [
+          2,
+          4,
+          7
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "mate": [
+        4,
+        5
+      ],
+      "self": 0,
+      "oddCycle": [
+        2,
+        3,
+        4
+      ]
+    }
+  }
+}

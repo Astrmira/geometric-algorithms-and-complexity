@@ -1,0 +1,7 @@
+# T8525 — canonical hidden factors, decisive directional conjecture refutation and exact uniform heat audit
+
+B5: productive physical SCC mate-orbits are canonical induced bipartite matching factor-components independent of matching. Antisymmetric rank gives positive DAG plus at most one hinge; exact old reach, stable-set physical transversal projection; branched literal voltage cover, odd/no-one-turn constraints and true nonfacial counterexample to local face sufficiency. Root all 7 independent modes and SHA MATCH. No claim of global B5 closure.
+
+C4: N2 historical dominant signed half-gap conjecture now decisively REFUTED, physical palette Theta(n) versus packing Theta(n²). All guard and wrapped pair demands covered by one grid; exact replay normalized only by stripping archived shell command line, hashes match. No claim for all decorated invariants.
+
+C7: entire uniform real heat trajectory of specific 31/161 bank audited exactly; all 465 pair and 11,731 triple candidates, all 339 effective top-event intervals/signs, maximum161 including critical parameters. Root full event arrays and summary MATCH. This upgrades previous numerical exploration only for that single deformation; no global 31/162 or 31/163 exclusion.
