@@ -1,0 +1,3 @@
+# A1: direct-row suffix after the first weighted full-band ANN move
+
+Remember one generating scale k of chosen actual target y. Every later bad source's true relevant scale j≤k and y survives that net, so direct T(y,j) equals full ancestor-based row (identity parents). Restrict subsequent scans to preceding-scale cap and direct lists; already-good labels remain good under strict descent. Same approximate-min factor/horizon, no unknown badness check, no asymptotic improvement in log² n metadata bound or benchmark claim. Root native exact replay matched 6,948 bad-to-bad generation-scale checks and 41,058 actual direct routes, all λ-good, 39,979 post-first moves need no ancestor lookup.
