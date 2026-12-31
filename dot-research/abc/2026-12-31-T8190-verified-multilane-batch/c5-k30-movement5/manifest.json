@@ -1,0 +1,53 @@
+{
+  "scope": "fixed original main7, all 456 <=30 abstract old-cover sign vectors need >=5 moved labels; 75 >=6; no H16 closure",
+  "files": [
+    "proof.md",
+    "verify.py",
+    "unpack.py",
+    "replay.json",
+    "scan.b64",
+    "discover-scan.py",
+    "discover-farkas.py",
+    "discover-joint.py",
+    "low-joint-60.json",
+    "low-joint-61.json"
+  ],
+  "scan": {
+    "raw_bytes": 220518,
+    "raw_sha256": "0adb9f700efd7d7b1dc1b6b37caf2d41d833fcac282e9d5b357af2704e6cb25c",
+    "chars": 37008
+  },
+  "low": [
+    {
+      "file": "low-60.b64",
+      "raw_bytes": 70916,
+      "raw_sha256": "da75ca35e2addb8acd17bcecfd8aa64dfc3ce1c459675a1f0314e2f65a130b59",
+      "chars": 30504
+    },
+    {
+      "file": "low-61.b64",
+      "raw_bytes": 70717,
+      "raw_sha256": "4558ff9d4305a473e6709327cc7a4bf269970fd30c83122c56e6438a845a55d5",
+      "chars": 32204
+    },
+    {
+      "file": "low-126.b64",
+      "raw_bytes": 2230,
+      "raw_sha256": "b4ddae4d7fd54b26eedf974747acacf37b075669066586d5be446f0f419c8355",
+      "chars": 1232
+    }
+  ],
+  "joint": [
+    {
+      "file": "low-joint-60.json",
+      "bytes": 659,
+      "sha": "3dfe035b1d0a9f0bed564d4d42361dbbf0ec25c2207810e550fdf85a2735575b"
+    },
+    {
+      "file": "low-joint-61.json",
+      "bytes": 663,
+      "sha": "f9e43de851cfb29df90188124e731bb7c140e2ccd4c40941384fde9f6f40566e"
+    }
+  ],
+  "replay_sha256": "e16ab82fd1dcf5de4e154243926a632545edbad32fe5bdd6a380126491b1de48"
+}

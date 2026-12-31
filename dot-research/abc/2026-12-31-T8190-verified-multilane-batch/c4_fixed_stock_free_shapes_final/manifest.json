@@ -1,0 +1,28 @@
+{
+  "id": "C4-fixed-rational-stock-unrestricted-two-SPD-Klein",
+  "files": {
+    "proof.md": {
+      "bytes": 6859,
+      "sha256": "6ab912ab7e4c7923d83074c980de6893b961eb942d68d489bc308375b6e2c355"
+    },
+    "fixed-stock-reciprocal-threshold.py": {
+      "bytes": 9397,
+      "sha256": "e07f062e92413089f1061ca65085ddac64fede8261e4079de275a2180f483d93"
+    },
+    "unrestricted-klein.py": {
+      "bytes": 12716,
+      "sha256": "5ca2c17590262747d483802d9d8d43460a8759361532cd5dffae6d5d6cab4a43"
+    },
+    "unrestricted-cases.json": {
+      "bytes": 5408,
+      "sha256": "5c5cb9be15c0c9bf32c615a3013e9a141e30dbf4554821b90616a89614c8c734"
+    },
+    "replay.txt": {
+      "bytes": 1047,
+      "sha256": "ece925cba5293650d408e003f2fb86b3d4a9f69a2a23241fef8e01c0bb582d4a"
+    }
+  },
+  "command": "python3 -B unrestricted-klein.py unrestricted-cases.json",
+  "dependencies": "Python standard library only; physically fixed Euclidean inventory. Sibling fixed-stock reciprocal script supplied with the same bytes as the separately frozen shared-axis edition.",
+  "result": "Arbitrary two SPD shapes: rational r=cosh^2(d*) and fourth-degree sharp optimal contrast. Strict class separation versus commuting shapes on an actual five-integer-point inventory. Two real eight-point 16-dimensional coordinate boxes and all their affine images impossible even for arbitrary two SPD at any contrast; no native G11 root closure inferred."
+}
