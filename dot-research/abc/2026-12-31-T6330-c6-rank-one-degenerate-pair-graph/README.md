@@ -1,0 +1,3 @@
+# C6 strict rank-one degenerate tangent-pair graph
+
+For fixed distinct unit S³ macro points with actual tangent lines, require coplanar pair lines and an actual strict support contacting exactly those two macros. This graph has no K3,3 and edges ≤ m/4(1+sqrt(1+32(m−1)))=O(m^{3/2}); no bound for nondegenerate/macroscopic multicontact pairs or original C6 unrestricted α. Root reviewed projection degree≤2 and pencil/parallel class wedge counting and independently regenerated all native exact rational macro and physical support controls, parsed JSONL MATCH. Parallel bipyramid controls show codegree can be arbitrarily large, so no K2,3-free claim.
