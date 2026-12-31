@@ -1,0 +1,1 @@
+Supplement to T8580, not a new asymptotic theorem. Root replay exact archive match: 96 true triaxial confocal charts, 96 full rational-interval signed Hessian boxes, 7,776 nonambiguous actual ball-power signs, 648 clipped rows, all checks passed.
