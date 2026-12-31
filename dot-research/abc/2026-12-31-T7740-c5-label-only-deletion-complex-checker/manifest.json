@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 11088,
+      "sha256": "c6a64c1b18cdbf3cc3df5a2d5b2b9c93f847451c221bfcf977642341018ab1a5"
+    },
+    {
+      "file": "weak_regressions.py",
+      "bytes": 9846,
+      "sha256": "1f2e1750034655380e2980ce93ce0edcbfc5834b9fbc3b5b67143251bdce22d0"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 12581,
+      "sha256": "bdf2a7817831dc1ec89aa462f329046787d65b4c3e75c14a0a1b18dea9256cff"
+    },
+    {
+      "file": "weak-replay.json.gz.b64",
+      "bytes": 2541,
+      "sha256": "c9eebb06970e664516d4fdafd10405d3e660d92c033c9a8e049b5a05ab1701cb"
+    },
+    {
+      "file": "replay.json.gz.b64",
+      "bytes": 2213,
+      "sha256": "32c626cb05a50f03c56b51309d35be1d138f880b93f5e996689dad0baa19baf3"
+    }
+  ],
+  "entries": [
+    "python -B weak_regressions.py PATH_TO_POLAR_PACKET",
+    "python -B verify.py PATH_TO_POLAR_PACKET"
+  ],
+  "outputs": [
+    {
+      "file": "weak-replay.json",
+      "bytes": 34691,
+      "sha256": "830d8668cfb300481e135704575cf5fdf398e28de26d256ab097596dc76c17b6"
+    },
+    {
+      "file": "replay.json",
+      "bytes": 15951,
+      "sha256": "48455548c90f49e391151df61ae7a444984055c9c52bf34ab7813517183675e4"
+    }
+  ],
+  "dependency": [
+    "banks.json",
+    "core.py",
+    "codim.py"
+  ]
+}
