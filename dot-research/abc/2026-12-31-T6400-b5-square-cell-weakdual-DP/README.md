@@ -1,0 +1,3 @@
+# B5 weak-dual four-state global square-cell DP
+
+Exact table-oracle global coordination: polygon dissection, running intersection of old-root face incidences, one-time root and singleton-side factors, two old bits per dual chord. Local ordinary price tables remain separate. With all nontrivial cell graphs bipartite, the audited prior T3100 local no-direct cap permits finite enumeration and a max-cell-size parameter algorithm; this claim is not extended to general nonbipartite cells. Root independently ran the 350 abstract table, 722 supported actual graph, and 196 physical optimum-reglue controls: parsed JSON MATCH.
