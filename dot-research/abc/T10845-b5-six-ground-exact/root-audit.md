@@ -1,0 +1,1 @@
+Native exact replay matched the complete archived JSON. The 1,516 constructive straight layouts and both independently reconstructed recursive multipartite networks cover all 1,518 necessary survivors. Fixed-layout failures are not used as negative proof; this is finite classification only.
