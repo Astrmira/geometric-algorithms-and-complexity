@@ -1,0 +1,3 @@
+# A4 convex-lift homotopy and exact F2 defect
+
+For fixed generic projections and generic real lifted heights, an exposing-to-target straight generic homotopy yields exact oriented-circuit counts and F2=3N−H−3−A1. Cumulative low-triple levels and rank-pair Euler-sum weighted defects follow. Higher Euler sums must not be equated with actual F_k when components/holes occur; no unrestricted delta_down or F4 improvement. Root reviewed the event sign argument and independently ran 12 exact native banks, parsed JSON MATCH (2551 coplanarity events and aggregate F2 defect47).
