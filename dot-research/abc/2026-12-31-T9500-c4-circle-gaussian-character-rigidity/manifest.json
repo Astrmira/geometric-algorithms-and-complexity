@@ -1,0 +1,29 @@
+{
+  "title": "Complete circle Gaussian-character rigidity at the sharp concentration threshold",
+  "scope": "Physical C4 L3 circle functional and separate analytic p>1 circle extension. Full near-threshold moving character/dilation classification for circle. Arbitrary changing compact connected Abelian groups remain conjectural.",
+  "status": "Analytical proof; imported relative circle Riesz stability (Christ-Iliopoulou arXiv:1808.08368v2 Thm16.1) and reverse Young equality; exact arithmetic controls.",
+  "replay": "python3 check_constants.py",
+  "files": {
+    "proof.md": {
+      "sha256": "dfcbec5bcdae6e2ee88c6cb9375d5e23d476b781b3dafc5852330f81464ab93a",
+      "bytes": 23530
+    },
+    "check_constants.py": {
+      "sha256": "45f8f65fe5ab8fc8399830b16acc1d5a8c09cb3a437623b6e50e066cdc67498f",
+      "bytes": 2169
+    },
+    "replay.txt": {
+      "sha256": "b8d09d3523ef094b5388ec95cb8a600208532278c3c3fa897a37a5396049ad00",
+      "bytes": 168
+    }
+  },
+  "dependencies": [
+    "c4_circle_global_concentration_threshold_final/proof.md",
+    "c4_l3_functional_quantitative_structure_final/proof.md",
+    "c4_conjecture_gaussian_character_rigidity/conjecture.md"
+  ],
+  "primary_sources": [
+    "https://arxiv.org/pdf/1808.08368",
+    "https://arxiv.org/pdf/math/9704210"
+  ]
+}
