@@ -1,0 +1,3 @@
+# C4 stationary contact support atlas 71→67
+
+For the specified nondegenerate interior positive multipliers, opposite force signs at a degree-two cross-metric contact imply a literal common-tangent quadratic pencil and strict low/high absolute slope ordering. Exact consistency with prior axis-rank atlas eliminates four further support types. Does not constrain arbitrary degenerate boundary paths; no new global contrast bound. Root independently reviewed the identities and strict-order argument and reran the standard-library physical and finite support replay: byte-identical text SHA.
