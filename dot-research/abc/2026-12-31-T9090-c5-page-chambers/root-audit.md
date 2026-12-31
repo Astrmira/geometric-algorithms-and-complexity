@@ -1,0 +1,2 @@
+# Root audit
+Independent proof review of the PL page links and Jordan separation, cap clique count and all m=4,...,8+ cases. Native `python -B verify.py manifest.json` reproduced 58 real stocks and the exact replay SHA 2b630bdeecc8ee61bd1a84f0032d9cc8186229319ca508769047af0ad5733606; 232421 exact determinants, 672 paged triangles, 1429 chambers, 739 empty chambers. The new necessary ≤3 bound is only under the actual prime no-safe-five hypotheses. Subsequent work on degree-five pages is separate.
