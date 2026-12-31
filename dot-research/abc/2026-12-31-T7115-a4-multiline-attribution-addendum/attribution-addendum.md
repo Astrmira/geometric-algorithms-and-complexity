@@ -1,0 +1,5 @@
+# A4 multi-line barrier: attribution and scope addendum
+
+The earlier T2585 packet, `dot-research/abc/2026-12-30-T2585-a4-sharp-two-projected-lines-one-third-pair-depth/proof.md`, §2, already explicitly proved the transfer `3D≥w_i+w_j+omega_i+omega_j` for every two groups in ANY partition into line-projection groups, regardless of the other groups. The one-line chain inequality was also proved there. These are not new results of the present multiline packet.
+
+The present work's incremental contribution is the explicit at-most-three-line exclusion against the current unrestricted upper 3/14, the elementary individual t_i/2 bound and quantified near-2/9 three-line stability inequalities, together with a new independent full slope-plane arrangement replay of parallel and nonparallel actual spatial stocks. The normalized restriction is only D>2/9 on every finite such stock; it asserts no matching upper, equality infimum, or global unrestricted depth improvement. The archived original T7080 proof need not be overwritten.
