@@ -1,0 +1,34 @@
+{
+  "entry": "python verify_joint.py > joint.replay.json",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 6305,
+      "sha256": "24590d801706fb8cae522e9ef7f9924ccd51ac2409647959faadfdc100d34732",
+      "stored_note": true
+    },
+    {
+      "name": "certificate.json",
+      "bytes": 4149,
+      "sha256": "585b794ebf9b8f1ebe4372f6f6bee49f8f3b5d83f3564a60e8fc815b9d06203c",
+      "stored_note": true
+    },
+    {
+      "name": "verify_joint.py",
+      "bytes": 2447,
+      "sha256": "c4e09fcadf5d2fd097ed61a643b699ed507ce0f708705c636ca3c745d66d6dc7",
+      "stored_note": true
+    },
+    {
+      "name": "joint.replay.json",
+      "bytes": 173970,
+      "sha256": "b9ef8240a9cdbd03b1756cf574ee4164b22774d226358795f79cf16ecf67d0c7",
+      "stored_note": false
+    }
+  ],
+  "dependencies": [
+    "core.py",
+    "circuits.py"
+  ],
+  "scope": "New true rational 12 critical stock, solver-free exact joint first-order completion of two weak target traces. Does not resolve free H16."
+}

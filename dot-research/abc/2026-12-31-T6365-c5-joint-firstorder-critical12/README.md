@@ -1,0 +1,3 @@
+# C5 genuine critical 12 by shared first-order displacement
+
+The finite simultaneous first-order strict derivative condition is sufficient to realize weak targets jointly while preserving all previous strict ball traces; each final stock must still be physically checked. New literal stock has 94 actual true triple traces and no safe five, starting from 89 traces and 5 omissions. This is a new critical prefix and not a new unrestricted H(12,3) value or H16 resolution. Root independently regenerated complete solver-free joint.replay.json SHA identical to manifest; all actual target signs, physical witnesses, independent circuit count and 792 covers checked.
