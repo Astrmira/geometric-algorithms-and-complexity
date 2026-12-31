@@ -1,0 +1,5 @@
+# T8545 — sharp box two-scale entropy and analytic actual even-cycle family
+
+A1: nearby exact same-fan normalized fiber equals its original linear tangent parallel kernel. General fixed-stock information upper r log_+(R/delta)+k log_+(R²/delta)+O_P(m), transverse-only lower; actual unit coordinate boxes d>=3 have matching quadratic soft-mode lower via rank opening on original edges. General non-box matching is not asserted in this packet; no uniform degenerate stock or production claim. Root exact replay MATCH.
+
+C5: analytic staggered ring chart induces every even overlap cycle C_(2m), m>=3, in true rational GP 3D norm lifts for arbitrary n>=2m+2 via common strict origin chamber and perturbation. Exact actual controls m3..10, including five n16 safe-five-bearing examples, all independent 19,638-byte canonical SHA256 matched. Whole graph need not equal cycle; not H16 no-safe-five closure.
