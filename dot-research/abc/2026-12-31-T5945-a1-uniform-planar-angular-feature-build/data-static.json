@@ -1,0 +1,1051 @@
+{
+  "stats": {
+    "asserts": 203719,
+    "banks": 27,
+    "rows": 481,
+    "directions": 4888,
+    "intervals": 91728,
+    "binarySteps": 633395,
+    "midpointTests": 533065,
+    "radialFeatures": 4710,
+    "lorentzFeatures": 4962,
+    "exhaustiveEdges": 59591,
+    "selectedArcs": 1552,
+    "allStrongArcs": 1772,
+    "primitiveRows": 0,
+    "prefixes": 264,
+    "editedStrongEdges": 1115,
+    "changedFeatures": 7923,
+    "unchangedFeatures": 14312,
+    "markRefChanges": 8735,
+    "exactDegenerate": 0
+  },
+  "banks": [
+    {
+      "name": "single",
+      "n": 1,
+      "M": 1,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 0,
+      "selectedArcs": 0,
+      "maxStrong": 0,
+      "maxDegree": 0,
+      "counts": {
+        "asserts": 32,
+        "banks": 1,
+        "rows": 1,
+        "directions": 4,
+        "intervals": 0,
+        "binarySteps": 0,
+        "midpointTests": 0,
+        "radialFeatures": 0,
+        "lorentzFeatures": 0,
+        "exhaustiveEdges": 0,
+        "selectedArcs": 0,
+        "allStrongArcs": 0,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "pair",
+      "n": 2,
+      "M": 2,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 2,
+      "selectedArcs": 2,
+      "maxStrong": 1,
+      "maxDegree": 1,
+      "counts": {
+        "asserts": 346,
+        "banks": 1,
+        "rows": 2,
+        "directions": 16,
+        "intervals": 0,
+        "binarySteps": 0,
+        "midpointTests": 0,
+        "radialFeatures": 16,
+        "lorentzFeatures": 16,
+        "exhaustiveEdges": 128,
+        "selectedArcs": 2,
+        "allStrongArcs": 2,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "line",
+      "n": 5,
+      "M": 2,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 8,
+      "selectedArcs": 8,
+      "maxStrong": 2,
+      "maxDegree": 2,
+      "counts": {
+        "asserts": 916,
+        "banks": 1,
+        "rows": 5,
+        "directions": 40,
+        "intervals": 0,
+        "binarySteps": 0,
+        "midpointTests": 0,
+        "radialFeatures": 64,
+        "lorentzFeatures": 64,
+        "exhaustiveEdges": 320,
+        "selectedArcs": 8,
+        "allStrongArcs": 8,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "cocircular-grid",
+      "n": 9,
+      "M": 3,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 24,
+      "selectedArcs": 24,
+      "maxStrong": 4,
+      "maxDegree": 4,
+      "counts": {
+        "asserts": 2436,
+        "banks": 1,
+        "rows": 9,
+        "directions": 108,
+        "intervals": 184,
+        "binarySteps": 1444,
+        "midpointTests": 1008,
+        "radialFeatures": 88,
+        "lorentzFeatures": 104,
+        "exhaustiveEdges": 1008,
+        "selectedArcs": 24,
+        "allStrongArcs": 24,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "center-circle-8",
+      "n": 9,
+      "M": 1,
+      "c": [
+        "12",
+        "13"
+      ],
+      "s": [
+        "5",
+        "13"
+      ],
+      "strongArcs": 32,
+      "selectedArcs": 32,
+      "maxStrong": 8,
+      "maxDegree": 8,
+      "counts": {
+        "asserts": 1012,
+        "banks": 1,
+        "rows": 9,
+        "directions": 36,
+        "intervals": 248,
+        "binarySteps": 1120,
+        "midpointTests": 924,
+        "radialFeatures": 28,
+        "lorentzFeatures": 36,
+        "exhaustiveEdges": 428,
+        "selectedArcs": 32,
+        "allStrongArcs": 32,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "center-circle-16",
+      "n": 17,
+      "M": 1,
+      "c": [
+        "12",
+        "13"
+      ],
+      "s": [
+        "5",
+        "13"
+      ],
+      "strongArcs": 64,
+      "selectedArcs": 56,
+      "maxStrong": 16,
+      "maxDegree": 8,
+      "counts": {
+        "asserts": 1992,
+        "banks": 1,
+        "rows": 17,
+        "directions": 68,
+        "intervals": 448,
+        "binarySteps": 2019,
+        "midpointTests": 1848,
+        "radialFeatures": 60,
+        "lorentzFeatures": 68,
+        "exhaustiveEdges": 856,
+        "selectedArcs": 56,
+        "allStrongArcs": 64,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "center-circle-32",
+      "n": 33,
+      "M": 1,
+      "c": [
+        "12",
+        "13"
+      ],
+      "s": [
+        "5",
+        "13"
+      ],
+      "strongArcs": 128,
+      "selectedArcs": 104,
+      "maxStrong": 32,
+      "maxDegree": 8,
+      "counts": {
+        "asserts": 3960,
+        "banks": 1,
+        "rows": 33,
+        "directions": 132,
+        "intervals": 896,
+        "binarySteps": 4035,
+        "midpointTests": 3696,
+        "radialFeatures": 124,
+        "lorentzFeatures": 132,
+        "exhaustiveEdges": 1712,
+        "selectedArcs": 104,
+        "allStrongArcs": 128,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "center-circle-64",
+      "n": 65,
+      "M": 1,
+      "c": [
+        "12",
+        "13"
+      ],
+      "s": [
+        "5",
+        "13"
+      ],
+      "strongArcs": 256,
+      "selectedArcs": 200,
+      "maxStrong": 64,
+      "maxDegree": 8,
+      "counts": {
+        "asserts": 7856,
+        "banks": 1,
+        "rows": 65,
+        "directions": 260,
+        "intervals": 1792,
+        "binarySteps": 8067,
+        "midpointTests": 7392,
+        "radialFeatures": 252,
+        "lorentzFeatures": 260,
+        "exhaustiveEdges": 3428,
+        "selectedArcs": 200,
+        "allStrongArcs": 256,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "circle-8",
+      "n": 8,
+      "M": 3,
+      "c": [
+        "3",
+        "5"
+      ],
+      "s": [
+        "4",
+        "5"
+      ],
+      "strongArcs": 16,
+      "selectedArcs": 16,
+      "maxStrong": 2,
+      "maxDegree": 2,
+      "counts": {
+        "asserts": 2242,
+        "banks": 1,
+        "rows": 8,
+        "directions": 96,
+        "intervals": 112,
+        "binarySteps": 858,
+        "midpointTests": 621,
+        "radialFeatures": 76,
+        "lorentzFeatures": 80,
+        "exhaustiveEdges": 860,
+        "selectedArcs": 16,
+        "allStrongArcs": 16,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "circle-24",
+      "n": 24,
+      "M": 3,
+      "c": [
+        "3",
+        "5"
+      ],
+      "s": [
+        "4",
+        "5"
+      ],
+      "strongArcs": 48,
+      "selectedArcs": 48,
+      "maxStrong": 2,
+      "maxDegree": 2,
+      "counts": {
+        "asserts": 7070,
+        "banks": 1,
+        "rows": 24,
+        "directions": 288,
+        "intervals": 336,
+        "binarySteps": 2566,
+        "midpointTests": 1863,
+        "radialFeatures": 268,
+        "lorentzFeatures": 270,
+        "exhaustiveEdges": 2688,
+        "selectedArcs": 48,
+        "allStrongArcs": 48,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "circle-48",
+      "n": 48,
+      "M": 3,
+      "c": [
+        "3",
+        "5"
+      ],
+      "s": [
+        "4",
+        "5"
+      ],
+      "strongArcs": 96,
+      "selectedArcs": 96,
+      "maxStrong": 2,
+      "maxDegree": 2,
+      "counts": {
+        "asserts": 14346,
+        "banks": 1,
+        "rows": 48,
+        "directions": 576,
+        "intervals": 672,
+        "binarySteps": 5148,
+        "midpointTests": 3732,
+        "radialFeatures": 556,
+        "lorentzFeatures": 560,
+        "exhaustiveEdges": 5440,
+        "selectedArcs": 96,
+        "allStrongArcs": 96,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "outside",
+      "n": 5,
+      "M": 4,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 16,
+      "selectedArcs": 16,
+      "maxStrong": 4,
+      "maxDegree": 4,
+      "counts": {
+        "asserts": 1786,
+        "banks": 1,
+        "rows": 5,
+        "directions": 80,
+        "intervals": 118,
+        "binarySteps": 977,
+        "midpointTests": 778,
+        "radialFeatures": 52,
+        "lorentzFeatures": 61,
+        "exhaustiveEdges": 847,
+        "selectedArcs": 16,
+        "allStrongArcs": 16,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "zero-support-and-axis",
+      "n": 6,
+      "M": 8,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 18,
+      "selectedArcs": 18,
+      "maxStrong": 3,
+      "maxDegree": 3,
+      "counts": {
+        "asserts": 4240,
+        "banks": 1,
+        "rows": 6,
+        "directions": 192,
+        "intervals": 136,
+        "binarySteps": 1367,
+        "midpointTests": 1065,
+        "radialFeatures": 159,
+        "lorentzFeatures": 174,
+        "exhaustiveEdges": 1990,
+        "selectedArcs": 18,
+        "allStrongArcs": 18,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "narrow-fine-net",
+      "n": 97,
+      "M": 4,
+      "c": [
+        "9999",
+        "10001"
+      ],
+      "s": [
+        "200",
+        "10001"
+      ],
+      "strongArcs": 384,
+      "selectedArcs": 316,
+      "maxStrong": 96,
+      "maxDegree": 28,
+      "counts": {
+        "asserts": 39532,
+        "banks": 1,
+        "rows": 97,
+        "directions": 1552,
+        "intervals": 3072,
+        "binarySteps": 25017,
+        "midpointTests": 18414,
+        "radialFeatures": 1528,
+        "lorentzFeatures": 1544,
+        "exhaustiveEdges": 20364,
+        "selectedArcs": 316,
+        "allStrongArcs": 384,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-0",
+      "n": 8,
+      "M": 1,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 32,
+      "selectedArcs": 23,
+      "maxStrong": 5,
+      "maxDegree": 4,
+      "counts": {
+        "asserts": 905,
+        "banks": 1,
+        "rows": 8,
+        "directions": 32,
+        "intervals": 232,
+        "binarySteps": 1044,
+        "midpointTests": 965,
+        "radialFeatures": 28,
+        "lorentzFeatures": 30,
+        "exhaustiveEdges": 400,
+        "selectedArcs": 23,
+        "allStrongArcs": 32,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-1",
+      "n": 9,
+      "M": 2,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 36,
+      "selectedArcs": 36,
+      "maxStrong": 6,
+      "maxDegree": 6,
+      "counts": {
+        "asserts": 1883,
+        "banks": 1,
+        "rows": 9,
+        "directions": 72,
+        "intervals": 266,
+        "binarySteps": 1672,
+        "midpointTests": 1459,
+        "radialFeatures": 59,
+        "lorentzFeatures": 73,
+        "exhaustiveEdges": 906,
+        "selectedArcs": 36,
+        "allStrongArcs": 36,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-2",
+      "n": 10,
+      "M": 3,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 42,
+      "selectedArcs": 42,
+      "maxStrong": 6,
+      "maxDegree": 6,
+      "counts": {
+        "asserts": 3084,
+        "banks": 1,
+        "rows": 10,
+        "directions": 120,
+        "intervals": 316,
+        "binarySteps": 2435,
+        "midpointTests": 2012,
+        "radialFeatures": 116,
+        "lorentzFeatures": 126,
+        "exhaustiveEdges": 1572,
+        "selectedArcs": 42,
+        "allStrongArcs": 42,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-3",
+      "n": 11,
+      "M": 4,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 48,
+      "selectedArcs": 45,
+      "maxStrong": 7,
+      "maxDegree": 7,
+      "counts": {
+        "asserts": 4509,
+        "banks": 1,
+        "rows": 11,
+        "directions": 176,
+        "intervals": 356,
+        "binarySteps": 2916,
+        "midpointTests": 2473,
+        "radialFeatures": 181,
+        "lorentzFeatures": 193,
+        "exhaustiveEdges": 2369,
+        "selectedArcs": 45,
+        "allStrongArcs": 48,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-4",
+      "n": 12,
+      "M": 1,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 56,
+      "selectedArcs": 47,
+      "maxStrong": 6,
+      "maxDegree": 5,
+      "counts": {
+        "asserts": 1465,
+        "banks": 1,
+        "rows": 12,
+        "directions": 48,
+        "intervals": 428,
+        "binarySteps": 1929,
+        "midpointTests": 1774,
+        "radialFeatures": 52,
+        "lorentzFeatures": 57,
+        "exhaustiveEdges": 675,
+        "selectedArcs": 47,
+        "allStrongArcs": 56,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-5",
+      "n": 13,
+      "M": 2,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 60,
+      "selectedArcs": 59,
+      "maxStrong": 6,
+      "maxDegree": 6,
+      "counts": {
+        "asserts": 2864,
+        "banks": 1,
+        "rows": 13,
+        "directions": 104,
+        "intervals": 460,
+        "binarySteps": 2874,
+        "midpointTests": 2478,
+        "radialFeatures": 115,
+        "lorentzFeatures": 118,
+        "exhaustiveEdges": 1455,
+        "selectedArcs": 59,
+        "allStrongArcs": 60,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-6",
+      "n": 14,
+      "M": 3,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 66,
+      "selectedArcs": 63,
+      "maxStrong": 7,
+      "maxDegree": 7,
+      "counts": {
+        "asserts": 4470,
+        "banks": 1,
+        "rows": 14,
+        "directions": 168,
+        "intervals": 500,
+        "binarySteps": 3793,
+        "midpointTests": 3293,
+        "radialFeatures": 184,
+        "lorentzFeatures": 199,
+        "exhaustiveEdges": 2383,
+        "selectedArcs": 63,
+        "allStrongArcs": 66,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-7",
+      "n": 15,
+      "M": 4,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 70,
+      "selectedArcs": 69,
+      "maxStrong": 8,
+      "maxDegree": 8,
+      "counts": {
+        "asserts": 6252,
+        "banks": 1,
+        "rows": 15,
+        "directions": 240,
+        "intervals": 526,
+        "binarySteps": 4308,
+        "midpointTests": 3669,
+        "radialFeatures": 250,
+        "lorentzFeatures": 279,
+        "exhaustiveEdges": 3380,
+        "selectedArcs": 69,
+        "allStrongArcs": 70,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-8",
+      "n": 16,
+      "M": 1,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 76,
+      "selectedArcs": 60,
+      "maxStrong": 6,
+      "maxDegree": 6,
+      "counts": {
+        "asserts": 1941,
+        "banks": 1,
+        "rows": 16,
+        "directions": 64,
+        "intervals": 580,
+        "binarySteps": 2594,
+        "midpointTests": 2378,
+        "radialFeatures": 67,
+        "lorentzFeatures": 75,
+        "exhaustiveEdges": 909,
+        "selectedArcs": 60,
+        "allStrongArcs": 76,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-9",
+      "n": 17,
+      "M": 2,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 86,
+      "selectedArcs": 75,
+      "maxStrong": 7,
+      "maxDegree": 6,
+      "counts": {
+        "asserts": 3821,
+        "banks": 1,
+        "rows": 17,
+        "directions": 136,
+        "intervals": 654,
+        "binarySteps": 4137,
+        "midpointTests": 3667,
+        "radialFeatures": 152,
+        "lorentzFeatures": 171,
+        "exhaustiveEdges": 2012,
+        "selectedArcs": 75,
+        "allStrongArcs": 86,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-10",
+      "n": 8,
+      "M": 3,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 30,
+      "selectedArcs": 29,
+      "maxStrong": 5,
+      "maxDegree": 5,
+      "counts": {
+        "asserts": 2399,
+        "banks": 1,
+        "rows": 8,
+        "directions": 96,
+        "intervals": 220,
+        "binarySteps": 1692,
+        "midpointTests": 1417,
+        "radialFeatures": 80,
+        "lorentzFeatures": 92,
+        "exhaustiveEdges": 1166,
+        "selectedArcs": 29,
+        "allStrongArcs": 30,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-11",
+      "n": 9,
+      "M": 4,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 34,
+      "selectedArcs": 34,
+      "maxStrong": 6,
+      "maxDegree": 6,
+      "counts": {
+        "asserts": 3515,
+        "banks": 1,
+        "rows": 9,
+        "directions": 144,
+        "intervals": 244,
+        "binarySteps": 1988,
+        "midpointTests": 1671,
+        "radialFeatures": 110,
+        "lorentzFeatures": 135,
+        "exhaustiveEdges": 1751,
+        "selectedArcs": 34,
+        "allStrongArcs": 34,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    },
+    {
+      "name": "random-12",
+      "n": 10,
+      "M": 1,
+      "c": [
+        "4",
+        "5"
+      ],
+      "s": [
+        "3",
+        "5"
+      ],
+      "strongArcs": 44,
+      "selectedArcs": 34,
+      "maxStrong": 6,
+      "maxDegree": 5,
+      "counts": {
+        "asserts": 1193,
+        "banks": 1,
+        "rows": 10,
+        "directions": 40,
+        "intervals": 322,
+        "binarySteps": 1458,
+        "midpointTests": 1362,
+        "radialFeatures": 45,
+        "lorentzFeatures": 45,
+        "exhaustiveEdges": 544,
+        "selectedArcs": 34,
+        "allStrongArcs": 44,
+        "primitiveRows": 0,
+        "prefixes": 0,
+        "editedStrongEdges": 0,
+        "changedFeatures": 0,
+        "unchangedFeatures": 0,
+        "markRefChanges": 0,
+        "exactDegenerate": 0
+      }
+    }
+  ]
+}
