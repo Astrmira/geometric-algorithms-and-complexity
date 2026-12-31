@@ -1,0 +1,39 @@
+# Exact continuous critical15 deformation and nonconvexity on one fixed physical fourteen-core
+
+## Literal coordinates and main conclusions
+
+The fixed fourteen-core is the current main7 sixteen-site integer stock with original zero-based labels6 and9 removed; its remaining labels are reindexed 0..13 in original order. Use source scale 10^14 and the following three rational normalized inserted points (literal data in input.json):
+- X=(-2017/40000,96513/500000,101839/1000000), the preceding verified true critical15.
+- Y=(-49299/1000000,192667/1000000,102309/1000000), new genuine pair-neighbor variant (physical integer multiply by source scale).
+- Z=(-7223887/100000000,4935621/25000000,898333/10000000), farther genuine critical insertion.
+
+All three give true ordinary threshold-three critical fifteen-stocks. Exact independent endpoint catalogues have 180,179,180 ordinary triples respectively, zero safe fives, and the independent signed circuit test (8008 circuits per endpoint) agrees. Inserted-label actual pair-neighbor sets:
+X: {0,1,2,4,6,7,9,11,12,13};
+Y: {0,1,2,4,6,7,9,10,11,12,13};
+Z: {0,1,2,6,7,9,11,12,13}.
+
+**Every real point along the entire straight segment XY yields a true critical15**, including its non-general-position event. Exactly one distinct real old-score wall root along this segment; the two open intervals and the root itself all have zero safe fives. The first interval has180 triples and no pair with core10; the second179 and an actual pair with core10; the wall itself179 triples and that pair still absent. All inserted sites distinct from every fixed core site along the line, verified rationally. Thus actual ball catalogue can change along a continuous family of critical stocks without ever producing a safe five.
+
+The critical insertion locus of this same core is **not convex**. The direct segment XZ between genuine critical endpoints has five wall events; three interior open intervals each have one safe five. The direct segment YZ has six events and similarly several noncritical interior intervals. All intervals and exact event points are evaluated, not merely samples at uniform t. This does not assert the full locus is disconnected.
+
+## Exact line algorithm including algebraic degeneracies
+
+For the fixed core, use physical lifted rows Y_i=(p_i,1,||p_i||²) and pole row e=(0,0,0,0,1), with positive norm-square coefficient sign excluded. For each old strict trace T of size1,2,3 enumerate all its compatible oriented weak extreme score rays. The old score cone is full-dimensional if T is true and pointed since fixed rows span rank5. Its extreme rays have four independent active zero rows; compute exact cofactor kernels, signs at all fixed sites and pole. A weak orientation is compatible when no nonzero sign conflicts, including the negative pole. As usual a true old T is exactly one whose compatible rays collectively give nonzero support on every row; summing finitely many compatible rays produces strict score. Keep only actual true old T.
+
+At a new distinct physical point x, a true old T survives as an exact trace with x excluded iff some compatible weak ray has strictly negative score at x. Necessity follows by expressing an actual strict score as conic combination of weak extreme rays. Sufficiency: perturb that weak ray toward any strict witness of the same old T, by a sufficiently small positive mixing coefficient so its strict x sign remains. The same argument with positive sign proves existence of exact extended trace T+x. This is true even if the enlarged stock is nongeneric; only the old fixed core is rank5 GP. Thus full ordinary triples on the enlarged fifteen-stock come from old triples surviving with x negative, and true old pairs extending with x positive. New-anchor exact pair neighbors come from true old singletons with x positive.
+
+Along a rational segment x(t)=x0+t(x1−x0), each fixed score ray is a fixed rational polynomial in t of degree at most two. Normalize by a positive denominator and integer gcd without changing its sign. For each polynomial explicitly compute all real roots: rational roots by the quadratic formula if the discriminant is a perfect square (or linear case), otherwise represent by the primitive irreducible integer quadratic with positive leading coefficient and its root sign. Identical irrational roots necessarily have identical primitive minimal polynomials and root sign. For each irrational root, bound the square root discriminant using exact integer isqrt on D·2^(2b); dividing by 2^b supplies strict rational isolating bounds. Refine b until all distinct roots in (0,1) have strictly disjoint intervals within (0,1); rational roots are exact tokens. Roots equal endpoints are handled separately, and an identically-zero polynomial remains zero throughout.
+
+Between consecutive roots choose an exact rational sample from the isolating intervals; every polynomial keeps the same sign throughout that open cell. At each event root, those polynomials containing that root score exactly zero; all other polynomial signs equal both adjacent intervals by continuity and the isolation certificate. This exactly enumerates all ray signs at all real parameters, including zero signs at nongeneric events. Use the complete strict survival/extension criterion above at every event, open interval and endpoints. No zero score is treated as a strict trace sign. Distinctness of inserted site from each fixed site along each segment is checked by exact affine coordinate comparison. The replay stores full triple masks and pair-neighbor lists and checks every five-set in each cell.
+
+The single XY event is an irrational quadratic root lying at t≈0.9345655278959022, with exact primitive integer quadratic and rational bounds in the replay. XZ has five events/six open intervals, YZ six events/seven open intervals, with exact lists of one-safe-five intervals and events. The strict endpoint catalogues are independently rechecked from full physical ordinary sphere score rays plus Gordan signed circuits.
+
+## Protected safe-five obstruction for arbitrary two insertions on XY
+
+On the entire XY segment, including its algebraic wall point, the fixed core labels R={3,5,8} are absent pair neighbors of the inserted point. This follows from every exact neighbor list in the path replay. The triple R itself is not a true ordinary trace in the fixed fourteen-core, independently checked by the actual old score-ray catalogue.
+
+For ANY two distinct inserted points x,y on this segment, the same fixed core plus x,y has the safe five R∪{x,y}. Pair traces can never be created by adding further outsiders, so each of x and y stays pair-nonadjacent to every R label in the full sixteen-stock. Every ordinary three-trace induces a connected exact-pair graph (the monograph pair-local connectivity lemma; also by nearest-site paths inside a strict selecting ball). A triple with one of x,y and two R labels would have an isolated inserted vertex; a triple x,y,r would have isolated r. The only remaining triple R is absent already in the fixed core. Thus all ten triples of this five-set are absent and arbitrary double insertion along this real continuum cannot attain no-safe-five. This is a genuine continuum two-point subfamily exclusion, NOT all points of the fixed-core insertion space.
+
+## Replay
+
+Run python verify.py using standard library only. The input contains all literal fixed-base coordinates and the three exact inserted endpoints; it verifies the full path catalogue by rational and quadratic-algebraic sign isolation, strict events, distinctness, and independent physical endpoint catalogues. Generated replay hash pinned in manifest. Unrestricted H(16,3) remains 11/12 unresolved; this packet gives an exact connected finite critical15 deformation and nonconvexity of its insertion locus plus a protected-safe-five continuum obstruction.
