@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 15175,
+      "sha256": "e177de9d876bf54d95a7f130b68b8c1c4276f1db18a9e40088a07546630006fb"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 5633,
+      "sha256": "22e50d8e489a5f5f7ffc1b6bb586be34481a774e5efd20ee2eb1456c920a3526"
+    },
+    {
+      "file": "replay.json.gz.b64",
+      "bytes": 7909,
+      "sha256": "9e48269d1d40dd04f3c7b61f29efa94e4c7fdea2d695e58d9e4a1c6b683522de"
+    }
+  ],
+  "entry": "python -B verify.py INVERSION_PACKET/replay.json",
+  "output": {
+    "file": "replay.json",
+    "bytes": 103668,
+    "sha256": "b244994bf2eb088eabc7408e57bcbc67ef90422a82ef2f653420b19d1914a009"
+  },
+  "dependency": "Exact full-stock checked inverse/local deletion catalogue replay.json"
+}
