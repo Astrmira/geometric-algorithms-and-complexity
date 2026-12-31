@@ -1,0 +1,53 @@
+{
+  "scope": "Case183, one symmetry orbit of 5 labelled raw masks of low-induced-C5; exact necessary actual prime min6 no-safe-five full25+page+local true link constraints.",
+  "case": 183,
+  "orbit_size": 5,
+  "base_vars": 777310,
+  "base_clauses": 6862539,
+  "literal_occurrences": 23417039,
+  "base_body_sha256": "a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283",
+  "base64_length": 169768,
+  "raw_bytes": 380554,
+  "raw_sha256": "711b7bf842961ad5f049de65b4e80794f593969ac75ef6649ee61203f0046736",
+  "local_sha256": "0bb1cff97afcfd9d4f8ca1f0cb03c942f9708f224b2663cbb708f10a03901b03",
+  "local_clauses": 1573,
+  "local_vars": 18,
+  "trimmed_unit_witnesses": 11181,
+  "core_clauses": 5316,
+  "rup_additions": 124,
+  "chunks": [
+    {
+      "file": "proof-part-00.b64",
+      "length": 40000,
+      "sha256": "723c0aa7e7fbe6db35027d6b1f42b6c8eb7e36ee735ce5001e36fb080f1d5217"
+    },
+    {
+      "file": "proof-part-01.b64",
+      "length": 40000,
+      "sha256": "1504112017ae633ac3065fd191714e3fa11fdf27167a20d74f727d9817be2017"
+    },
+    {
+      "file": "proof-part-02.b64",
+      "length": 40000,
+      "sha256": "efe57d921d5662c0d882280d5da9248b28325d32bc8d425d4f218207351ee0f3"
+    },
+    {
+      "file": "proof-part-03.b64",
+      "length": 40000,
+      "sha256": "c06834e6d9f8e527a3d18c7a85b6229a94c273c2332df5767203131ee0415e34"
+    },
+    {
+      "file": "proof-part-04.b64",
+      "length": 9768,
+      "sha256": "818266249c7793e9c6beb582791b5cfb367398db393c5ca56bdf65f86d0757c3"
+    }
+  ],
+  "reps_file": "low-reps.json",
+  "high_file": "high-masks.b64",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "pysat_version": "1.9.dev28",
+  "base_full_dimacs_sha256": "de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed",
+  "retained_base_clause_indices": 16313
+}
