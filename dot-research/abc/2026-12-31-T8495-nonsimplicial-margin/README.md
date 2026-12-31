@@ -1,0 +1,3 @@
+# T8495 — nonsimplicial query tie dimension and box Gaussian coefficient
+
+Exact fixed-stock near-tie exponent is least proper hull face dimension carrying r vertices; coefficient is actual normal-face measure times bounded true transverse order-statistic range body. Unit box logarithmic tie-rank condensation ceil(log2 r), exact subset-sum volume coefficient, high-order r_f=ceil(theta 2^f) fixed theta in (1/2,1) universal Gaussian correction V_f=2^f/f! exp(-sqrt(2f) Phi^-1(theta)+o(sqrt(f))). Proof handles annealed rare heavy weights by truncation concentration and symmetric unimodal Gaussian convolution. Sequential fixed-stock t→0 then f→infty, no uniform remainder; no below-M3 atlas proof. Root exact native replay MATCH.
