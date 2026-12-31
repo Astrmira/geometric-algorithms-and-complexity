@@ -1,0 +1,27 @@
+{
+  "title": "Exact weighted marked pressure transferred to correlated true retained conic guard windows",
+  "scope": "Finite common-index atom groups, true retained guard windows, finite rectangular endpoint-origin color marks, continuous nonnegative weights. Exact coefficient integral of local pressure all moments; physical allowed-color realization separate.",
+  "files": {
+    "proof.md": {
+      "sha256": "5174e2dfb0586234bfbe2d4eb0f1f6dae64fef6731350292dcb0aa8446411ecc",
+      "bytes": 15744
+    },
+    "check.py": {
+      "sha256": "3383c9e4dc7d5c0e06b01a3ea18a86608868e895beeca6a26dfd297b0f8585b9",
+      "bytes": 2392
+    },
+    "result.txt": {
+      "sha256": "9c12b005c81521d4b0296e0bb73168b97c71df1640509b4c0de03cdf2af73ae0",
+      "bytes": 27
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 350 5780 350 350 350",
+  "controls": "350 true rational guard-window banks,5780 deletion losses,350 aggregate dependency bounds,350 block cut inequalities,350 monotone insertions",
+  "dependencies": [
+    "c4_line_conic_renewal_single_atom_constant_final",
+    "c4_common_index_multi_atom_exact_constant_final",
+    "c4_marked_shape_transport_lower_final",
+    "c4_weighted_mark_pressure_capacity_final"
+  ]
+}

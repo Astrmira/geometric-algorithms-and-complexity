@@ -1,0 +1,3 @@
+# Workload-aware ANN degree, local Delaunay classification, true marked pressure
+
+A1: exact intrinsic query-subspace degree and opposite-fold angular-tube reduction for arbitrary ambient data, including affine workloads. Local strict progress, not exact transcript or measured speed. B5: exact side-ground Delaunay two-trace characterization and prescribed-ground sharp counts, with general global bound 3m-5 but no sharpness claim globally. C4: exact weighted marked pressure for correlated true retained conic guard windows; physical shape colors require separate geometry. All proofs and native controls were independently audited and executed, and scope boundaries are explicit.
