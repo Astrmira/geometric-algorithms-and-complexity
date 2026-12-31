@@ -232,7 +232,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "inverting_walks_and_counting_matrix_layers",
          "sampling_paths_and_bracketing_crossings_on_contact_sheets",
          "an_order_cut_and_two_records_with_the_same_terminal_line",
-         "forest_marginals_normals_and_taylor_coefficients_by_height")
+         "forest_marginals_normals_and_taylor_coefficients_by_height",
+         "stationary_windows_cycle_weights_and_three_step_buffers",
+         "local_pivots_incidence_normals_and_mixed_jets")
 
 
 def main():
