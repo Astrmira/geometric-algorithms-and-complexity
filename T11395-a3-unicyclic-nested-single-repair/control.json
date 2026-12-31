@@ -1,0 +1,405 @@
+{
+  "stocks": 806,
+  "graphs": 1266,
+  "bridges": 3207,
+  "blocks": 4473,
+  "nontrivialBlocks": 958,
+  "blocksWithRays": 4368,
+  "multiRayBlocks": 1651,
+  "maxRays": 4,
+  "bridgeCutPairs": 20455,
+  "rayPairs": 2479,
+  "aux": 6414,
+  "blocked": 71,
+  "shrinkSteps": 71,
+  "secondSteps": 0,
+  "rows": 39056,
+  "exitRows": 19945,
+  "internalRows": 13684,
+  "externalRows": 7281,
+  "dominance": 222,
+  "flips": 1331,
+  "zero": 7,
+  "originalBridgeCrosses": 8,
+  "newEdges": 5233,
+  "wholePairs": 26691,
+  "residualEdges": 1957,
+  "internalResidual": 1674,
+  "bridgeResidual": 283,
+  "directedReplacements": 1292,
+  "coveredDirectedRows": 3828,
+  "commonBlocked": 16,
+  "commonNested": 0,
+  "commonStrictShorter": 16,
+  "sparseEdges": 7195,
+  "sparseResidual": 1926,
+  "capSum": 3895,
+  "sparsePairs": 18113,
+  "allInputGraphs": 4806,
+  "trees": 308,
+  "unicyclic": 958,
+  "tiedGraphs": 237,
+  "nonGabriel": 646,
+  "retainedGabriel": 3373,
+  "shortCycleChecks": 2711,
+  "scaleEdgeChecks": 1292,
+  "strictCycles": 870,
+  "armEdges": 1847,
+  "centralEdges": 1740,
+  "cycleCrossings": 173,
+  "controlSmallRplane": 457,
+  "nestedSuffixRows": 16179,
+  "nestedSets": 3828,
+  "singleDirection": 1292,
+  "singleShort": 1287,
+  "singleLong": 5,
+  "hardestTargetMembership": 1292,
+  "minNeighborLong": 5,
+  "minNeighborShort": 1287,
+  "maxMinRatioSq": 1.0621761658031088,
+  "edgePairs": 646,
+  "pairOver2": 0,
+  "pairOver2SingleResidual": 0,
+  "maxPairRatio": 1.9807365584795515,
+  "pairExamples": [],
+  "minLongExamples": [
+    {
+      "P": [
+        [
+          -2,
+          15
+        ],
+        [
+          -16,
+          -17
+        ],
+        [
+          2,
+          -12
+        ],
+        [
+          -8,
+          -14
+        ],
+        [
+          -5,
+          0
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "E": [
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "C": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "ee": [
+        2,
+        4
+      ],
+      "s": 4,
+      "v": 3,
+      "hardest": 1,
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "ratio2": 1.0621761658031088
+    },
+    {
+      "P": [
+        [
+          -2,
+          15
+        ],
+        [
+          -16,
+          -17
+        ],
+        [
+          2,
+          -12
+        ],
+        [
+          -8,
+          -14
+        ],
+        [
+          -5,
+          0
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "E": [
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "C": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "ee": [
+        2,
+        4
+      ],
+      "s": 4,
+      "v": 3,
+      "hardest": 1,
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "ratio2": 1.0621761658031088
+    },
+    {
+      "P": [
+        [
+          -2,
+          17
+        ],
+        [
+          -9,
+          3
+        ],
+        [
+          -14,
+          6
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          -3,
+          18
+        ]
+      ],
+      "E": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "C": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "ee": [
+        1,
+        4
+      ],
+      "s": 4,
+      "v": 2,
+      "hardest": 2,
+      "targets": [
+        1,
+        2
+      ],
+      "ratio2": 1.0153256704980842
+    },
+    {
+      "P": [
+        [
+          -2,
+          17
+        ],
+        [
+          -9,
+          3
+        ],
+        [
+          -14,
+          6
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          -3,
+          18
+        ]
+      ],
+      "E": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "C": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "ee": [
+        1,
+        4
+      ],
+      "s": 4,
+      "v": 2,
+      "hardest": 2,
+      "targets": [
+        1,
+        2
+      ],
+      "ratio2": 1.0153256704980842
+    },
+    {
+      "P": [
+        [
+          -2,
+          17
+        ],
+        [
+          -9,
+          3
+        ],
+        [
+          -14,
+          6
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          -3,
+          18
+        ]
+      ],
+      "E": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "C": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "ee": [
+        1,
+        4
+      ],
+      "s": 4,
+      "v": 2,
+      "hardest": 2,
+      "targets": [
+        1,
+        2
+      ],
+      "ratio2": 1.0153256704980842
+    }
+  ]
+}
