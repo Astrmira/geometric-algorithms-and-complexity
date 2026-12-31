@@ -1,0 +1,388 @@
+{
+  "stats": {
+    "metricForcedArcs": 5334,
+    "euclideanForcedArcs": 5334,
+    "oracleTranscriptChecks": 126,
+    "stockTriangleChecks": 97563,
+    "queryTriangleChecks": 162675,
+    "expansionBoundChecks": 141,
+    "sortedStockPairs": 1792,
+    "sortedPairPops": 1701,
+    "sortedConflictPairs": 403,
+    "sortedComponents": 69,
+    "sortedStageChecks": 31,
+    "metricRouteRows": 6163,
+    "metricBadRows": 5426,
+    "metricApproxChoices": 5466,
+    "metricBadTransitions": 2237,
+    "metricProgressChecks": 5466,
+    "sparseStateRecords": 431,
+    "sparseNeighborEntries": 2178,
+    "sparseStateAudits": 433,
+    "sparseMassAudits": 433,
+    "sparseStateCountTests": 4774,
+    "sparseEmptyCountTests": 75,
+    "sparseGroupTests": 1564,
+    "sparseRowTests": 1665,
+    "sparseRawTests": 75,
+    "sparseNonstateGaps": 75,
+    "rankwiseSetChecks": 18536,
+    "earlyExactRankChecks": 10716,
+    "earlyIncludedLabelChecks": 10716,
+    "zeroRankChecks": 1043,
+    "nonexactRankChecks": 272,
+    "partialFinalCuts": 337,
+    "centerCutoffTies": 530,
+    "tiedQueryControls": 188,
+    "tiedRankRequests": 882,
+    "prefixMassChecks": 433,
+    "partialClusterOutputs": 18012,
+    "actualScoreRequests": 21940,
+    "seedChecks": 242,
+    "topRequests": 1694,
+    "centerEnumerations": 1510,
+    "centerScores": 19283,
+    "countCalls": 4849,
+    "earlyCountNo": 28,
+    "countBrackets": 4774,
+    "zeroCases": 149,
+    "rootFar": 35,
+    "lowGapCertificates": 1510,
+    "gapSearches": 1510,
+    "bigGapSearches": 476,
+    "additiveRankChecks": 18012,
+    "weakFactorChecks": 18536,
+    "rootFarCertificates": 35,
+    "asserts": 478753,
+    "banks": 6,
+    "sites": 147,
+    "events": 31,
+    "activeNodes": 433,
+    "minPairChecks": 3993,
+    "priorityChecks": 141,
+    "eventMassChecks": 433,
+    "dropEdges": 141,
+    "chainChecks": 147,
+    "eventSeparationChecks": 3993,
+    "gapSeparationChecks": 31,
+    "eventAncestorChecks": 1731,
+    "eventEqualityDrops": 141,
+    "chargePairs": 1138,
+    "sameDropPackingChecks": 7635,
+    "intervalRecords": 2276,
+    "intervalNodes": 404,
+    "intervalBalanceChecks": 404,
+    "intervalQueries": 47799,
+    "intervalEndpointChecks": 4552,
+    "intervalAllStateChecks": 1437,
+    "intervalOutput": 220586,
+    "explicitUnionArcs": 2410,
+    "pairInclusionChecks": 3584,
+    "queryControls": 0,
+    "queryRows": 0,
+    "localScales": 0,
+    "queryProbes": 0,
+    "badRows": 0,
+    "approxChoices": 0,
+    "strongProgress": 0,
+    "badToBad": 0,
+    "smallerScales": 0,
+    "ancestorChanges": 0,
+    "ancestorScoreChecks": 0,
+    "chainTransitions": 0,
+    "maxBadH": 0
+  },
+  "banks": [
+    {
+      "name": "Manhattan-grid",
+      "n": 25,
+      "queryPoints": 31,
+      "A": "256",
+      "expansion": [
+        "5",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "6103515625",
+        "1"
+      ],
+      "events": 4,
+      "intervalRecords": 600,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "64"
+      ],
+      "q": {
+        "queries": 31,
+        "topRequests": 217,
+        "gapSearches": 170,
+        "bigGapSearches": 0,
+        "maxHops": 1,
+        "maxCountCalls": 3,
+        "maxProbeScores": 49,
+        "rootFar": 21,
+        "zeroCases": 26
+      }
+    },
+    {
+      "name": "Chebyshev-grid",
+      "n": 25,
+      "queryPoints": 31,
+      "A": "1024",
+      "expansion": [
+        "9",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "1853020188851841",
+        "1"
+      ],
+      "events": 3,
+      "intervalRecords": 600,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16"
+      ],
+      "q": {
+        "queries": 31,
+        "topRequests": 217,
+        "gapSearches": 177,
+        "bigGapSearches": 0,
+        "maxHops": 1,
+        "maxCountCalls": 3,
+        "maxProbeScores": 49,
+        "rootFar": 14,
+        "zeroCases": 26
+      }
+    },
+    {
+      "name": "weighted-tree-external",
+      "n": 24,
+      "queryPoints": 47,
+      "A": "256",
+      "expansion": [
+        "7",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "678223072849",
+        "1"
+      ],
+      "events": 9,
+      "intervalRecords": 174,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "100",
+        "400",
+        "1600",
+        "6400",
+        "115792089237316195423570985008687907890701045026943795020428790825407632903121",
+        "13407807929942597099574024998205846127479365820592393377723561443721764030089757869295098565526203365591248165285943848706943561777470631707541487155680036"
+      ],
+      "q": {
+        "queries": 47,
+        "topRequests": 329,
+        "gapSearches": 305,
+        "bigGapSearches": 156,
+        "maxHops": 3,
+        "maxCountCalls": 7,
+        "maxProbeScores": 18,
+        "rootFar": 0,
+        "zeroCases": 24
+      }
+    },
+    {
+      "name": "cycle-geodesic",
+      "n": 25,
+      "queryPoints": 37,
+      "A": "256",
+      "expansion": [
+        "5",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "6103515625",
+        "1"
+      ],
+      "events": 9,
+      "intervalRecords": 600,
+      "eventScalesSq": [
+        "0",
+        "1",
+        "4",
+        "16",
+        "64",
+        "256",
+        "1024",
+        "4096",
+        "16384",
+        "65536"
+      ],
+      "q": {
+        "queries": 37,
+        "topRequests": 259,
+        "gapSearches": 234,
+        "bigGapSearches": 0,
+        "maxHops": 1,
+        "maxCountCalls": 6,
+        "maxProbeScores": 44,
+        "rootFar": 0,
+        "zeroCases": 25
+      }
+    },
+    {
+      "name": "ultrametric-huge-gaps",
+      "n": 32,
+      "queryPoints": 64,
+      "A": "1024",
+      "expansion": [
+        "2",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "65536",
+        "1"
+      ],
+      "events": 5,
+      "intervalRecords": 62,
+      "eventScalesSq": [
+        "0",
+        "1267650600228229401496703205376",
+        "1606938044258990275541962092341162602522202993782792835301376",
+        "2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376",
+        "2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376",
+        "3273390607896141870013189696827599152216642046043064789483291368096133796404674554883270092325904157150886684127560071009217256545885393053328527589376"
+      ],
+      "q": {
+        "queries": 64,
+        "topRequests": 448,
+        "gapSearches": 416,
+        "bigGapSearches": 320,
+        "maxHops": 5,
+        "maxCountCalls": 5,
+        "maxProbeScores": 10,
+        "rootFar": 0,
+        "zeroCases": 32
+      }
+    },
+    {
+      "name": "equilateral-spike-oracle",
+      "n": 16,
+      "queryPoints": 32,
+      "A": "256",
+      "expansion": [
+        "16",
+        "1"
+      ],
+      "metricPackingUpper": [
+        "72057594037927936",
+        "1"
+      ],
+      "events": 1,
+      "intervalRecords": 240,
+      "eventScalesSq": [
+        "0",
+        "4"
+      ],
+      "q": {
+        "queries": 32,
+        "topRequests": 224,
+        "gapSearches": 208,
+        "bigGapSearches": 0,
+        "maxHops": 1,
+        "maxCountCalls": 1,
+        "maxProbeScores": 31,
+        "rootFar": 0,
+        "zeroCases": 16
+      }
+    }
+  ],
+  "nonexactWitness": {
+    "A": "256",
+    "metric": "Manhattan-grid",
+    "queryDistances": [
+      "1000",
+      "1001",
+      "1002",
+      "1003",
+      "1004",
+      "1001",
+      "1002",
+      "1003",
+      "1004",
+      "1005",
+      "1002",
+      "1003",
+      "1004",
+      "1005",
+      "1006",
+      "1003",
+      "1004",
+      "1005",
+      "1006",
+      "1007",
+      "1004",
+      "1005",
+      "1006",
+      "1007",
+      "1008"
+    ],
+    "den": "1",
+    "k": 3,
+    "seed": 9,
+    "output": [
+      0,
+      1,
+      2
+    ],
+    "rank": 3,
+    "trueDistSqNumerator": "1002001",
+    "outputDistSqNumerator": "1004004"
+  },
+  "lower": [
+    {
+      "n": 2,
+      "metricForcedArcs": 2,
+      "euclideanForcedArcs": 2,
+      "allNoHitBudgetChecks": 2
+    },
+    {
+      "n": 4,
+      "metricForcedArcs": 12,
+      "euclideanForcedArcs": 12,
+      "allNoHitBudgetChecks": 4
+    },
+    {
+      "n": 8,
+      "metricForcedArcs": 56,
+      "euclideanForcedArcs": 56,
+      "allNoHitBudgetChecks": 8
+    },
+    {
+      "n": 16,
+      "metricForcedArcs": 240,
+      "euclideanForcedArcs": 240,
+      "allNoHitBudgetChecks": 16
+    },
+    {
+      "n": 32,
+      "metricForcedArcs": 992,
+      "euclideanForcedArcs": 992,
+      "allNoHitBudgetChecks": 32
+    },
+    {
+      "n": 64,
+      "metricForcedArcs": 4032,
+      "euclideanForcedArcs": 4032,
+      "allNoHitBudgetChecks": 64
+    }
+  ]
+}
