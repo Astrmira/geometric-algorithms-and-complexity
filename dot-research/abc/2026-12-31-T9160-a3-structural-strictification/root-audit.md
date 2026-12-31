@@ -1,0 +1,2 @@
+# Root review
+Checked weak hull-side outward strictification, collinear last layer parabolic chain, nesting and rational perturbation bounds, preserved segment conflicts and selected fan order/reference including original opposite rays. The original distance predicates and edge price are never perturbed. All three native controls independently reproduced full exact JSON: 1021386 structural, 1886422 weak-local, 2138921 stronger GP assertions. The prior annotated DP is not reimplemented; this is a valid reduction of the structural GP assumption.
