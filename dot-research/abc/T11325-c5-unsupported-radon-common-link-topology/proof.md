@@ -1,0 +1,38 @@
+# Common links in the unsupported Radon-triangle complex
+
+## Definitions and theorem
+
+Let X=(x_i) be n points in R^4 in affine general position (every subset of at most five affinely independent). In the C5 application x_i=(p_i,||p_i||^2), for a genuine finite R^3 stock with no five cospherical (and, in our controls, no four coplanar). Define a triple A to be unsupported if no disjoint triple B has conv(A)∩conv(B)≠∅. Write U for the family of unsupported triples. Under GP every such intersection of disjoint triangles is a strict relative-interior 3+3 Radon partition of the six labels. This family is NOT the same as ordinary ball three-traces, signed caps, or their complements: any 3+3-supported triple is non-cap on both sides, hence non-trace for an ordinary ball, but an unsupported triple need not be a cap or trace.
+
+For distinct labels u,v, let G_uv have vertex set V\{u,v} (including isolated vertices) and edge ab precisely when both uab,vab belong to U. Then:
+
+1. For every w∉{u,v}, G_uv−w is planar.
+2. For n≥6, put m=n−2 and E_m=floor(m(3m−9)/(m−2)). Then e(G_uv)≤E_m, and if d_U(ab)=#{w:abw∈U},
+   Σ_ab binom(d_U(ab),2)=Σ_uv e(G_uv)≤binom(n,2) E_m.
+3. Consequently
+   |U|≤binom(n,2)(1+sqrt(1+8E_m))/6 = O(n^{5/2}).
+4. For any fixed k, the fraction of k-subsets having all triples supported is ≥1−binom(k,3)|U|/binom(n,3), so tends to one as n→∞. In particular for k=5, the explicit bound guarantees at least one such subset for n≥611 (use E_m≤3m−4 and m≥609). Such a 5-set is safe for all signed affine caps and hence all ordinary balls, but this argument does NOT resolve n=16 or imply a finite unrestricted H(16,3) closure.
+
+For n≤5 all triples are unsupported because no disjoint pair of triples exists. When n=6, m=4, E_m=6 (all possible graph edges); the theorem remains valid. For n<6 use the trivial complete graph bounds rather than the planar edge formula.
+
+## Proof
+
+Take third distinct anchor w. Realize the simplicial join [3]*(G_uv−w) by the three actual points u,v,w and the remaining graph labels, with each simplex the corresponding straight convex hull. Its maximal simplices are triangles, each containing one of the three anchors and an edge of G_uv−w. Any two simplices whose combined labels number at most five intersect in exactly the convex hull of their common labels by affine independence (unique affine barycentrics). In particular this covers all pairs sharing a vertex, and every pair with at least one simplex of dimension ≤1. A disjoint pair of triangles must have distinct anchors; at least one anchor is u or v. Its triangle belongs to U by definition of G_uv, so the two actual triangles are disjoint. Thus the whole realization is an injective PL embedding, including isolated vertices and the appropriate anchor edges.
+
+By the classical graph case of Grünbaum's join embeddability theorem, if a finite graph G has G*[3] PL embedded in R^4, G is planar. This is explicitly stated in A. Skopenkov, A short exposition of S. Parsa's theorems on intrinsic linking and non-realizability, arXiv:1808.08363v3, Remark 3(a), pp.1–2. The cited original is B. Grünbaum, Imbeddings of simplicial complexes, Comment. Math. Helv. 44 (1969), 502–513. Source https://arxiv.org/pdf/1808.08363 . We use the planar implication, not merely the weaker linkless statement in its Theorem 1. This proves item 1.
+
+Summing Euler's planar edge bound e(G−w)≤3(m−1)−6 over w yields (m−2)e(G)≤m(3m−9). The double count for item 2 is of unordered pairs of distinct triples in U sharing exactly one pair ab: their third labels u,v give edge ab in G_uv. The mean d_U is 3|U|/binom(n,2); apply convexity of t(t−1)/2 to get d_mean(d_mean−1)≤2E_m, proving item 3. For item 4 count each bad k-set by the number of unsupported triples it contains. For k=5 the fraction is bounded above by 5(1+sqrt(1+8E_m))/(n−2); it is strictly less than one at m≥609, since (m/5−1)^2 > 24m−31 follows from m²−610m+800>0. The proof uses no convexity beyond GP; physical lift convexity is relevant to the C5 interpretation only.
+
+## Related stronger asymptotic result, not our new claim
+
+Adiprasito's public preprint Combinatorial Lefschetz theorems beyond positivity, arXiv:1812.10454, §1.6(3), inequality (1), states f_d≤(d+2)f_(d−1) for PL-embeddable d-complexes in R^(2d), as a resolution of the Grünbaum–Kalai–Sarkaria conjecture. Applying that stated result to the complex with full 1-skeleton and triangles U (an actual PL embedding by GP and definition) yields |U|≤4 binom(n,2), of stronger order O(n²). We note it explicitly to avoid attributing that order to this packet; see https://arxiv.org/abs/1812.10454 and public author PDF https://webusers.imj-prg.fr/~karim.adiprasito/bpa.pdf . The author's current public homepage notes this preprint has not yet been resubmitted; this packet does not depend on its validity. Our independent new result is the local common-link planar-deletion restriction and explicit degree second moment. Quadratic order is necessary even for actual convex4 stocks, since every triangular face is unsupported and neighborly simplicial4 polytopes have Θ(n²) triangles.
+
+## Exact physical controls
+
+input.json gives six genuine rational R³ stocks. The verifier uses exact integer homogeneous lift determinants (positive denominator row scaling), all C(n,6) Radon circuits, and forms U and every G_uv. For every graph and each single-vertex deletion, independently constructs a certified planar embedding using cycle augmentation by ears in biconnected blocks. Each claimed planar output is verified by directed-face incidence, a single cyclic rotation at each vertex, and Euler V−E+F=2 for every nontrivial block (equivalent to genus zero). Cut vertices and bridges glue blocks in the plane. The algorithm also checks exact finite inequalities and double counts. It uses no external packages. Run: python3 verify.py input.json > replay.json ; compare to expected.json. The proof is independent of this finite control.
+
+Three previous stocks (mother16, near_circle12, rank2_sharp16) have respectively |U|=211,102,162; second-moment sums 1783,728,1244. All 306 whole common links happen to be planar. This is not general.
+
+Three additional real integer-coordinate stocks give sharp E_m for m=5,6,7. In the 7-point example only one six-label balanced Radon partition occurs (U=33 of 35). Six apex pairs yield the full K5; e=10, every deletion planar K4. This disproves the tempting stronger assertion that every whole common link is planar. The 8-point stock has pair (1,6) and 13 edges, the 9-point stock has pair (4,8) and 16 edges: both are K2 joined to a cycle (C4 and C5) and attain the finite bound. K2 join C_(m−2) has 3m−5 edges and every single deletion planar in all m≥5 as an abstract graph; no arbitrary-size physical realization is claimed here. In particular, the full-graph planar bound 3m−6 is false in actual physical ball-lift geometry, not simply abstract graph theory. In the 8-point stock there is also one unsupported triple {2,4,6} with all three pairs non-exposed (each is one side of a strict 2+4 Radon partition); thus U cannot be reduced only to triangular faces plus repairs involving at least one exposed pair.
+
+All controls use real Euclidean norms in lifting. The stock 7/8/9 coordinates were rounded once to integer scale 10^6 and rechecked by exact determinants; they are not numerical-only labels. The verifier separately checks all original 4-label homogeneous determinants as well as all lifted 5-label determinants. It also checks the exact K2-join-cycle structure for the sharp n=8,9 graphs and the three non-exposed pairs of {2,4,6}. All claims concern the six explicit stocks or the stated theorem; no assertion about a free 16-point safe-five closure.
