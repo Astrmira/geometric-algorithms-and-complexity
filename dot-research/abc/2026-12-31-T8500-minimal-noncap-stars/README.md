@@ -1,0 +1,5 @@
+# T8500 — minimal noncaps and maximal repair-star incidence
+
+General projection reduction for minimal noncaps, exact complementary max-star facets/overlap girth >=6 in d>=3, actual 3+3 incidence and repair count coupling in d4/n16. For the preliminary k<=d assertion, if a minimal S has >=d+1 labels, choose any d+1 subset and an outside label; the convex extreme property forces a proper positive barycentric side, contradicting minimality. The d+1 case and larger cases follow alike.
+
+Root exact standard-library replay of 52 actual spherical banks reproduced canonical 25,399-byte SHA256 59a656e9f946f85936161c4ceef236183ba7764cfc787bd6558d5ff0cebb930a. 1,026 independently checked minimal missing triangles, 151 exact double-star incidences and improved C33 lower bounds. All 52 overlap graphs are forests in these controls only; not a general conjecture claim, no H16 closure.

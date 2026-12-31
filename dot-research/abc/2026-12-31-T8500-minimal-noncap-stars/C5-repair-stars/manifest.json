@@ -1,0 +1,19 @@
+{
+  "scope": "General minimal-noncap repair reduction; maximal star overlap actual face/circuit bijection and girth≥6 d≥3; stronger true-edge absent triangle vs pair Radon budgets for C5; 52 actual stocks. NOT free H16 closure.",
+  "raw_file": "physical.b64",
+  "raw_source": "Included physical.b64, identical to T8435 raw coordinate bank",
+  "raw_bytes": 33367,
+  "raw_sha256": "8bb30a2f4d715ad3d8a97bf1625082700e5d0a730d658e17a0d6ab498c9994ad",
+  "replay_file": "replay.b64",
+  "replay_bytes": 25399,
+  "replay_sha256": "59a656e9f946f85936161c4ceef236183ba7764cfc787bd6558d5ff0cebb930a",
+  "banks": 52,
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "sources": [
+    "proof.md",
+    "verify.py",
+    "replay.b64"
+  ]
+}
