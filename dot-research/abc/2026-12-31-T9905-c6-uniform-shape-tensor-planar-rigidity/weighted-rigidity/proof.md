@@ -1,0 +1,77 @@
+# Weighted HJ affine equations, degree reduction, and planar rigidity of exact generic quadrilateral similarity grids
+
+This theorem connects the uniform-flat-shape reduction to tensor algebra and Euclidean rigidity. It concerns exact similar labeled copies of a fixed convex quadrilateral S of four distinct planar points, no three collinear. The relevant generic case is that the unordered normalized positive and negative Radon weights of S differ. Exact planar similarity is not the original three-dimensional proper embedding; the latter may have infinitesimal scales and degenerations not resolved here.
+
+## 1. Complete scalar functional equation classification for any n
+
+Write the unique affine dependence of the four points, after merely relabeling its two positive and two negative entries for this analysis, as a=(p,q,-r,-s), where p,q,r,s>0 and p+q=r+s=1. Consider any scalar f on words Aⁿ, A={0,1,2,3}, with the linear weighted equation
+  Σ_{t∈A} a_t f(w(t))=0
+on every HJ line (any nonempty variable mask, any fixed other letters). We determine its full solution space.
+
+Let W be the three-dimensional kernel of the functional g↦Σa_t g(t) on R^A. It contains the constant function 1. Singleton masks imply f∈W^{⊗n}: use a basis of R^A consisting of a basis of W plus one function with nonzero contraction, and the singleton constraints kill every tensor with that fourth basis function in any coordinate. Choose centered representatives of the two-dimensional quotient W/1 by subtracting the common mean of the positive/negative pairs. Every centered representative is of the form (q u,-p u,s v,-r v). The weighted symmetric bilinear form B(g,h)=Σ a_t g(t)h(t) has constants in its radical, and on the centered two-dimensional space is pq u u'−rs v v', nondegenerate signature (1,1). Put k=sqrt(pq/(rs)); choose
+ e₊=(q,-p,s k,-r k),   e₋=(q,-p,-s k,r k).
+Then B(e₊,e₊)=B(e₋,e₋)=0 and b=B(e₊,e₋)=2pq>0.
+
+Use tensor basis 1,e₊,e₋ and decompose f by its nonconstant-coordinate support I. The two-variable mask equation forces contraction by B on every pair of positions of each tensor T_I, separately: terms with 0 or1 nonconstant among those two vanish by the defining weighted mean, and for terms with both nonconstant the remaining tensor basis identifies the support and its coefficients. In the null basis this says the coefficients of any two words of signs that swap + and − at a specified pair of opposite-sign positions have sum zero, with all other positions fixed. For support size2 this is the three-dimensional space spanned by e₊e₊, e₋e₋, e₊e₋−e₋e₊. For support size at least3, **every mixed sign tensor coefficient vanishes**: choose three positions with two equal signs and one opposite; swapping the opposite sign successively among them yields a triangle of three assignments. Every edge negates the coefficient, so the odd cycle forces zero at its starting assignment. Thus for any |I|≥3 the tensor is exactly c₊ e₊^{⊗|I|}+c₋ e₋^{⊗|I|}.
+
+Now use a three-variable mask. Contributions of lower nonconstant arity vanish by prior conditions, so each individual T_I is contracted in the selected three positions. Write μ_±=Σ a_t e_±(t)^3. For |I|=3 this gives one scalar condition c₊ μ₊+c₋ μ₋=0. For |I|≥4 the remaining pure tensors are linearly independent, hence separately c₊ μ₊=c₋ μ₋=0.
+
+The exact moment classification is
+ μ_σ=pq[(q−p)−σ sqrt(pq/(rs))(s−r)].
+A vanishing cubic moment is possible iff unordered weights {p,q}={r,s}: squaring equality gives (q−p)²/(pq)=(s−r)²/(rs), which by p+q=r+s=1 is 1/(pq)−4=1/(rs)−4, hence matching products and weight pairs. Conversely for matched weights at least one sign vanishes. Its null direction takes two values, shared by matching positive and negative weights in the corresponding order or transposed order, so its entire weighted moment sequence Σa e(t)^j vanishes for every nonnegative integer j. If the matching weights are unequal, only one sign vanishes; if all are 1/2, both do.
+
+The complete answer:
+- Generic unmatched weights: all support sizes ≥4 vanish; support size3 has a one-dimensional tensor c·(μ₋ e₊³−μ₊ e₋³). Constant dimension1, each singleton2, each pair3, each triple1. Dimension = 1+2n+3 binom(n,2)+binom(n,3).
+- Matched unequal weights: every support size≥3 is a pure tensor along the single persistent null direction; arbitrary such coefficients. Dimension = 2^n+n+2 binom(n,2). The persistent direction has only two values on the alphabet, with a positive and negative digit in each class; thus all possible high-degree dependence is through one binary letter projection, not generic four-letter interactions.
+- All four weights equal to 1/2 in the two sign groups: both null directions persist and support size≥3 is arbitrary sum of their two pure tensors. Dimension = 2^{n+1}−1+binom(n,2). Thus arbitrary higher-order dependence is through the two separate binary projections, plus the indicated low-order mixed tensors.
+
+These conditions are sufficient as well: contract along any nonempty mask. If it meets the support at 0 or1 positions the weighted mean vanishes; at 2 positions the imposed B-trace is zero; at 3 positions the generic triple combination has zero moment; higher intersections are possible only on pure persistent directions whose all moments vanish. By linearity all constraints hold. This proves the complete characterization for every n, not only fixed n controls. The argument works componentwise for vector-valued F.
+
+## 2. Exact similarity of a generic shape further kills cubic interactions
+
+Assume the unmatched generic case, and now let F:Aⁿ→R³ have the property that on every HJ line its four points are an exact labeled similar copy of S, with positive scale (reflection allowed). The fixed affine dependence of S holds in F, so the preceding theorem applies to each coordinate and F has interaction degree ≤3. Express S in the chosen basis as S(t)=s₀+u e₊(t)+v e₋(t), where u,v are independent real vectors in its plane. For any line the analogous coefficients U,V have Gram matrix proportional to the fixed Gram matrix of u,v. In particular, with constants ρ=(u·v)/||u||² and κ=||v||²/||u||²,
+ U·V = ρ ||U||²,   ||V||²=κ ||U||²,   κ>ρ².
+
+Fix a singleton variable i. Its coefficients U_i,V_i are functions of all other coordinates with interaction degree ≤2. For a triple support {i,j,k}, the preceding scalar theorem gives a single real vector c as coefficient of that support; the contributions are μ₋ c e₊(j)e₊(k) to U_i, and −μ₊ c e₋(j)e₋(k) to V_i. Apply the weighted functional independently in coordinates j,k to the identity U_i·V_i−ρ||U_i||²=0 while fixing all other coordinates. A product can survive both functionals only when each of its two factors involves BOTH j and k: otherwise one selected coordinate occurs as a constant or a single e± and weighted mean zero. Since degree≤2 in each factor, these are exactly the just displayed triple-support terms. Their contribution to ||U_i||² is zero because B(e₊,e₊)=0. Their contribution to U_i·V_i is −μ₋ μ₊ b² ||c||². Both moments and b are nonzero in the generic case, and the real Euclidean norm is positive definite; thus c=0. This holds for every triple. **Every such exact-similarity F has interaction degree at most two.** No global injectivity is required; positive-scale line similarity suffices.
+
+## 3. Planar coordinate-subcube rigidity in ambient R³
+
+Use the degree-two representation
+ F(w)=c+Σ_i[u_i e₊(w_i)+v_i e₋(w_i)]
+ + Σ_{i<j}[A_{ij} e₊(w_i)e₊(w_j)+B_{ij} e₋(w_i)e₋(w_j)
+           +C_{ij}(e₊(w_i)e₋(w_j)−e₋(w_i)e₊(w_j))],
+all vector coefficients real. Choose ζ=ρ+i sqrt(κ−ρ²). For a line put Z=V−ζ U in C³, with the complex bilinear dot product. Gram proportionality implies Z·Z=0 and Z≠0. Conversely the two real conditions follow from this complex equation. A nonzero isotropic vector z=a+ib satisfies ||a||=||b||>0 and a·b=0, so its complex line determines the real two-plane span(a,b). For Z this is exactly span(U,V). In C³ with nondegenerate dot product, any totally isotropic subspace has dimension at most one (W⊂W^⊥ gives 2 dimW≤3), so any two nonzero orthogonal isotropic vectors are proportional.
+
+For a singleton i we have
+ Z_i(w_{−i})=z_i+Σ_{j≠i}(P_{ij}e₊(w_j)+Q_{ij}e₋(w_j)),
+with z_i=v_i−ζu_i. For i<j,
+ P_{ij}=−C−ζA, Q_{ij}=B−ζC,
+ P_{ji}= C−ζA, Q_{ji}=B+ζC,
+where A,B,C are the real vector pair coefficients. In particular E_{ij}=span_C(P_{ij},Q_{ij}) is zero iff A=B=C=0 (use Im ζ>0 and reality). For two distinct context coordinates j,k, take independent two-digit differences in each of the identity Z_i·Z_i=0. The cross difference equals twice the dot product of their independent derivative differences. Since the four e-coordinate pairs are affinely noncollinear, their differences span R² and therefore E_{ij}⊥E_{ik}.
+
+Classify each coordinate i. If some nonzero E_{ij} is an isotropic line ℓ, varying digit j gives at least two distinct values of Z_i differing by a nonzero vector in ℓ, for every fixed choice of other contexts. Both are nonzero isotropic; subtracting their squares shows they are orthogonal to ℓ. The Witt bound implies both lie in ℓ. Hence all Z_i values lie in the same fixed isotropic line (every context), and the singleton i-plane is fixed. Call i type A, also including the case where Z_i is constant (no interactions). More generally i is type A whenever all singleton derivative values lie in one isotropic line ℓ_i.
+
+Otherwise no nonzero E_{ij} can be an isotropic line. Pairwise orthogonality now bounds the number of nonzero E_{ij} by3. If all are one-dimensional they are nonisotropic, pairwise orthogonal, hence independent and at most3. If one has dimension≥2, every other lives in its orthogonal complement of dimension≤1; if that complement is isotropic it cannot occur by assumption, otherwise at most one other can be nonzero. Thus in all cases a coordinate not of type A is type B of interaction degree at most3 in the undirected graph of nonzero pair coefficients.
+
+For two type-A coordinates i,j, all P_{ij},Q_{ij} lie in ℓ_i and the reverse pair in ℓ_j. But
+ Q_{ij}−ζP_{ij} = Q_{ji}−ζP_{ji}=B+ζ²A.
+If ℓ_i≠ℓ_j, this common vector vanishes. If Im(ζ²)≠0, reality forces A=B=0, and then P_{ij}=−C would be a real isotropic vector unless C=0, impossible. If Im(ζ²)=0, ζ is purely imaginary, and P_{ji}=−conj(P_{ij}). Unless the pair vanishes, ℓ_j=conj ℓ_i and they determine the SAME real two-plane. Consequently a nonzero interaction between type-A coordinates forces their fixed real singleton planes to coincide (orientation of the complex line may differ).
+
+The planar coordinate-subcube theorem now follows. For fixed m, n≥max(8m,2m(m−1)) suffices. If at least n/2 coordinates are type B, the induced graph of maximum degree3 has an independent set of size≥n/8 by the greedy removal bound. Choose m and fix every other digit. With all pair coefficients between selected coordinates zero, the restricted F is additive. If instead at least n/2 coordinates are type A, partition them by their fixed real plane. Either some plane class has ≥m coordinates, in which case varying those coordinates one at a time stays within a single translate of this plane, or there are at least n/[2(m−1)] classes and selecting one from each produces m coordinates with no pair interactions. Again the restricted F is additive.
+
+Finally any additive restriction with exact similarity on HJ lines is itself planar. The singleton derivative Z_i is constant, nonzero isotropic; simultaneous variation of i,j gives derivative Z_i+Z_j, also isotropic by the same line similarity. Hence Z_i·Z_j=0, and all nonzero Z_i belong to a single complex isotropic line, giving a common real plane. Thus **every sufficiently high-dimensional exact similar-HJ realization of a generic convex quadrilateral in R³ has an arbitrarily large coordinate subcube that is entirely planar**. This is strict mathematical rigidity, not numerical observation. No analogous claim is made for the exceptional matched-weight shapes or merely approximate similarity.
+
+## 4. Complex-additive planar parameter subcube
+
+Take the above planar coordinate subcube sufficiently large, identify its plane with C and fix the four distinct digit positions s₀,...,s₃ of the oriented shape. All exact similar lines either preserve or reverse plane orientation; color this bit, and apply Graham–Rothschild k=1 to extract an arbitrarily large parameter subcube with common orientation. In the reversing case use the conjugate digit shape instead. Every named line now has complex coordinate form t↦b_L+α_L s_t, with α_L≠0.
+
+By all singleton masks the complex-valued point function lies in span_C{1,s}^{⊗n}. Since the four s_t are distinct, the pointwise square s² is NOT in span{1,s}: the contrary would give a degree-two polynomial vanishing at four distinct complex numbers. Choose a complex linear functional ℓ on digit functions annihilating 1 and s, but with ℓ(s²)≠0. Applying ℓ to any double-variable mask kills terms with zero or one nonconstant factor on that mask and produces a nonzero scalar factor on each tensor containing BOTH variables. Hence all interaction support sizes≥2 vanish. The entire parameter-subcube has exact complex additive form
+  F(w)=b+Σ_i α_i s_{w_i},
+with every nonempty variable-set sum of α_i nonzero (line scale positivity).
+Thus arbitrarily large exact similar grids in R³ for generic convex quadrilateral S force arbitrarily large planar complex-additive parameter subcubes.
+
+This may be applied to a standard-part realization within a single Archimedean magnitude scale of an infinite non-Archimedean uniform-shape model: normalize by one line scale, translate one vertex to zero, and take real standard parts (the field may be chosen to contain R). Every coordinate of each fixed word is finite since it can be reached by finitely many coordinate-line edges of that magnitude; every line's distance remains positive since its diameter is comparable and shape S has distinct vertices. The limit line shapes are exact similar S. The conclusion does not yet forbid infinitesimal three-dimensional perturbations of these planar additive projections, nor does it apply to models with multiple scale layers unless isolated suitable subblocks can be established.
+
+## Independent exact linear controls
+
+The accompanying independent code constructs the actual weighted HJ line-equation matrices over integers, for two generic unmatched weight vectors, two unequal matched vectors (both matching orders), and one balanced vector. For each n=1,...,6 it computes sparse Gaussian rank modulo the prime1000003. Every nullity equals the above real dimension. Since our constructed real solution-space dimension gives an upper bound on real rank and modular rank is a lower bound on real rank, this also certifies exact rational ranks. At n6 the respective nullities are78,78,100,100,142. For four of the five weights the null bases have explicit integer digit values (generic (1,8,−3,−6) has e₊=(8,−1,4,−2), e₋=(8,−1,−4,2), cubic moments360,648). The code independently evaluates every constructed basis function on every actual HJ line for n≤5, 553255 exact weighted-equation checks. These verify the linear functional classification, not any numerical approximation or a search for the original HJ embedding. The planar rigidity proof itself is analytic and exact.
