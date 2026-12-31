@@ -1,0 +1,58 @@
+# C1/C2 collinear-column inverse: dense bank of actual balls with many true hits in one common physical slab
+
+This strengthens the angular row-cone necessity from c2_slope_rank_and_row_angular_degeneracy. Instead of just one selected late horizontal scale, the same dense bank of actual prescribed-table sphere queries has linearly many true matching-row labels in one fixed nearly planar slab, with thickness measured relative to each entire real sphere. The new step avoids jointly pigeonholing widths at O(m) layers (which would lose exponentially too many queries). It is a geometric inverse for an appropriately selected query subbank, not the assertion of a free-family sublog net or global C2 closure.
+
+## 1. Common physical chain, early layer and slope orientation
+
+Use the same q=16,m=floor(d/15), selected T=q^(3m) vertical representatives and exact prescribed real dyadic table as the previous varying-direction common-chord proof. Assume both physical data and actual query parameters have rational/bounded-degree algebraic bit-height b<c m² for a sufficiently small absolute c. Every column has actual collinear centers, not necessarily common directions.
+
+The stochastic horizontal good-chain proof provides, for each fixed column, except exp(−Ω(m)) probability over random logical chains, at least c_0 m good adjacent central-step pairs in each of the two windows
+                i∈[m/2,5m/8],    j∈[3m/4,7m/8],
+with any such i,j meeting the width ratio g_j/W_i'≥exp(.15m−O(1)). These statements are genuinely simultaneous over the good choices in a column; the proof establishes width drop on the whole intervening segments and counts good central pairs separately in each window. Average over columns and fix one common chain with overwhelmingly many such columns. Select one common good earlier i for a polynomial fraction of them; each retained column still has at least c_0 m good late j layers from the original guarantee. Pigeonhole positive w_0,w_i,w_{i+1} into common dyadic magnitude bands, polynomial thinning. Actual matching/nonmatching local chord score bounds then hold at this same early layer for the whole retained group.
+
+Fix one actual short reference chord in the attained bottom block I_0 as in the predecessor; its unit direction e, midpoint m0 and half-length ell are fixed across all columns. Exclusive true singleton tests ensure alpha_t=d_t·e≠0, even if extremely tiny. Define v_t=proj_e⊥ d_t/alpha_t. Its logarithmic magnitude range is O(b+1). Bin its norm by factors two above one (one extra bin for norm≤1), and the normalized slope direction by intervals of diameter γ/10, γ=e^(−m/1000), exactly as the angular inverse. Retain the largest group. It has
+                     |T_*| ≥ T e^(−m/1000)/poly(m) .        (1)
+Each retained original column still has ≥c_0 m good late layers. If the selected group is the small-slope bin, physical aperture is uniformly positive; among its many good late layers some j holds for a fixed positive fraction of these columns, and the previous transverse contradiction after the usual common W bands applies. Hence in the small-bit hypothetical realization the relevant retained group is a large-slope angular bin: a≥1 and one unit u∈e⊥ with
+             a≤||v_t||≤2a,
+             ||v_t/||v_t||−u||≤γ/10 .
+The actual physical plane Π=m0+u⊥ is fixed for this chain and this group, independent of which late layer or which vertical descendant is later used. In the e⊥ plane the bad support-normal arcs are |u·n|<γ, as in the preceding angular inverse.
+
+## 2. Per-late-layer proof without multiplying all the partitions
+
+For each late j in the window, let T_j⊂T_* consist of the original columns on which that particular j is a good late layer. A column can be in many T_j; we never demand a common same W_j value or require every j good. For this ONE j partition T_j by its two positive values w_j,w_{j+1} in dyadic magnitude bands. Their number is polynomial in m under b<c m². Then partition by the actual vertical depth-2m prefix J0. For each resulting subgroup choose one actual representative per occupied relative depth-j prefix. The earlier W values, common chain, early layer i, actual reference chord and large slope bin orientation u are still exactly the common ones from §1, no matter which j subgroup is considered. All its local early/late true sign inequalities hold because each original column was selected good at both of these layers.
+
+Apply the actual angular row-cone capacity proof of c2_slope_rank_and_row_angular_degeneracy §5 to each such subgroup. That proof's concluding upper count of good-normal late prefix rows does not require its subgroup to be large; in fact it bounds the number instead of presuming dense contradiction. If there are at most two representatives the bound is immediate; otherwise their actual strict convex effective planar polygon, small-Z/r exceptions and height/angular markers apply as established. Include the late exceptional rows in the bad-row count as well (their direction need not satisfy the cone). The result, for each independent j/bands/J0 subgroup, is
+  # occupied j-prefix rows that are exceptional OR have |u·(Z/||Z||)|≥γ
+       ≤2q^i+(q^(m/16)+O(b+m+1))q^(j−i)+O(q^(m/16))
+       ≤ q^(j−m/9)                                          (2)
+for all sufficiently large m, since j−i≥m/8−O(1), i≥m/2−O(1). Z here is the ACTUAL projection of the row point minus m0 onto e⊥, not an auxiliary proxy. The proof's small-Z exception threshold C U/γ and true-radius exception threshold remain subgroup dependent; any row outside its subgroup's exceptions with |u·n|<γ satisfies the same common physical plane inequality. We do not identify the subgroup polygons or their support markers across different j or W bands.
+
+Each occupied relative j-prefix carries at most q^(m−j) selected original column representatives, independent of how many survived in this subgroup. Thus the true original columns whose row at that j is in the excluded prefix set number at most q^(m−m/9) per subgroup/root, using (2). Multiply by all q^(2m) possible depth-2m roots and polynomially many bands for this j: at most poly(m) q^(3m−m/9) original columns of T_j have either an exceptional true matching row or a true matching row violating the common plane cone at this layer. Finally union this column exclusion over only O(m) late layers j. Relative to retained (1), the union is at most exp(−Ω(m)) portion since (ln q)/9=0.308… is much larger than the slope-bin exponent .001. We have not multiplied all width-band partitions across all j, and we have not assumed they share a common polygon or common matching-column slope values.
+
+Consequently for all but an e^(−Ω(m)) fraction of the SAME T_*, EVERY ONE of that column's ≥c_0 m good late layers j has an actual nonexceptional row p_{I_j,J_j(t)} satisfying
+              dist(p_{I_j,J_j(t)}, Π)
+                  =|u·(p_{I_j,J_j(t)}−m0)|
+                  =|u·Z| < γ ||Z|| ≤γ ||p−m0|| .           (3)
+The row is the actual original label of the selected horizontal ancestor block and its true matching vertical prefix. Those labels at different levels are distinct.
+
+## 3. Simultaneous true ball hits and a physical radius-relative slab
+
+Fix an actual horizontal query label s in the selected bottom block I_0 of the chain and any of the retained columns t after removing the negligible set from §2. The original actual ball B_{s,t} contains its own exclusive singleton anchor p_s. For every good late j of this column, s belongs to the actual horizontal ancestor I_j and t belongs to J_j(t); hence it also contains the actual row point p_{I_j,J_j(t)} by the prescribed true membership (not by an auxiliary radius or a model prediction). Thus at least c_0 m actual distinct hit labels of this very original ball satisfy the common plane-cone bound (3).
+
+We can strengthen the cone to an actual fixed slab with thickness relative to the full real sphere's radius r_B. Let D0 be the actual bottom anchor diameter (chord midpoint m0 lies in their convex hull and is within distance D0 of p_s). By (2)'s nonexceptional true radius condition, each of the selected late rows p has ||p−m0||>4R_l where R_l is the max parent anchor radius about m0. The parent contains the complete bottom stock, so R_l≥D0/2. In particular at least one actual true ball hit p has ||p−m0||>2D0. Then
+                  2 r_B ≥||p−p_s|| ≥||p−m0||−D0>D0 ,
+so D0<2r_B. Because p_s itself is in this very original real ball, its center c_B satisfies ||c_B−m0||≤r_B+D0<3r_B. For EVERY actual hit p' of the ball, ||p'−m0||≤r_B+||c_B−m0||<4 r_B. Applying this to the ≥c_0 m selected rows (3) gives the physical slab
+                          dist(p,Π)<4 γ r_B .               (4)
+Importantly the plane Π is one fixed plane for the selected horizontal chain and the selected original column bank. It is not fitted separately for each sphere, nor is any original sphere power replaced by a planar disk test. Relation (4) concerns original physical hit labels on genuinely different table scales.
+
+If the original ball has at most O(d)=O(m) total row labels as in the supplied prescribed table, the slab holds an absolute positive fraction of its true original hit labels (depending on the extraction constants); at minimum the absolute Ω(m) count above is uniform. It is consistent with the earlier free-ball circle/slab necessary conditions but now gives shared plane orientation and actual fixed plane location for this densely selected column bank.
+
+## 4. Scope and remaining geometry
+
+The dense statement is in the selected vertical column bank (1) and all horizontal queries inside this one bottom block of the chosen chain. It does not assert a large transversal lower for just this subfamily (indeed concentrating on an ancestor level may cover such a restricted chain cheaply), nor does it give an automatic net for the entire original table. In particular we cannot use the shared slab as though arbitrary nearly planar hit points are exactly planar or lie in a common sparse auxiliary range; original near-boundary misses can be numerous and invalidate that approximation.
+
+The advantage is that many true levels, not just one late representative point, are now tied to one physical plane and ball radius without an exponentially costly simultaneous W-band selection. Different horizontal chains and different slope bins may induce different planes, and the original direction bank is still a possible near-perpendicular varying bank. Further work must exploit this shared slab together with the whole-anchor diameter-line inverse and real critical retarget circuits; it has not established the unrestricted C2 bit obstruction or free net theorem.
+
+## 5. Exact independent proof-interface control
+
+Run node check.js. Three actual 3D collinear-center sphere-scale fixtures with growing exact slope magnitude, including 10^100, independently construct many distinct real near-plane points with true matching longitudinal bracket; each bank's points are inside one actual ordinary sphere along with its real bottom anchor, and a true outside test is included. The fixed-plane cone and actual radius-relative slab are checked with exact integer squared distances. These are interface examples, not full prescribed-table realizations or proof of a transversal lower. The independent integer exponent control verifies the per-depth prefix-to-original-column capacity multiplication and the polynomial band/depth union staying exponentially tiny relative to a conservative retained-bank lower size at four large m values. The ancestor polygon and small-transverse geometry are inherited exact arguments from the angular inverse packet.

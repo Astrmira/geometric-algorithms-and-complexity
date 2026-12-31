@@ -1,0 +1,28 @@
+{
+  "edition": "Real conic stocks, unrestricted fixed physical five, four-sharp signed Helly bound and native area controls",
+  "files": {
+    "proof.md": {
+      "n": 8844,
+      "sha256": "38474cacca5cb5b6e3df71c918d31a6ef0f50301bd5f12a5df10bee8a96d4dbd"
+    },
+    "conic-helly.py": {
+      "n": 6629,
+      "sha256": "889d7b56a1c04be23240b9b827c105951b67c553f1af33ef06662a8d63444854"
+    },
+    "conic-helly-cases.json": {
+      "n": 4619,
+      "sha256": "5d6134dc83ec44426a788d47988fbbd8f81056ade4a3f9a627d75d20fd7d5bd7"
+    },
+    "replay.txt": {
+      "n": 1574,
+      "sha256": "163b81db4f137358c851e5d219d5855fede620ae5664115c6c361cfcee1b0303"
+    }
+  },
+  "dependencies": {
+    "fixed-stock-reciprocal-threshold.py": "e07f062e92413089f1061ca65085ddac64fede8261e4079de275a2180f483d93",
+    "unrestricted-klein.py": "5ca2c17590262747d483802d9d8d43460a8759361532cd5dffae6d5d6cab4a43"
+  },
+  "dependency_source": "Sibling files from the already frozen c4_fixed_stock_free_shapes_final edition. Dependencies are byte-identical. Copy into this directory before running.",
+  "command": "python3 -B conic-helly.py conic-helly-cases.json",
+  "scope": "Fixed ordinary Euclidean stocks or one nondegenerate conic; no G11 tree root changed."
+}
