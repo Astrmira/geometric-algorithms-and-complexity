@@ -1,0 +1,27 @@
+{
+  "scope": "Actual rational 8- and 16-point norm-lift maximal-repair overlap C6; exact strict chamber extends to arbitrary finite n≥8; forest conjecture refuted, general girth≥6 sharp. NOT H16 no-safe5 counterexample.",
+  "raw_file": "physical.json",
+  "raw_bytes": 3763,
+  "raw_sha256": "f363fffc03649710ea215d105863cdd62c600382aa64424accaa6df581878e4e",
+  "replay_file": "replay.json",
+  "replay_bytes": 2615,
+  "replay_sha256": "19581c670f76379c12b7e5e90d327c7dfb37d6a2b2125f60aa109ee0df694f61",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "sources": [
+    "proof.md",
+    "verify.py",
+    "physical.json",
+    "replay.json",
+    "discover-extend.py",
+    "discover-sphere-numeric.py",
+    "sign-solutions.json",
+    "numeric-discovery.json"
+  ],
+  "discovery_commands": [
+    "python discover-sphere-numeric.py '... sign-solutions.json contents ...'",
+    "python discover-extend.py '... first8 P integer rows ...' '... center integer row ...' '... six star label sets ...'"
+  ],
+  "note": "Exact verifier needs only physical.json and manifest. Numeric discovery is optional and requires numpy/scipy; no approximate result is used as proof."
+}
