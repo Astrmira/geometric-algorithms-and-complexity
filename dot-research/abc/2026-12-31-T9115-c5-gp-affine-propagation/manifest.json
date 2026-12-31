@@ -1,0 +1,15 @@
+{
+  "scope": "All-r GP exact local affine-hull relaxation, strict stronger parity and greatest fixed point. No free H16 closure.",
+  "complete_subspaces": 2825,
+  "complete_affine_cosets": 26387,
+  "digest": "d49db677aa7855b1412f18b9af7d21463542b1e9009e3723bf4f98088d416fd3",
+  "files": [
+    "proof.md",
+    "verify.py",
+    "prototype-core.py"
+  ],
+  "commands": [
+    "python -B verify.py"
+  ],
+  "prototype_note": "Core functions intended for existing C5 Facts/P/V/bits/U environment, not standalone verifier."
+}

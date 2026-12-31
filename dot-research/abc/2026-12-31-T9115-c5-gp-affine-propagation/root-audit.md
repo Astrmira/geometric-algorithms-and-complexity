@@ -1,0 +1,2 @@
+# Independent audit
+The exact affine image cases and greatest common fixed point argument are valid. Root native finite Boolean control exactly matched 2825 subspaces, 26387 cosets and digest d49db677aa7855b1412f18b9af7d21463542b1e9009e3723bf4f98088d416fd3, strict-vs-pairwise and incomplete-global examples. This is a necessary affine abstraction of GP sign constraints, not a realization test or additional H16 exclusion.
