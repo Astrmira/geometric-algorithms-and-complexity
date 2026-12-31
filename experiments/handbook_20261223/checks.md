@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 350 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 351 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -403,3 +403,9 @@
 | 348 | [weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py](weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py) | 2452–2462　移动展开点与纵向缩放、逐级分量费用、方格真核及附加行的限制秩 | [记录](全量复算.txt#L2073-L2074) |
 | 349 | [rotating_abscissae_minor_continuation_and_row_reversion.py](rotating_abscissae_minor_continuation_and_row_reversion.py) | 2463–2470　锚点子式的拼接、转动行列式、弧线上形式求逆的前几阶与弯曲方格的核维数 | [记录](全量复算.txt#L2076-L2077) |
 | 350 | [seven_motions_of_quadratic_incidence_drawings.py](seven_motions_of_quadratic_incidence_drawings.py) | 2471–2479　六个一阶限制、两个二阶余项、有理求交和两张方格上七维运动的检验 | [记录](全量复算.txt#L2079-L2080) |
+
+## 第 351 至 351 组
+
+| 顺序 | 复算脚本 | 核对范围 | 输出 |
+|---|---|---|---|
+| 351 | [brackets_partitions_and_merging_of_flag_potentials.py](brackets_partitions_and_merging_of_flag_potentials.py) | 2480–2486　点行两侧的交换子秩、方格闭路矩阵及合并前后的指数核算 | [记录](全量复算.txt#L2082-L2083) |

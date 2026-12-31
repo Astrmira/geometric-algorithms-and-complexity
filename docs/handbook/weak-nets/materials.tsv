@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	061058c8dd87e8a90f8d662250f333ffc9893d6f5568744add39d7d8bba24948	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	0c13b386a07e20cd5b5142552cfb87bb17090d230683e4e9d18e1914bc4b6a0d	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1502,6 +1502,13 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	06
 2477	笔记	notes/2477_rational_recovery_of_quadratic_drawings_without_root_choices.md	逐层慢慢放大，精确抛物线表也能只用有理运算从亚幂个种子生成	1652,2475,2476,2471,2472	-	041926a534917a3515e4c219c6d6251e0b5faab418b1d4b77f535cf882937e7b	-	-
 2478	笔记	notes/2478_a_number_field_for_the_normalized_quadratic_drawing.md	固定七项后，例外二次画法在一个有限数域内成为正则孤立解	1324,2471,2475,2477,2472,2369	-	dbba76413d78aa8b84eb93a3e9f804dd3cac7fa701f5f3b1af6e0236198fc249	-	-
 2479	笔记	notes/2479_arithmetic_cost_of_an_exceptional_abscissa_cross_ratio_table.md	例外方向的横坐标交比，域次数乘最大对数高度至少接近一次幂	2366,2477,2478	-	8b6c14df288d1b250bfebf9b9eb001366802194ea02f3ff13df93f54fa084bba	-	-
+2480	笔记	notes/2480_simultaneous_cycle_tests_at_all_critical_exponents.md	在临界早图上同时检验一组多项式闭路和	1939,1941,2359,2458,2481,2482,2483,2484,2485	-	25d497150d82e5a99dce931f8fc8814016bc7d4b2d5211a3cd7b37d574749671	-	-
+2481	笔记	notes/2481_brackets_span_both_polynomial_lifts_at_every_position.md	沿提升曲线的切向场和交换子，在每个位置张满	1939,2480	-	e1230bcbe58feda6ee13797a5aa3c603997666f099168cb1d2b7b60471e4dc2e	-	-
+2482	笔记	notes/2482_logarithmic_derivatives_for_all_suffixes_at_a_partition_boundary.md	对所有需要的导数同时避根，控制分割边界附近的旗数	2453,2481	-	ad935ff04b5cd39a34175cd014b01d410143edaf2d0b858420dd5b5273f87b1f	-	-
+2483	笔记	notes/2483_successive_partitions_of_both_lifts_give_a_symmetric_exponent.md	先分提升点再分提升行，得到对称的关联指数	1303,1903,2446,2482	-	131351f2567f8fa092ead863e5d8bdb534e49a14a2b3074ad315f36dfc3e2bee	-	-
+2484	笔记	notes/2484_merging_lifted_vertices_at_two_radii.md	用两层半径合并提升坐标，保住双向分离和关联精度	2458,2480,2481,2483	-	91954d4446cb5eb3537e2431d51c30068ac48b6d526a3e21a97f8e9ed10303fd	-	-
+2485	笔记	notes/2485_critical_rectangles_preserve_density_under_merging.md	从两端看一组邻居，合并不降低所需的关联密度	2359,2480,2484	-	4cbabfa0ec606575e62b4613b3c896cb655405cc67496be9dde245396bd4fba3	-	-
+2486	笔记	notes/2486_area_and_nonlinear_slope_readings_on_the_same_flags.md	面积和非线性斜率读数，及其可用精度	1939,1941,2480,2481,2485	-	51a4e5242a955dbab0dd5501d9c6d18fc8d42e8b238e22d699732f13159e495c	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1976,4 +1983,5 @@ long_flag_tubes_tangent_recovery_and_truncated_jets.py	复算	experiments/handbo
 weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py	复算	experiments/handbook_20261223/weighted_jets_multilevel_gluing_and_ordered_spectral_growth.py	2452–2462 移动展开点与纵向缩放、逐级分量费用、方格真核及附加行的限制秩	2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462	-	724ee21b839c8daca83c1d6c3bcecfeb87926480207ae0dceed411fa051befe0	experiments/handbook_20261223/全量复算.txt#L2073-L2074	8d615551bb261d79a9e58598d53ac111127cd5bf3e0fc63c449ec711d5f2073d
 rotating_abscissae_minor_continuation_and_row_reversion.py	复算	experiments/handbook_20261223/rotating_abscissae_minor_continuation_and_row_reversion.py	2463–2470 锚点子式的拼接、转动行列式、弧线上形式求逆的前几阶与弯曲方格的核维数	2463,2464,2465,2466,2467,2468,2469,2470	-	0bf989fed3a783bb8007ac5a3eaa012bf28cf2852d62f2bbab1250e350a90011	experiments/handbook_20261223/全量复算.txt#L2076-L2077	b13a4ee6bb0606314c27664044d5ef9b302c3d8672d14f209340dbeb0bec8188
 seven_motions_of_quadratic_incidence_drawings.py	复算	experiments/handbook_20261223/seven_motions_of_quadratic_incidence_drawings.py	2471–2479 六个一阶限制、两个二阶余项、有理求交和两张方格上七维运动的检验	2471,2472,2473,2474,2475,2476,2477,2478,2479	-	51348faf8f227df9af8c60cd47e20c44f13ba8836d61d0808a3360e58c830f3d	experiments/handbook_20261223/全量复算.txt#L2079-L2080	502a2c03d84632547345084fb927e041d45220ae6c2871a499b9a846140b6427
+brackets_partitions_and_merging_of_flag_potentials.py	复算	experiments/handbook_20261223/brackets_partitions_and_merging_of_flag_potentials.py	2480–2486 点行两侧的交换子秩、方格闭路矩阵及合并前后的指数核算	2480,2481,2482,2483,2484,2485,2486	-	a00b7d3b328f807288c8f47b32c1ee208ca7c0ce9044169ce576be5a9853cead	experiments/handbook_20261223/全量复算.txt#L2082-L2083	eb80d30d72f6bf6d056eb80f2d44a6a2a98ba77e5b3e1d6e444c88b14865bb1d
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
