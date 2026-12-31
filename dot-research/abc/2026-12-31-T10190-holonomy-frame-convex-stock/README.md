@@ -1,0 +1,3 @@
+# Global signed-carrier holonomy, finite positive projective frames, convex HJ(4,2) stock
+
+B5: a genuine odd forced-sign triangle obstruction for every actual planar disk signed witness, with six-old partial exact-two incidence passing all pairwise local switches but impossible; a different order has positive witness. 27 unresolved orders explicitly not claimed impossible. C2: propagated finite admissible-quad orientation and positive six-actual-anchor projective frame; no convergence or sign of arbitrary dehomogenizing denominators assumed. C6: actual 16-point lexicographic parabola projection proper nine tetrahedra with double-ray visibility. Each proof independently audited and exact native replay matched.
