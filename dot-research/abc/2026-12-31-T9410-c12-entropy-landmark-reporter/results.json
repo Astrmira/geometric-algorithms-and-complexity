@@ -1,0 +1,68 @@
+{
+  "scope": "exact integer numerator replay, no speed benchmark",
+  "results": [
+    {
+      "N": 1728,
+      "m": 12,
+      "s": 3,
+      "landmarks": 125,
+      "nodes": 36,
+      "depth": 2,
+      "queries": 126,
+      "topTChecks": 378,
+      "maxRankPerTSd": 1.4814814814814814,
+      "maxInclusiveSpherePerTSd": 2.074074074074074,
+      "maxBoundaryTests": 1472,
+      "totalBoundaryTests": 80128,
+      "totalVisits": 6653,
+      "totalOutputs": 8468,
+      "totalLandmarkDistanceTests": 15750,
+      "exactTieCuts": 218
+    },
+    {
+      "N": 8000,
+      "m": 20,
+      "s": 4,
+      "landmarks": 216,
+      "nodes": 36,
+      "depth": 2,
+      "queries": 126,
+      "topTChecks": 378,
+      "maxRankPerTSd": 1.515625,
+      "maxInclusiveSpherePerTSd": 1.59375,
+      "maxBoundaryTests": 4096,
+      "totalBoundaryTests": 434944,
+      "totalVisits": 6782,
+      "totalOutputs": 21499,
+      "totalLandmarkDistanceTests": 27216,
+      "exactTieCuts": 265
+    },
+    {
+      "N": 32768,
+      "m": 32,
+      "s": 5,
+      "landmarks": 512,
+      "nodes": 73,
+      "depth": 2,
+      "queries": 126,
+      "topTChecks": 378,
+      "maxRankPerTSd": 1.576,
+      "maxInclusiveSpherePerTSd": 1.728,
+      "maxBoundaryTests": 8192,
+      "totalBoundaryTests": 670720,
+      "totalVisits": 9250,
+      "totalOutputs": 41624,
+      "totalLandmarkDistanceTests": 64512,
+      "exactTieCuts": 272
+    }
+  ],
+  "duplicateControl": {
+    "labels": 300,
+    "nodes": 43,
+    "checks": 48,
+    "zeroRadiusCuts": 5,
+    "nontrivialBoundaryTieCuts": 48
+  },
+  "mapChecks": 7560,
+  "farChecks": 1525
+}
