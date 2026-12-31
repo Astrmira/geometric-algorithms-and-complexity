@@ -1,0 +1,41 @@
+function verify(){
+ let seed=0x71d232ab;function rng(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+ let assertions=0;const chk=(b,w)=>{assertions++;if(!b)throw Error(w)},abs=x=>x<0n?-x:x,dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0n),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k),gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){let r=a%b;a=b;b=r}return a},lcm=(a,b)=>a/gcd(a,b)*b;
+ function det(A){let n=A.length;if(!n)return 1n;let D=A.map(r=>r.slice()),sgn=1n,prev=1n;for(let k=0;k<n-1;k++){let p=k;while(p<n&&!D[p][k])p++;if(p===n)return 0n;if(p!==k){let r=D[p];D[p]=D[k];D[k]=r;sgn=-sgn}let q=D[k][k];for(let i=k+1;i<n;i++)for(let j=k+1;j<n;j++){let x=D[i][j]*q-D[i][k]*D[k][j];chk(x%prev===0n,'exact Bareiss division');D[i][j]=x/prev}for(let i=k+1;i<n;i++)D[i][k]=0n;prev=q}return sgn*D[n-1][n-1]}
+ function rank(A,N){let D=A.map(r=>r.slice()),i=0;for(let j=0;j<N&&i<D.length;j++){let p=i;while(p<D.length&&!D[p][j])p++;if(p===D.length)continue;[D[i],D[p]]=[D[p],D[i]];for(let q=i+1;q<D.length;q++)if(D[q][j]){let a=D[i][j],b=D[q][j];for(let k=j;k<N;k++)D[q][k]=a*D[q][k]-b*D[i][k];let g=D[q].reduce((s,x)=>gcd(s,x),0n);if(g>1n)D[q]=D[q].map(x=>x/g)}i++}return i}
+ function combos(n,k){let O=[];function r(A,i){if(A.length===k){O.push(A);return}for(let j=i;j<=n-(k-A.length);j++)r(A.concat(j),j+1)}r([],0);return O}
+ function sphere(d){let m=BigInt(1+rng(15)),a=Array.from({length:d-1},()=>BigInt(rng(31)-15)),s=dot(a,a);return{D:m*m+s,P:[m*m-s,...a.map(x=>2n*m*x)]}}
+ function hull(P){let n=P.length,d=P[0].length,F=[];for(let I of combos(n,d)){let A=I.slice(1).map(i=>sub(P[i],P[I[0]])),v=Array.from({length:d},(_,j)=>(j%2?-1n:1n)*det(A.map(r=>r.filter((_,k)=>k!==j))));if(!dot(v,v))continue;let sign=P.map(p=>dot(v,sub(p,P[I[0]]))),pos=sign.some(x=>x>0n),neg=sign.some(x=>x<0n);if(pos&&neg)continue;if(sign.filter(x=>!x).length!==d)return null;if(pos)v=mul(v,-1n);F.push({I,v})}if(!F.length)return null;let EMap=new Map();for(let f of F)for(let [i,j]of combos(f.I.length,2)){let u=f.I[i],v=f.I[j],k=u+','+v;if(!EMap.has(k))EMap.set(k,[u,v])}return{F,E:[...EMap.values()]}}
+ function rows(P,E){let n=P.length,d=P[0].length,A=[];for(let [i,j]of E){let e=sub(P[i],P[j]);for(let a=0;a<d;a++)for(let b=a+1;b<d;b++){let r=Array(n*d).fill(0n);r[i*d+a]=e[b];r[j*d+a]=-e[b];r[i*d+b]=-e[a];r[j*d+b]=e[a];A.push(r)}}let tangent=P.map((p,i)=>Array.from({length:n*d},(_,k)=>Math.floor(k/d)===i?p[k%d]:0n));return{A,tangent}}
+ function parallel(a,b){for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(a[i]*b[j]!==a[j]*b[i])return false;return true}
+ function best(P,w){let a=P.map(p=>dot(p,w)),v=a.reduce((s,x)=>x>s?x:s);return a.map((x,i)=>x===v?i:-1).filter(i=>i>=0).join(',')}
+
+
+ function circle(n){let U=Array.from({length:n},(_,i)=>{let t=BigInt(i-Math.floor(n/2));return{D:1n+t*t,P:[1n-t*t,2n*t]}}),D=U.reduce((a,x)=>lcm(a,x.D),1n);return{D,P:U.map(x=>mul(x.P,D/x.D))}}
+ function prism(n){let A=circle(n),P=[],E=[],F=[];for(let z=0;z<2;z++)for(let i=0;i<n;i++)P.push([...A.P[i],(z?1n:-1n)*A.D]);for(let z=0;z<2;z++)for(let i=0;i<n;i++)E.push([z*n+i,z*n+(i+1)%n]);for(let i=0;i<n;i++)E.push([i,n+i]);F.push([...Array(n).keys()],[...Array(n).keys()].map(i=>n+i));for(let i=0;i<n;i++)F.push([i,(i+1)%n,n+(i+1)%n,n+i]);return{P,E,F,expected:1+(n%2===0?1:0),name:'prism'+n}}
+ function product(n,m){let A=circle(n),B=circle(m),D=lcm(A.D,B.D),P=[],E=[],F=[];let id=(i,j)=>i*m+j;for(let i=0;i<n;i++)for(let j=0;j<m;j++)P.push([...mul(A.P[i],D/A.D),...mul(B.P[j],D/B.D)]);for(let i=0;i<n;i++)for(let j=0;j<m;j++){E.push([id(i,j),id((i+1)%n,j)],[id(i,j),id(i,(j+1)%m)]);F.push([id(i,j),id((i+1)%n,j),id((i+1)%n,(j+1)%m),id(i,(j+1)%m)])}for(let i=0;i<n;i++)F.push([...Array(m).keys()].map(j=>id(i,j)));for(let j=0;j<m;j++)F.push([...Array(n).keys()].map(i=>id(i,j)));return{P,E,F,expected:1+(n%2===0?1:0)+(m%2===0?1:0),name:'product'+n+'x'+m}}
+ function firstOrder(P,E,H){let n=P.length,d=P[0].length,K=n*d+E.length,N=2*K,A=[];
+  for(let e=0;e<E.length;e++){let[i,j]=E[e],v=sub(P[i],P[j]),h=sub(H[i],H[j]);for(let a=0;a<d;a++){let r=Array(N).fill(0n);r[i*d+a]=1n;r[j*d+a]=-1n;r[n*d+e]=-v[a];A.push(r);let s=Array(N).fill(0n);s[K+i*d+a]=1n;s[K+j*d+a]=-1n;s[K+n*d+e]=-v[a];s[n*d+e]=-h[a];A.push(s)}}
+  for(let i=0;i<n;i++){let r=Array(N).fill(0n);for(let j=0;j<d;j++)r[i*d+j]=P[i][j];A.push(r)}
+  let r=rank(A,N),s=rank(A.map(v=>v.slice(K)),K);return{r,s,ok:r-s===K}}
+ let banks=[],faceCycles=0,evenFaces=0,edgeIncidence=0,actualPerturbedFullRanks=0,actual2FaceAngularControls=0,openingRankChecks=0;
+ for(let M of [prism(5),prism(6),prism(7),prism(8),product(3,4),product(4,5),product(5,5)]){
+  let {P,E,F,expected,name}=M,d=P[0].length,n=P.length,N=dot(P[0],P[0]);chk(P.every(p=>dot(p,p)===N)&&rank(P.slice(1).map(p=>sub(p,P[0])),d)===d,'actual normalized full-dimensional non-box product stock');
+  let B=rows(P,E),dim=n*d-rank(B.A.concat(B.tangent),n*d);chk(dim===expected,'actual non-box parallel unit tangent kernel rank');
+  let edgeMap=new Map(E.map(([i,j],k)=>[[i,j].sort((a,b)=>a-b).join(','),k])),adj=Array.from({length:E.length},()=>[]);
+  for(let I of F){faceCycles++;if(I.length%2===0)evenFaces++;let V=I.slice(1).map(i=>sub(P[i],P[I[0]]));chk(rank(V,d)===2,'actual polygon face plane rank2');
+   // Each face vertex lies in real common unit sphere -> actual circle in affine plane. Construct exact angular alternating flex in this plane via scaled skew operator.
+   let a=V[0],b=V[1],G=[[dot(a,a),dot(a,b)],[dot(a,b),dot(b,b)]],den=det(G);chk(den>0n,'actual face basis Gram');let p=P[I[0]],pa=dot(p,a),pb=dot(p,b),x0=a.map((x,k)=>x*(pa*G[1][1]-pb*G[0][1])+b[k]*(pb*G[0][0]-pa*G[0][1]));let center=p.map((x,k)=>den*x-x0[k]),X=I.map(i=>P[i].map((x,k)=>den*x-center[k]));chk(X.every(x=>dot(x,x)===dot(X[0],X[0])&&dot(x,center)===0n),'actual common-radius circle center decomposition');
+   let J=x=>a.map((v,k)=>v*dot(b,x)-b[k]*dot(a,x));if(I.length%2===0){let W=X.map((x,k)=>mul(J(x),k%2?-1n:1n)),nonconstant=false,sc=null;for(let k=0;k<I.length;k++){let e=sub(X[k],X[(k+1)%I.length]),v=sub(W[k],W[(k+1)%I.length]);chk(parallel(e,v),'true alternating face angular edge parallel');let a=dot(v,e),b=dot(e,e);if(sc&&a*sc[1]!==b*sc[0])nonconstant=true;sc??=[a,b];actual2FaceAngularControls++}chk(nonconstant,'true angular mode nonconstant edge scales')}
+   let ids=I.map((i,j)=>edgeMap.get([i,I[(j+1)%I.length]].sort((a,b)=>a-b).join(',')));chk(ids.every(i=>i!==undefined),'actual polygon cycle old edge membership');for(let i of ids)for(let j of ids)if(i!==j)adj[i].push(j)
+  }
+  let seen=new Set([0]),Q=[0];for(let k=0;k<Q.length;k++)for(let j of adj[Q[k]])if(!seen.has(j)){seen.add(j);Q.push(j)}chk(seen.size===E.length,'actual two-face edge-incidence connectedness');edgeIncidence++;
+  let H,rankR=null;for(let trial=0;trial<12;trial++){H=P.map(p=>{let g=Array.from({length:d},()=>BigInt(rng(61)-30)),a=dot(p,g);return g.map((x,i)=>N*x-a*p[i])});let r=firstOrder(P,E,H);if(r.ok){rankR=r;break}}
+  chk(rankR!==null&&H.every((h,i)=>dot(h,P[i])===0n),'actual all infinitesimal flexes first-order obstructed under tangent perturb');openingRankChecks++;
+  let t=100000000n,U=P.map((p,i)=>{let h=H[i],s=dot(h,h),den=4n*t*t*N+s,a=4n*t*t*N-s,b=4n*t*N;return{p:p.map((x,k)=>a*x+b*h[k]),D:den}}),D=U.reduce((a,x)=>lcm(a,x.D),1n),T=U.map(x=>mul(x.p,D/x.D));chk(T.every(v=>dot(v,v)===N*D*D),'actual rational perturbed nonbox unit stock');
+  let A=rows(T,E);chk(rank(A.A.concat(A.tangent),n*d)===n*d,'actual perturbed old edge unit tangent rigidity full');actualPerturbedFullRanks++;
+  banks.push({name,d,n,edges:E.length,faces:F.length,baseKernel:dim,firstOrderRankDifference:rankR.r-rankR.s});
+ }
+ return{status:'MATCH',actualNonboxBanks:banks,actualPolygonFaceCycles:faceCycles,actualEvenPolygonFaces:evenFaces,actualAlternatingFaceAngularControls:actual2FaceAngularControls,actualConnectedEdgeIncidenceBanks:edgeIncidence,exactGeneralFirstOrderOpeningRankBanks:openingRankChecks,actualPerturbedOldEdgeFullRankBanks:actualPerturbedFullRanks,assertions}
+}
+console.log(JSON.stringify(verify(),null,2));

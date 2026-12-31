@@ -1,0 +1,22 @@
+{
+  "scope": "Exact C4 physical circular pair palette and fractional/packing optima by direct O(n) successor map from Voronoi partition; storage-efficient algorithms, not subquadratic exact worst-case time.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 14381,
+      "sha256": "38ba31c8c4e018e8260b297530b82cba23db5099de900aaaf8d68780cbbb8fce"
+    },
+    {
+      "file": "check-rotation.py",
+      "bytes": 8404,
+      "sha256": "7e08131542acca8dc0fc593a8b146626a766145dc46f0061d89cfc3dbd4cd08c"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 390,
+      "sha256": "19395ef3719e9012e13368e75c9ce724288bfa7922fc32447d470190186a9d2e"
+    }
+  ],
+  "replay": "python3 -B check-rotation.py",
+  "result": "MATCH 124 exact physical stocks, 3957 pair windows, 8633 direct vs full-list queries, 60 independent bitset set-cover optima, 782 cycle steps, 3957 fractional primal and 1046 dual-cell checks, 7914 actual strict cover checks, 625 packing checks, 1002 equal-winding cases, 116 off-endpoint starts, 34 E+1 cases."
+}
