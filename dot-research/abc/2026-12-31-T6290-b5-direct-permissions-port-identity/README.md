@@ -1,0 +1,3 @@
+# B5 exact block decomposition with arbitrary direct permissions
+
+The universal block-port theorem extends to all permitted direct-wire sets D, in the fixed rim and free models, and the protected local port price is exactly the ordinary local price with permission set enlarged by all demanded edges incident to the selected cut roots. Thus the global decomposition uses the original local ordinary price function itself. Individual general biconnected local prices are still open. Root independently read both analytic arguments and executed the 699-stock actual direct normalization and 350-stock actual inverse-rotation wrapping tests: both parsed JSON MATCH. No claim that all H are realizable or that rim/free prices agree.
