@@ -1,0 +1,19 @@
+# C7 — Continuous irregular-clock strengthening for the five new length-sixteen minimal motifs
+
+The five seven-letter bad motifs of the preceding global-through-sixteen theorem are in fact infeasible on whole unbounded real families, not merely at the explicit integer clocks. For each representative w, set t_0=0 and successive gaps t_{i+1}−t_i=B^{e_i}. Use the same 25 comparison row indices as in that preceding packet. Then for **every real B at or above the listed endpoint** the actual 25×24 comparison matrix has a strictly positive maximal-minor dependence of rank 24.
+
+* 0123143545060265: exponent order [3,13,2,8,8,6,9,7,11,2,9,2,3,3,12], B≥2; shifted nonnegative coefficient count 5654, largest stripped polynomial degree 239.
+* 0123143405065264: exponent order [12,6,5,0,4,10,14,9,13,3,8,2,1,7,11], B≥3; shifted nonnegative coefficient count 7215, largest stripped polynomial degree 304.
+* 0123143452060564: exponent order [3,9,7,6,4,0,14,12,2,5,1,8,10,11,13], B≥3; shifted nonnegative coefficient count 6813, largest stripped polynomial degree 285.
+* 0123453514060265: exponent order [12,6,5,8,4,10,13,0,11,7,3,1,2,9,14], B≥3; shifted nonnegative coefficient count 6923, largest stripped polynomial degree 291.
+* 0123134254060563: exponent order [14,10,8,9,12,4,11,2,0,5,13,7,3,1,6], B≥2; shifted nonnegative coefficient count 6300, largest stripped polynomial degree 263.
+
+## Exact no-alias reconstruction and sign proof
+
+Each time is a sum of at most fifteen monomials with unit coefficient (repeated gap exponents merely add coefficients). A comparison entry is zero, ±1, ±t, ±t² or ±t³, with integer polynomial coefficient absolute sum at most 15³. Every coefficient of a 24×24 signed maximal minor has absolute value at most 24!(15³)^{24}. Use the exact integer base Q=2^{448}, exceeding twice that bound. Evaluating at Q and balanced digit decoding therefore uniquely reconstructs the true polynomial minor; no truncation or approximate signs are involved.
+
+To obtain all 25 signed minors efficiently at Q, omit the final row, solve the exact transposed 24×24 system with that row negated on the right using fraction-free Gauss–Jordan elimination, and restore the common denominator as the final kernel coordinate. Every division is checked exact, every kernel annihilation identity is checked against the original integer comparison rows, and the final kernel coordinate agrees in absolute value with a separately computed fraction-free Bareiss determinant of the first 24 rows. Nonzero determinant proves rank 24 at Q. Thus the resulting vector is exactly the actual signed maximal-minor vector up to common sign, not merely an arbitrary integer multiple; uniqueness on decoding and the formal determinant identity ensure its 24 identities as polynomials in B.
+
+Choose the common sign so the first coefficient is positive at the previously certified endpoint. Strip powers of B and B−1 from each reconstructed polynomial, which have positive value on the entire desired real half-line. Shifting B from the endpoint, every remaining coefficient is nonnegative and the constant coefficient strictly positive. This gives strict positivity of every original signed minor for every B≥endpoint and hence a genuine rank-24 positive dependence. The actual strict cubic row inequalities at each such irregular observation clock would sum to zero, a contradiction.
+
+Standalone `check.mjs` (Node 18+, no dependencies) contains all five literal integer-clock support sets, derives their displayed exponents, checks the coefficient bound, independently verifies the determinant, balanced reconstruction, zero comparison identities, and all shifted signs at the exact endpoint. These families strengthen the physical negative certificates already sufficient for the length-sixteen classification. They do not change the scope of that classification or imply exact-switch failure at all clocks.
