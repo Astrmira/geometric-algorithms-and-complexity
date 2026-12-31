@@ -1,0 +1,2 @@
+# C5 genuine tight-edge defect ≥10
+Complete scope and proof assembly: proof-roadmap.md. The final 16 original-index enhanced certificates contain 322,324 mapped original-core rows and 243,188 RUP additions, preserved in 325 fragments across the four indexed companion packets. Run Python with python-sat installed: `python verify-native-up.py ../2026-12-31-T9995-c5-d9-enhanced-a/case-53/manifest.json`. The verifier independently regenerates the full original DIMACS and checks unit propagation only, not solver claims. No unrestricted free H(16,3) closure is asserted.
