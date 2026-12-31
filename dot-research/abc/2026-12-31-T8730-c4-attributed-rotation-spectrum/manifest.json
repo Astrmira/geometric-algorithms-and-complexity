@@ -1,0 +1,40 @@
+{
+  "scope": "Attributed special-case rederivation of classical Herman two-slope dynamics with recent Theorem A/B of arXiv:2612.47837 acknowledged; supplementary exact discrepancy width identity, arithmetic identity via cited completeness, C4 physical parameter consequence. No standalone dynamics novelty claim.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 26076,
+      "sha256": "57366d521518d5551d05c7bba73d24371d4bccd1a873e7edaf6db5db98089bd5"
+    },
+    {
+      "file": "literature.md",
+      "bytes": 2260,
+      "sha256": "e60e38ea78c5ebaae6a758f4aeaee8ad3bf0c8e33a5289308a0393a1e2c345bb"
+    },
+    {
+      "file": "check-parity.py",
+      "bytes": 4729,
+      "sha256": "56a08a108cf68acb0e248aadbfe478d84346d6f9b2e7ecf6488e9b8f939105df"
+    },
+    {
+      "file": "check-width.py",
+      "bytes": 3438,
+      "sha256": "3535f0d693725854f1e7e781172139e57ebe5bb4fa960c428408c4cfdbb36396"
+    },
+    {
+      "file": "replay-parity.txt",
+      "bytes": 1027,
+      "sha256": "78fb6150552b248d14586bc10d5ad98b26e9a48bd39c50152f53a4a0a1723ca3"
+    },
+    {
+      "file": "replay-width.txt",
+      "bytes": 722,
+      "sha256": "e2a915bf86be277acc8e942b4764ec5a162cd34e8984ed2d060532e12db56410"
+    }
+  ],
+  "replay": [
+    "python3 -B check-parity.py",
+    "python3 -B check-width.py"
+  ],
+  "result": "Both MATCH. q≤51: 542 odd plateaus, 263 even singletons, 121422 spatial pieces, 1610 strict outside checks. q≤101: 2106 explicit odd widths, 143346 prefix+143346 shift identities, 286692 physical PL orbit steps, 2106 central gaps and motion checks, 1037 even half-cycle controls."
+}
