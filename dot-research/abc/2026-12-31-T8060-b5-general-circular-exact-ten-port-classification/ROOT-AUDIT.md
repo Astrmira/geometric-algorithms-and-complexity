@@ -1,0 +1,3 @@
+# Independent root complete replay
+
+2026-12-31: used prior exact T7865 staged eight/nine inventories. Independent prime-generator at both 8 and 9 matched every native scalar count; previous 4,971 D9 prime masks exact set match. Complete 62,280 D10 prime inventory generated; `physical-replay.js` completed all, exact full JSON equality to native-summary.physical (including all 14 alternate point layouts/masks), 22,417,306 actual darts, 1,572,682 required reaches, no unresolved. Reducible passing cases follow previous independent universal geometric reductions and smaller classification. No all-labelled n10 census, no arbitrary n sufficiency or pricing claim.
