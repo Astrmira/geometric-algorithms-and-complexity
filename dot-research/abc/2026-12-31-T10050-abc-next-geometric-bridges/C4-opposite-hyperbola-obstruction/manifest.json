@@ -1,0 +1,26 @@
+{
+  "title": "Opposite hyperbola atoms with identical scalar index: true shared palette obstruction",
+  "scope": "Fixed symmetric positively curved C-infinity oval with two positive-length opposite-sign hyperbola atoms; exact strict all-outsider two-point ellipses. Lower coefficient exceeds retained scalar-index superposition; no exact total coefficient claimed.",
+  "files": {
+    "proof.md": {
+      "sha256": "f9fa27ce53e9a5847fb5cec5c13109085d5f04da9e7d23352f198a394d53d708",
+      "bytes": 19847
+    },
+    "check.py": {
+      "sha256": "e1910095cdaf8817169070e9e2210a6c9f16a23a730c0639872d3d215e39a75d",
+      "bytes": 2509
+    },
+    "result.txt": {
+      "sha256": "e55aa519c826878b5df0a459e201e8ce77e9c597f180b4583ec3e1a2bb4e242c",
+      "bytes": 32
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 9 3 270 540 324 108 17280",
+  "controls": "9 anchor wrong-sign values, 3 strict convex finite stocks, 270 actual SPD queries, 540 retained-pair tests, 324 true wrong-sign exclusions, 108 near-rank-one correct-sign successes, 17280 full-stock outsider comparisons",
+  "dependencies": [
+    "c4_line_conic_renewal_single_atom_constant_final",
+    "c4_conic_atom_leading_decomposition_final",
+    "c4_common_index_multi_atom_exact_constant_final"
+  ]
+}

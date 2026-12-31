@@ -1,0 +1,7 @@
+# Exact controls
+
+Run node verify.mjs and compare its structured output to replay.json. The geometric construction uses actual rational cubic moment curve coordinates, evaluated over actual finite prime fields.
+
+Eleven banks (q,m) include prime alphabets 3,5,7,11 and dimensions 3m with m up to 6. Verify all 395 explicit Hermite coefficient rows including repeated endpoint cases and 2,941 actual alphabet power inequalities. Construct 1,051 Reed–Solomon evaluation words; all 134,144 pair agreements checked against degree, with full ordered pair checks for stocks ≤25 sites and deterministic bounded pair samples for larger stocks (up to 343 sites). For each tested pair construct the actual sphere center from the exact Hermite polynomial coefficients. Direct original squared Euclidean distances, with common rational denominators cleared, verify pair sphere equality and every other site's strict margin with the explicit escaped-coordinate lower. Then construct the actual displaced query in rational coordinates and test strict badness for λ=1+1/(300000 m q⁴) and strict failure of every other site to improve. 3,804 actual directed private queries, 513,676 actual third-point checks and escapes, 2,402 repeated endpoint-coordinate occurrences. Total 1,686,522 exact assertions pass.
+
+The complete family size and uniform quantitative slack bound are analytic; finite tests control actual geometry, not abstract code incidence only.
