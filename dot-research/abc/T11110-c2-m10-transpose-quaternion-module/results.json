@@ -1,0 +1,43 @@
+{
+  "scope": "three exact rational module examples; topology is analytical",
+  "counter": {
+    "assertions": 4322,
+    "models": 3,
+    "featureRank": 3,
+    "rowRank": 95,
+    "sourceRank": 95,
+    "circleChecks": 25,
+    "absoluteNormChecks": 216,
+    "positiveSphereChecks": 1296,
+    "physicalPowerChecks": 1296,
+    "actualTraceSigns": 1296,
+    "physicalPoints": 108
+  },
+  "results": [
+    {
+      "model": "distinct",
+      "finitePSDSourceRankSamples": {
+        "6": 1,
+        "7": 13,
+        "8": 8
+      },
+      "points": 36
+    },
+    {
+      "model": "same-canonical",
+      "finitePSDSourceRankSamples": {
+        "6": 12,
+        "8": 12
+      },
+      "points": 36
+    },
+    {
+      "model": "same-noncanonical",
+      "finitePSDSourceRankSamples": {
+        "7": 37,
+        "8": 12
+      },
+      "points": 36
+    }
+  ]
+}
