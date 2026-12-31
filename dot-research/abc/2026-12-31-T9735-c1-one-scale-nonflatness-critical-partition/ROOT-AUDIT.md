@@ -1,0 +1,3 @@
+# Independent review
+
+The one-fixed-width and one-fixed-fraction slab hypothesis suffices: normalized interior weak limits preserve a smaller-thickness condition giving diffuse support; the null/semiconcave compactness argument and approximate count-layer error charge apply, while fixed-factor reverse mass growth supplies the quantile shell average. Proof 111 extracts actual label blocks from the residual stock and combines all removed labels with the residual linear net; the count bound follows, not a claim of disjoint physical balls or projection-safe incidences. These are analytical strengthenings of T9700, whose shell geometry controls were independently replayed; no new experiment is being substituted for a proof. No unrestricted C1/C2/C3 closure.
