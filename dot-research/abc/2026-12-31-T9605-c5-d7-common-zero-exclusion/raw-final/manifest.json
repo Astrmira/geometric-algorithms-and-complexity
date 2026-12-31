@@ -1,0 +1,21 @@
+{
+  "scope": "Exact raw final 14 cyclic U signature paths and 308 labeled type/unforced packing assignments after D7 common0 necessary filters, partitioned h2 224/h3 84. Both h eliminated by valence graph contradiction in main packet.",
+  "preceding": "../main/manifest.json",
+  "paths": 14,
+  "path_bytes": 639,
+  "path_sha256": "2e34fef11090d618fc78c9ad2eb6f60f189dd2b392fd7afbd8f249ff26a0c6b6",
+  "assignments": 308,
+  "assignment_h2": 224,
+  "assignment_h3": 84,
+  "assignment_bytes": 15094,
+  "assignment_sha256": "2d3cdcfb852b4e7bc665e61384ee57940121493b9112439a4bbf4e8c833d8b3c",
+  "files": [
+    "README.md",
+    "verify.py",
+    "paths.json",
+    "assignments.json"
+  ],
+  "commands": [
+    "python -B verify.py"
+  ]
+}
