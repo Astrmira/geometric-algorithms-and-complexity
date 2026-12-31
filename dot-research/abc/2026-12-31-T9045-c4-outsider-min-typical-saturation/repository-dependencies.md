@@ -1,0 +1,1 @@
+This theorem uses sibling archives T8990-c4-finite-pattern-probability (mixed size extension here), T9010-c4-outsider-min-box-exponent and T9015-c4-cr1-free-mean-typical-counterexample. The full broad C-R1a/C-R2 remains open; both exponents here separately exist and are rational for the fixed finite-witness box class, and may differ.
