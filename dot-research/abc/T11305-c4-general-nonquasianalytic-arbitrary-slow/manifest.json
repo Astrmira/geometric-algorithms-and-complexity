@@ -1,0 +1,31 @@
+{
+  "scope": "Every standard normalized increasing log-convex nonquasianalytic Denjoy-Carleman weight class admits arbitrary slow no-atom fixed oval decay. Smaller nonQA weight root ratio0, self-contained compact bump from infinite convolution, simultaneous all-conic exclusion via generic six-jet Wronskian in every interval, uniform C^M scaled seminorm; pairs physical lower inherited. Together with published QA theorem gives class-level dichotomy, not individual-curve rate characterization.",
+  "dependencies": [
+    "c4_smooth_atomfree_arbitrary_slow_decay_final",
+    "c4_full_physical_weak_pressure_transport_final",
+    "c4_quasianalytic_sharp_log_fifth_final (published T11290)",
+    "c4_gevrey_arbitrary_slow_regularity_phase_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "fb43d17623da451530699fc08dd3ec8f073a339a9b45bbd5c3bcd0b7a4e1641e",
+      "size": 14970
+    },
+    "proof_part2.md": {
+      "sha256": "e28fa5a4d135c5c9916090c35c893bdfe98bcef6c5f914a9e5f49d6073563428",
+      "size": 15727
+    },
+    "check.py": {
+      "sha256": "7b5083c0683178b041dd06b087b90d783e9824575554484513b199752e40b862",
+      "size": 4184
+    },
+    "result.txt": {
+      "sha256": "b6b47930545b371a9160d4503a99e3e0cd6b40afa3a8e6a3713253727034d359",
+      "size": 33
+    }
+  },
+  "proof_concat_sha256": "400b9ca85438e9b267522a3b82fae7485ec7eb3095ae23a6770d8141256bc9e5",
+  "proof_concat_size": 30697,
+  "replay": "python check.py",
+  "expected": "MATCH 650 1950 3011 1538 12 8190"
+}
