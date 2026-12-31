@@ -1,0 +1,313 @@
+{
+  "I": {
+    "qpBanks": 60,
+    "qpMissing": 109,
+    "qpWitnesses": 109,
+    "originalTargetRows": 360,
+    "globalMatches": 60,
+    "localThresholdRows": 8602,
+    "localPairRows": 8602,
+    "localNecessaryRows": 184,
+    "localEqualityRows": 21,
+    "branchTests": 187,
+    "blockBanks": 17,
+    "blockVertices": 39797,
+    "blockPairRows": 61377,
+    "blockHeavyRows": 17,
+    "signedMatrixRows": 8190,
+    "continuumEndpointRows": 17,
+    "parityQPRows": 51,
+    "blockQPRows": 368,
+    "blockQPEndpointRows": 43
+  },
+  "stats": {
+    "banks": 0,
+    "d2": 0,
+    "d3": 0,
+    "d4": 0,
+    "d5": 0,
+    "projections": 469,
+    "kkt": 276,
+    "groupsVisited": 0,
+    "groupsCertified": 0,
+    "leafExact": 0,
+    "prunedMembers": 0,
+    "directLeafChecks": 0,
+    "witnessReplays": 0,
+    "reuseChecks": 0,
+    "maxGroup": 0,
+    "coarseRejectedButAllSafe": 0,
+    "allRowsSafe": 0,
+    "dualChecks": 0,
+    "zeroGroup": 0,
+    "equalityThresholds": 0
+  },
+  "assertions": 1309221,
+  "records": [
+    {
+      "d": 5,
+      "R": 3,
+      "checkedFull": true,
+      "heavy": [
+        0,
+        2,
+        4
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 6,
+      "R": 3,
+      "checkedFull": true,
+      "heavy": [
+        0,
+        2,
+        4
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 7,
+      "R": 3,
+      "checkedFull": true,
+      "heavy": [
+        0,
+        3,
+        5
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 8,
+      "R": 3,
+      "checkedFull": true,
+      "heavy": [
+        0,
+        3,
+        6
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 9,
+      "R": 3,
+      "checkedFull": true,
+      "heavy": [
+        0,
+        3,
+        6
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 10,
+      "R": 4,
+      "checkedFull": true,
+      "heavy": [
+        0,
+        3,
+        6,
+        8
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 12,
+      "R": 4,
+      "checkedFull": true,
+      "heavy": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 15,
+      "R": 4,
+      "checkedFull": true,
+      "heavy": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 16,
+      "R": 4,
+      "checkedFull": false,
+      "heavy": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 31,
+      "R": 6,
+      "checkedFull": false,
+      "heavy": [
+        0,
+        6,
+        11,
+        16,
+        21,
+        26
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 63,
+      "R": 8,
+      "checkedFull": false,
+      "heavy": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 64,
+      "R": 8,
+      "checkedFull": false,
+      "heavy": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56
+      ],
+      "endpointType": "G"
+    },
+    {
+      "d": 65,
+      "R": 9,
+      "checkedFull": false,
+      "heavy": [
+        0,
+        8,
+        16,
+        23,
+        30,
+        37,
+        44,
+        51,
+        58
+      ],
+      "endpointType": "F",
+      "endpointF": [
+        "144",
+        "1165"
+      ]
+    },
+    {
+      "d": 81,
+      "R": 9,
+      "checkedFull": false,
+      "heavy": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72
+      ],
+      "endpointType": "F",
+      "endpointF": [
+        "2384",
+        "24057"
+      ]
+    },
+    {
+      "d": 100,
+      "R": 10,
+      "checkedFull": false,
+      "heavy": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90
+      ],
+      "endpointType": "F",
+      "endpointF": [
+        "372",
+        "4625"
+      ]
+    },
+    {
+      "d": 127,
+      "R": 12,
+      "checkedFull": false,
+      "heavy": [
+        0,
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        87,
+        97,
+        107,
+        117
+      ],
+      "endpointType": "F",
+      "endpointF": [
+        "476",
+        "7493"
+      ]
+    },
+    {
+      "d": 256,
+      "R": 16,
+      "checkedFull": false,
+      "heavy": [
+        0,
+        16,
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144,
+        160,
+        176,
+        192,
+        208,
+        224,
+        240
+      ],
+      "endpointType": "F",
+      "endpointF": [
+        "123",
+        "3904"
+      ]
+    }
+  ]
+}
