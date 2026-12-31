@@ -1,0 +1,23 @@
+{
+  "title": "Circular critical-density cubic integral law and nested log cascades",
+  "scope": "f(x) comparable x^-1/3 g(log(1/x)) near seam with positive regularly varying g, otherwise bounded comparable. All fixed moment orders Theta[(n^6/5 A_n^1/5)^u], whp lower, A_n=1+integral g^3 to log n. Not arbitrary nonregular modulation. Standard regular-variation facts attributed to Bingham-Goldie-Teugels.",
+  "dependencies": [
+    "../c4_circle_power_singularity_phase_final/proof.md",
+    "../c4_uniform_circle_all_moments_final/proof.md"
+  ],
+  "command": "python3 check-integral-law.py",
+  "files": {
+    "proof.md": {
+      "bytes": 14424,
+      "sha256": "33ab9fdd1fa251e395e45037969e032519320b72b1315e24c66628da13c6547b"
+    },
+    "check-integral-law.py": {
+      "bytes": 1929,
+      "sha256": "5e796f95d43bcfc561b2443bd3973203060bee3f1c863310c24353b4d96ef63e"
+    },
+    "replay.txt": {
+      "bytes": 220,
+      "sha256": "cd302c7961c5b1a5463e15b0eae7da9162bccea54f0aacdbb50b6006dc3cb8c6"
+    }
+  }
+}

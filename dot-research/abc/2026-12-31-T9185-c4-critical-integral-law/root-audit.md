@@ -1,0 +1,2 @@
+# Independent review
+Checked fixed-ratio integral comparability including convergent integral case, seam mass via substitution/Potter, polynomial shell weights in normalized dyadic saddle and real active near range x≥n^-1/2 with uniform tiny means, harmonic integral sum and exact Efron–Stein lower. Native checker MATCH 5 polynomial envelopes, 205 dyadic rows, 63 power sums, 9 iterated-log integrals, 2 balances. Domain is fixed circular law comparable to critical x^-1/3 times positive regularly varying modulation; not arbitrary nonregular measure.
