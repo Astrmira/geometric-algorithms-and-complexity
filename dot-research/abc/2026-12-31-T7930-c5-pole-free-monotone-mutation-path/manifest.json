@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 9209,
+      "sha256": "dec08b923d69a76f18c11d2efe14605f9eae9aa3ca8e52bf1bd8f2ade9e9a3d2"
+    },
+    {
+      "file": "discover.py",
+      "bytes": 3721,
+      "sha256": "9c7ac3b04d0a8b7f7e0efcdaf319d6f5508ac09c4fee2cf0cef8259af62caf60"
+    },
+    {
+      "file": "audit.py",
+      "bytes": 2595,
+      "sha256": "b66a119ad594faabe90fb830891e9fdadceeab3934def3e185947e42acbf1ad2"
+    },
+    {
+      "file": "path-data.json",
+      "bytes": 3819,
+      "sha256": "1e12b62ea603b7484052de8998f1bc31474d2a2b4d4c78db18acff1195051f39"
+    },
+    {
+      "file": "replay.json",
+      "bytes": 347,
+      "sha256": "a3f734242d7fb2c354f29066a11269babbe1d5588c459430de334463a81b10cf"
+    }
+  ],
+  "entries": [
+    "python -B discover.py PATH_TO_POLAR_PACKET OLD_UPPER29_JSON",
+    "python -B audit.py PATH_TO_POLAR_PACKET path-data.json"
+  ],
+  "scope": "single physical rank-five sign switch cannot simultaneously gain and lose generalized triple; explicit 29-step necessary-valid abstract path ONLY"
+}
