@@ -1,0 +1,3 @@
+# C4: independent complete necessary orientation atlas for strict eight-point two-metric pair unions
+
+No three collinear; generic perturbation preserves all finite strict traces; x-sort sign pattern has ≤1 sign switch per quadruple, proper crossing conflicts necessarily bipartite. Complete rollback enumeration gives 1,644 necessary signatures, every one covered by exactly one of seven orbits under relabeling/reflection. Covector transition determines canonical chart with one productive crossing component. Does not assert all signatures physically realizable. Root native Python direct output and exact concatenated JSON atlas MATCH (1,644 signatures). The angular numerical lower-bound certificates are a separate packet; this is independent global atlas coverage.
