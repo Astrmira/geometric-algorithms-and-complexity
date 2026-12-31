@@ -1,0 +1,67 @@
+{
+  "symCases": 24402,
+  "hyperCases": 9422,
+  "swapTests": [
+    {
+      "r": 1,
+      "matchings": 1,
+      "swaps": 2,
+      "subsets": 2,
+      "each": 1
+    },
+    {
+      "r": 2,
+      "matchings": 3,
+      "swaps": 12,
+      "subsets": 6,
+      "each": 2
+    },
+    {
+      "r": 3,
+      "matchings": 15,
+      "swaps": 120,
+      "subsets": 20,
+      "each": 6
+    },
+    {
+      "r": 4,
+      "matchings": 105,
+      "swaps": 1680,
+      "subsets": 70,
+      "each": 24
+    },
+    {
+      "r": 5,
+      "matchings": 945,
+      "swaps": 30240,
+      "subsets": 252,
+      "each": 120
+    }
+  ],
+  "residualCases": 640,
+  "physicalChecks": 1024000,
+  "transferCases": 291,
+  "maxComponents": 2,
+  "localWitness": {
+    "fullHits": 320,
+    "sampleHits": 160,
+    "M": 4,
+    "fullRemaining": 316,
+    "sampleRemaining": 156
+  },
+  "radialWitness": {
+    "fullHits": 48,
+    "sampleHits": 24,
+    "M": 5,
+    "fullRemaining": 43,
+    "sampleRemaining": 19
+  },
+  "deliberate": {
+    "localComponents": 5,
+    "localFull": 252,
+    "localSample": 124,
+    "radialComponents": 10,
+    "radialFull": 200,
+    "radialSample": 100
+  }
+}
