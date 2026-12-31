@@ -1,0 +1,39 @@
+{
+  "scope": "exact finite uniform interval convolution controls; infinite smooth/Beurling bump proof is analytical",
+  "counter": {
+    "assertions": 4657,
+    "widthBanks": 3,
+    "densityChecks": 165,
+    "truncatedPowerDerivativeChecks": 1155,
+    "signedConvolutionIdentityChecks": 1155,
+    "totalVariationBounds": 1155,
+    "ratioIdentityChecks": 21,
+    "beurlingStepIdentities": 1200
+  },
+  "results": [
+    {
+      "bank": "factorial-squared",
+      "intervals": 8,
+      "gridPoints": 55,
+      "derivativeOrders": 7,
+      "finiteIdentityChecks": 385,
+      "maxDensityOnGrid": "48971493997472095517506005374417419/56944697329748998103040000000000000"
+    },
+    {
+      "bank": "factorial-cubed-shifted",
+      "intervals": 8,
+      "gridPoints": 55,
+      "derivativeOrders": 7,
+      "finiteIdentityChecks": 385,
+      "maxDensityOnGrid": "1/1"
+    },
+    {
+      "bank": "exponential-ratios",
+      "intervals": 8,
+      "gridPoints": 55,
+      "derivativeOrders": 7,
+      "finiteIdentityChecks": 385,
+      "maxDensityOnGrid": "1819006900073/2367600721920"
+    }
+  ]
+}
