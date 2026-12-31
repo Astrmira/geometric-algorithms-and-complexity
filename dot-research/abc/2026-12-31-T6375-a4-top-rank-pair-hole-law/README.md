@@ -1,0 +1,3 @@
+# A4 top-rank pair-hole adjacency identity
+
+At k=N−1, exact sum pair holes=(N−1)H−E_inc≤(N−4)H where H counts bounded upper maximizing domains, E_inc counts upper triangulation edges incident to them. Sharp in the actual satellite family; only this top-rank endpoint. Independent actual six-site 2+2 flip increases pair holes 3→4 with constant individual holes/Euler/F5, hence an arbitrary flip-monotonicity conjecture fails. Root read the planar triangulation proof and independently executed all 17 exact native banks: parsed JSON MATCH.
