@@ -1,0 +1,14 @@
+{
+  "scope": "strict pair-only versus all strict two-run traces on a common circle: the genuinely new iid laws n^(6/5) (L3) and n^(8/5) (L2) with w.h.p./expected bounds; geometry bridge is a specialization of earlier two-run four-switch-gap theorem",
+  "prior": "C4 — Exact complete ellipse trace palette on circular stocks; sharp quartic angular scale (2026-12-30), theorem.md sections 1 and 4; publicly existing pair-worst quadratic, full-worst quartic, arbitrary nonround aspect angle formulas",
+  "files": {
+    "proof.md": "8303 5408ffc8269bd865460c985dfda3686574220c658243ac31fbc482c36b03b014",
+    "circle-palette.py": "4172 64a615d64f01d513d46ef2dd934ddbe62917c6c4125a6dcda08f3f220c992f3b",
+    "replay.txt": "294 95116876533df81536e5bcb7422fb5422dc0f9013ed32721db71d698e47bc703",
+    "random-circle-law.md": "4969 af4d84b14725facaf79f6ff6534b6910d32327751aa1f5807083ae4612bd65c9",
+    "scope-and-priority.md": "1504 6818a1e2f42ffce301940dbd0334fec838d10c09bb825621b0c39cd459b04903",
+    "random-all-traces.md": "5350 652f38619f56d12c64d8e0839966e3bd03f6272472f175b0634ab566e5c7f046"
+  },
+  "checks": "python3 -B circle-palette.py; probability proofs are analytical, not simulation",
+  "monotonicity_detail": "When extending an old strictly feasible trace to a larger finite stock, perturb the witness radius infinitesimally avoiding equality at any new site while retaining all strict old signs."
+}

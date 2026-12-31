@@ -1,0 +1,24 @@
+{
+  "scope": "Prime GP convex 4-polytope Alexander identity, nontrivial 5-cuts exclusion and low-degree ≤8 necessary for ordinary H16 candidates. H16 open.",
+  "files": [
+    "proof.md",
+    "verify.py",
+    "replay.json"
+  ],
+  "replay_bytes": 44106,
+  "replay_sha256": "3546d176a9095c2748abec5228b12062caaf6eddec4768373c2228260ba6cc32",
+  "banks": 17,
+  "counts": {
+    "alexander_H2_checks": 385457,
+    "boundary2_columns": 1815740,
+    "boundary3_columns": 238672,
+    "separating_link_safe_triangles": 689,
+    "pair_common_nonneighbor_safe5": 280,
+    "degree5_prime_links": 12,
+    "degree6_prime_links": 23,
+    "cut_safe5": 242
+  },
+  "prime_five_cut_H2_total": 20,
+  "all_cut_sets": 5135,
+  "command": "python -B verify.py replay.json"
+}

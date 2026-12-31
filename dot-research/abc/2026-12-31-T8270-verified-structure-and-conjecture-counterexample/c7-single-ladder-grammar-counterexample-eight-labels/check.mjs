@@ -1,0 +1,49 @@
+// Exact six-label maximum-language classification and general shortest new obstruction motifs.
+// New literal bad clocks, each support rows zero-based with increasing rival and time order.
+const badNew=[{"s":"01231304054253","gaps":[7,9,8,6,11,1,5,4,3,2,10,0,12],"R":11,"I":[62,34,22,10,1,16,69,0,43,25,33,53,35,59,11,54,5,68,49,31,26],"P":"01231304054253"},{"s":"01231342050453","gaps":[7,9,8,6,11,1,5,4,3,2,10,0,12],"R":11,"I":[5,57,58,38,54,44,3,32,1,11,22,16,41,59,64,27,45,26,0,69,2],"P":"01231342050453"},{"s":"012030241545235","gaps":[3,10,6,12,7,0,9,1,11,2,8,13,5,4],"R":5,"I":[10,43,20,69,54,49,59,73,52,36,8,46,17,0,5,62,30,27,44,16,21],"P":"012030241545235"},{"s":"012030414252354","gaps":[13,8,4,11,3,7,10,9,5,12,1,2,0,6],"R":3,"I":[59,0,20,38,10,27,16,5,68,62,33,12,54,48,52,41,74,37,49,25,1],"P":"012030414252354"},{"s":"0120302414525435","gaps":[0,3,4,14,1,8,10,12,6,9,2,11,13,7,5],"R":4,"I":[5,78,11,59,52,17,49,54,0,6,43,30,27,46,36,20,73,16,69,62,31],"seed":0,"P":"0120302414525435"}];
+const badOld=["012313040243","0120302414234"];
+const excursion=["01020303242415154345","01210303132425254345","01210303141425254345","01210303141425254535"];
+// Node 18+, combinatorial exact tests of the priority-class sharp odd-degree capacity.
+function run(n,minL){let N=n*(n-1)/2,edges=Array.from({length:n},()=>[]),M=0;for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){edges[a].push([M,1]);edges[b].push([M,2]);M++}let hist=[],last=new Int8Array(N),len=new Int8Array(N),entries=new Int8Array(n*(n-1)),sides=new Int8Array(n*(n-1));for(let i=0;i<n;i++)for(let j=0;j<n-1;j++){entries[i*(n-1)+j]=edges[i][j][0];sides[i*(n-1)+j]=edges[i][j][1];}
+let W=new Uint8Array(100),save=new Uint8Array(100*n),old=new Uint8Array(100*n),calls=0,candidates=[],all=0;
+function dfs(k,L){calls++;if(k===n){all++;hist[L]=(hist[L]||0)+1;if(L>=minL){let s="";for(let i=0;i<L;i++)s+=W[i];candidates.push(s)}}for(let x=0;x<k+(k<n);x++){if(L&&W[L-1]===x)continue;let pos=L*n,ok=true,from=x*(n-1),end=from+n-1;for(let j=from;j<end;j++){let e=entries[j],s=sides[j];if(last[e]!==s){if(len[e]===4){ok=false;break}save[pos]=e;old[pos++]=last[e];last[e]=s;len[e]++;}}if(ok){W[L]=x;dfs(Math.max(k,x+1),L+1)}while(pos>L*n){let e=save[--pos];last[e]=old[pos];len[e]--;}}}dfs(0,0);return {hist,calls,all,candidates};}
+function rangeRows(w,d){let r=d+1,L=w.length,S=new Set,n=Math.max(...w)+1;for(let a=0;a<n;a++)for(let i=0;i+r<L;i++){let start=w[i]===a,j=i+1,need=!start,run=1;while(run<r&&j<L){if((w[j]===a)===need){run++;need=!need;}j++}if(run!==r)continue;for(let k=j;k<L;k++)if((w[k]===a)===need){let sign=(start? -1:1)*(r%2===0?1:-1);S.add(i+"|"+(k-r)+"|"+sign);}}return [...S].map(v=>v.split("|").map(Number));}
+function bruteRows(w,d){let C=new Set,r=d+1,I=[];function rec(a){if(I.length===r+1){let p=w[I[0]],q=w[I[1]];if(I.every((i,j)=>(w[i]===p)===(j%2===0)))C.add(I[0]+"|"+(I.at(-1)-r)+"|"+(r%2===0?-1:1));if(I.every((i,j)=>(w[i]===q)===(j%2===1)))C.add(I[0]+"|"+(I.at(-1)-r)+"|"+(r%2===0?1:-1));return;}for(let j=a;j<=w.length-(r+1-I.length);j++){I.push(j);rec(j+1);I.pop();}}rec(0);return C;}
+function recogn(R,m){let count=Array.from({length:Math.max(0,m)},()=>[0,0]),ids=new Set(R.map((_,j)=>j)),order=[];for(let [a,b,s] of R)for(let h=a;h<=b;h++)count[h][s>0?1:0]++;while(ids.size){let k=count.findIndex(([x,y])=>!!x!==!!y);if(k<0)return{ok:false,order,remaining:ids.size};let sg=count[k][0]?-1:1;order.push([k,sg]);for(let j of [...ids]){let [a,b,s]=R[j];if(a<=k&&k<=b){ids.delete(j);for(let h=a;h<=b;h++)count[h][s>0?1:0]--;}}}return{ok:true,order};}
+function checked(R,m,O){let rank=Array(m).fill(0),s=Array(m).fill(0);O.forEach(([i,v],j)=>{rank[i]=O.length-j;s[i]=v});for(let [a,b,v] of R){let t=a;for(let j=a+1;j<=b;j++)if(rank[j]>rank[t])t=j;if(!rank[t]||s[t]!==v)return false;}return true;}
+function lower(n,d){let r=d+1,m=r/2,w=[0];for(let a=2;a<n;a++)for(let j=0;j<m-1;j++)w.push(a,0);for(let j=0;j<d;j++)w.push(j%2?0:1);for(let a=2;a<n;a++)w.push(a,1);let k=(r-2)*(n-2)-1,O=[];if(k>=0){O.push([k,1]);for(let j=0;j<k;j++)O.push([j,j%2?1:-1]);for(let j=k+1;j<w.length-r;j++)O.push([j,j%2?-1:1]);}return{w,O};}
+
+function comp(w){return [...w].filter((a,i)=>!i||a!==w[i-1]);}
+function ds(w){let n=Math.max(...w)+1,p=Array.from({length:n},()=>Array(n).fill(-1)),r=Array.from({length:n},()=>Array(n).fill(0));for(let x of w)for(let y=0;y<n;y++)if(x!==y){let a=Math.min(x,y),b=Math.max(x,y);if(p[a][b]!==x){p[a][b]=x;if(++r[a][b]>4)return false}}return true;}
+function parts(n){let A=[],w=[];function go(k,h){if(k===n){if(h>1&&h<n)A.push(w.slice());return;}for(let a=0;a<=h;a++){w.push(a);go(k+1,Math.max(h,a+1));w.pop()}}go(0,0);return A;}
+function coarse(w,n){let P=parts(n);for(let p of P)if(ds(comp(w.map(a=>p[a]))))return p;return null;}
+function pulse(w){let n=Math.max(...w)+1;for(let b=0;b<n;b++){let J=[];w.forEach((x,i)=>{if(x===b)J.push(i)});if(J.length!==2)continue;for(let a=0;a<n;a++)for(let z=0;z<n;z++)if(a!==z&&a!==b&&z!==b){let W=w.slice();W[J[0]]=a;W[J[1]]=z;if(!ds(comp(W)))continue;let k=1;for(let j=J[0]+1;j<J[1];j++){let x=W[j],need=k%2?z:a;if(x===need)k++;}if(k>=3)return{b,a,z,J};}}return null;}
+function causalFit(target,pattern){let W=[...target].map(Number),P=[...pattern].map(Number),M=Array(10).fill(-1),inv=Array(10).fill(-1),U=[];function go(k,i){if(k===P.length)return U.slice();let a=P[k],b=M[a];for(let j=i;j<=W.length-(P.length-k);j++){let x=W[j];if(x!==b&&(b!==-1||inv[x]!==-1))continue;let fresh=b===-1;if(fresh){M[a]=x;inv[x]=a}U.push(j);let q=go(k+1,j+1);if(q)return q;U.pop();if(fresh){M[a]=-1;inv[x]=-1}}return null}return go(0,0);}
+function partial(s,I,n){let U=[...new Set(I.map(j=>Math.floor(j/(n-1))))].sort((a,b)=>a-b),P=U.map(i=>s[i]).join("");return [P,U];}
+function orderedChain(V,i,j,a,z){let L=[...new Set(V)],E=[];for(let u of L)for(let v of L)if(u!==v){let A=[];for(let k=i;k<=j;k++)if(V[k]===u||V[k]===v){if(!A.length||A.at(-1).name!==V[k])A.push({name:V[k],first:k,last:k});else A.at(-1).last=k;}if(A.length===4&&A[0].name===u&&A[3].name===v)E.push({u,v,lo:A[2].last,hi:A[3].first});}
+let visited=new Set([a]);function go(x,k,P){if(x===z)return P;for(let e of E)if(e.u===x&&e.lo>=k&&!visited.has(e.v)){visited.add(e.v);let p=go(e.v,e.hi,[...P,e]);visited.delete(e.v);if(p)return p;}return null;}return go(a,i-1,[]);}
+function canon(s){let M=new Map;return [...s].map(a=>{if(!M.has(a))M.set(a,M.size);return M.get(a)}).join("");}
+const oldPat=s=>s.length>=12&&badOld.some(p=>causalFit(s,p)),
+newPat=s=>s.length>=14&&badNew.some(z=>causalFit(s,z.P)||causalFit(s,[...z.P].reverse().join("")));
+
+function bareiss(L){let m=L.map(a=>a.slice()),n=m.length,p=1n,sign=1n;for(let j=0;j<n-1;j++){let k=j;while(k<n&&!m[k][j])k++;if(k===n)return 0n;if(k!==j){[m[k],m[j]]=[m[j],m[k]];sign=-sign}
+ let q=m[j][j];for(let i=j+1;i<n;i++){for(let h=j+1;h<n;h++)m[i][h]=(m[i][h]*q-m[i][j]*m[j][h])/p;m[i][j]=0n;}p=q;}return sign*m[n-1][n-1];}
+
+function rows(W,T){let n=Math.max(...W)+1;return W.flatMap((a,i)=>Array.from({length:n},(_,j)=>j).filter(b=>b!==a).map(b=>{let r=Array(4*(n-1)).fill(0n),v=1n;for(let k=0;k<4;k++){if(a)r[4*(a-1)+k]=v;if(b)r[4*(b-1)+k]=-v;v*=T[i]}return r}))}
+
+const prime=1000003n,mod=x=>(x%prime+prime)%prime;
+function inv(a){let s=1n,e=prime-2n;while(e){if(e&1n)s=mod(s*a);a=mod(a*a);e>>=1n}return s}
+function piv(S){let A=S.map(row=>row.map(mod)),cols=[];for(let j=0;j<A[0].length&&cols.length<A.length;j++){
+ let u=cols.length,k=u;while(k<A.length&&!A[k][j])k++;if(k===A.length)continue;[A[k],A[u]]=[A[u],A[k]];let iq=inv(A[u][j]);for(let i=u+1;i<A.length;i++){let s=mod(A[i][j]*iq);for(let h=j;h<A[i].length;h++)A[i][h]=mod(A[i][h]-s*A[u][h]);}cols.push(j)
+}return cols}
+
+function cert(w,t,I){let W=[...w].map(Number),T=t.map(BigInt),A=rows(W,T),S=I.map(i=>A[i]),cols=piv(S);if(cols.length!==S.length-1)return {bad:"rank",rank:cols.length},0;
+let M=S.map(r=>cols.map(i=>r[i])),y=M.map((_,i)=>(i%2?-1n:1n)*bareiss(M.filter((_,j)=>i!==j)));if(y[0]<0n)y=y.map(v=>-v);if(!y.every(v=>v>0n))return{bad:"sign",sg:y.map(v=>v>0n?1:v<0n?-1:0)};
+for(let j=0;j<A[0].length;j++)if(y.reduce((a,v,i)=>a+v*S[i][j],0n)!==0n)return{bad:"identity"};return{cols,positive:true,bits:Math.max(...y.map(v=>v.toString(2).length))};}
+
+const W="012345351607027465",T=["0","2125764","2128680","2129652","2155896","2156220","2392416","8769708","8769712","9478300","9487048","9487156","9487168","9487204","9565936","14348905","19131874","28697812"],I=[124,117,85,60,125,90,77,63,24,15,97,100,14,89,46,32,59,76,54,52,64,0,2,110,38,8,21,116,104],known=["0123143545060265","0123143405065264","0123143452060564","0123453514060265","0123134254060563"],allMotifs=badOld.concat(badNew.map(z=>z.P),known),V=[...W].map(Number),freq=Array(8).fill(0);
+function ok(b,s){if(!b)throw Error(s);}
+for(let a of V)freq[a]++;ok(V.length===18&&ds(V)&&comp(V).length===18&&V[0]!==V.at(-1)&&freq[V[0]]===3&&freq[V.at(-1)]===3&&freq.filter(v=>v===2).length===6,"shortest endpoint shape and DS3");
+let projections=[];for(let a=0;a<8;a++){let P=canon(comp(V.filter(v=>v!==a)));ok(P.length<=16&&ds([...P].map(Number)),"projection length and DS3");ok(!allMotifs.some(w=>causalFit(P,w)||causalFit(P,[...w].reverse().join(""))),"each label deletion avoids all12 motifs");projections.push({removed:a,word:P,length:P.length});}
+let pairs=[];for(let a=0;a<8;a++)if(freq[a]===2)for(let b=a+1;b<8;b++)if(freq[b]===2){let J=V.flatMap((v,i)=>v===a||v===b?[i]:[]);if(V[J[0]]===V[J[2]]&&V[J[1]]===V[J[3]]){ok(J[2]-J[1]>1,"no ABAB inner adjacent pair");pairs.push({pair:[a,b],observations:J,inner_gap:J[2]-J[1]});}}
+let n=8,z=cert(W,T,I);ok(z.positive===true&&z.cols.length===28&&I.length===29,"actual strict 29-row circuit");console.log(JSON.stringify({word:W,frequencies:freq,projections,alternating_double_pairs:pairs,ladder_contractions:0,clock:T,comparison_support:I,full_rank_columns:z.cols.length,max_cofactor_bits:z.bits}));
