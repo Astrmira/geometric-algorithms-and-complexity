@@ -1,0 +1,3 @@
+# Independent review
+
+Verified Bennett–Bez–Buschenhenke–Flock arXiv:1801.05214v1 Corollary 1.2 directly in the primary PDF; compared Wu–Yang arXiv:2612.03250 global constants and Satomi arXiv:2302.01084 subgroup comparison. The fixed-profile contraction sharpness direction is attributed to prior work. The arbitrary-input upper uses exact center averaging, norm cancellation, Gaussian tangential localization with input profiles untouched. Both entropy bound and nonsharp reverse bound use fixed-exponent tube limit first, then endpoint. Native forward and interpolation checks independently matched. Sharp forward and entropy under known subgroup-tube support, not sharp reverse or unrestricted global small-support codimension law.

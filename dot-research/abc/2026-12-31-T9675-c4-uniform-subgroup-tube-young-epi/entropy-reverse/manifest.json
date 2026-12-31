@@ -1,0 +1,26 @@
+{
+  "scope": "Sharp asymptotic k-dimensional entropy power law on arbitrary H-tube profiles and nonsharp explicit reverse quasi-norm lower via positive interpolation",
+  "files": {
+    "proof.md": {
+      "sha256": "6eb3bc4c0d4f6e4dfdd55129e85199a0ba110a2a5b9017c08378dffe5709383e",
+      "bytes": 10160
+    },
+    "check_constants.py": {
+      "sha256": "cd6b1605d6494b3fe25de9ad6a9d797840c86e4602a14314c30342a12094de96",
+      "bytes": 1488
+    },
+    "replay.txt": {
+      "sha256": "53f51f91c17b53ca229e50e56f13461b9f21a23a34a66dfecc62174a3458a798",
+      "bytes": 94
+    }
+  },
+  "replay": "python3 check_constants.py",
+  "dependencies": [
+    "nonabelian_uniform_tube_forward_young_final/proof.md",
+    "nonabelian_uniform_tube_young_attribution_addendum/attribution.md"
+  ],
+  "primary": [
+    "https://arxiv.org/pdf/2612.03250v2 Lemma 5.1 (fixed-profile sharpness contraction)"
+  ],
+  "controls": "990 exact exponent relations, 110 numerical strict nonsaturation controls, 597 numerical endpoint slopes."
+}

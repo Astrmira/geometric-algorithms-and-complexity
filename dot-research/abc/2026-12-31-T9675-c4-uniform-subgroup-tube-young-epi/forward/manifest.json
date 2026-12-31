@@ -1,0 +1,23 @@
+{
+  "scope": "Exact shrinking H-tube forward Young operator norm, all arbitrary input profiles, compatible cosets. Group and subgroup fixed.",
+  "files": {
+    "proof.md": {
+      "sha256": "07257adf866a192cad0689fbbdd9c9f77f8de71683e62d28e965556b4bbd6494",
+      "bytes": 11683
+    },
+    "check_center.py": {
+      "sha256": "25c5f703ad741f3830d9ebead2d9723136fbd116af3d82af29a6bfbe93863a8d",
+      "bytes": 2367
+    },
+    "replay.txt": {
+      "sha256": "fb1c9d505a059056c11b6eabe415ac6e3050c363cb1f5a333e6aada63a15be17",
+      "bytes": 108
+    }
+  },
+  "replay": "python3 check_center.py",
+  "primary": [
+    "https://arxiv.org/pdf/1801.05214v1 (Bennett–Bez–Buschenhenke–Flock Corollary 1.2)",
+    "https://arxiv.org/abs/1811.11052"
+  ],
+  "controls": "3648 exact nonabelian center identities, 1168128 ordered pair terms; 3236 negative controls with nonclass weight, 64 exact center norm identities."
+}
