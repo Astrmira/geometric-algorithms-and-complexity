@@ -1,0 +1,5 @@
+# T8475 — general physical matching, balanced cone, Schur response and positroid bridges
+
+Unrestricted signed physical B5: exact ordered literal reach iff asymmetric bipartite perfect matching, including self; invariant under any hidden rematching. Singleton self iff fractional perfect matching; clean pairs equivalent to ordinary/fractional PM. Nonnegative balanced comparison edge-cone projection exact, weighted Hall tangent; symmetric signed Schur response support and inertia lower bounds. Bipartite all-order crossing closure iff positroid fundamental exchange graph for fixed basis. TNN principal-Pfaffian support is exactly the elementary local one-switch necessary condition, not a global characterization. Primary literature attribution and publication boundaries explicit; general B5 remains open.
+
+Root independently reproduced all 15 matchgate modes and both positroid modes, with named exact JSON outputs and SHA256 matching. No B2/NP/Q2/Q7.

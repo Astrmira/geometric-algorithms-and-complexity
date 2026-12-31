@@ -1,0 +1,387 @@
+{
+  "abstract": [
+    {
+      "n": 1,
+      "h": 1,
+      "all": 4,
+      "selfFree": 3,
+      "selfCases": 1,
+      "singleton": 1,
+      "fractionalPair": 0,
+      "integralPair": 0,
+      "reach": 0,
+      "cleanPair": 0,
+      "uncleanReachNoIntegral": 0,
+      "uncleanReachNoFrac": 0,
+      "fracNoReach": 0,
+      "examples": {}
+    },
+    {
+      "n": 2,
+      "h": 1,
+      "all": 16,
+      "selfFree": 9,
+      "selfCases": 7,
+      "singleton": 8,
+      "fractionalPair": 7,
+      "integralPair": 7,
+      "reach": 7,
+      "cleanPair": 9,
+      "uncleanReachNoIntegral": 0,
+      "uncleanReachNoFrac": 0,
+      "fracNoReach": 0,
+      "examples": {}
+    },
+    {
+      "n": 2,
+      "h": 2,
+      "all": 4096,
+      "selfFree": 644,
+      "selfCases": 3452,
+      "singleton": 5120,
+      "fractionalPair": 3248,
+      "integralPair": 3246,
+      "reach": 3262,
+      "cleanPair": 644,
+      "uncleanReachNoIntegral": 16,
+      "uncleanReachNoFrac": 16,
+      "fracNoReach": 2,
+      "examples": {
+        "fracNoReach": {
+          "m": 60,
+          "E": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "R": [
+            [
+              true,
+              false
+            ],
+            [
+              false,
+              true
+            ]
+          ],
+          "a": 0,
+          "b": 1,
+          "f": true,
+          "p": false
+        },
+        "uncleanReachNoIntegral": {
+          "m": 802,
+          "E": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "R": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ],
+          "a": 0,
+          "b": 1,
+          "f": false,
+          "p": false
+        },
+        "uncleanReachNoFrac": {
+          "m": 802,
+          "E": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "R": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ],
+          "a": 0,
+          "b": 1,
+          "f": false,
+          "p": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "h": 2,
+      "all": 65536,
+      "selfFree": 4584,
+      "selfCases": 60952,
+      "singleton": 122880,
+      "fractionalPair": 155904,
+      "integralPair": 155808,
+      "reach": 156576,
+      "cleanPair": 30912,
+      "uncleanReachNoIntegral": 768,
+      "uncleanReachNoFrac": 768,
+      "fracNoReach": 96,
+      "examples": {
+        "fracNoReach": {
+          "m": 60,
+          "E": [
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "R": [
+            [
+              true,
+              false,
+              false
+            ],
+            [
+              false,
+              true,
+              false
+            ],
+            [
+              false,
+              false,
+              false
+            ]
+          ],
+          "a": 0,
+          "b": 1,
+          "f": true,
+          "p": false
+        },
+        "uncleanReachNoIntegral": {
+          "m": 12322,
+          "E": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "R": [
+            [
+              true,
+              true,
+              false
+            ],
+            [
+              true,
+              true,
+              false
+            ],
+            [
+              false,
+              false,
+              false
+            ]
+          ],
+          "a": 0,
+          "b": 1,
+          "f": false,
+          "p": false
+        },
+        "uncleanReachNoFrac": {
+          "m": 12322,
+          "E": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "R": [
+            [
+              true,
+              true,
+              false
+            ],
+            [
+              true,
+              true,
+              false
+            ],
+            [
+              false,
+              false,
+              false
+            ]
+          ],
+          "a": 0,
+          "b": 1,
+          "f": false,
+          "p": false
+        }
+      }
+    }
+  ],
+  "asymmetric": [
+    {
+      "n": 2,
+      "h": 2,
+      "all": 4096,
+      "checks": 16384,
+      "yes": 11644,
+      "no": 4740
+    },
+    {
+      "n": 3,
+      "h": 2,
+      "all": 65536,
+      "checks": 589824,
+      "yes": 436032,
+      "no": 153792
+    }
+  ],
+  "rematch": [
+    {
+      "n": 2,
+      "h": 2,
+      "all": 4096,
+      "alternative": 2048,
+      "cleanWhole": 164,
+      "cleanPairs": 164,
+      "dirtyChange": 0,
+      "example": null
+    },
+    {
+      "n": 3,
+      "h": 2,
+      "all": 65536,
+      "alternative": 32768,
+      "cleanWhole": 944,
+      "cleanPairs": 7872,
+      "dirtyChange": 0,
+      "example": null
+    }
+  ],
+  "pfSupport": [
+    {
+      "n": 4,
+      "all": 64,
+      "local": 55,
+      "negative": 9,
+      "pfChecks": 385,
+      "positive": 190,
+      "zero": 195,
+      "badWitness": 9,
+      "base": "25"
+    },
+    {
+      "n": 5,
+      "all": 1024,
+      "local": 553,
+      "negative": 471,
+      "pfChecks": 8295,
+      "positive": 3985,
+      "zero": 4310,
+      "badWitness": 471,
+      "base": "121"
+    },
+    {
+      "n": 6,
+      "all": 32768,
+      "local": 7195,
+      "negative": 25573,
+      "pfChecks": 223045,
+      "positive": 103240,
+      "zero": 119805,
+      "badWitness": 25573,
+      "base": "721"
+    },
+    {
+      "n": 7,
+      "all": 2097152,
+      "local": 111409,
+      "negative": 1985743,
+      "pfChecks": 7018767,
+      "positive": 3104528,
+      "zero": 3914239,
+      "badWitness": 1985743,
+      "base": "5041"
+    }
+  ]
+}
