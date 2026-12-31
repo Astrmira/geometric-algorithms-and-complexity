@@ -1,0 +1,23 @@
+{
+  "title": "Corrected sparse circle/disk contamination exponent upper",
+  "scope": "Mixture interior mass n^-gamma for fixed 0<gamma<1: matching exponent max(6/5,(4-gamma)/3) in probability and mean using separate previously frozen lower. Does not claim sharp logs. Corrected phase threshold 2/5.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 17084,
+      "sha256": "96a2aa0ca2b3825f66b4ed2d87b65e1a10731fdb317e35e369c30bf88f0976d6"
+    },
+    {
+      "file": "check-upper.py",
+      "bytes": 2022,
+      "sha256": "cf69c75c265d71b1ed82b186528e7a62aa44968d16f4e27452ed10b051e1bfcc"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 188,
+      "sha256": "21e3eaf4e0d6d510e84c4f7d88554eb70fe211c520e3f9dc674039eb91d69356"
+    }
+  ],
+  "replay": "python3 -B check-upper.py",
+  "dependencies": "c4_sparse_contamination_counterexample_final/proof.md hybrid lower; prior circle random pair law; c4_planar_area_palette_final/sharp-proof.md product-clearance sufficiency."
+}
