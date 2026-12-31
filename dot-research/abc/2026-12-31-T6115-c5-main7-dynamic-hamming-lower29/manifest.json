@@ -1,0 +1,52 @@
+{
+  "name": "C5 main7 determinant distance lower29; exact minimum abstract old-hole relaxation29 including GP conditions",
+  "entry": "python discover.py 28 && python verify.py && python verify-upper.py",
+  "files": {
+    "points.json": {
+      "bytes": 451,
+      "sha256": "415c0987b904e26cfd10129fbe2b504d641352e845532e7f43a758c3b732bcb4"
+    },
+    "core.py": {
+      "bytes": 2758,
+      "sha256": "313b4599ead49b75b25d0ef4501bfca0ecb169e4c9a8482ac56a58a829619c7d"
+    },
+    "discover.py": {
+      "bytes": 4852,
+      "sha256": "95aac2c5113459a5b462a654290be200737b459d20284fc7a1c49f11afb9a069"
+    },
+    "verify.py": {
+      "bytes": 4209,
+      "sha256": "dd228ec00c976dec9a243b7a7ab1e5a98ce164249cbd12c4465b9b4027bc1fb4"
+    },
+    "proof.md": {
+      "bytes": 12078,
+      "sha256": "2d39b827c5727a048599d098b1263d1165aab1ae8164a52dcc381d8e618c479b"
+    },
+    "replay.json": {
+      "bytes": 1178,
+      "sha256": "47063aa63ecd7868a361cb798458ec6d41b38a27f2ec4008560b3afef40d1aab"
+    },
+    "upper-relaxation29.json": {
+      "bytes": 384,
+      "sha256": "abb341d4024275bd6d454c3ed5e7d6c846f27845cbcb20177adad7a98148210d"
+    },
+    "verify-upper.py": {
+      "bytes": 2381,
+      "sha256": "a5ee97a38da73da1e16b83d63c5db12d6247c009ce77a68bb15015bea73e97cd"
+    },
+    "upper-replay.json": {
+      "bytes": 4871,
+      "sha256": "f72e8eeb09ef2025774a593315276e42d7e5e54bac72688d9a18dd7425d5cac7"
+    }
+  },
+  "expected_generated_certificate": {
+    "file": "certificate.json",
+    "bytes": 5919584,
+    "sha256": "a4330d8706e299eb1c41e24df73bf0ca1432708105b5447efc37732bfa9f0f56"
+  },
+  "expected_replay": {
+    "bytes": 1178,
+    "sha256": "47063aa63ecd7868a361cb798458ec6d41b38a27f2ec4008560b3afef40d1aab"
+  },
+  "neces_relax_upper_abstract_only": true
+}
