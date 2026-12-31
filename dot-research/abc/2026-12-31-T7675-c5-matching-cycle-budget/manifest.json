@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 9139,
+      "sha256": "73617a16ca5b0287ba52e833025dfee3580f44f04f4775e23f69d22130e4e2bf"
+    },
+    {
+      "file": "counter.py",
+      "bytes": 3911,
+      "sha256": "cb2b45d9fffeb69b88d398908e220d4f51b1e76519334a9674c31bc01e404ff5"
+    },
+    {
+      "file": "audit.py",
+      "bytes": 2125,
+      "sha256": "3daa1d146d172e09ab96a53c888a00ea3244ab0b1095ecf6ddd35a6b9a579361"
+    },
+    {
+      "file": "counter.json.gz.b64",
+      "bytes": 6729,
+      "sha256": "aeeb2d881cacda27e1d4066ba0c9308a158e96550e9cca1cb1c0df8e1c2294fd"
+    },
+    {
+      "file": "replay.json.gz.b64",
+      "bytes": 1549,
+      "sha256": "3a26f1d56f55a385b1572244a4b4d0930e25d7f1ec002c262b49f9aa315f5827"
+    }
+  ],
+  "entries": [
+    "python -B counter.py /tmp/c5_polar_splits",
+    "python -B audit.py INVERSION_PACKET/replay.json COUNTER_PACKET/counter.json"
+  ],
+  "outputs": [
+    {
+      "file": "counter.json",
+      "bytes": 11163,
+      "sha256": "6889d808de3c7e5a412ec7fca4d9aa95881fc84939316ab8699d046d4f2d94d0"
+    },
+    {
+      "file": "replay.json",
+      "bytes": 22376,
+      "sha256": "0ea737a73e150e19023fab141924cfee5a88502626669fc9a09216394e7fda0a"
+    }
+  ],
+  "dependency": "Existing original polar codim/core scripts, verified inverse deletion replay."
+}
