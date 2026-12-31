@@ -1,0 +1,27 @@
+{
+  "title": "Stochastic overcomplete x,y,x+y square exact transport via random renewal slots and near-perfect matching",
+  "scope": "Independent true Poisson narrow windows, scalar profiles uniform/uniform/triangular, exactly h C_h→1 all moments. Genuine restricted stochastic overcomplete theorem; arbitrary affine/marked/physical conic families remain outside scope.",
+  "files": {
+    "proof.md": {
+      "sha256": "1bc4d9d936177c0a710020c5d6625772c1e02be5d4ff3601a70ff3ba8f6ce3f7",
+      "bytes": 28869
+    },
+    "check.py": {
+      "sha256": "904af456e584e20d64ba84dac451661588c6c92988f31c718c9153c6e34b7641",
+      "bytes": 1817
+    },
+    "result.txt": {
+      "sha256": "5cbf9a53286f45790bde801e9a60a5655acae8d2df96e2395765c17e5ccc1093",
+      "bytes": 29
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 120 192161 11047 25699",
+  "controls": "120 exact rational slot banks,192161 dual strip area comparisons,11047 positive edges,25699 exact codegree proxy bounds",
+  "dependencies": [
+    "c4_full_rank_transport_phase_conjecture_final",
+    "c4_line_conic_renewal_single_atom_constant_final",
+    "c4_weighted_mark_pressure_capacity_final",
+    "External: Alon–Yuster On a hypergraph matching problem Thm1.1 (Pippenger), https://web.math.princeton.edu/~nalon/PDFS/ayhyper2.pdf"
+  ]
+}
