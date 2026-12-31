@@ -1,0 +1,3 @@
+# A4 containing versus through-pair depth
+
+This gives an unbounded local discrepancy even in general position, equality if the endpoints are lower-exposed, and an enlarged tangent-cloning admissibility rule. This is not a global numerical improvement of delta_down. Root checked the proposed arguments and independently regenerated the exact BigInt rational arrangements: 13-site all-pair results and family results match data.json.
