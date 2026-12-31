@@ -244,7 +244,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "opposite_chain_orders_and_single_tail_cost",
          "private_balance_tables_and_additive_energy_of_ratios",
          "specified_states_closed_sums_and_denominators",
-         "early_batches_marginals_and_torus_decoding")
+         "early_batches_marginals_and_torus_decoding",
+         "common_heights_phase_synchronization_and_modular_rank")
 
 
 def main():
