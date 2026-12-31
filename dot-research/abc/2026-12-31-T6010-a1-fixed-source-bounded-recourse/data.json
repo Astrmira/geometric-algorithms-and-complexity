@@ -1,0 +1,1513 @@
+{
+  "stats": {
+    "asserts": 274324,
+    "hullBanks": 21,
+    "hullArrivals": 1248,
+    "inside": 386,
+    "rankBase": 50,
+    "radialComparisons": 4981,
+    "visibleTouches": 1202,
+    "removedVertices": 398,
+    "addedVertices": 862,
+    "zeroTangent": 10,
+    "physicalInversions": 1248,
+    "blockBanks": 11,
+    "blockArrivals": 1995,
+    "actualAdds": 2461,
+    "actualDels": 1690,
+    "peakAdds": 2,
+    "peakDels": 2,
+    "referenceChecks": 184485,
+    "snapshotCoverChecks": 2035
+  },
+  "hBanks": [
+    {
+      "name": "collinear-same-ray-rank",
+      "N": 13,
+      "finalVertices": 4,
+      "peak": 3,
+      "counts": {
+        "asserts": 127,
+        "hullBanks": 1,
+        "hullArrivals": 13,
+        "inside": 0,
+        "rankBase": 6,
+        "radialComparisons": 19,
+        "visibleTouches": 13,
+        "removedVertices": 10,
+        "addedVertices": 13,
+        "zeroTangent": 0,
+        "physicalInversions": 13,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "zero-origin-extreme",
+      "N": 12,
+      "finalVertices": 4,
+      "peak": 3,
+      "counts": {
+        "asserts": 147,
+        "hullBanks": 1,
+        "hullArrivals": 12,
+        "inside": 0,
+        "rankBase": 3,
+        "radialComparisons": 20,
+        "visibleTouches": 17,
+        "removedVertices": 9,
+        "addedVertices": 12,
+        "zeroTangent": 0,
+        "physicalInversions": 12,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "explicit-zero-origin-tangencies",
+      "N": 8,
+      "finalVertices": 4,
+      "peak": 2,
+      "counts": {
+        "asserts": 80,
+        "hullBanks": 1,
+        "hullArrivals": 8,
+        "inside": 0,
+        "rankBase": 2,
+        "radialComparisons": 11,
+        "visibleTouches": 11,
+        "removedVertices": 5,
+        "addedVertices": 8,
+        "zeroTangent": 4,
+        "physicalInversions": 8,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "explicit-nonzero-support-tangencies",
+      "N": 9,
+      "finalVertices": 4,
+      "peak": 2,
+      "counts": {
+        "asserts": 102,
+        "hullBanks": 1,
+        "hullArrivals": 9,
+        "inside": 0,
+        "rankBase": 2,
+        "radialComparisons": 14,
+        "visibleTouches": 13,
+        "removedVertices": 6,
+        "addedVertices": 9,
+        "zeroTangent": 6,
+        "physicalInversions": 9,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "circle-polar-alternating",
+      "N": 128,
+      "finalVertices": 128,
+      "peak": 2,
+      "counts": {
+        "asserts": 17142,
+        "hullBanks": 1,
+        "hullArrivals": 128,
+        "inside": 0,
+        "rankBase": 3,
+        "radialComparisons": 690,
+        "visibleTouches": 125,
+        "removedVertices": 1,
+        "addedVertices": 128,
+        "zeroTangent": 0,
+        "physicalInversions": 128,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "circle-replace-far",
+      "N": 256,
+      "finalVertices": 128,
+      "peak": 53,
+      "counts": {
+        "asserts": 35484,
+        "hullBanks": 1,
+        "hullArrivals": 256,
+        "inside": 0,
+        "rankBase": 3,
+        "radialComparisons": 1441,
+        "visibleTouches": 381,
+        "removedVertices": 129,
+        "addedVertices": 256,
+        "zeroTangent": 0,
+        "physicalInversions": 256,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "large-visible-chain",
+      "N": 129,
+      "finalVertices": 70,
+      "peak": 60,
+      "counts": {
+        "asserts": 17346,
+        "hullBanks": 1,
+        "hullArrivals": 129,
+        "inside": 0,
+        "rankBase": 3,
+        "radialComparisons": 697,
+        "visibleTouches": 185,
+        "removedVertices": 60,
+        "addedVertices": 129,
+        "zeroTangent": 0,
+        "physicalInversions": 129,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-0",
+      "N": 30,
+      "finalVertices": 10,
+      "peak": 3,
+      "counts": {
+        "asserts": 471,
+        "hullBanks": 1,
+        "hullArrivals": 30,
+        "inside": 12,
+        "rankBase": 2,
+        "radialComparisons": 88,
+        "visibleTouches": 25,
+        "removedVertices": 9,
+        "addedVertices": 18,
+        "zeroTangent": 0,
+        "physicalInversions": 30,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-1",
+      "N": 33,
+      "finalVertices": 11,
+      "peak": 3,
+      "counts": {
+        "asserts": 527,
+        "hullBanks": 1,
+        "hullArrivals": 33,
+        "inside": 12,
+        "rankBase": 2,
+        "radialComparisons": 94,
+        "visibleTouches": 30,
+        "removedVertices": 11,
+        "addedVertices": 21,
+        "zeroTangent": 0,
+        "physicalInversions": 33,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-2",
+      "N": 36,
+      "finalVertices": 12,
+      "peak": 3,
+      "counts": {
+        "asserts": 605,
+        "hullBanks": 1,
+        "hullArrivals": 36,
+        "inside": 12,
+        "rankBase": 2,
+        "radialComparisons": 104,
+        "visibleTouches": 35,
+        "removedVertices": 13,
+        "addedVertices": 24,
+        "zeroTangent": 0,
+        "physicalInversions": 36,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-3",
+      "N": 39,
+      "finalVertices": 11,
+      "peak": 3,
+      "counts": {
+        "asserts": 702,
+        "hullBanks": 1,
+        "hullArrivals": 39,
+        "inside": 17,
+        "rankBase": 2,
+        "radialComparisons": 121,
+        "visibleTouches": 32,
+        "removedVertices": 12,
+        "addedVertices": 22,
+        "zeroTangent": 0,
+        "physicalInversions": 39,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-4",
+      "N": 42,
+      "finalVertices": 10,
+      "peak": 3,
+      "counts": {
+        "asserts": 697,
+        "hullBanks": 1,
+        "hullArrivals": 42,
+        "inside": 19,
+        "rankBase": 2,
+        "radialComparisons": 128,
+        "visibleTouches": 35,
+        "removedVertices": 14,
+        "addedVertices": 23,
+        "zeroTangent": 0,
+        "physicalInversions": 42,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-5",
+      "N": 45,
+      "finalVertices": 10,
+      "peak": 4,
+      "counts": {
+        "asserts": 765,
+        "hullBanks": 1,
+        "hullArrivals": 45,
+        "inside": 18,
+        "rankBase": 2,
+        "radialComparisons": 136,
+        "visibleTouches": 43,
+        "removedVertices": 18,
+        "addedVertices": 27,
+        "zeroTangent": 0,
+        "physicalInversions": 45,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-6",
+      "N": 48,
+      "finalVertices": 10,
+      "peak": 4,
+      "counts": {
+        "asserts": 667,
+        "hullBanks": 1,
+        "hullArrivals": 48,
+        "inside": 31,
+        "rankBase": 2,
+        "radialComparisons": 144,
+        "visibleTouches": 23,
+        "removedVertices": 8,
+        "addedVertices": 17,
+        "zeroTangent": 0,
+        "physicalInversions": 48,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-7",
+      "N": 51,
+      "finalVertices": 8,
+      "peak": 3,
+      "counts": {
+        "asserts": 699,
+        "hullBanks": 1,
+        "hullArrivals": 51,
+        "inside": 30,
+        "rankBase": 2,
+        "radialComparisons": 143,
+        "visibleTouches": 33,
+        "removedVertices": 14,
+        "addedVertices": 21,
+        "zeroTangent": 0,
+        "physicalInversions": 51,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-8",
+      "N": 54,
+      "finalVertices": 11,
+      "peak": 3,
+      "counts": {
+        "asserts": 839,
+        "hullBanks": 1,
+        "hullArrivals": 54,
+        "inside": 28,
+        "rankBase": 2,
+        "radialComparisons": 166,
+        "visibleTouches": 40,
+        "removedVertices": 16,
+        "addedVertices": 26,
+        "zeroTangent": 0,
+        "physicalInversions": 54,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-9",
+      "N": 57,
+      "finalVertices": 10,
+      "peak": 3,
+      "counts": {
+        "asserts": 821,
+        "hullBanks": 1,
+        "hullArrivals": 57,
+        "inside": 38,
+        "rankBase": 2,
+        "radialComparisons": 173,
+        "visibleTouches": 27,
+        "removedVertices": 10,
+        "addedVertices": 19,
+        "zeroTangent": 0,
+        "physicalInversions": 57,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-10",
+      "N": 60,
+      "finalVertices": 7,
+      "peak": 4,
+      "counts": {
+        "asserts": 929,
+        "hullBanks": 1,
+        "hullArrivals": 60,
+        "inside": 34,
+        "rankBase": 2,
+        "radialComparisons": 181,
+        "visibleTouches": 44,
+        "removedVertices": 20,
+        "addedVertices": 26,
+        "zeroTangent": 0,
+        "physicalInversions": 60,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-11",
+      "N": 63,
+      "finalVertices": 11,
+      "peak": 5,
+      "counts": {
+        "asserts": 890,
+        "hullBanks": 1,
+        "hullArrivals": 63,
+        "inside": 45,
+        "rankBase": 2,
+        "radialComparisons": 194,
+        "visibleTouches": 24,
+        "removedVertices": 8,
+        "addedVertices": 18,
+        "zeroTangent": 0,
+        "physicalInversions": 63,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-12",
+      "N": 66,
+      "finalVertices": 10,
+      "peak": 4,
+      "counts": {
+        "asserts": 910,
+        "hullBanks": 1,
+        "hullArrivals": 66,
+        "inside": 46,
+        "rankBase": 2,
+        "radialComparisons": 198,
+        "visibleTouches": 29,
+        "removedVertices": 11,
+        "addedVertices": 20,
+        "zeroTangent": 0,
+        "physicalInversions": 66,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "random-13",
+      "N": 69,
+      "finalVertices": 12,
+      "peak": 3,
+      "counts": {
+        "asserts": 1070,
+        "hullBanks": 1,
+        "hullArrivals": 69,
+        "inside": 44,
+        "rankBase": 2,
+        "radialComparisons": 219,
+        "visibleTouches": 37,
+        "removedVertices": 14,
+        "addedVertices": 25,
+        "zeroTangent": 0,
+        "physicalInversions": 69,
+        "blockBanks": 0,
+        "blockArrivals": 0,
+        "actualAdds": 0,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 0,
+        "snapshotCoverChecks": 0
+      }
+    }
+  ],
+  "bBanks": [
+    {
+      "name": "arbitrary-snapshot-1",
+      "n": 15,
+      "B": 1,
+      "max": 4,
+      "records": [
+        {
+          "z": 1,
+          "snapshot": 1,
+          "active": 1,
+          "copies": 1
+        },
+        {
+          "z": 2,
+          "snapshot": 1,
+          "active": 2,
+          "copies": 3
+        },
+        {
+          "z": 3,
+          "snapshot": 1,
+          "active": 3,
+          "copies": 4
+        },
+        {
+          "z": 4,
+          "snapshot": 1,
+          "active": 3,
+          "copies": 4
+        },
+        {
+          "z": 5,
+          "snapshot": 1,
+          "active": 4,
+          "copies": 4
+        },
+        {
+          "z": 6,
+          "snapshot": 1,
+          "active": 4,
+          "copies": 4
+        },
+        {
+          "z": 7,
+          "snapshot": 1,
+          "active": 3,
+          "copies": 4
+        },
+        {
+          "z": 8,
+          "snapshot": 1,
+          "active": 4,
+          "copies": 4
+        },
+        {
+          "z": 9,
+          "snapshot": 1,
+          "active": 3,
+          "copies": 4
+        },
+        {
+          "z": 10,
+          "snapshot": 1,
+          "active": 4,
+          "copies": 4
+        },
+        {
+          "z": 11,
+          "snapshot": 1,
+          "active": 4,
+          "copies": 4
+        },
+        {
+          "z": 12,
+          "snapshot": 1,
+          "active": 4,
+          "copies": 4
+        },
+        {
+          "z": 13,
+          "snapshot": 1,
+          "active": 4,
+          "copies": 4
+        },
+        {
+          "z": 14,
+          "snapshot": 1,
+          "active": 4,
+          "copies": 4
+        },
+        {
+          "z": 15,
+          "snapshot": 1,
+          "active": 4,
+          "copies": 4
+        }
+      ],
+      "counts": {
+        "asserts": 127,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 15,
+        "actualAdds": 21,
+        "actualDels": 17,
+        "peakAdds": 2,
+        "peakDels": 2,
+        "referenceChecks": 42,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "arbitrary-snapshot-2",
+      "n": 25,
+      "B": 2,
+      "max": 8,
+      "records": [
+        {
+          "z": 2,
+          "snapshot": 2,
+          "active": 2,
+          "copies": 2
+        },
+        {
+          "z": 4,
+          "snapshot": 2,
+          "active": 4,
+          "copies": 6
+        },
+        {
+          "z": 6,
+          "snapshot": 2,
+          "active": 6,
+          "copies": 8
+        },
+        {
+          "z": 8,
+          "snapshot": 2,
+          "active": 7,
+          "copies": 8
+        },
+        {
+          "z": 10,
+          "snapshot": 2,
+          "active": 6,
+          "copies": 8
+        },
+        {
+          "z": 12,
+          "snapshot": 2,
+          "active": 8,
+          "copies": 8
+        },
+        {
+          "z": 14,
+          "snapshot": 2,
+          "active": 7,
+          "copies": 8
+        },
+        {
+          "z": 16,
+          "snapshot": 2,
+          "active": 8,
+          "copies": 8
+        },
+        {
+          "z": 18,
+          "snapshot": 2,
+          "active": 8,
+          "copies": 8
+        },
+        {
+          "z": 20,
+          "snapshot": 2,
+          "active": 7,
+          "copies": 8
+        },
+        {
+          "z": 22,
+          "snapshot": 2,
+          "active": 8,
+          "copies": 8
+        },
+        {
+          "z": 24,
+          "snapshot": 2,
+          "active": 8,
+          "copies": 8
+        }
+      ],
+      "counts": {
+        "asserts": 239,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 25,
+        "actualAdds": 35,
+        "actualDels": 28,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 125,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "arbitrary-snapshot-3",
+      "n": 35,
+      "B": 3,
+      "max": 12,
+      "records": [
+        {
+          "z": 3,
+          "snapshot": 3,
+          "active": 3,
+          "copies": 3
+        },
+        {
+          "z": 6,
+          "snapshot": 3,
+          "active": 6,
+          "copies": 9
+        },
+        {
+          "z": 9,
+          "snapshot": 3,
+          "active": 9,
+          "copies": 12
+        },
+        {
+          "z": 12,
+          "snapshot": 3,
+          "active": 9,
+          "copies": 12
+        },
+        {
+          "z": 15,
+          "snapshot": 3,
+          "active": 10,
+          "copies": 12
+        },
+        {
+          "z": 18,
+          "snapshot": 3,
+          "active": 11,
+          "copies": 12
+        },
+        {
+          "z": 21,
+          "snapshot": 3,
+          "active": 11,
+          "copies": 12
+        },
+        {
+          "z": 24,
+          "snapshot": 3,
+          "active": 12,
+          "copies": 12
+        },
+        {
+          "z": 27,
+          "snapshot": 3,
+          "active": 10,
+          "copies": 12
+        },
+        {
+          "z": 30,
+          "snapshot": 3,
+          "active": 11,
+          "copies": 12
+        },
+        {
+          "z": 33,
+          "snapshot": 3,
+          "active": 11,
+          "copies": 12
+        }
+      ],
+      "counts": {
+        "asserts": 399,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 35,
+        "actualAdds": 47,
+        "actualDels": 37,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 252,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "arbitrary-snapshot-5",
+      "n": 55,
+      "B": 5,
+      "max": 20,
+      "records": [
+        {
+          "z": 5,
+          "snapshot": 5,
+          "active": 5,
+          "copies": 5
+        },
+        {
+          "z": 10,
+          "snapshot": 5,
+          "active": 10,
+          "copies": 15
+        },
+        {
+          "z": 15,
+          "snapshot": 5,
+          "active": 15,
+          "copies": 20
+        },
+        {
+          "z": 20,
+          "snapshot": 5,
+          "active": 19,
+          "copies": 20
+        },
+        {
+          "z": 25,
+          "snapshot": 5,
+          "active": 18,
+          "copies": 20
+        },
+        {
+          "z": 30,
+          "snapshot": 5,
+          "active": 18,
+          "copies": 20
+        },
+        {
+          "z": 35,
+          "snapshot": 5,
+          "active": 18,
+          "copies": 20
+        },
+        {
+          "z": 40,
+          "snapshot": 5,
+          "active": 20,
+          "copies": 20
+        },
+        {
+          "z": 45,
+          "snapshot": 5,
+          "active": 20,
+          "copies": 20
+        },
+        {
+          "z": 50,
+          "snapshot": 5,
+          "active": 20,
+          "copies": 20
+        },
+        {
+          "z": 55,
+          "snapshot": 5,
+          "active": 20,
+          "copies": 20
+        }
+      ],
+      "counts": {
+        "asserts": 857,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 55,
+        "actualAdds": 81,
+        "actualDels": 61,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 640,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "arbitrary-snapshot-8",
+      "n": 85,
+      "B": 8,
+      "max": 31,
+      "records": [
+        {
+          "z": 8,
+          "snapshot": 8,
+          "active": 8,
+          "copies": 8
+        },
+        {
+          "z": 16,
+          "snapshot": 8,
+          "active": 16,
+          "copies": 24
+        },
+        {
+          "z": 24,
+          "snapshot": 8,
+          "active": 24,
+          "copies": 32
+        },
+        {
+          "z": 32,
+          "snapshot": 8,
+          "active": 27,
+          "copies": 32
+        },
+        {
+          "z": 40,
+          "snapshot": 8,
+          "active": 28,
+          "copies": 32
+        },
+        {
+          "z": 48,
+          "snapshot": 8,
+          "active": 27,
+          "copies": 32
+        },
+        {
+          "z": 56,
+          "snapshot": 8,
+          "active": 29,
+          "copies": 32
+        },
+        {
+          "z": 64,
+          "snapshot": 8,
+          "active": 30,
+          "copies": 32
+        },
+        {
+          "z": 72,
+          "snapshot": 8,
+          "active": 29,
+          "copies": 32
+        },
+        {
+          "z": 80,
+          "snapshot": 8,
+          "active": 31,
+          "copies": 32
+        }
+      ],
+      "counts": {
+        "asserts": 1863,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 85,
+        "actualAdds": 111,
+        "actualDels": 81,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 1543,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "arbitrary-snapshot-13",
+      "n": 135,
+      "B": 13,
+      "max": 51,
+      "records": [
+        {
+          "z": 13,
+          "snapshot": 13,
+          "active": 13,
+          "copies": 13
+        },
+        {
+          "z": 26,
+          "snapshot": 13,
+          "active": 26,
+          "copies": 39
+        },
+        {
+          "z": 39,
+          "snapshot": 13,
+          "active": 39,
+          "copies": 52
+        },
+        {
+          "z": 52,
+          "snapshot": 13,
+          "active": 46,
+          "copies": 52
+        },
+        {
+          "z": 65,
+          "snapshot": 13,
+          "active": 43,
+          "copies": 52
+        },
+        {
+          "z": 78,
+          "snapshot": 13,
+          "active": 48,
+          "copies": 52
+        },
+        {
+          "z": 91,
+          "snapshot": 13,
+          "active": 49,
+          "copies": 52
+        },
+        {
+          "z": 104,
+          "snapshot": 13,
+          "active": 49,
+          "copies": 52
+        },
+        {
+          "z": 117,
+          "snapshot": 13,
+          "active": 48,
+          "copies": 52
+        },
+        {
+          "z": 130,
+          "snapshot": 13,
+          "active": 51,
+          "copies": 52
+        }
+      ],
+      "counts": {
+        "asserts": 4423,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 135,
+        "actualAdds": 183,
+        "actualDels": 134,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 3928,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "arbitrary-snapshot-32",
+      "n": 325,
+      "B": 32,
+      "max": 121,
+      "records": [
+        {
+          "z": 32,
+          "snapshot": 32,
+          "active": 32,
+          "copies": 32
+        },
+        {
+          "z": 64,
+          "snapshot": 32,
+          "active": 64,
+          "copies": 96
+        },
+        {
+          "z": 96,
+          "snapshot": 32,
+          "active": 96,
+          "copies": 128
+        },
+        {
+          "z": 128,
+          "snapshot": 32,
+          "active": 106,
+          "copies": 128
+        },
+        {
+          "z": 160,
+          "snapshot": 32,
+          "active": 110,
+          "copies": 128
+        },
+        {
+          "z": 192,
+          "snapshot": 32,
+          "active": 117,
+          "copies": 128
+        },
+        {
+          "z": 224,
+          "snapshot": 32,
+          "active": 120,
+          "copies": 128
+        },
+        {
+          "z": 256,
+          "snapshot": 32,
+          "active": 119,
+          "copies": 128
+        },
+        {
+          "z": 288,
+          "snapshot": 32,
+          "active": 120,
+          "copies": 128
+        },
+        {
+          "z": 320,
+          "snapshot": 32,
+          "active": 121,
+          "copies": 128
+        }
+      ],
+      "counts": {
+        "asserts": 24183,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 325,
+        "actualAdds": 434,
+        "actualDels": 316,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 23023,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "arbitrary-snapshot-64",
+      "n": 645,
+      "B": 64,
+      "max": 247,
+      "records": [
+        {
+          "z": 64,
+          "snapshot": 64,
+          "active": 64,
+          "copies": 64
+        },
+        {
+          "z": 128,
+          "snapshot": 64,
+          "active": 128,
+          "copies": 192
+        },
+        {
+          "z": 192,
+          "snapshot": 64,
+          "active": 192,
+          "copies": 256
+        },
+        {
+          "z": 256,
+          "snapshot": 64,
+          "active": 212,
+          "copies": 256
+        },
+        {
+          "z": 320,
+          "snapshot": 64,
+          "active": 222,
+          "copies": 256
+        },
+        {
+          "z": 384,
+          "snapshot": 64,
+          "active": 232,
+          "copies": 256
+        },
+        {
+          "z": 448,
+          "snapshot": 64,
+          "active": 234,
+          "copies": 256
+        },
+        {
+          "z": 512,
+          "snapshot": 64,
+          "active": 242,
+          "copies": 256
+        },
+        {
+          "z": 576,
+          "snapshot": 64,
+          "active": 240,
+          "copies": 256
+        },
+        {
+          "z": 640,
+          "snapshot": 64,
+          "active": 245,
+          "copies": 256
+        }
+      ],
+      "counts": {
+        "asserts": 93367,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 645,
+        "actualAdds": 874,
+        "actualDels": 628,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 91087,
+        "snapshotCoverChecks": 0
+      }
+    },
+    {
+      "name": "physical-anchor-snapshots-32",
+      "n": 33,
+      "B": 17,
+      "max": 33,
+      "records": [
+        {
+          "z": 17,
+          "snapshot": 9,
+          "active": 17,
+          "copies": 17
+        }
+      ],
+      "counts": {
+        "asserts": 646,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 33,
+        "actualAdds": 33,
+        "actualDels": 0,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 561,
+        "snapshotCoverChecks": 17
+      }
+    },
+    {
+      "name": "physical-anchor-snapshots-64",
+      "n": 129,
+      "B": 33,
+      "max": 81,
+      "records": [
+        {
+          "z": 33,
+          "snapshot": 9,
+          "active": 33,
+          "copies": 33
+        },
+        {
+          "z": 66,
+          "snapshot": 18,
+          "active": 66,
+          "copies": 75
+        },
+        {
+          "z": 99,
+          "snapshot": 26,
+          "active": 75,
+          "copies": 93
+        }
+      ],
+      "counts": {
+        "asserts": 6690,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 129,
+        "actualAdds": 129,
+        "actualDels": 48,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 6153,
+        "snapshotCoverChecks": 198
+      }
+    },
+    {
+      "name": "physical-anchor-snapshots-128",
+      "n": 513,
+      "B": 65,
+      "max": 173,
+      "records": [
+        {
+          "z": 65,
+          "snapshot": 9,
+          "active": 65,
+          "copies": 65
+        },
+        {
+          "z": 130,
+          "snapshot": 18,
+          "active": 130,
+          "copies": 139
+        },
+        {
+          "z": 195,
+          "snapshot": 26,
+          "active": 139,
+          "copies": 157
+        },
+        {
+          "z": 260,
+          "snapshot": 34,
+          "active": 148,
+          "copies": 174
+        },
+        {
+          "z": 325,
+          "snapshot": 42,
+          "active": 156,
+          "copies": 190
+        },
+        {
+          "z": 390,
+          "snapshot": 50,
+          "active": 164,
+          "copies": 206
+        },
+        {
+          "z": 455,
+          "snapshot": 58,
+          "active": 172,
+          "copies": 222
+        }
+      ],
+      "counts": {
+        "asserts": 60510,
+        "hullBanks": 0,
+        "hullArrivals": 0,
+        "inside": 0,
+        "rankBase": 0,
+        "radialComparisons": 0,
+        "visibleTouches": 0,
+        "removedVertices": 0,
+        "addedVertices": 0,
+        "zeroTangent": 0,
+        "physicalInversions": 0,
+        "blockBanks": 1,
+        "blockArrivals": 513,
+        "actualAdds": 513,
+        "actualDels": 340,
+        "peakAdds": 0,
+        "peakDels": 0,
+        "referenceChecks": 57131,
+        "snapshotCoverChecks": 1820
+      }
+    }
+  ]
+}
