@@ -1,0 +1,28 @@
+{
+  "scope": "Uniform rank-one asymmetric interior forward/reverse Young small-effective-support inequalities and low-entropy EPI for varying nontrivial compact connected groups; sharp on circle-quotient groups.",
+  "files": {
+    "proof.md": {
+      "sha256": "a15df924b764f22458b2c826a3c7a19e4125a7060f5ed99b983cee836f47dd88",
+      "bytes": 13390
+    },
+    "check_constants.py": {
+      "sha256": "f26b4045f2784f083b41649447a863a43ad407285363497ebbd236bc94b21aab",
+      "bytes": 2904
+    },
+    "replay.txt": {
+      "sha256": "d8aef54809e1881dfa822c48d4ec25ce1c68e6299704594348f03a1c5272389d",
+      "bytes": 120
+    }
+  },
+  "replay": "python3 check_constants.py",
+  "dependencies": [
+    "nonabelian_rankone_threshold_and_rigidity_final/proof.md §2"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/math/9704210",
+    "https://terrytao.wordpress.com/2011/12/26/a-variant-of-kempermans-theorem/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2990239/",
+    "https://arxiv.org/abs/2612.03250"
+  ],
+  "controls": "30 numerical Gaussian checks; 480 exact formal-log entropy split checks, 16903 nonzero sum bins. No proof inferred from controls."
+}
