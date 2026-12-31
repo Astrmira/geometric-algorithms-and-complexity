@@ -1,0 +1,116 @@
+{
+  "stats": {
+    "asserts": 161027,
+    "banks": 116,
+    "sites": 2512,
+    "originalEvents": 669,
+    "originalDrops": 2396,
+    "binaryNodes": 4908,
+    "maxDepth": 8,
+    "maxOriginalDepth": 6,
+    "clusterCoverageChecks": 14760,
+    "sidecarBuilds": 2542,
+    "centerIntervalComputations": 1236,
+    "nodeUpperChecks": 7358,
+    "generatedNodes": 2595,
+    "expandedNodes": 1480,
+    "poppedLeaves": 807,
+    "exactScoreReads": 803,
+    "seedKnown": 61,
+    "singletonLeaves": 4,
+    "loserReads": 530,
+    "marginNodeChecks": 6658,
+    "depthPopulationChecks": 630,
+    "minIDTieChecks": 7358,
+    "postingBuildNodes": 3030,
+    "postingRangeQueries": 3066,
+    "postingPathCopies": 4482,
+    "postingRemovals": 868,
+    "postingRankComparisons": 28338,
+    "emptyFilters": 10,
+    "zeroEligible": 91,
+    "duplicateMixedBanks": 30,
+    "duplicateDirectionScores": 232,
+    "zeroQueryRows": 66,
+    "prunableBanks": 4,
+    "allReadBanks": 4,
+    "actualDirectionChecks": 2542,
+    "tailBounds": 2542,
+    "midtight": 1631,
+    "topDerivedTight": 934
+  },
+  "sharp": [
+    {
+      "name": "separated",
+      "n": 16,
+      "k": 1,
+      "reads": 0,
+      "generated": 5,
+      "expanded": 2,
+      "losers": 0
+    },
+    {
+      "name": "separated",
+      "n": 32,
+      "k": 1,
+      "reads": 0,
+      "generated": 5,
+      "expanded": 2,
+      "losers": 0
+    },
+    {
+      "name": "separated",
+      "n": 64,
+      "k": 1,
+      "reads": 0,
+      "generated": 5,
+      "expanded": 2,
+      "losers": 0
+    },
+    {
+      "name": "separated",
+      "n": 128,
+      "k": 1,
+      "reads": 0,
+      "generated": 5,
+      "expanded": 2,
+      "losers": 0
+    },
+    {
+      "name": "weak-box-ties",
+      "n": 12,
+      "k": 1,
+      "reads": 12,
+      "generated": 23,
+      "expanded": 11,
+      "losers": 11
+    },
+    {
+      "name": "weak-box-ties",
+      "n": 24,
+      "k": 1,
+      "reads": 24,
+      "generated": 47,
+      "expanded": 23,
+      "losers": 23
+    },
+    {
+      "name": "weak-box-ties",
+      "n": 48,
+      "k": 1,
+      "reads": 48,
+      "generated": 95,
+      "expanded": 47,
+      "losers": 47
+    },
+    {
+      "name": "weak-box-ties",
+      "n": 96,
+      "k": 1,
+      "reads": 96,
+      "generated": 191,
+      "expanded": 95,
+      "losers": 95
+    }
+  ]
+}
