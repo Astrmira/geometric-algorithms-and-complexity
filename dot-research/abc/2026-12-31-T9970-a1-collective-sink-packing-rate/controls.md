@@ -1,0 +1,9 @@
+# Exact controls
+
+Run node verify.mjs; compare JSON with replay.json (formatting whitespace immaterial).
+
+The verifier constructs 800 genuine rational inverted stocks in dimensions 2,3,4,6,9 at λ ∈ {1001/1000,21/20,6/5,2,20}. Unit directions are rational stereographic points, with independent rational radii; each actual bad query is obtained by exact root bisection in the ray half-threshold coordinate. The 10,400 bad query rows are independently tested by original Euclidean squared distances after inversion; all 6,753 distinct trace counts and 4,000 repeated target labels were checked. In 63,600 midpoint pairs, dot and norm products are compared to the exact rational squared threshold (no floating trigonometry): 17,093 close pairs, including 14,619 on distinct target labels, and 6,063 genuinely one-directional cross incidences. All pairs satisfy the close-pair theorem.
+
+The exact far-graph clique number is computed separately by branch search. Across 6,400 random/equal dual-feasible weighted vectors, direct ordered coverage sums, close/far partition, diagonal correction, weighted graph extremality and target-budget bound are independently verified; 25 small real cap families are solved exactly via rational active-basis enumeration (14,322 bases) and 800 via integer subset cover. Three genuine prior six-site cyclic stocks independently verify the actual three cyclic pair traces and three singleton guards by Euclidean distances, giving integer optimum 5 and fractional optimum 9/2 for these designated witness rows; this is not an assertion about the full all-query fractional optimum. The normalized binary cube code's strict >60-degree greedily attained coverage inequality is independently checked for dimensions 1–14.
+
+431,813 exact rational/integer assertions pass. The all-query finite LP, midpoint inequality, weighted extremality and net theorem are analytic; controls are not substituted for their proof.
