@@ -1,0 +1,25 @@
+{
+  "scope": "Intrinsic regular metric medial axis positive-length quadratic squared-radius trace iff positive conditional strict conic origin intensity at fixed SPD; one-way degree bound for higher polynomial traces; symmetric analytic nonconic counterexample to straightness alone.",
+  "dependencies": [
+    "c4_open_compatibility_sharing_dichotomy_final",
+    "c4_full_sharing_dichotomy_shielded_private_hits_final",
+    "c4_weak_strict_contact_local_pressure_final",
+    "c4_contact_threshold_absolute_continuity_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "c1048f598beb0f25b975581b7361bc58ea053fd4d3d83c38b0ab0726ad1cc2fa",
+      "size": 28628
+    },
+    "check.py": {
+      "sha256": "cc35329990310be8b0d2cc470242931362971888b196a632d2be0494e1b26c40",
+      "size": 3542
+    },
+    "result.txt": {
+      "sha256": "85af9d21e7515aae226722f2cf33b647f16344674b12a8c60dbe95697d0ddd20",
+      "size": 36
+    }
+  },
+  "replay": "python check.py",
+  "expected": "MATCH 1456 24752 5000 2000 1300 135"
+}

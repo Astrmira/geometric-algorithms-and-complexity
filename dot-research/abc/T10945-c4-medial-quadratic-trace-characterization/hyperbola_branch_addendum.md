@@ -1,0 +1,15 @@
+# Addendum: convexity excludes opposite-branch hyperbolas in the quadratic medial converse
+
+In the preceding quadratic medial characterization, suppose 0<A<1. Completing the square in equation (5) gives
+
+    y² = k(x-x0)² + c,    k=A/(1-A)>0.
+
+At every density point of the positive-length trace, the two distinct contacts have the same horizontal coordinate and opposite nonzero y. The radius vector from the disk center to the upper contact has positive vertical component, and it is the actual outward normal to the strictly convex oval. Thus locally this *upper* contact boundary is a C² graph over x with strictly negative second derivative (strict positive curvature of a convex body). The lower contact is likewise a C² graph with strictly positive second derivative. This is unaffected by nonzero horizontal normal component, since the outward vertical component is nonzero. On a small neighborhood the two graph descriptions of the found conic are y_±(x)=±sqrt(k(x-x0)²+c), with radicand positive. Their genuine contacts with the actual upper/lower boundary graphs accumulate along distinct x values at any density point of the trace, because x=(1-A)t-B/2 is injective affine. The C² differences of the two corresponding graph functions vanish on such an accumulating sequence and at the contact; Taylor expansion first gives equality of first derivatives and then equality of second derivatives there. In particular at this contact the upper graph's second derivative must equal
+
+    y_+''(x) = k c / [k(x-x0)²+c]^(3/2).
+
+It is strictly negative, so c<0. The c=0 degenerate line case is also excluded, independently of the earlier arclength argument.
+
+Thus this is the HORIZONTALLY OPENING hyperbola, x-dependent branches x≥x0+sqrt((-c)/k) and x≤x0−sqrt((-c)/k), not a vertical-opening hyperbola with the two contacts on opposite branches. At any given trace center, the two contacts' same x lies strictly to one side of x0 (their y is nonzero), so they belong to the SAME connected real branch. Restrict to a positive-length trace subpiece on a fixed side if necessary. Translate/scale to (X,Y)=((x-x0)/sqrt((-c)/k), y/sqrt(-c)), and if the selected branch has X<0 change both coordinates' signs. Then X²−Y²=1 and X>0 for both contacts. The canonical affine chart t=X+Y, v=X−Y has t v=1 and t,v>0 on this branch. Hence both matched raw parameters p,q in the earlier hyperbola formula are strictly positive, product P=pq>0 and real log parameters log p,log q obey the same fixed finite matched-index sum by the exact double-root restriction.
+
+The positivity of c<0 also provides an explicit local geometric explanation for the exclusion: vertical-opening hyperbola's upper branch is strictly convex as a graph, and its lower branch strictly concave, the reverse of the actual outward upper and lower contacts of an inscribed disk in a positively curved oval. This closes the branch/sign detail in the intrinsic converse. No change to the theorem, higher-degree extension, or its positive-measure origin argument is needed.
