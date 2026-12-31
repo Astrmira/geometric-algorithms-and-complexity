@@ -1,0 +1,3 @@
+# B5: arbitrary block graphs, marked fixed rim
+
+This resolves the exact price and feasibility of the block-graph subclass under original signed no-direct common-rim geometry, independently of the prior girth-restricted line-graph result. It is not a theorem about all demand graphs. Root read the construction and lower-rank proof and executed both native exact replays: all 235 physical banks and all 3526 marked-feasible abstract lower banks matched the archived JSON. The formula is a finite block-cut-tree optimization with three capped-count states.
