@@ -1,0 +1,3 @@
+# C5 ordered doubly ruled 4×4 physical grids: at least 88 safe five-subsets
+
+Uniform physical-grid exclusion for any fixed strictly convex height; full 898-edge conflict relaxation independently enumerated twice, both 44620 maximal sets, minimum 88. The abstract optimum need not be physically attainable. Four specific stocks also have explicit rational arbitrary-perturbation radii preserving a safe five (not 88, not all grids). Root checked the crossing identity and exact enumeration arguments and reran every native C++/Python script, all seven generated/replay SHA-256 values identical to manifest. Large generated-only outputs graph.txt, conflicts2.json, stability.json are reproducible with exact code. Unrestricted H(16,3) remains open.

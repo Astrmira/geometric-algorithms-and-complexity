@@ -1,0 +1,108 @@
+{
+  "entry": "python graphgen.py; g++ -O3 exact.cpp -o exact && ./exact < graph.txt > exact.out; python verify_conflicts.py > independent.json; python actual.py; python stability.py; python check_stability.py > check_stability.txt",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "7b42c3fe08fdba6e9d472e63b7058ffd0b95cd20da88f4cba6a2cb32d920169b",
+      "bytes": 17723,
+      "stored_note": true
+    },
+    {
+      "name": "graphgen.py",
+      "sha256": "7400e0384c214c7b86f29d5fcf8f807400e307c4ff8ff250fee13ed55b2479f2",
+      "bytes": 2078,
+      "stored_note": true
+    },
+    {
+      "name": "exact.cpp",
+      "sha256": "c7b515b1677d4cb809f9800c82e7de93b8f5d144fffd72b67f398f5a4c60cc03",
+      "bytes": 1330,
+      "stored_note": true
+    },
+    {
+      "name": "verify_conflicts.py",
+      "sha256": "f7f76caf2c60910c75b3c5832c2d4711a4d40cb3f070a897acbf6ac7281a4fe7",
+      "bytes": 3346,
+      "stored_note": true
+    },
+    {
+      "name": "matching.json",
+      "sha256": "72617605bcfcd7a12db4952f1b26d96d4060b5ec3268ca09b6137b9d6578eb7e",
+      "bytes": 2522,
+      "stored_note": true
+    },
+    {
+      "name": "exact.out",
+      "sha256": "5191b95c952cd58be6cf9cacb123c4896aa3d4ce46013990610882fe6146d9ed",
+      "bytes": 1086,
+      "stored_note": true
+    },
+    {
+      "name": "independent.json",
+      "sha256": "816c4a481e5aec4f613415988b7394cc2378cd9b06e99ecd4bd1b3c009f0cd94",
+      "bytes": 6500,
+      "stored_note": true
+    },
+    {
+      "name": "actual.py",
+      "sha256": "cf54e2591eff5a0d2ee30e7ee8e926d3978968908dd46c7845fecb78029ca82e",
+      "bytes": 4667,
+      "stored_note": true
+    },
+    {
+      "name": "actual.json",
+      "sha256": "6c925dd85659d86a807dbb8b82d064ff0dfdf91b07069d9b4e222a2149057660",
+      "bytes": 18350,
+      "stored_note": true
+    },
+    {
+      "name": "weak.py",
+      "sha256": "3c29e52ed4675e8481d4adaa103be8d19302e76752527a3097e7b6221fb3e86c",
+      "bytes": 1022,
+      "stored_note": true
+    },
+    {
+      "name": "stability.py",
+      "sha256": "e60dfb1d4f15a257ee6b05f508a0dbe920b63b678ac78773697dca574ca98632",
+      "bytes": 4220,
+      "stored_note": true
+    },
+    {
+      "name": "check_stability.py",
+      "sha256": "0eef640ed8faafe2ccf428d646afe9aa67cb4395081cf87661618482a45f4120",
+      "bytes": 2204,
+      "stored_note": true
+    },
+    {
+      "name": "check_stability.txt",
+      "sha256": "27045e0fed4831c13592d350a69cb4ab880988a90948830b708fb4428e553109",
+      "bytes": 170,
+      "stored_note": true
+    },
+    {
+      "name": "graph.txt",
+      "sha256": "65355707e08383ae47ca11ee5177601b0a763d84813c64a0ebb4b64a5ce4c920",
+      "bytes": 8519,
+      "stored_note": false
+    },
+    {
+      "name": "conflicts2.json",
+      "sha256": "a38209c2055e09cdc14763f51520cc6f92593665a5d27679f7c7c7ab41b1a28a",
+      "bytes": 62669,
+      "stored_note": false
+    },
+    {
+      "name": "stability.json",
+      "sha256": "fe04c136e065aa866ed8c663cf11251cf9e4e3a3d814dfdc3ea3f963eb122d25",
+      "bytes": 53640,
+      "stored_note": false
+    }
+  ],
+  "dependencies": [
+    {
+      "file": "core.py",
+      "sha256": "5e9ecaa4fbc32ed0e38d371fe9d14c6188a2bc82de47016861bd306b9a190edc"
+    }
+  ],
+  "scope": "All exact ordered doubly ruled 4x4 physical grids: >=88 safe fives, abstract crossing relaxation minimum 88 (not physically attained claim); four separate explicit perturbation neighborhoods."
+}
