@@ -1,0 +1,28 @@
+{
+  "title": "Nonlinear independent-Poisson marked foliation transport and marginal-preserving inward smoothing",
+  "scope": "Finite labeled convex full-dimensional cells, real C² scalar submersions on neighborhoods of each cell with pairwise rank2 a.e., independent marked Poisson groups continuous profiles, finite weighted local pressure transport LP. Exact h C→LP all moments. New uniform conditional L1 nonlinear marginal regularization and compact rank2 strip bound. Actual correlated C4 stock/global physical feasibility not asserted.",
+  "files": {
+    "proof.md": {
+      "sha256": "7827cc5c2bad0c6d54cd6af4de6f7460a1d69898db9d9d8d35fbc37918db3a8d",
+      "bytes": 32185
+    },
+    "check.py": {
+      "sha256": "735b33c303caf0bcc1c13e1fdc1cbd20c954cae7e54f0ad452c8a4498674f5b3",
+      "bytes": 1990
+    },
+    "result.txt": {
+      "sha256": "67893530cc8924d0109c3fec726464030a71ce9fddc72e0e1f0aabcf151a4754",
+      "bytes": 27
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 1800 5400 10000 2500",
+  "controls": "1800 exact quadratic residual Taylor identities,5400 derivative residual identities,10000 explicit nonlinear pair strip width bounds,2500 exact elementary kernel L1 controls",
+  "dependencies": [
+    "c4_stochastic_affine_marked_transport_full_final",
+    "c4_stochastic_affine_foliation_unmarked_full_final",
+    "c4_weighted_mark_pressure_capacity_final",
+    "c4_projective_pencil_transversality_final",
+    "External: Alon–Yuster On a hypergraph matching problem Thm1.1 (Pippenger), https://web.math.princeton.edu/~nalon/PDFS/ayhyper2.pdf"
+  ]
+}
