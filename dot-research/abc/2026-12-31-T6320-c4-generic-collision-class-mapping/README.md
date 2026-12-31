@@ -1,0 +1,3 @@
+# C4 generic fixed-linear proper collision expanded class mapping
+
+All 14 remaining prior generic proper collision master charts map to expanded classes 0–3; 4–6 excluded only under their strict model. The new acute-slope necessary tests do not reduce the 14 charts further. Nongeneric, hierarchical, master-collinear or rank-one degenerations remain open; no global contrast assertion. Root independently ran the complete standard-library checker, replay text bytes and generated chart JSON both MATCH.
