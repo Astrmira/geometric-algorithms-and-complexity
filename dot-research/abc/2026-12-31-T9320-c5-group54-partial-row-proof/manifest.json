@@ -1,0 +1,216 @@
+{
+  "scope": "Partial nonisolated low-row necessary formula source case54, covers five raw orbits by explicit target-to-source symmetry maps, isolated low row omitted. Actual min6 prime no-safe-five only.",
+  "case": 54,
+  "orbit_size": 2,
+  "base_vars": 777310,
+  "base_clauses": 6862539,
+  "literal_occurrences": 23417039,
+  "base_body_sha256": "a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283",
+  "base64_length": 10812,
+  "raw_bytes": 19867,
+  "raw_sha256": "e308c489df034a035e29115a5d88be4bccf6025d1c4f4cfe40abd0adcff36798",
+  "local_sha256": "1f8db9cc35a1232cc31812ec5b312923cb2c4cdc2911b18daad5fbb5d74ba7ec",
+  "local_clauses": 9580,
+  "local_vars": 163,
+  "trimmed_unit_witnesses": 1009,
+  "core_clauses": 73,
+  "rup_additions": 10,
+  "chunks": [
+    {
+      "file": "proof-part-00.b64",
+      "length": 10812,
+      "sha256": "f3fcf3c02d5e431e1005237a53a6e92ddf82a3b0e305c485df63edccbd249e0c"
+    }
+  ],
+  "reps_file": "low-reps.json",
+  "high_file": "high-masks.b64",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "pysat_version": "1.9.dev28",
+  "base_full_dimacs_sha256": "de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed",
+  "targets": [
+    {
+      "case": 54,
+      "orbit_size": 2,
+      "rows": [
+        33248,
+        5056,
+        7776,
+        58240,
+        64512
+      ],
+      "target_to_source": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "actual_low_degrees": [
+        7,
+        7,
+        7,
+        7,
+        6
+      ]
+    },
+    {
+      "case": 64,
+      "orbit_size": 2,
+      "rows": [
+        16864,
+        35040,
+        3936,
+        61824,
+        65024
+      ],
+      "target_to_source": [
+        1,
+        0,
+        3,
+        2,
+        4,
+        7,
+        8,
+        6,
+        9,
+        13,
+        14,
+        15,
+        10,
+        11,
+        12,
+        5
+      ],
+      "actual_low_degrees": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "case": 70,
+      "orbit_size": 2,
+      "rows": [
+        16864,
+        35264,
+        36448,
+        61824,
+        65024
+      ],
+      "target_to_source": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        9
+      ],
+      "actual_low_degrees": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "case": 83,
+      "orbit_size": 2,
+      "rows": [
+        37088,
+        6592,
+        7968,
+        57792,
+        65024
+      ],
+      "target_to_source": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        6,
+        13,
+        14,
+        15
+      ],
+      "actual_low_degrees": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "case": 86,
+      "orbit_size": 2,
+      "rows": [
+        37280,
+        6368,
+        7968,
+        57792,
+        65024
+      ],
+      "target_to_source": [
+        1,
+        0,
+        3,
+        2,
+        4,
+        7,
+        5,
+        6,
+        9,
+        13,
+        14,
+        15,
+        8,
+        10,
+        11,
+        12
+      ],
+      "actual_low_degrees": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    }
+  ],
+  "group_masks": 10,
+  "retained_base_clause_indices": 1055
+}
