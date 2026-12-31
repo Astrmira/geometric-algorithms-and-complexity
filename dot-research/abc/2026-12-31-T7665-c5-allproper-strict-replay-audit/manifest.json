@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 7723,
+      "sha256": "79e80cd4b319b12b5712be44511fb22309c7f33abe6a57eb751919fdbc422cb2"
+    },
+    {
+      "file": "sphere_guard_allproper.py",
+      "bytes": 7969,
+      "sha256": "2719125722e68844a3a5e11da1da0ca826f4ae812fb18976d0cf470895830ee0"
+    },
+    {
+      "file": "inverse_allproper.py",
+      "bytes": 8228,
+      "sha256": "7eef4130c42c0349dd179c72aff80c5f877508d4dd5ecdba2a8f626e912be4e3"
+    },
+    {
+      "file": "proper_subset_audit.py",
+      "bytes": 3529,
+      "sha256": "ec43795ab9967677c1f4715c5eda2fd7f1c03d596646d43f59f05a481681cd12"
+    },
+    {
+      "file": "strict-audit.json",
+      "bytes": 5680,
+      "sha256": "a7966f3923efccf38d7df6a31d1446e2915e044b27a342bb6eeeeeb4c589bbff"
+    }
+  ],
+  "strict_regenerated": [
+    {
+      "packet": "T7550",
+      "file": "replay.json",
+      "bytes": 48644,
+      "sha256": "1a3577712ce29eebbfa9cf10ae9cc8056b4b1a8dde4557d3fcd46fcb24af63ce",
+      "unchanged": true
+    },
+    {
+      "packet": "T7555",
+      "file": "replay.json",
+      "bytes": 94078,
+      "sha256": "106873878090c321ba734a1560e26208ee8d5138ef5a9a587cb4ceb58f780995",
+      "unchanged": true
+    }
+  ],
+  "entries": [
+    "python -B sphere_guard_allproper.py PATH_TO_POLAR",
+    "python -B inverse_allproper.py PATH_TO_POLAR --emit",
+    "python -B proper_subset_audit.py PATH_TO_POLAR"
+  ],
+  "dependency": [
+    "banks.json",
+    "codim-replay.json",
+    "codim.py",
+    "core.py"
+  ]
+}
