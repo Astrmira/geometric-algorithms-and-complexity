@@ -1,0 +1,1007 @@
+{
+  "I": {
+    "planar": 15,
+    "sphere": 10,
+    "stocks": 25,
+    "queries": 37585,
+    "tieQueries": 15684,
+    "lineFaces": 6600,
+    "planeSectors": 4358,
+    "signPatterns": 21959,
+    "closedBlockerUpdates": 1527,
+    "orderPairs": 570,
+    "tangentChecks": 574692,
+    "tangentBlockers": 1153856,
+    "orderBounds": 179,
+    "rankRows": 733155,
+    "acceptedEdges": 1266331,
+    "netBands": 2790,
+    "maskCandidates": 408080,
+    "exactGlobalOpt": 895,
+    "graphBuilds": 125,
+    "hops": 767399,
+    "walks": 858125,
+    "maxHops": 3,
+    "lowerStocks": 48,
+    "lowerIntervals": 394,
+    "sphereLowerChecks": 80
+  },
+  "assertions": 7317718,
+  "records": [
+    {
+      "label": "random-plane-0",
+      "n": 6,
+      "faces": 550,
+      "weakOrders": 325,
+      "tied": 226,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 28,
+          "opt": 24,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 30,
+          "opt": 28,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/5",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/10",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-1",
+      "n": 7,
+      "faces": 1148,
+      "weakOrders": 673,
+      "tied": 476,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 36,
+          "opt": 27,
+          "maxHops": 3
+        },
+        {
+          "theta": "1/3",
+          "edges": 38,
+          "opt": 34,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 40,
+          "opt": 40,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-2",
+      "n": 8,
+      "faces": 2100,
+      "weakOrders": 1225,
+      "tied": 876,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 43,
+          "opt": 35,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 46,
+          "opt": 41,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 51,
+          "opt": 51,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-3",
+      "n": 9,
+      "faces": 3426,
+      "weakOrders": 1993,
+      "tied": 1434,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 52,
+          "opt": 43,
+          "maxHops": 3
+        },
+        {
+          "theta": "1/3",
+          "edges": 65,
+          "opt": 53,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 66,
+          "opt": 65,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 72,
+          "opt": 72,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 72,
+          "opt": 72,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-4",
+      "n": 6,
+      "faces": 560,
+      "weakOrders": 331,
+      "tied": 230,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 25,
+          "opt": 22,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 29,
+          "opt": 27,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 29,
+          "opt": 29,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-5",
+      "n": 7,
+      "faces": 1138,
+      "weakOrders": 667,
+      "tied": 472,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 35,
+          "opt": 29,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 36,
+          "opt": 33,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 39,
+          "opt": 39,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-6",
+      "n": 8,
+      "faces": 2075,
+      "weakOrders": 1211,
+      "tied": 865,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 40,
+          "opt": 35,
+          "maxHops": 3
+        },
+        {
+          "theta": "1/3",
+          "edges": 45,
+          "opt": 41,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 50,
+          "opt": 50,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-7",
+      "n": 9,
+      "faces": 3554,
+      "weakOrders": 2067,
+      "tied": 1489,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 54,
+          "opt": 45,
+          "maxHops": 3
+        },
+        {
+          "theta": "1/3",
+          "edges": 62,
+          "opt": 53,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 69,
+          "opt": 67,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 72,
+          "opt": 72,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 72,
+          "opt": 72,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-8",
+      "n": 6,
+      "faces": 560,
+      "weakOrders": 331,
+      "tied": 230,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 25,
+          "opt": 22,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 27,
+          "opt": 24,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 29,
+          "opt": 29,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-9",
+      "n": 7,
+      "faces": 1148,
+      "weakOrders": 673,
+      "tied": 476,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 33,
+          "opt": 29,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 35,
+          "opt": 33,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 40,
+          "opt": 40,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-10",
+      "n": 8,
+      "faces": 2089,
+      "weakOrders": 1219,
+      "tied": 871,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 45,
+          "opt": 37,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 46,
+          "opt": 43,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 50,
+          "opt": 50,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-plane-11",
+      "n": 9,
+      "faces": 3547,
+      "weakOrders": 2063,
+      "tied": 1486,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 53,
+          "opt": 41,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 58,
+          "opt": 51,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 67,
+          "opt": 64,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 72,
+          "opt": 72,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 72,
+          "opt": 72,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "collinear",
+      "n": 8,
+      "faces": 36,
+      "weakOrders": 35,
+      "tied": 17,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 30,
+          "opt": 24,
+          "maxHops": 3
+        },
+        {
+          "theta": "1/3",
+          "edges": 33,
+          "opt": 33,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 43,
+          "opt": 43,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "grid",
+      "n": 9,
+      "faces": 569,
+      "weakOrders": 345,
+      "tied": 225,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 50,
+          "opt": 32,
+          "maxHops": 3
+        },
+        {
+          "theta": "1/3",
+          "edges": 59,
+          "opt": 48,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 58,
+          "opt": 56,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 72,
+          "opt": 72,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 72,
+          "opt": 72,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "cocircular",
+      "n": 8,
+      "faces": 85,
+      "weakOrders": 57,
+      "tied": 29,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 37,
+          "opt": 28,
+          "maxHops": 3
+        },
+        {
+          "theta": "1/3",
+          "edges": 39,
+          "opt": 34,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 46,
+          "opt": 46,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-sphere-0",
+      "n": 5,
+      "faces": 411,
+      "weakOrders": 243,
+      "tied": 171,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 20,
+          "opt": 18,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/3",
+          "edges": 20,
+          "opt": 19,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/5",
+          "edges": 20,
+          "opt": 20,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/10",
+          "edges": 20,
+          "opt": 20,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 20,
+          "opt": 20,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-sphere-1",
+      "n": 6,
+      "faces": 1031,
+      "weakOrders": 603,
+      "tied": 431,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 27,
+          "opt": 25,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 28,
+          "opt": 28,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/10",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-sphere-2",
+      "n": 7,
+      "faces": 1871,
+      "weakOrders": 1091,
+      "tied": 783,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 37,
+          "opt": 32,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 40,
+          "opt": 36,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/10",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-sphere-3",
+      "n": 8,
+      "faces": 3893,
+      "weakOrders": 2259,
+      "tied": 1637,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 47,
+          "opt": 38,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 50,
+          "opt": 43,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 54,
+          "opt": 54,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-sphere-4",
+      "n": 5,
+      "faces": 411,
+      "weakOrders": 243,
+      "tied": 171,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 20,
+          "opt": 18,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/3",
+          "edges": 20,
+          "opt": 19,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/5",
+          "edges": 20,
+          "opt": 20,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/10",
+          "edges": 20,
+          "opt": 20,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 20,
+          "opt": 20,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-sphere-5",
+      "n": 6,
+      "faces": 947,
+      "weakOrders": 555,
+      "tied": 395,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 29,
+          "opt": 22,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 28,
+          "opt": 28,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/10",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-sphere-6",
+      "n": 7,
+      "faces": 2171,
+      "weakOrders": 1263,
+      "tied": 911,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 38,
+          "opt": 31,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 39,
+          "opt": 36,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 40,
+          "opt": 40,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 42,
+          "opt": 42,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "random-sphere-7",
+      "n": 8,
+      "faces": 3941,
+      "weakOrders": 2287,
+      "tied": 1657,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 48,
+          "opt": 41,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 47,
+          "opt": 44,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 54,
+          "opt": 54,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 56,
+          "opt": 56,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "octahedron",
+      "n": 6,
+      "faces": 243,
+      "weakOrders": 147,
+      "tied": 99,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 30,
+          "opt": 24,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/3",
+          "edges": 30,
+          "opt": 24,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/5",
+          "edges": 24,
+          "opt": 24,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        }
+      ]
+    },
+    {
+      "label": "great-circle",
+      "n": 6,
+      "faces": 81,
+      "weakOrders": 53,
+      "tied": 27,
+      "theta": [
+        {
+          "theta": "1/2",
+          "edges": 26,
+          "opt": 18,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/3",
+          "edges": 24,
+          "opt": 23,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/5",
+          "edges": 28,
+          "opt": 28,
+          "maxHops": 2
+        },
+        {
+          "theta": "1/10",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        },
+        {
+          "theta": "1/25",
+          "edges": 30,
+          "opt": 30,
+          "maxHops": 1
+        }
+      ]
+    }
+  ]
+}
