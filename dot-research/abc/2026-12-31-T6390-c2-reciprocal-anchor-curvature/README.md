@@ -1,0 +1,3 @@
+# C2 reciprocal dual anchors, large-span thin-strip local bank
+
+For a common physical cube and curvature bin, true common-point comparing gives transverse coefficient span reciprocal to slope span. A fixed dual-anchor rank grouping and effective linear coefficient remove absolute slope-span and fine beta bins under row-wise comparable L_p and all stated shallow/dispersion/overlap conditions. Real curvature provides line-dispersion for the recovered true affine group projection. Row-wise reciprocal combs and initial spatial grouping are still open; no full 103 proof. Root read the algebra and entropy argument and independently ran the complete native replay, parsed JSON MATCH. Synthetic dual stock and partial physical controls are explicitly distinguished.
