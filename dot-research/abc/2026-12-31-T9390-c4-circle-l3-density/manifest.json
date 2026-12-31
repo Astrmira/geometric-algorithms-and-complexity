@@ -1,0 +1,24 @@
+{
+  "title": "Exact circular palette constant for all L3 angular densities and sharp density optimization",
+  "scope": "Actual circular free SPD pair palette, arbitrary probability density f∈L3 including unbounded, zero support, measurable. Mean and normalized typical/all moment limits c*∫(f^3*f^3)^{1/5}. Uniform unique min1; sharp unattained supremum under a≤f≤b given endpoint cubic mixture. No analogous general oval constant claim.",
+  "dependencies": [
+    "../c4_uniform_circle_renewal_constant_final/proof.md",
+    "../c4_circle_distribution_free_self_bounding_final/proof.md",
+    "../c4_uniform_circle_all_moments_final/proof.md"
+  ],
+  "command": "python3 check-density-constant.py",
+  "files": {
+    "proof.md": {
+      "bytes": 23114,
+      "sha256": "108144b39a48c03c75c9664bef89c877b26222dbaa8a89080f62f56aa7764f4b"
+    },
+    "check-density-constant.py": {
+      "bytes": 2928,
+      "sha256": "a3d9d6dcc9e693f51ecd2f5eb9135a2fb997658be132a9d2417c12fe9812d102"
+    },
+    "replay.txt": {
+      "bytes": 197,
+      "sha256": "bd865b73c1c9f61046ff2a471523e3503c244dd135b75fd54baae874628e7ae0"
+    }
+  }
+}
