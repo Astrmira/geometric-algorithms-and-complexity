@@ -1,0 +1,33 @@
+{
+  "scope": "Exact all-deletion generalized/ordinary ball-pair repair complex and sharp maximum minimum deletion cardinality. Not free H(16,3).",
+  "groups": [
+    {
+      "files": [
+        "physical-n16.b64"
+      ],
+      "bytes": 69204,
+      "sha256": "e3424906fbc346d2b0bd658bab5d2a7c6dbffedcc5a803711f4643c63fb96360",
+      "banks": 8
+    },
+    {
+      "files": [
+        "physical-t4.b64"
+      ],
+      "bytes": 57303,
+      "sha256": "be4780ffc00225d053429bad155366a7b4be182f6af4a3a552d04537cb1a0423",
+      "banks": 12
+    },
+    {
+      "files": [
+        "physical-aug17.b64"
+      ],
+      "bytes": 33043,
+      "sha256": "434b345b6437a8c9a300a97bf0ec32e2a91e62a5da2f452bc69c9b64ac50e5df",
+      "banks": 3
+    }
+  ],
+  "charts": 36,
+  "replay_bytes": 10727,
+  "replay_sha256": "23d3bb2efec5a59a3be36eca832082a19867cf200d257848c5ea8dffe9fa2a6b",
+  "command": "python -B verify.py manifest.json"
+}

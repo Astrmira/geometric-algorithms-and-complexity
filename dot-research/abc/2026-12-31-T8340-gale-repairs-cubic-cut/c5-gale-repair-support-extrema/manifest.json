@@ -1,0 +1,47 @@
+{
+  "scope": "General d≥2 repair coefficient polytope dual, sharp actual GP finite norm-lift realization, ordinary repair equivalence for n≥d+3; d4 Radon local+global necessary budgets. Not H16 closure.",
+  "groups": [
+    {
+      "files": [
+        "physical-n16.b64"
+      ],
+      "bytes": 69204,
+      "sha256": "e3424906fbc346d2b0bd658bab5d2a7c6dbffedcc5a803711f4643c63fb96360",
+      "banks": 8,
+      "base64_chars": 33520
+    },
+    {
+      "files": [
+        "physical-extra-00.b64",
+        "physical-extra-01.b64"
+      ],
+      "bytes": 131823,
+      "sha256": "41b13c4140b55f1e8abe0504d45f31d0268e98b89a49d878011e18d61b1ff7c5",
+      "banks": 33,
+      "base64_chars": 70784
+    },
+    {
+      "files": [
+        "physical-t4.b64"
+      ],
+      "bytes": 57303,
+      "sha256": "be4780ffc00225d053429bad155366a7b4be182f6af4a3a552d04537cb1a0423",
+      "banks": 12,
+      "base64_chars": 29912
+    }
+  ],
+  "banks": 53,
+  "replay_bytes": 18768,
+  "replay_sha256": "37ce9ebba6b94c742c6cfaaba9ae680dbfa8db1500971da1b2c903b505bd5665",
+  "sources": [
+    "proof.md",
+    "verify.py",
+    "matching-budget.json",
+    "replay.json",
+    "discover-n16.py",
+    "discover-extra.py",
+    "discover-t4.py",
+    "discover-matching.py"
+  ],
+  "command": "python -B verify.py manifest.json"
+}
