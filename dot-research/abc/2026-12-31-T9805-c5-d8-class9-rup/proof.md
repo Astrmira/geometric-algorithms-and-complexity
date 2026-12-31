@@ -1,0 +1,6 @@
+# D8 single C8 class9 exact exclusion
+
+Complete 106-state attachment disjunction (all previsibility states). Common necessary geometry /agent_notes/abc-c5-d8-class3-exact-rup/proof.md, B5/B6 precise justification and structural bank equality /agent_notes/abc-c5-d8-compact-necessity-audit/proof.md. Native replays with both original scan-based UCP and independent watched-literal UCP both emitted:
+ORIGINAL_CNF 9 95638 496997 2887214 29023f6a69ff2025e415e4ddc5aa541ea5c1c7bf13cd853a39404a571670b85c d2099263460041fb3f7759d4bef6e6c37299969ae348b5e2c34d8b1f4ea9655d 20348
+INDEPENDENT_RUP_VERIFIED 9 20495 26304.
+The 20495 core rows refer to 20348 distinct original indices (duplicated rows do not change implication). Original raw exact SHA 4d2151db0e82df5882fd87f8bb9ed8196de6a01e86431c7fd0e3752956d77c96. Base64 transport uses the complete 25 original 20k fragments, renamed part-00..24.b64. The manifest is the authoritative inventory; an attempted larger group transport is not used. Use fast verify.py from /agent_notes/abc-c5-d8-fast-rup-verifier/verify.py or original /agent_notes/abc-c5-d8-class3-exact-rup/verify.py. Exact original index and clauses, full DIMACS, compressed raw SHA and every RUP addition verified. This is only a canonical necessary case exclusion, not free H16 closure.
