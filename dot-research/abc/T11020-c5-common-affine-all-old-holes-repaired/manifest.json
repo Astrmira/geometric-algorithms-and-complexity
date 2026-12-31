@@ -1,0 +1,39 @@
+{
+  "scope": "One common physical invertible affine map repairs all original 13 safe five labels, but transformed actual stock has 228 new safe five labels",
+  "files": [
+    "proof.md",
+    "seed.json",
+    "cert.json",
+    "verify.py"
+  ],
+  "M": [
+    [
+      227,
+      171,
+      53
+    ],
+    [
+      0,
+      79,
+      -22
+    ],
+    [
+      0,
+      0,
+      8
+    ]
+  ],
+  "counts": {
+    "GP4": 1820,
+    "GP5": 4368,
+    "traces": 2517,
+    "pairs": 74,
+    "triples": 173,
+    "safe5": 228,
+    "old_holes_repaired": 13,
+    "actual_balls": 10,
+    "strict_powers": 160
+  },
+  "command": "python3 verify.py seed.json",
+  "warning": "No minimum claim over affine orbit, no original H16 closure."
+}
