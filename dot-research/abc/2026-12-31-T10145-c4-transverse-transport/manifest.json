@@ -1,0 +1,27 @@
+{
+  "title": "Exact full-rank affine marginal transport, deterministic overcomplete phase-lock counterexample, stochastic foliation conjecture",
+  "scope": "Theorem A: jointly independent affine scalar coordinates on convex full-dimensional body, exact transport LP from local rate limits no independence. Theorem B: deterministic 3-map rank-2 obstruction with smooth feasible plan. Conjecture C: independent stochastic overcomplete unmarked LP and stronger marked regular-cell pressure transport; explicitly UNPROVED; not conic shape transfer.",
+  "files": {
+    "proof.md": {
+      "sha256": "f667f0807c30b7d5652726dcab9764bb8a0127f766aa1ffcb84718dfc19c58df",
+      "bytes": 23295
+    },
+    "check.py": {
+      "sha256": "18e79e2f207afcfd905021ca7b0f977231f1a8044a245890d93e19aff33afc20",
+      "bytes": 1859
+    },
+    "result.txt": {
+      "sha256": "8bfd1617f14bc746d4dd876a7a0381ad4418306846bef38fe1ea8808f4182607",
+      "bytes": 39
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 450 13411 34856 9795 5 12089 168",
+  "controls": "450 simplex arbitrary-bin slot banks,13411 true tuples,34856 assigned coords,9795 deficits,5 phase levels,12089 grid pair checks,168 triangular grid slots",
+  "dependencies": [
+    "c4_line_conic_renewal_single_atom_constant_final",
+    "c4_weighted_mark_pressure_capacity_final",
+    "c4_true_guard_mark_pressure_final",
+    "c4_three_atom_physical_pressure_strict_lp_final"
+  ]
+}
