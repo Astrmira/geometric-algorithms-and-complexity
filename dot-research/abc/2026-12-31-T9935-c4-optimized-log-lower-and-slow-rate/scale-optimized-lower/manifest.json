@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "True global C3 nonellipse Ω(n^6/5/log^1/5) physical lower; refutes old global M loglog/log upper conjecture. Local old rare scale unaffected. No new matching upper.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "bbf8479ace538b2ff9d06bda9274f569867ac3673a18f3b2ae9581d218a523c5",
+      "bytes": 9192
+    },
+    {
+      "name": "check.py",
+      "sha256": "4e082d323a49d2d844e8eed619c97d75509772334c85b49cb8266467f07aa665",
+      "bytes": 920
+    },
+    {
+      "name": "result.txt",
+      "sha256": "8db4f4c7f9e4a24a51b7964abf5f7fb2b81ff07ddbf7d75edf6e5078cea76e3c",
+      "bytes": 21
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 36 7 32864 567",
+  "controls": "36 exact scale identities, 7 deterministic weak-direction p²−q sublevel graph controls / 32864 graph edges / 567 degree-tail checks. These are algebraic and graph controls, not sampled asymptotic evidence; physical geometry from dependencies.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_nonellipse_oval_loglog_lower_final/proof.md",
+    "c4_generic_macro_log_saving_final/proof.md"
+  ]
+}

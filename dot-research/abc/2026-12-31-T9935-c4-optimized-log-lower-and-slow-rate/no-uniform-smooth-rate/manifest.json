@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "Fixed C∞ atomless oval for arbitrary prescribed rate; arbitrarily slow subsequence little-o via robust near-hyperbola. Not analytic class construction.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "60946c6e562a4282a0c85e4a7a22c1d472e49aea8564ef86c7c150fb39ecc59c",
+      "bytes": 17342
+    },
+    {
+      "name": "check.py",
+      "sha256": "e72d53cb9651293f55adf6ce3e2b4a2856e06c46d0c23c4ae86131972af8f7a4",
+      "bytes": 2222
+    },
+    {
+      "name": "result.txt",
+      "sha256": "bac376b6553fd1143faffe37c4feca6c610ac3a8fde8716a111600ac4de4a3f9",
+      "bytes": 37
+    }
+  ],
+  "replay": "python check.py",
+  "result": "MATCH 1425 2850 2768 132864 300 2768",
+  "controls": "1425 exact hyperbola chord identities, 2850 rational near-hyperbola perturb tests, 2768 actual SPD selectors on 50-point perturbed stocks with 132864 exact outsider signs, 300 near-singular matrix checks, 2768 robust index checks.",
+  "dependencies": [
+    "c4_positive_curvature_oval_power_final/proof.md",
+    "c4_conic_atom_dichotomy_final/proof.md",
+    "c4_c3_pencil_graphon_conic_identity_final/proof.md",
+    "c4_c2_relative_affine_graphon_final/proof.md"
+  ]
+}
