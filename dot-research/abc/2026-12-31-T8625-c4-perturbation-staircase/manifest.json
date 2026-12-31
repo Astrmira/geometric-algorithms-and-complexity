@@ -1,0 +1,22 @@
+{
+  "scope": "Exact worst asymptotic C4 physical circle palette coefficient under point angular displacement δ/n, 0≤δ≤1/2. Exact attainment on explicit moduli, bounded additive error for all sufficiently large n, no fixed-n universal equality claim past first phase.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 17780,
+      "sha256": "3d893d482d72030a60d2d79e1b634f2afbb0862c71a7491b05239df52a2ec0e4"
+    },
+    {
+      "file": "check-staircase.py",
+      "bytes": 7797,
+      "sha256": "1ea5ef96c38f9a9a433c29e07fcc1a20ee5c02e60d018b6340eb397992049ea3"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 979,
+      "sha256": "16db047d975f23fe732091b1d6446d2d248304973cbc7e48937af5ffe45e8a2f"
+    }
+  ],
+  "replay": "python3 -B check-staircase.py",
+  "result": "MATCH 15 G cycles, 675 small exact physical stocks, 28,498 all-pair map/relaxation queries, 5 exact resonance stocks 186,745 cells (11,475 short), 186,745 basis residues + 1,195,610 independent sums, 90 direct map queries, 476,981 physical cells on truncated stocks and 211,084 directly verified actual disjoint pair windows; compact five-type critical controls."
+}
