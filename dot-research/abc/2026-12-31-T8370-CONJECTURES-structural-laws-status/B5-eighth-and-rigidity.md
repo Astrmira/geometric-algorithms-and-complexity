@@ -1,0 +1,29 @@
+# B5 revised bold extremal conjecture: Chebyshev boundary area and two-family rigidity
+
+**Conjectures only.** Replaces the invalid global 1/16 conjecture AFTER explicit double- and four-clipped-grid exact lower. Known general upper t_min≤n²/3+O(n); rectangular n²/16, double same-role bipartite clips n²/12, four clips mixing two source/sink roles gives exact t=(n−2)²/8 along an infinite n sequence. Historical fixed-embedding compression already had Θ(n²) order via earlier two-side family. Thus this is about the extremal constant and mechanism, not claiming new closure of order.
+
+## Sharp leading coefficient candidate
+
+Let T(n)=max of t_min over all feasible ordinary fixed circular old n-label graphs H, arbitrary actual re-embedding allowed, no new direct old-old wires, no self/extra relations. Conjecture
+
+                       T(n) = n²/8 + O(n)
+
+(stronger than limit 1/8). Four-cut true exact lower gives coefficient1/8, padding isolates controls neighboring n. Do not infer upper from the lower or from ordinary Euclidean CAT(0) result.
+
+### Natural geometric intuition, not proof
+
+The four-cut balanced family’s large domain tends to the diamond extremizing planar isoperimetry of the Chebyshev norm: boundary diagonal steps cost one unit (like one old pole) rather than two horizontal/vertical units; the optimal area-per-perimeter² in ℓ∞ for the square lattice is1/8 instead of ordinary square-grid ℓ₁'s1/16. This fits exactly the mixed-role shared terminal construction, and explains why the earlier 1/16 candidate overlooked boundary dual role.
+
+The exact SCC excess-charge law and irreducible macro degree constraints suggest a possible route: almost every interior macro of a quadratic-cost reduced network is degree4, r_i=1, and most faces quadrangular, because signed same-corner/degree budgets leave only O(n) combinatorial curvature defects. A regular degree4 macro has two opposite switching corners, giving local two-axis grid structure. If one could attach a genuinely global Chebyshev area–boundary inequality while controlling the O(n) exceptional triangles, larger faces and high-degree/ring junctions, this would potentially force coefficient1/8. The difficult part is not the flat grid isoperim inequality; it is whether defects and changes of local axis can enhance area at order n². Old boundary virtual shortcut lengths, which vary in the known 60°/120° metric, cannot simply be assigned unit length without preserving geometry. Straight gluing of ℓ∞ square patches along triangular faces may introduce incompatible local norms or positive curvature. The existing CAT(0) Euclidean and triangular/square discrete metrics prove only their stated upper caps, not this conjecture.
+
+## Stronger certificate rigidity candidate (separate)
+
+For old demanded edges e={a,b}, f={c,d} with four DISTINCT endpoints, call them bank-incompatible if neither switched perfect matching is wholly demanded: not both ac and bd, and not both ad and bc (each pair notation an unordered old edge). Then no exact physical hidden pair can simultaneously lie on any chosen witnesses of e and f, regardless relative literal signs: same/opposite state meeting would force one of these two switched matches. Say a family of demands is pair-disjoint-forced if all members' old endpoints mutually distinct and all pairs bank-incompatible.
+
+Conjecture: for every feasible sequence H_n with t_min(H_n)=(1/8−o(1))n², there exist two families P,Q of pair-disjoint-forced demands, each of cardinality (1/2−o(1))n, with at least (1/8−o(1))n² STRICTLY alternating pairs (e,f)∈P×Q. Endpoints may be shared across P versus Q; within a family all distinct as stated. For each such strict alternating pair, Jordan forces at least one physical hidden pair common to their witnesses; incompatibility within families forces distinct paid intersections. Thus conjectured certificate would by itself account for all leading extremal cost.
+
+Four-clipped grids attain this: row/column threshold demands are exactly incompatible within each family even after mixed-role sharing (same state yields forbidden decreasing threshold, opposite states would require two incompatible old same-side demands); cross-family endpoints strictly alternate exactly at paid cells. Statement is stronger than just asymptotic bound: says near-maximal unavoidable complexity has two independent routing directions rather than a qualitatively higher-order hidden structure. Refuting it via another hard H with no such large two-family certificate would identify new B5 mechanism even if coefficient1/8 remained correct. No claim that any H_n must be isomorphic to a literal grid or that old edge additions preserve price.
+
+A restricted exploratory observation, **not a theorem in general model**: for three ordered bundles of parallel strands A<B<C, each crossing another whole bundle in one monotone block, aligned/opposite switch chooses opposite index-shift directions for the upper and lower bundle. Requiring both interaction blocks of EACH of three bundles to respect one threshold direction imposes inconsistent sign equations s_AB=s_AC, s_BC=−s_AB, s_AC=s_BC. Thus simple all-pairs-crossing three-bundle threshold constructions cannot maintain independent within-family diagonal witnesses by that same mechanism. This does not rule out arbitrary geometries or multidirectional obstruction; it merely suggests why two independent families are a natural extremal hypothesis.
+
+No proof route is assumed to exist; conjectures intended to provoke independent mechanisms and nonlocal counterexamples, not a claim that current exact tests settle them. Ordinary B5 only; frozen B2/NP/Q2/Q7 untouched.

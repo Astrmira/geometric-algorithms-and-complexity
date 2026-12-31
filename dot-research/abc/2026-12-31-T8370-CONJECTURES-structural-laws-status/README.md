@@ -1,0 +1,8 @@
+# Geometry conjectures: explicit status as of this archive
+
+These are research conjectures, not assertions of established results. Their motivation is structural connections and natural falsification mechanisms, not a requirement for finite evidence. Historical formulations are retained deliberately.
+
+* B5 global leading 1/16 was refuted by exact clipped grids (T8330). The revised global 1/8 and rigidity are OPEN. The exact two-family certificate ceiling (T8360) is not a general paid-price upper.
+* C1–C3 shared bounded-row dictionary entropy and absolute dynamic edge-persistence conjectures are OPEN. The separate whole-stock normalized deficit-flow window conjecture was REFUTED (T8355), by shielded hard copies. Ordinary nerve theorem is PROVED and separately labeled, not evidence for the open conjectures.
+* C4 C1 correlated/carry pressure conjecture OPEN beyond proved iid no-carry law T8345. C2 all-trace pressure PROVED for binary iid no-carry (T8350); general alphabet gap and correlated/carry model OPEN. C3 convexity phase OPEN beyond established lower/general positive-curvature upper bounds. C4 old sparse contamination prediction FALSE (T8365), as the hybrid guard motif gives n^((4−γ)/3) lower. The historical γ=1/5 is not a live conjecture. No replacement sharp upper asserted in this archive.
+* C6/C7 single adjacent ladder grammar and all-S two-sided Betti mixing were REFUTED, retained as such. One-sided skeletal supersaturation, bounded-width positive circuits, fixed observation pure-power clocks, and genuinely projective collision-tree escape remain OPEN. Flexible-repeat uniform-grid criterion is PROVED only with variable repetition (T8305). 
