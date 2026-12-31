@@ -1,0 +1,2843 @@
+{
+  "stats": {
+    "asserts": 2468351,
+    "banks": 38,
+    "cells": 1155,
+    "tieSamples": 1117,
+    "crossPairs": 1265,
+    "swapEvents": 679,
+    "genericBanks": 20,
+    "thresholdChecks": 213,
+    "boundaryChecks": 193,
+    "exposedBanks": 10,
+    "hiddenBanks": 28,
+    "hiddenExactExamples": 2,
+    "unionBoundChecks": 2403899
+  },
+  "banks": [
+    {
+      "name": "three-hidden-cross-rank3",
+      "P": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            -12
+          ],
+          [
+            4,
+            -12
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            -3
+          ],
+          [
+            4,
+            -8
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "Dmax": 3,
+      "lower": 3,
+      "mnA": [
+        1,
+        1,
+        1
+      ],
+      "mnB": [
+        1,
+        2,
+        1
+      ],
+      "D": [
+        2,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2
+      ],
+      "boundary": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "threshold": [
+        {
+          "k": 2,
+          "count": 4,
+          "initial": 1,
+          "useful": 3,
+          "bound": 5
+        },
+        {
+          "k": 3,
+          "count": 9,
+          "initial": 3,
+          "useful": 6,
+          "bound": 9
+        },
+        {
+          "k": 4,
+          "count": 9,
+          "initial": 6,
+          "useful": 6,
+          "bound": 12
+        },
+        {
+          "k": 5,
+          "count": 9,
+          "initial": 8,
+          "useful": 3,
+          "bound": 12
+        },
+        {
+          "k": 6,
+          "count": 9,
+          "initial": 9,
+          "useful": 0,
+          "bound": 11
+        }
+      ],
+      "counts": {
+        "asserts": 446,
+        "banks": 1,
+        "cells": 7,
+        "tieSamples": 6,
+        "crossPairs": 9,
+        "swapEvents": 6,
+        "genericBanks": 1,
+        "thresholdChecks": 5,
+        "boundaryChecks": 4,
+        "exposedBanks": 0,
+        "hiddenBanks": 1,
+        "hiddenExactExamples": 1,
+        "unionBoundChecks": 309
+      }
+    },
+    {
+      "name": "four-hidden-cross-rank4",
+      "P": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -10
+          ],
+          [
+            2,
+            -12
+          ],
+          [
+            3,
+            -12
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            400,
+            -1000
+          ],
+          [
+            420,
+            -1400
+          ],
+          [
+            422,
+            -1401
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "Dmax": 4,
+      "lower": 4,
+      "mnA": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mnB": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "D": [
+        2,
+        3,
+        3,
+        4,
+        2,
+        4,
+        2,
+        3,
+        3,
+        4,
+        2,
+        2,
+        4,
+        4,
+        3,
+        2
+      ],
+      "boundary": [
+        [
+          0,
+          3,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          2
+        ]
+      ],
+      "threshold": [
+        {
+          "k": 2,
+          "count": 6,
+          "initial": 1,
+          "useful": 5,
+          "bound": 7
+        },
+        {
+          "k": 3,
+          "count": 11,
+          "initial": 3,
+          "useful": 9,
+          "bound": 13
+        },
+        {
+          "k": 4,
+          "count": 16,
+          "initial": 6,
+          "useful": 12,
+          "bound": 18
+        },
+        {
+          "k": 5,
+          "count": 16,
+          "initial": 10,
+          "useful": 12,
+          "bound": 22
+        },
+        {
+          "k": 6,
+          "count": 16,
+          "initial": 13,
+          "useful": 7,
+          "bound": 23
+        },
+        {
+          "k": 7,
+          "count": 16,
+          "initial": 15,
+          "useful": 3,
+          "bound": 21
+        },
+        {
+          "k": 8,
+          "count": 16,
+          "initial": 16,
+          "useful": 0,
+          "bound": 20
+        }
+      ],
+      "counts": {
+        "asserts": 2331,
+        "banks": 1,
+        "cells": 13,
+        "tieSamples": 12,
+        "crossPairs": 16,
+        "swapEvents": 12,
+        "genericBanks": 1,
+        "thresholdChecks": 7,
+        "boundaryChecks": 6,
+        "exposedBanks": 0,
+        "hiddenBanks": 1,
+        "hiddenExactExamples": 1,
+        "unionBoundChecks": 1956
+      }
+    },
+    {
+      "name": "all-exposed-0",
+      "P": [
+        [
+          [
+            8,
+            16
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            -2,
+            1
+          ],
+          [
+            -8,
+            16
+          ],
+          [
+            -14,
+            49
+          ],
+          [
+            -20,
+            100
+          ],
+          [
+            -26,
+            169
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "Dmax": 5,
+      "lower": 5,
+      "mnA": [
+        1,
+        1,
+        1
+      ],
+      "mnB": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "D": [
+        3,
+        5,
+        5,
+        5,
+        5,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 1511,
+        "banks": 1,
+        "cells": 11,
+        "tieSamples": 10,
+        "crossPairs": 15,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 1350
+      }
+    },
+    {
+      "name": "all-exposed-1",
+      "P": [
+        [
+          [
+            6,
+            9
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            -2,
+            1
+          ],
+          [
+            -6,
+            9
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -6,
+            9
+          ],
+          [
+            -12,
+            36
+          ],
+          [
+            -18,
+            81
+          ],
+          [
+            -24,
+            144
+          ],
+          [
+            -30,
+            225
+          ],
+          [
+            -36,
+            324
+          ],
+          [
+            -42,
+            441
+          ]
+        ]
+      ],
+      "W": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "Dmax": 11,
+      "lower": 11,
+      "mnA": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "mnB": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "D": [
+        5,
+        8,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        5,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 9366,
+        "banks": 1,
+        "cells": 19,
+        "tieSamples": 18,
+        "crossPairs": 32,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 8775
+      }
+    },
+    {
+      "name": "all-exposed-2",
+      "P": [
+        [
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            -8,
+            16
+          ],
+          [
+            -12,
+            36
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            -10,
+            25
+          ],
+          [
+            -16,
+            64
+          ]
+        ]
+      ],
+      "W": [
+        [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "Dmax": 19,
+      "lower": 19,
+      "mnA": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "mnB": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "D": [
+        7,
+        11,
+        15,
+        19,
+        7,
+        7,
+        15,
+        16,
+        10,
+        7,
+        10,
+        13,
+        15,
+        7,
+        7,
+        10,
+        19,
+        13,
+        7,
+        7
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 1742,
+        "banks": 1,
+        "cells": 11,
+        "tieSamples": 10,
+        "crossPairs": 20,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 1530
+      }
+    },
+    {
+      "name": "all-exposed-3",
+      "P": [
+        [
+          [
+            2,
+            1
+          ],
+          [
+            -2,
+            1
+          ],
+          [
+            -6,
+            9
+          ],
+          [
+            -10,
+            25
+          ],
+          [
+            -14,
+            49
+          ],
+          [
+            -18,
+            81
+          ]
+        ],
+        [
+          [
+            4,
+            4
+          ],
+          [
+            -2,
+            1
+          ],
+          [
+            -8,
+            16
+          ],
+          [
+            -14,
+            49
+          ],
+          [
+            -20,
+            100
+          ],
+          [
+            -26,
+            169
+          ],
+          [
+            -32,
+            256
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "Dmax": 7,
+      "lower": 7,
+      "mnA": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mnB": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        2,
+        2,
+        4,
+        5,
+        6,
+        7,
+        7,
+        3,
+        2,
+        3,
+        5,
+        6,
+        6,
+        6,
+        4,
+        2,
+        2,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        2,
+        2,
+        4,
+        4,
+        4,
+        6,
+        5,
+        3,
+        2,
+        3,
+        3,
+        3,
+        7,
+        6,
+        4,
+        2,
+        2,
+        2,
+        2
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 9060,
+        "banks": 1,
+        "cells": 18,
+        "tieSamples": 17,
+        "crossPairs": 42,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 8330
+      }
+    },
+    {
+      "name": "all-exposed-4",
+      "P": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            -8,
+            16
+          ],
+          [
+            -12,
+            36
+          ],
+          [
+            -16,
+            64
+          ],
+          [
+            -20,
+            100
+          ],
+          [
+            -24,
+            144
+          ]
+        ],
+        [
+          [
+            6,
+            9
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -6,
+            9
+          ]
+        ]
+      ],
+      "W": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "Dmax": 8,
+      "lower": 8,
+      "mnA": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "mnB": [
+        2,
+        2,
+        2
+      ],
+      "D": [
+        4,
+        4,
+        6,
+        6,
+        4,
+        4,
+        8,
+        6,
+        4,
+        8,
+        6,
+        4,
+        8,
+        6,
+        4,
+        8,
+        6,
+        4,
+        8,
+        6,
+        4
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 4129,
+        "banks": 1,
+        "cells": 15,
+        "tieSamples": 14,
+        "crossPairs": 21,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 3822
+      }
+    },
+    {
+      "name": "all-exposed-5",
+      "P": [
+        [
+          [
+            -2,
+            1
+          ],
+          [
+            -6,
+            9
+          ],
+          [
+            -10,
+            25
+          ],
+          [
+            -14,
+            49
+          ],
+          [
+            -18,
+            81
+          ],
+          [
+            -22,
+            121
+          ],
+          [
+            -26,
+            169
+          ],
+          [
+            -30,
+            225
+          ]
+        ],
+        [
+          [
+            8,
+            16
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            -10,
+            25
+          ],
+          [
+            -16,
+            64
+          ],
+          [
+            -22,
+            121
+          ]
+        ]
+      ],
+      "W": [
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "Dmax": 21,
+      "lower": 21,
+      "mnA": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "mnB": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "D": [
+        6,
+        6,
+        6,
+        12,
+        18,
+        21,
+        9,
+        9,
+        6,
+        6,
+        12,
+        18,
+        12,
+        12,
+        9,
+        6,
+        9,
+        15,
+        15,
+        15,
+        12,
+        6,
+        6,
+        12,
+        18,
+        18,
+        15,
+        12,
+        6,
+        6,
+        21,
+        18,
+        15,
+        12,
+        9,
+        6,
+        21,
+        18,
+        15,
+        12,
+        9,
+        6,
+        21,
+        18,
+        15,
+        12,
+        9,
+        6
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 13051,
+        "banks": 1,
+        "cells": 20,
+        "tieSamples": 19,
+        "crossPairs": 48,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 12122
+      }
+    },
+    {
+      "name": "all-exposed-6",
+      "P": [
+        [
+          [
+            -4,
+            4
+          ],
+          [
+            -8,
+            16
+          ],
+          [
+            -12,
+            36
+          ]
+        ],
+        [
+          [
+            10,
+            25
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            -2,
+            1
+          ],
+          [
+            -8,
+            16
+          ],
+          [
+            -14,
+            49
+          ],
+          [
+            -20,
+            100
+          ],
+          [
+            -26,
+            169
+          ],
+          [
+            -32,
+            256
+          ],
+          [
+            -38,
+            361
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "Dmax": 7,
+      "lower": 7,
+      "mnA": [
+        1,
+        1,
+        1
+      ],
+      "mnB": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "D": [
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 8192,
+        "banks": 1,
+        "cells": 18,
+        "tieSamples": 17,
+        "crossPairs": 27,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 7718
+      }
+    },
+    {
+      "name": "all-exposed-7",
+      "P": [
+        [
+          [
+            -6,
+            9
+          ],
+          [
+            -10,
+            25
+          ],
+          [
+            -14,
+            49
+          ],
+          [
+            -18,
+            81
+          ]
+        ],
+        [
+          [
+            12,
+            36
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -6,
+            9
+          ],
+          [
+            -12,
+            36
+          ]
+        ]
+      ],
+      "W": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "Dmax": 7,
+      "lower": 7,
+      "mnA": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "mnB": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        5,
+        5,
+        5,
+        3,
+        3,
+        7,
+        6,
+        5,
+        4,
+        3,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 2616,
+        "banks": 1,
+        "cells": 13,
+        "tieSamples": 12,
+        "crossPairs": 20,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 2364
+      }
+    },
+    {
+      "name": "all-exposed-8",
+      "P": [
+        [
+          [
+            -8,
+            16
+          ],
+          [
+            -12,
+            36
+          ],
+          [
+            -16,
+            64
+          ],
+          [
+            -20,
+            100
+          ],
+          [
+            -24,
+            144
+          ]
+        ],
+        [
+          [
+            14,
+            49
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            -10,
+            25
+          ],
+          [
+            -16,
+            64
+          ],
+          [
+            -22,
+            121
+          ],
+          [
+            -28,
+            196
+          ]
+        ]
+      ],
+      "W": [
+        [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "Dmax": 17,
+      "lower": 17,
+      "mnA": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "mnB": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "D": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        9,
+        13,
+        17,
+        8,
+        8,
+        8,
+        8,
+        5,
+        5,
+        9,
+        13,
+        11,
+        11,
+        11,
+        11,
+        7,
+        5,
+        7,
+        11,
+        14,
+        14,
+        14,
+        13,
+        9,
+        5,
+        5,
+        8,
+        17,
+        17,
+        15,
+        13,
+        11,
+        9,
+        5,
+        5
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 8975,
+        "banks": 1,
+        "cells": 18,
+        "tieSamples": 17,
+        "crossPairs": 40,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 8279
+      }
+    },
+    {
+      "name": "all-exposed-9",
+      "P": [
+        [
+          [
+            -10,
+            25
+          ],
+          [
+            -14,
+            49
+          ],
+          [
+            -18,
+            81
+          ],
+          [
+            -22,
+            121
+          ],
+          [
+            -26,
+            169
+          ],
+          [
+            -30,
+            225
+          ]
+        ],
+        [
+          [
+            16,
+            64
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            -2,
+            1
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "Dmax": 9,
+      "lower": 9,
+      "mnA": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mnB": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "D": [
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        4,
+        6,
+        6,
+        6,
+        4,
+        7,
+        7,
+        7,
+        4,
+        8,
+        8,
+        7,
+        4,
+        9,
+        9,
+        7,
+        4
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 4206,
+        "banks": 1,
+        "cells": 15,
+        "tieSamples": 14,
+        "crossPairs": 24,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 1,
+        "hiddenBanks": 0,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 3857
+      }
+    },
+    {
+      "name": "generic-random-0",
+      "P": [
+        [
+          [
+            0,
+            869621
+          ],
+          [
+            13,
+            85973
+          ],
+          [
+            26,
+            -601473
+          ]
+        ],
+        [
+          [
+            0,
+            891427
+          ],
+          [
+            17,
+            -14860
+          ],
+          [
+            34,
+            -402778
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "Dmax": 4,
+      "lower": 4,
+      "mnA": [
+        1,
+        1,
+        1
+      ],
+      "mnB": [
+        1,
+        1,
+        1
+      ],
+      "D": [
+        2,
+        3,
+        4,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "boundary": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "threshold": [
+        {
+          "k": 2,
+          "count": 5,
+          "initial": 1,
+          "useful": 4,
+          "bound": 5
+        },
+        {
+          "k": 3,
+          "count": 8,
+          "initial": 3,
+          "useful": 6,
+          "bound": 9
+        },
+        {
+          "k": 4,
+          "count": 9,
+          "initial": 6,
+          "useful": 6,
+          "bound": 12
+        },
+        {
+          "k": 5,
+          "count": 9,
+          "initial": 8,
+          "useful": 2,
+          "bound": 12
+        },
+        {
+          "k": 6,
+          "count": 9,
+          "initial": 9,
+          "useful": 0,
+          "bound": 11
+        }
+      ],
+      "counts": {
+        "asserts": 454,
+        "banks": 1,
+        "cells": 7,
+        "tieSamples": 6,
+        "crossPairs": 9,
+        "swapEvents": 6,
+        "genericBanks": 1,
+        "thresholdChecks": 5,
+        "boundaryChecks": 4,
+        "exposedBanks": 0,
+        "hiddenBanks": 1,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 318
+      }
+    },
+    {
+      "name": "weighted-random-0",
+      "P": [
+        [
+          [
+            0,
+            869621
+          ],
+          [
+            13,
+            85973
+          ],
+          [
+            26,
+            -601473
+          ]
+        ],
+        [
+          [
+            0,
+            891427
+          ],
+          [
+            17,
+            -14860
+          ],
+          [
+            34,
+            -402778
+          ]
+        ]
+      ],
+      "W": [
+        [
+          6,
+          2,
+          3
+        ],
+        [
+          5,
+          5,
+          4
+        ]
+      ],
+      "Dmax": 16,
+      "lower": 15,
+      "mnA": [
+        6,
+        2,
+        3
+      ],
+      "mnB": [
+        5,
+        5,
+        4
+      ],
+      "D": [
+        11,
+        16,
+        15,
+        7,
+        7,
+        9,
+        10,
+        8,
+        7
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 379,
+        "banks": 1,
+        "cells": 7,
+        "tieSamples": 6,
+        "crossPairs": 9,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 0,
+        "hiddenBanks": 1,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 318
+      }
+    },
+    {
+      "name": "generic-random-1",
+      "P": [
+        [
+          [
+            1,
+            880418
+          ],
+          [
+            14,
+            -964778
+          ],
+          [
+            27,
+            797360
+          ],
+          [
+            40,
+            367421
+          ]
+        ],
+        [
+          [
+            2,
+            552793
+          ],
+          [
+            19,
+            -856326
+          ],
+          [
+            36,
+            661560
+          ],
+          [
+            53,
+            974176
+          ],
+          [
+            70,
+            815368
+          ],
+          [
+            87,
+            -466007
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "Dmax": 6,
+      "lower": 4,
+      "mnA": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "mnB": [
+        1,
+        1,
+        3,
+        3,
+        2,
+        1
+      ],
+      "D": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        5,
+        2,
+        2,
+        4,
+        5,
+        3,
+        2,
+        4,
+        4,
+        6,
+        5,
+        4,
+        3,
+        4,
+        3,
+        5,
+        4,
+        3,
+        2
+      ],
+      "boundary": [
+        [
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          4,
+          4,
+          3
+        ]
+      ],
+      "threshold": [
+        {
+          "k": 2,
+          "count": 5,
+          "initial": 1,
+          "useful": 4,
+          "bound": 11
+        },
+        {
+          "k": 3,
+          "count": 10,
+          "initial": 3,
+          "useful": 8,
+          "bound": 17
+        },
+        {
+          "k": 4,
+          "count": 17,
+          "initial": 6,
+          "useful": 14,
+          "bound": 24
+        },
+        {
+          "k": 5,
+          "count": 22,
+          "initial": 10,
+          "useful": 18,
+          "bound": 30
+        },
+        {
+          "k": 6,
+          "count": 24,
+          "initial": 14,
+          "useful": 19,
+          "bound": 34
+        },
+        {
+          "k": 7,
+          "count": 24,
+          "initial": 18,
+          "useful": 17,
+          "bound": 36
+        },
+        {
+          "k": 8,
+          "count": 24,
+          "initial": 21,
+          "useful": 11,
+          "bound": 35
+        },
+        {
+          "k": 9,
+          "count": 24,
+          "initial": 23,
+          "useful": 5,
+          "bound": 33
+        },
+        {
+          "k": 10,
+          "count": 24,
+          "initial": 24,
+          "useful": 0,
+          "bound": 32
+        }
+      ],
+      "counts": {
+        "asserts": 8646,
+        "banks": 1,
+        "cells": 22,
+        "tieSamples": 21,
+        "crossPairs": 24,
+        "swapEvents": 21,
+        "genericBanks": 1,
+        "thresholdChecks": 9,
+        "boundaryChecks": 8,
+        "exposedBanks": 0,
+        "hiddenBanks": 1,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 7770
+      }
+    },
+    {
+      "name": "weighted-random-1",
+      "P": [
+        [
+          [
+            1,
+            880418
+          ],
+          [
+            14,
+            -964778
+          ],
+          [
+            27,
+            797360
+          ],
+          [
+            40,
+            367421
+          ]
+        ],
+        [
+          [
+            2,
+            552793
+          ],
+          [
+            19,
+            -856326
+          ],
+          [
+            36,
+            661560
+          ],
+          [
+            53,
+            974176
+          ],
+          [
+            70,
+            815368
+          ],
+          [
+            87,
+            -466007
+          ]
+        ]
+      ],
+      "W": [
+        [
+          3,
+          1,
+          6,
+          7
+        ],
+        [
+          2,
+          4,
+          5,
+          5,
+          4,
+          3
+        ]
+      ],
+      "Dmax": 25,
+      "lower": 15,
+      "mnA": [
+        3,
+        1,
+        10,
+        7
+      ],
+      "mnB": [
+        2,
+        4,
+        11,
+        12,
+        7,
+        3
+      ],
+      "D": [
+        5,
+        8,
+        14,
+        19,
+        23,
+        13,
+        3,
+        5,
+        12,
+        17,
+        8,
+        4,
+        12,
+        14,
+        21,
+        25,
+        20,
+        16,
+        14,
+        12,
+        20,
+        19,
+        14,
+        10
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 8705,
+        "banks": 1,
+        "cells": 22,
+        "tieSamples": 21,
+        "crossPairs": 24,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 0,
+        "hiddenBanks": 1,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 8190
+      }
+    },
+    {
+      "name": "generic-random-2",
+      "P": [
+        [
+          [
+            2,
+            50455
+          ],
+          [
+            15,
+            658874
+          ],
+          [
+            28,
+            293654
+          ],
+          [
+            41,
+            438255
+          ],
+          [
+            54,
+            -125348
+          ]
+        ],
+        [
+          [
+            4,
+            -183653
+          ],
+          [
+            21,
+            837359
+          ],
+          [
+            38,
+            272289
+          ],
+          [
+            55,
+            71656
+          ],
+          [
+            72,
+            -30699
+          ],
+          [
+            89,
+            208968
+          ],
+          [
+            106,
+            -762390
+          ],
+          [
+            123,
+            -189486
+          ],
+          [
+            140,
+            -686538
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "Dmax": 8,
+      "lower": 5,
+      "mnA": [
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "mnB": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1
+      ],
+      "D": [
+        2,
+        3,
+        3,
+        4,
+        5,
+        7,
+        2,
+        5,
+        3,
+        3,
+        4,
+        4,
+        6,
+        7,
+        8,
+        6,
+        6,
+        5,
+        3,
+        5,
+        4,
+        5,
+        6,
+        7,
+        4,
+        5,
+        3,
+        5,
+        6,
+        7,
+        8,
+        6,
+        6,
+        4,
+        4,
+        3,
+        3,
+        6,
+        4,
+        5,
+        5,
+        5,
+        2,
+        3,
+        2
+      ],
+      "boundary": [
+        [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4,
+          5,
+          6,
+          6,
+          5,
+          4,
+          4
+        ]
+      ],
+      "threshold": [
+        {
+          "k": 2,
+          "count": 4,
+          "initial": 1,
+          "useful": 3,
+          "bound": 23
+        },
+        {
+          "k": 3,
+          "count": 13,
+          "initial": 3,
+          "useful": 11,
+          "bound": 29
+        },
+        {
+          "k": 4,
+          "count": 21,
+          "initial": 6,
+          "useful": 18,
+          "bound": 37
+        },
+        {
+          "k": 5,
+          "count": 31,
+          "initial": 10,
+          "useful": 27,
+          "bound": 46
+        },
+        {
+          "k": 6,
+          "count": 39,
+          "initial": 15,
+          "useful": 33,
+          "bound": 55
+        },
+        {
+          "k": 7,
+          "count": 43,
+          "initial": 20,
+          "useful": 36,
+          "bound": 62
+        },
+        {
+          "k": 8,
+          "count": 45,
+          "initial": 25,
+          "useful": 36,
+          "bound": 67
+        },
+        {
+          "k": 9,
+          "count": 45,
+          "initial": 30,
+          "useful": 35,
+          "bound": 70
+        },
+        {
+          "k": 10,
+          "count": 45,
+          "initial": 35,
+          "useful": 29,
+          "bound": 71
+        },
+        {
+          "k": 11,
+          "count": 45,
+          "initial": 39,
+          "useful": 22,
+          "bound": 70
+        },
+        {
+          "k": 12,
+          "count": 45,
+          "initial": 42,
+          "useful": 13,
+          "bound": 68
+        },
+        {
+          "k": 13,
+          "count": 45,
+          "initial": 44,
+          "useful": 7,
+          "bound": 66
+        },
+        {
+          "k": 14,
+          "count": 45,
+          "initial": 45,
+          "useful": 0,
+          "bound": 65
+        }
+      ],
+      "counts": {
+        "asserts": 103919,
+        "banks": 1,
+        "cells": 47,
+        "tieSamples": 46,
+        "crossPairs": 45,
+        "swapEvents": 46,
+        "genericBanks": 1,
+        "thresholdChecks": 13,
+        "boundaryChecks": 12,
+        "exposedBanks": 0,
+        "hiddenBanks": 1,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 100763
+      }
+    },
+    {
+      "name": "weighted-random-2",
+      "P": [
+        [
+          [
+            2,
+            50455
+          ],
+          [
+            15,
+            658874
+          ],
+          [
+            28,
+            293654
+          ],
+          [
+            41,
+            438255
+          ],
+          [
+            54,
+            -125348
+          ]
+        ],
+        [
+          [
+            4,
+            -183653
+          ],
+          [
+            21,
+            837359
+          ],
+          [
+            38,
+            272289
+          ],
+          [
+            55,
+            71656
+          ],
+          [
+            72,
+            -30699
+          ],
+          [
+            89,
+            208968
+          ],
+          [
+            106,
+            -762390
+          ],
+          [
+            123,
+            -189486
+          ],
+          [
+            140,
+            -686538
+          ]
+        ]
+      ],
+      "W": [
+        [
+          3,
+          7,
+          6,
+          2,
+          1
+        ],
+        [
+          1,
+          7,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          1
+        ]
+      ],
+      "Dmax": 36,
+      "lower": 17,
+      "mnA": [
+        3,
+        10,
+        7,
+        3,
+        1
+      ],
+      "mnB": [
+        1,
+        8,
+        4,
+        8,
+        14,
+        23,
+        7,
+        10,
+        1
+      ],
+      "D": [
+        4,
+        11,
+        7,
+        11,
+        17,
+        29,
+        10,
+        21,
+        5,
+        11,
+        18,
+        14,
+        24,
+        30,
+        36,
+        25,
+        26,
+        17,
+        10,
+        20,
+        13,
+        17,
+        24,
+        32,
+        15,
+        19,
+        8,
+        13,
+        26,
+        23,
+        25,
+        25,
+        26,
+        11,
+        13,
+        4,
+        5,
+        25,
+        8,
+        16,
+        15,
+        24,
+        8,
+        11,
+        2
+      ],
+      "boundary": null,
+      "threshold": null,
+      "counts": {
+        "asserts": 106804,
+        "banks": 1,
+        "cells": 47,
+        "tieSamples": 46,
+        "crossPairs": 45,
+        "swapEvents": 0,
+        "genericBanks": 0,
+        "thresholdChecks": 0,
+        "boundaryChecks": 0,
+        "exposedBanks": 0,
+        "hiddenBanks": 1,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 104719
+      }
+    },
+    {
+      "name": "generic-random-3",
+      "P": [
+        [
+          [
+            3,
+            -801149
+          ],
+          [
+            16,
+            768277
+          ],
+          [
+            29,
+            881153
+          ],
+          [
+            42,
+            -352462
+          ],
+          [
+            55,
+            921201
+          ],
+          [
+            68,
+            -913209
+          ]
+        ],
+        [
+          [
+            6,
+            -525563
+          ],
+          [
+            23,
+            -54932
+          ],
+          [
+            40,
+            -111145
+          ]
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "Dmax": 5,
+      "lower": 3,
+      "mnA": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "mnB": [
+        1,
+        2,
+        1
+      ],
+      "D": [
+        2,
+        3,
+        3,
+        3,
+        4,
+        5,
+        4,
+        5,
+        5,
+        3,
+        4,
+        3,
+        5,
+        4,
+        3,
+        2,
+        3,
+        2
+      ],
+      "boundary": [
+        [
+          0,
+          1,
+          4,
+          3,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "threshold": [
+        {
+          "k": 2,
+          "count": 3,
+          "initial": 1,
+          "useful": 2,
+          "bound": 10
+        },
+        {
+          "k": 3,
+          "count": 10,
+          "initial": 3,
+          "useful": 8,
+          "bound": 15
+        },
+        {
+          "k": 4,
+          "count": 14,
+          "initial": 6,
+          "useful": 11,
+          "bound": 21
+        },
+        {
+          "k": 5,
+          "count": 18,
+          "initial": 9,
+          "useful": 13,
+          "bound": 25
+        },
+        {
+          "k": 6,
+          "count": 18,
+          "initial": 12,
+          "useful": 13,
+          "bound": 27
+        },
+        {
+          "k": 7,
+          "count": 18,
+          "initial": 15,
+          "useful": 10,
+          "bound": 27
+        },
+        {
+          "k": 8,
+          "count": 18,
+          "initial": 17,
+          "useful": 6,
+          "bound": 26
+        },
+        {
+          "k": 9,
+          "count": 18,
+          "initial": 18,
+          "useful": 0,
+          "bound": 25
+        }
+      ],
+      "counts": {
+        "asserts": 5893,
+        "banks": 1,
+        "cells": 19,
+        "tieSamples": 18,
+        "crossPairs": 18,
+        "swapEvents": 18,
+        "genericBanks": 1,
+        "thresholdChecks": 8,
+        "boundaryChecks": 7,
+        "exposedBanks": 0,
+        "hiddenBanks": 1,
+        "hiddenExactExamples": 0,
+        "unionBoundChecks": 5265
+      }
+    }
+  ]
+}
