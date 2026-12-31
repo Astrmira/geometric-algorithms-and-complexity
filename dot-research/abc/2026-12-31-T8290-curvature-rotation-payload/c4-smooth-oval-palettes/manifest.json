@@ -1,0 +1,23 @@
+{
+  "title": "C4 random palette for smooth ovals: universal pair exponent",
+  "scope": "New C^4 upper bound and real-analytic positive-curvature nonellipse lower bound up to log²; circular exact lower previously established.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 22360,
+      "sha256": "1a255674962091214f2c4416079a03c5e686b2fb0ed0d31c96d7e365f992050f"
+    },
+    {
+      "file": "check-oval.py",
+      "bytes": 2664,
+      "sha256": "754feddd7acf920bb4d8b5042440d1e503b1d1a09a00f38da6e863fb8e19cc61"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 148,
+      "sha256": "569bd690a1183cb708210a948e2dca84c6072a9102f8a52f1ef9a063bce5f0e4"
+    }
+  ],
+  "replay": "python3 -B check-oval.py",
+  "dependency": "The ellipse case cites the previously archived C4 random-circle pair law; nonellipse proof and control standalone. Exact control is illustrative, not a numerical proof of the analytic identity."
+}
