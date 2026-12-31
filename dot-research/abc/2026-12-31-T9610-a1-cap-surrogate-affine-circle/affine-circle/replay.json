@@ -1,0 +1,1506 @@
+{
+  "I": {
+    "atanCalls": 416,
+    "atanTerms": 8950,
+    "stocks": 112,
+    "pureStocks": 70,
+    "affineStocks": 42,
+    "dimensionMax": 4,
+    "periodP1": 31,
+    "periodPmore": 25,
+    "shorten": 25,
+    "adjacentFallback": 7,
+    "wideGaps": 0,
+    "largeTolerance": 30,
+    "pairCase": 15,
+    "semicircleCase": 2,
+    "segments": 1121,
+    "originalChecks": 504,
+    "shells": 42,
+    "shellVertices": 190,
+    "shellPairs": 661,
+    "lowerOmitChecks": 145,
+    "criticalPackingIntegers": 66
+  },
+  "stats": {
+    "banks": 0,
+    "d2": 0,
+    "d3": 0,
+    "d4": 0,
+    "d5": 0,
+    "projections": 649,
+    "kkt": 618,
+    "groupsVisited": 0,
+    "groupsCertified": 0,
+    "leafExact": 0,
+    "prunedMembers": 0,
+    "directLeafChecks": 0,
+    "witnessReplays": 0,
+    "reuseChecks": 0,
+    "maxGroup": 0,
+    "coarseRejectedButAllSafe": 0,
+    "allRowsSafe": 0,
+    "dualChecks": 0,
+    "zeroGroup": 0,
+    "equalityThresholds": 0
+  },
+  "assertions": 7135,
+  "records": [
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "20"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 19
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "20"
+      ],
+      "n": 2,
+      "chosen": 2,
+      "packing": 19
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "20"
+      ],
+      "n": 10,
+      "chosen": 2,
+      "packing": 19
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "20"
+      ],
+      "n": 16,
+      "chosen": 16,
+      "packing": 19
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "20"
+      ],
+      "n": 19,
+      "chosen": 14,
+      "packing": 19
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "20"
+      ],
+      "n": 22,
+      "chosen": 11,
+      "packing": 19
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "20"
+      ],
+      "n": 25,
+      "chosen": 13,
+      "packing": 19
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "4"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 8
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "4"
+      ],
+      "n": 2,
+      "chosen": 2,
+      "packing": 8
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "4"
+      ],
+      "n": 10,
+      "chosen": 2,
+      "packing": 8
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "4"
+      ],
+      "n": 16,
+      "chosen": 5,
+      "packing": 8
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "4"
+      ],
+      "n": 19,
+      "chosen": 5,
+      "packing": 8
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "4"
+      ],
+      "n": 22,
+      "chosen": 5,
+      "packing": 8
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "4"
+      ],
+      "n": 25,
+      "chosen": 5,
+      "packing": 8
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "2"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 5
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "2"
+      ],
+      "n": 2,
+      "chosen": 2,
+      "packing": 5
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "2"
+      ],
+      "n": 10,
+      "chosen": 2,
+      "packing": 5
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "2"
+      ],
+      "n": 16,
+      "chosen": 4,
+      "packing": 5
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "2"
+      ],
+      "n": 19,
+      "chosen": 4,
+      "packing": 5
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "2"
+      ],
+      "n": 22,
+      "chosen": 4,
+      "packing": 5
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "2"
+      ],
+      "n": 25,
+      "chosen": 4,
+      "packing": 5
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "4"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 4
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "4"
+      ],
+      "n": 2,
+      "chosen": 2,
+      "packing": 4
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "4"
+      ],
+      "n": 10,
+      "chosen": 2,
+      "packing": 4
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "4"
+      ],
+      "n": 16,
+      "chosen": 3,
+      "packing": 4
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "4"
+      ],
+      "n": 19,
+      "chosen": 3,
+      "packing": 4
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "4"
+      ],
+      "n": 22,
+      "chosen": 3,
+      "packing": 4
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "4"
+      ],
+      "n": 25,
+      "chosen": 3,
+      "packing": 4
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "1"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "1"
+      ],
+      "n": 2,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "1"
+      ],
+      "n": 10,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "1"
+      ],
+      "n": 16,
+      "chosen": 3,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "1"
+      ],
+      "n": 19,
+      "chosen": 3,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "1"
+      ],
+      "n": 22,
+      "chosen": 3,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "1",
+        "1"
+      ],
+      "n": 25,
+      "chosen": 3,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "6",
+        "5"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "6",
+        "5"
+      ],
+      "n": 2,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "6",
+        "5"
+      ],
+      "n": 10,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "6",
+        "5"
+      ],
+      "n": 16,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "6",
+        "5"
+      ],
+      "n": 19,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "6",
+        "5"
+      ],
+      "n": 22,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "6",
+        "5"
+      ],
+      "n": 25,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "2"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "2"
+      ],
+      "n": 2,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "2"
+      ],
+      "n": 10,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "2"
+      ],
+      "n": 16,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "2"
+      ],
+      "n": 19,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "2"
+      ],
+      "n": 22,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "3",
+        "2"
+      ],
+      "n": 25,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "7",
+        "4"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "7",
+        "4"
+      ],
+      "n": 2,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "7",
+        "4"
+      ],
+      "n": 10,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "7",
+        "4"
+      ],
+      "n": 16,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "7",
+        "4"
+      ],
+      "n": 19,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "7",
+        "4"
+      ],
+      "n": 22,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "7",
+        "4"
+      ],
+      "n": 25,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "199",
+        "100"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "199",
+        "100"
+      ],
+      "n": 2,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "199",
+        "100"
+      ],
+      "n": 10,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "199",
+        "100"
+      ],
+      "n": 16,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "199",
+        "100"
+      ],
+      "n": 19,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "199",
+        "100"
+      ],
+      "n": 22,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "199",
+        "100"
+      ],
+      "n": 25,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "2",
+        "1"
+      ],
+      "n": 1,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "2",
+        "1"
+      ],
+      "n": 2,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "2",
+        "1"
+      ],
+      "n": 10,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "2",
+        "1"
+      ],
+      "n": 16,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "2",
+        "1"
+      ],
+      "n": 19,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "2",
+        "1"
+      ],
+      "n": 22,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "pure",
+      "L": [
+        "2",
+        "1"
+      ],
+      "n": 25,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "1",
+        "1"
+      ],
+      "lambda": [
+        "9",
+        "8"
+      ],
+      "L": [
+        "1",
+        "18"
+      ],
+      "n": 12,
+      "chosen": 12,
+      "packing": 18
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "1",
+        "1"
+      ],
+      "lambda": [
+        "3",
+        "2"
+      ],
+      "L": [
+        "1",
+        "6"
+      ],
+      "n": 12,
+      "chosen": 6,
+      "packing": 10
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "1",
+        "1"
+      ],
+      "lambda": [
+        "2",
+        "1"
+      ],
+      "L": [
+        "1",
+        "4"
+      ],
+      "n": 12,
+      "chosen": 5,
+      "packing": 8
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "1",
+        "1"
+      ],
+      "lambda": [
+        "5",
+        "1"
+      ],
+      "L": [
+        "2",
+        "5"
+      ],
+      "n": 12,
+      "chosen": 4,
+      "packing": 6
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "1",
+        "1"
+      ],
+      "lambda": [
+        "20",
+        "1"
+      ],
+      "L": [
+        "19",
+        "40"
+      ],
+      "n": 12,
+      "chosen": 4,
+      "packing": 6
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "1",
+        "1"
+      ],
+      "lambda": [
+        "100",
+        "1"
+      ],
+      "L": [
+        "99",
+        "200"
+      ],
+      "n": 12,
+      "chosen": 4,
+      "packing": 6
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "4",
+        "5"
+      ],
+      "lambda": [
+        "9",
+        "8"
+      ],
+      "L": [
+        "425",
+        "5472"
+      ],
+      "n": 12,
+      "chosen": 12,
+      "packing": 15
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "4",
+        "5"
+      ],
+      "lambda": [
+        "3",
+        "2"
+      ],
+      "L": [
+        "125",
+        "528"
+      ],
+      "n": 12,
+      "chosen": 6,
+      "packing": 8
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "4",
+        "5"
+      ],
+      "lambda": [
+        "2",
+        "1"
+      ],
+      "L": [
+        "75",
+        "208"
+      ],
+      "n": 12,
+      "chosen": 4,
+      "packing": 7
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "4",
+        "5"
+      ],
+      "lambda": [
+        "5",
+        "1"
+      ],
+      "L": [
+        "3",
+        "5"
+      ],
+      "n": 12,
+      "chosen": 3,
+      "packing": 5
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "4",
+        "5"
+      ],
+      "lambda": [
+        "20",
+        "1"
+      ],
+      "L": [
+        "399",
+        "544"
+      ],
+      "n": 12,
+      "chosen": 3,
+      "packing": 4
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "4",
+        "5"
+      ],
+      "lambda": [
+        "100",
+        "1"
+      ],
+      "L": [
+        "1111",
+        "1440"
+      ],
+      "n": 12,
+      "chosen": 3,
+      "packing": 4
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "3",
+        "5"
+      ],
+      "lambda": [
+        "9",
+        "8"
+      ],
+      "L": [
+        "425",
+        "3618"
+      ],
+      "n": 12,
+      "chosen": 10,
+      "packing": 12
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "3",
+        "5"
+      ],
+      "lambda": [
+        "3",
+        "2"
+      ],
+      "L": [
+        "125",
+        "342"
+      ],
+      "n": 12,
+      "chosen": 4,
+      "packing": 7
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "3",
+        "5"
+      ],
+      "lambda": [
+        "2",
+        "1"
+      ],
+      "L": [
+        "25",
+        "44"
+      ],
+      "n": 12,
+      "chosen": 3,
+      "packing": 5
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "3",
+        "5"
+      ],
+      "lambda": [
+        "5",
+        "1"
+      ],
+      "L": [
+        "1",
+        "1"
+      ],
+      "n": 12,
+      "chosen": 3,
+      "packing": 3
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "3",
+        "5"
+      ],
+      "lambda": [
+        "20",
+        "1"
+      ],
+      "L": [
+        "133",
+        "104"
+      ],
+      "n": 12,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "3",
+        "5"
+      ],
+      "lambda": [
+        "100",
+        "1"
+      ],
+      "L": [
+        "3333",
+        "2440"
+      ],
+      "n": 12,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "5",
+        "13"
+      ],
+      "lambda": [
+        "9",
+        "8"
+      ],
+      "L": [
+        "2873",
+        "13410"
+      ],
+      "n": 12,
+      "chosen": 6,
+      "packing": 9
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "5",
+        "13"
+      ],
+      "lambda": [
+        "3",
+        "2"
+      ],
+      "L": [
+        "169",
+        "246"
+      ],
+      "n": 12,
+      "chosen": 3,
+      "packing": 5
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "5",
+        "13"
+      ],
+      "lambda": [
+        "2",
+        "1"
+      ],
+      "L": [
+        "507",
+        "460"
+      ],
+      "n": 12,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "5",
+        "13"
+      ],
+      "lambda": [
+        "5",
+        "1"
+      ],
+      "L": [
+        "1014",
+        "475"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "5",
+        "13"
+      ],
+      "lambda": [
+        "20",
+        "1"
+      ],
+      "L": [
+        "67431",
+        "22600"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "5",
+        "13"
+      ],
+      "lambda": [
+        "100",
+        "1"
+      ],
+      "L": [
+        "187759",
+        "57000"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "7",
+        "25"
+      ],
+      "lambda": [
+        "9",
+        "8"
+      ],
+      "L": [
+        "10625",
+        "33138"
+      ],
+      "n": 12,
+      "chosen": 4,
+      "packing": 7
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "7",
+        "25"
+      ],
+      "lambda": [
+        "3",
+        "2"
+      ],
+      "L": [
+        "3125",
+        "2982"
+      ],
+      "n": 12,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "7",
+        "25"
+      ],
+      "lambda": [
+        "2",
+        "1"
+      ],
+      "L": [
+        "625",
+        "364"
+      ],
+      "n": 12,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "7",
+        "25"
+      ],
+      "lambda": [
+        "5",
+        "1"
+      ],
+      "L": [
+        "25",
+        "7"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "7",
+        "25"
+      ],
+      "lambda": [
+        "20",
+        "1"
+      ],
+      "L": [
+        "475",
+        "88"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "7",
+        "25"
+      ],
+      "lambda": [
+        "100",
+        "1"
+      ],
+      "L": [
+        "9999",
+        "1624"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "9",
+        "41"
+      ],
+      "lambda": [
+        "9",
+        "8"
+      ],
+      "L": [
+        "28577",
+        "66258"
+      ],
+      "n": 12,
+      "chosen": 4,
+      "packing": 6
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "9",
+        "41"
+      ],
+      "lambda": [
+        "3",
+        "2"
+      ],
+      "L": [
+        "8405",
+        "5886"
+      ],
+      "n": 12,
+      "chosen": 2,
+      "packing": 3
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "9",
+        "41"
+      ],
+      "lambda": [
+        "2",
+        "1"
+      ],
+      "L": [
+        "1681",
+        "708"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "9",
+        "41"
+      ],
+      "lambda": [
+        "5",
+        "1"
+      ],
+      "L": [
+        "3362",
+        "645"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "9",
+        "41"
+      ],
+      "lambda": [
+        "20",
+        "1"
+      ],
+      "L": [
+        "223573",
+        "26520"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "9",
+        "41"
+      ],
+      "lambda": [
+        "100",
+        "1"
+      ],
+      "L": [
+        "1867591",
+        "188200"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "20",
+        "101"
+      ],
+      "lambda": [
+        "9",
+        "8"
+      ],
+      "L": [
+        "173417",
+        "355680"
+      ],
+      "n": 12,
+      "chosen": 4,
+      "packing": 6
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "20",
+        "101"
+      ],
+      "lambda": [
+        "3",
+        "2"
+      ],
+      "L": [
+        "10201",
+        "6288"
+      ],
+      "n": 12,
+      "chosen": 2,
+      "packing": 2
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "20",
+        "101"
+      ],
+      "lambda": [
+        "2",
+        "1"
+      ],
+      "L": [
+        "10201",
+        "3760"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "20",
+        "101"
+      ],
+      "lambda": [
+        "5",
+        "1"
+      ],
+      "L": [
+        "10201",
+        "1675"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "20",
+        "101"
+      ],
+      "lambda": [
+        "20",
+        "1"
+      ],
+      "L": [
+        "1356733",
+        "133600"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    },
+    {
+      "kind": "affine",
+      "r": [
+        "20",
+        "101"
+      ],
+      "lambda": [
+        "100",
+        "1"
+      ],
+      "L": [
+        "9272709",
+        "764000"
+      ],
+      "n": 12,
+      "chosen": 1,
+      "packing": 1
+    }
+  ]
+}
