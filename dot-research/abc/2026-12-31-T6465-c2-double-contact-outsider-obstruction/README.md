@@ -1,0 +1,3 @@
+# C2 double-contact uniform projection and actual outsider obstruction
+
+Actual shared shallow scores yield a second discrete contact primitive under full candidate-bank comparison assumptions. The abstract dense integer trajectory construction can satisfy exact double contact, actual collinear uniformly spaced projected marks and arbitrarily shallow intended true sphere hits. It cannot realize the intended full trace: nested actual sphere rows force strict outsider positive hits. This is not an actual low-codegree ball counterexample, nor a solution of general 103. Root reviewed the contact/trajectory/pigeonhole arguments and independently ran the exact native controls, parsed JSON MATCH.
