@@ -1,0 +1,3 @@
+# Independent root replay
+
+2026-12-31: all 43 source compressed parts and source hashes verified. Raw JSON exactly 10,346,826 bytes, SHA-256 `cbdc34e197d2d01e404f37ee574f9a86f003ced65616aabf2cd324b35ec6b7bc`. Independent `python -B unpack.py > certificate.json` and `python -B verify.py dependency certificate.json` completed with exit 0 and exact equality to replay.json. This certificate has 24,863 dynamic nodes, 351,140 conformal obligations, 145,025 GP defects, 730 convex-lift extremality defects, and no new-safe-five branching, proving the lower 29 even for only covering the seven original holes. Fixed physical stock, not unrestricted H(16,3).
