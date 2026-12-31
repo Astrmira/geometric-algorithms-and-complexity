@@ -1,0 +1,63 @@
+{
+  "ambientDimension": 13,
+  "physicalLabels": 57,
+  "queryFlats": 2,
+  "intrinsicDimension": 3,
+  "queryCenters": 630,
+  "fullVsFeatureDistanceChecks": 35910,
+  "eta": "1/4",
+  "rankGrowthCap": 2,
+  "tiers": [
+    {
+      "k": 3,
+      "eligible": 98,
+      "eligibleCutoffTies": 4,
+      "distinctTopKSets": 22,
+      "expandedLiftedMemberships": 375,
+      "finiteGreedy": 7,
+      "nestedFinite": 10
+    },
+    {
+      "k": 6,
+      "eligible": 75,
+      "eligibleCutoffTies": 8,
+      "distinctTopKSets": 39,
+      "expandedLiftedMemberships": 608,
+      "finiteGreedy": 5,
+      "nestedFinite": 6
+    },
+    {
+      "k": 12,
+      "eligible": 130,
+      "eligibleCutoffTies": 31,
+      "distinctTopKSets": 101,
+      "expandedLiftedMemberships": 2197,
+      "finiteGreedy": 2,
+      "nestedFinite": 4
+    },
+    {
+      "k": 24,
+      "eligible": 478,
+      "eligibleCutoffTies": 170,
+      "distinctTopKSets": 421,
+      "expandedLiftedMemberships": 16242,
+      "finiteGreedy": 2,
+      "nestedFinite": 2
+    }
+  ],
+  "actualNearestLandmarkRankVerifications": 781,
+  "metricVitali": {
+    "physicalSites": 603,
+    "patches": 32,
+    "retained": 6,
+    "noncontainedPatchesCapturedByTriple": 22
+  },
+  "negative": {
+    "n": 10,
+    "k": 5,
+    "distinctTopK": 252,
+    "exactSquaredScoreChecks": 2520,
+    "nearLineMetricChecks": 31626,
+    "actualMinimumHittingNumber": 6
+  }
+}
