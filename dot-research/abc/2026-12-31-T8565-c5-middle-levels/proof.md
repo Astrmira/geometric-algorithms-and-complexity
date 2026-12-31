@@ -1,0 +1,67 @@
+# Signed regular simplex: all maximal repair stars form the Boolean middle-levels graph, with exact tight capacity
+
+**Analytic realization theorem.** For every integer k≥3, put d=2k−2, N=d+1=2k−1, n=2N=4k−2. There is an actual rational affine/cospherical GP physical stock of n points in R^(d−1) whose convex d-dimensional norm lift has exactly 2 C(N,k−1) maximal repair stars, whose ENTIRE overlap graph is the k-regular Boolean middle-levels graph between (k−1)-subsets and k-subsets of N labels. Every true facet is shared by exactly two such stars: the previously proved general incidence capacity Σ|S|≤2f_{d−1} is attained at equality. In d4 (k3,n10), the overlap graph is the Desargues graph, 20 vertices, 30 edges, degree three and girth six. This is a real full graph and capacity extremum, not a subgraph or a guessed graph realization, and not a no-safe-five H16 result.
+
+## 1. Unit signed simplex and all strict supporting facets
+
+Let v_1,…,v_N be the vertices of a centered regular d-simplex, scaled to unit norm, so Σv_i=0, every d of them linearly independent, and span R^d. Define A_i=v_i, B_i=−v_i. All 2N points are distinct extreme unit sphere vertices. The centrally symmetric base stock may have affine-GP degeneracies; we establish STRICT sign properties first, so final perturbations are safe.
+
+A linear functional y on these points gives values c_i=y·v_i on A_i and −c_i on B_i, with Σc_i=0. For nonzero y, support value M>0. A supporting facet contains at least d independent vertices and never both signs of one index. It cannot contain all N indices with |c_i|=M, because N is odd and an odd sum of signed nonzero equal magnitudes cannot vanish. Thus any facet contains exactly d=N−1 indices, with one omitted index j. The sum of the d signed values ±M is an even multiple of M. Since |c_j|<M, the only possibility with Σc_i=0 is that sum zero and c_j=0. Therefore each facet contains exactly k−1 A labels and k−1 B labels from mutually disjoint index sets, one unused index.
+
+Conversely, for any disjoint I,J⊂[N] with |I|=|J|=k−1, prescribe c_i=M on I, c_j=−M on J and zero on the unique leftover index. These values are in the zero-sum subspace, which is exactly the image of y↦(y·v_i) because the v_i span dimension d and Σv_i=0. Thus this prescribed supporting functional exists and is STRICT on all other labels. The selected d signed vectors are linearly independent (any d simplex vectors are), hence affinely independent. This lists all true facets of the symmetric stock and proves it is simplicial. The number is k C(N,k−1). Its facet collection is the deleted join of two rank-(k−1) subset complexes on N labels (balanced simplex-sign facets), a familiar Bier-sphere type complex; no external polytopality result is needed.
+
+## 2. Every prescribed star has exact positive/negative barycentric chamber
+
+For each index subset I of size k−1, let
+    R_A(I)={A_i:i∈I},
+    S_A(I)={B_i:i∉I}.
+These are respectively a (k−1)-label proposed maximal repair and a k-label proposed minimal noncap. Their union W chooses exactly one sign ε_i v_i per index, with k−1 plus signs and k minus signs. Write w_i=ε_i v_i. Its unique linear dependence (up to scalar) is Σε_i w_i=0. The coefficient sum Σε_i=−1 is nonzero, so the only affine dependence is trivial: W is an affine basis of R^d. For the outside stock point opposite to w_j (there are exactly N such outsiders), its unique affine barycentric coefficients in W are
+    λ_i = −[i=j] − 2 ε_i.
+Indeed their sum is −1−2(−1)=1, and the weighted point sum is −w_j−2Σε_i w_i=−w_j. Every i belonging to the proposed S_A has ε_i=−1 and λ_i=1 or2, strictly positive. Every i belonging to proposed R_A has ε_i=+1 and λ_i=−2 or−3, strictly negative. The sign-reversed construction gives, for every (k−1)-set J, the star
+    R_B(J)={B_j:j∈J}, S_B(J)={A_j:j∉J}
+with the same strict pattern (or directly use Σε=+1 and λ_i=−[i=j]+2ε_i).
+
+By the exact maximal repair simplex chamber theorem from the latest repair-star/C6 packets, this sign pattern ensures, in any sufficiently small GP perturbation preserving it, that S is a genuine minimal generalized noncap: W\\{s} is an actual facet for every s∈S, so all proper subsets of S are caps; every outside x has actual Radon circuit S versus R+x. For each r∈R, any opposite support omitting r cannot intersect conv S because the affine coordinate λ_r is zero on S and other core labels but strictly negative on outside W (and a support entirely within W cannot meet S since W is a simplex). All R are therefore indispensable and their exact support family is R+x over each outside x. The actual link of R is precisely the simplex boundary on S by the maximal repair-star theorem. This proof uses all strict barycentric signs, not merely graph-edge guesses.
+
+## 3. Actual rational physical GP perturbation and exhaustive facet/star collection
+
+Choose a generic spherical chart pole different from all symmetric stock labels. Under stereographic chart, homogeneous coordinates of the unit sphere points are a fixed invertible projective transform of their physical norm-lift coordinates, with positive individual row scalings (choose the hemisphere chart excluding the pole). Hence the strict barycentric signs and strict facet support signs just proved transfer unchanged to the actual physical chart. In that chart approximate all coordinates by distinct rational physical points sufficiently close to the symmetric chart to retain the finite strict basis/sign conditions. The required physical d-row affine determinants and (d+1)-row norm-lift determinants are nonzero polynomials in free physical point coordinates (e.g. on an open set, the functions 1,p_1,…,p_{d−1},||p||² are linearly independent); their joint complement is dense. We can choose the rational perturbation with every determinant nonzero and all strict old signs preserved. Equivalently these are actual rational spherical points after inverse stereographic parameterization, not a non-inscribed arbitrary perturbation. Thus we have true affine/cospherical GP physical points.
+
+All old facets persist in the perturbed stock, because each is an affine independent facet with strict signed support of every other point. There cannot be new facets: the original complete simplicial boundary complex, now included as actual facets of the perturbed convex body, already has two such incident facets on every triangular/codimension-two ridge. The actual facet dual graph is connected and cannot cross any ridge out of this closed collection. Therefore the actual complete facet collection is precisely the balanced facets above, not just a subset.
+
+Each balanced facet A_I∪B_J (I,J size k−1 disjoint) is contained as a true star facet in exactly the two designated stars W_A(I), W_B(J), since their distinct omitted label types are the two signs of the one unused index. By the proved at-most-two-shared-facet theorem, no extra maximal repair star of ANY cardinality can exist: it would require an actual facet already shared by two distinct designated stars. Thus the displayed 2 C(N,k−1) stars exhaust ALL maximal minimal noncaps. Completeness can also be sharpened to all minimal noncaps: precisely the N opposite-label pairs {A_i,B_i}, which are missing true edges because no true facet contains both, plus the displayed 2 C(N,k) same-sign k-subsets. Indeed any set without an opposite-label pair and with at most k−1 labels of each sign is contained in some balanced facet, by extending its disjoint index sets using the unused indices (there is one more unused index than needed). It is then an actual face/cap. A noncap containing an opposite pair properly or a monochromatic k-subset properly cannot be minimal. Each same-sign k-subset is the strict missing S of one displayed maximal star, with proper subsets true. This proves complete classification of minimal noncaps too.
+
+## 4. Exact overlap graph and capacity equality
+
+Two same-side stars cannot share a facet: different choices of I give full signed bases agreeing at no more than N−2=d−1 indices (or their two monochromatic k-sets intersect), whereas sharing a facet requires exactly d common labels. Opposite stars W_A(I), W_B(J) agree on exactly 2(k−1−|I∩J|) labels. Thus they share an actual facet precisely when I∩J=∅, equivalently I⊂J^c. In that case the shared facet is exactly A_I∪B_J, and they also force the actual complementary-side Radon circuit by the earlier star-overlap theorem. Map the first-side star to the (k−1)-subset I, the opposite star to the k-subset J^c; the whole overlap graph is exactly the inclusion graph of these two consecutive subset levels of [2k−1] (the Boolean middle-levels graph).
+
+It is k-regular and bipartite, with 2 C(N,k−1) vertices and k C(N,k−1) edges. Connectedness follows since any (k−1)-subset can move to another by elementary exchanges through a common k-superset, every k-set adjacent to lower sets. It has no four-cycle because two distinct lower sets have at most one common k-superset; explicit six-cycles come from a fixed (k−2)-subset and three additional indices (three lower sets adjoining one, and three upper sets adjoining pairs). Hence girth exactly six. For k3 this is the usual 20-vertex Desargues middle-levels graph. Each actual facet corresponds to one overlap edge and belongs to precisely two stars; therefore the combined size-incidence capacity is attained exactly:
+    Σ|S| = k·2 C(N,k−1)=2 f_{d−1}.
+In d4 there are no other maximal pair stars; all 20 maximal stars are true-edge absent triangles with exact 2-label repair cores, f3=30. This realizes the maximum overlap degree 3 and all-shared-facet capacity simultaneously (the earlier actual cycles had degree2). Preserving ALL these stars cannot allow a new convex-extreme exterior point, because every old supporting facet would have to remain supporting, placing the new point in the old convex hull. This saturated family is different from the strict insertion chamber of the previous even-cycle family.
+
+## 5. Explicit actual rational d4 example and independent higher-dimensional controls
+
+Physical chart coordinates of an exact GP d4 / R³ stock, integer numerators divided by 100000000. Labels 0–4 are near A simplex vertices and 5–9 near their opposite B vertices. All determinant and sign properties are exact after rational perturbation:
+```
+ 0  50802435  -28800659  -28800721
+ 1  -28800593  50802547  -28800572
+ 2  -28800642  -28800604  50802577
+ 3  -141202137  -141202211  -141202318
+ 4  99999970  100000000  100000100
+ 5  -119821182  67928485  67928638
+ 6  67928393  -119821156  67928512
+ 7  67928449  67928608  -119821344
+ 8  23606815  23606868  23606651
+ 9  -33333358  -33333373  -33333223
+```
+The same construction with deterministic very small rational perturbations of a regular simplex physical chart gives exact d6 (physical R5,n14), and d8 (physical R7,n18) stocks; their full raw rational coordinates are in physical.json. Numeric simplex/chart discovery is used only to propose rational inputs. The independent exact integer determinant SIGN verifier uses sign-preserving positive row scaling with GCD reduction, a different algorithm from discovery's fraction-free determinant computation, to recompute every physical affine/lift determinant, exact complete facet set, every prescribed strict exterior barycentric sign, complete actual Radon catalogue on d+2 labels, ALL inclusion-minimal noncap sides and each repair core, exact maximal-core collection, complete actual core links, shared-facet double-star circuits, and the full expected middle-levels incidence graph. For classification of minimal noncaps independently in the verifier, note any missing cap has some Radon side inside it by strict separation failure and minimal affine dependence; hence minimal noncaps are exactly inclusion-minimal sides of the complete actual Radon catalogue. All designated stars and no others are recovered by this independent enumeration, not only by the theoretical facet capacity.
+
+Exact results:
+- k3,d4,n10: 210 actual affine determinants, 252 normlift determinants, 210 actual Radon sets, 500 strict exterior signs; 30 facets, 25 minimal noncaps, exactly20 maximal repair stars, overlap 30 edges, degree3, girth6, capacity tight.
+- k4,d6,n14: 3,003 affine det, 3,432 lift det, 3,003 Radon sets, 3,430 strict exterior signs; 140 facets, 77 minimal noncaps, exactly70 max stars, overlap140 edges, degree4, girth6, capacity tight.
+- k5,d8,n18: 43,758 affine det, 48,620 lift det, 43,758 Radon sets, 20,412 strict exterior signs; 630 facets, 261 minimal noncaps, exactly252 max stars, overlap630 edges, degree5, girth6, capacity tight.
+All independent checks PASS. Raw exact rational data 2,420 bytes SHA256 8b5acab449404d0ddded2e15565807af671228cd82bb93a401c29de2b615c265; canonical replay 731 bytes SHA256 32dab98fb2f88f43343bceed064a30d21f07057970d3e1fd11527e4829a510e2. Standard-library exact replay python -B verify.py manifest.json. Higher d proof is analytic for every k≥3, numerical/finite controls are the listed three.
+
+## Scope and continuation
+
+The general girth≥6 theorem is not a forest/bipartite universal theorem (earlier actual cyclic stocks have odd C7 etc.). The present symmetric family realizes full, saturated, regular middle-levels graphs, not arbitrary graphs of that degree/girth. A possible weighted signed simplex / minimal-winning-majority extension is a separate mathematical direction and is not needed or claimed in this regular proof. No statement about H16 no-safe-five closure is asserted.

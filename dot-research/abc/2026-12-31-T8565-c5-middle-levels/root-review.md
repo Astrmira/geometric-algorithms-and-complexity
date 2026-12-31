@@ -1,0 +1,1 @@
+Root review: proof of all facets and all maximal stars uses strict support, signed simplex barycentric coordinates, GP perturbation, ridge connectivity, and the existing two-stars-per-facet cap. Exact independent native replay matches all three archived banks (d4, d6, d8) and canonical SHA256 32dab98fb2f88f43343bceed064a30d21f07057970d3e1fd11527e4829a510e2. No H(16,3) conclusion.

@@ -1,0 +1,19 @@
+{
+  "scope": "Analytic complete regular middle-levels max-star graph for actual GP physical dimension d−1, d=2k−2,n=4k−2,k≥3; facet incidence capacity saturation. Actual d4,d6,d8 exact examples. Not H16 no-safe5.",
+  "raw_file": "physical.json",
+  "raw_bytes": 2420,
+  "raw_sha256": "8b5acab449404d0ddded2e15565807af671228cd82bb93a401c29de2b615c265",
+  "replay_file": "replay.json",
+  "replay_bytes": 731,
+  "replay_sha256": "32dab98fb2f88f43343bceed064a30d21f07057970d3e1fd11527e4829a510e2",
+  "commands": [
+    "python -B verify.py manifest.json"
+  ],
+  "sources": [
+    "proof.md",
+    "verify.py",
+    "discover.py",
+    "physical.json",
+    "replay.json"
+  ]
+}
