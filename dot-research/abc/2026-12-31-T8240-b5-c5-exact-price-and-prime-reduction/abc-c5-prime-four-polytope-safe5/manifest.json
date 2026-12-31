@@ -1,0 +1,37 @@
+{
+  "scope": "Unrestricted affine-GP convex 4-polytope geometric reduction; ordinary H16 prime necessary via main H11=7. Not H16 closure.",
+  "files": [
+    "proof.md",
+    "verify.py",
+    "replay.json"
+  ],
+  "replay_bytes": 43107,
+  "replay_sha256": "2e02b1ac58c25f9077f6a7e311a909801fe3be4cc08322d85a3ad2c8225d323d",
+  "banks": 12,
+  "controls": {
+    "K6_checked": 105204,
+    "affine_Radon_circuit_checks": 51842,
+    "cap_K5": 142,
+    "degree4_tips": 11,
+    "missing_tetra": 40,
+    "ordinary_literal_scores": 464600,
+    "ordinary_pairs": 872,
+    "ordinary_safe_fives": 9055,
+    "ordinary_triples": 1889,
+    "recursive_face_cliques": 45,
+    "repair_K5": 97,
+    "barycentric_int": 2325,
+    "candidate_pockets": 79,
+    "face_K5": 45,
+    "inter_pocket_nonedges": 847,
+    "inter_pocket_ratios": 847,
+    "pocket_edges": 2361,
+    "pocket_facets": 1580,
+    "separator_cross_exact_circuits": 1085,
+    "separator_piece_facets": 1585,
+    "balanced_separator_safe5": 24,
+    "tip_pair_safe5": 2
+  },
+  "command": "python -B verify.py replay.json --compare",
+  "notes": "Exact ordinary ball Ray and independent affine Radon/Farkas checks; all coordinates literal integers."
+}
