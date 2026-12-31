@@ -1,0 +1,823 @@
+{
+  "out": {
+    "stocks": 78,
+    "originInterior": 39,
+    "originVertex": 19,
+    "originEdge": 10,
+    "collinear": 10,
+    "greedyQueries": 3462,
+    "failedArcs": 403,
+    "localSmall": 322,
+    "exactTangents": 322,
+    "actualNonExtreme": 24,
+    "rayProjections": 403,
+    "strictLocal": 322,
+    "finalChecks": 1232,
+    "maxEdgeCharge": 2,
+    "maxTurnCharge": 1,
+    "grazing": 8,
+    "minGrazingRatio": 1.000000715255112,
+    "preferredWitness": 8
+  },
+  "stats": {
+    "banks": 0,
+    "projectionChecks": 1232,
+    "kktChecks": 0,
+    "equalityDistances": 0,
+    "apolloniusChecks": 0,
+    "targetBundles": 0,
+    "wholeMasks": 0,
+    "mandatory": 0,
+    "mandatoryPairs": 0,
+    "exceptionPairs": 0,
+    "cyclicOrders": 0,
+    "packingStocks": 0,
+    "packingVertices": 0,
+    "packingPairs": 0,
+    "greaterFinitePacking": 0,
+    "maxRatioToPacking": 0
+  },
+  "assertions": 7631,
+  "records": [
+    {
+      "b": 0,
+      "type": 0,
+      "n": 17,
+      "lambda": 1.125,
+      "hull": 12,
+      "selected": 12,
+      "failures": 11,
+      "small": 11
+    },
+    {
+      "b": 1,
+      "type": 1,
+      "n": 13,
+      "lambda": 1.0625,
+      "hull": 4,
+      "selected": 3,
+      "failures": 1,
+      "small": 1
+    },
+    {
+      "b": 2,
+      "type": 2,
+      "n": 14,
+      "lambda": 1.03125,
+      "hull": 14,
+      "selected": 14,
+      "failures": 12,
+      "small": 12
+    },
+    {
+      "b": 3,
+      "type": 3,
+      "n": 15,
+      "lambda": 1.015625,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 4,
+      "type": 4,
+      "n": 16,
+      "lambda": 1.0078125,
+      "hull": 16,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 5,
+      "type": 5,
+      "n": 17,
+      "lambda": 1.125,
+      "hull": 12,
+      "selected": 10,
+      "failures": 9,
+      "small": 9
+    },
+    {
+      "b": 6,
+      "type": 6,
+      "n": 18,
+      "lambda": 1.0625,
+      "hull": 18,
+      "selected": 18,
+      "failures": 17,
+      "small": 17
+    },
+    {
+      "b": 7,
+      "type": 0,
+      "n": 24,
+      "lambda": 1.03125,
+      "hull": 4,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 8,
+      "type": 1,
+      "n": 20,
+      "lambda": 1.015625,
+      "hull": 3,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 9,
+      "type": 2,
+      "n": 21,
+      "lambda": 1.0078125,
+      "hull": 21,
+      "selected": 21,
+      "failures": 19,
+      "small": 19
+    },
+    {
+      "b": 10,
+      "type": 3,
+      "n": 11,
+      "lambda": 1.125,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 11,
+      "type": 4,
+      "n": 13,
+      "lambda": 1.0625,
+      "hull": 13,
+      "selected": 3,
+      "failures": 1,
+      "small": 0
+    },
+    {
+      "b": 12,
+      "type": 5,
+      "n": 14,
+      "lambda": 1.03125,
+      "hull": 14,
+      "selected": 14,
+      "failures": 13,
+      "small": 13
+    },
+    {
+      "b": 13,
+      "type": 6,
+      "n": 15,
+      "lambda": 1.015625,
+      "hull": 4,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 14,
+      "type": 0,
+      "n": 21,
+      "lambda": 1.0078125,
+      "hull": 4,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 15,
+      "type": 1,
+      "n": 17,
+      "lambda": 1.125,
+      "hull": 6,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 16,
+      "type": 2,
+      "n": 18,
+      "lambda": 1.0625,
+      "hull": 18,
+      "selected": 10,
+      "failures": 8,
+      "small": 8
+    },
+    {
+      "b": 17,
+      "type": 3,
+      "n": 19,
+      "lambda": 1.03125,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 18,
+      "type": 4,
+      "n": 20,
+      "lambda": 1.015625,
+      "hull": 20,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 19,
+      "type": 5,
+      "n": 21,
+      "lambda": 1.0078125,
+      "hull": 6,
+      "selected": 6,
+      "failures": 5,
+      "small": 2
+    },
+    {
+      "b": 20,
+      "type": 6,
+      "n": 12,
+      "lambda": 1.125,
+      "hull": 4,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 21,
+      "type": 0,
+      "n": 18,
+      "lambda": 1.0625,
+      "hull": 7,
+      "selected": 7,
+      "failures": 6,
+      "small": 2
+    },
+    {
+      "b": 22,
+      "type": 1,
+      "n": 14,
+      "lambda": 1.03125,
+      "hull": 9,
+      "selected": 3,
+      "failures": 1,
+      "small": 0
+    },
+    {
+      "b": 23,
+      "type": 2,
+      "n": 15,
+      "lambda": 1.015625,
+      "hull": 15,
+      "selected": 15,
+      "failures": 13,
+      "small": 13
+    },
+    {
+      "b": 24,
+      "type": 3,
+      "n": 15,
+      "lambda": 1.0078125,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 25,
+      "type": 4,
+      "n": 17,
+      "lambda": 1.125,
+      "hull": 17,
+      "selected": 3,
+      "failures": 2,
+      "small": 0
+    },
+    {
+      "b": 26,
+      "type": 5,
+      "n": 18,
+      "lambda": 1.0625,
+      "hull": 4,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 27,
+      "type": 6,
+      "n": 19,
+      "lambda": 1.03125,
+      "hull": 10,
+      "selected": 10,
+      "failures": 9,
+      "small": 9
+    },
+    {
+      "b": 28,
+      "type": 0,
+      "n": 25,
+      "lambda": 1.015625,
+      "hull": 20,
+      "selected": 20,
+      "failures": 19,
+      "small": 17
+    },
+    {
+      "b": 29,
+      "type": 1,
+      "n": 21,
+      "lambda": 1.0078125,
+      "hull": 9,
+      "selected": 3,
+      "failures": 1,
+      "small": 0
+    },
+    {
+      "b": 30,
+      "type": 2,
+      "n": 12,
+      "lambda": 1.125,
+      "hull": 12,
+      "selected": 7,
+      "failures": 5,
+      "small": 5
+    },
+    {
+      "b": 31,
+      "type": 3,
+      "n": 13,
+      "lambda": 1.0625,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 32,
+      "type": 4,
+      "n": 14,
+      "lambda": 1.03125,
+      "hull": 14,
+      "selected": 2,
+      "failures": 1,
+      "small": 0
+    },
+    {
+      "b": 33,
+      "type": 5,
+      "n": 15,
+      "lambda": 1.015625,
+      "hull": 8,
+      "selected": 8,
+      "failures": 7,
+      "small": 2
+    },
+    {
+      "b": 34,
+      "type": 6,
+      "n": 16,
+      "lambda": 1.0078125,
+      "hull": 16,
+      "selected": 14,
+      "failures": 13,
+      "small": 11
+    },
+    {
+      "b": 35,
+      "type": 0,
+      "n": 22,
+      "lambda": 1.125,
+      "hull": 14,
+      "selected": 11,
+      "failures": 10,
+      "small": 10
+    },
+    {
+      "b": 36,
+      "type": 1,
+      "n": 18,
+      "lambda": 1.0625,
+      "hull": 11,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 37,
+      "type": 2,
+      "n": 19,
+      "lambda": 1.03125,
+      "hull": 19,
+      "selected": 19,
+      "failures": 17,
+      "small": 17
+    },
+    {
+      "b": 38,
+      "type": 3,
+      "n": 19,
+      "lambda": 1.015625,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 39,
+      "type": 4,
+      "n": 21,
+      "lambda": 1.0078125,
+      "hull": 21,
+      "selected": 5,
+      "failures": 4,
+      "small": 0
+    },
+    {
+      "b": 40,
+      "type": 5,
+      "n": 12,
+      "lambda": 1.125,
+      "hull": 12,
+      "selected": 8,
+      "failures": 7,
+      "small": 5
+    },
+    {
+      "b": 41,
+      "type": 6,
+      "n": 13,
+      "lambda": 1.0625,
+      "hull": 12,
+      "selected": 12,
+      "failures": 11,
+      "small": 11
+    },
+    {
+      "b": 42,
+      "type": 0,
+      "n": 19,
+      "lambda": 1.03125,
+      "hull": 14,
+      "selected": 14,
+      "failures": 13,
+      "small": 13
+    },
+    {
+      "b": 43,
+      "type": 1,
+      "n": 15,
+      "lambda": 1.015625,
+      "hull": 5,
+      "selected": 4,
+      "failures": 2,
+      "small": 2
+    },
+    {
+      "b": 44,
+      "type": 2,
+      "n": 16,
+      "lambda": 1.0078125,
+      "hull": 16,
+      "selected": 16,
+      "failures": 14,
+      "small": 14
+    },
+    {
+      "b": 45,
+      "type": 3,
+      "n": 17,
+      "lambda": 1.125,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 46,
+      "type": 4,
+      "n": 18,
+      "lambda": 1.0625,
+      "hull": 18,
+      "selected": 2,
+      "failures": 1,
+      "small": 0
+    },
+    {
+      "b": 47,
+      "type": 5,
+      "n": 19,
+      "lambda": 1.03125,
+      "hull": 14,
+      "selected": 12,
+      "failures": 11,
+      "small": 11
+    },
+    {
+      "b": 48,
+      "type": 6,
+      "n": 20,
+      "lambda": 1.015625,
+      "hull": 20,
+      "selected": 20,
+      "failures": 19,
+      "small": 19
+    },
+    {
+      "b": 49,
+      "type": 0,
+      "n": 26,
+      "lambda": 1.0078125,
+      "hull": 5,
+      "selected": 5,
+      "failures": 4,
+      "small": 0
+    },
+    {
+      "b": 50,
+      "type": 1,
+      "n": 12,
+      "lambda": 1.125,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 51,
+      "type": 2,
+      "n": 13,
+      "lambda": 1.0625,
+      "hull": 13,
+      "selected": 13,
+      "failures": 11,
+      "small": 11
+    },
+    {
+      "b": 52,
+      "type": 3,
+      "n": 13,
+      "lambda": 1.03125,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 53,
+      "type": 4,
+      "n": 15,
+      "lambda": 1.015625,
+      "hull": 15,
+      "selected": 3,
+      "failures": 2,
+      "small": 0
+    },
+    {
+      "b": 54,
+      "type": 5,
+      "n": 16,
+      "lambda": 1.0078125,
+      "hull": 16,
+      "selected": 16,
+      "failures": 15,
+      "small": 15
+    },
+    {
+      "b": 55,
+      "type": 6,
+      "n": 17,
+      "lambda": 1.125,
+      "hull": 4,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 56,
+      "type": 0,
+      "n": 23,
+      "lambda": 1.0625,
+      "hull": 4,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 57,
+      "type": 1,
+      "n": 19,
+      "lambda": 1.03125,
+      "hull": 6,
+      "selected": 3,
+      "failures": 1,
+      "small": 0
+    },
+    {
+      "b": 58,
+      "type": 2,
+      "n": 20,
+      "lambda": 1.015625,
+      "hull": 20,
+      "selected": 20,
+      "failures": 18,
+      "small": 18
+    },
+    {
+      "b": 59,
+      "type": 3,
+      "n": 21,
+      "lambda": 1.0078125,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 60,
+      "type": 4,
+      "n": 12,
+      "lambda": 1.125,
+      "hull": 12,
+      "selected": 2,
+      "failures": 1,
+      "small": 0
+    },
+    {
+      "b": 61,
+      "type": 5,
+      "n": 13,
+      "lambda": 1.0625,
+      "hull": 4,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 62,
+      "type": 6,
+      "n": 14,
+      "lambda": 1.03125,
+      "hull": 4,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 63,
+      "type": 0,
+      "n": 20,
+      "lambda": 1.015625,
+      "hull": 8,
+      "selected": 8,
+      "failures": 7,
+      "small": 2
+    },
+    {
+      "b": 64,
+      "type": 1,
+      "n": 16,
+      "lambda": 1.0078125,
+      "hull": 9,
+      "selected": 3,
+      "failures": 1,
+      "small": 0
+    },
+    {
+      "b": 65,
+      "type": 2,
+      "n": 17,
+      "lambda": 1.125,
+      "hull": 17,
+      "selected": 7,
+      "failures": 5,
+      "small": 5
+    },
+    {
+      "b": 66,
+      "type": 3,
+      "n": 17,
+      "lambda": 1.0625,
+      "hull": 2,
+      "selected": 2,
+      "failures": 0,
+      "small": 0
+    },
+    {
+      "b": 67,
+      "type": 4,
+      "n": 19,
+      "lambda": 1.03125,
+      "hull": 19,
+      "selected": 3,
+      "failures": 2,
+      "small": 0
+    },
+    {
+      "b": 68,
+      "type": 5,
+      "n": 20,
+      "lambda": 1.015625,
+      "hull": 5,
+      "selected": 4,
+      "failures": 3,
+      "small": 0
+    },
+    {
+      "b": 69,
+      "type": 6,
+      "n": 21,
+      "lambda": 1.0078125,
+      "hull": 11,
+      "selected": 11,
+      "failures": 10,
+      "small": 10
+    },
+    {
+      "b": 108,
+      "type": 8,
+      "n": 4,
+      "lambda": 1.0076923076923077,
+      "hull": 3,
+      "selected": 3,
+      "failures": 1,
+      "small": 1
+    },
+    {
+      "b": 116,
+      "type": 8,
+      "n": 4,
+      "lambda": 1.0019455252918288,
+      "hull": 3,
+      "selected": 3,
+      "failures": 1,
+      "small": 1
+    },
+    {
+      "b": 132,
+      "type": 8,
+      "n": 4,
+      "lambda": 1.0004878048780488,
+      "hull": 3,
+      "selected": 3,
+      "failures": 1,
+      "small": 1
+    },
+    {
+      "b": 164,
+      "type": 8,
+      "n": 4,
+      "lambda": 1.0001220405174518,
+      "hull": 3,
+      "selected": 3,
+      "failures": 1,
+      "small": 1
+    },
+    {
+      "b": 228,
+      "type": 8,
+      "n": 4,
+      "lambda": 1.0000305157155935,
+      "hull": 3,
+      "selected": 3,
+      "failures": 1,
+      "small": 1
+    },
+    {
+      "b": 356,
+      "type": 8,
+      "n": 4,
+      "lambda": 1.0000076292781177,
+      "hull": 3,
+      "selected": 3,
+      "failures": 1,
+      "small": 1
+    },
+    {
+      "b": 612,
+      "type": 8,
+      "n": 4,
+      "lambda": 1.0000019073413569,
+      "hull": 3,
+      "selected": 3,
+      "failures": 1,
+      "small": 1
+    },
+    {
+      "b": 1124,
+      "type": 8,
+      "n": 4,
+      "lambda": 1.0000004768367035,
+      "hull": 3,
+      "selected": 3,
+      "failures": 1,
+      "small": 1
+    }
+  ]
+}
