@@ -1,0 +1,11 @@
+Exact all-size cycle-cactus price extended to pendant one-tip diamond blocks
+All files are flat paths PREFIX + "-" + listed file:
+PREFIX=/agent_notes/geometry_campaign/abc-resume-20261229/b5-cactus-pendant-tip-diamond-all-degree-marked-price-extension
+proof.md 22285 1da67ea0929deb43d299f110662cbd35815921e6f3f3459c9894396b11db96e7
+physical-replay.js 16526 a8f88d53c4b57e8223554666307fb311fbf9c2e3c1370f3f01ba910e220b64eb
+physical-native.json 1324 725c313da792ea75096fa27e1b112232971073c270812d42ea7b5747f929125b
+local-order-table-replay.js 1030 0e3e1acdcd9a6ce27292643613cd5cea232adad4af18028e00c0d9be60ff7be7
+local-order-table-native.jsonl 214 761d0a8ca74d50d788e72e1d4818023fac0cca5efa229570bc32f51355f13159
+
+Two stock-Node native runs exit0: node physical-replay.js; node local-order-table-replay.js. Physical 196 networks with 683 diamonds, 225 crossed triangles, 110 crossed squares, 5102 paid pairs, 187952 exact relations, 51379 explicit legal rows, 7481 full-row pair checks, max10 prepaid groups, 28 brute b-matching. Exact necessary local order table each 120 permutations: tip 108 fourpoint/6 pentagon/6 survivors, all six leg endpoints; central 112 fourpoint/4 pentagon/4 survivors (central price NOT proved here). Tip rules physically validated all six.
+Result: take all-cycle-cactus exact formula with d counts including pendant diamond leg edges, only retained vertices in sum, b_v incremented per diamond attached at sole tip, F restricted to retained cactus edges outside M, add 2 per pendant diamond. Fixed common marked rim, actual physical no-direct model, no degrees/size cap. Genuine pendant blocks at single tip with external incidence only; not central attached diamonds, both tips, or isolated diamond arbitrary orders. Main analytic proof extends all-cactus rank/charging.
