@@ -1,0 +1,18 @@
+# C6: rank-aware exact strict separation, corrected degenerate-bank audit
+
+All previously published positive full-dimensional tetrahedron certificates and the later all-61-full bank with 23 shared conflicts remain unchanged. We correct only the earlier supplementary global audit of the 13-/29-positive bank, where six of the 61 four-sets were degenerate. The previous extreme-ray separator search enumerated cross products in R³. It is complete when the generator vectors span R³ (as proved for pairs of full tetrahedra) but may miss strict separators when rank is 1 or 2 because the feasible cone in R³ has lineality. Indeed seven of its 109 reported strict-separator search failures on that degenerate stock were false negatives.
+
+## Rank-aware exact algorithm
+
+Given a finite set G of integer difference vectors, strict signed separation asks for n·g>0 for all g. If any g=0, infeasible. Otherwise restrict to span(G): orthogonal projection of any candidate normal to this span leaves all dot products unchanged. The feasible closed cone within that span is pointed because G spans it; if a strict normal exists it is full-dimensional in that span. For rank 3 use both oriented primitive cross products of every pair of G vectors, retaining precisely those nonnegative on all G. For rank 2 choose nonzero integer a perpendicular to span(G), and use both orientations of primitive a×g for each g. These are all possible planar extreme-ray directions (active bounding line g·n=0). For rank 1 test orientations of any primitive nonzero g. Sum the retained vectors and verify all evaluations strict. If strictly feasible, each generator has a positive evaluation on at least one extreme ray, so their sum is strict; if final sum not strict, no strict separator. Rank zero or a zero generator makes strict separation impossible. This gives an exact complete separator oracle even in degenerate cases. Full tetrahedron comparisons still automatically have rank 3, so their prior full-dimensional proof and certificates stand unchanged.
+
+## Corrected exact audit on earlier 13-/29-positive bank
+
+The rank-aware checker reproduces the existing 61 points with the same six zero-volume four-sets. Of the former 109 search failures, precisely these seven are now certified strict:
+- disjoint: (3,12), (19,28), (39,48);
+- shared: (3,19; p=3), (12,28; p=60), (12,39; p=12), (28,48; p=48).
+Thus the corrected failure count is **102: 95 shared-label, 7 disjoint-label**. There are 1728 successful strict separators. The earlier 109 count should be read as an incomplete 3D-oracle count on a stock containing degenerate four-sets, not as a genuine strict failure count in every pair. The 13 and 29 selected positive full-dimensional subfamilies are unaffected, and the later all-61-full global bank with 1807/1830 exact successes, all 1458 disjoint pairs and 23 shared failures is unaffected because every pair's generator span is 3D.
+
+We additionally found two further exact small-amplitude 13-body/double-star positive seeds (using first-stage displacement multipliers 1/100 and 1/1000, then separately optimized small second-stage vectors). Both preserve every disjoint-label pair strict in the full 61-line audit, with respectively 95 and 94 shared failures and six degenerate four-sets. These are working seeds for future strict local+global-constrained optimization; not advertised as new full-61 positive results.
+
+Run check.mjs; the corrected summary is result.json. The rank-aware code contains input coordinates and displacement from the prior 13/29 bank, and recomputes all comparisons. This correction concerns an actual limitation of a failed search, not a weakening of the full-dimensional strict-separation theorem.
