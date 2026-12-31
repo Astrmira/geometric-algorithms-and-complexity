@@ -1,0 +1,3 @@
+# T8510 — density-adapted intrinsic defect and rough fixed-law linear nets
+
+Universal absolute-constant expected/measure upper O(R[1+(s+Theta_f(R)) log(2+R)]), where s singular mass and Theta_f true local volume oscillation bad mass at density-adapted scale. Theta_f→0 for every fixed AC law. Finite positive-density support volume and L1 translation Hölder/BV give polynomial Theta decay and matching linear strong nets a.s. for all thresholds on all large prefixes, not only bounded density or convex support. Includes real lower via separated heavy balls. Native exact grid and replacement controls MATCH and proof SHA checked. Not unrestricted same-stock C1 closure.
