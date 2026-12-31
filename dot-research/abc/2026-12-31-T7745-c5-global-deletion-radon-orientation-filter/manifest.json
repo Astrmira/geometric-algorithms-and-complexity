@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 12317,
+      "sha256": "51068860d7cb0d0f416990b09f5e76e56e7662537f20c4d7f4bfc8e6e2219c7e"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 20516,
+      "sha256": "75601a53709d95b6ac92979b5069c53f04ab70d05276586201504560ac9d0131"
+    },
+    {
+      "file": "replay.json.gz.b64",
+      "bytes": 2453,
+      "sha256": "bf3ef917c6e9f2922629531d582a55d3edd9d3b778111667fa1fdf68f33032fa"
+    }
+  ],
+  "entry": "python -B verify.py PATH_TO_POLAR_PACKET",
+  "output": {
+    "file": "replay.json",
+    "bytes": 15656,
+    "sha256": "549db067d003d59c2b60b3803246fc55438b9ba20e25785e77856b40e8b3382e"
+  },
+  "dependency": [
+    "banks.json",
+    "core.py",
+    "codim.py"
+  ]
+}
