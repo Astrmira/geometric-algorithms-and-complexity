@@ -1,0 +1,28 @@
+{
+  "title": "Frostman circle geometric saturated occupancy spectrum and unsaturated pressure counterexample",
+  "scope": "Arbitrary positive-mass-decay nonatomic circle laws: mean S..S log n; high-probability exponent equivalence to S=n+sup saturated distinct-bin sum occupancy. Explicit regular non-QB mixtures pressure-root 2 but actual exponent <2 (can approach 6/5). No assertion without positive Frostman bound.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 14502,
+      "sha256": "8b0679af077ab885a5a55d6641ffe15efd94451b614525dff3152dcefdb2753a"
+    },
+    {
+      "file": "pressure-counterexample.md",
+      "bytes": 8977,
+      "sha256": "1b094827849b23c99aaf7d7a0b59a86f4f56cce778f32b0b5db2fd6d42e20bb0"
+    },
+    {
+      "file": "check-spectrum.py",
+      "bytes": 2801,
+      "sha256": "c43a5ea29415c22567aca3551ee5cc2b7f0a5766dec2e0f200cfac8aae5e3e79"
+    },
+    {
+      "file": "replay.txt",
+      "bytes": 233,
+      "sha256": "8460e2996e13cee80c0f7314f7d946b4e60e1006ab65754f72f868ee18e85301"
+    }
+  ],
+  "replay": "python3 -B check-spectrum.py",
+  "dependencies": "Exact circular pair Voronoi criterion; geometric 3-neighborhood hierarchy from carry-pressure theorem; self-component Bernoulli pressure roots."
+}

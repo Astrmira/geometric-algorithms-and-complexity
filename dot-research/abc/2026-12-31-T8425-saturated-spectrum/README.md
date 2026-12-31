@@ -1,0 +1,3 @@
+# T8425 — saturated geometric occupancy beyond quasi-Bernoulli
+
+Arbitrary positive-exponent Frostman circle measure: S=n+sup over actual cyclic grid scales of saturated distinct-bin pair-sum occupancy; cS<=mean palette<=C log(n) S and high-probability exponent equivalence. Does not require a symbolic pressure limit, self-similarity, or mixing. The companion explicitly disproves unrestricted unsaturated-root extrapolation: two regular components, naive exponent 2, actual binary exponent ~1.684756955, with a family arbitrarily near 6/5. The already-proved quasi-Bernoulli result remains valid. Standalone exact controls and original SHA256 independently matched. No extension to arbitrary nonatomic measures lacking a Frostman bound.
