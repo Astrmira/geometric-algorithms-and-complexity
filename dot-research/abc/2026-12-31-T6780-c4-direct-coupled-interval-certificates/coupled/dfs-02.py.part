@@ -1,0 +1,513 @@
+imum(s[:,None]-s[None,:],np.minimum(d[:,None]-K*s[:,None],K*s[None,:]-d[None,:]))
+   e,f=np.unravel_index(np.argmax(M),M.shape);g=float(M[e,f]);score=g/6**.7
+   if g>1e-8 and (best is None or score>best[0]):
+      kk=F(int(round(K[e,f]*10000)),10000)
+      best=score,['common_motion_radial',int(e),int(f),str(kk)],g
+   return best
+
+SQ=[]
+for Q in Cmb(range(28),4):
+ if all((adj0[a]>>b&1) or (adj0[b]>>a&1) for a,b in Cmb(Q,2)):
+   WQ=tuple(sorted(Q,key=lambda e:sum(adj0[f]>>e&1 for f in Q)))
+   assert all(adj0[a]>>b&1 for a,b in zip(WQ,WQ[1:]))
+   SQ.append(WQ)
+SQ=np.array(SQ,dtype=np.int16)
+print('sinusoid four ordered candidates',len(SQ),flush=True)
+def choose_sinusoid(x,best):
+ if not len(SQ):return best
+ S=x[56:84]-x[28:56];Y=S[SQ]
+ for sg in (0,1):
+   high=Y[:,sg::2];low=Y[:,1-sg::2]
+   gap=np.min(high,axis=1)-np.max(low,axis=1)
+   j=int(np.argmax(gap));g=float(gap[j]);score=g/4**.7
+   if g>1e-8 and (best is None or score>best[0]):
+      best=(score,['sinusoid_four',list(map(int,SQ[j])),sg],g)
+ return best
+
+PAIR0=np.asarray([(i,j) for i in range(28) for j in range(28) if i!=j and adj0[i]>>j&1],dtype=np.int16)
+TB=signed_pair_tangent_bank(r0)
+TM=np.array([float(m) for m,h in TB]);TH=np.array([float(h) for m,h in TB])
+def choose_pair_tangent(x):
+   D=x[PAIR0[:,1]]-x[PAIR0[:,0]];Y=x[56:84]-x[28:56]
+   S=Y[PAIR0[:,1]]-Y[PAIR0[:,0]]
+   violation=np.abs(S)[:,None]-D[:,None]*TM[None,:]-TH[None,:]
+   ids=np.argwhere(violation>2e-7)
+   if not len(ids):return None
+   vl=violation[ids[:,0],ids[:,1]]/(1+np.abs(TM[ids[:,1]]))
+   top=np.argsort(vl)[-64:]
+   B=[]
+   for k in top:
+      j,p=map(int,ids[k]);i,l=map(int,PAIR0[j]);B.append([i,l,p,1 if S[j]>0 else -1])
+   return float(max(vl)),['signed_pair_tangent',B],float(max(vl))
+
+PV,PM,PF=peak_valley_bank(w);PA=np.asarray(PV,dtype=np.int16)
+print('peak-valley cover cases',len(peak_valley_cases(w)),'rows',len(PV),flush=True)
+def choose_peak(x,best):
+   a=x[:28];b=x[56:84]-x[28:56]
+   v0=a[PA[:,1]]-a[PA[:,2]];v1=b[PA[:,1]]-b[PA[:,2]]
+   v=np.where(PA[:,0]==0,v0,v1)
+   ids=[int(i) for i in np.nonzero(v>1e-8)[0]]
+   cover=0
+   for j in ids:cover|=PM[j]
+   if cover!=PF:return best
+   todo=PF;chosen=[]
+   while todo:
+      j=max(ids,key=lambda i:((PM[i]&todo).bit_count()*min(float(v[i]),.1)**.4,float(v[i]),-i))
+      assert PM[j]&todo;chosen.append(j);todo&=~PM[j]
+      if len(chosen)>18:return best
+   for j in tuple(chosen):
+      cover=0
+      for i in chosen:
+         if i!=j:cover|=PM[i]
+      if cover==PF:chosen.remove(j)
+   g=min(float(v[i]) for i in chosen);score=g/len(chosen)**.7
+   if best is None or score>best[0]:return score,['peak_valley_cover',[list(PV[i]) for i in chosen]],g
+   return best
+# Floating candidate search for well-separated simultaneous axis intervals.
+AXT=axis_support_bank(r0);AXM=np.asarray([float(m) for m,h in AXT]);AXH=np.asarray([float(h) for m,h in AXT])
+def choose_axis_interval(x):
+ u=x[28:56]-x[:28]+1-x[84];v=x[56:84]-x[:28]+1-x[85];S=v-u
+ sg=np.where(S>0,1,-1);a=-sg*u;b=sg*v
+ L=sg*(x[:28]+u);H=sg*(x[:28]+v)
+ X=L[:,None]+(AXH[None,:]-a[:,None])/AXM[None,:]
+ Y=H[:,None]-.5+(b[:,None]-AXH[None,:])/AXM[None,:]
+ ll=np.where(AXM[None,:]>0,Y,X);hh=np.where(AXM[None,:]>0,X,Y)
+ LOW=np.where(sg[:,None]>0,ll,-hh);HIGH=np.where(sg[:,None]>0,hh,-ll)
+ LI=np.argmax(LOW,axis=1);HI=np.argmin(HIGH,axis=1)
+ ls=LOW[np.arange(28),LI];hs=HIGH[np.arange(28),HI]
+ D=[];V=[]
+ for i in range(28):
+  if abs(S[i])<=1e-8:continue
+  D.append([0,i,int(sg[i]),int(LI[i]),int(HI[i])]);V.append((float(ls[i]),float(hs[i]),float(abs(S[i]))))
+ # Ratio-backed near-axis windows supplement the concave tangent bank.
+ kap=float(r0/(r0-1))
+ for i in range(28):
+  if abs(S[i])<=1e-8:continue
+  aa=float(-sg[i]*u[i]);bb=float(sg[i]*v[i]);xx=float(sg[i]*x[i])
+  if min(aa,bb)<=1e-10:continue
+  side=int(bb>aa);big,sm=(bb,aa) if side else (aa,bb)
+  if big<=sm:continue
+  k=F(max(10001,int(10000*(1+.75*(big/sm-1)))),10000)
+  k=min(k,F(16))
+  if not k>1:continue
+  q=float(k);sl=big-q*sm
+  if sl<=1e-7:continue
+  K=float(k/(k-1))
+  if side==0:l,h=xx+kap*bb-.5,xx+K*bb-.5
+  else:l,h=xx-K*aa,xx-kap*aa
+  if sg[i]<0:l,h=-h,-l
+  if h-l>.5:continue
+  if l<=ls[i]+1e-8 and h>=hs[i]-1e-8:continue
+  D.append([2,i,int(sg[i]),side,k.numerator,k.denominator]);V.append((l,h,min(abs(float(S[i])),sl)))
+ for i,(e,f) in enumerate(CROSS):
+  o=x[e]-x[f];s=int(o>0)
+  a,b=(int(f),int(e)) if s else (int(e),int(f))
+  if adj0[b]>>a&1:continue
+  gap=1. if adj0[a]>>b&1 else abs(float(o))
+  if gap<=1e-8:continue
+  for off in (0,28,56):
+   d=1-x[84] if off==28 else 1-x[85] if off==56 else 0
+   l=float((x[off+e]+x[off+f]-s)/2+d)
+   D.append([1,i,s,off]);V.append((l,l+.5,gap))
+ if not V:return None
+ V=np.asarray(V);A,B,sign=V.T
+ best=None
+ def offer(I,K,g):
+  nonlocal best
+  g=min(float(g),*(float(sign[i]) for i in I))
+  if g<=1e-7:return
+  if len({tuple(D[i]) for i in I})<len(I):return
+  if any(not -4<=k<=4 for k in K):return
+  # exact generator validates all forms. A preview checks actual children.
+  payload=['axis_intervals_disjoint',[D[i] for i in I],list(map(int,K))]
+  C0=axis_interval_args(w,payload[1:]);q=g/len(C0)**.7
+  if best is None or q>best[0]:
+   if not all(sum(float(a)*b for a,b in zip(rr[-1],x))>1e-10 for rr in C0):return
+   best=q,payload,g
+ for i in range(len(D)):
+  offer([i],[0],A[i]-B[i])
+ # Complete short-anchor arc consistency scan, with robust floating proposals
+ # rechecked by exact linear branch generation and literal child proofs.
+ for a in np.argsort(B-A)[:min(4,len(D))]:
+  a=int(a)
+  if B[a]-A[a]>=.5-1e-9 or B[a]<A[a]:continue
+  K0=np.ceil(A[a]-B-1e-10).astype(int);K1=np.floor(B[a]-A+1e-10).astype(int)
+  bad=np.nonzero(K0>K1)[0]
+  if len(bad):
+   for j in bad:
+    j=int(j);k=int(K1[j])+1
+    offer([a,j],[0,k],min(A[j]+k-B[a],A[a]+1-B[j]-k))
+   continue
+  if np.any(K0!=K1):continue
+  U=np.minimum(B[a],B+K0);L=np.maximum(A[a],A+K0)
+  j=int(np.argmin(U));k=int(np.argmax(L))
+  if L[k]>U[j]+1e-9 and j!=k and j!=a and k!=a:
+   offer([j,a,k],[0,int(K0[a]-K0[j]),int(K0[k]-K0[j])],min(A[k]+K0[k]-B[j]-K0[j],A[j]+K0[j]+1-B[a]-K0[a],A[a]+K0[a]+1-B[k]-K0[k]))
+
+ K=np.floor(B[:,None]-A[None,:]+1e-10)+1
+ G=np.minimum(A[None,:]+K-B[:,None],A[:,None]+1-B[None,:]-K)
+ G=np.minimum(G,np.minimum(sign[:,None],sign[None,:]))
+ for k in np.argsort(G.ravel())[-6:]:
+  i,j=np.unravel_index(k,G.shape)
+  if i!=j:offer([int(i),int(j)],[0,int(K[i,j])],G[i,j])
+
+ return best
+
+
+def choose(x):
+ ch0=choose_pair_tangent(x)
+ if ch0:return ch0
+
+ best=None
+ for off in (0,28,56):
+   y=np.zeros(88);y[:28]=x[off:off+28];y[87]=1
+   raw=arows@y;val=np.minimum(raw,1-raw)
+   for k,(cs,nn,dd) in cycles.items():
+      N=val[nn];D=val[dd]
+      # stable ascending matching, denominator reflected into acute angle.
+      pn=np.argsort(N,axis=1);pd=np.argsort(D,axis=1)
+      gap=np.min(np.take_along_axis(N,pn,axis=1)-np.take_along_axis(D,pd,axis=1),axis=1)
+      # number of both-sided rows ~2k, prefer shorter splits.
+      pen=np.sum((pn!=pd)| (np.take_along_axis(raw[dd],pd,axis=1)>.5),axis=1)+k
+      score=gap/pen**.7
+      j=int(np.argmax(score))
+      if gap[j]<=1e-8:continue
+      q=float(score[j])
+      if best is not None and q<=best[0]:continue
+      C=list(map(int,cs[j]));P=[-1]*k;R=[0]*k
+      for a,b in zip(pn[j],pd[j]):
+        P[a]=int(b);R[a]=int(raw[dd[j,b]]>.5)
+      best=q,['sine_cycle_prefix_tight',off,C,P,R],float(gap[j])
+ return choose_peak(x,choose_sinusoid(x,choose_motion(x,choose_proj(x,best))))
+def branchrows(b):
+ if b[0] in ('direct_metric_scale_bound','direct_metric_scale_gap','direct_metric_axis_gap'):return direct_metric_args(b[0],b[1:])
+ if b[0]=='axis_intervals_disjoint':return axis_interval_args(w,b[1:])
+ if b[0]=='crossing_angle_ratio':return crossing_angle_ratio_args(w,b[1:])
+ if b[0]=='peak_valley_cover':return peak_valley_args(w,b[1:])
+ if b[0]=='signed_pair_tangent':return signed_pair_tangent_args(w,b[1:])
+ if b[0]=='sinusoid_four':return sinusoid_four_args(w,b[1:])
+ if b[0]=='motion_convex_hull_all':return motion_convex_hull_args(b[1:])
+ if b[0]=='common_motion_radial':return common_motion_radial_args(b[1:])
+ if b[0]=='reciprocal_motion_convex':return reciprocal_motion_convex_args(b[1:])
+ if b[0]=='reciprocal_motion_ratio':return reciprocal_motion_ratio_args(b[1:])
+ if b[0]=='crossing_motion_compare':return crossing_motion_args(w,b[1:])
+ if b[0]=='opposite_motion':return opposite_motion_args(b[1:])
+ if b[0]=='axis_semicircle_triple':return axis_triple_args(w,b[1:])
+ if b[0]=='projective_sine_prefix':return projective_args(w,b[1:])
+ if b[0]=='direction_order':
+   _,i,j=b;assert 0<=i<j<28
+   rr=[form(diff(off+i,off+j)) for off in (0,28,56)]
+   return (rr,[tuple(-v for v in r) for r in rr])
+ kind,off,C,P,S=b
+ assert kind=='sine_cycle_prefix_tight'
+ N=[];D=[];rr0=[]
+ for e,f in zip(C,C[1:]+C[:1]):
+  a,b=edges[e],edges[f];tr=set(a)|set(b);assert len(tr)==3
+  N.append(ins(*b,next(iter(tr-set(b))),off));D.append(ins(*a,next(iter(tr-set(a))),off))
+ for i in range(len(C)):
+   a=N[i];b=D[P[i]]
+   if S[i]:b=one0+times(b)
+   rr0.append(form(a,times(b)))
+   if P[i]!=i or S[i]:rr0.append(form(one0,times(a),times(b)))
+ out=[];pre=[]
+ for u in rr0:out.append(pre+[u]);pre=pre+[tuple(-z for z in u)]
+ return tuple(out)
+# Restriction row-generation on fixed finite chart. Every tentative feasible
+# point must pass all chart rows before a geometric split. Every closed leaf
+# must have literal positive integral certificate in the original row order.
+def compress(rows,cert):
+ w={int(i):int(a) for i,a in cert['weights']}
+ t=[0]*88
+ for i,a in w.items():
+   for j,v in enumerate(rows[i]):
+    if v:t[j]+=a*v
+ assert min(t)>=0 and t[int(cert['coord'])]>0
+ if t[87]==0:return cert
+ B={j:2 if j in (84,85) else 1 for j in range(87)}
+ # Uniform scaling, integer rounding, then compensate using literal box rows.
+ # Scaled target constant L dominates worst possible lost constant and all negative variable coefficients.
+ error=sum(abs(rows[i][87])+sum(B[j]*abs(rows[i][j]) for j in range(87)) for i in w)
+ L=2*error+1
+ v={i:a*L//t[87] for i,a in w.items()}
+ v={i:a for i,a in v.items() if a}
+ x=[0]*88
+ for i,a in v.items():
+    for j,z in enumerate(rows[i]):
+       if z:x[j]+=a*z
+ for j in range(87):
+    if x[j]<0:
+       q=-x[j];i=boxstart+j
+       v[i]=v.get(i,0)+q;x[87]-=B[j]*q;x[j]=0
+ assert min(x)>=0 and x[87]>0
+ g=math.gcd(*v.values());v={i:a//g for i,a in v.items()};x=[z//g for z in x]
+ return {'coord':87,'den':'1','weights':[[i,str(a)] for i,a in sorted(v.items())],'target':[[i,str(a)] for i,a in enumerate(x) if a]}
+
+BASECOUNT=len(base);boxstart=BASECOUNT-87; basepool=set(boxmap.values())
+def Csolve(rows,inds,target):
+ ws=solve_support(rows,inds,boxmap,target)
+ if ws is not None:ws={i:a for i,a in ws.items() if a>0}
+ if not ws:return None
+ try:cert=certfix(rows,ws,boxmap,boxbounds) if ws is not None else None
+ except AssertionError:return None
+ return compress(rows,cert) if cert is not None else None
+def work(extra,pool):
+ rows=base+extra;H=sparse.vstack([B,matrix(extra)],format='csr')
+ pp=set(pool)|basepool|set(range(BASECOUNT,len(rows)))
+ for it in range(70):
+  jj=sorted(pp);r=primal(H[jj,:])
+  if not r.success:
+   cert=Csolve(rows,jj,87)
+   if cert:return 'leaf',cert,pp,it+1
+   cert=Csolve(rows,jj,86)
+   if cert:return 'leaf',cert,pp,it+1
+   return 'fail',('no exact cert',r.status),pp,it+1
+  x=np.r_[r.x,1];z=H@x
+  if max(z)<1e-8:
+   if x[86]<1e-8:
+    cert=Csolve(rows,jj,86)
+    if cert:return 'leaf',cert,pp,it+1
+    cert=Csolve(rows,jj,87)
+    if cert:return 'leaf',cert,pp,it+1
+   return 'primal',x,pp,it+1
+  good=np.nonzero(z>1e-9)[0];new=good[np.argsort(z[good])[-512:]]
+  pp.update(map(int,new))
+ return 'fail','row generation budget',pp,70
+
+
+# Discover gaps in the literal old prefix tree, not from a numerical guess.
+recmap={z['path']:z for z in rr};assert len(recmap)==len(rr)
+openpaths=[]
+def find(path):
+ if path not in recmap:openpaths.append(path);return
+ rec=recmap[path]
+ if rec['kind']=='leaf':return
+ kind=rec['branch'][0]
+ if kind in ('opposite_motion','reciprocal_motion_ratio','reciprocal_motion_convex'):n=2
+ elif kind in ('crossing_motion_compare','crossing_angle_ratio'):n=4
+ elif kind=='common_motion_radial':n=6
+ elif kind=='motion_convex_hull_all':n=1
+ elif kind=='sinusoid_four':n=4
+ elif kind=='signed_pair_tangent':n=1
+ elif kind=='peak_valley_cover':n=len(rec['branch'][1])
+ elif kind=='axis_intervals_disjoint':n=len(axis_interval_args(w,rec['branch'][1:]))
+ elif kind in ('direct_metric_scale_bound','direct_metric_scale_gap','direct_metric_axis_gap'):n=len(direct_metric_args(kind,rec['branch'][1:]))
+ elif kind=='axis_semicircle_triple':n=len(axis_triple_args(w,rec['branch'][1:]))
+ elif kind=='projective_sine_prefix':n=8
+ elif kind=='direction_order':n=2
+ else:
+   _,off,C,*args=rec['branch']
+   if kind in ('cycle','cycle_prefix'):n=len(C)
+   else:
+    assert kind in ('sine_cycle_prefix','sine_cycle_prefix_tight')
+    P,S=args
+    n=len(C)+sum(kind!='sine_cycle_prefix_tight' or P[i]!=i or S[i] for i in range(len(C)))
+ for k in range(n):find(path+'.'+str(k))
+find('root');print('original holes',cl,len(openpaths),openpaths[:10],flush=True)
+todo=[(path,suf(path),basepool) for path in reversed(openpaths)];new=[];cnt=collections.Counter()
+
+# Numeric proposal of direct scale/directed-axis interval contradictions.
+# Every proposal is subsequently checked by exact rational interval generator.
+def choose_direct_metric(x):
+ u=x[28:56]-x[:28]+1-x[84];v=x[56:84]-x[:28]+1-x[85]
+ sg=np.where(v-u>0,1,-1);A=-sg*u;B=sg*v
+ ids=[i for i in range(28) if min(A[i],B[i])>2e-6 and A[i]+B[i]<.5-1e-5]
+ if not ids:return None
+ P=np.tan(np.pi*np.maximum(A,1e-9));Q=np.tan(np.pi*np.maximum(B,1e-9))
+ with np.errstate(divide='ignore',invalid='ignore'):C=(P/Q+Q/P+2*P*Q)/(1-P*Q)
+ def make(i,eta):
+  a,b=A[i],B[i];n=10**6
+  lo,hi=math.floor(n*a*(1-eta))/n,math.ceil(n*a*(1+eta))/n
+  ll,hh=math.floor(n*b*(1-eta))/n,math.ceil(n*b*(1+eta))/n
+  if lo<=0 or ll<=0 or hi+hh>=.5:return None
+  return (lo,hi,ll,hh),min(a-lo,hi-a,b-ll,hh-b)
+ def strings(V):
+  return [str(F(int(round(x*10**6)),10**6)) for x in V]
+ def scale_range(V):
+  a,b,c,d=map(lambda t:math.tan(math.pi*t),V);zl=a*c;zh=b*d
+  kl=a/d;kh=b/c;f=lambda t:t+1/t
+  lo=2 if kl<=1<=kh else min(f(kl),f(kh));hi=max(f(kl),f(kh))
+  return (lo+2*zl)/(1-zl),(hi+2*zh)/(1-zh)
+ def fmul(a,b):
+  v=[q*w for q in a for w in b];return min(v),max(v)
+ def fadd(a,b):return a[0]+b[0],a[1]+b[1]
+ def fsub(a,b):return a[0]-b[1],a[1]-b[0]
+ def fscale(a,s):return min(a[0]*s,a[1]*s),max(a[0]*s,a[1]*s)
+ def erow(V,sg):
+  a,b,c,d=V
+  return fscale(fmul((math.sin(math.pi*a),math.sin(math.pi*b)),(math.sin(math.pi*c),math.sin(math.pi*d))),-2*sg),(math.sin(math.pi*(a-d)),math.sin(math.pi*(b-c)))
+ def arange(V,W,s,t,G):
+  x,y=erow(V,s);u,v=erow(W,t)
+  D=fsub(fmul(x,v),fmul(y,u));H=fadd(fmul(x,u),fmul(y,v))
+  c=math.pi*(G[0]+G[1]);w=math.pi*(G[1]-G[0])
+  S=(max(-1,math.sin(c)-w),min(1,math.sin(c)+w));C=(max(-1,math.cos(c)-w),min(1,math.cos(c)+w))
+  return fadd(fmul(C,D),fmul(S,H)),fsub(fmul(C,H),fmul(S,D))
+ etas=(.4,.25,.15,.09,.05,.025,.012,.006,.003,.0015)
+ candidates=[]
+ maxscale=float(r0+1/r0)
+ ids0=sorted(ids,key=lambda i:C[i])
+ for i in ids0[-4:]:
+  if C[i]<=maxscale+1e-3:continue
+  for eta in etas:
+   q=make(i,eta)
+   if q is None:continue
+   V,g=q
+   if scale_range(V)[0]>maxscale+1e-6:
+    candidates.append((g/4**.7,['direct_metric_scale_bound',i,int(sg[i]),strings(V)],g));break
+ for i in ids0[-4:]:
+  for j in ids0[:4]:
+   if i==j or C[i]<=C[j]+1e-3:continue
+   for eta in etas:
+    p=make(i,eta);q=make(j,eta)
+    if p is None or q is None:continue
+    V,g=p;W,h=q
+    if scale_range(V)[0]>scale_range(W)[1]+1e-6:
+     g=min(g,h);candidates.append((g/8**.7,['direct_metric_scale_gap',i,j,int(sg[i]),int(sg[j]),strings(V),strings(W)],g));break
+ # Rank numerical mismatch of actual directed quartic rows, normalized to
+ # unit vectors to avoid favoring only large angle magnitudes.
+ U0=-2*sg*np.sin(np.pi*A)*np.sin(np.pi*B);V0=np.sin(np.pi*(A-B))
+ th=2*np.pi*x[:28];R0=np.column_stack((U0*np.cos(th)-V0*np.sin(th),U0*np.sin(th)+V0*np.cos(th)))
+ norm=np.linalg.norm(R0,axis=1);R0=R0/np.maximum(norm[:,None],1e-30)
+ pair=[]
+ for i,j in itertools.combinations(ids,2):
+  d0=abs(R0[i,0]*R0[j,1]-R0[i,1]*R0[j,0]);h0=-float(R0[i]@R0[j])
+  v0=max(d0,h0);g0=v0*min(A[i],B[i],A[j],B[j])
+  if v0>.005:pair.append((g0,i,j))
+ for _,i,j in sorted(pair,reverse=True)[:12]:
+  for eta in etas:
+   p=make(i,eta);q=make(j,eta)
+   if p is None or q is None:continue
+   V,g=p;W,h=q;d=float(x[j]-x[i]);n=10**6
+   width=.1*eta
+   l=max(-1,math.floor(n*(d-width))/n);r=min(1,math.ceil(n*(d+width))/n)
+   if not l<d<r:continue
+   DD,HH=arange(V,W,int(sg[i]),int(sg[j]),(l,r))
+   if DD[0]>1e-10 or DD[1]<-1e-10 or HH[1]<-1e-10:
+    g=min(g,h,d-l,r-d)
+    candidates.append((g/10**.7,['direct_metric_axis_gap',i,j,int(sg[i]),int(sg[j]),strings(V),strings(W),strings([l,r])],g));break
+ for score,branch,gap in sorted(candidates,key=lambda q:q[0],reverse=True)[:5]:
+  if score<2e-5:continue
+  try:C0=direct_metric_args(branch[0],branch[1:])
+  except AssertionError:continue
+  if not all(sum(float(a)*b for a,b in zip(rr[-1],x))>1e-9 for rr in C0):continue
+  return score,branch,gap
+ return None
+
+def direct_preview(x,ex,pp):
+ ch=choose_direct_metric(x)
+ if ch is None:return None
+ cnt['direct_offered']+=1;q,b,gap=ch;C=branchrows(b)
+ result=[work(ex+child,pp) for child in C]
+ n=sum(r[0]=='leaf' for r in result)
+ cnt['direct_preview_children']+=len(C);cnt['direct_preview_closed']+=n
+ if n>=max(1,len(C)-1):
+  cnt['direct_chosen']+=1
+  return n,b,C,result,gap
+ return None
+
+
+def axis_preview(x,ex,pp):
+   ch=choose_axis_interval(x)
+   if ch is None:return None
+   cnt['axis_offered']+=1
+   q,b,gap=ch
+   if q<.015:return None
+   C=branchrows(b)
+   result=[work(ex+child,pp) for child in C]
+   n=sum(r[0]=='leaf' for r in result)
+   cnt['axis_preview_children']+=len(C)
+   cnt['axis_preview_closed']+=n
+   if n>=max(1,len(C)-1):
+    cnt['axis_chosen']+=1
+    return n,b,C,result,gap
+   return None
+
+def preview(x,ex,pp):
+   u=x[28:56]-x[:28]+1-x[84]
+   v=x[56:84]-x[:28]+1-x[85]
+   bank,H=motion_convex_tangents(r0);S=-u+v;D=-u-v;vv=[]
+   for k in (1,-1):
+      row=[k*u,-k*v,k*S-float(H)]
+      for m,b in bank:
+         M=float(m);B=float(b)
+         row.append((np.abs(D)-M*k*S-B)/(1+abs(M)))
+      vv.append(np.max(np.asarray(row),axis=0))
+   val=np.minimum(*vv);i=int(np.argmax(val));gap=float(val[i])
+   if gap<1e-6:return None
+   b=['reciprocal_motion_convex',i];children=branchrows(b)
+   result=[work(ex+child,pp) for child in children]
+   n=sum(r[0]=='leaf' for r in result)
+   return (n,b,children,result,gap) if n else None
+failed=[]
+batch=0
+warm=collections.deque(maxlen=16)
+rootset=set(openpaths)
+HULL=motion_convex_hull_args([])[0];print('universal hull rows',len(HULL),flush=True)
+def has_hull(p):
+ t=p.split('.');q=t[0]
+ for i in t[1:]:
+   r=recmap.get(q)
+   if r and r['kind']=='branch' and r['branch'][0]=='motion_convex_hull_all':return True
+   q+='.'+i
+ return False
+while True:
+ new=[];cnt=collections.Counter()
+ for i in range(180):
+  if not todo:break
+  p,ex,pp=todo.pop()
+  if p in rootset and warm:pp=pp|set.union(*warm)
+  if p in rootset and not has_hull(p):
+    new.append({'kind':'branch','path':p,'branch':['motion_convex_hull_all']});cnt['hull_branch']+=1
+    p=p+'.0';ex=ex+HULL
+  typ,r,pp,n=work(ex,pp);cnt[typ]+=1
+  if typ=='leaf':
+    new.append({'kind':'leaf','path':p,'cert':r})
+    warm.append({i for i,a in r['weights'] if i<BASECOUNT})
+    print(i,p,'leaf',len(r['weights']),'it',n,'frontier',len(todo),flush=True);continue
+  if typ=='fail':
+    failed.append(p)
+    print(i,p,'FAILED',r,'frontier',len(todo),flush=True);continue
+  ch0=choose_pair_tangent(r)
+  shot=None if ch0 else axis_preview(r,ex,pp)
+  if not ch0 and shot is None and len(p.split('.'))>=18:shot=direct_preview(r,ex,pp)
+  if not ch0 and shot is None:shot=preview(r,ex,pp)
+  if not ch0 and shot is None and len(p.split('.'))<18:shot=direct_preview(r,ex,pp)
+  if shot:
+    closed,b,C,results,gap=shot
+    new.append({'kind':'branch','path':p,'branch':b})
+    cnt[b[0]+'_preview_branch']+=1
+    for k,(child,(typ0,rchild,pp0,n0)) in reversed(list(enumerate(zip(C,results)))):
+      childpath=p+'.'+str(k)
+      if typ0=='leaf':
+        new.append({'kind':'leaf','path':childpath,'cert':rchild})
+        cnt['convex_preview_leaf']+=1
+        warm.append({i for i,a in rchild['weights'] if i<BASECOUNT})
+      else:todo.append((childpath,ex+child,{j for j in pp0 if j<BASECOUNT}))
+    print(i,p,'CONVEX branch preview closed',closed,'gap',round(gap,6),'frontier',len(todo),flush=True)
+    continue
+  ch=ch0 if ch0 else choose(r)
+  if ch is None:
+    failed.append(p)
+    print(i,p,'NO CYCLE',r[86],'frontier',len(todo),flush=True);continue
+  q,b,gap=ch
+  new.append({'kind':'branch','path':p,'branch':b})
+  C=branchrows(b)
+  # Earlier path rows retained; only base row pool inherited across siblings.
+  pp={j for j in pp if j<BASECOUNT}
+  for k,child in reversed(list(enumerate(C))):
+    todo.append((p+'.'+str(k),ex+child,pp))
+  print(i,p,b[0],'branch',len(C),'gap',round(gap,6),'margin',round(r[86],8),'it',n,'frontier',len(todo),flush=True)
+ 
+ print('PILOT',cnt,'records types',collections.Counter(z['kind'] for z in new),'remaining',len(todo),'other_failed',len(failed),flush=True)
+ data=('\n'.join(json.dumps(z,separators=(',',':')) for z in new)+'\n').encode()
+ enc=lzma.compress(data,preset=6);bb=base64.b64encode(enc).decode()
+ parts=[bb[i:i+12000] for i in range(0,len(bb),12000)]
+ print('READY',len(parts),len(new),len(data),hashlib.sha256(data).hexdigest(),len(enc),hashlib.sha256(enc).hexdigest(),flush=True)
+ 
+ resume=False
+ for line in sys.stdin:
+   i=int(line)
+   if i==-1:break
+   if i==-2:resume=True;break
+   print('DUMP',i,parts[i],flush=True)
+ if not resume or not todo:break
+ batch+=1

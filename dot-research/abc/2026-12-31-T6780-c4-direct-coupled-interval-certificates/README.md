@@ -1,0 +1,1 @@
+Common-scale lower secants and directly coupled rational interval obstructions. Both standalone replay.py results independently reproduced (stdout reference excludes optional exit0 marker). The exact-branch/DFS/audit fragments are search integration evidence, not a G10.5 completed certificate; scope only necessary metric/angular conditions.

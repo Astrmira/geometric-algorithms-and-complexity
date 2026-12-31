@@ -1,0 +1,671 @@
+
+       # s=1 iff theta_e > theta_f; allowed horizontal axis semicircle
+       # starts at (theta_e+theta_f-s)/2 modulo 1.
+       a,b=(f,e) if s else (e,f)
+       assert not (adj[b]>>a&1)
+       if not (adj[a]>>b&1):
+          rows.append(form(diff(off+b,off+a))) # sign reversal alternative
+       A.append(times(unit(off+e)+unit(off+f)+times(one0,-s),F(1,2)))
+    for i,j,k in ((0,1,K[1]-K[0]),(1,2,K[2]-K[1]),(2,0,K[0]-K[2]+1)):
+       d=A[j]+times(A[i])+times(one0,k)
+       rows.extend([form(d),form(times(d),times(one0,F(1,2)))])
+    # If all these tests fail, all selected orders are correct and all
+    # three lifted circular gaps lie strictly between zero and one half.
+    out=[];pre=[]
+    for u in rows:
+       out.append(pre+[u]);pre=pre+[tuple(-v for v in u)]
+    return tuple(out)
+
+
+def opposite_motion_args(arg):
+   (e,)=arg;assert type(e)==int and 0<=e<28
+   # Actual lift changes relative to the same principal-axis frame.
+   u=diff(28+e,e)+diff(87,84);v=diff(56+e,e)+diff(87,85)
+   return ([form(u),form(times(v))],[form(times(u)),form(v)])
+
+
+def reciprocal_motion_ratio_args(arg):
+   (e,)=arg;assert type(e)==int and 0<=e<28
+   u=diff(28+e,e)+diff(87,84);v=diff(56+e,e)+diff(87,85)
+   rr=[form(u),form(times(v)),form(times(u),times(v,-r0)),form(v,times(u,r0))]
+   return (rr,[tuple(-x for x in a) for a in rr])
+def crossing_motion_args(code,arg):
+   (i,)=arg;Q=crossing_slope_pairs(code)
+   assert type(i)==int and 0<=i<len(Q)
+   e,f=Q[i]
+   def motion(j,off,phase):return diff(off+j,j)+diff(87,phase)
+   u,w=motion(e,28,84),motion(f,28,84)
+   v,z=motion(e,56,85),motion(f,56,85)
+   # |u_e| >= |u_f| OR |v_f| >= |v_e|. Each absolute condition has two cones.
+   ans=[]
+   for A,B in ((u,w),(z,v)):
+    for s in (1,-1):ans.append([form(B,times(A,-s)),form(times(B),times(A,-s))])
+   return tuple(ans)
+
+
+@functools.lru_cache(None)
+def motion_convex_tangents(r):
+    assert r>1
+    def small(x):
+        assert 0<=x<=F(1,2)
+        lo=sum((-1)**i*x**(2*i+1)/(2*i+1) for i in range(24))
+        return lo,lo+x**49/49
+    p,q=small(F(1,5));u,v=small(F(1,239))
+    pl,ph=16*p-4*v,16*q-4*u
+    assert F(314159,100000)<pl<ph<F(355,113)
+    def atan(x):
+        assert x>=0
+        if x>1:
+            lo,hi=atan(1/x);return pl/2-hi,ph/2-lo
+        if x>F(1,2):
+            lo,hi=small((1-x)/(1+x));return pl/4-hi,ph/4-lo
+        return small(x)
+    E=r+1/r;rows=[((r-1)/(r+1),F(0))]
+    for t in (F(17,16),F(9,8),F(5,4),F(3,2),F(2),F(5,2),F(3),F(4),F(6),F(8),F(12),F(20),F(40)):
+       A=(r-1)*t/(r+t*t);B=(r-1)*t/(1+r*t*t)
+       assert 0<B<A and A*B<1
+       m=(A+B)/(A-B)*(E-2*(1+A*A)*(1+B*B)/(1-A*B)**2)/(E+2)
+       a,b=atan(A);c,d=atan(B)
+       hi=max((1-m)*a,(1-m)*b)+max((-1-m)*c,(-1-m)*d)
+       assert hi>0
+       bound=F(math.ceil(10**7*hi/pl),10**7)
+       rows.append((m,bound))
+    Smax=F(math.ceil(10**7*2*atan((r-1)/(r+1))[1]/pl),10**7)
+    return tuple(rows),Smax
+def reciprocal_motion_convex_args(arg):
+    (e,)=arg;assert type(e)==int and 0<=e<28
+    u=diff(28+e,e)+diff(87,84);v=diff(56+e,e)+diff(87,85)
+    bank,h=motion_convex_tangents(r0);out=[]
+    for k in (1,-1):
+       S=times(v+times(u),k);D=times(times(u)+times(v),k)
+       rows=[form(times(u,k)),form(times(v,-k)),form(S,times(one0,-h))]
+       for m,b in bank:
+          for z in (-1,1):rows.append(form(times(D,z),times(S,-m),times(one0,-b)))
+       out.append(rows)
+    return tuple(out)
+
+
+def common_motion_radial_args(arg):
+   e,f,z=arg
+   assert type(e)==type(f)==int and 0<=e<28 and 0<=f<28 and e!=f
+   k=F(z);assert 0<k<1
+   def forms(j):
+      u=diff(28+j,j)+diff(87,84);v=diff(56+j,j)+diff(87,85)
+      return v+times(u),u+v
+   s,d=forms(e);t,g=forms(f)
+   out=[]
+   # |s_e| <= |s_f| OR |d_e| <= k|s_e| OR k|s_f| <= |d_f|.
+   for A,B in ((t,s),(times(s,k),d),(g,times(t,k))):
+      for j in (1,-1):out.append([form(B,times(A,-j)),form(times(B),times(A,-j))])
+   return tuple(out)
+
+
+def motion_convex_hull_args(arg):
+   assert not arg
+   bank,h=motion_convex_tangents(r0);out=[]
+   for e in range(28):
+      u=diff(28+e,e)+diff(87,84);v=diff(56+e,e)+diff(87,85)
+      S=v+times(u);D=times(u)+times(v)
+      for k in (-1,1):out.append(form(times(S,k),times(one0,-h)))
+      for m,b in bank:
+          if m>0:continue
+          for k,j in ((-1,-1),(-1,1),(1,-1),(1,1)):
+             out.append(form(times(D,k),times(S,j*m),times(one0,-b)))
+   # All rows are universally necessary; a one-child exact augmentation.
+   return (out,)
+
+
+def sinusoid_four_args(code,arg):
+   Q,sg=arg;adj=direction_rank(code)
+   assert len(Q)==4 and len(set(Q))==4 and all(type(i)==int and 0<=i<28 for i in Q)
+   assert type(sg)==int and sg in (0,1)
+   assert all(adj[a]>>b&1 for a,b in zip(Q,Q[1:]))
+   high=(Q[sg],Q[sg+2]);low=(Q[1-sg],Q[3-sg])
+   rows=[]
+   for a in high:
+      for b in low:
+         # S_e−S_f=(theta_H(e)−theta_L(e))−(theta_H(f)−theta_L(f)).
+         rows.append(form(diff(56+a,28+a),times(diff(56+b,28+b))))
+   out=[];pre=[]
+   for u in rows:
+     out.append(pre+[u]);pre=pre+[tuple(-x for x in u)]
+   return tuple(out)
+
+
+@functools.lru_cache(None)
+def signed_pair_tangent_bank(R):
+    def small(x):
+       assert 0<=x<=F(1,2)
+       a=sum((-1)**i*x**(2*i+1)/(2*i+1) for i in range(24))
+       return a,a+x**49/49
+    a,b=small(F(1,5));c,d=small(F(1,239));pl,ph=16*a-4*d,16*b-4*c
+    assert F(314159,100000)<pl<ph<F(355,113)
+    def atan(x):
+       if x>1:
+          a,b=atan(1/x);return pl/2-b,ph/2-a
+       if x>F(1,2):
+          a,b=small((1-x)/(1+x));return pl/4-b,ph/4-a
+       return small(x)
+    k=(R-1/R)/2;out=[]
+    for t in (F(0),F(1,8),F(1,4),F(1,2),F(3,4),F(1)):
+       ss=2*t/(1+t*t);cc=(1-t*t)/(1+t*t)
+       m=2*k*cc/(1+k*k*ss*ss)
+       h0=2*atan(k*ss)[1]-2*m*atan(t)[0]
+       assert h0>=0
+       h=F(math.ceil(10**7*h0/pl),10**7)
+       out.append((m,h))
+       if m:out.append((-m,h+m))
+    return tuple(out)
+def signed_pair_tangent_args(code,arg):
+    (bank,)=arg
+    assert 1<=len(bank)<=64 and len(set(map(tuple,bank)))==len(bank)
+    adj=direction_rank(code);T=signed_pair_tangent_bank(r0);out=[]
+    for i,j,p,sg in bank:
+       assert type(i)==type(j)==type(p)==type(sg)==int and 0<=i<28 and 0<=j<28 and i!=j
+       assert adj[i]>>j&1 and 0<=p<len(T) and sg in (-1,1)
+       m,h=T[p]
+       S=diff(56+j,28+j)+times(diff(56+i,28+i))
+       out.append(form(times(S,sg),times(diff(j,i),-m),times(one0,-h)))
+    return (out,)
+
+
+@functools.lru_cache(None)
+def peak_valley_cases(code):
+    adj0=direction_rank(code);B=set()
+    for m in range(28):
+       for M in range(28):
+          if m==M:continue
+          for x,y in ((m,M),(M,m)):
+             if adj0[y]>>x&1:continue
+             adj=list(adj0);adj[x]|=1<<y
+             # Re-establish closure after the one new ordering edge.
+             for j in range(28):
+                if adj[j]>>x&1:adj[j]|=adj[y]
+             assert not any(adj[i]>>j&1 and adj[j]>>i&1 for i,j in Cmb(range(28),2))
+             R={(0,x,y)}
+             for i in range(28):
+                if i!=m:R.add((1,m,i))
+                if i!=M:R.add((1,i,M))
+             lower=[i for i in range(28) if adj[i]>>x&1]
+             middle=[i for i in range(28) if (adj[x]>>i&1) and (adj[i]>>y&1)]
+             upper=[i for i in range(28) if adj[y]>>i&1]
+             def rule(i,j,inner):
+               if i==j:return
+               # middle arc x->y is increasing iff x is the sample minimum.
+               a,b=(i,j) if inner==(x==m) else (j,i)
+               R.add((1,a,b))
+             for U,inside in ((lower,False),(middle,True),(upper,False)):
+                for i in U:
+                   for j in U:
+                      if i!=j and adj[i]>>j&1:rule(i,j,inside)
+             for i in upper:
+                for j in lower:rule(i,j,False)
+             B.add(tuple(sorted(R)))
+    return tuple(sorted(B))
+@functools.lru_cache(None)
+def peak_valley_bank(code):
+   cases=peak_valley_cases(code);M=collections.defaultdict(int)
+   for i,R in enumerate(cases):
+      for a in R:M[a]|=1<<i
+   rows=tuple(sorted(M));return rows,tuple(M[a] for a in rows),(1<<len(cases))-1
+def peak_valley_args(code,arg):
+   (selected,)=arg
+   assert 1<=len(selected)<=18 and len(set(map(tuple,selected)))==len(selected)
+   rows,_,_=peak_valley_bank(code);ss=set(map(tuple,selected))
+   assert ss<=set(rows) and all(ss.intersection(R) for R in peak_valley_cases(code))
+   out=[];pre=[]
+   for t,i,j in selected:
+      assert type(t)==type(i)==type(j)==int and t in (0,1) and 0<=i<28 and 0<=j<28 and i!=j
+      r=form(diff(i,j)) if t==0 else form(diff(56+i,28+i),times(diff(56+j,28+j)))
+      out.append(pre+[r]);pre=pre+[tuple(-z for z in r)]
+   return tuple(out)
+
+
+def crossing_angle_ratio_args(code,arg):
+   i,z=arg;C=crossing_slope_pairs(code)
+   assert type(i)==int and 0<=i<len(C)
+   k=F(z);assert k>0
+   e,f=C[i]
+   def motion(j,off,phase):return diff(off+j,j)+diff(87,phase)
+   u,w=motion(e,28,84),motion(f,28,84)
+   v,t=motion(e,56,85),motion(f,56,85)
+   ans=[]
+   # |u_e| >= k|v_e| OR k|v_f| >= |u_f|.
+   for A,B in ((u,times(v,k)),(times(t,k),w)):
+      for s in (-1,1):ans.append([form(B,times(A,-s)),form(times(B),times(A,-s))])
+   return tuple(ans)
+
+# Common-axis exact interval primitive. Source shared with independently replayed tangent bank.
+@functools.lru_cache(None)
+def axis_support_bank(R):
+ def small(x):
+  assert 0<=x<=F(1,2)
+  a=sum((-1)**i*x**(2*i+1)/(2*i+1) for i in range(32))
+  return a,a+x**65/65
+ a,b=small(F(1,5));c,d=small(F(1,239));pl,ph=16*a-4*d,16*b-4*c
+ assert F(314159,100000)<pl<ph<F(355,113)
+ def atan(t):
+  if t>1:
+   a,b=atan(1/t);return pl/2-b,ph/2-a
+  if t>F(1,2):
+   a,b=small((1-t)/(1+t));return pl/4-b,ph/4-a
+  return small(t)
+ def ang(t):
+  a,b=atan(t);return a/ph,b/pl
+ out=[(R-1,F(0)),(1/R-1,(1-1/R)/2)]
+ for t in map(F,('1/32','1/16','1/8','1/6','1/4','1/3','2/5','1/2','3/5','2/3','3/4','1','5/4','3/2','2','3','4','6','8','16','32')):
+  m=R*(1+t*t)/(1+R*R*t*t)-1
+  if abs(m)<F(1,50):continue
+  h=ang(R*t)[1]-(1+m)*ang(t)[0]
+  assert h>=0 and 1+m>0
+  h=F(math.ceil(10**7*h),10**7);out.append((m,h))
+ return tuple(out)
+
+def axis_motion_forms(e,sg):
+ assert type(e)==int and 0<=e<28 and sg in (-1,1)
+ x=unit(e);u=diff(28+e,e)+diff(87,84);v=diff(56+e,e)+diff(87,85)
+ L=times(x+u,sg);H=times(x+v,sg);a=times(u,-sg);b=times(v,sg)
+ low=[];up=[]
+ for m,h in axis_support_bank(r0):
+  X=L+times(times(one0,h)+times(a),1/m)
+  Y=H+times(one0,-F(1,2))+times(b+times(one0,-h),1/m)
+  q,p=(Y,X) if m>0 else (X,Y)
+  if sg<0:q,p=times(p),times(q)
+  low.append(q);up.append(p)
+ return low,up,times(v+times(u),sg)
+
+def axis_interval_forms(code,D):
+ assert type(D)==list and len(D)>=4 and all(type(v)==int for v in D)
+ if D[0]==0:
+  assert len(D)==5
+  _,e,sg,l,h=D;L,U,Z=axis_motion_forms(e,sg)
+  assert 0<=l<len(L) and 0<=h<len(U)
+  return L[l],U[h],Z
+ if D[0]==2:
+  assert len(D)==6
+  _,e,sg,side,n,d=D;assert 0<=e<28 and sg in (-1,1) and side in (0,1) and n>d>0
+  k=F(n,d);K=k/(k-1);kap=r0/(r0-1)
+  x=times(unit(e),sg)
+  u=diff(28+e,e)+diff(87,84);v=diff(56+e,e)+diff(87,85)
+  a=times(u,-sg);b=times(v,sg)
+  if side==0:
+   L=x+times(b,kap)+times(one0,-F(1,2));U=x+times(b,K)+times(one0,-F(1,2))
+   Z=a+times(b,-k)
+  else:
+   L=x+times(a,-K);U=x+times(a,-kap);Z=b+times(a,-k)
+  if sg<0:L,U=times(U),times(L)
+  return L,U,[times(v+times(u),sg),Z]
+ assert D[0]==1 and len(D)==4
+ _,j,s,off=D;C=crossing_slope_pairs(code)
+ assert 0<=j<len(C) and s in (0,1) and off in (0,28,56)
+ e,f=C[j];a,b=(f,e) if s else (e,f);adj=direction_rank(code)
+ assert not(adj[b]>>a&1)
+ def frm(i):
+  return unit(i+off)+(diff(87,84) if off==28 else diff(87,85) if off==56 else ())
+ L=times(frm(e)+frm(f)+times(one0,-s),F(1,2));U=L+times(one0,F(1,2))
+ Z=None if adj[a]>>b&1 else diff(b,a)
+ return L,U,Z
+
+def axis_interval_args(code,arg):
+ D,K=arg;assert len(D)==len(K) and len(D) in (1,2,3)
+ assert len({tuple(q) for q in D})==len(D)
+ assert all(type(j)==int and -4<=j<=4 for j in K) and K[0]==0
+ A=[];rows=[]
+ for d,k in zip(D,K):
+  L,U,Z=axis_interval_forms(code,d)
+  if type(Z)==list:rows.extend(form(q) for q in Z)
+  elif Z is not None:rows.append(form(Z))
+  A.append((L+times(one0,k),U+times(one0,k)))
+ a,b=A[0]
+ if len(D)==1:rows.append(form(a,times(b)))
+ elif len(D)==2:
+  c,d=A[1]
+  rows.extend((form(c,times(b)),form(a,one0,times(d))))
+ else:
+  c,d=A[1];e,f=A[2]
+  rows.extend((form(e,times(b)),form(a,one0,times(d)),form(c,one0,times(f))))
+ out=[];pre=[]
+ for u in rows:
+  out.append(pre+[u]);pre=pre+[tuple(-x for x in u)]
+ return tuple(out)
+
+
+# Exact outward trig and directly coupled scale/directed-axis constraints.
+# Rational normalized units: every angle is a rational multiple of pi.
+@functools.lru_cache(None)
+def direct_pi():
+ def small(x):
+  assert 0<=x<=F(1,2)
+  a=sum((-1)**i*x**(2*i+1)/(2*i+1) for i in range(32))
+  return a,a+x**65/65
+ a,b=small(F(1,5));c,d=small(F(1,239));p,q=16*a-4*d,16*b-4*c
+ lo=F(3141592653589793,10**15);hi=F(3141592653589794,10**15)
+ assert lo<p<q<hi
+ return lo,hi
+def iadd(a,b):return a[0]+b[0],a[1]+b[1]
+def iscale(a,c):return min(a[0]*c,a[1]*c),max(a[0]*c,a[1]*c)
+def isub(a,b):return iadd(a,iscale(b,-1))
+def imul(a,b):
+ v=[p*q for p in a for q in b];return min(v),max(v)
+@functools.lru_cache(maxsize=8192)
+def direct_sincos(t):
+ assert isinstance(t,F) and abs(t)<=2
+ p,q=direct_pi();x=(p+q)*t/2;xx=x*x
+ # Taylor through sin degree 47 and cos 46, plus Lagrange remainder.
+ y=sum((-1)**j*x*xx**j/math.factorial(2*j+1) for j in range(24))
+ z=sum((-1)**j*xx**j/math.factorial(2*j) for j in range(24))
+ e=abs(t)*(q-p)/2
+ es=abs(x)**48/math.factorial(48)+e;ec=abs(x)**47/math.factorial(47)+e
+ return (max(F(-1),y-es),min(F(1),y+es)),(max(F(-1),z-ec),min(F(1),z+ec))
+def direct_sin(a,b):
+ assert -2<=a<=b<=2
+ if -F(1,2)<=a<=b<=F(1,2):
+  return direct_sincos(a)[0][0],direct_sincos(b)[0][1]
+ c=(a+b)/2;x=direct_sincos(c)[0];er=direct_pi()[1]*(b-a)/2
+ return max(F(-1),x[0]-er),min(F(1),x[1]+er)
+def direct_cos(a,b):
+ assert -2<=a<=b<=2
+ c=(a+b)/2;x=direct_sincos(c)[1];er=direct_pi()[1]*(b-a)/2
+ return max(F(-1),x[0]-er),min(F(1),x[1]+er)
+@functools.lru_cache(maxsize=8192)
+def direct_tan(t):
+ assert 0<t<F(1,2)
+ S,C=direct_sincos(t);assert 0<S[0]<=S[1] and 0<C[0]<=C[1]
+ return S[0]/C[1],S[1]/C[0]
+def direct_box(B):
+ assert type(B)==list and len(B)==4 and all(type(s)==str for s in B)
+ a,b,c,d=map(F,B);assert 0<a<b<F(1,2) and 0<c<d<F(1,2) and b+d<F(1,2)
+ return a,b,c,d
+def direct_scale(B):
+ a,b,c,d=direct_box(B)
+ p=(direct_tan(a)[0],direct_tan(b)[1]);q=(direct_tan(c)[0],direct_tan(d)[1])
+ z=imul(p,q);assert 0<z[0]<=z[1]<1
+ K=(p[0]/q[1],p[1]/q[0]);g=lambda x:x+1/x
+ m=F(2) if K[0]<=1<=K[1] else min(map(g,K))
+ M=max(map(g,K))
+ return (m+2*z[0])/(1-z[0]),(M+2*z[1])/(1-z[1])
+def direct_row(B,sg):
+ a,b,c,d=direct_box(B);assert sg in (-1,1)
+ X=iscale(imul(direct_sin(a,b),direct_sin(c,d)),-2*sg)
+ Y=direct_sin(a-d,b-c)
+ return X,Y
+def direct_axis(B,E,sg,tg,G):
+ assert type(G)==list and len(G)==2 and all(type(s)==str for s in G)
+ l,h=map(F,G);assert -1<=l<h<=1
+ x,y=direct_row(B,sg);u,v=direct_row(E,tg)
+ D=isub(imul(x,v),imul(y,u));P=iadd(imul(x,u),imul(y,v))
+ S=direct_sin(2*l,2*h);C=direct_cos(2*l,2*h)
+ return iadd(imul(C,D),imul(S,P)),isub(imul(C,P),imul(S,D))
+def direct_metric_args(kind,arg):
+ if kind=='direct_metric_scale_bound':
+  e,sg,B=arg;assert type(e)==type(sg)==int and 0<=e<28 and sg in (-1,1)
+  V=direct_scale(B);assert V[0]>r0+1/r0
+  pairs=[(e,sg,B)];R=[]
+ else:
+  assert kind in ('direct_metric_scale_gap','direct_metric_axis_gap')
+  e,f,sg,tg,B,E,*G=arg;assert all(type(i)==int for i in (e,f,sg,tg))
+  assert 0<=e<28 and 0<=f<28 and e!=f and sg in (-1,1) and tg in (-1,1)
+  pairs=[(e,sg,B),(f,tg,E)];R=[]
+  if kind=='direct_metric_scale_gap':
+   assert not G
+   P,Q=direct_scale(B),direct_scale(E)
+   assert P[1]<Q[0] or Q[1]<P[0]
+  else:
+   assert len(G)==1
+   D,P=direct_axis(B,E,sg,tg,G[0]);assert D[0]>0 or D[1]<0 or P[1]<=0
+   l,h=map(F,G[0]);R=[form(diff(f,e),times(one0,-l)),form(times(diff(f,e)),times(one0,h))]
+ rows=[]
+ for e,sg,B in pairs:
+  a,b,c,d=direct_box(B)
+  u=diff(28+e,e)+diff(87,84);v=diff(56+e,e)+diff(87,85)
+  X=times(u,-sg);Y=times(v,sg)
+  rows.extend([form(X,times(one0,-a)),form(times(X),times(one0,b)),form(Y,times(one0,-c)),form(times(Y),times(one0,d))])
+ rows+=R;out=[];pre=[]
+ for u in rows:
+  out.append(pre+[u]);pre=pre+[tuple(-x for x in u)]
+ return tuple(out)
+
+
+def suffixmaker(rr,code):
+ B={z['path']:z['branch'] for z in rr if z['kind']=='branch'}
+ comps=mkcomp(code)
+ sig={t:1 if (code>>tn[t])&1 else -1 for t in tris};rank={}
+ for t in tris:
+   a,b,d=t;names=[label(a,b),label(a,d),label(b,d)][::sig[t]]
+   for i,j in Cmb(names,2):rank[i,j]=1;rank[j,i]=0
+ def ins(a,b,j,off):
+   i,l=label(a,j),label(b,j)
+   if rank[l,i]:i,l=l,i
+   return one0+diff(off+i,off+l) if a<j<b else diff(off+l,off+i)
+ @functools.lru_cache(None)
+ def children(path):
+   kind,*arg=B[path]
+   if kind in ('direct_metric_scale_bound','direct_metric_scale_gap','direct_metric_axis_gap'):return direct_metric_args(kind,arg)
+   if kind=='axis_intervals_disjoint':return axis_interval_args(code,arg)
+   if kind=='crossing_angle_ratio':return crossing_angle_ratio_args(code,arg)
+   if kind=='peak_valley_cover':return peak_valley_args(code,arg)
+   if kind=='signed_pair_tangent':return signed_pair_tangent_args(code,arg)
+   if kind=='sinusoid_four':return sinusoid_four_args(code,arg)
+   if kind=='motion_convex_hull_all':return motion_convex_hull_args(arg)
+   if kind=='common_motion_radial':return common_motion_radial_args(arg)
+   if kind=='reciprocal_motion_convex':return reciprocal_motion_convex_args(arg)
+   if kind=='reciprocal_motion_ratio':return reciprocal_motion_ratio_args(arg)
+   if kind=='crossing_motion_compare':return crossing_motion_args(code,arg)
+   if kind=='opposite_motion':return opposite_motion_args(arg)
+   if kind=='axis_semicircle_triple':return axis_triple_args(code,arg)
+   if kind=='projective_sine_prefix':return projective_args(code,arg)
+   if kind=='direction_order':
+      i,j=arg;assert 0<=i<j<28
+      rr=[form(diff(off+i,off+j)) for off in (0,28,56)]
+      return (rr,[tuple(-v for v in r) for r in rr])
+   if kind in ('cycle','cycle_prefix'):
+      off,C=arg;out=[];pre=[]
+      for idx,sg in C:
+         _,_,r=comps[off][idx]
+         u=form(r if sg==1 else times(r));out.append(pre+[u])
+         if kind=='cycle_prefix':pre=pre+[tuple(-z for z in u)]
+      return tuple(out)
+   assert kind in ('sine_cycle_prefix','sine_cycle_prefix_tight'),kind
+   off,C,P,S=arg;N=[];D=[];rr0=[]
+   for e,f in zip(C,C[1:]+C[:1]):
+      a,b=edges[e],edges[f];tr=set(a)|set(b);assert len(tr)==3
+      N.append(ins(*b,next(iter(tr-set(b))),off));D.append(ins(*a,next(iter(tr-set(a))),off))
+   for i in range(len(C)):
+      a=N[i];b=D[P[i]]
+      if S[i]:b=one0+times(b)
+      rr0.append(form(a,times(b)))
+      if kind!='sine_cycle_prefix_tight' or P[i]!=i or S[i]:rr0.append(form(one0,times(a),times(b)))
+   out=[];pre=[]
+   for u in rr0:out.append(pre+[u]);pre=pre+[tuple(-z for z in u)]
+   return tuple(out)
+ def suf(path):
+    q=path.split('.');assert q[0]=='root';p='root';out=[]
+    for i in q[1:]:out.extend(children(p)[int(i)]);p+='.'+i
+    return out
+ return suf
+
+def solve_support(rows,inds,boxmap,targetcoord=87):
+  uniq=sorted(set(inds)|set(boxmap.values()))
+  A=np.asarray([rows[i] for i in uniq],dtype=float);sc=np.max(np.abs(A),axis=1);sc[sc==0]=1
+  b=np.zeros(88);b[targetcoord]=1
+  res=linprog(np.ones(len(uniq)),A_ub=-sparse.csr_matrix((A/sc[:,None]).T),b_ub=-b,bounds=(0,None),method='highs',options={'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9})
+  if not res.success:return None
+  w={}
+  for k,v in enumerate(res.x):
+     if v>1e-13:
+        w[uniq[k]]=F(float(v)).limit_denominator(10**12)/int(sc[k])
+  return w
+def certfix(rows,w,boxmap,boxbounds):
+  z=collections.defaultdict(F)
+  for i,q in w.items():
+     assert q>0
+     for j,v in enumerate(rows[i]):
+        if v:z[j]+=q*v
+  for j in range(87):
+     if z[j]<0:
+        a=-z[j];bi=boxmap[j];w[bi]=w.get(bi,F(0))+a;z[87]-=a*boxbounds[j];z[j]=0
+  if z[87]<=0 and not (z[87]==0 and z[86]>0):return None
+  den=math.lcm(*(a.denominator for a in w.values()))
+  ww={i:int(a*den) for i,a in w.items() if a}
+  g=math.gcd(*ww.values());ww={i:a//g for i,a in ww.items()}
+  t=[0]*88
+  for i,a in ww.items():
+     for j,v in enumerate(rows[i]):
+        if v:t[j]+=v*a
+  assert min(t)>=0 and (t[87]>0 or t[86]>0)
+  return {"weights":[[i,str(a)] for i,a in sorted(ww.items())],"coord":87 if t[87]>0 else 86,"den":"1","target":[[i,str(a)] for i,a in enumerate(t) if a]}
+
+
+import lzma,base64,os
+cl,*counts=map(int,sys.stdin.readline().split());make_constants('10.5')
+w,e,b=AT[cl][1][0]
+_,base,arcs=next(charts(w,e,b));print('base',len(base),flush=True)
+partial=json.loads('null')
+rr=[]
+for n in counts:
+ parts=[sys.stdin.readline().strip() for _ in range(n)]
+ rr.extend(json.loads(x) for x in lzma.decompress(base64.b64decode(''.join(parts))).splitlines())
+suf=suffixmaker(rr,w)
+ss=[]
+boxbounds={j:2 if j in (84,85) else 1 for j in range(87)};boxmap={}
+for j in range(87):
+ boxmap[j]=len(base);r=[0]*88;r[j]=1;r[87]=-boxbounds[j];base.append(tuple(r))
+# sparse chart LP row normalization
+def matrix(rows):
+ ii=[];jj=[];vv=[]
+ for i,r in enumerate(rows):
+   m=max(abs(a) for a in r)
+   if m==0:continue
+   for j,v in enumerate(r):
+     if v:ii.append(i);jj.append(j);vv.append(v/m)
+ return sparse.csr_matrix((vv,(ii,jj)),shape=(len(rows),88))
+B=matrix(base);S=matrix(ss);H=sparse.vstack([B,S],format='csr')
+def primal(H):
+ c=np.zeros(87);c[-1]=-1
+ res=linprog(c,A_ub=H[:,:87],b_ub=-H[:,87].toarray().ravel(),bounds=[(0,boxbounds[j]) for j in range(87)],method='highs',options={'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9})
+ return res
+
+# Every new branch is the published exact sine-cycle branch; optimization only chooses it.
+from itertools import permutations
+rank={}
+sig={t:1 if (w>>tn[t])&1 else -1 for t in tris}
+for t in tris:
+ a,b,d=t;names=[label(a,b),label(a,d),label(b,d)][::sig[t]]
+ for i,j in Cmb(names,2):rank[i,j]=1;rank[j,i]=0
+def ins(a,b,j,off):
+ i,l=label(a,j),label(b,j)
+ if rank[l,i]:i,l=l,i
+ return one0+diff(off+i,off+l) if a<j<b else diff(off+l,off+i)
+A=[(e,j) for e,(a,b) in enumerate(edges) for j in inds if j not in (a,b)]
+AI={a:i for i,a in enumerate(A)}
+arows=np.asarray([tuple(sum(c for k,c in ins(*edges[e],j,0) if k==i) for i in range(88)) for e,j in A],dtype=float)
+adj={e:[] for e in range(28)};ND={}
+for e,f in Cmb(range(28),2):
+ a,b=edges[e],edges[f];tr=set(a)|set(b)
+ if len(tr)!=3:continue
+ adj[e].append(f);adj[f].append(e)
+ ND[e,f]=(AI[f,next(iter(tr-set(b)))],AI[e,next(iter(tr-set(a)))])
+ ND[f,e]=ND[e,f][::-1]
+cycles={}
+for k in (3,4,5):
+ cc=[]
+ def visit(C):
+   s=C[0];e=C[-1]
+   if len(C)==k:
+    if s in adj[e]:cc.append(tuple(C))
+    return
+   for f in adj[e]:
+    if f>s and f not in C:visit(C+[f])
+ for e in range(28):visit([e])
+ cs=np.array(cc,dtype=np.int16)
+ nn=np.array([[ND[e,f][0] for e,f in zip(C,C[1:]+C[:1])] for C in cc],dtype=np.int16)
+ dd=np.array([[ND[e,f][1] for e,f in zip(C,C[1:]+C[:1])] for C in cc],dtype=np.int16)
+ cycles[k]=(cs,nn,dd)
+ print('cycles',k,len(cs),flush=True)
+
+pairs0=list(Cmb(range(28),2));adj0=direction_rank(w)
+okpairs={ij for ij in pairs0 if (adj0[ij[0]]>>ij[1]&1) or (adj0[ij[1]]>>ij[0]&1)}
+PAIR=[];PROJ=[]
+for Q in Cmb(range(28),4):
+ a,b,c,d=Q;pp=[((a,b),(c,d)),((a,c),(b,d)),((a,d),(b,c))]
+ for p,q in Cmb(range(3),2):
+  if all(ij in okpairs for ij in pp[p]+pp[q]):
+   PAIR.append(projective_factor_pairs(w,Q,p,q));PROJ.append((Q,p,q))
+J0=np.asarray(PAIR,dtype=np.int16)
+print('projective candidates',len(PROJ),flush=True)
+def choose_proj(x,best):
+ if not len(PROJ):return best
+ raw=[x[o+J0[:,:,1]]-x[o+J0[:,:,0]] for o in (0,28,56)]
+ for a,b in Cmb(range(3),2):
+  F0=np.concatenate((raw[a][:,:2],raw[b][:,2:]),axis=1)
+  F1=np.concatenate((raw[a][:,2:],raw[b][:,:2]),axis=1)
+  for s in (0,1):
+   L,R= (F0,F1) if not s else (F1,F0)
+   LN=np.minimum(L,1-L);RN=np.minimum(R,1-R)
+   pl=np.argsort(LN,axis=1);pr=np.argsort(RN,axis=1)
+   gap=np.min(np.take_along_axis(LN,pl,axis=1)-np.take_along_axis(RN,pr,axis=1),axis=1)
+   j=int(np.argmax(gap));score=float(gap[j]/8**.7)
+   if gap[j]<=1e-8 or (best is not None and score<=best[0]):continue
+   Q,p,q=PROJ[j];P=[-1]*4;S=[-1]*4
+   if s:p,q=q,p
+   for i,k in zip(pl[j],pr[j]):
+    P[i]=int(k);S[i]=int(R[j,k]>.5)
+   best=(score,['projective_sine_prefix',28*a,28*b,list(Q),p,q,P,S],float(gap[j]))
+ return best
+
+CROSS=np.asarray(crossing_slope_pairs(w),dtype=np.int16)
+CT=np.asarray(list(Cmb(range(len(CROSS)),3)),dtype=np.int16)
+unknown=np.asarray([not ((adj0[e]>>f&1) or (adj0[f]>>e&1)) for e,f in crossing_slope_pairs(w)])
+def choose_axis(x,best):
+ for off in (0,28,56):
+   delta=x[off+CROSS[:,0]]-x[off+CROSS[:,1]]
+   s=delta>0;st=(x[off+CROSS[:,0]]+x[off+CROSS[:,1]]-s)/2
+   lifts=-np.floor(st);start=st+lifts
+   Y=start[CT];order=np.argsort(Y,axis=1);I=np.take_along_axis(CT,order,axis=1);Y=np.take_along_axis(Y,order,axis=1)
+   gaps=np.column_stack((Y[:,1]-Y[:,0],Y[:,2]-Y[:,1],Y[:,0]+1-Y[:,2]))
+   val=np.min(np.minimum(gaps,.5-gaps),axis=1)
+   ordergap=np.where(unknown[I],np.abs(delta[I]),np.inf)
+   val=np.minimum(val,np.min(ordergap,axis=1))
+   score=val/(6+np.sum(unknown[I],axis=1))**.7
+   j=int(np.argmax(score))
+   if val[j]<=1e-8 or (best is not None and score[j]<=best[0]):continue
+   ids=list(map(int,I[j]));S=list(map(int,s[ids]));K=list(map(int,lifts[ids]))
+   branch=['axis_semicircle_triple',off,ids,S,K]
+   # Ensure this is actually an excluded LP point in the literal exact rows.
+   C0=axis_triple_args(w,branch[1:])
+   if not all(sum(float(a)*b for a,b in zip(row[-1],x))>1e-10 for row in C0):continue
+   best=float(score[j]),branch,float(val[j])
+ return best
+
+def choose_motion(x,best):
+   u=x[28:56]-x[:28]+1-x[84]
+   v=x[56:84]-x[:28]+1-x[85]
+   bank,H=motion_convex_tangents(r0);S=-u+v;D=-u-v;vv=[]
+   for k in (1,-1):
+      row=[k*u,-k*v,k*S-float(H)]
+      for m,b in bank:
+         M=float(m);B=float(b)
+         row.append((np.abs(D)-M*k*S-B)/(1+abs(M)))
+      vv.append(np.max(np.asarray(row),axis=0))
+   val=np.minimum(*vv)
+   i=int(np.argmax(val));g=float(val[i]);score=g/2**.7
+   if g>1e-8 and (best is None or score>best[0]):
+      best=score,['reciprocal_motion_convex',i],g
+   au,av=np.abs(u),np.abs(v)
+   gap=np.minimum(au[CROSS[:,1]]-au[CROSS[:,0]],av[CROSS[:,0]]-av[CROSS[:,1]])
+   i=int(np.argmax(gap));g=float(gap[i]);score=g/4**.7
+
+   if g>1e-8 and (best is None or score>best[0]):
+      best=score,['crossing_motion_compare',i],g
+   ae,af=au[CROSS[:,0]],au[CROSS[:,1]]
+   be,bf=av[CROSS[:,0]],av[CROSS[:,1]]
+   K=np.rint(10000*np.clip((ae+af)/np.maximum(be+bf,1e-18),1/float(r0),float(r0)))/10000
+   G=np.minimum(K*be-ae,af-K*bf)
+   score=G/(np.maximum(K,1)*4**.7)
+   i=int(np.argmax(score));g=float(G[i]);ss=float(score[i])
+   if g>1e-8 and (best is None or ss>best[0]):
+      best=ss,['crossing_angle_ratio',i,str(F(int(round(K[i]*10000)),10000))],g
+   s=np.abs(v-u);d=np.abs(u+v);R=d/np.maximum(s,1e-18)
+   # For equal-pair ratios, bisect only strict inconsistencies using rational k.
+   K=np.rint(10000*np.clip((R[:,None]+R[None,:])/2,1/10000,9999/10000))/10000
+   M=np.min
