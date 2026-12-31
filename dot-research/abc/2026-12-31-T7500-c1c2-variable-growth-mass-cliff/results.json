@@ -1,0 +1,118 @@
+{
+  "varyingGrowthCaps": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "hypergeometricCouplingChecks": 13452,
+  "checksByCap": {
+    "1": 288,
+    "2": 750,
+    "4": 1674,
+    "8": 3522,
+    "16": 7218
+  },
+  "ghostHalfBounds": 63028,
+  "goodSizeExponentCancelsCap": 11380,
+  "exactPhysicalRadialComparisons": 196416,
+  "growthClassifications": 40,
+  "polynomialCliffControls": [
+    {
+      "R": 16,
+      "eta": "1/4",
+      "H": 4,
+      "N": 192,
+      "contracted": 1,
+      "actual": 12,
+      "expanded": 60,
+      "classifiedLowGrowthByCap": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "R": 64,
+      "eta": "1/8",
+      "H": 8,
+      "N": 768,
+      "contracted": 1,
+      "actual": 12,
+      "expanded": 108,
+      "classifiedLowGrowthByCap": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "R": 256,
+      "eta": "1/16",
+      "H": 16,
+      "N": 3072,
+      "contracted": 1,
+      "actual": 12,
+      "expanded": 204,
+      "classifiedLowGrowthByCap": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "R": 1024,
+      "eta": "1/32",
+      "H": 32,
+      "N": 12288,
+      "contracted": 1,
+      "actual": 12,
+      "expanded": 396,
+      "classifiedLowGrowthByCap": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "R": 4096,
+      "eta": "1/64",
+      "H": 64,
+      "N": 49152,
+      "contracted": 1,
+      "actual": 12,
+      "expanded": 780,
+      "classifiedLowGrowthByCap": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}
