@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c252f5b13c0781cf985b08bc37e5d270398a2be82b422b002ebae73569da7f1b	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	503a216c7fc327a4835f31ee29a15eb9287e887bcf11c517b90cef4f77ce3e63	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1374,6 +1374,13 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c2
 2349	笔记	notes/2349_bounded_local_rank_on_both_ends_splits_into_bounded_rank_components.md	边上存向量，两端各自低秩，拆开顶点后整个连通分量低秩	2326,2345,2346,2347,2348,2324	-	492c8d6db8758eee447c269bb7b2d5600603b7353eb7ad9ee947ace3231fa2a6	-	-
 2350	笔记	notes/2350_local_parameters_for_simultaneous_point_and_line_motions.md	让点和线同时动，每类只留下常数个一阶方向	1655,1695,2349	-	28a7613d4f819f17c06ce82dd9c3e8bb9e34e5cefaf0b4337d0e5f43a9927d7e	-	-
 2351	笔记	notes/2351_eight_directions_are_sharp_for_two_horizontal_derivations.md	两种一维移动只多出一个交换子方向时，八维恰好足够	2345,2350	-	6dddad0d77557a1016011812f7ee009a6b7146c1277f56bd20c63082e0360e89	-	-
+2352	笔记	notes/2352_recovering_a_finite_cloud_by_differentiating_a_projection.md	对投影参数求导，用一组低次公式近似读出高维有限集	2153	-	6b92910d2c1a80f4af4f2a5513f7f21b11df16b4e1cc20b8e5ed6c8513349ad7	-	-
+2353	笔记	notes/2353_differentials_between_two_error_thresholds.md	在两个精度之间取微分，系数很大的导数也可参与	2345,2347	-	f4b944ef0ee0188b6e44fb0d56570edb10262f142e823252c9b7073f0fef76ed	-	-
+2354	笔记	notes/2354_integrating_residual_differentials_on_a_cell.md	先分格再沿路积分，把微分关系变成同组的误差界	2348,2353	-	b758e594cf2979e8f6828cb847ac9104b874ece1f40ba472c9efda1913f29f75	-	-
+2355	笔记	notes/2355_both_local_spaces_from_the_same_list_of_projection_derivatives.md	每端只有少数方向时，用同一组投影导数近似表示两端	2352,2353,2354,2347	-	c90efc8807b7b80901792375dde33e18ca10ac5443b387e4d9080dc260561100	-	-
+2356	笔记	notes/2356_alternating_at_two_ends_with_a_shared_precision_budget.md	两端之间有误差，仍可在整段路径上保住固定维数	2345,2353,2354,2355	-	98cac7de045c6928b8aad81c045f950bb4dcdc73bdad8d12f83532e4ae7f9172	-	-
+2357	笔记	notes/2357_all_edge_components_with_approximate_low_rank_at_both_ends.md	两端近似低秩也能保留全部边，精度的主幂损失可任意小	2349,2352,2355,2356	-	4ddaaafafb1e84c4bb12540aff9c27cc98ac2bc99f7d064c78bf973974a3b5c4	-	-
+2358	笔记	notes/2358_numerical_nullity_for_fixed_size_endpoint_systems.md	两端各有任意固定个未知量，极小奇异值的个数仍按度数三次方计	1695,1901,2350,2357	-	01b4f8757985746041046a801ec236e70b92e0114b4f9dd9788ef54818e85166	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1829,4 +1836,5 @@ contact_selectors_masks_and_homogeneous_recovery.py	复算	experiments/handbook_
 number_field_ratios_partial_covers_and_rowwise_moments.py	复算	experiments/handbook_20261223/number_field_ratios_partial_covers_and_rowwise_moments.py	2332–2337 二次数域换基、共线记录与有序三元组计数、子集覆盖和逐行命中数矩	2332,2333,2334,2335,2336,2337	-	2a0131115e855412c06d7aae9d4128de3fb78ba4167e2bfc4bbb7caa66aa4502	experiments/handbook_20261223/全量复算.txt#L1997-L2001	4b20c1a087d36b894c2a3539fac12455768146d48d717b28f4a587545470352f
 contact_elimination_limiting_bases_and_tuple_profiles.py	复算	experiments/handbook_20261223/contact_elimination_limiting_bases_and_tuple_profiles.py	2338–2344 接触矩阵的最高项配对、连续乘方、极限选基、参数命中指数和分离折线	2338,2339,2340,2341,2342,2343,2344	-	677095278f1c830c41646a482749c41db871ab4a13ccff542e06610dfc9c4bd9	experiments/handbook_20261223/全量复算.txt#L2003-L2008	41fa691265110c71ad66503204c494fcdd3e3a7676aa3da1c7ef9ac5e6156f1a
 two_sided_rank_contact_and_flag_derivations.py	复算	experiments/handbook_20261223/two_sided_rank_contact_and_flag_derivations.py	2345–2351 两端的秩、截断接触、交替方向导数和加权次数核	2345,2346,2347,2348,2349,2350,2351	-	c75197437caaf0c85044bb97189b2c77e1a8f59952e68668a2d6c9bdf6f740fe	experiments/handbook_20261223/全量复算.txt#L2010-L2015	d63911f10d06f714e7b857e377c5935c5fe9ba5306e814ef23a6023ec2f45725
+projected_roots_exterior_products_and_weighted_peeling.py	复算	experiments/handbook_20261223/projected_roots_exterior_products_and_weighted_peeling.py	2352–2358 投影近重根、有限组梯度与外积、两端分别计费的剥离	2352,2353,2354,2355,2356,2357,2358	-	6cbd51b7f2d74312d76adbf1b2fdc07616aa754a745b40ed6226b7e75a81ba63	experiments/handbook_20261223/全量复算.txt#L2017-L2020	83c73fe2d0ee288c66f29afd20e47a321fa99c66f1ccbd077596a5984268f1f0
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
