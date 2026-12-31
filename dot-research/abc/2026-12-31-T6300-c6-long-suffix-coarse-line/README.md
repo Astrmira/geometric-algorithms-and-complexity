@@ -1,0 +1,3 @@
+# C6 long-suffix integer coarse-line localization
+
+The two-height-per-count-column/suffix auxiliary grid preserves real designated facets and gives vanishing auxiliary fraction while forcing exact coarse integer collinearity of positive-curvature contacts. It does not give full micro-Y collinearity or eliminate all simplex facets. Root independently read the long-suffix and sparse grid arguments and ran the native exact replay: parsed JSONL MATCH. Large represented stocks are controlled by exact integer difference identities, not enumerated point-by-point.
