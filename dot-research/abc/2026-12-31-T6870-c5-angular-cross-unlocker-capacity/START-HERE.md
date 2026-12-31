@@ -1,0 +1,1 @@
+Run python restore-evidence.py for all three exact result files, or native commands in manifest.json for independent reproduction. Root checked exact bytes and SHA. Sharp angular unlocker and mixed trace necessary constraints, not general physical balanced closure or free H16.
