@@ -1,0 +1,23 @@
+{
+  "scope": "Global actual all-SPD nonelliptic C³ oval palette lower Omega(n^(6/5)/(log n)^(1/5)) whp and corresponding moments by coarser rare-guard scale h=n^-6/5 log^(1/5). Refutes earlier global loglog/log conjecture; new matching-order analytic upper conjecture clearly unproved. Finer local sharp theorem unchanged.",
+  "dependencies": [
+    "c4_nonellipse_oval_loglog_lower_final",
+    "c4_positive_curvature_oval_power_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "89e0f37807aeaa3bc4848025b6c7eb7d363805eb76219d7a0d7e0b431cf4c0a6",
+      "size": 11369
+    },
+    "check.py": {
+      "sha256": "113da3d3349bf0cec9a0b151a718705bd9dee71cfa3e0f856ff2a2c0e8b6b4c1",
+      "size": 2870
+    },
+    "result.txt": {
+      "sha256": "daec0fc21b131e956b5eb5f228ea5ecd1c52825188641fa0d015c3cc8938da01",
+      "size": 40
+    }
+  },
+  "replay": "python check.py",
+  "expected": "MATCH 72 1101258 10074 10074 1024 35840"
+}
