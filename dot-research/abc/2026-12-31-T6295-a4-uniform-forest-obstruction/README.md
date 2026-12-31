@@ -1,0 +1,3 @@
+# A4 weighted hard-edge forest necessity and uniform ≤14 obstruction
+
+A strict lower bound for the already specified microclone recipe class, not the unrestricted geometric extremum. No uniform stock of at most fourteen macros can beat 3/14 in that recipe (so it cannot improve 16/75). Weighted and larger scenarios remain open. Root read the analytic argument using the previous F2/F3 cap bounds and ran the exact rational uniform and weighted contrast replay, parsed MATCH.
