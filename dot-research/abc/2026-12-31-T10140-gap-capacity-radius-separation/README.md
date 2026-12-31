@@ -1,0 +1,3 @@
+# Inverse-gap query capacity and uniform all-radius separation
+
+A1: arbitrary planar direction supports obey the inverse-gap capacity order law, with a sharp fractal packing exponent s/(1+s) under explicit two-sided regularity assumptions; true finite physical neighbors/ray witness construction and collective upper. No empirical workload dimensionality is inferred. C5: one specially constructed ten-point stock near any nonumbilic C² point has no safe-five for unrestricted radii, but retains a safe-five for EVERY identical radius R simultaneously, even R varying with scale; the five-set may depend on R. Other supercritical saddle stocks can behave differently. Full proofs independently audited, native replays all passed.

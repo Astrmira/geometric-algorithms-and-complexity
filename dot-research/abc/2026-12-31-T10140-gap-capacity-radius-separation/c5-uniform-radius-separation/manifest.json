@@ -1,0 +1,26 @@
+{
+  "status": "exact local theorem; scope fixed constructed shape",
+  "files": [
+    "proof.md",
+    "verify_path.py",
+    "sweep.json",
+    "verify_all_pairs.py",
+    "verify_representatives.py"
+  ],
+  "dependencies": [
+    "../2026-12-31-T10095-focal-and-rational-dimension/c5-focal-ball-witness/manifest.json",
+    "../2026-12-31-T10125-arc-and-fixed-radius/c5-fixed-radius-local/manifest.json"
+  ],
+  "path_control": {
+    "events": 210,
+    "intervals": 211,
+    "min_safe": 2,
+    "min_adjacent_safe": 2
+  },
+  "oriented_pairs": {
+    "distinct_families": 82,
+    "max_union_five_covered": 251,
+    "three_families_cover_all": true
+  },
+  "scope": "Uniform in R(h)>0 for sufficiently small h after shape stretch. Distinct nonumbilic curvatures, local C2 surface. No global H16 theorem."
+}
