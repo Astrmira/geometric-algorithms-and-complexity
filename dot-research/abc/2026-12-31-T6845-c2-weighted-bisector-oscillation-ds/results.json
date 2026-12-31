@@ -1,0 +1,284 @@
+{
+  "banks": [
+    {
+      "name": "actual line 3 repeat 1",
+      "N": 19,
+      "M": 9,
+      "minRow": 3,
+      "maxRow": 3,
+      "lambda": 1,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 19
+    },
+    {
+      "name": "actual line 4 repeat 1",
+      "N": 28,
+      "M": 9,
+      "minRow": 4,
+      "maxRow": 4,
+      "lambda": 1,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 28
+    },
+    {
+      "name": "actual line 7 repeat 1",
+      "N": 55,
+      "M": 9,
+      "minRow": 7,
+      "maxRow": 7,
+      "lambda": 1,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 55
+    },
+    {
+      "name": "actual line 3 repeat 2",
+      "N": 19,
+      "M": 18,
+      "minRow": 3,
+      "maxRow": 3,
+      "lambda": 2,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 46
+    },
+    {
+      "name": "actual line 4 repeat 2",
+      "N": 28,
+      "M": 18,
+      "minRow": 4,
+      "maxRow": 4,
+      "lambda": 2,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 64
+    },
+    {
+      "name": "actual line 7 repeat 2",
+      "N": 55,
+      "M": 18,
+      "minRow": 7,
+      "maxRow": 7,
+      "lambda": 2,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 118
+    },
+    {
+      "name": "actual line 3 repeat 3",
+      "N": 19,
+      "M": 27,
+      "minRow": 3,
+      "maxRow": 3,
+      "lambda": 3,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 73
+    },
+    {
+      "name": "actual line 4 repeat 3",
+      "N": 28,
+      "M": 27,
+      "minRow": 4,
+      "maxRow": 4,
+      "lambda": 3,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 100
+    },
+    {
+      "name": "actual line 7 repeat 3",
+      "N": 55,
+      "M": 27,
+      "minRow": 7,
+      "maxRow": 7,
+      "lambda": 3,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 181
+    },
+    {
+      "name": "rational cubic trajectory",
+      "N": 22,
+      "M": 25,
+      "minRow": 2,
+      "maxRow": 5,
+      "lambda": 7,
+      "maxExclusiveAlternations": 1,
+      "wordLength": 86
+    },
+    {
+      "name": "interleaved true stars",
+      "N": 8,
+      "M": 6,
+      "minRow": 2,
+      "maxRow": 2,
+      "lambda": 1,
+      "maxExclusiveAlternations": 5,
+      "wordLength": 12
+    }
+  ],
+  "physicalSigns": 6106,
+  "bisectorChecks": 115779,
+  "exclusiveSignChecks": 27556,
+  "pairRunChecks": 6361,
+  "wordCompressionChecks": 4107,
+  "centerLineChecks": 354,
+  "sampleBanks": [
+    {
+      "s": 0,
+      "probabilities": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "badPairs": 22,
+      "W": "3/2",
+      "pairMass": "3/8",
+      "expectedBefore": "3/8",
+      "expectedAfter": "10101/65536",
+      "expectedCharge": "3/2",
+      "expectedDSWord": "74809/65536"
+    },
+    {
+      "s": 1,
+      "probabilities": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "badPairs": 5,
+      "W": "7/16",
+      "pairMass": "3/8",
+      "expectedBefore": "3/8",
+      "expectedAfter": "19/64",
+      "expectedCharge": "7/16",
+      "expectedDSWord": "15/8"
+    },
+    {
+      "s": 2,
+      "probabilities": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "badPairs": 1,
+      "W": "3/16",
+      "pairMass": "3/8",
+      "expectedBefore": "3/8",
+      "expectedAfter": "21/64",
+      "expectedCharge": "3/16",
+      "expectedDSWord": "297/128"
+    },
+    {
+      "s": 3,
+      "probabilities": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "badPairs": 1,
+      "W": "3/16",
+      "pairMass": "3/8",
+      "expectedBefore": "3/8",
+      "expectedAfter": "21/64",
+      "expectedCharge": "3/16",
+      "expectedDSWord": "297/128"
+    },
+    {
+      "s": 0,
+      "probabilities": [
+        "1/16",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/16",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "badPairs": 22,
+      "W": "75/256",
+      "pairMass": "3/64",
+      "expectedBefore": "3/64",
+      "expectedAfter": "2167425/67108864",
+      "expectedCharge": "75/256",
+      "expectedDSWord": "44151889/67108864"
+    },
+    {
+      "s": 1,
+      "probabilities": [
+        "1/16",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/16",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "badPairs": 5,
+      "W": "11/256",
+      "pairMass": "3/64",
+      "expectedBefore": "3/64",
+      "expectedAfter": "91/2048",
+      "expectedCharge": "11/256",
+      "expectedDSWord": "445/512"
+    },
+    {
+      "s": 2,
+      "probabilities": [
+        "1/16",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/16",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "badPairs": 1,
+      "W": "3/256",
+      "pairMass": "3/64",
+      "expectedBefore": "3/64",
+      "expectedAfter": "93/2048",
+      "expectedCharge": "3/256",
+      "expectedDSWord": "7601/8192"
+    },
+    {
+      "s": 3,
+      "probabilities": [
+        "1/16",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/16",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "badPairs": 1,
+      "W": "3/256",
+      "pairMass": "3/64",
+      "expectedBefore": "3/64",
+      "expectedAfter": "93/2048",
+      "expectedCharge": "3/256",
+      "expectedDSWord": "7601/8192"
+    }
+  ],
+  "sampleMasks": 2048,
+  "deletionChecks": 2048
+}
