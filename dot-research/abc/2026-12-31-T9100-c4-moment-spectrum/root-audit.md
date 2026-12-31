@@ -1,0 +1,2 @@
+# Independent audit
+Reviewed r independent saturation probes conditional on stock, the bounded moment integral, upper-semicontinuous envelope, finite derivative critical candidates (including flat pieces and endpoints), uniform Puiseux denominator bound and stability of actual saturation under constant changes of t. Native checker MATCH: 9 kink, 12005 interval objective, 630 moment/sup controls. These are auxiliary controls, not empirical evidence for unrestricted C-R1 rationality.
