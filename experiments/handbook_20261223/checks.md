@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 315 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 316 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -363,3 +363,9 @@
 | 313 | [opposite_chain_orders_and_single_tail_cost.py](opposite_chain_orders_and_single_tail_cost.py) | 2240–2242　单份尾部见证、条件选列、段内正反读序与增长余量 | [记录](全量复算.txt#L1911-L1914) |
 | 314 | [private_balance_tables_and_additive_energy_of_ratios.py](private_balance_tables_and_additive_energy_of_ratios.py) | 2243–2247　点私表分块、频繁差路径、三点分比和带重数四项碰撞 | [记录](全量复算.txt#L1916-L1919) |
 | 315 | [specified_states_closed_sums_and_denominators.py](specified_states_closed_sums_and_denominators.py) | 2248–2251　路径按态拼接、局部求交、八步分母与相位平均 | [记录](全量复算.txt#L1921-L1922) |
+
+## 第 316 至 316 组
+
+| 顺序 | 复算脚本 | 核对范围 | 输出 |
+|---|---|---|---|
+| 316 | [early_batches_marginals_and_torus_decoding.py](early_batches_marginals_and_torus_decoding.py) | 2252–2257　两点激活的分批覆盖、叶位掩码、两侧名单与模一逐字母读出 | [记录](全量复算.txt#L1924-L1928) |
