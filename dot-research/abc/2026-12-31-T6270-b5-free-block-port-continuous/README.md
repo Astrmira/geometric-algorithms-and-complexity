@@ -1,0 +1,3 @@
+# B5 free placement and full continuous projection
+
+Companion to T6265. For free-placement no-direct comparisons, local modules glue through actual facial wedges and the same exact port decomposition holds with free local prices, without common-rim order restrictions. Independent threshold-layer bridge preserves the full continuous old-inequality projection of a satisfiable signed network, not only its compatibility graph. Root read both proofs and executed the actual native replay, all 114 plane stocks and 2280 continuous vector checks parsed MATCH. Local free biconnected price remains open; rim/free local prices are not interchangeable.
