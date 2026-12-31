@@ -1,0 +1,24 @@
+{
+  "scope": "Every fixed Gevrey s>1 admits one fixed smooth positively curved atom-free oval with arbitrary slow normalized palette decay along subsequence; s=1 analytic exact log-fifth. Self-contained Cauchy Gevrey bump and exponentially small scaled amplitudes, true near-hyperbola lower inherited. Broader quasianalytic-class conjecture clearly unproved.",
+  "dependencies": [
+    "c4_smooth_atomfree_arbitrary_slow_decay_final",
+    "c4_full_physical_weak_pressure_transport_final",
+    "c4_global_analytic_sharp_log_fifth_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "4406b484e8c3253af701d3f6c8528a82f34b43129287d828645efa55c1927ad7",
+      "size": 17384
+    },
+    "check.py": {
+      "sha256": "338e1558de299d12ee7a1f9d74b102f375ef85977f629b5e09581f6b389be1da",
+      "size": 2144
+    },
+    "result.txt": {
+      "sha256": "2fd1e36222f4bdd56b44e67fd2eb21b837d5954464104a9fc753b6a1954273bc",
+      "size": 31
+    }
+  },
+  "replay": "python check.py",
+  "expected": "MATCH 600 2400 17200 15600 597"
+}
