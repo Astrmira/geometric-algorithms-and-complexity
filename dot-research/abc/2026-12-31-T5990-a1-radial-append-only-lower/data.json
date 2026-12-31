@@ -1,0 +1,698 @@
+{
+  "stats": {
+    "asserts": 595932,
+    "banks": 19,
+    "labels": 2100,
+    "badChecks": 2100,
+    "sinkChecks": 292228,
+    "distinctRadius": 2081,
+    "sameLayer": 3291,
+    "earlierLayer": 288937,
+    "unperturbedMargins": 2100,
+    "smallRowChecks": 976,
+    "smallRowSelected": 176
+  },
+  "banks": [
+    {
+      "d": 2,
+      "L": 8,
+      "N": 3,
+      "longitudinal": 3,
+      "transverse": 1,
+      "epsilon": [
+        "1",
+        "64"
+      ],
+      "small": {
+        "step": 1,
+        "selected": 3,
+        "ids": [
+          0,
+          1,
+          2
+        ]
+      },
+      "counts": {
+        "asserts": 24,
+        "banks": 1,
+        "labels": 3,
+        "badChecks": 3,
+        "sinkChecks": 3,
+        "distinctRadius": 2,
+        "sameLayer": 0,
+        "earlierLayer": 3,
+        "unperturbedMargins": 3,
+        "smallRowChecks": 3,
+        "smallRowSelected": 3
+      }
+    },
+    {
+      "d": 2,
+      "L": 16,
+      "N": 9,
+      "longitudinal": 9,
+      "transverse": 1,
+      "epsilon": [
+        "1",
+        "256"
+      ],
+      "small": {
+        "step": 1,
+        "selected": 9,
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "counts": {
+        "asserts": 126,
+        "banks": 1,
+        "labels": 9,
+        "badChecks": 9,
+        "sinkChecks": 36,
+        "distinctRadius": 8,
+        "sameLayer": 0,
+        "earlierLayer": 36,
+        "unperturbedMargins": 9,
+        "smallRowChecks": 9,
+        "smallRowSelected": 9
+      }
+    },
+    {
+      "d": 2,
+      "L": 32,
+      "N": 33,
+      "longitudinal": 33,
+      "transverse": 1,
+      "epsilon": [
+        "1",
+        "1024"
+      ],
+      "small": {
+        "step": 2,
+        "selected": 17,
+        "ids": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32
+        ]
+      },
+      "counts": {
+        "asserts": 1254,
+        "banks": 1,
+        "labels": 33,
+        "badChecks": 33,
+        "sinkChecks": 528,
+        "distinctRadius": 32,
+        "sameLayer": 0,
+        "earlierLayer": 528,
+        "unperturbedMargins": 33,
+        "smallRowChecks": 33,
+        "smallRowSelected": 17
+      }
+    },
+    {
+      "d": 2,
+      "L": 64,
+      "N": 129,
+      "longitudinal": 129,
+      "transverse": 1,
+      "epsilon": [
+        "1",
+        "4096"
+      ],
+      "small": {
+        "step": 4,
+        "selected": 33,
+        "ids": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          32,
+          36,
+          40,
+          44,
+          48,
+          52,
+          56,
+          60,
+          64,
+          68,
+          72,
+          76,
+          80,
+          84,
+          88,
+          92,
+          96,
+          100,
+          104,
+          108,
+          112,
+          116,
+          120,
+          124,
+          128
+        ]
+      },
+      "counts": {
+        "asserts": 17286,
+        "banks": 1,
+        "labels": 129,
+        "badChecks": 129,
+        "sinkChecks": 8256,
+        "distinctRadius": 128,
+        "sameLayer": 0,
+        "earlierLayer": 8256,
+        "unperturbedMargins": 129,
+        "smallRowChecks": 129,
+        "smallRowSelected": 33
+      }
+    },
+    {
+      "d": 2,
+      "L": 96,
+      "N": 289,
+      "longitudinal": 289,
+      "transverse": 1,
+      "epsilon": [
+        "1",
+        "9216"
+      ],
+      "small": {
+        "step": 6,
+        "selected": 49,
+        "ids": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          48,
+          54,
+          60,
+          66,
+          72,
+          78,
+          84,
+          90,
+          96,
+          102,
+          108,
+          114,
+          120,
+          126,
+          132,
+          138,
+          144,
+          150,
+          156,
+          162,
+          168,
+          174,
+          180,
+          186,
+          192,
+          198,
+          204,
+          210,
+          216,
+          222,
+          228,
+          234,
+          240,
+          246,
+          252,
+          258,
+          264,
+          270,
+          276,
+          282,
+          288
+        ]
+      },
+      "counts": {
+        "asserts": 84966,
+        "banks": 1,
+        "labels": 289,
+        "badChecks": 289,
+        "sinkChecks": 41616,
+        "distinctRadius": 288,
+        "sameLayer": 0,
+        "earlierLayer": 41616,
+        "unperturbedMargins": 289,
+        "smallRowChecks": 289,
+        "smallRowSelected": 49
+      }
+    },
+    {
+      "d": 2,
+      "L": 128,
+      "N": 513,
+      "longitudinal": 513,
+      "transverse": 1,
+      "epsilon": [
+        "1",
+        "16384"
+      ],
+      "small": {
+        "step": 8,
+        "selected": 65,
+        "ids": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104,
+          112,
+          120,
+          128,
+          136,
+          144,
+          152,
+          160,
+          168,
+          176,
+          184,
+          192,
+          200,
+          208,
+          216,
+          224,
+          232,
+          240,
+          248,
+          256,
+          264,
+          272,
+          280,
+          288,
+          296,
+          304,
+          312,
+          320,
+          328,
+          336,
+          344,
+          352,
+          360,
+          368,
+          376,
+          384,
+          392,
+          400,
+          408,
+          416,
+          424,
+          432,
+          440,
+          448,
+          456,
+          464,
+          472,
+          480,
+          488,
+          496,
+          504,
+          512
+        ]
+      },
+      "counts": {
+        "asserts": 265734,
+        "banks": 1,
+        "labels": 513,
+        "badChecks": 513,
+        "sinkChecks": 131328,
+        "distinctRadius": 512,
+        "sameLayer": 0,
+        "earlierLayer": 131328,
+        "unperturbedMargins": 513,
+        "smallRowChecks": 513,
+        "smallRowSelected": 65
+      }
+    },
+    {
+      "d": 3,
+      "L": 8,
+      "N": 6,
+      "longitudinal": 3,
+      "transverse": 2,
+      "epsilon": [
+        "1",
+        "64"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 60,
+        "banks": 1,
+        "labels": 6,
+        "badChecks": 6,
+        "sinkChecks": 15,
+        "distinctRadius": 5,
+        "sameLayer": 3,
+        "earlierLayer": 12,
+        "unperturbedMargins": 6,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 3,
+      "L": 12,
+      "N": 10,
+      "longitudinal": 5,
+      "transverse": 2,
+      "epsilon": [
+        "1",
+        "144"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 140,
+        "banks": 1,
+        "labels": 10,
+        "badChecks": 10,
+        "sinkChecks": 45,
+        "distinctRadius": 9,
+        "sameLayer": 5,
+        "earlierLayer": 40,
+        "unperturbedMargins": 10,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 3,
+      "L": 16,
+      "N": 27,
+      "longitudinal": 9,
+      "transverse": 3,
+      "epsilon": [
+        "1",
+        "256"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 837,
+        "banks": 1,
+        "labels": 27,
+        "badChecks": 27,
+        "sinkChecks": 351,
+        "distinctRadius": 26,
+        "sameLayer": 27,
+        "earlierLayer": 324,
+        "unperturbedMargins": 27,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 3,
+      "L": 24,
+      "N": 76,
+      "longitudinal": 19,
+      "transverse": 4,
+      "epsilon": [
+        "1",
+        "576"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 6080,
+        "banks": 1,
+        "labels": 76,
+        "badChecks": 76,
+        "sinkChecks": 2850,
+        "distinctRadius": 75,
+        "sameLayer": 114,
+        "earlierLayer": 2736,
+        "unperturbedMargins": 76,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 3,
+      "L": 32,
+      "N": 165,
+      "longitudinal": 33,
+      "transverse": 5,
+      "epsilon": [
+        "1",
+        "1024"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 27885,
+        "banks": 1,
+        "labels": 165,
+        "badChecks": 165,
+        "sinkChecks": 13530,
+        "distinctRadius": 164,
+        "sameLayer": 330,
+        "earlierLayer": 13200,
+        "unperturbedMargins": 165,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 4,
+      "L": 8,
+      "N": 3,
+      "longitudinal": 3,
+      "transverse": 1,
+      "epsilon": [
+        "1",
+        "64"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 21,
+        "banks": 1,
+        "labels": 3,
+        "badChecks": 3,
+        "sinkChecks": 3,
+        "distinctRadius": 2,
+        "sameLayer": 0,
+        "earlierLayer": 3,
+        "unperturbedMargins": 3,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 4,
+      "L": 16,
+      "N": 36,
+      "longitudinal": 9,
+      "transverse": 4,
+      "epsilon": [
+        "1",
+        "256"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 1440,
+        "banks": 1,
+        "labels": 36,
+        "badChecks": 36,
+        "sinkChecks": 630,
+        "distinctRadius": 35,
+        "sameLayer": 54,
+        "earlierLayer": 576,
+        "unperturbedMargins": 36,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 4,
+      "L": 24,
+      "N": 76,
+      "longitudinal": 19,
+      "transverse": 4,
+      "epsilon": [
+        "1",
+        "576"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 6080,
+        "banks": 1,
+        "labels": 76,
+        "badChecks": 76,
+        "sinkChecks": 2850,
+        "distinctRadius": 75,
+        "sameLayer": 114,
+        "earlierLayer": 2736,
+        "unperturbedMargins": 76,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 4,
+      "L": 32,
+      "N": 297,
+      "longitudinal": 33,
+      "transverse": 9,
+      "epsilon": [
+        "1",
+        "1024"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 89397,
+        "banks": 1,
+        "labels": 297,
+        "badChecks": 297,
+        "sinkChecks": 43956,
+        "distinctRadius": 296,
+        "sameLayer": 1188,
+        "earlierLayer": 42768,
+        "unperturbedMargins": 297,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 5,
+      "L": 8,
+      "N": 3,
+      "longitudinal": 3,
+      "transverse": 1,
+      "epsilon": [
+        "1",
+        "64"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 21,
+        "banks": 1,
+        "labels": 3,
+        "badChecks": 3,
+        "sinkChecks": 3,
+        "distinctRadius": 2,
+        "sameLayer": 0,
+        "earlierLayer": 3,
+        "unperturbedMargins": 3,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 5,
+      "L": 16,
+      "N": 9,
+      "longitudinal": 9,
+      "transverse": 1,
+      "epsilon": [
+        "1",
+        "256"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 117,
+        "banks": 1,
+        "labels": 9,
+        "badChecks": 9,
+        "sinkChecks": 36,
+        "distinctRadius": 8,
+        "sameLayer": 0,
+        "earlierLayer": 36,
+        "unperturbedMargins": 9,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 5,
+      "L": 24,
+      "N": 152,
+      "longitudinal": 19,
+      "transverse": 8,
+      "epsilon": [
+        "1",
+        "576"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 23712,
+        "banks": 1,
+        "labels": 152,
+        "badChecks": 152,
+        "sinkChecks": 11476,
+        "distinctRadius": 151,
+        "sameLayer": 532,
+        "earlierLayer": 10944,
+        "unperturbedMargins": 152,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    },
+    {
+      "d": 5,
+      "L": 32,
+      "N": 264,
+      "longitudinal": 33,
+      "transverse": 8,
+      "epsilon": [
+        "1",
+        "1024"
+      ],
+      "small": null,
+      "counts": {
+        "asserts": 70752,
+        "banks": 1,
+        "labels": 264,
+        "badChecks": 264,
+        "sinkChecks": 34716,
+        "distinctRadius": 263,
+        "sameLayer": 924,
+        "earlierLayer": 33792,
+        "unperturbedMargins": 264,
+        "smallRowChecks": 0,
+        "smallRowSelected": 0
+      }
+    }
+  ]
+}
