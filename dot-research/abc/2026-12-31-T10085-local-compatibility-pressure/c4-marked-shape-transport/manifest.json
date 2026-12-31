@@ -1,0 +1,29 @@
+{
+  "title": "Marked physical shape-transport measure LP lower for multiple conic atoms",
+  "scope": "Fixed C² positively curved oval, finite selected genuine conic atom groups, actual all-outsider SPD palette. Necessary lower via compactified shape graph, double-contact physical polynomials, marked renewal constraints. No exact general coefficient or LP sufficiency asserted.",
+  "files": {
+    "proof.md": {
+      "sha256": "6a5b8377541dc89ca4b9619c42f079049119858ce0061d070684ee01dbacf00a",
+      "bytes": 27026
+    },
+    "check.py": {
+      "sha256": "24473daf0f78a5b987648d84392d53ae09443519b72a3d85771584306e6d8d8f",
+      "bytes": 2724
+    },
+    "result.txt": {
+      "sha256": "aa5e35dd54cf4a5d795e192394af08a1c078f5c0ce2805a8895c6307ebf4b877",
+      "bytes": 29
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 4 480 6936 6936 5070 9",
+  "controls": "4 exact convolution integrals,480 sum slices,6936 circle double-contact values,6936 parabola values incl rank-degenerate,5070 hyperbola incl rank-one,9 actual midpoint wrong-sign exclusions",
+  "dependencies": [
+    "c4_line_conic_renewal_single_atom_constant_final",
+    "c4_common_index_multi_atom_exact_constant_final",
+    "c4_conic_atom_leading_decomposition_final",
+    "c4_two_atom_exact_max_sharing_final",
+    "c4_positive_curvature_oval_power_final",
+    "c4_opposite_hyperbola_index_obstruction_final"
+  ]
+}

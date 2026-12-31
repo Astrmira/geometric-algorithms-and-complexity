@@ -1,0 +1,25 @@
+{
+  "title": "Positive stochastic marked-interval pressure beyond all subset-packing marginal LPs",
+  "scope": "Independent abstract two-color three-mark Poisson interval model; true pressure strictly exceeds all subset-packing LP optimum for 0<z<=30w, explicit gap. Not claimed actual oval realization.",
+  "files": {
+    "proof.md": {
+      "sha256": "ea1a946c2c05b0be496bff42680965303c8304a06c1ab9cb24deee58a0c9e4e0",
+      "bytes": 14706
+    },
+    "check.py": {
+      "sha256": "7f9ccbeb858fc991358b81aaffe2d43c36f8e508eb129ca10239968f78ab97cc",
+      "bytes": 2047
+    },
+    "result.txt": {
+      "sha256": "36738d5b77a2fce7f2ab2c275b7e57b83bfafa750de919adff84f76c1e9cde2d",
+      "bytes": 18
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 84 1500 193",
+  "controls": "84 strict deterministic finite counterexamples,1500 exact colored covers and LP/gap lower controls,193 gap bound strictly stronger,conditional renewal gap beta ratio exact",
+  "dependencies": [
+    "c4_line_conic_renewal_single_atom_constant_final",
+    "c4_marked_shape_transport_lower_final"
+  ]
+}

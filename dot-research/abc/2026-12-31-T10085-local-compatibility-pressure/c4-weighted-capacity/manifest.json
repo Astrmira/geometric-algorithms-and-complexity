@@ -1,0 +1,25 @@
+{
+  "title": "Exact weighted local marked interval pressure and asymptotic color capacity",
+  "scope": "Independent finite-color marked Poisson interval families on one scalar line. Full asymptotic upper color-rate region exactly closed convex weighted pressure inequalities, and inhomogeneous continuous macro intensity/weight homogenization. No transverse global shape coupling or actual conic stock transfer asserted.",
+  "files": {
+    "proof.md": {
+      "sha256": "16ed0b03cd7e9c2863e8e47570a077ac95c2e9d1f62ea24722141002e71f4a80",
+      "bytes": 18904
+    },
+    "check.py": {
+      "sha256": "ad539778eb8d5e43a6a8fab56fc8b88bb8e19e036bb5c6df92c853ae766f138f",
+      "bytes": 2117
+    },
+    "result.txt": {
+      "sha256": "8208de35d7726ae659b8246b5b8366f19e5eed5ac0ac7e7c1c3eddafb6a4c29c",
+      "bytes": 25
+    }
+  },
+  "replay": "python check.py",
+  "result": "MATCH 700 4200 4200 4200",
+  "controls": "700 exact color frontier banks,4200 weighted independent support optima incl zero weights,4200 block cut inequalities,4200 added interval increment inequalities",
+  "dependencies": [
+    "c4_three_mark_pressure_lp_obstruction_final",
+    "c4_line_conic_renewal_single_atom_constant_final"
+  ]
+}
