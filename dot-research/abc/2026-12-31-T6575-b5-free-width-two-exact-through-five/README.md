@@ -1,0 +1,3 @@
+# B5: exact free no-direct width-two clique capacity through five paid pairs
+
+c₂(0)=1, c₂(1)=2, c₂(t)=t+2 for t=2..5. Complete finite Boolean bank classifiers BFS and independent NextClosure (all 224,716 closed t5 relations) exact same 80 survivors, all at-most-one selector + free bit; mandatory actual mate comparators and 8 forced width-two contacts yield physical K3,4 minor. Both native Node replays independently executed and matched frozen JSON. Thus all seven-color classes size≥5 exact price5; all eight-color classes size≥7 exact price6. Larger budgets general upper not claimed; original wider old-degree capacity unchanged. Independent filenames carry prefix `independent-`; their manifest is the original source-hash listing.

@@ -1,0 +1,10 @@
+'use strict';const assert=require('assert/strict'),crypto=require('crypto');
+function pop(x){x>>>=0;let c=0;while(x){x=(x&(x-1))>>>0;c++;}return c;}
+let P=Array.from({length:10},(_,a)=>{let M=0;for(let r=0;r<32;r++)if((r>>(a>>1)&1)===(a&1))M|=1<<r;return M>>>0;}),C=[],W=[];for(let a=0;a<10;a++){W.push(P[a]);for(let b=a+1;b<10;b++)if((a>>1)!==(b>>1)){C.push((P[a]|P[b])>>>0);W.push((P[a]&P[b])>>>0);}}
+let total=0,large=0,productive=0,distinct=0,tests=0,states=0,survivors=[],hist={};
+function closure(S){let B=0xffffffff>>>0;for(let x of C)if(((S&x)>>>0)===S)B=(B&x)>>>0;return B;}
+let lower=Array.from({length:32},(_,i)=>i===31?0x7fffffff:((1<<i)-1)>>>0);
+function next(B){for(let i=31;i>=0;i--){if(B>>>i&1)continue;let L=(B&lower[i])>>>0,D=closure((L|(1<<i))>>>0);if(((D&lower[i])>>>0)===L)return D;}return null;}
+function pack(B,k){let V=[...new Set(W.map(x=>(x&B)>>>0).filter(Boolean))],memo=new Map;function rec(S,k){states++;if(k===0)return true;if(pop(S)<k)return false;let K=S+':'+k;if(memo.has(K))return memo.get(K);let best=null,bit=0;for(let b=S;b;b=(b&(b-1))>>>0){let x=(b&-b)>>>0,L=V.filter(v=>(v&x)&&((v&S)>>>0)===v);if(best===null||L.length<best.length){best=L;bit=x;if(!L.length)break;}}let r=false;for(let x of best)if(rec((S^x)>>>0,k-1)){r=true;break;}if(!r)r=rec((S^bit)>>>0,k);memo.set(K,r);return r;}return rec(B,k);}
+let B=closure(0);assert.equal(B,0);while(B!==null){total++;hist[pop(B)]=(hist[pop(B)]||0)+1;if(pop(B)>=8){large++;if(P.every(x=>(B&x)!==0)){productive++;let L=P.map(x=>(B&x)>>>0);if(new Set(L).size===10){distinct++;tests++;if(pack(B,8))survivors.push(B);}}}B=next(B);}
+let result={total,large,productive,distinct,tests,states,hist,survivors:survivors.sort((a,b)=>a-b)};let sha=crypto.createHash('sha256').update(JSON.stringify(result)).digest('hex');console.log(JSON.stringify({...result,sha}));
