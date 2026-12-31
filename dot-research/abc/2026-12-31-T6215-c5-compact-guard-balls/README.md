@@ -1,0 +1,3 @@
+# C5 exact compact guard unions
+
+Root independently regenerated all six output hashes (guard, boundary, all four chart scans), matching the attached manifest. The reachable union is strictly open and the radius threshold is sharp; main7 four-chart scan is a negative test of sufficient method only. No unrestricted H(16,3) conclusion. Large generated evidence is reproducible with exact standard-library scripts.

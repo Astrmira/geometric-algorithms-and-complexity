@@ -1,0 +1,79 @@
+{
+  "entry": "python guard.py > replay.json; python boundary.py > boundary.replay.json; for i in 0 1 2 3; do python scan.py \"$i\" > \"scan$i.json\"; done",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "faa8873794b2a277d1101c122bac6bb866aa3e7da6819a80b4053b4c0546ad36",
+      "bytes": 12778,
+      "stored_note": true
+    },
+    {
+      "name": "guard.py",
+      "sha256": "2ab4da67af31b70c4d30e18a6660097ce8380dbbb74abfb622dac70fced470ba",
+      "bytes": 4742,
+      "stored_note": true
+    },
+    {
+      "name": "scan.py",
+      "sha256": "bc539c91492fbd41dd47cb85e9aa9aa1b411b61458f16343dc5d09f544f233e6",
+      "bytes": 2731,
+      "stored_note": true
+    },
+    {
+      "name": "boundary.py",
+      "sha256": "e07ff915c509146d93d80a5b63314ce8924474e822dcea28786f731c4f07db40",
+      "bytes": 880,
+      "stored_note": true
+    },
+    {
+      "name": "main7.json",
+      "sha256": "415c0987b904e26cfd10129fbe2b504d641352e845532e7f43a758c3b732bcb4",
+      "bytes": 451,
+      "stored_note": true
+    },
+    {
+      "name": "boundary.replay.json",
+      "sha256": "d5827b52ab06717337ac8ce694c1c3392155e6c6f6fc9910ee6666e337aba07b",
+      "bytes": 863,
+      "stored_note": true
+    },
+    {
+      "name": "replay.json",
+      "sha256": "38630190d76650d6c0b89ec88ac4499fdee31233d9d35b2d47165b2a9538de4a",
+      "bytes": 247902,
+      "stored_note": false
+    },
+    {
+      "name": "scan0.json",
+      "sha256": "1a940cfbffad0a2444bf6223b24fdca1030bfe203c27dcfbc91d228d96b1be04",
+      "bytes": 37862,
+      "stored_note": false
+    },
+    {
+      "name": "scan1.json",
+      "sha256": "e01cf6c93ea8b227dbe5a53d0e00b6170974535c7f994e44e8737c5210407ef9",
+      "bytes": 38273,
+      "stored_note": false
+    },
+    {
+      "name": "scan2.json",
+      "sha256": "72dca230a2b14bb16540727fc8ed45927c94baf684ee880c7e75c2dac9a9d223",
+      "bytes": 38366,
+      "stored_note": false
+    },
+    {
+      "name": "scan3.json",
+      "sha256": "f92e6301a1f7badfe0ff0dabcf6be7bb49fdb5dbe9798a8374a21dc5746e6ecb",
+      "bytes": 38279,
+      "stored_note": false
+    }
+  ],
+  "dependencies": [
+    "core.py",
+    "input.json",
+    "circuits.py",
+    "limit.py",
+    "glue.py"
+  ],
+  "scope": "Exact compact-center reachable union; main7 chart scan is negative method control only"
+}
