@@ -1,0 +1,5 @@
+const fs=require("fs"),path=require("path"),base=process.argv[2]||__dirname,C=JSON.parse(fs.readFileSync(path.join(base,"anchor-matchings.json"),"utf8"));
+let L=[];for(let S=1;S<8;S++)for(let w=0;w<64;w++){let ds=[w>>4,(w>>2)&3,w&3];if(ds.some((x,i)=>(S>>i&1)&&x!==0))continue;L.push(Array.from({length:4},(_,t)=>ds.map((x,i)=>(S>>i&1)?t:x).reduce((a,x)=>4*a+x,0)))}
+let checks=0;const ck=(x,m)=>{checks++;if(!x)throw Error(m+" "+checks)};ck(L.length===61&&C.length===61&&new Set(C.map(x=>x.k)).size===61,"anchors");
+for(let {k,count,M} of C){ck(k>=0&&k<61&&count===60&&M.length===60,"full matching");ck(new Set(M.map(x=>x[0])).size===60&&new Set(M.map(x=>x[1])).size===60,"matching distinct");for(let [j,w] of M){ck(j>=0&&j<61&&j!==k&&!L[k].includes(w)&&L[j].includes(w),"incidence outside anchor")}}
+console.log(JSON.stringify({lineUniverse:61,labels:64,anchors:61,coveredPerAnchor:60,matchingIncidences:3660,hallSlack:3,checks},null,2));
