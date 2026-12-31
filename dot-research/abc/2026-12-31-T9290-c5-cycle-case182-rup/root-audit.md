@@ -1,0 +1,2 @@
+# Root independent exact proof
+Native original necessary formula matches 777310 vars / 6862539 clauses, common-body SHA a425c3e4da551ed5c07a2d6ac647ffbf3432ac60146b66200875dacc76a2a283 and full DIMACS SHA de0f1f7e0369e23ebe540dd8c15c70cfcdbd45c4ccd5e6fd14827831ec454aed. Case raw index and local link rows, all fragments, 14244 retained indices, 11238 units, 3188 mapped core and 85 lifted RUP additions to empty verified. Only case182 one orbit/five masks; cumulative109/185 orbits,283/451 masks excluded;76/168 remain. Unrestricted H16 remains open.
