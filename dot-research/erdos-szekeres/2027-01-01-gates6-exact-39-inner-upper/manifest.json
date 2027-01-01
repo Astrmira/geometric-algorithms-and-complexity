@@ -1,0 +1,39 @@
+{
+  "title": "Exact three-edge gate upper bound 39 inner points",
+  "scope": "K=6 opposite gate; no universal 26 closure",
+  "files": {
+    "base-cores.json": {
+      "bytes": 19776,
+      "sha256": "9764cbbafb70e02524f77bf5ddc06f672b0747b3335376f7905f002001ed25e2"
+    },
+    "check.py": {
+      "bytes": 2356,
+      "sha256": "8bb3b84762925109fe731035cba5b865708ebae746793b6742976e892ade6bfb"
+    },
+    "full-cores.json": {
+      "bytes": 53892,
+      "sha256": "8633e5ce53f0341fdec75fb18040fbf777cb7ddd9e89fa77dfbe7b3148e4f724"
+    },
+    "hit.cpp": {
+      "bytes": 3537,
+      "sha256": "cd9f1c13677faa4249c9a009c1b37acfad3dbb863b33f36a1b349e4d63316b21"
+    },
+    "proof.md": {
+      "bytes": 19477,
+      "sha256": "091a431663be19908d1592472d42fdd7ad45aa653af580a4487ee18b24f8b7ee"
+    },
+    "propagate.cpp": {
+      "bytes": 11086,
+      "sha256": "ea5a8d099e0039c53b97780df4824aa8e9d620dd00bc1af663505baca105eef5"
+    }
+  },
+  "replay": "python check.py (C++17 and Python standard library)",
+  "outer": "632 base -> 1512 symmetric; exact branch proof 2718860 nodes",
+  "optional_RUP": {
+    "raw_bytes": 76090939,
+    "raw_sha256": "447be3eaff36bb4bdf2317fa596674b0cbc6564dab315a9ea30f537bc0de549e",
+    "raw_records": 1459563,
+    "local_packed_file": "es_gate40_rup.b64",
+    "packed_bytes": 20409088
+  }
+}
