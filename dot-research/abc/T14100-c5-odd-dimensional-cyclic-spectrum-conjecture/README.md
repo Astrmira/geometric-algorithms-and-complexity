@@ -1,0 +1,1 @@
+Explicitly unproved conjecture on individual fixed shallow ordinary-ball levels. See exact baseline and finite counterexample, prior established T14085 parity transport theorem, T13965 and T14045 partial bounds. Not a proof, no H16 closure.
