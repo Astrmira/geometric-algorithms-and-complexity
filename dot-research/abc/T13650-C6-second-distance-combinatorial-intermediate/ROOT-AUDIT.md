@@ -1,0 +1,1 @@
+Root reviewed universal rank-two block reversal, balanced alternation and all contraction cases; exact native search-check.js full JSON MATCH for 2,185 distinct realizable sign stocks and 4,972 second-distance endpoints. The intermediate is a valid uniform neighborly oriented matroid, not proved real. Unique order per fixed decomposition, ell=2 may have two decompositions.
