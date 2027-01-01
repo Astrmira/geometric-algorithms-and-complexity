@@ -1,0 +1,62 @@
+{
+  "title": "Global all-cut sign decision conjecture and exact finite through seven-root classification",
+  "scope": "ordinary B5; all-size NECESSITY proved, sufficiency conjectural",
+  "dependencies": [
+    {
+      "file": "cut-interval.js",
+      "sha256": "86c8cc272cee14486b117c3b5478ac9edee1cd2843b9b642c0d98c9960d3b4c4"
+    },
+    {
+      "file": "prior-spine.js",
+      "sha256": "19ae7122f19a0f7bd2188b7ff7cb1048f0369803f513c374fde3b3b62fc17496"
+    }
+  ],
+  "commands": [
+    "copy verified cut-interval.js next to all-cut-sign.js",
+    "cat ../T15365-b5-general-branched-cover-feasibility/replay.js.part1 ../T15365-b5-general-branched-cover-feasibility/replay.js.part2 > prior-spine.js",
+    "node audit-all-cut.js prior-spine.js exact6 > exact6.json",
+    "node audit-all-cut.js prior-spine.js exact7 > exact7.json",
+    "node audit-all-cut.js prior-spine.js lex7 > lex7.json",
+    "node audit-all-cut.js prior-spine.js dense8 > dense8.json",
+    "node audit-all-cut.js prior-spine.js maximal > maximal.json",
+    "node audit-all-cut.js prior-spine.js branchmin > branchmin.json"
+  ],
+  "files": {
+    "proof-conjecture.md": {
+      "sha256": "ce66ea177eb1b5e76acfd578ede25f0a3a3552c06c8dc5c5375ff5f87a7ded9d",
+      "bytes": 12351
+    },
+    "all-cut-sign.js": {
+      "sha256": "445d8ac3ab5bab66a9a2b275fa7c88a30e955f1945606bc3c8d521e44bd9557f",
+      "bytes": 1039
+    },
+    "audit-all-cut.js": {
+      "sha256": "d917e3d44dc625152aaae1ccb6f5d8e1e7993d20127c0ab6ac6ee6dd3fb0958f",
+      "bytes": 10541
+    },
+    "exact6.json": {
+      "sha256": "6347290eb03ff9299100e826c5e1c8f572a960e569d8d09d51c895b02e1e1388",
+      "bytes": 274
+    },
+    "exact7.json": {
+      "sha256": "c9b1eeb8cc8537e4c367f853a7ee733b46de4fe3a0cf60beb56daad0bcca7f17",
+      "bytes": 182
+    },
+    "lex7.json": {
+      "sha256": "ea5c0c6f956d329d69b68f63a1ceca0d90d34416972816b94c1c2d16b1fdef74",
+      "bytes": 123
+    },
+    "dense8.json": {
+      "sha256": "6465e93969fd2cdda21462872e854f8b21381c3743ff8480b962289f01b53173",
+      "bytes": 162
+    },
+    "maximal.json": {
+      "sha256": "cf2b8a3970c3b709ee75606eebc25f92779c8e424740a777dbb5f26f8c067f30",
+      "bytes": 1646
+    },
+    "branchmin.json": {
+      "sha256": "d6d80197e1254898d4baa42ed6732ff3c8180ee02e711c7e1c37633dc9572e43",
+      "bytes": 135
+    }
+  }
+}
