@@ -1,0 +1,45 @@
+{
+  "proof": "proof.md",
+  "controls": "controls.md",
+  "base_stock": "../T12335-C5-small-14-exact-Delaunay-cone/manifest.json",
+  "artifacts": [
+    {
+      "path": "mixed-mod-audit.py",
+      "sha256": "bbe4f53b7e09a51ac245824d46ff033418b6382479cd5e2df03992e0bd1f884c",
+      "bytes": 3158
+    },
+    {
+      "path": "mixed-mod-audit.json",
+      "sha256": "a8f98557a44d4ae1d63d1e25aeff7c5c2acdf6e3a2d6fe1b380f6dd309e64aee",
+      "bytes": 1022
+    }
+  ],
+  "results": {
+    "general_k_sites": "14k",
+    "local_germ": "R^(15k) x C_(7,7)^k",
+    "transverse_join": "(S^6 x S^6)^{*k}",
+    "total_reduced_link_Betti": "3^k",
+    "torsion_free": true,
+    "local_homology_degrees": "22k+6r, rank binom(k,r)2^(k-r)",
+    "native_controls": [
+      {
+        "sites": 28,
+        "mixed4": 18473,
+        "mixed5": 94276,
+        "roots": 2,
+        "failures": 0
+      },
+      {
+        "sites": 42,
+        "mixed4": 108927,
+        "mixed5": 844662,
+        "roots": 2,
+        "failures": 0
+      }
+    ]
+  },
+  "replay": [
+    "python3 mixed-mod-audit.py"
+  ],
+  "scope": "actual full ordinary Delaunay local products; not universality or global disconnectedness"
+}

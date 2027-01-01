@@ -1,0 +1,16 @@
+# Native rigid-placement controls on 28 and 42 actual sites
+
+Use the already exact 14-point algebraic Clifford stock. The selected rational unit quaternion rotations (normalize each quaternion) are q₀=(1,0,0,0), q₁=(1,2,3,4), q₂=(2,3,5,7). Their exact rational rotation matrices are verified orthogonal with determinant 1. Use translations t₀=(0,0,0), t₁=(1000000,300000,700000), t₂=(−800000,2000000,100000). Pairwise translation distances are strictly greater than 10^6.
+
+## Physical separation
+
+The base 14-point exact hull packet gives strict lower bound >1/10000 on the absolute supporting determinant of each tetrahedral facet against every outside label, hence against the pole for every finite one. Its exact cap-pole angular gap ρ−max_i(c_i·N₀)>1/50. For any original site x=p_T/ρ on the unit sphere, some incident center c_i has c_i·x=ρ so c_i·(x−N₀)>1/50. Since |c_i|=1, |x−N₀|>1/50. Thus the finite stereographic site norm satisfies |y|²=(1+x·N₀)/(1−x·N₀), giving |y|≤2/|x−N₀|<100.
+
+The seven six-site empty spheres already have centers and radii bounded by 1/(ρ−c_i·N₀)<50. For every finite tetrahedral supporting facet use its four points on S³_ρ and take the 4D normal n given by three-vector cofactors of point differences. Its norm ≤(2ρ)^3<8 (Hadamard for the exterior product). Write d=n·p at this facet. In stereographic coordinates its plane equation coefficient on quadratic height is γ=n·N₀−d/ρ. The absolute facet determinant against the 4D pole is ρ|γ|>1/10000 by the exact hull audit, and ρ<1; hence |γ|>1/10000. The ordinary sphere center magnitude and its radius are each ≤|n|/|γ|<80,000 (radius²=(|n|²−(d/ρ)²)/γ²). Thus every finite original sphere ball lies near its cluster within C+R<160,000 of the unrotated group origin. Every site in another group is distance >1,000,000−100−80,000 from the first ball center, much larger than 80,000. All original finite Delaunay cells therefore remain strictly empty of all other-group sites.
+
+## Independent finite mixed-determinant signs
+
+Use exact cyclotomic finite field p=2000000000153 from the small base stock, ζ=1111742743656, i=122555298454, roots ±ρ=138259500937 and1861740499216. The actual stereographic coordinates are rational functions in the cyclotomic coefficients and ρ, and the chosen rigid motions have rational coefficients. All denominators tested nonzero mod p for both roots. If an actual mixed determinant were zero then its product with the conjugate −ρ rational expression would be zero in the base cyclotomic field (clear the nonzero denominators); testing both reductions nonzero certifies the strict algebraic nonzero claim. Exact integer modular determinants for ALL mixed subsets:
+* 2 copies / 28 sites: 18,473 mixed affine four-determinants and 94,276 mixed five-lift determinants per root; zero failures.
+* 3 copies / 42 sites: 108,927 mixed affine four-determinants and 844,662 mixed five-lift determinants per root; zero failures.
+Pure within-copy affine signs are already GP by the base certificate. This control handles every mixed 4- and 5-subset, not a random sample. Physical separation plus the general product proof then guarantee the entire local realization stratum is the prescribed product, without needing to list the many extra strict mixed tetrahedra. The general k proof is not inferred from finite k=2/3 controls.
