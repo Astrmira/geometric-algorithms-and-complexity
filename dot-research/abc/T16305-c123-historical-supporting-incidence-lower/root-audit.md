@@ -1,0 +1,3 @@
+# Root source and replay audit
+
+Read Edelsbrunner–Sharir 1991 printed p254 H.i–H.iii and p262 conclusion via actual PDF; verified Ziegler 2004 Prop5.1 pp7–8 explicit P=r n^{r−1} prism facets and 2n vertices/facet. Polar extremality argument satisfies no three hyperplanes sharing 2-flat; balanced padding checked. Native integer replay matched 218,406 controls, only r=2 product cases plus arithmetic/normal padding, not reconstruction of Ziegler high-r. This is a credited corollary of an existing theorem addressing a historic lower-bound gap, not a new construction or present-day full incidence closure.

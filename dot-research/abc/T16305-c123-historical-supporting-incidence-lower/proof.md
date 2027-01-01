@@ -1,0 +1,31 @@
+# Historical consequence of Ziegler's projected products: superlinear selected supporting incidences in R^4
+Status: a direct consequence of an existing 2004 theorem, not a new polytope construction. No priority claim and no assertion that the 1991 problem is currently open. This is separate from ordinary ball nets.
+
+## Exact historical hypotheses and primary sources
+Edelsbrunner and Sharir, "A Hyperplane Incidence Problem with Applications to Counting Distances", in *Applied Geometry and Discrete Mathematics: The Victor Klee Festschrift*, DIMACS Series 4 (1991), pp. 253–263.
+Primary PDF: https://pub.ista.ac.at/~edels/Papers/1991-01-HyperplaneIncidence.pdf .
+Printed p. 254, section 2, specifies I(m,n) for m points and n hyperplanes in R^4: no collinear triple of points; no triple of the hyperplanes with a common two-dimensional affine flat; every hyperplane supports a closed halfspace which contains the point stock. Printed p. 255 discusses the polar dual interpretation of the two general-position restrictions. Printed p. 262, conclusion, mentions the then-unknown superlinear lower and the remaining upper/lower gap. The original hypotheses do not require general position of all hyperplane normals in the stronger sense of no four coplanar. We do not treat that stronger separate restriction, nor the 3D sphere incidence problem in the paper.
+
+Ziegler, "Projected products of polygons", *Electronic Research Announcements of the American Mathematical Society* 10 (2004), 122–134; primary preprint https://arxiv.org/pdf/math/0407042 (arXiv:math/0407042).
+Theorem 1.1, preprint printed p. 2: for even n>=4 and r>=2, a suitable deformed product of r n-gons projects to a 4-polytope, preserving the product's graph and all polygonal 2-faces.
+Proposition 5.1 and its proof, printed pp. 7–8: the projected polytope has N=n^r vertices, P=r n^(r-1) prism facets (each having 2n vertices), and C=(r-2)n^r/4 cube facets. The prism count here is a count of actual supporting facets, not merely lower-dimensional faces. The flag incidence calculation in the proof is f03=8C+2nP.
+
+## Consequence
+For every sufficiently large integer m the original I(m,m) satisfies
+I(m,m) >= c m ln(m)/ln ln(m)
+for an absolute positive c. In particular the historic absence of a superlinear lower cannot persist for the literal original R^4 incidence problem.
+
+Take the vertex set V of the projected product Q and let H be just its P prism-facet hyperplanes; put N=|V| and M=|H|. We do not count the cube facets. Every selected prism facet contains exactly 2n vertices, so the incidence count is
+I=2nM=2rN, M=rN/n.
+All vertices of Q are extreme, so no three are collinear: among three distinct collinear points one is in the segment of the other two. Every supporting facet gives the required containing closed halfspace. It remains to verify the hyperplane condition, since a general collection of nonparallel hyperplanes need not satisfy it.
+
+Translate an interior point of Q to the origin. Each facet has a unique normalized equation a dot x=1, with Q in a dot x<=1. Each such a is itself an extreme point of the polar polytope Q^circ. An elementary argument: if a is a nontrivial convex combination of distinct polar points, evaluating at every point of the original facet forces equality for both polar points. Four affinely independent vertices of the original facet determine the normalized normal uniquely, a contradiction. Indeed their affine span is a 3-flat disjoint from the origin, so they are linearly independent. Thus the distinct normals a form a set with no collinear triple. If three selected hyperplanes shared an affine 2-flat, their normals would lie in the dimension-2 linear annihilator of its direction. Evaluating all three at any point x0 of that flat gives a dot x0=1. Intersecting this dimension-at-most-2 vector space with that nonzero affine equation gives dimension at most one. This forces a triple of distinct collinear polar vertices, impossible. Hence all three original requirements hold exactly.
+
+For a balanced infinite sequence choose r even and n=r. Then M=N=r^r exactly, and I=2rN, with r=Theta(ln N/ln ln N).
+
+For all sufficiently large m, choose the largest even r with r^r<=m. Then m<(r+2)^(r+2)<(2r)^r for all sufficiently large r: the ratio (r+2)^(r+2)/(2r)^r tends to zero, since (1+2/r)^r<=e^2. Choose the largest even n in [r,2r] with n^r<=m. Thus N=n^r<=m and m<(n+2)^r; in particular m/N<=(1+2/n)^r<=e^2. Also N/2<=M=rN/n<=N<=m. Finally r=Theta(ln m/ln ln m).
+
+Pad V to m points by choosing distinct generic points strictly inside Q, avoiding the finitely many lines through all previously selected pairs at each step. The same hull, all original supporting facets, and their incidences survive. Pad H to m distinct normalized hyperplanes by choosing a new vector a in a sufficiently small open ball about zero, avoiding zero and the finitely many affine lines through previously chosen pairs of normals at each step. Such a satisfies a dot p<1 for every stock point p. The same normalization argument proves the hyperplane condition for the enlarged family. If one additionally wants every added hyperplane to touch the stock, this also works by choosing new normals in the relative interior of any fixed full 3-dimensional polar facet, avoiding the old normals and all finitely many forbidden lines; the plane then contains the corresponding original vertex. This optional stronger choice is not needed by the printed hypotheses. The incidence count is at least 2rN>=2e^(-2)rm. This completes the consequence.
+
+## Scope and provenance
+The construction and its facet counts are Ziegler's, not ours. Only the explicit restriction to the prism family, verification of the old incidence hypotheses, and elementary balanced padding are given here. No claim of the first observation is made. Focused contemporary web searches for Edelsbrunner–Sharir supporting incidences, Ziegler projected products, and prism-facet incidence did not identify an explicit statement of this particular corollary; that is not evidence of novelty or still-open status. A lower bound of order m ln(m)/ln ln(m) neither matches the 1991 upper bound nor settles the remaining incidence gap. We do not claim any inscribability of these 4-polytopes, any 3D Euclidean sphere result, or any solution of C1/C2.
