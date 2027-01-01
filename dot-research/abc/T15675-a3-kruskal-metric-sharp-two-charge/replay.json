@@ -1,0 +1,348 @@
+{
+  "metric_families": {
+    "Euclidean": {
+      "beta": 1896,
+      "labels": 1580,
+      "missing_T": 130,
+      "nonRNG": 1881,
+      "runs": 159
+    },
+    "l1": {
+      "beta": 2094,
+      "labels": 1407,
+      "missing_T": 101,
+      "nonRNG": 1911,
+      "runs": 150
+    },
+    "linf": {
+      "beta": 2862,
+      "labels": 1620,
+      "missing_T": 99,
+      "nonRNG": 2469,
+      "runs": 150
+    },
+    "near-equilateral": {
+      "beta": 2739,
+      "labels": 1521,
+      "missing_T": 78,
+      "nonRNG": 2364,
+      "runs": 150
+    },
+    "shortestpath": {
+      "beta": 1962,
+      "labels": 1398,
+      "missing_T": 67,
+      "nonRNG": 1818,
+      "runs": 150
+    }
+  },
+  "samples": [
+    {
+      "E": 4,
+      "S": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "TG": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "beta": 1,
+      "events": [
+        {
+          "cross_edges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "edge": [
+            0,
+            3
+          ],
+          "edge_in_G": true,
+          "partner": null,
+          "r": 1,
+          "selected": [
+            0,
+            3
+          ]
+        },
+        {
+          "cross_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "edge": [
+            1,
+            2
+          ],
+          "edge_in_G": true,
+          "partner": null,
+          "r": 1,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "cross_edges": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "edge": [
+            0,
+            1
+          ],
+          "edge_in_G": false,
+          "partner": [
+            1,
+            3
+          ],
+          "r": 4,
+          "selected": [
+            0,
+            2
+          ]
+        }
+      ],
+      "missing_T": 1,
+      "n": 4,
+      "nonRNG": 2,
+      "tag": "rectangle-sharp",
+      "weight2_RT": 5,
+      "weight2_nonRNG": 10
+    },
+    {
+      "E": 6,
+      "S": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "TG": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "beta": 1,
+      "events": [
+        {
+          "cross_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "edge": [
+            1,
+            2
+          ],
+          "edge_in_G": true,
+          "partner": null,
+          "r": 680,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "cross_edges": [
+            [
+              4,
+              5
+            ]
+          ],
+          "edge": [
+            4,
+            5
+          ],
+          "edge_in_G": true,
+          "partner": null,
+          "r": 2605,
+          "selected": [
+            4,
+            5
+          ]
+        },
+        {
+          "cross_edges": [
+            [
+              1,
+              3
+            ]
+          ],
+          "edge": [
+            1,
+            3
+          ],
+          "edge_in_G": true,
+          "partner": null,
+          "r": 3361,
+          "selected": [
+            1,
+            3
+          ]
+        },
+        {
+          "cross_edges": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "edge": [
+            3,
+            5
+          ],
+          "edge_in_G": false,
+          "partner": [
+            2,
+            5
+          ],
+          "r": 4545,
+          "selected": [
+            3,
+            4
+          ]
+        },
+        {
+          "cross_edges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "edge": [
+            0,
+            3
+          ],
+          "edge_in_G": true,
+          "partner": null,
+          "r": 8905,
+          "selected": [
+            0,
+            3
+          ]
+        }
+      ],
+      "missing_T": 1,
+      "n": 6,
+      "nonRNG": 2,
+      "tag": "six-unique-crossing",
+      "weight2_RT": 13460,
+      "weight2_nonRNG": 24510
+    }
+  ],
+  "stats": {
+    "actual_merge_path_steps": 14568,
+    "component_connectivity_checks": 20301,
+    "cross_edges_accounted": 18320,
+    "merge_events": 6767,
+    "missing_merge_pairs": 475,
+    "power_weight_controls": 2277,
+    "threshold_weight_controls": 22977
+  }
+}

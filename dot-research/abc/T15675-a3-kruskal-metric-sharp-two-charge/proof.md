@@ -1,0 +1,89 @@
+# A3: exact dimension-free Kruskal charging of all non-MST edges by cycle surplus (sharp coefficient two), and planar Delaunay count loss at most six per cycle
+
+## 1. Statements
+
+Let (P,d) be ANY finite metric space of n≥2 distinct labels, and G an undirected strictly navigating graph on P: every source s≠target t in P has a G-neighbor at strictly smaller distance to t. Iterating this strict progress makes G connected. Write β=|E(G)|−n+1. Distances may tie. Use T for ANY minimum spanning tree of the complete distance graph on P (not a tree constrained to G), and T_G for a minimum spanning tree in G itself, both with the metric distance as edge weight.
+
+**Theorem (sharp universal metric charging).**
+1. |E(T)\E(G)|≤β, hence |E(G)\E(T)|≤2β.
+2. For EVERY nonnegative nondecreasing function φ on edge lengths,
+               Σ_{e∈E(G)\E(T)} φ(d(e)) ≤ 2 Σ_{f∈E(G)\E(T_G)} φ(d(f)).
+Equivalently the all-threshold length histogram of G\T is dominated by twice the corresponding histogram of G\T_G. In fact a metric-merge hierarchy provides an explicit bounded-multiplicity length-dominating charge to the latter complement.
+3. Call an edge non-RNG when some third point is strictly closer to both endpoints than the endpoints are to each other (relative neighborhood graph convention). Every non-RNG edge is outside every complete-metric MST. Therefore both conclusions apply to the non-RNG subset of G, in any finite metric, with no dimension or aspect-ratio hypothesis. In Euclidean space, every non-strong-Gabriel edge belongs to this subset, since a third point in the closed diameter ball has both distances strictly less than the edge length. Every non-strong-Delaunay edge is non-strong-Gabriel. In particular the number of either kind is at most 2β, and its weighted cost is at most twice the weight of G's own MST complement, for any φ as above. The coefficient two is sharp (Section 5).
+
+For Euclidean R^d, combine (3) with the proved local inversion/facet conversion in A3-cycle-space-linear-delaunay-excess, Section 5 (self-contained summary below). This gives, for unit edge cost and the actual strong Delaunay library,
+                        D−U ≤ 2(2d−1)(U−n+1).
+In the plane, **D−U≤6(U−n+1)**, improving the preceding correct but coarse 441β bound. Here D and U are the minimum unit edge counts as in the prior packets. The six-point repeated family A3-cycle-rank-conjecture-refutation gives the lower 2β; the best planar coefficient for D−U remains between 2 and 6. The count of non-Delaunay edges itself has sharp coefficient 2 even in a unique count-optimal strict-GP plane stock (Section 5). Do not confuse these two distinct extremal quantities.
+
+All metric charging proofs below are independent of the earlier multiscale quotient bound. That earlier proof remains valid and additionally gives a two-sided comparable-scale cycle-space attribution. This new theorem is a strictly stronger count and all-nondecreasing-price conclusion.
+
+## 2. Complete distance Kruskal merge tree and strict witnesses
+
+Process the complete graph's unordered pairs in nondecreasing order of distance, breaking all equal weights by an arbitrary total order. Kruskal accepts exactly n−1 edges, each merging two components A,B of the already processed part. Write e=ab for an accepted pair with a∈A,b∈B and r=d(a,b). All edges of length strictly less than r have been processed. The components of the forest of accepted edges coincide with components of all processed edges (including omitted cycle edges).
+
+First, every intermediate component A induces a connected subgraph G[A]. Indeed each processed metric pair xy within A has actual strict navigating path from x to y. After the start x, every vertex z≠y on that path satisfies d(z,y)<d(x,y), so its complete distance pair zy was processed strictly earlier than xy and belongs to A; y is itself in A. Thus the whole actual path stays inside A. Chaining these paths along the processed pairs that connect A proves G[A] connected. This argument works for intermediate equal-weight events, not only strict-level components.
+
+At a particular merge e=ab between A and B, take the first actual strict step from a to target b in G, obtaining some neighbor u with d(u,b)<r. If u=b, it is in B; otherwise its pair with b has strictly smaller weight than r, was processed earlier, and u lies in B as well. Similarly the first step from b to target a gives a neighbor v∈A with d(v,a)<r. Thus G has at least one cross edge between A and B. If e is absent from G, these TWO witness edges f=au and g=bv are necessarily distinct: since A and B are disjoint, their equality as unordered pairs would require u=b and v=a, exactly the absent e. Both witness edges belong to this very merge and have
+                     r≤d(f),d(g)<2r.
+The lower inequality follows because a strictly shorter pair between current components would already have joined them; the upper follows from the triangle inequality and the strict witness step. (If e itself is in G, we do not need this pair of distinct witnesses.)
+
+Every G edge is charged to the UNIQUE binary merge at which its endpoints first become connected in this complete-distance Kruskal process. Equivalently it is a cross edge between that event's two disjoint components. These event inventories partition E(G); no edge belongs to two events. Each of the n−1 merge events therefore has at least one G edge in its inventory, and each event whose own Kruskal edge is absent from G has at least two. Counting gives
+                     |E(G)| ≥ n−1+|E(T)\E(G)|,
+so |T\G|≤β. Since both T and any tree have n−1 edges,
+                     |G\T|=β+|T\G|≤2β.
+Note this is stronger than counting non-Delaunay edges or non-RNG edges alone.
+
+Every complete-metric MST can be obtained by a tie ordering of Kruskal as used here. To see this, for any MST T and threshold r, T's edges of length <r must span each component of the full graph with edges <r. Otherwise a full edge of weight <r connecting two distinct T_{<r} components could replace an edge of weight ≥r on its T path, strictly improving the MST. The same argument with ≤r and >r proves the weak-threshold counterpart. Within each equality group, process the edges of the chosen T first: they never create a cycle with earlier selected T edges, and once all such T edges are processed, the full group has its components spanned, so all other equal-weight edges are skipped. Thus the argument proves the statement for the arbitrary chosen MST T, not just a favored unique one.
+
+## 3. Weighted pairwise matching between original non-MST edges and cycle surplus
+
+Use the same merge hierarchy to build a spanning tree S contained in G. At event e, if e∈G, select e. Otherwise select the shorter of the two distinct strict witness edges f,g from Section 2 (break witness ties arbitrarily), leaving the longer one as its paired edge. It follows by induction through the binary merge tree that selecting one cross edge per event yields a tree on every merged component; hence S is a spanning tree of G with n−1 edges. It includes every edge of T∩G. At each absent-T event, the chosen S edge is outside T and its paired longer edge lies outside S (no other event can select that identity). Distinct missing events have distinct paired edges. Thus S\T injects into R=G\S, with a length-nondecreasing pairing. Also S\T has precisely one edge for each missing T event.
+
+Every original edge of G\T that is not in S belongs to R itself. Hence map a G\T edge in S to its paired edge in R; map a G\T edge already in R to itself. Each edge in R receives at most two preimages, and every preimage has length at most its image length. This proves
+                     Σ_{G\T} φ(d(e))≤2 Σ_R φ(d(f))
+for any nonnegative nondecreasing φ. It also gives the direct all-threshold form of this inequality. The selected S edge in a missing-T event has length <2r, but the weighted theorem needs NO dilation because S deliberately chooses the shorter of its actual paired witnesses.
+
+Let T_G be a (length) MST of G. Standard Kruskal optimality also minimizes any nondecreasing transform of the length: at each threshold r, T_G_{<r} has the maximum possible number of edges of a tree inside G_{<r} (exactly n−c(G_{<r})); consequently the sorted edge lengths of T_G are coordinatewise no larger than those of any other spanning tree S in G. Alternatively apply the same MST exchange argument as above. Then
+                     Σ_{G\S}φ≤Σ_{G\T_G}φ.
+More explicitly, the complements have equal size β and the sorted lengths of R=G\S are coordinatewise no larger than those of G\T_G (compare counts of edges of length at least each threshold). Match their sorted lengths coordinatewise. Composing with the preceding pairing gives an actual charge of multiplicity at most two from all G\T edges to the edge complement of any MST of G, and each target edge is at least as long as its source. This proves the full weighted theorem, including indicator transforms for tail counts. Since the total counts of finite edge sets are included as threshold prices, the weighted statement contains the count bound. It does not require a Euclidean embedding.
+
+## 4. Relative neighborhood, Gabriel, Delaunay, and length implications
+
+If e=ab is non-RNG with third point w satisfying d(a,w),d(b,w)<d(a,b), a,b were already joined by the two strictly shorter complete graph edges aw,wb before ab could be accepted, for every tie order. Hence non-RNG edges belong to G\T whenever selected in G. For a Euclidean non-strong-Gabriel edge, the third point w in the closed diameter ball obeys d(a,w)²+d(b,w)²≤d(a,b)² and both terms are positive, so it is non-RNG. A strong Gabriel edge has that very diameter sphere as its strictly empty Delaunay witness. Therefore all selected non-strong-Delaunay edges are in the subfamily bounded by the theorem.
+
+For clarity, the Delaunay-count conversion can use the following already proved local argument. At source p invert every other q to w_q=2(q−p)/||q−p||² and use C=conv({0}∪{w_q}). A strict source-to-query improvement is equivalent to w_q·(x−p)>1. Each nonzero extreme vertex of C has a strictly exposing functional of positive support value, rescalable to 1, which yields an actual empty sphere centered at p plus the rescaled vector. Thus it corresponds to a strong Delaunay neighbor. The ray through any w_q meets a relative boundary face at λw_q, λ≥1, and that point is a convex combination of at most d extremes of that proper face by Carathéodory (ignore 0 if present). Whenever w_q·(x−p)>1, one of these at most d genuine Delaunay neighbors also has strict progress. Remove each non-Delaunay edge and add such replacements at both endpoints; at most 2d per edge, retaining existing D edges, duplicates need not be added. Thus with b original non-D edges the count is ≤|G|+(2d−1)b, and every original source's improvement set for arbitrary ambient queries is covered (not necessarily its actual search transcript). Apply b≤2β to a count-optimal graph for the stated D−U bound. The earlier proof supplied the full local inversion and witness details; here its use is independent of its superseded coarse β constant.
+
+**Genuine weighted information.** With φ(t)=t, the total length of selected non-RNG, non-strong-Gabriel or non-strong-Delaunay edges is bounded by
+                   2 [ W(G)−W(T_G) ] ≤ 2 [ W(G)−W(T) ],
+where W is Euclidean total edge length in the Euclidean case (metric length otherwise). Under unique nearest neighbors, the mandatory nearest-neighbor pairs all occur in every complete Euclidean MST by the singleton cut property; writing W_0 for their total length gives the further ≤2[W(G)−W_0]. This controls the weight of the original bad edges, not the possible length of new Delaunay repair edges. In particular the local inversion replacements have no uniform asserted relation between their lengths and the removed edge's length, and the known unbounded Delaunay-only length restriction phenomenon is not contradicted. The bound is potentially useful in A3 residual-length analysis but does **not** settle that original length objective.
+
+## 5. Sharpness, including actual count-optimal strict-GP stocks
+
+### 5a. Sharp metric and weighted coefficient 2, even in Euclidean plane
+
+Take (0,0),(2,0),(2,1),(0,1), labels 0,1,2,3. Select G={02,13,03,12}: both diagonals and the two short vertical sides. For a target joined to source by a selected edge it is reached directly. The only other source-target types are the two horizontal side pairs of length 2; the opposite diagonal neighbor has distance 1 from that target, hence improves strictly. Thus G is a strict navigating cycle, β=1. It is count-optimal: the selected short sides are mandatory, and the source rows from 0 toward 1 and from 3 toward 2 have disjoint cross-edge alternatives {01,02} and {23,13}, so at least two further edges are necessary. (Ties in some other distances do not matter.)
+
+Both diagonal lengths equal sqrt(5); each is non-RNG, non-strong-Gabriel (the other corners lie on the diameter circle), and non-strong-Delaunay (four cocircular points, opposite diagonals). A complete-distance MST consists of the two short vertical sides plus one horizontal side of length 2, while an MST restricted to G consists of the short sides plus one diagonal. Therefore G\T is exactly the two diagonals and G\T_G one diagonal. For any nonnegative nondecreasing φ positive there, the weighted factor two is attained exactly, including the selected non-RNG/non-Gabriel/non-Delaunay cost. Small generic perturbations of the rectangle retain all strict navigation witnesses and both non-RNG diagonals; their lengths approach equality so two remains the sharp supremal linear-weight coefficient in strict GP for non-RNG/non-Gabriel (the strong Delaunay subset itself may change).
+
+### 5b. Both non-Delaunay edges can be necessary in a unique strictly generic optimal graph
+
+Take the following literal six distinct integer points:
+           (65,−100), (−63,−24), (−65,−50), (−7,−39), (80,20), (29,18).
+All 15 pairwise squared distances are distinct; all 20 triple orientation determinants and all 15 quadruple circle determinants are nonzero. Exact minima absolute gaps/determinants are respectively 124,1486,941850. The four mandatory pairs are M={03,12,13,45}. On reducing all 30 actual ordered target rows by mandatory coverage and inclusion, the four remaining minimal rows are precisely
+                {04,34}, {34,35}, {15,25,35}, {02,23,24,25}.
+At least two extra edges needed (first and fourth disjoint), and the unique two-edge cover is {25,34}: to hit both first and second with one edge must use 34, leaving third and fourth to share only 25; if choosing both 04 and 35 instead, the fourth is unhit. Thus U=6, β=1 and the optimal graph is unique. Its cycle is 1–2–5–4–3–1, plus leaf 0 at 3.
+
+The actual strongly empty-circle edge library is {02,03,04,05,12,13,15,23,35,45}. Absence of the two residual optimum edges follows by scalar interval contradictions for centers c=(p+q)/2+λJ(q−p):
+- 25: lower λ>181/388 from witness 3, upper λ<−319/1154 from witness 1;
+- 34: lower λ>−16/49 from witness 0, upper λ<−65/189 from witness 5.
+Both lower bounds strictly exceed the upper bounds. Actual strict empty-circle interval tests independently verify all 15 pairs in the native replay. Thus the unique unrestricted unit optimum contains TWO non-strong-Delaunay edges, achieving the upper bound 2β even for a strict-GP optimum. Such an optimum cannot always be chosen with one non-Delaunay edge per cycle.
+
+On the given coordinates, 25 crosses mandatory edge 13 (strict orientation products in the verifier); the two non-Delaunay edges do not themselves cross. Thus this unique U graph is not plane. The Delaunay solution M∪{04,23,35} covers all four residual rows and is plane. D restriction forces 04 and 35 from the first two rows and needs a third edge in the fourth row, so C=D=7. This example does not attain the D−U=2β lower family (which uses the separate six-point sharp count-gap example); it attains sharp 2β for the **number of non-Delaunay edges inside an optimum G**. These are different statements.
+
+In this strict-GP example the complete MST specifically misses 35, and the two actual merge witnesses are exactly 25 and 34, both non-Delaunay. The hierarchy chooses shorter 34 into S and charges it to 25, the sole surplus edge. This is a genuine obstruction to trying to assign bad edges to the cycle-space by an injective one-for-one matching.
+
+## 6. Native and attribution
+
+Native independent exact controls use integer distance matrices (Euclidean squared distances for ordering, plus exact ordinary l1, l-infinity, shortest-path metrics and near-equilateral matrices satisfying the triangle inequality), arbitrary strict navigating subgraphs, and several tie orders per graph. Each merge accounts for actual G crossing edges, actual progress and paths, connectivity of intermediate G components, pairing lengths, global and G-restricted MSTs, and every threshold count plus three integer power-weight prices. Literal rectangle and six-point examples are included, with actual row uniqueness, strict general position and Delaunay interval checks on the latter. These are not the proof of the universally quantified claims; the proof is the finite metric merge accounting.
+
+The complete/graph MST cut and Kruskal principles are standard. The navigation-forced two-witness separation at each absent global MST merge, its global one-event-per-edge charging, and the simultaneous nondecreasing-price domination constitute the stated deduction. We claim no literature priority without a fuller search. This exact theorem is separate from geometric spanners, nearest-neighbor graph construction, and the earlier length-weighted Delaunay repair results.

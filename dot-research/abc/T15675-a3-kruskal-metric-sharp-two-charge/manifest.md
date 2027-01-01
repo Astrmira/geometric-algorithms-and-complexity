@@ -1,0 +1,6 @@
+# Frozen 2027-01-01
+- proof.md: exact dimension-free count and simultaneous-weight theorem; sharp examples; D-count corollary and true original-length bad-edge consequence.
+- verify.py: independent Python standard-library exact metric, geometry and merge controls.
+- replay.json: literal output.
+759 actual metric graph/tie-order runs in five families, including literal rectangle and unique crossing six; 6,767 binary merges, 14,568 actual strict path steps, 20,301 induced component connectivity checks, 18,320 actual cross edges accounted, 475 absent-merge distinct witness pairs, 22,977 all-threshold tests, 2,277 integer power-price tests. All pass. 
+Upper proof self-contained; D local facet conversion repeats prior A3-cycle-space-linear-delaunay-excess Section 5, and 2β lower for D gap uses A3-cycle-rank-conjecture-refutation. Supersedes 147β coarse nonGab count and 441β D count upper; prior multiscale quotient proof remains correct/additional comparable-scale result. Coefficient 2 sharp for G\T/nonRNG/nonGab count and nondecreasing-price domination, and for non-strong-D count on a strict GP optimum; not claimed sharp for D−U (2β…6β). No constant replacement-length guarantee.
