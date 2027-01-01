@@ -1,0 +1,172 @@
+{
+  "multiblocks": [
+    {
+      "blocks": 1,
+      "components": 1,
+      "edges": 1,
+      "exact_rank_dp": true,
+      "fee": 2,
+      "points": 4
+    },
+    {
+      "blocks": 2,
+      "components": 2,
+      "edges": 2,
+      "exact_rank_dp": true,
+      "fee": 4,
+      "points": 12
+    },
+    {
+      "blocks": 3,
+      "components": 3,
+      "edges": 3,
+      "exact_rank_dp": true,
+      "fee": 6,
+      "points": 24
+    },
+    {
+      "blocks": 4,
+      "components": 4,
+      "edges": 4,
+      "exact_rank_dp": true,
+      "fee": 8,
+      "points": 40
+    },
+    {
+      "blocks": 5,
+      "components": 5,
+      "edges": 5,
+      "exact_rank_dp": false,
+      "fee": 10,
+      "points": 60
+    },
+    {
+      "blocks": 6,
+      "components": 6,
+      "edges": 6,
+      "exact_rank_dp": false,
+      "fee": 12,
+      "points": 84
+    },
+    {
+      "blocks": 7,
+      "components": 7,
+      "edges": 7,
+      "exact_rank_dp": false,
+      "fee": 14,
+      "points": 112
+    },
+    {
+      "blocks": 8,
+      "components": 8,
+      "edges": 8,
+      "exact_rank_dp": false,
+      "fee": 16,
+      "points": 144
+    }
+  ],
+  "small_two": {
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "F": [
+      3,
+      4,
+      4,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      [
+        2,
+        3
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "P": [
+      [
+        -1,
+        -20
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        2,
+        -6
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        10,
+        1000
+      ],
+      [
+        11,
+        998
+      ],
+      [
+        12,
+        994
+      ],
+      [
+        13,
+        999
+      ],
+      [
+        14,
+        1019
+      ]
+    ],
+    "t": [
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+    ]
+  },
+  "stats": {
+    "component_checks": 60,
+    "cover_checks": 236,
+    "hinge_edges": 60,
+    "hinge_nonempty": 59,
+    "hinge_vertices": 120,
+    "large_components": 36,
+    "large_controls": 8,
+    "large_edges": 36,
+    "large_points": 480,
+    "literal_rank_pair_checks": 1128,
+    "stocks": 990,
+    "strong_order_checks": 1
+  }
+}
