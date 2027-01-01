@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 05:33 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 05:44 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 196 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 204 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -264,7 +264,7 @@
 - [三色测度体积打包与分数着色/正交秩线性缺口反例](./2027-01-02-copoint-fractional-volume-orthogonal-gap/)
 - [完整54路径自适应阈值树真实锐26内点，32点真见证](./2027-01-02-gate-adaptive-tree-exact-26/)
 - [任意多元非凸商的精确加权正常锥合成](./2027-01-02-gate-multiway-normal-profiles/)
-- [匹配等号源汇次序、唯一活跃伙伴、费1的精确等价（普适未证）](./2027-01-02-matching-equality-source-prefix-conjecture/)
+- [匹配等号源汇次序、唯一活跃伙伴、费1的精确等价（普适猜想已被反例推翻，见增补）](./2027-01-02-matching-equality-source-prefix-conjecture/)
 - [异额协调秩删除最短路、任意真降阶定量重定时](./2027-01-02-reverse-coordinated-erasure-retiming/)
 - [真实虚拟最大行共同帽见证与跨行低价限制](./2027-01-02-virtual-row-common-cap-witness/)
 
@@ -278,3 +278,14 @@
 - [实际中轨匹配重叠数k−1锐界与mass7/4族](./2027-01-02-matching-sharp-many-overlaps/)
 - [最大行低价猜想29,256,800必要符号表有限验证](./2027-01-02-maximal-row-min-one-signotope-controls/)
 - [一个外孤点mass2真实族重叠无界且无相容分组价支配](./2027-01-02-one-outer-isolate-equality-many-overlaps/)
+
+## 05:44 增补
+
+- [共同帽见证持续条件下严格跨行偿债](./2027-01-02-conditional-row-compensation/)
+- [中央K6 h≤2 m4–6完整几何必要CNF和独立RUP](./2027-01-02-d1-central-h2-four-to-six-global-rank-proof/)
+- [中央K6全部h≤2锐20完整闭合，m3七组证明补足](./2027-01-02-d1-central-h2-three-outer-short-proof/)
+- [平衡完美匹配置换图及孪生膨胀真D2等号实现](./2027-01-02-d2-hinge-equality-realization/)
+- [实际D2 hinge图类恰全无孤点二分置换图](./2027-01-02-d2-hinge-exact-graph-class/)
+- [固定外角序3/3连续任选斜率无标签二叉层次锐26](./2027-01-02-gate-continuous-balanced-profile-exact-26/)
+- [一般帽预算精确尾部和递归上界强化](./2027-01-02-general-cap-exact-tail-recursive-upper/)
+- [真mass2无孤点匹配任意多活跃重叠，旧源前缀猜想被推翻](./2027-01-02-matching-equality-sharp-many-active-overlaps/)
