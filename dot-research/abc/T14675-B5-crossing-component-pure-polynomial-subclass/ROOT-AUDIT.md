@@ -1,0 +1,1 @@
+Root reviewed one-cut path invariant for each crossing component, local purity prevents self and disallowed head switches, parity recognition and differing classes. Native small/default parsed JSON MATCH; source manifest verified before stripping private source paths. Sufficient polynomial recognizable subclass only, no necessity or minimum price/general B5 claim.
