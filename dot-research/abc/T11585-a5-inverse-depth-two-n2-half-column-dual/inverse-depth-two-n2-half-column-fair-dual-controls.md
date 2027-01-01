@@ -1,0 +1,5 @@
+# Exact inverse n=2 half-column certificate and controls
+
+Run python -B inverse-depth-two-n2-half-column-fair-dual-verify.py with SymPy. It verifies exact price and H identities and nine symbolic coefficient certificates, including positive-x, medium row, negative-x brackets, m≥3 negative N2, capped H, and separate m=2 intervals. All positivity coefficients are checked on Möbius-transformed boxes; endpoints are verified by leading coefficient. These are exact all-parameter certificates, not sampled proofs.
+
+Additional Fraction controls enumerate 20,320 actual row partitions with every fragment≤1/2; 1,833 actual column partitions with r≤1/2 and r²>E0; 250 coefficient samples covering both signs, the exact center, boundary immediately above sqrt(E0), and capped cases. Eight m examples from 2 through 64. Native total 23,472 assertions. The theorem is limited to actual pure-core banks and residual column margin≤1/2; no unrestricted high-margin claim.
