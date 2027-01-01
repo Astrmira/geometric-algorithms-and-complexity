@@ -1,0 +1,3 @@
+# EXT024 — Intrinsic Čech harmonic terminal phases
+
+Adams–Mémoli–Moy–Wang (AGT 2024), arXiv:2109.15061 §9 Q5/Q6. T16280 proves finite rank constant-row centered kernels have common actual intrinsic Čech terminal moment-gauge sphere S^{N−1}, N the number of all nonconstant modes, both strict and closed intervals with precise endpoint conventions. Applies to every even p Euclidean chordal round sphere and projective CROSS, e.g. p4 terminal intrinsic Čech S^{k(k+3)/2−2} vs VR S^{k−1}. For non-even p characteristic infinite expansion strict uniform endpoint is contractible on nonatomic spheres/projective spaces. Earlier phases and general geodesic metrics remain open. No priority claim.
