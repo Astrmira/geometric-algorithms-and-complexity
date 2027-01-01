@@ -1,0 +1,25 @@
+{
+  "title": "C4 width-debt guillotine separator upper C<=1/10",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 8479,
+      "sha256": "00f5a681c25f38d71c352d07dec5bc708bd5ab910b1e5751c0bd7577608e85db"
+    },
+    "check.py": {
+      "bytes": 3437,
+      "sha256": "648b0058937a9595ec838ace08e491c9bc40565f7a4fb4a3ca181a5803cb7242"
+    },
+    "results.txt": {
+      "bytes": 319,
+      "sha256": "ccdf70398953dad0dbf50eb357dd3270e99ed51fc513ec23b62aecebc70918ec"
+    }
+  },
+  "dependencies": {
+    "c4_noncompact_conic_worst_palette_finite_block_variational_v2_final/manifest.json": "77540f331ba2178b1becbb5416538491d214c399dc26e9c0f73908b60faca5e0",
+    "c4_hierarchical_triple_type_lower_final/manifest.json": "9e1169601b72da6957697fc78b97862017b814449dd12e76518043c7eee4bb40",
+    "c4_balanced_pair_tunability_concentration_final/manifest.json": "309561be9afe9143d732b10cdd879de79ae483c8e66088537e70d619db45da13"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "all physical consecutive neighbor interval sum packs, 5P<=(m+2)(n+2)-5 for positive axes except1x1; universal C<=1/10 replacing3/25; global oval balanced-mass upper refined1/10+b/40; exact C still open"
+}
