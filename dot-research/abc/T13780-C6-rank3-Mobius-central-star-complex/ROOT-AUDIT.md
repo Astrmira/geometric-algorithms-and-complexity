@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed the local carousel criterion, Möbius-link incidence, positive circuit cone argument, central-edge injectivity, dual even-cycle parity, and collapses. Native checker exited 0 and entire control output is byte-identical: SHA-256 `27b6f2a1609a19eefa4729b0b56619acd617edb41cace31a9b14d6febc58f5b4`. The actual degree-11 theta bank depends on the all-real d6/N10 classification, companion T13750. The general topology theorem concerns abstract valid flips from actual input, not unrestricted real endpoint realization.
