@@ -1,0 +1,3 @@
+# Independent proof and native audit
+
+All four exact raw SHA-256 digests verified. Native Node small/default output parsed identically to expected files. Audited rectangular contact order, local Δ=1 no-self obstruction, binary Monge-or-XOR classification, sufficiency by universal face curvature and direct orthogonal polygon sum, total curvature ≤2, complete count including intersection, and finite 3x3 + switch-prefix induction giving sharp 4-switch reach across all sizes. This concerns already specified complete bipartite crossing signed grids, NOT arbitrary abstract old H feasibility or price. The large JSON files are raw consecutive parts; concatenate listed public_parts in manifest order, without added bytes, to reconstruct original file and digest.
