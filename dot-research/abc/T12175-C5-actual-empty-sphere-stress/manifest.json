@@ -1,0 +1,71 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "interval-primary.py",
+      "sha256": "2c678d76e6da4931785e398b119e25a01ddc4faae0cef2bcb9503870ec0110f6",
+      "bytes": 2877
+    },
+    {
+      "path": "interval-independent.py",
+      "sha256": "f800b9320f16393d53a522b4c6635893b9367b825cb8803338d4b517f75ed03f",
+      "bytes": 2196
+    },
+    {
+      "path": "mod-primary.py",
+      "sha256": "67b164cd1fc488b1d64d7636aadd5eeb8ab3a2fb4e827f4261c7101f42da67ed",
+      "bytes": 3076
+    },
+    {
+      "path": "mod-independent.py",
+      "sha256": "64fb9c5d1fc703391df21435924b4434c845dda6ecd09ac1556652a48d8a1547",
+      "bytes": 4075
+    },
+    {
+      "path": "interval-primary.json",
+      "sha256": "70178268db25bc8dcb2bfcef3345b3ab2b31d403ccc2b26a0e0cf6049a44df0d",
+      "bytes": 9093
+    },
+    {
+      "path": "interval-independent.json",
+      "sha256": "673d179c919e8f07eb54ef44b516c2b704233eeb813ee904e54a6c14a902a0cc",
+      "bytes": 604
+    },
+    {
+      "path": "mod-primary.json",
+      "sha256": "c9d98590f09753535c3f050296759af37ce7e40bfa473a9eb51ea64fdcbcc0a5",
+      "bytes": 641
+    },
+    {
+      "path": "mod-independent.json",
+      "sha256": "4fd6016d595da6af1a4da6e96725adbac43d18ac19d22662bf70079f787fbea5",
+      "bytes": 417
+    },
+    {
+      "path": "construction.json",
+      "sha256": "b48d3029bc8cc9846b9b3f021370f4f058a04bb28f4695be19b9da9d632b14ee",
+      "bytes": 15641
+    }
+  ],
+  "results": {
+    "points": 106,
+    "selected_empty_spheres": 53,
+    "boundary_labels_per_sphere": 6,
+    "true_contacts": 318,
+    "strict_nonincidences": 5300,
+    "old_four_set_count": 4967690,
+    "canonical_orbits": 93730,
+    "primary_mod_checks": 9935380,
+    "independent_mod_checks": 22213360,
+    "selected_relative_quotient": 106,
+    "rank": 105,
+    "stress_dimension": 1
+  },
+  "scope": "actual finite ordinary R3 stock in affine GP; all selected balls true empty; first-order stress only, no H16 or universality closure",
+  "replay": [
+    "python3 interval-primary.py",
+    "python3 interval-independent.py",
+    "python3 mod-primary.py",
+    "python3 mod-independent.py"
+  ]
+}

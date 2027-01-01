@@ -1,0 +1,3 @@
+# Independent reproduction
+
+All nine original artifact SHA-256 values matched. Both interval scripts and both modular scripts were executed independently; all four final JSON records matched the original exact results. The two modular runs check 9,935,380 and 22,213,360 nonzero determinants respectively, with rank 105 / quotient 106 and 954 symbolic incidence coefficients. The actual 106 distinct points, 53 selected ordinary empty balls, 318 boundary incidences and 5,300 strict nonincidences are verified. The independent strict lower gap is > 1/8. This is a selected-family first-order obstruction, not an assertion of nonlinear failure or H(16,3) closure.
