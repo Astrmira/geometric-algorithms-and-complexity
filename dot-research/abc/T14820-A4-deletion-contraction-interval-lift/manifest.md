@@ -1,0 +1,1 @@
+Frozen deletion star contraction and exact new-root interval lift criterion, including literal n7 Hall bad-old/positive alternate. proof.md, verify.py, certificate.json, replay.json, manifest.md. Stdlib exact. No universal induction closure.
