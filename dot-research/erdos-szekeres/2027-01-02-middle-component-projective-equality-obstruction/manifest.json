@@ -1,0 +1,30 @@
+{
+  "title": "Unbounded projective component separation penalty on mass-two equality stocks",
+  "status": "proved all k, exact equality and exact arbitrary-chart penalty",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "aaaaf8321aa61dd56a4948a9cc1a4eac2cbb794862c2028e89058912e852ebfc",
+      "bytes": 8666
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "116b94903c09619cab3f3267da2eb913bb9355223492b17484896cb112564fbe",
+      "bytes": 4391
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "78a291b716ec057da49daed9bcdec69ffd3bc12b50c5d7998993154ed6eef205",
+      "bytes": 520
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "d2c4351858e7f7e1fec02ca33617ce3b5847cbb98e4f8ad97aaed0a7c966988e",
+      "bytes": 1442
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ]
+}
