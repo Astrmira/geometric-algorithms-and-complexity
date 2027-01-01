@@ -1,0 +1,3 @@
+# Affine query rank-halving navigation
+
+Proof `proof.md`; native `verify.py`; expected `replay.json`. Independent exact rational rank-face representatives, lex tie perturbation, literal small downward prisms with exact conflict lists, finite halfspace-prefix net tests, all original face rank-halving/top-k, near-flat score/rank window, true ambient Euclidean lifts and disjoint lower bound windows. The native small literal prism family verifies the graph logic but is NOT an implementation or proof of the efficient shallow-cutting theorem; asymptotic edge and preprocessing bounds use the cited primary geometry primitives.
