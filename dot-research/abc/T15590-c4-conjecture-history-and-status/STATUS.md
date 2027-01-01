@@ -1,0 +1,3 @@
+# Current status, 2027-01-01 UTC
+
+This is a historical ambitious conjecture packet preserved as written. Do not interpret all three statements as currently open. SLS primary support-only exponent is proven in T15490. CEP's proposed exponent 1 in nonisolated singleton and exponent 2 in nondegenerate occupancy interval are REFUTED by T15585: explicit supports have strictly smaller upper order due to adjacent-two physical contraction and third occupancy. Its isolated constant prefactor special case remains a theorem. SYM exact symmetric midpoint finite-arity coefficient and SC exact singular joint-scaling curve remain unproved conjectures. The historical wording is preserved to show actual falsifiability, not silently rewritten. No priority claim.
