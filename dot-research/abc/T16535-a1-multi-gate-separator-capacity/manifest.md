@@ -1,0 +1,5 @@
+# Frozen packet
+- proof.md: exact separator component packing kκ_>(d), planar per-gate angular runs/low-cycle-rank attachment consequence, global near-ball radial query-centered strict spherical code capacity M_d(λ), exact arbitrary gate count and fixed k λ≥2, sharp λ=3 boundary, ordinary true site navigation scope.
+- verify.py: Python standard-library rational actual gate/leaf stocks, exact ordered strict trajectory-existence rows, angular cross-component checks. Rational Machin/Taylor bisection certifies planar code cardinalities; strict circle approximations validated by actual squared distances.
+- control.json: native output; python -B verify.py and exact JSON match. 8 sharp separator stars up to40 components; 40 near-ball banks up to62 actual components, 28,196 true ordered navigation rows. λ=2 strict5 query-centered code and fixed-k=min(k,5); λ≥3 exact1.
+- Arbitrary graph need not itself be plane or sparse. No greedy external ANN recall/time guarantee; angular label filter may have false positives. Separate finite-k planar intermediate phase supplement follows.
