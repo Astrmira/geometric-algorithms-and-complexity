@@ -1,0 +1,18 @@
+# Exact phase-majority Hall matching across different singleton partitions with a common gate
+
+**Theorem, actual planar geometry, h=K.** Let P,H,K,m_x,phase classes and permitted virtual odd codes be as in the phase-majority model. Fix a hull edge e_0. Consider any set U of inner roots for which each root has exactly three nonempty phase classes, one being a singleton {p_x}, and the hull edge separating the other two classes is e_0. The singleton p_x may vary arbitrarily among these roots. Then all of U admit a simultaneous assignment to distinct permitted virtual odd codes (the exact individual grade caps are preserved), in addition to all hull singletons.
+
+Proof. Cut the cyclic hull order at e_0, so the H labels are in one fixed linear order. For every root x its two nonsingleton-block classes (they are permitted to have size one as well) are exactly all labels before p_x and all labels after p_x. For a fixed p, all roots with that choice have the same phase partition; the exact local graded cup-cap/phase theorem applies to this group, yielding distinct codes S with one copy of p, exactly c labels before p, and c after p, with size 2c+1≤m_x. Hence p is the unique median label of S in this fixed linear hull order. Different p-groups cannot share a code, since its median in one fixed total order is unique. If a root has multiple singleton classes but satisfies the hypothesis, choose any singleton which has e_0 as its opposite edge; the same argument applies to the chosen groups. No dependence between groups is required. All inner codes have size at least three, so the hull singletons are separate. This gives the full Hall matching for this common-gate class and the graded count N_(eligible,m≤r)≤Σ_(odd j≤r) binom(K,j), with the eligible family including hull labels.
+
+The classical XES stock is a sharp special case: its anchor sequence runs along one hull chain, and all inner root phase partitions have the same opposite edge between the first and last anchors. But the theorem makes no hypothesis of recursive slope separation or that all copoint grades equal their code sizes.
+
+This is **not** a proof for different opposite edges. If the hull is cut at two different places, the odd-set median can change, so simple independent group matching no longer ensures distinct codes. Inter-gate conflicts and non-three-phase roots remain open.
+
+# Additional stress test of the independent general phase Hall conjecture
+
+The earlier conjecture packet tested the 81-label thinned brush (one label per each of 65 spiral clusters, plus 16 hull labels). Here the exact independent replay tests the complete actual brush construction from main's experiments/erdos_szekeres_20261231/brush.py, audit(10,3,11,4,1), including all 65×3 local labels, all 3 central labels and 16 hull labels. Its coordinate generation is copied into an independent BigInt implementation using the exact rational directions of the original data, without changing the stock.
+
+All 214 distinct labels have no three collinear: 1,610,564 triple determinants are checked. Exact slope-sorted common-endpoint cup/cap computation gives K=16, and hull computation gives h=16. For all 198 inner roots the checker independently enumerates all maximal halfplane copoints, circular order, phase groups, and every allowed odd subset of its actual hull, followed by complete augmenting-path matching. The actual result is 6,484,434 allowed edges, 19,701 augmenting-search visits, and all 198 roots matched. This is finite additional evidence for the general conjecture, **not** a proof for unrelated multiple gates, nor a proof of ordinary list coloring of the copoint graph.
+
+Run `node brush-check.js`; it emits two exact JSON lines, saved in control.json as an array.
+
