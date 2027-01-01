@@ -1,0 +1,74 @@
+{
+  "title": "Sharp26 true three-center proper-module stocks, distinct balanced macro cross gates012, mixed binary internal directions",
+  "scope": "Only 012 cup/cap macro pattern, actual root not necessarily uniform nor chain; necessary relaxation audited; nonbinary true scope witness",
+  "files": {
+    "proof.md": {
+      "bytes": 15759,
+      "sha256": "5ea272d5b2f4c9eecada767ccc6426036ae7169709615ab7a0d23eabbb52164a"
+    },
+    "check.py": {
+      "bytes": 9395,
+      "sha256": "85e3bef119a72a7c3e734596e71d154fbf853ea5571c8bc926721ce4e9902ca5"
+    },
+    "replay.py": {
+      "bytes": 1119,
+      "sha256": "5c3e8b2a55d75a102845637a8bbe3898b7a465791a2f21210c048511a791e940"
+    },
+    "solve-demand.cpp": {
+      "bytes": 14033,
+      "sha256": "3753fff68fa43c43a658f4bfe3bc057428c8f80d0f946f4d925a1efee4c1ff91"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "witness.py": {
+      "bytes": 1308,
+      "sha256": "9ddfc9a5f68aa5713aa8cef76444466584840b2eeb244dc2ac826c450f68dd87"
+    },
+    "result.json": {
+      "bytes": 57380,
+      "sha256": "7d8285efd765d6d34a8a20db78d3e21bb9f0e5e35433c2a7d54ef753e522aae1"
+    },
+    "es-ternary-mixed10-012-full.txt": {
+      "bytes": 74792,
+      "sha256": "7c123042f3989a36d130f92311ffa6a15b7ecf50923289c900ddbffc2144ae8d"
+    },
+    "es-ternary-mixed10-012-full.log": {
+      "bytes": 3747,
+      "sha256": "da392fd19ee64457bb57b4b18608e5228ea9732cd0be7ea9c0e05b660783c725"
+    },
+    "es-ternary-mixed12-012-full.txt": {
+      "bytes": 72648,
+      "sha256": "0b7abdd96d0f7a047d8bbc1950f69089b276b48896e3ec77c08fa1e9cc39ccd2"
+    },
+    "es-ternary-mixed12-012-full.log": {
+      "bytes": 2463,
+      "sha256": "7178a8b768fe7d8223de9013ea84037d6ff4483be00499f5c380b0d53f178cc3"
+    },
+    "es-ternary-mixed18-012-full.txt": {
+      "bytes": 72648,
+      "sha256": "108bddbf403f81afa1294a2c70c2fdb00092da7663deca6511a2b7558686e7aa"
+    },
+    "es-ternary-mixed18-012-full.log": {
+      "bytes": 2463,
+      "sha256": "15feec5a68e219cb3c3fee9ee8536c5d8a8f27b13a82f110fe0a0eb09c494bcb"
+    },
+    "es-ternary-mixed20-012-full.txt": {
+      "bytes": 69049,
+      "sha256": "06a19f66808f9c9d0e0f41a9c18e5f68b59ee98eb4b4d9021525c96be79e2250"
+    },
+    "es-ternary-mixed20-012-full.log": {
+      "bytes": 3854,
+      "sha256": "1b8120add1c46fa1ce6e4462938dca5347760b7807e38e5a78747417fd00438d"
+    }
+  },
+  "replay": [
+    "python check.py",
+    "python replay.py --type 10",
+    "python replay.py --type 12",
+    "python replay.py --type 18",
+    "python replay.py --type 20",
+    "python replay.py"
+  ]
+}
