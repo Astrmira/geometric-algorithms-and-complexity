@@ -1,0 +1,22 @@
+{
+  "scope": "Abstract weighted uniform hypergraph COVER theorem with precise rescale budget. r/log n→ρ and nearunit deg/codeg n^-a gives LT/N≤J(ρ,β), β<a/2, sublog rank asymptotically integral. Not matching or sharp general constant. Physical application separate.",
+  "dependencies": [
+    "c4_log_rank_epoch_sharp_all_scale_local_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "1025b58cfdc55275ebea8c9c4ac362e240c2e9347bc9925155ea686c67af59e7",
+      "bytes": 15296
+    },
+    "check.py": {
+      "sha256": "aacd4606c82b7458d1449e34d01f9670c9e736e29639bf4456c907ad79749ba2",
+      "bytes": 2845
+    },
+    "result.txt": {
+      "sha256": "566ce43f13662a4a3628fc46bc33550b2a16095dec56fb8088eb5d9475f0435c",
+      "bytes": 26
+    }
+  },
+  "replay": "python check.py",
+  "native": "MATCH 1320 8667 280 39 21"
+}
