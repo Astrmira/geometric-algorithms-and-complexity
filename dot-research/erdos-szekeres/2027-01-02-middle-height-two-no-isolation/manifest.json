@@ -1,0 +1,31 @@
+{
+  "title": "Pinned G2 mass for middle height two without isolated vertices",
+  "status": "proved exact all-size subclass, sharp",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "116a68f977e005165dd38e484821738afc0a55a87f3c8bff4f49ae60d1184db1",
+      "bytes": 7204
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "8bda4e95ecbde39f14800b65ad2c0ac80dedcfb82094e8795b846a9c36da8cf7",
+      "bytes": 8338
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "12602da59707024876bc130d7daaf4c5b66446e00a4df3d4e5703bf761793a5d",
+      "bytes": 1770
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "e2a2dab89a73f8694203e98684f1e9538e883dd76018155461edeadf749bd53e",
+      "bytes": 1690
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ],
+  "note": "Manifest paths normalized; original source files unchanged."
+}

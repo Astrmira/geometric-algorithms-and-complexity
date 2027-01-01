@@ -1,0 +1,1 @@
+Root audited the cap extension argument for both poset parts, restricted Kraft bounds, general antichain incidence lemma, and sharp K2,2 witness. Fresh hosted small and default modes match entire expected outputs. Exact all-size subclass; isolated vertices and higher middle chains remain open.
