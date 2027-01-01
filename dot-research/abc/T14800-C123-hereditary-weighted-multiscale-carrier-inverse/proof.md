@@ -1,0 +1,84 @@
+# Hereditary carrier concentration implies weighted, multiscale and limiting hit-law concentration
+
+This packet strengthens the carrier inverse of T14720–301. The weight of each coarse parent is the actual number (or weight) of fine labels of a particular query, not the mass of its whole cloud. It neither assumes these weights are equal nor converts a sample-count halo into a population count.
+
+## 1. Abstract hereditary concentration lemma
+Let E be a finite labeled universe and C any family of subsets of E with polynomial shatter growth of a fixed exponent. Suppose that for every DISTINCT subset S of E with |S|>=h, some C in the family captures at least eta |S| of its labels, where eta>0 is fixed. This hypothesis is hereditary over all sufficiently large subsets, not merely a concentration statement on E itself.
+
+Let w_i>=0 be any weights on E, with total W>0. For h>=h_0 depending only on eta and the fixed shatter bound, the following hold.
+
+(A) If max_i w_i/W<=1/(16h), there is a member C capturing at least eta W/4 of the weight.
+
+(B) For every 0<delta<1, at least (1-delta)W can be covered by the union of
+    O_eta(log(2/delta)) members of C,
+    O(h log(2/delta)) individual exceptional labels.
+If max_i w_i <= delta W/(16h), no exceptional labels are needed and the same number of members covers at least (1-delta)W.
+
+(C) For unweighted E a simpler concentration cover takes O_eta(1+log(max(1,|E|/h))) members and leaves fewer than h labels uncovered (if |E|<h use the empty cover).
+
+### Proof of (A), including atoms
+Normalize the weights to probabilities. Draw 2h independent label positions. If X_i are the sampled values, the expected number of equal-label pairs is at most
+    binom(2h,2) sum_i probabilities_i^2 <= 2 h^2 max_i probabilities_i <= h/8.
+Each duplicate beyond the first occurrence of a label contributes at least one such pair. Markov's inequality gives probability at least 7/8 of having at most h equal-label pairs and hence at least h DISTINCT sampled labels.
+
+Independently of that event, the fixed shatter-growth bound gives a uniform law of large numbers on this sample, with probability at least 3/4 for sufficiently large h: simultaneously every C has empirical fraction differing from its true weight fraction by at most eta/8. This is the usual bounded-VC uniform-convergence theorem. For completeness its finite-class trace argument is as follows. Draw an independent ghost sample of size 2h. If the original sample has a violating range, choose one such range from the finite collection of traces. Conditional on it, the ghost sample is within eta/16 of its true probability with probability at least 1/2 by the elementary variance bound for a Bernoulli mean, for sufficiently large h. Thus the bad probability is at most twice the probability of a difference >eta/16 between the two empirical means for some range. Condition on their paired values and randomly swap each pair independently; the difference for any fixed pattern on the pooled 4h positions is a sum of independent signed numbers of magnitude <=1, divided by 2h. Hoeffding gives a two-sided bound exp(-c_eta*h). Union-bound over only polynomially many trace patterns on the pooled sample, not all abstract ranges. This tends to zero uniformly over the weighted distribution, so in particular is <=1/4 for sufficiently large h. This reasoning permits repeated labels and uses no density assumption.
+
+The two events have an intersection of positive probability. Apply the hereditary concentration hypothesis to the set of at least h distinct sampled labels on this intersection. Some C contains at least eta*h distinct sampled labels, hence at least eta/2 of the 2h POSITIONS. Its true weight fraction is >=eta/2-eta/8>=eta/4. This proves (A). It is an existence argument; no assumption that the high-weight carrier was chosen before sampling is made, since empirical control was uniform.
+
+### Proof of (B) and (C)
+Greedily maintain the residual positive weights, of total W'. While W'>delta W, if a label has weight >W'/(16h), remove it and record it as an individual exception. Otherwise all normalized residual probabilities obey the assumption in (A), and the concentration hypothesis remains valid on distinct residual subsets. By (A) some member of C captures eta/4 of the residual mass; remove its captured residual labels and record that member. If fewer than h positive labels remain, the light-weight alternative cannot occur because their normalized weights would sum to less than 1/16, so the procedure is still valid.
+
+Each exceptional removal reduces current residual mass by a factor <=1-1/(16h), and each carrier removal by a factor <=1-eta/4. Regardless of how these types interleave, while residual mass exceeds delta W there can have been only O(h log(2/delta)) exceptional removals and O_eta(log(2/delta)) carrier removals, by the two geometric products. The last iteration can add one to the counts. The covered original mass is at least (1-delta)W. If initial max weight <=delta W/(16h), every residual stage above delta W still satisfies the light-weight condition, so no exceptions ever occur. This proves (B).
+
+For (C), directly remove a member capturing at least eta of the current count at each step until fewer than h labels remain. Geometric count decay proves the asserted bound.
+
+## 2. Exact hereditary application of the earlier geometric guards
+Apply the previous microcloud guard theorems to fixed coarse parents and fine clouds. Most importantly, their proof implies the hereditary concentration hypothesis for the parent support E of EVERY ball missed by their guard. Indeed, if ANY subset S of hit parent labels of size >=h were sufficiently dispersed under the applicable criterion, its many assigned test items would all be hit by the true ball (the colorful-core implication uses just its selected simplex, never the rest of the hit parent support). The item epsilon-net would then select a guard hit, contradiction.
+
+For T14720 in R^3 this means every such subset S has an ACTUAL circle or line containing more than 3+(|S|-3)/10 of its labels. For T14765, with the unit parent normalization, scale tau and universal fine cloud radius epsilon<=c tau, each such subset S has an affine 2-flat whose tau-neighborhood contains more than 3+eta(|S|-3) lifts. Section 6 of T14765 gives a TRUE circle or line within physical distance rho=C sqrt(tau) of these parents (rho=C tau/D if this concentrated subset is spread by diameter D>=32 sqrt(tau)). In particular one can take the family C in section 1 to be the restrictions to E of all fixed-width rho-neighborhoods of physical circles/lines. In the exact 300 case use rho=0. The possible large circle centers/radii and line directions cause no issue.
+
+This carrier family has a bounded VC dimension, uniformly in the width rho>=0. Here is a direct reason for the polynomial shatter bound needed in (A). A line tube with point c and unit direction n tests a polynomial inequality
+    A=|x-c|^2-(n dot (x-c))^2 <= rho^2.
+A circle of center c, unit plane normal n and radius R>=0 has squared distance to x equal to L0-2R sqrt(A), where L0=|x-c|^2+R^2. Thus its rho-tube membership is given by
+    L=L0-rho^2 <= 0, OR [L>0 AND L^2<=4 R^2 A],
+with A>=0 by the unit normal constraint. This is a fixed finite Boolean combination of polynomial sign inequalities of fixed parameter degree, even with unbounded c,R. For any finite m tested points, view the finitely many parameter monomials of those degrees as coordinates in a fixed-dimensional auxiliary space. The O(m) polynomial evaluations become affine linear forms in those coordinates. Their possible sign patterns, including zeros, are bounded by the polynomial number of faces of an arrangement of O(m) hyperplanes in a fixed dimension. Restricting to actual parameter monomial vectors and unit normals can only reduce the number of patterns. The union of line and circle families is still polynomial. Hence the use of weighted uniform convergence in (A) is justified without relying on special radii or an unrestricted arbitrary-family argument.
+
+Now give each parent label in E the number (or prescribed nonnegative weight) of actual fine labels in the missed ball that belong to its cloud. These weights sum exactly to the fine mass of the query. By section 1(B), for any 0<delta<1, at least (1-delta) of that fine mass is covered by
+ - O(log(2/delta)) physical circle/line tubes of width rho+epsilon,
+ - O(h log(2/delta)) individual parent cloud neighborhoods of radius epsilon.
+Constants may depend on the absolute concentration and shatter constants, not on the fine stock size or its weights. The addition of epsilon is the triangle inequality from parent to its actual fine hit. If every parent contributes at most delta/(16h) of the total query mass, ALL this covered mass lies in the O(log(2/delta)) true carrier tubes, with no exceptional clouds.
+
+Also, regardless of weights, section 1(C) covers all but fewer than h distinct hit parents by O(1+log(max(1,|E|/h))) such carriers. This is stronger than merely one carrier concentration in the full hit support.
+
+## 3. A finite query-local dimensional inverse
+Suppose the normalized empirical law mu_B of fine labels hit by a missed ball lies in some physical ball of radius D>0, and obeys an upper power-spread condition
+    mu_B(B(x,l)) <= A (l/D)^s
+for every center x and every l>=epsilon, with s>1 and A>=1. The condition is on the query's normalized hit measure, not on the full input stock. It is enough that it holds at the specific nearby scales used below.
+
+In a bounded region of radius D, the portion of ANY physical circle or line lying in the ball enlarged by a tube width w is covered by O(1+D/w) Euclidean balls of radius O(w), with universal constants independent of its center and radius. For a line this is its segment length bound. For a circle, its portion in a ball of radius D+w is a connected circular arc (or all/empty; this follows by comparing its distance to the ball center as an affine function of a cosine). If the circle radius is at most 2(D+w), its entire circumference is O(D+w). If its radius is larger, that arc has angular length at most pi because it cannot contain two antipodal points in the smaller ball; its endpoints' chord length is at most 2(D+w), giving arc length O(D+w) by the elementary sine bound on [0,pi/2]. A sequence of points at arclength spacing w covers the arc; enlarging the cover radii captures its w-tube within the original ball. The same argument works for degenerate point circles (or replace them by lines).
+
+Consequently, for w=rho+epsilon (and hence w>=epsilon), the normalized query mass in each carrier tube is at most O_s(A (w/D)^(s-1)) when w<=D. For w>D the same upper with a suitably large constant is trivial. Each exceptional cloud has mass <=A(epsilon/D)^s. The weighted decomposition gives the explicit necessary inequality for every missed query:
+
+    1-delta <= C_(s,eta) A log(2/delta)
+                [ h (epsilon/D)^s + ((rho+epsilon)/D)^(s-1) ].         (1)
+
+If the right-hand side is strictly smaller than 1-delta, the query CANNOT miss the guard. This is a direct finite dimensional-spread obstruction for true ball hit laws, including arbitrary microcloud populations and a physical query-dependent normalization D. The guard cost remains O((M/h)^2 log(2+M/h)) from T14720–T14765. In the uniform robust geometry version rho=C sqrt(tau); in the earlier exact-circle/line version rho=0 with its geometry-dependent cloud cutoff. We do not replace epsilon by zero in the Frostman/power-spread condition.
+
+## 4. Simultaneous multiscale consequence
+Fix one finite physical stock P and any finite family of partitions into clouds about chosen distinct parents, for example different spatial meshes or hierarchy levels, satisfying the neighborhood hypotheses of T14720 or 301 at each scale. At scale j construct its guard G_j using its own M_j,h_j and physical tolerances. If
+    tau_k(P) > sum_j |G_j|,
+the UNION of these actual fine guards is not a k-net, so a single true ball containing at least k fine labels misses every guard. Apply section 2 to this SAME ball's actual fine hit weights separately at each scale. At each scale, for any chosen tolerance delta_j, all but delta_j of its mass is confined to the stated budget of carrier tubes plus exceptional small cells. This follows from actual simultaneous miss, not from assuming independent hard witnesses at different scales. The union budget is explicit and may be compared to any independently established large tau_k lower bound. This is a structural multiscale inverse; it does not assert that every stock admits such useful partitions/h choices at sufficiently low cost.
+
+## 5. A limiting carrier-rectifiability consequence
+For an additional conceptual inverse, suppose there is a sequence of missed-ball examples of the robust or exact type with fine stocks in a common bounded region, h_j>=h_0, physical parent-to-cloud radii epsilon_j->0, carrier tolerances rho_j->0, and normalized hit measures mu_j converging weakly to a probability law mu. Assume the maximum contribution of any parent cloud to mu_j is o(1/h_j), so for every fixed delta>0 it is eventually <=delta/(16h_j).
+
+Section 2 then covers at least 1-delta of mu_j by a bounded number K(delta) of circles/lines thickened by rho_j+epsilon_j, with NO exceptional cells. Carriers not meeting this enlarged bounded region may be discarded. For fixed delta, pass to a subsequence so that each one of the finitely many carriers has a geometric limit in the bounded region, padding the family if necessary. Here is the exact compactness fact. A sequence of lines meeting a fixed bounded enlargement has, after taking a subsequence, a limiting anchor point and unit tangent, hence a limiting line. For circles of bounded radius meeting that enlargement, their centers and radii are bounded and their plane normals lie on a sphere; take limits. Radius zero is simply a point (contained in a line). If their radii diverge, take a point p_j of each carrier in the bounded enlargement and a unit tangent t_j there, converging subsequentially. For any other circle point q_j in the bounded region, its component normal to the tangent line within the circle plane is bounded by |q_j-p_j|^2/(2R_j), since both radial norms equal R_j; the out-of-plane component is zero. Thus the bounded part of the circle becomes arbitrarily close to the line through the limiting anchor and tangent. These assertions also cover points of the shrinking carrier tube by the triangle inequality.
+
+The finitely many limiting circles/lines for this delta form a closed union K_delta. For every fixed positive thickness a, eventually the covered portion of the bounded support lies in the CLOSED a-neighborhood of K_delta. Portmanteau for closed sets gives mu of that neighborhood >=1-delta. Letting a decrease to zero and using continuity of finite measures from above gives mu(K_delta)>=1-delta. For delta=2^-j choose these finite carrier unions separately (subsequences can differ; the weak limit is the same). Their countable union then carries all the mass of mu. Therefore the limiting normalized hit law in this scoped regime is supported on a countable union of exact circles and lines. In particular it cannot have a nonzero submeasure absolutely continuous with respect to an s-Frostman law for s>1, since such a law gives zero measure to every circle and line.
+
+The vanishing maximum-cloud-mass assumption and simultaneously missed guards are essential. Carriers may vary with every scale, and the compactness argument does not assert that one fixed circle captures all mass. This is not an unconditional statement about arbitrary log-hard stocks or arbitrary weak limits without the stated conditions.
+
+## 6. Scope and provenance
+The new weighted step is an elementary hereditary-concentration principle using collision counting and the classical finite VC uniform law. The physical application uses the genuine shared endpoint guards of T14720–301. The upper power-spread comparison and local compactness of circles/lines are proved above, not imported from a theorem on fixed global probability laws. No claim to resolve a distinct published external open problem or to establish priority is made.
+
+In particular the original free C1 all-polynomial-threshold question, C2 logarithmic-bit full logarithmic lower bound, and C3 constant-stock question remain open. The mass decomposition gives precise necessary geometry if cheap guards fail across mesh levels, not an unsupported claim that hard stocks must be globally rectifiable. The independent native controls check exact hereditary subset implications, weighted greedy covering budgets on finite universes, rational tube membership with large/small circle radii, and the carrier tube-cover estimates on actual test configurations.
