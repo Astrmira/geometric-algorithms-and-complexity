@@ -1,0 +1,74 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "bytes": 12883,
+      "sha256": "9e88f35acbb62c8ff121e47fa488c60a37dbc34c8cb7c63efe70ad89438b8939"
+    },
+    {
+      "path": "input.json",
+      "bytes": 540,
+      "sha256": "e14857a4db0d94f11da984abc3681a9a830e22938e3f12873b0e8c87c4c846ce"
+    },
+    {
+      "path": "exact.py",
+      "bytes": 5252,
+      "sha256": "9d0caebda9bebd162a2ac95eba26494068e2dde1774d96962735bbb805cb0a8e"
+    },
+    {
+      "path": "exact.json",
+      "bytes": 20589,
+      "sha256": "79a61e716f39a52084f7656b18fb55df41775b0661e2951079e3597a0e8b951d"
+    },
+    {
+      "path": "simple-witness-discovery.py",
+      "bytes": 820,
+      "sha256": "a77d7f10274c22b40590f65fe2f6ae95f4799c96010802b7f0e1084707c015c8"
+    },
+    {
+      "path": "simple-witness.json",
+      "bytes": 5180,
+      "sha256": "ffcc6739897635ba9017ac24b47f1f27b7b8a28b27c44f2e28294df4f482f024"
+    },
+    {
+      "path": "independent-input.json",
+      "bytes": 24527,
+      "sha256": "0818ba39bb76dadf7b5bf57a69daf3a7e0ae5db76bf182bba093a7048eb29ad2"
+    },
+    {
+      "path": "independent-ridge.py",
+      "bytes": 3753,
+      "sha256": "efe991dd1eda43889665ce03ba83782394a46e29f03e31a76776796f76ab78ce"
+    },
+    {
+      "path": "independent-ridge.json",
+      "bytes": 711,
+      "sha256": "9cbd18adfbfb02aaa7b44a492fb993da6beb0501e85bdbe9f3c9583183fb70dc"
+    }
+  ],
+  "replay": [
+    "cat input.json | python3 exact.py",
+    "cat independent-input.json | python3 independent-ridge.py",
+    "cat input.json | python3 simple-witness-discovery.py (optional numeric nomination; all integer powers independently exact verified)"
+  ],
+  "results": {
+    "actual_affine_GP_integer_sites": 8,
+    "exact_ordinary_triples": 34,
+    "all_triangle_pairs_proper": true,
+    "repairable_non_hull_edges": 4,
+    "repairable_edges_perfect_matching": true,
+    "positive_integer_height_stress": 4,
+    "any_regular_extension": false,
+    "forbidden_four_sides": 15,
+    "eligible_4_simplices": 20,
+    "clique_nodes": 19984,
+    "independent_oriented_ridge_nodes": 15,
+    "complete_triangulations": 1,
+    "maximal_4_simplices": 14,
+    "volume_times24": 263035559580,
+    "nonregular": true
+  },
+  "dependencies": "[\"Carl W. Lee, Regular triangulations of convex polytopes; corank<=2 regularity (only for minimal forced-nonregular extension claim)\",\"https://personales.unican.es/santosf/Articulos/Old/corank3.pdf\"]",
+  "scope": "Actual unique geometric nonregular triangulation required by all strict ordinary ball traces, not H16 closure. General extension into nonregular triangulation remains conjectural. Includes general cap-complex proper intersection and edge-only extension equivalence."
+}
