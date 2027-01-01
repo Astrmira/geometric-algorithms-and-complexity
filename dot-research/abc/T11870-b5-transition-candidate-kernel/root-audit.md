@@ -1,0 +1,3 @@
+# Root audit
+
+Checked interval-encoded directed transition endpoint tuples bijectively count each local signature r times, total≤4m², exact singleton sum d² and alternating C4 refinement, K_n universe n²(n²−1)/6 sharp. With prior Hasse automatic block embedding and paid cap <2.5m, finite specialized fixed-circle family search and rotation enumeration are valid (coarse (2+m)^{O(m)} only in old demanded-edge count, not a general complexity-class result or polynomial algorithm). Independent native matched 1,697 old stocks, 1,539 direct brute-vs-tuple comparisons, 164,148 candidates /164,352 encodings and 1,950 actual SCC signatures. Locally admissible still needs global test.
