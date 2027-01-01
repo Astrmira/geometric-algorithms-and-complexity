@@ -1,0 +1,3 @@
+# Independent mathematical and native audit
+
+All four original digests verified. Native small/default parsed MATCH. Audited block-cut tree cross-edge restrictions, mate-consistent unique weighted literal paths, common initial prefix and no reentry, actual embedded carrier union bounded faces disjoint from other unions, common-prefix forest cannot separate plane, mod2 odd cycle to odd full-face refinement, and sharp prescribed-order outerplane cactus witness. Universal lower on signed double-cover genus, NOT underlying planar graph genus or general paid-price closure. The prior windmill theorem is strictly generalized.
