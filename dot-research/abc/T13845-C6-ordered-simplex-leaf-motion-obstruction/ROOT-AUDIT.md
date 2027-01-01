@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed the ordered simplex chart and coordinate interleaving from balance, orientation reversal necessary comparisons, exact two-inequality contradiction, and explicit real target. Independent native output byte identical SHA-256 `e545962737f871fdf884f73438618f914fc11310c989f05baf357a6ecd2b1f2b`. The obstruction rules out moving only two leaves while keeping other directions fixed for this actual source. It is NOT a nonrealizability result; both endpoints are actual by the supplied exact coordinates.
