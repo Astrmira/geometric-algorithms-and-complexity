@@ -1,0 +1,25 @@
+{
+  "title": "C4 enlarged arity base from adjacent-two projection: improved singular prefactor cap",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 9039,
+      "sha256": "656999cf8ed2150f80e844ff0364ed2482ca07124d80726bf95dc8545c0eb876"
+    },
+    "check.py": {
+      "bytes": 3874,
+      "sha256": "f9726523671369aa05063fd3535915204a9a91e919378c9b3bf46e1ba01c719e"
+    },
+    "results.txt": {
+      "bytes": 296,
+      "sha256": "81b86d99b9966fdd2ff5845f5c14077a7931ae97abedbf6c7a39e98567970340"
+    }
+  },
+  "dependencies": {
+    "c4_singular_weight_prefactor_blowup_final/manifest.json": "5a42f63a61d919aec4677dc49a8a7db97259a81e1d187c891f27f5c3b6374992",
+    "c4_locality_support_symbolic_spectrum_final/manifest.json": "6491686fe09e3af15aed0ff390f7f2e91a5874ba2b25aa7ce9374eb3f83db",
+    "c4_third_occupancy_guard_contraction_final/manifest.json": "fe4f028858389693861679e5ffd578f503963ace79b8fad47faf2fff8d722a07"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "General supports with shortest run p>=2, exact finite padded bound and uniform all-d cap exponent log((p+1)/2)/log((p+3)/2). Two-tap singular prefactor upper .442507 and joint rate lower threshold log(5/2), supersedes earlier .584963 upper, not exact crossover or moment topology claim."
+}
