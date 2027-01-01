@@ -1,0 +1,9 @@
+let result=[];
+for(let n=1;n<=9;n++){
+ let pairs=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pairs.push([i,j]);let mp=new Map(pairs.map((p,i)=>[p.join(),i])),mask=(1n<<BigInt(pairs.length))-1n,blk=Array(n).fill(0),rem=Array(n).fill(n-1),tt=Array(n).fill(0),tri=[],mpT=new Map,patterns=new Map,leaf=0,visits=0,counts={};for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){mpT.set([i,j,k].join(),tri.length);tri.push([i,j,k]);} function bit(a,b){return 1n<<BigInt(mp.get([Math.min(a,b),Math.max(a,b)].join()));}
+ function rec(m,tm=0n){visits++;for(let i=0;i<n;i++)if(blk[i]+Math.ceil(rem[i]/2)>4)return;if(!m){leaf++;let t=tt.reduce((s,x)=>s+x,0)/3;counts[t]=(counts[t]??0)+1;if(!patterns.has(t))patterns.set(t,new Set);patterns.get(t).add(tm.toString());return;}let q=m&-m,k=0;while((1n<<BigInt(k))!==q)k++;let [i,j]=pairs[k];
+ blk[i]++;blk[j]++;rem[i]--;rem[j]--;rec(m^q,tm);rem[i]++;rem[j]++;blk[i]--;blk[j]--;
+ for(let l=0;l<n;l++)if(l!==i&&l!==j){let a=bit(i,l),b=bit(j,l);if((m&a)&&(m&b)){for(let x of [i,j,l]){blk[x]++;tt[x]++;rem[x]-=2;}rec(m^q^a^b,tm|(1n<<BigInt(mpT.get([i,j,l].sort((a,b)=>a-b).join()))));for(let x of [i,j,l]){blk[x]--;tt[x]--;rem[x]+=2;}}}
+ }rec(mask);let orbits={};for(let [t,S] of patterns){let rep=BigInt(S.values().next().value),T=tri.filter((_,i)=>rep&(1n<<BigInt(i))),O=new Set;function perm(a,p=[]){if(!a.length){let b=0n;for(let I of T)b|=1n<<BigInt(mpT.get(I.map(i=>p[i]).sort((a,b)=>a-b).join()));O.add(String(b));return;}for(let i=0;i<a.length;i++)perm(a.filter((_,j)=>j!==i),[...p,a[i]]);}perm(Array.from({length:n},(_,i)=>i));if(O.size!==S.size||[...O].some(x=>!S.has(x)))throw Error('not a single isomorphism type');orbits[t]={orbit:O.size,representative:T};}result.push({n,leaf,counts,visits,orbits});
+}
+console.log(JSON.stringify(result,null,2));
