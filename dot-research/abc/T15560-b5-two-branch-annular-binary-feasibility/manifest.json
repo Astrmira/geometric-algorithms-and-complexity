@@ -1,0 +1,32 @@
+{
+  "title": "Exact polynomial B5 feasibility for b≤2 by all-size six-root strip implication lemma",
+  "scope": "ordinary fixed-circle B5",
+  "commands": [
+    "node local-lemma.js > local-native.json",
+    "cat ../T15365-b5-general-branched-cover-feasibility/replay.js.part1 ../T15365-b5-general-branched-cover-feasibility/replay.js.part2 > prior-spine.js",
+    "node integration-audit.js prior-spine.js > integration-native.json"
+  ],
+  "priorSourceSHA256": "19ae7122f19a0f7bd2188b7ff7cb1048f0369803f513c374fde3b3b62fc17496",
+  "files": {
+    "proof.md": {
+      "sha256": "e298e5e187c10517bec37427741b06dade57f183001ba7234ab1efbb8ae391b1",
+      "bytes": 18952
+    },
+    "local-lemma.js": {
+      "sha256": "04c5e7df4ef19090771c42c9412b5fb314165505b8e02bbaaddcf64114fef361",
+      "bytes": 5168
+    },
+    "local-native.json": {
+      "sha256": "7dd22bc32234fe3a320b3d60345005dfb0073e5c115dd08cce1b7e3934aa4c08",
+      "bytes": 1305
+    },
+    "integration-audit.js": {
+      "sha256": "6648b3cd9b28bb219aa0291f646e23cb8540e0d1dc46cd62c05e17bdfeceb51a",
+      "bytes": 3161
+    },
+    "integration-native.json": {
+      "sha256": "db8634ab2d5ad123de826fa19f866a0c810b5546b5112f74b1932bd0bb4b333a",
+      "bytes": 153
+    }
+  }
+}
