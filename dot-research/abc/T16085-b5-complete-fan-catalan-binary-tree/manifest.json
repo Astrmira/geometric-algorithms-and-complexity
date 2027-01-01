@@ -1,0 +1,38 @@
+{
+  "name": "b5-complete-fan-catalan-homotopy-binary-tree",
+  "status": "PROVED complete K_n with fan reference Cat(b) exact assignment structural bijection; general Catalan bound/factorization unproved conjectures",
+  "dependency": {
+    "file": "replay.js",
+    "sha256": "247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed",
+    "folder": "../T15895-b5-two-branch-annular-exact-price/"
+  },
+  "assembly": "node catalan.js small replay.js > small.json; node catalan.js large replay.js > large.json. The motivation JSON is separate prior n5/6 full class count, not the theorem's native.",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 20044,
+      "sha256": "f56dad8d3f3f45c597bef446b269fcc39eec2e45d3d95ff408bf08147a417390"
+    },
+    {
+      "name": "catalan.js",
+      "bytes": 6485,
+      "sha256": "af18e0f6f9d130c8145aee9ade117b018182aca1e052cb57166e404960618eac"
+    },
+    {
+      "name": "small.json",
+      "bytes": 1983,
+      "sha256": "a2eb6b91b855613243d2596978785b9792b9fc74bc7a768e755c70c16880aa67"
+    },
+    {
+      "name": "large.json",
+      "bytes": 2455,
+      "sha256": "4958a24faf27027cf1fe303627652abeae09b24a901b907bbd0c6c441712ccdc"
+    },
+    {
+      "name": "class-count-motivation.json",
+      "bytes": 677,
+      "sha256": "473e626f02771018500e4de21c21764b74ee7d72fd7c70460b2f87dfbd6bee7d"
+    }
+  ],
+  "root_replay": "small and large MATCH"
+}
