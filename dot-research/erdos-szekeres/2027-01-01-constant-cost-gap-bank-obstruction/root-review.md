@@ -1,0 +1,3 @@
+# Root independent review
+
+All four original payload SHA-256 checks and the original manifest hash match before repository-path normalization. Both independent native small/default replays byte MATCH, including the 676-point stock and direct small-stock orientation DP. The strict same-band versus cross-band slope order bounds the number of selected local cup/cap vertices and yields exact marked endpoint and global ranks. Hence every marked pair penalty is exactly three, and any two-way partition restricted to those marked labels improves score by exactly three even with permitted omissions, regardless of number of marks. The original marked path need not optimize F over the entire stock; this excludes a per-path proof strategy, not global path increment or ES.
