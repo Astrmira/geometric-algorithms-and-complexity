@@ -1,0 +1,1 @@
+Root reviewed the geometric and retiming arguments, and independently replayed the exact native verifier with complete JSON equality. Explicit limits and dead ends are not counterexamples to the original weighted inequality. Later stronger normalization restrictions must be read separately.
