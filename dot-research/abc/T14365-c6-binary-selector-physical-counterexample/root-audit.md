@@ -1,0 +1,2 @@
+# Independent root review
+Native Node control byte-identical, including five-physical-tetra exact coherent lifting, full affine determinants, fixed product-parabola example, rational inscribed Clifford torus oriented matroid and finite persistent graph census. The explicit two forced implications each direction refute binary outer endpoint selectors independent of census. Torus order retained as label order—not an asserted fixed orthogonal projection. Does not refute arbitrary edge selectors, weak 3-coloring or the general C6 independence conjecture.
