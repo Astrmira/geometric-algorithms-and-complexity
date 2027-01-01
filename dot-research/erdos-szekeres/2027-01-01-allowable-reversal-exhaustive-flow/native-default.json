@@ -1,0 +1,108 @@
+{
+  "mode": "default",
+  "results": [
+    {
+      "n": 3,
+      "valid": 2,
+      "processed": 2,
+      "invalid": 0,
+      "tests": 1,
+      "qtests": 6,
+      "incs": 2,
+      "adj": 6,
+      "coverFail": null,
+      "incrementFail": null
+    },
+    {
+      "n": 4,
+      "valid": 8,
+      "processed": 8,
+      "invalid": 8,
+      "tests": 15,
+      "qtests": 32,
+      "incs": 16,
+      "adj": 48,
+      "coverFail": null,
+      "incrementFail": null
+    },
+    {
+      "n": 5,
+      "valid": 62,
+      "processed": 62,
+      "invalid": 310,
+      "tests": 371,
+      "qtests": 310,
+      "incs": 124,
+      "adj": 620,
+      "coverFail": null,
+      "incrementFail": null
+    },
+    {
+      "n": 6,
+      "valid": 908,
+      "processed": 908,
+      "invalid": 11496,
+      "tests": 12403,
+      "qtests": 5448,
+      "incs": 2724,
+      "adj": 13620,
+      "coverFail": null,
+      "incrementFail": null
+    },
+    {
+      "n": 7,
+      "valid": 24698,
+      "processed": 24698,
+      "invalid": 615118,
+      "tests": 639815,
+      "qtests": 172886,
+      "incs": 74094,
+      "adj": 518658,
+      "coverFail": null,
+      "incrementFail": null
+    }
+  ],
+  "invalidOrderCounterexample": {
+    "n": 4,
+    "E": [
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "F": [
+      0,
+      4,
+      7,
+      9,
+      10
+    ],
+    "C": [
+      0,
+      3,
+      7,
+      9,
+      10
+    ]
+  }
+}
