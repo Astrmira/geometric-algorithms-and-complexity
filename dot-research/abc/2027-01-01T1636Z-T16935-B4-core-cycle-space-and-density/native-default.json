@@ -1,0 +1,522 @@
+{
+  "small": {
+    "cases": 288,
+    "pseudo": 179,
+    "complex": 109,
+    "kernelVectors": 1934,
+    "complexExamples": 249,
+    "maxPeeledComponent": 9
+  },
+  "explicit": [
+    {
+      "n": 4,
+      "A": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "allPseudo": true,
+      "count": 4,
+      "maxExcess": 0,
+      "examples": 0,
+      "beta": 0,
+      "coreNu": 0,
+      "peel": {
+        "n": 4,
+        "m": 2,
+        "removed": 4,
+        "removedSlots": 2,
+        "coreV": 0,
+        "coreE": 0,
+        "pieces": 1,
+        "maxSize": 4,
+        "maxSlots": 2,
+        "maxRound": 2,
+        "rounds": 2,
+        "beta": 0,
+        "degree2Edges": 0,
+        "coreNu": 0
+      }
+    },
+    {
+      "n": 6,
+      "A": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          0,
+          5
+        ]
+      ],
+      "allPseudo": true,
+      "count": 8,
+      "maxExcess": 0,
+      "examples": 0,
+      "beta": 0,
+      "coreNu": 0,
+      "peel": {
+        "n": 6,
+        "m": 3,
+        "removed": 6,
+        "removedSlots": 3,
+        "coreV": 0,
+        "coreE": 0,
+        "pieces": 1,
+        "maxSize": 6,
+        "maxSlots": 3,
+        "maxRound": 2,
+        "rounds": 2,
+        "beta": 0,
+        "degree2Edges": 0,
+        "coreNu": 0
+      }
+    },
+    {
+      "n": 6,
+      "A": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          0,
+          5
+        ],
+        [
+          0,
+          1,
+          4
+        ]
+      ],
+      "allPseudo": false,
+      "count": 4,
+      "maxExcess": 1,
+      "examples": 1,
+      "beta": 0,
+      "coreNu": 0,
+      "peel": {
+        "n": 6,
+        "m": 4,
+        "removed": 6,
+        "removedSlots": 4,
+        "coreV": 0,
+        "coreE": 0,
+        "pieces": 1,
+        "maxSize": 6,
+        "maxSlots": 4,
+        "maxRound": 3,
+        "rounds": 3,
+        "beta": 0,
+        "degree2Edges": 0,
+        "coreNu": 0
+      }
+    },
+    {
+      "n": 5,
+      "A": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          0,
+          4
+        ]
+      ],
+      "allPseudo": false,
+      "count": 4,
+      "maxExcess": 1,
+      "examples": 2,
+      "beta": 1,
+      "coreNu": 2,
+      "peel": {
+        "n": 5,
+        "m": 4,
+        "removed": 0,
+        "removedSlots": 0,
+        "coreV": 5,
+        "coreE": 4,
+        "pieces": 0,
+        "maxSize": 0,
+        "maxSlots": 0,
+        "maxRound": 0,
+        "rounds": 0,
+        "beta": 1,
+        "degree2Edges": 4,
+        "coreNu": 2
+      }
+    },
+    {
+      "n": 7,
+      "A": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          0,
+          5
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          6
+        ],
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "allPseudo": true,
+      "count": 2,
+      "maxExcess": 0,
+      "examples": 0,
+      "beta": 1,
+      "coreNu": 1,
+      "peel": {
+        "n": 7,
+        "m": 7,
+        "removed": 0,
+        "removedSlots": 0,
+        "coreV": 7,
+        "coreE": 7,
+        "pieces": 0,
+        "maxSize": 0,
+        "maxSlots": 0,
+        "maxRound": 0,
+        "rounds": 0,
+        "beta": 1,
+        "degree2Edges": 3,
+        "coreNu": 1
+      }
+    },
+    {
+      "n": 6,
+      "A": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "allPseudo": true,
+      "count": 2,
+      "maxExcess": 0,
+      "examples": 0,
+      "beta": 1,
+      "coreNu": 1,
+      "peel": {
+        "n": 6,
+        "m": 6,
+        "removed": 0,
+        "removedSlots": 0,
+        "coreV": 6,
+        "coreE": 6,
+        "pieces": 0,
+        "maxSize": 0,
+        "maxSlots": 0,
+        "maxRound": 0,
+        "rounds": 0,
+        "beta": 1,
+        "degree2Edges": 2,
+        "coreNu": 1
+      }
+    }
+  ],
+  "large": [
+    {
+      "c": 1,
+      "w": false,
+      "n": 1000,
+      "m": 1000,
+      "removed": 285,
+      "removedSlots": 221,
+      "coreV": 715,
+      "coreE": 779,
+      "pieces": 171,
+      "maxSize": 18,
+      "maxSlots": 18,
+      "maxRound": 6,
+      "rounds": 6,
+      "beta": 0,
+      "degree2Edges": 251,
+      "coreNu": 0
+    },
+    {
+      "c": 1,
+      "w": true,
+      "n": 1000,
+      "m": 1000,
+      "removed": 275,
+      "removedSlots": 210,
+      "coreV": 725,
+      "coreE": 790,
+      "pieces": 181,
+      "maxSize": 10,
+      "maxSlots": 9,
+      "maxRound": 4,
+      "rounds": 4,
+      "beta": 0,
+      "degree2Edges": 248,
+      "coreNu": 0
+    },
+    {
+      "c": 4,
+      "w": false,
+      "n": 1000,
+      "m": 4000,
+      "removed": 0,
+      "removedSlots": 0,
+      "coreV": 1000,
+      "coreE": 4000,
+      "pieces": 0,
+      "maxSize": 0,
+      "maxSlots": 0,
+      "maxRound": 0,
+      "rounds": 0,
+      "beta": 0,
+      "degree2Edges": 0,
+      "coreNu": 0
+    },
+    {
+      "c": 4,
+      "w": true,
+      "n": 1000,
+      "m": 4000,
+      "removed": 0,
+      "removedSlots": 0,
+      "coreV": 1000,
+      "coreE": 4000,
+      "pieces": 0,
+      "maxSize": 0,
+      "maxSlots": 0,
+      "maxRound": 0,
+      "rounds": 0,
+      "beta": 0,
+      "degree2Edges": 0,
+      "coreNu": 0
+    },
+    {
+      "c": 1,
+      "w": false,
+      "n": 10000,
+      "m": 10000,
+      "removed": 2724,
+      "removedSlots": 2130,
+      "coreV": 7276,
+      "coreE": 7870,
+      "pieces": 1731,
+      "maxSize": 29,
+      "maxSlots": 28,
+      "maxRound": 9,
+      "rounds": 9,
+      "beta": 0,
+      "degree2Edges": 2642,
+      "coreNu": null
+    },
+    {
+      "c": 1,
+      "w": true,
+      "n": 10000,
+      "m": 10000,
+      "removed": 2800,
+      "removedSlots": 2224,
+      "coreV": 7200,
+      "coreE": 7776,
+      "pieces": 1698,
+      "maxSize": 86,
+      "maxSlots": 83,
+      "maxRound": 8,
+      "rounds": 8,
+      "beta": 0,
+      "degree2Edges": 2574,
+      "coreNu": null
+    },
+    {
+      "c": 4,
+      "w": false,
+      "n": 10000,
+      "m": 40000,
+      "removed": 1,
+      "removedSlots": 1,
+      "coreV": 9999,
+      "coreE": 39999,
+      "pieces": 1,
+      "maxSize": 1,
+      "maxSlots": 1,
+      "maxRound": 1,
+      "rounds": 1,
+      "beta": 0,
+      "degree2Edges": 2,
+      "coreNu": null
+    },
+    {
+      "c": 4,
+      "w": true,
+      "n": 10000,
+      "m": 40000,
+      "removed": 2,
+      "removedSlots": 2,
+      "coreV": 9998,
+      "coreE": 39998,
+      "pieces": 2,
+      "maxSize": 1,
+      "maxSlots": 1,
+      "maxRound": 1,
+      "rounds": 1,
+      "beta": 0,
+      "degree2Edges": 5,
+      "coreNu": null
+    },
+    {
+      "c": 1,
+      "w": false,
+      "n": 200000,
+      "m": 200000,
+      "removed": 56145,
+      "removedSlots": 43977,
+      "coreV": 143855,
+      "coreE": 156023,
+      "pieces": 34027,
+      "maxSize": 79,
+      "maxSlots": 75,
+      "maxRound": 15,
+      "rounds": 15,
+      "beta": 0,
+      "degree2Edges": 50330,
+      "coreNu": null
+    },
+    {
+      "c": 1,
+      "w": true,
+      "n": 200000,
+      "m": 200000,
+      "removed": 55812,
+      "removedSlots": 43750,
+      "coreV": 144188,
+      "coreE": 156250,
+      "pieces": 34028,
+      "maxSize": 86,
+      "maxSlots": 86,
+      "maxRound": 11,
+      "rounds": 11,
+      "beta": 0,
+      "degree2Edges": 50690,
+      "coreNu": null
+    },
+    {
+      "c": 4,
+      "w": false,
+      "n": 200000,
+      "m": 800000,
+      "removed": 16,
+      "removedSlots": 16,
+      "coreV": 199984,
+      "coreE": 799984,
+      "pieces": 16,
+      "maxSize": 1,
+      "maxSlots": 1,
+      "maxRound": 1,
+      "rounds": 1,
+      "beta": 0,
+      "degree2Edges": 89,
+      "coreNu": null
+    },
+    {
+      "c": 4,
+      "w": true,
+      "n": 200000,
+      "m": 800000,
+      "removed": 14,
+      "removedSlots": 14,
+      "coreV": 199986,
+      "coreE": 799986,
+      "pieces": 14,
+      "maxSize": 1,
+      "maxSlots": 1,
+      "maxRound": 1,
+      "rounds": 1,
+      "beta": 0,
+      "degree2Edges": 84,
+      "coreNu": null
+    }
+  ]
+}

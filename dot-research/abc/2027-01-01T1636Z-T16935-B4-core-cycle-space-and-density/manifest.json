@@ -1,0 +1,45 @@
+{
+  "name": "b4-core-cycle-space-exact-rank-and-peeling-density",
+  "status": "PROVED original both m=4n random target pseudoforest kernel components, exact degree2 core cycle-space rank, actual full core density and O(log n) peeling time. Pure random incidence geometry/rank.",
+  "dependency": {
+    "file": "b4-random-incidence-rank-tree-kernel-exact-density-manifest.json",
+    "sha256": "983e78d19fe27bd1818c9f2a34ac4570f919f6a68a4c252920ab6165a7f939c1"
+  },
+  "assembly": [
+    "node certificate.js",
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "files": [
+    {
+      "name": "b4-core-cycle-space-exact-rank-and-peeling-density-proof.md",
+      "sha256": "d224c5d66985f854fac3bf7ee265542483ca190dc778f9d60a765b2d62e2aa9c",
+      "bytes": 18355
+    },
+    {
+      "name": "b4-core-cycle-space-exact-rank-and-peeling-density-certificate.js",
+      "sha256": "4b33d8c221e7fd7b7e31c085fb50ee797b5c654ef4ff425edbbfad4bee728dba",
+      "bytes": 2898
+    },
+    {
+      "name": "b4-core-cycle-space-exact-rank-and-peeling-density-certificate-native.json",
+      "sha256": "bbf9a636fc0f0c55aa930dd84e2b2099f912e006c135b18a0270dc67864abc7b",
+      "bytes": 816
+    },
+    {
+      "name": "b4-core-cycle-space-exact-rank-and-peeling-density-replay.js",
+      "sha256": "1e1f9310272b0a05ec3ccd38bf1f38ea910add96237ad5d1a9d03d9f7e0d2d38",
+      "bytes": 8125
+    },
+    {
+      "name": "b4-core-cycle-space-exact-rank-and-peeling-density-native-small.json",
+      "sha256": "d97147de800f0b0adcc7138c6c36e3e5e4ffe2fea727bccdf49f8b9395c65f53",
+      "bytes": 7344
+    },
+    {
+      "name": "b4-core-cycle-space-exact-rank-and-peeling-density-native-default.json",
+      "sha256": "ec951a56eab9707bd1a4ca746d4610eea7d70b3f98cec4e41981e4d9354ad18a",
+      "bytes": 8743
+    }
+  ]
+}
