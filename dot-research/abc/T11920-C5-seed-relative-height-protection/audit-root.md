@@ -1,0 +1,1 @@
+Reviewed strict signed-Farkas obstruction, monotone margin and minimax scaling identities and positive-denominator projective height reduction. Replayed verify.py on authoritative seed, exact JSON matched all 13 safe-five margin records. These are necessary local protection thresholds, not unrestricted H(16,3) lower bounds.
