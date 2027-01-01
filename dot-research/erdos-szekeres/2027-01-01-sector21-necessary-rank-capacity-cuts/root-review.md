@@ -1,0 +1,3 @@
+# Root independent review
+
+All frozen payload hashes and original manifest SHA match. Regenerated the strengthened base CNF independently: 45,489 variables, 489,526 clauses, exact DIMACS SHA-256 816b906dd476e20b89987f37a6a3ca32b542ccacfc0fd62118c9cb3df9fc59f3. Verified the actual 20-point fixed-sign assignment (1,330 signs, 39,668 variables and 382,342 clauses) PASS. Main's cube.md gives the attributed min(a,b)≤2 sector bounds; the additional flags require exactly these bounds for inherited start/end rank subfamilies. Included the unchanged base generate.py from the independently audited neighboring discovery packet for self-contained replay. This is a discovery relaxation only, not a proof of UNSAT, sector closure, or ES.
