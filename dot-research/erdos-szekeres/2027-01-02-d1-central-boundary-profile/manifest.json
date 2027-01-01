@@ -1,0 +1,44 @@
+{
+  "scope": "actual central d1 saturated middle/boundary tracks; necessary finite 6/10-label patterns, no global closure",
+  "files": {
+    "ordinary_saturation_enum.cpp": {
+      "bytes": 3512,
+      "sha256": "8a39592b4aa0e2bfc1b9f0e3909b369977c1b96f998bcacb15bc93a6a589d54c"
+    },
+    "ordinary_saturation_enum_independent.cpp": {
+      "bytes": 3101,
+      "sha256": "ba5a08822838bba6f3e2d84c4da65b344b1aa182353c4ccea95b137015a6d00c"
+    },
+    "ordinary32.out": {
+      "bytes": 1680,
+      "sha256": "35ea8544045dd5598c91159fa03c8c14aee1dadeb772bf83c631268c0a8ebbfe"
+    },
+    "proof.md": {
+      "bytes": 7852,
+      "sha256": "346d4e2983d5ef289ce5a18cdf93ac47a196faa5fac1e9e8ada4a27386a19aa9"
+    },
+    "six.py": {
+      "bytes": 511,
+      "sha256": "0e58f1f5a9cf815cf50823201f66de5fea18e58c74959a86e8071495fe9e1f58"
+    },
+    "run.sh": {
+      "bytes": 317,
+      "sha256": "6f6940fbf0b6729d95706246039a84543c67f5f70e2179d1f8e7e67370fc12f0"
+    }
+  },
+  "counts": {
+    "sixEnumerated": 1048576,
+    "sixSurvivors": 20,
+    "tenSurvivors": 123568,
+    "tenProfiles": 17,
+    "rootSourceSinkGuaranteedTargets": [
+      0,
+      1
+    ],
+    "commonStart": 7
+  },
+  "replay": "sh run.sh",
+  "dependencies": [
+    "d1-saturated-layer-structure (prior geometric proof packet)"
+  ]
+}

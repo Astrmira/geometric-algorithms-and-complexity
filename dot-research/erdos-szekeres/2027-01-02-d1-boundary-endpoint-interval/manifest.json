@@ -1,0 +1,25 @@
+{
+  "scope": "actual all-a,b saturated boundary augmentation and scoped C-track convex extraction; not unrestricted d1",
+  "files": {
+    "verify.py": {
+      "bytes": 2444,
+      "sha256": "63e604b40f8c141fa4fadb2f03f7eec8bc61fd593646174b60f90ff10fdfff08"
+    },
+    "proof.md": {
+      "bytes": 8145,
+      "sha256": "b6af16f7a0407a3b83816547ad5e143bd901926ce69056c70323b7f7ca835f58"
+    }
+  },
+  "controls": {
+    "endpoints": 784,
+    "leftmost": 742,
+    "nonleftmost": 23,
+    "points": 3101,
+    "shapes": 34,
+    "stocks": 765
+  },
+  "replay": "python3 verify.py",
+  "dependencies": [
+    "d1-saturated-layer-structure (prior geometric proof packet)"
+  ]
+}
