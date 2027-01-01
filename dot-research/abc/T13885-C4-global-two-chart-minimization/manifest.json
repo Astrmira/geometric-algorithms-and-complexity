@@ -1,0 +1,138 @@
+{
+  "format": "C4 global minimizing chart reduction to two exact v1",
+  "threshold": "19901/500",
+  "coarse_filter": 40,
+  "old_global_manifest_sha256": "fa76e5a0999dd405f9532cfdb704b20eaa774898d1ff340fca09d20b88c1995d",
+  "class0_manifest_sha256": "c0ad3cdec7428dfa2e54e7a6733fbfabc38b5da7176e64a3937bc55f9a99ac4b",
+  "span124_manifest_sha256": "b3c62e0ff944743ed487a743d26165c73ea6fcf495408aa67e886401626fd2db",
+  "upper_manifest_sha256": "444dd72f01242e8556a90a2b8944b3cb8d4431ad9dcf9a6ab67c3cbeed75b5c5",
+  "coarse_holes": {
+    "0": [
+      33,
+      43,
+      63,
+      64,
+      65,
+      66,
+      73,
+      83
+    ],
+    "2": [
+      114
+    ],
+    "3": [
+      35,
+      40,
+      41,
+      59,
+      64,
+      65,
+      66,
+      67,
+      69,
+      71,
+      72,
+      73,
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "4": [
+      79,
+      87,
+      94,
+      102,
+      108,
+      109,
+      112,
+      117,
+      118,
+      120,
+      121,
+      123,
+      124,
+      125,
+      129,
+      130,
+      132,
+      133,
+      138,
+      139,
+      140,
+      147,
+      153
+    ],
+    "6": [
+      17,
+      123,
+      136
+    ]
+  },
+  "survivors": [
+    [
+      4,
+      117
+    ],
+    [
+      4,
+      123
+    ]
+  ],
+  "counts": {
+    "orientation_classes": 7,
+    "order_charts": 1057,
+    "excluded": 1055,
+    "surviving": 2,
+    "coarse_holes": 52,
+    "adaptive_excluded": 50,
+    "direct": 41
+  },
+  "direct": [
+    {
+      "file": "direct-00.json",
+      "bytes": 20814,
+      "sha256": "0fe0abb7149fb1029b5876f3875e901c5e865ef5f688f1c5b5f5460174f24547",
+      "count": 13
+    },
+    {
+      "file": "direct-01.json",
+      "bytes": 21597,
+      "sha256": "0c4f084ae38de0bab50bdc2f7a777710e572b0a3e2ba82b1fc4b72d022081119",
+      "count": 11
+    },
+    {
+      "file": "direct-02.json",
+      "bytes": 21280,
+      "sha256": "1fadd3d79b890f1913257ff857bfed597472a70d290034f4aef7267e6d98b47c",
+      "count": 9
+    },
+    {
+      "file": "direct-03.json",
+      "bytes": 20731,
+      "sha256": "d0d6418b5dd49cbc94acddd612fab4f95a4603854f5fb368d03d3f555aff3f9b",
+      "count": 8
+    }
+  ],
+  "checker": {
+    "file": "check.py",
+    "bytes": 32932,
+    "sha256": "62b9eb2e16d1be1fd18e8a5a680e800a61930e9204100c7be4a9e98d371f9fe7"
+  },
+  "global_checker": {
+    "file": "check-global.py",
+    "bytes": 3258,
+    "sha256": "948510f911e571401c77bd9e182ab7c50fd070f6cfff8eb1b73071bf2434509d"
+  },
+  "proof": {
+    "file": "proof.md",
+    "bytes": 4748,
+    "sha256": "aa8aa6e66a6a27705e0d52ad8d7025e4df564fe721435b4e6f9a05ecc08b07fa"
+  },
+  "literal_new_results": {
+    "file": "literal-new-results.txt",
+    "bytes": 4269,
+    "sha256": "f258ad8519effe8c3a00d62df3f65c7762b450dc32f67e4456204225dda7c925"
+  }
+}
