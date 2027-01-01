@@ -1,0 +1,29 @@
+{
+  "title": "C4 exact singleton iid critical-aspect saturation in all arities",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 23662,
+      "sha256": "b672743d619bc16fa521b6c8ed5489fef71cc73bf082bbf6d9157529fc213903"
+    },
+    "check.py": {
+      "bytes": 9513,
+      "sha256": "2f26cd3cb181fe202762305fba27bb4a0c2e188e1aefba84f07590ce9c819009"
+    },
+    "results.txt": {
+      "bytes": 1152,
+      "sha256": "aedc3aeb0340c726b29a829b26160d24e407ce721916eac813c420c49f119d25"
+    },
+    "audit.md": {
+      "bytes": 1162,
+      "sha256": "33a817798e9dced2cdc587c7851974d518b42a4395f2c0c1bf545f443a0a4cb5"
+    }
+  },
+  "dependencies": {
+    "c4_arithmetic_aspect_saturation_thresholds_final/manifest.json": "101ef9aab34a14724a0ddc0d3eb7ad38bd56f5a1ee2d53dbb7e5f134d717fec6",
+    "c4_cyclic_carry_codes_and_gcd_strategy_obstructions_final/manifest.json": "5a36d57a4b9124d693049437a8edd0e4f411415037c276a9a03a8fad40a57f11"
+  },
+  "execution": "python3 check.py; compare results.txt; read proof.md with limit_chars=100000",
+  "scope": "Single-tap true open-interval model, all fixed d>=2, iid constrained liminf/sup exact 2^-d iff C>=2^(-(d-1)). Scaled conditional Vandermonde+near-injective carry, interpolation p-adic CRT spacing and common Fourier torus orbit. No exact below-threshold curve/non-singleton/unrestricted ellipse result.",
+  "root_replay": "MATCH"
+}
