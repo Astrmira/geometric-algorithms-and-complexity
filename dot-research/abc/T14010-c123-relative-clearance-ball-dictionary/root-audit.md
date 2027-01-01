@@ -1,0 +1,1 @@
+Root all three original SHA256 matched, native exit zero and byte-identical results.json: 272094 exact assertions. Single-ball sharp angular power, arbitrary union weaker lower bound; no all-unshrunk conflict dictionary or ANN throughput claim.
