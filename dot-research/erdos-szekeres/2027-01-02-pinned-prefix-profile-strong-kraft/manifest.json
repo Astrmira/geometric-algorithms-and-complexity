@@ -1,0 +1,48 @@
+{
+  "title": "Pinned two-anchor coordinate-preserving prefix codes and uniform profile",
+  "status": "proved compatible, height2-noiso, ordinal; general exact uniform-profile reduction",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "8ad3e1166da06e8fa7ae071e6c0272393a9932135e81d14f283461bd2f221e3e",
+      "bytes": 12638
+    },
+    "prefix-replay.js": {
+      "path": "prefix-replay.js",
+      "sha256": "146bfe4632888e74bb76b4dc3482352cd45ff4d5577a2246e3724abc30487dc7",
+      "bytes": 17352
+    },
+    "profile-replay.js": {
+      "path": "profile-replay.js",
+      "sha256": "4e54c40d283cb27022f1766ffa8afa9b908b5f0cd7638a907acad2e510871e2c",
+      "bytes": 7650
+    },
+    "prefix-small.json": {
+      "path": "prefix-small.json",
+      "sha256": "96af6e46f9b9d9cdca20770d79b08db73f2648e9f354a126489fb7fe22baf9cb",
+      "bytes": 224
+    },
+    "prefix-default.json": {
+      "path": "prefix-default.json",
+      "sha256": "7b81b3d90f3b3c75d88868d48f9fae2b18f26d1efe8047e248bde98cf7479c76",
+      "bytes": 238
+    },
+    "profile-small.json": {
+      "path": "profile-small.json",
+      "sha256": "d25f83551276492a060e45ce127a5262feefd7719173b2ccd26008ca38835847",
+      "bytes": 222
+    },
+    "profile-default.json": {
+      "path": "profile-default.json",
+      "sha256": "eb529cf4066192363ab1934b762af062154d5bfe5ad112fedd56779af249c082",
+      "bytes": 229
+    }
+  },
+  "reproduction": [
+    "node prefix-replay.js small > prefix-small.json",
+    "node prefix-replay.js default > prefix-default.json",
+    "node profile-replay.js small > profile-small.json",
+    "node profile-replay.js default > profile-default.json"
+  ],
+  "note": "Manifest paths normalized; source files unchanged."
+}
