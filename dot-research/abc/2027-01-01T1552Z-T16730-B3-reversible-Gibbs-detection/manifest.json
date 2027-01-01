@@ -1,0 +1,51 @@
+{
+  "name": "b3-reversible-block-gibbs-free-energy-detection-13025",
+  "status": "PROVED information-theoretic strong detection at c>=1.3025 original B3. Reversible once-per-block sweep finite weight inequality, stationary local tree entropy, no efficient detector.",
+  "dependencies": [
+    {
+      "file": "b3-four-round-greedy-core-orbit-detection-13294-manifest.json",
+      "sha256": "5cc2e947178bebe3a27a49082e80c20c1008c3f5f34119edbfb0b5fbe5989ca4"
+    },
+    {
+      "file": "b3-connected-component-vector-orbit-detection-1309-manifest.json",
+      "sha256": "360524201eefd64d7f45b533bbeedd1974a742249ffdaa635c86b262d555e253"
+    }
+  ],
+  "assembly": [
+    "node certificate.js",
+    "node simulate.js small",
+    "node simulate.js default"
+  ],
+  "files": [
+    {
+      "name": "b3-reversible-block-gibbs-free-energy-detection-13025-proof.md",
+      "sha256": "0e19beb9a88ecb7647c9cb2e3ba52580377fc264e8774fe0a5fc5954807f86a2",
+      "bytes": 21727
+    },
+    {
+      "name": "b3-reversible-block-gibbs-free-energy-detection-13025-certificate.js",
+      "sha256": "23fd7f73f66b8265f698a7646b127a64eb221ef238f2745238fa755e858b16b6",
+      "bytes": 7673
+    },
+    {
+      "name": "b3-reversible-block-gibbs-free-energy-detection-13025-certificate-native.json",
+      "sha256": "c82bd6498fe045b5c92294333f859d76fca65f85680441940f23b051c42f1bd4",
+      "bytes": 5419
+    },
+    {
+      "name": "b3-reversible-block-gibbs-free-energy-detection-13025-simulate.js",
+      "sha256": "d0be590ed0f4f33ed30530a7e95cd003ba0272f37727a7ac951c6f5d52502fd6",
+      "bytes": 8261
+    },
+    {
+      "name": "b3-reversible-block-gibbs-free-energy-detection-13025-simulate-small.json",
+      "sha256": "a11bc32e68630166404d01755204ac2e1073c0cb8623c291a9a4b07715f75087",
+      "bytes": 4451
+    },
+    {
+      "name": "b3-reversible-block-gibbs-free-energy-detection-13025-simulate-default.json",
+      "sha256": "788bac71ca95c973c7242b9701b444f31fe8277328cdd736d0d3c3fbf2fe5e7b",
+      "bytes": 8927
+    }
+  ]
+}
