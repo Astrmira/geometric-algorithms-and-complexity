@@ -1,0 +1,56 @@
+{
+  "name": "b3-four-round-greedy-core-orbit-detection-13294",
+  "status": "PROVED information-theoretic strong detection at c>=1.3294 for original B3; exact four-round finite peeling and degree-ranked greedy orbit entropy; not efficient detector.",
+  "dependency": {
+    "file": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334-manifest.json",
+    "sha256": "272e9e6d15534ac44a92a62327632afc9583d1f919e478ad8a8084e78ce2f0ca"
+  },
+  "assembly": [
+    "node certificate.js",
+    "node marginal.js",
+    "node simulate.js small",
+    "node simulate.js default"
+  ],
+  "files": [
+    {
+      "name": "b3-four-round-greedy-core-orbit-detection-13294-proof.md",
+      "sha256": "739ee147b2ac120b42258b9c1841427d90aa733e71e775a6513a7919d43f5a1b",
+      "bytes": 15650
+    },
+    {
+      "name": "b3-four-round-greedy-core-orbit-detection-13294-certificate.js",
+      "sha256": "b97654d371e703b15ed8128a3ada52c65d59a0910f026c8506ae5ca789d860b7",
+      "bytes": 6597
+    },
+    {
+      "name": "b3-four-round-greedy-core-orbit-detection-13294-certificate-native.json",
+      "sha256": "4ef2ea31e2ca8bd9c1ea9a4bbddc60a8530a37b4652dd09d1560eb1f390391db",
+      "bytes": 3803
+    },
+    {
+      "name": "b3-four-round-greedy-core-orbit-detection-13294-marginal.js",
+      "sha256": "c6c2aab64cc27c2e9f54ba5277b7974a7874bc83669b6614553ce4dd23e1d0ec",
+      "bytes": 3594
+    },
+    {
+      "name": "b3-four-round-greedy-core-orbit-detection-13294-marginal-native.json",
+      "sha256": "cfbf64c0429e683176c335f3d2ee2bd63bf2cb3009c86c4e2b78a2623f3547ee",
+      "bytes": 213
+    },
+    {
+      "name": "b3-four-round-greedy-core-orbit-detection-13294-simulate.js",
+      "sha256": "f481406469ee8afe77cfffdc692184f7c380b231aec83b5c3b7780db34bcd032",
+      "bytes": 4995
+    },
+    {
+      "name": "b3-four-round-greedy-core-orbit-detection-13294-simulate-small.json",
+      "sha256": "796cf3aabe52d0169760250870631b147ad8dcb9ed5a79269f42349515474f22",
+      "bytes": 10626
+    },
+    {
+      "name": "b3-four-round-greedy-core-orbit-detection-13294-simulate-default.json",
+      "sha256": "b4d96eb632e3e7039839464b607be381ed3030459e331f86f5a660c9a6582f27",
+      "bytes": 23726
+    }
+  ]
+}
