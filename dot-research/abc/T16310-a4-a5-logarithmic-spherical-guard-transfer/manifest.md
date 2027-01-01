@@ -1,0 +1,7 @@
+# Frozen packet
+- proof.md: logarithmic spherical guard dimension, arbitrary all-normal halfspace stock and one-dimension saved downward model, exact integral K=r+1 and unit LP price min(W,r+1−r/W), rational/strict/hyperbolic transfer and optional common guard column price λ.
+- verify.py: Python standard-library exact native replay. Ten physically realized rational banks, including signed cross-polytopes with normals not in any open hemisphere, full-dimensional downward simplex stocks with every r-subset cap, and arbitrary simplex halfspaces. 866 actual sites; r=2,...,12 in physical controls, 64-class rational binary guard test independently.
+- control.json: native output; run python -B verify.py and compare JSON exactly (all rational prices and coordinate digests).
+- Native checks: 117,114 ordered Euclidean physical and 117,114 exact scaled hyperbolic relations; 84,696 strictly negative inter-class relations; 790 actual shortest-class domination comparisons; 865,095 brute r-site selections; 68,791 abstract U-subsets with 804,163 literal cap/guard witness class tests; 50 complete primal/dual weighted-price controls.
+- The 12 guard banks include 64 rational unit guards in dimension 16 with max dot 3/8. Universal guarantee is only O(log r), and guard-architecture volume lower Ω(log r) is not a general minimal realization lower bound.
+- Independent from intrinsic no-extra-dimension A4 bipolar median theorem; no general fixed-d set-system realization or complexity claim.

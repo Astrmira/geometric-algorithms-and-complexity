@@ -1,0 +1,3 @@
+# Independent root audit
+
+Verified strict cap lifting, physical U/U, T/U, cross-guard and shortest-same-class comparisons, r-site obstruction by an actual missing cap/guard, explicit r+1 cover and exact dual/primal LP price switch at W=r. Checked rational sign-code Hamming packing O(log r) and template-only volumetric lower; weighted optional LP is separate. Native Python exact replay matched 10 actual banks, 866 sites and all finite comparison/selection/certificate controls. This is a geometric transfer for existing halfspace-cap families, not arbitrary set systems in fixed dimension or a complexity-class solver.
