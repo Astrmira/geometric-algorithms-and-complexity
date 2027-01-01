@@ -1,0 +1,1 @@
+Root review checks cap B-prefix/C-suffix structure, source/sink/isolated rank gain, bipartite loss formula including boundary coefficients. Fresh native control matches all 180 stocks and 1,440+1,440 optimizations. Open: prove cover loss sufficient for the universal sector inequality.

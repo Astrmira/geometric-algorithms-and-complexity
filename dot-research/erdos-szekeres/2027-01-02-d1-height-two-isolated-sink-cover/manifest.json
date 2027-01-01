@@ -1,0 +1,19 @@
+{
+  "scope": "height≤2 actual C-poset exact isolated-to-sink gain-graph and weighted vertex-cover optimization; lower cover inequality open",
+  "files": {
+    "controls.py": {
+      "sha256": "8099bb7c63d9dbb6077caa7fc31796602f6d767c2e544040db37988fce8a3d5c",
+      "bytes": 5241
+    }
+  },
+  "native": {
+    "stocks": 180,
+    "positiveEdges": 57,
+    "nonemptyGraphs": 43,
+    "isolatedLabels": 198,
+    "coverChecks": 1440,
+    "surplusOneChecks": 1440
+  },
+  "replay": "python3 controls.py",
+  "note": "Scope clarification in proof: vacuous graph implies base optimal, not a new universal upper."
+}
