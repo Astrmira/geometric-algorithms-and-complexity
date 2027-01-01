@@ -1,0 +1,51 @@
+{
+  "name": "b4-degree2-core-nullity-poisson-limit",
+  "status": "PROVED both original m=4n 2-core nullity Poisson limit via cycle matching and exact distinctness conditioning. No reduction.",
+  "dependencies": [
+    {
+      "file": "b4-random-incidence-rank-tree-kernel-exact-density-manifest.json",
+      "sha256": "983e78d19fe27bd1818c9f2a34ac4570f919f6a68a4c252920ab6165a7f939c1"
+    },
+    {
+      "file": "b4-core-cycle-space-exact-rank-and-peeling-density-manifest.json",
+      "sha256": "26b320b181e932aa4fda1fe23af95b04f6927eda2009f2b0a35fb9c2bfbbb0a5"
+    }
+  ],
+  "assembly": [
+    "node certificate.js",
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "files": [
+    {
+      "name": "b4-degree2-core-nullity-poisson-limit-proof.md",
+      "sha256": "3c8da8768e7a0477a7cdb901baeb9074afd621d31fffb578323bd208bd59ed86",
+      "bytes": 22463
+    },
+    {
+      "name": "b4-degree2-core-nullity-poisson-limit-certificate.js",
+      "sha256": "694636aad0d05e44c80aa881fb89863a0ca0e821fee1a37388bd445bacfec46b",
+      "bytes": 2500
+    },
+    {
+      "name": "b4-degree2-core-nullity-poisson-limit-certificate-native.json",
+      "sha256": "a4b4b3d97b300759b3a129d2dd1bc7d07966614ef826474ed4cd6704a615d10c",
+      "bytes": 485
+    },
+    {
+      "name": "b4-degree2-core-nullity-poisson-limit-replay.js",
+      "sha256": "339780e9de45d5b1e377dbdf981a39cdcc283ac3ef26c77779980c11ed14ccc3",
+      "bytes": 5427
+    },
+    {
+      "name": "b4-degree2-core-nullity-poisson-limit-native-small.json",
+      "sha256": "d953f8da76a4b5f36c78a3a428c1a66d01201d233ae0669be86a14a2f48320cc",
+      "bytes": 2322
+    },
+    {
+      "name": "b4-degree2-core-nullity-poisson-limit-native-default.json",
+      "sha256": "955bc6e9ede615ad2ce8b990477c59ba6b9520ecf44966496a01a56271cbaf75",
+      "bytes": 2288
+    }
+  ]
+}
