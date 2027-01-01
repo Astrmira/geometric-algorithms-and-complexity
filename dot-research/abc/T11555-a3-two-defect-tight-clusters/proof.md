@@ -1,0 +1,65 @@
+# A3 exact two-defect cluster structure and two further sharp-factor upper subclasses
+
+Let G be a strict station navigating planar graph with cycle rank beta=1, finite distinct sites no three collinear (ties allowed). Suppose it has exactly two open-lune RNG-defective original edges. (The earlier count bound is2 beta; the <=1 defect case has already been solved with factor2.) Then the following structure and repair subclasses hold:
+
+1. Removing the two defects from the unique cycle yields two **tight greedy path clusters**, strictly separated geometrically: if K is the smallest cross-cluster distance, each cluster has diameter strictly less than K. The two original cross edges emanate from opposite endpoints x,y realizing this smallest distance, and each other endpoint is within K of its same-cluster gate.
+2. If the two defective original segments do NOT properly cross EACH OTHER, the residual plane tax is at most2 even with arbitrary exterior bridge targets and arbitrary residual count.
+3. If there are NO exterior bridge vertices (the graph is simply the cycle), the residual plane tax is at most2 even if the two defective edges cross each other.
+
+These are unconditional new extensions. General unicyclic factor2 is not yet proved for the remaining simultaneous-cross-defects case with exterior bridge targets; applicable proven upper2M remains. The lower2 is already sharp with just one optional edge for the larger class.
+
+## 1. Exact two-tight-cluster structure
+
+Both defective edges are on the unique cycle C, since bridges are unique cut-min edges and cannot have an open-lune witness. A defect witnessed by a station outside C is also witnessed by a station inside C: along the unique outward bridge cut to the witness from C, the inward gate g in C must be traversed on any strictly decreasing path from that outside witness to either original endpoint. Consequently g is strictly closer to both endpoints than the outside witness, and itself is an open-lune witness. Thus we can work on C alone; RNG defects inside it equal global RNG defects for its internal edges. C is itself strict station navigating for its internal targets (a strictly decreasing walk can never exit a bridge and return).
+
+Delete the two defect edges from C. Two path components A and B remain. Choose x in A, y in B realizing K=|xy|=min_{a in A,b in B}|ab|. The pair xy has no open-lune witness in C, since any third station is in one component and has cross distance to the other endpoint at least K. By the same gate argument it has no witness anywhere. Thus xy is not one of the deleted defects, and cannot be an old retained cycle edge either (it would connect the two components).
+
+Since x must strictly improve toward true target y and no A vertex is closer to y than x, its improving cycle neighbor must be in B. So one defect is xu with u in B, |uy|<K. Similarly the other defect is yv with v in A, |vx|<K. The two are distinct (otherwise xy itself), so x,v are the endpoints of A's path and y,u endpoints of B's path; both paths have at least two stations.
+
+Along A in order x...v, followed by y on the original cycle, distances to target x begin at0, end at |vx|<K, then y has distance K. Every vertex of A is strictly within distance K of x: otherwise a subpath between a vertex of distance >=K and y of distance K would have v or another interior strictly smaller minimum, contrary to strict cycle navigation toward x (target x not in that subpath). Moreover distances from x along A are strictly increasing until v. Indeed any nonincrease followed eventually by the higher distance at y would force a non-x interior vertex with no strictly smaller adjacent distance. Reverse the roles and use target v along v...x followed by u, whose distance to v is at least K. Since |xv|<K, the symmetric argument gives all A within K of v. For any target t in A, split A's path at t; each arm toward endpoint x or v has endpoint distance <K, and its next vertex lies in B at distance >=K. The same no-local-min argument forces strictly increasing distances from t toward the endpoints. Hence A itself is a strict navigating path, and all pair distances within A <K. Similarly B is a strict navigating path with diam(B)<K.
+
+Both convex hulls are disjoint even in arbitrary Euclidean dimension. If p were a common point, write p=sum_i alpha_i a_i=sum_j beta_j b_j as convex combinations. Then the mean squared cross distance is
+
+sum_ij alpha_i beta_j |a_i-b_j|²
+= (1/2) sum_ii' alpha_i alpha_i' |a_i-a_i'|² + (1/2) sum_jj' beta_j beta_j' |b_j-b_j'|²
+< K²/2+K²/2=K²,
+
+contradicting all cross distances >=K. Thus the two actual component hulls are strictly separable by a straight line. This is materially stronger than the abstract defect count and cut merger tree.
+
+## 2. Every original defective guide crosses base edges only on its opposite-cluster side
+
+Retain base B0, all original edges except xu,yv. Every such edge is RNG-good, hence strong Gabriel and part of a plane navigating completion. Therefore B0 is plane and each of its edges individually admissible for actual targets.
+
+Consider any B0 edge crossing xu properly. It cannot be an internal A path edge ab: for true target y, u improves x since |uy|<K, but no A endpoint can improve x toward y by definition of K. This contradicts individual admissibility of a crossed edge (one endpoint improves whenever original segment direction does). Nor can such a crossed edge be an original bridge anchored at an inward cycle endpoint in A: inward bridge dominance at the proper crossing would imply that this A gate improves x toward y, the same contradiction. Bridges crossing a segment of C must be incident to its block by other bridge-cut separators. Thus ALL crossed B0 edges of xu are either internal to B or bridges whose inward gate lies in B. Conversely all crossed B0 edges of yv belong to the A side. The two collections of crossed base edges are disjoint.
+
+This also holds if there are exterior stations and distant targets, since the particular witnesses y and x used here are genuine internal cycle stations and suffice to rule out each crossing. No geometric assumption of convex-position sites is used.
+
+## 3. Noncrossing original defect pair: factor2 with arbitrary genuine exterior targets
+
+Suppose the two original defective segments xu,yv do not cross each other properly. Use each as a two-direction guide. For any crossed base edge, choose the short common improving endpoint of the corresponding directed e: if original bridge, use common inward gate; if internal cycle edge, take the later vertex on the complementary path. The preceding one-RNG-defect extension established the necessary local inequality for ANY original RNG-bad cycle edge crossing an RNG-good path edge, independent of how many other bad edges are present: if the later endpoint's length from s exceeded |e|, the original short-circle union plus prohibition of an off-target local minimum would force an open-lune witness against the retained f. Thus all these selected endpoints are within |e| of source and cover ALL original directed e-targets via nested suffixes. At each first crossing, choose the least-angular true spoke in the protected triangle, hence each direction needs a genuine B0-visible edge of length <=|e|. If original e itself crosses no B0 edge, simply keep it as a visible segment (charging once).
+
+Opposite-direction spokes of the SAME original guide cannot cross by the empty-wedge implication proved in the earlier one-residual theorem. For two DIFFERENT original guides, use the stronger A0125 angular crossing-localization argument already proved: when the underlying guide stock is plane, any proper crossing of two replacement spokes forces them to contact the SAME first base edge. An unblocked guide cannot cross a replacement either, since the empty wedge would force proper crossing of the corresponding underlying guide. Here our two original guides are plane by assumption, and Section2 proves their first blocker collections disjoint. Thus no such crossing occurs. The union of base and short repaired spokes is truly plane; every original directed target row paid. At most two spokes per defective edge (or original edge once) cost <=2(|xu|+|yv|). Since both defects are residual and all original paid RNG-good edges retained, total residual <=2 times original residual B_G. This closes the exact factor2 upper for this two-defect subclass even with arbitrary bridge targets.
+
+## 4. No exterior vertices: crossing original pair also has factor2
+
+Assume all stations are on C. If original defects are noncrossing, use Section3. Otherwise swap the crossing diagonals xu,yv to the alternative cross matching xy,uv, retaining both entire original path components. Proper crossing triangle inequality strictly gives |xy|+|uv|<|xu|+|yv| (split both original segments at their common crossing and compare the alternative straight connections).
+
+The new graph G' is itself a strictly navigating simple cycle:
+- targets inside the source's own path component use the strict greedy path from Section1;
+- for any opposite-cluster target, all points in its target cluster are closer to it than any points in the source's cluster (diam <K and cross distances>=K). Thus each endpoint's new cross edge improves toward every opposite target, regardless of endpoint changed. At interior vertices the original improving neighbor was already on their own path and unchanged, since they had no cross edge. So all actual rows paid.
+
+The new edge xy is RNG-good globally, as proved in Section1. All previously retained edges stay RNG-good because defect property depends only on the stock, not purchased graph. Hence G' has at most ONE RNG defect, uv. All original compulsory nearest edges remain (none among deleted defects). Use the preceding sharp one-RNG-defect result to repair G', charge no more than2|uv| for its optional replacement, and keep xy. Let B_int be retained paid base length. Total plane residual <=B_int+|xy|+2|uv| < B_int+2(|xu|+|yv|) <=2 B_G. This establishes the asserted no-exterior factor2 upper, without claiming a sharp lower for the pure-cycle-only class.
+
+For exterior genuine targets the alternative matching need not preserve all original directed rows: their preference orders can depend on specific endpoints even though internal cluster targets do not. Thus one cannot mechanically apply this proof to all graphs. The remaining exact difficulty is TWO RNG defects properly crossing each other in a cycle with exterior gate targets. No universal factor2 assertion for that residual class.
+
+## 5. Important negative control: both crossing defective guides can also cross base
+
+One might conjecture at least one defective edge is visible to base when they cross each other. This is false even for actual pure greedy cycles. Integer precursor
+[(0,0),(-1,4),(-2,4),(10,0),(11,4),(12,4)]
+with cyclic order0..5 is strictly navigating and has exactly two RNG defects 23,50. They properly cross each other; 23 also crosses base01 and 50 also crosses base34. Every navigation/witness/crossing inequality is strict, hence generic tiny rational perturbation gives actual GP examples. This independently refutes an appealing but false shortcut from the sampled clear-guide statistics. The same strict cluster theorem and no-exterior matching proof work even through these multiple crossings.
+
+An important related caution is that even when one original defective guide is clear of base, it need not be the locally Delaunay one of the four-station crossing quad. The exact control below sees both patterns, so a proof cannot assume this without treating additional cases.
+
+## 6. Native independent controls
+
+check.js generates2200 additional integer GP stocks and six strict navigating graphs apiece by row-cover deletion, plus five actual GP perturbations of the both-blocked negative precursor. Of2532 unicyclic graphs,689 have exactly two RNG defects. The checker finds the closest cross pair and proves actual placement of both deleted endpoints via direct exact distances, tests all pair diameters and each path's internal greedy rows, and verifies every crossing of defective e against retained base belongs to the opposite cluster path or gate. There are3415 exact cross-distance tests,4042 within-cluster strict diameter comparisons and path navigation rows,62 original base-crossings (13 gates). For335 original noncrossing defect pairs it independently constructs all short angular spokes, and tests11108 final complete navigation rows and5644 repaired pair intersections. For354 original crossing defect pairs,72 are pure cycles, all tested alternative matchings strictly navigate and have at most one defect, with independent complete repaired rows/plane checks (1530,829). All5 explicit both-blocked negative cases replay exactly; among sampled others,325 both-clear and24 exactly one clear, including8 in which only blocked guide is locally Delaunay and16 in which the clear guide is locally Delaunay. No numerical observation is invoked in the proof.
