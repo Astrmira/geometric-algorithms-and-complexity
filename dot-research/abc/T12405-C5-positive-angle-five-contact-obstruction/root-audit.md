@@ -1,0 +1,3 @@
+# Independent audit
+
+The necessity in this packet applies only to full-support stress produced by positive triple-tangent pure pair-angle cancellation. The simple center link has five supported edges, min degree at least two; it is C5 or K4 minus an edge. The first has trivial unsigned incidence kernel, and in the second the shared chord coordinate vanishes. Independently enumerated every labeled five-edge graph on up to five vertices with min degree≥2 using exact rational nullspaces: six four-vertex and twelve five-vertex graphs, zero full-support kernels. This does not exclude other mixed-sign, higher-incidence or pair-tangency mechanisms for elementary five-cell stress.
