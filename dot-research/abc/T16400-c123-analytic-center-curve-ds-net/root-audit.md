@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed analytic prefix Wronskians and ECT Rolle reduction to ≤3 pair crossings on finitely many compact analytic windows, finite strictification/constant perturbation, exact lower-envelope cell defining/conflict occurrence and Bernoulli p vs p/2 rare-heavy repair estimate. Tail mgf and sample-size choice yield O_c(R[1+ln(2+α(2R²))]). Native Node matched 128,716 assertions, 199 Sturm crossings, 598 descriptors, 1,524 samples and 25,320 missed-heavy checks. Compact extendible real analytic center curves only; no universal linear or arbitrary C∞ claim. Prior DS and conflict-sampling methods credited.
