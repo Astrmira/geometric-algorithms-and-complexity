@@ -1,0 +1,390 @@
+{
+  "scope": "all d>=3 actual rational local ordinary balls with fixed anchors; free H16 remains open",
+  "proof": {
+    "file": "proof.md",
+    "sha256": "7ec20ea0c323b663f051db1c6b72a66718f7568e7b7899a02df192409929f810"
+  },
+  "generator": {
+    "file": "generator.py",
+    "sha256": "0c76764f28da0ba457271605a82b5047ee592f99f148893fad3c30f06e98f202"
+  },
+  "audit": {
+    "file": "audit.py",
+    "sha256": "d95e1b84571b1c5d5f5c2803893dc8c8423d5349d4aa61388f17b11a78651627"
+  },
+  "schema": "anchor-line-v1: exact coordinates reconstruct from unperturbed anchor x0 and target γ(tau) via x=x0+(target−x0)/xi_den. Audit verifies reconstructed full raw SHA, all exact powers, contact row identities, finite negative budget and uniform integer determinant bound.",
+  "records": [
+    {
+      "id": 0,
+      "file": "stock-0.json.gz.b64",
+      "raw_sha256": "32e32cbc10c994b7432812611d5f68eed3d4beccbc72e7ba38944c5e85ced135",
+      "raw_bytes": 17809,
+      "full_sha256": "8483c4a2459bc2dd956f877c04ec20440a12fa6d5d39c0e30523d44f229fa3ba",
+      "full_raw_bytes": 67263,
+      "base64_sha256": "bf9effdeed39934c66788f174d1d9090a0bc2a43f4825fd0850c1ad2d1b8d184",
+      "audit": {
+        "allowed": 6,
+        "d": 3,
+        "full_GP_bound": true,
+        "negative_certs": 4,
+        "power_checks": 375,
+        "q": 3,
+        "raw_id": 0,
+        "spheres": 15
+      },
+      "allowed": 6,
+      "anchor_power_checks": 150,
+      "anchors": 10,
+      "compact_negative_certs": 4,
+      "d": 3,
+      "det_checks": 24,
+      "eps_power": -1,
+      "eta_power": -9,
+      "excluded": 4,
+      "m": 2,
+      "node_power_checks": 225,
+      "nodes": 15,
+      "q": 3,
+      "sphere_controls": 15
+    },
+    {
+      "id": 1,
+      "file": "stock-1.json.gz.b64",
+      "raw_sha256": "804b9d7d05adc127f546f4083cdb74e9d3369f4c99244e98644bed12b551a51a",
+      "raw_bytes": 25593,
+      "full_sha256": "cf649e530324852fc984ea9afb77fc634d9fba784a6e607a6611505ea9230955",
+      "full_raw_bytes": 129524,
+      "base64_sha256": "612bc9152ff53327dcc26611a5d760b004e95bb59fe457cc746c7380e87a8220",
+      "audit": {
+        "allowed": 6,
+        "d": 4,
+        "full_GP_bound": true,
+        "negative_certs": 4,
+        "power_checks": 405,
+        "q": 3,
+        "raw_id": 1,
+        "spheres": 15
+      },
+      "allowed": 6,
+      "anchor_power_checks": 180,
+      "anchors": 12,
+      "compact_negative_certs": 4,
+      "d": 4,
+      "det_checks": 24,
+      "eps_power": -2,
+      "eta_power": -10,
+      "excluded": 4,
+      "m": 2,
+      "node_power_checks": 225,
+      "nodes": 15,
+      "q": 3,
+      "sphere_controls": 15
+    },
+    {
+      "id": 2,
+      "file": "stock-2.json.gz.b64",
+      "raw_sha256": "31517266e90cdc93ecbd8fa010480ee3eece1fbe1053b766a50f231fb433f842",
+      "raw_bytes": 84513,
+      "full_sha256": "fba9da7dfb1fbc1e78a3972853f63ab32947640add116815ab8953163fceb0e6",
+      "full_raw_bytes": 426072,
+      "base64_sha256": "472c9fd0b2ee7dc879a35fefcdda2bc47d72cd377f0396bbdb7cc634e4e8c813",
+      "audit": {
+        "allowed": 10,
+        "d": 5,
+        "full_GP_bound": true,
+        "negative_certs": 4,
+        "power_checks": 945,
+        "q": 3,
+        "raw_id": 2,
+        "spheres": 27
+      },
+      "allowed": 10,
+      "anchor_power_checks": 378,
+      "anchors": 14,
+      "compact_negative_certs": 4,
+      "d": 5,
+      "det_checks": 24,
+      "eps_power": -3,
+      "eta_power": -16,
+      "excluded": 4,
+      "m": 3,
+      "node_power_checks": 567,
+      "nodes": 21,
+      "q": 3,
+      "sphere_controls": 27
+    },
+    {
+      "id": 3,
+      "file": "stock-3.json.gz.b64",
+      "raw_sha256": "a19ad86e904252588b7089b403397f59ac2c6513a6819a038a7c42e4afff336c",
+      "raw_bytes": 114294,
+      "full_sha256": "965066c9271984c834f1f21acfb8353701830c4bfcea761635026fa09acee513",
+      "full_raw_bytes": 762105,
+      "base64_sha256": "15691eea46f6bd72f6f69a4c0adea0a3f5c2af7b91966c903895d0a4b12bbe6b",
+      "audit": {
+        "allowed": 11,
+        "d": 6,
+        "full_GP_bound": true,
+        "negative_certs": 6,
+        "power_checks": 1170,
+        "q": 3,
+        "raw_id": 3,
+        "spheres": 30
+      },
+      "allowed": 11,
+      "anchor_power_checks": 540,
+      "anchors": 18,
+      "compact_negative_certs": 6,
+      "d": 6,
+      "det_checks": 24,
+      "eps_power": -3,
+      "eta_power": -16,
+      "excluded": 6,
+      "m": 3,
+      "node_power_checks": 630,
+      "nodes": 21,
+      "q": 3,
+      "sphere_controls": 30
+    },
+    {
+      "id": 4,
+      "parts": [
+        {
+          "file": "stock-4.json.gz.b64.part-00",
+          "chars": 35000,
+          "sha256": "fd17d6bded5956cee65ce743244af039cc2fbea8d21b8e5a441cf680487fa978"
+        },
+        {
+          "file": "stock-4.json.gz.b64.part-01",
+          "chars": 35000,
+          "sha256": "87ba4c1a16797bb507cff2c89b0fa6ff55c3e25f4203ed2f2df877d476978c96"
+        },
+        {
+          "file": "stock-4.json.gz.b64.part-02",
+          "chars": 6324,
+          "sha256": "3c71adf5e93a52285043f5a56e9aabeb8e2fb02fd2384750bd3120dfcb7d9c54"
+        }
+      ],
+      "base64_chars": 76324,
+      "raw_sha256": "61db407a7432b3955ee134b4636c386280426b0722335b8d24b01dac03fb0879",
+      "raw_bytes": 277529,
+      "full_sha256": "09b737b8b3a4ff2dd2fe2a5f593f4decc3287b8597f5191d0668629a81728757",
+      "full_raw_bytes": 1866010,
+      "audit": {
+        "allowed": 16,
+        "d": 7,
+        "full_GP_bound": true,
+        "negative_certs": 7,
+        "power_checks": 2160,
+        "q": 3,
+        "raw_id": 4,
+        "spheres": 45
+      },
+      "allowed": 16,
+      "anchor_power_checks": 945,
+      "anchors": 21,
+      "compact_negative_certs": 7,
+      "d": 7,
+      "det_checks": 24,
+      "eps_power": -4,
+      "eta_power": -22,
+      "excluded": 7,
+      "m": 4,
+      "node_power_checks": 1215,
+      "nodes": 27,
+      "q": 3,
+      "sphere_controls": 45
+    },
+    {
+      "id": 5,
+      "parts": [
+        {
+          "file": "stock-5.json.gz.b64.part-00",
+          "chars": 35000,
+          "sha256": "7c85070fa87d3442ee468a8cb6033eff06d440e43a788057ce39680d3df43d1c"
+        },
+        {
+          "file": "stock-5.json.gz.b64.part-01",
+          "chars": 18904,
+          "sha256": "0649c94ebdf79be846e4c350279f08fa4acdfc29ac5cabe23e86b408546c2dc3"
+        }
+      ],
+      "base64_chars": 53904,
+      "raw_sha256": "dac9b92bd348ae25bdf6696e5ec74e3c54f577b2e30cddc6d511cc7eae2404d6",
+      "raw_bytes": 182495,
+      "full_sha256": "0c67d37f3ddf8206cd4da876123d8bd5a4e874675a7a7b7bf2d6565cf0fe3b45",
+      "full_raw_bytes": 1454651,
+      "audit": {
+        "allowed": 10,
+        "d": 8,
+        "full_GP_bound": true,
+        "negative_certs": 3,
+        "power_checks": 999,
+        "q": 2,
+        "raw_id": 5,
+        "spheres": 27
+      },
+      "allowed": 10,
+      "anchor_power_checks": 513,
+      "anchors": 19,
+      "compact_negative_certs": 3,
+      "d": 8,
+      "det_checks": 24,
+      "eps_power": -4,
+      "eta_power": -20,
+      "excluded": 3,
+      "m": 4,
+      "node_power_checks": 486,
+      "nodes": 18,
+      "q": 2,
+      "sphere_controls": 27
+    },
+    {
+      "id": 6,
+      "parts": [
+        {
+          "file": "stock-6.json.gz.b64.part-00",
+          "chars": 35000,
+          "sha256": "ce4e5686ac492a6f2b88c248c5f7ef883f98bbabd7a9fd3c5db21068531fdd9e"
+        },
+        {
+          "file": "stock-6.json.gz.b64.part-01",
+          "chars": 35000,
+          "sha256": "5514115853deb44bf83496ec9399707d30ef2e5c4e2562e6a31f9d1b318e8a9d"
+        },
+        {
+          "file": "stock-6.json.gz.b64.part-02",
+          "chars": 35000,
+          "sha256": "a337695a68a286115e0ee9dc36ba0d2bc465fc9f6fec608760a58b863eb22895"
+        },
+        {
+          "file": "stock-6.json.gz.b64.part-03",
+          "chars": 35000,
+          "sha256": "e2f2f7345cf48768299552678e25cc36d6c58354c240dc7dcb51a8e61f0f8097"
+        },
+        {
+          "file": "stock-6.json.gz.b64.part-04",
+          "chars": 35000,
+          "sha256": "78784f94232f568d112b152cf2e57b9d5666bfa5a4912dfdfa6db9764f5da439"
+        },
+        {
+          "file": "stock-6.json.gz.b64.part-05",
+          "chars": 35000,
+          "sha256": "c7b6a51275abade1e82dc239212287dcc71ce0611eb28736c2a5bd40ef7bb21d"
+        },
+        {
+          "file": "stock-6.json.gz.b64.part-06",
+          "chars": 92,
+          "sha256": "4186756ca867d5b89e43f3ed4911304f4e8e407b795c53536e0d74ee4ca91085"
+        }
+      ],
+      "base64_chars": 210092,
+      "raw_sha256": "aac8259f67808a6f5ed641419e2197da82046d851f69de227f93f3287cf6470b",
+      "raw_bytes": 704110,
+      "full_sha256": "5b115d4489d8716bc5477083ae537a36659aa14791dde03292fe239292dfdec6",
+      "full_raw_bytes": 5287366,
+      "audit": {
+        "allowed": 22,
+        "d": 9,
+        "full_GP_bound": true,
+        "negative_certs": 7,
+        "power_checks": 3654,
+        "q": 3,
+        "raw_id": 6,
+        "spheres": 63
+      },
+      "allowed": 22,
+      "anchor_power_checks": 1575,
+      "anchors": 25,
+      "compact_negative_certs": 7,
+      "d": 9,
+      "det_checks": 24,
+      "eps_power": -5,
+      "eta_power": -30,
+      "excluded": 7,
+      "m": 5,
+      "node_power_checks": 2079,
+      "nodes": 33,
+      "q": 3,
+      "sphere_controls": 63
+    },
+    {
+      "id": 7,
+      "file": "stock-7.json.gz.b64",
+      "raw_sha256": "c70ce7a12fa8da65da133ac8cd9084d8841a67582ab378b5703dac8e8593149f",
+      "raw_bytes": 23029,
+      "full_sha256": "1be4935599b882fdc92c488e5d8f069cb2cf6ae17332608c7cdb52e75c5b048a",
+      "full_raw_bytes": 263894,
+      "base64_sha256": "53abb1ff10a8a488c9a0b9b33b22d9cac08000bbea80b72951553862230fe26b",
+      "audit": {
+        "allowed": 3,
+        "d": 7,
+        "full_GP_bound": true,
+        "negative_certs": 1,
+        "power_checks": 144,
+        "q": 1,
+        "raw_id": 7,
+        "spheres": 6
+      },
+      "allowed": 3,
+      "anchor_power_checks": 90,
+      "anchors": 15,
+      "compact_negative_certs": 1,
+      "d": 7,
+      "det_checks": 24,
+      "eps_power": -1,
+      "eta_power": -10,
+      "excluded": 1,
+      "m": 4,
+      "node_power_checks": 54,
+      "nodes": 9,
+      "q": 1,
+      "sphere_controls": 6
+    },
+    {
+      "id": 8,
+      "file": "stock-8.json.gz.b64",
+      "raw_sha256": "6a3269aa3e2b5600800a5ea0d803d6a5d8d37269c0c2bf20d39aa579a9bcbc8b",
+      "raw_bytes": 95664,
+      "full_sha256": "aa7ceb7e8821d0cbe23622bf3eb779062156592f87de203e378f847a6389f4d4",
+      "full_raw_bytes": 577643,
+      "base64_sha256": "c21323f332f651f8eb2f0eb07e40e20ea23d7f13bf5834eff89428939d35baef",
+      "audit": {
+        "allowed": 10,
+        "d": 5,
+        "full_GP_bound": true,
+        "negative_certs": 7,
+        "power_checks": 1215,
+        "q": 4,
+        "raw_id": 8,
+        "spheres": 27
+      },
+      "allowed": 10,
+      "anchor_power_checks": 459,
+      "anchors": 17,
+      "compact_negative_certs": 7,
+      "d": 5,
+      "det_checks": 24,
+      "eps_power": -3,
+      "eta_power": -18,
+      "excluded": 7,
+      "m": 3,
+      "node_power_checks": 756,
+      "nodes": 28,
+      "q": 4,
+      "sphere_controls": 27
+    }
+  ],
+  "totals": {
+    "allowed": 94,
+    "anchors": 151,
+    "excluded": 43,
+    "nodes": 187,
+    "sphere_controls": 255,
+    "node_power_checks": 6237,
+    "anchor_power_checks": 4830,
+    "det_checks": 216,
+    "compact_negative_certs": 43
+  },
+  "replay": "Concatenate the ordered base64 parts with no separators (or use single file), verify each part SHA, base64-decode and gzip-decompress. SHA256 of resulting compact raw bytes is raw_sha256. python audit.py compact.json reconstructs full raw fields and checks embedded full SHA. python generator.py id produces same compact record and hashes; optional full renders full raw."
+}
