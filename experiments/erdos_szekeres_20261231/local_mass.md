@@ -35,7 +35,7 @@ $$
 $$
  n\ge K+5\quad\Longrightarrow\quad w(P)\le2 . \tag{2}
 $$
-在 $n=K+4$ 时，可以有四点完全不参加凸五边形。
+在 $n=K+4$ 时，可以有四点完全不参加凸五边形。结合[一个指定点](pole_exact.md)和[两个指定点](pair_edges.md)的精确值，现已得到所有 $K$ 和 $n$ 下的完整分段公式。
 
 ## 一个六点判据
 
