@@ -1,0 +1,27 @@
+{
+  "title": "C4 exact finite osculating jet incidence for positive and zero curvature, exact-conic supplement",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 19264,
+      "sha256": "6a1f1d0589ae56cfad956291b7ed04780a4102e42cec0558934e9ee82e8652e7"
+    },
+    "check.py": {
+      "bytes": 5221,
+      "sha256": "ed1d222b5c49d505ab01cd393a015bdefe2481928d18dd5f38cb769f337dbb33"
+    },
+    "stocks.json": {
+      "bytes": 3902,
+      "sha256": "4a062a6539db41e5ca0e8e0d5809bc1399c14a7d2524748e8e924b5744153a6e"
+    },
+    "results.txt": {
+      "bytes": 2567,
+      "sha256": "dade0e72ea993f29fe184f872c2d89dd96248ec54f49eb79fa02ed66e86ca23a"
+    }
+  },
+  "dependencies": {
+    "c4_local_equiaffine_curvature_phase_final/manifest.json": "cbfd242068cc68fdbd6101f839786981009031db238b92304789e216902f0b75"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "fixed generic stock; any finite first departure r>=5; exact all common-SPD pair-family iff; analytic local classification; same-sign same-parity order distinction; not uniform in stock size"
+}
