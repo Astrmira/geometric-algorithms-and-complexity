@@ -1,0 +1,931 @@
+{
+  "counts": {
+    "banks": 44,
+    "totalWords": 4912,
+    "suffixAlphabet": 776,
+    "forbiddenWords": 151,
+    "retained": 280,
+    "pairMinProductChecks": 696,
+    "pairMinWordChecks": 45168,
+    "singletonSuffixChecks": 1712,
+    "adjacencyChecks": 17433,
+    "scarfCandidates": 4728668,
+    "scarfFacets": 941,
+    "firstSplitGroups": 2118,
+    "firstSplitOutsideChecks": 18368,
+    "singletonGroups": 662,
+    "pairGroups": 1266,
+    "selectedCandidates": 9768,
+    "selectedFacetDetChecks": 105450
+  },
+  "banks": [
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "type": 0,
+      "N": 32,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained": 2,
+      "fullScarfCensus": 0
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "type": 1,
+      "N": 32,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 2,
+      "suffix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained": 2,
+      "fullScarfCensus": 0
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "type": 2,
+      "N": 32,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 2,
+      "suffix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained": 2,
+      "fullScarfCensus": 0
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "type": 3,
+      "N": 32,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 2,
+      "suffix": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "retained": 2,
+      "fullScarfCensus": 0
+    },
+    {
+      "sizes": [
+        3,
+        2,
+        4,
+        2
+      ],
+      "type": 0,
+      "N": 48,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 3,
+      "fullScarfCensus": 45
+    },
+    {
+      "sizes": [
+        3,
+        2,
+        4,
+        2
+      ],
+      "type": 1,
+      "N": 48,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 3,
+      "fullScarfCensus": 155
+    },
+    {
+      "sizes": [
+        3,
+        2,
+        4,
+        2
+      ],
+      "type": 2,
+      "N": 48,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 3,
+      "fullScarfCensus": 38
+    },
+    {
+      "sizes": [
+        3,
+        2,
+        4,
+        2
+      ],
+      "type": 3,
+      "N": 48,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        1
+      ],
+      "retained": 3,
+      "fullScarfCensus": 107
+    },
+    {
+      "sizes": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "type": 0,
+      "N": 54,
+      "r": 1,
+      "suffixSize": 18,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 3,
+      "fullScarfCensus": 56
+    },
+    {
+      "sizes": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "type": 1,
+      "N": 54,
+      "r": 1,
+      "suffixSize": 18,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        1,
+        0
+      ],
+      "retained": 3,
+      "fullScarfCensus": 51
+    },
+    {
+      "sizes": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "type": 2,
+      "N": 54,
+      "r": 1,
+      "suffixSize": 18,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 3,
+      "fullScarfCensus": 124
+    },
+    {
+      "sizes": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "type": 3,
+      "N": 54,
+      "r": 1,
+      "suffixSize": 18,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 3,
+      "fullScarfCensus": 55
+    },
+    {
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "type": 0,
+      "N": 64,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 4,
+      "fullScarfCensus": 69
+    },
+    {
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "type": 1,
+      "N": 64,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 4,
+      "fullScarfCensus": 74
+    },
+    {
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "type": 2,
+      "N": 64,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 4,
+      "fullScarfCensus": 28
+    },
+    {
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "type": 3,
+      "N": 64,
+      "r": 1,
+      "suffixSize": 16,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 4,
+      "fullScarfCensus": 139
+    },
+    {
+      "sizes": [
+        5,
+        3,
+        2,
+        3
+      ],
+      "type": 0,
+      "N": 90,
+      "r": 1,
+      "suffixSize": 18,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 5,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        5,
+        3,
+        2,
+        3
+      ],
+      "type": 1,
+      "N": 90,
+      "r": 1,
+      "suffixSize": 18,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 5,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        5,
+        3,
+        2,
+        3
+      ],
+      "type": 2,
+      "N": 90,
+      "r": 1,
+      "suffixSize": 18,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 5,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        5,
+        3,
+        2,
+        3
+      ],
+      "type": 3,
+      "N": 90,
+      "r": 1,
+      "suffixSize": 18,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 5,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2
+      ],
+      "type": 0,
+      "N": 144,
+      "r": 3,
+      "suffixSize": 18,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 8,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2
+      ],
+      "type": 1,
+      "N": 144,
+      "r": 3,
+      "suffixSize": 18,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 8,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2
+      ],
+      "type": 2,
+      "N": 144,
+      "r": 3,
+      "suffixSize": 18,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        1
+      ],
+      "retained": 8,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2
+      ],
+      "type": 3,
+      "N": 144,
+      "r": 3,
+      "suffixSize": 18,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 8,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        6,
+        5,
+        4
+      ],
+      "type": 0,
+      "N": 120,
+      "r": 1,
+      "suffixSize": 20,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 6,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        6,
+        5,
+        4
+      ],
+      "type": 1,
+      "N": 120,
+      "r": 1,
+      "suffixSize": 20,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 6,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        6,
+        5,
+        4
+      ],
+      "type": 2,
+      "N": 120,
+      "r": 1,
+      "suffixSize": 20,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 6,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        6,
+        5,
+        4
+      ],
+      "type": 3,
+      "N": 120,
+      "r": 1,
+      "suffixSize": 20,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 6,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "type": 0,
+      "N": 256,
+      "r": 4,
+      "suffixSize": 16,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained": 16,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "type": 1,
+      "N": 256,
+      "r": 4,
+      "suffixSize": 16,
+      "forbidden": 2,
+      "suffix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained": 16,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "type": 2,
+      "N": 256,
+      "r": 4,
+      "suffixSize": 16,
+      "forbidden": 2,
+      "suffix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained": 16,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "type": 3,
+      "N": 256,
+      "r": 4,
+      "suffixSize": 16,
+      "forbidden": 2,
+      "suffix": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "retained": 16,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        3,
+        4,
+        5,
+        2,
+        2
+      ],
+      "type": 0,
+      "N": 240,
+      "r": 2,
+      "suffixSize": 20,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        1,
+        0
+      ],
+      "retained": 12,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        3,
+        4,
+        5,
+        2,
+        2
+      ],
+      "type": 1,
+      "N": 240,
+      "r": 2,
+      "suffixSize": 20,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 12,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        3,
+        4,
+        5,
+        2,
+        2
+      ],
+      "type": 2,
+      "N": 240,
+      "r": 2,
+      "suffixSize": 20,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 12,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        3,
+        4,
+        5,
+        2,
+        2
+      ],
+      "type": 3,
+      "N": 240,
+      "r": 2,
+      "suffixSize": 20,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0
+      ],
+      "retained": 12,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        7,
+        4,
+        3
+      ],
+      "type": 0,
+      "N": 84,
+      "r": 1,
+      "suffixSize": 12,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        1
+      ],
+      "retained": 7,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        7,
+        4,
+        3
+      ],
+      "type": 1,
+      "N": 84,
+      "r": 1,
+      "suffixSize": 12,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        2
+      ],
+      "retained": 7,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        7,
+        4,
+        3
+      ],
+      "type": 2,
+      "N": 84,
+      "r": 1,
+      "suffixSize": 12,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 7,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        7,
+        4,
+        3
+      ],
+      "type": 3,
+      "N": 84,
+      "r": 1,
+      "suffixSize": 12,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0
+      ],
+      "retained": 7,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "type": 0,
+      "N": 96,
+      "r": 2,
+      "suffixSize": 24,
+      "forbidden": 4,
+      "suffix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained": 4,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "type": 1,
+      "N": 96,
+      "r": 2,
+      "suffixSize": 24,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained": 4,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "type": 2,
+      "N": 96,
+      "r": 2,
+      "suffixSize": 24,
+      "forbidden": 2,
+      "suffix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "retained": 4,
+      "fullScarfCensus": null
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "type": 3,
+      "N": 96,
+      "r": 2,
+      "suffixSize": 24,
+      "forbidden": 3,
+      "suffix": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "retained": 4,
+      "fullScarfCensus": null
+    }
+  ]
+}
