@@ -1,0 +1,36 @@
+# Focused primary-literature audit: sharp closed restricted-ball nerve
+
+## Scope and conclusion
+
+Our recent exact results concern finite families of actual **closed ordinary Euclidean balls** restricted to an arbitrary compact positive-reach subset, at or below their individual sharp center-dependent radius, including equality. We obtained the exact absolute nerve homotopy correction, the relative/cofiber correction, and sharp torsion-degree restrictions and realizations (separate the absolute low-dimensional contribution from the local cofiber). Prior checkpoints: T15730, T15710, T15750.
+
+Focused primary searches have identified precise pre-existing strict inequality and open-ball theorems, the relevant general gluing nerve theorem, and a recent explicit general closed hemisphere problem which we have answered by the positive-flat formula. No exact prior general closed reach-threshold correction or complete torsion-spectrum theorem was located in this focused pass. This is **not an exhaustive literature survey or a first-discovery claim**.
+
+## Primary theorem comparison
+
+1. Dominique Attali and André Lieutier, *Geometry-driven collapses for converting a Čech complex into a triangulation of a nicely triangulable shape*, Discrete Comput. Geom. 2015. Primary preprint: https://dattali.github.io/Publications/2014-dcg-cech.pdf .
+   - Section 3 Lemmas 5, 6, 8: compact supporting set A, intersections with closed equal-radius balls (including finite/compact center sets), radius alpha **strictly below reach(A)**, with preservation/nondecrease of reach. Lemmas 9–10 give contraction/contractibility below reach; Theorem 1 is a coverage-based restricted Čech result. These are closely relevant prior geometric projection/collapse techniques.
+   - They do not constitute an equality theorem for our individual center-dependent upper threshold, nor identify a critical spherical correction at equality.
+2. Jisu Kim, Jaehyeok Shin, Frédéric Chazal, Alessandro Rinaldo and Larry Wasserman, *Homotopy Reconstruction via the Čech Complex and the Vietoris–Rips Complex*, SoCG 2020. Primary arXiv PDF https://arxiv.org/pdf/1903.06955 .
+   - Theorem 9, PDF pp.30–31: **open** restricted balls, center-dependent sharp threshold R² <= tau²+(tau−dist(c,A))² with the center-distance hypotheses as in that theorem; nonempty finite intersections contractible. Corollary 10 is the open nerve consequence. Example 11 demonstrates failure beyond that threshold. Lemma 37 uses projected-segment Jensen convexity; Claim 32 is a related noisy proximal estimate.
+   - The center-dependent expression is **prior**, not claimed new. Our closed theorem handles its exact endpoint, including exceptional non-contractible spheres, and the absolute/local cofiber topology when equality actually occurs. We already credited the open threshold in our proof packet. The open intersection has deliberately excluded critical boundary contacts that form our closed hemispherical complexes.
+3. Jean-Daniel Boissonnat, André Lieutier and Mathijs Wintraecken, *The reach, metric distortion, geodesic convexity and the variation of tangent spaces*, Journal of Applied and Computational Topology 3:29–58 (2019), https://link.springer.com/article/10.1007/s41468-019-00029-8 .
+   - Proposition 1: a closed ball centered on a C^{1,1} manifold with radius strictly below its reach cuts out a topological ball. Corollary 1 is geodesic convexity under strict bound. These support metric guard facts, not an equality nerve theorem.
+4. Ulrich Bauer, Michael Kerber, Fabian Roll and Alexander Rolle, *A Unified View on the Functorial Nerve Theorem and its Variations*, arXiv:2203.03571; https://arxiv.org/pdf/2203.03571 .
+   - Theorem 5.9(1b) uses a closed latching homotopy extension property for a blowup-to-union equivalence; (2a) a good-cover condition for blowup-to-nerve. This is general machinery. Our explicit normal reach-based NDR/gluing geometry and critical correction must still be proved; they do not follow from an unrestricted closed-cover nerve lemma.
+5. Anton Ayzenberg, Maxim Beketov and German Magai, *Coverings by open and closed hemispheres*, arXiv:2310.02827v2, dated 25 December 2026; https://arxiv.org/pdf/2310.02827v2.
+   - §1 p.2 immediately before Theorem 2 explicitly states that the general big constellation homotopy type is unknown to the authors. Theorem 2 assumes ample AND antipodal and yields a wedge in degree 2(k−1).
+   - §2.3 Remark 2.15 explains where antipodality was used, namely coverage of the auxiliary affine halfspaces; it gives a non-antipodal counterexample to using arbitrary ordinary geometric flats. Our proper **positive** flat poset corrects this and makes the lower fibers contractible. Complete independent correspondence, explicit formula and two proof routes: T15770 (EXT-012) .
+   - Their §5 concerns open constellation Gale duality, and §6.1 Example 6.4 the antipodal critical threshold. They do not state arbitrary non-antipodal torsion classification.
+6. Michał Adamaszek and Henry Adams, *The Vietoris–Rips complexes of a circle*, Pacific J. Math. 2017; https://arxiv.org/pdf/1503.03669 .
+   - Theorem 9.7 (printed p.23), with circumference normalized to 1, gives the full intrinsic closed circle Čech homotopy type: at r=l/[2(l+1)] a continuum-cardinal wedge of S^{2l}, and between critical radii an odd sphere. At quarter-circumference r=1/4 (angular pi/2), the prior answer is the continuum wedge of 2-spheres. Theorem 9.8 gives the distinct open version.
+   - Adamaszek et al., *Nerve complexes of circular arcs*, https://arxiv.org/abs/1410.4336 , addresses finite arc nerve topology. These rank-two/single-circle results do not supply the higher-dimensional non-antipodal positive-flat torsion.
+7. Henry Adams, Ekansh Jauhari and Sucharita Mallick, *Homotopy connectivity of Čech complexes of spheres*, arXiv:2502.00122, https://arxiv.org/pdf/2502.00122 (DCG 2026 DOI 10.1007/s00454-026-00847-5).
+   - Section 3.4 explicitly distinguishes OPEN intrinsic Čech from closed-ball nerve; Proposition 4.1 gives open connectivity bounds; Conjecture 8.4 concerns finite-dimensional model of open sphere Čech complexes, and p.14 explicitly says the corresponding closed statement is false, citing circle §9. Their general open-sphere problem is not solved by our equality theorem.
+8. Recent Brahme–Ott 2026 arXiv:2610.40286v1, https://arxiv.org/html/2610.40286v1 , cites the Kim open threshold in a different intrinsic Čech/Gromov–Hausdorff comparison. No equality correction identified.
+
+## Search record and caveat
+
+Targeted searches included “positive reach closed restricted Čech balls equality”, “sharp reach closed Čech nerve critical radius”, combinations of reach/Šek­elj/Öktem/Ozan Oktem and Čech/nerve, “non antipodal big constellation homotopy”, “closed Čech sphere hemisphere uncountable”, “Čech complexes pi/2 closed sphere wedge”, and “closed hemispheres spherical building nerve”. No directly relevant primary Öktem theorem located; do not infer that such a result is impossible or that the name is certainly mistaken. Chazal et al. primary threshold result identified above. A narrow second survey would be appropriate before any priority statement.
+
+All statements here distinguish exact original theorem scope from our new proof scope and retain the ordinary finite C5 H(16,3) question as open.
