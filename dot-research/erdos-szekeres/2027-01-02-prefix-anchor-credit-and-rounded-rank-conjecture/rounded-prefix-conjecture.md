@@ -1,0 +1,14 @@
+# Discrete prefix-rank criterion: conjectural finite support and exact boundary
+
+Write M_i=Σ_(h<i)2^(-t_h), H_ij=U_ij+C_ij. For an actual no4cap stock with all costs≥1, consider the following **unproved** local criterion at a fixed actual endpoint j:
+[
+u_j≥ceil(M_j) or ∃i<j: max(u_i,ceil(M_i))+H_ij−1−t_i≥ceil(M_j).
+]
+It would imply E_j≥ceil(M_j) via straightforward induction on j in the canonical forward recurrence E_j=max(u_j,max_i[E_i+H_ij−1−t_i]). This would establish the prefix credit bound without invoking an induction in D. It is not itself the full weighted inequality.
+
+The companion exact necessary-signotope control enumerates triples satisfying the rank-three signotope constraint (four increasing triples have at most one sign change) and forbids four-caps. These necessary constraints include every real GP no4cap stock, but can also include nonstretchable abstract tables; exhaustive checks only for n≤8. Cost alphabet {1,2,4} for n≤7 and {1,2} for n8. Exact dyadic comparisons yield 13,061,743 tables, of which 332,397 are nontrivial endpoints with u_j<ceil(M_j); none violate the criterion. This remains finite conjectural support, not a proof. An unrounded simplification omitting the u_i floor already fails for real points x0..3,y=(10822,40232,71106,43650), costs (1,3,1,3), j=3: M_j=9/8,u_j=1,H_ij−1=(2,2,1), with no predecessor H−1≥t_i+(M_j−M_i).
+
+A useful exact geometric rank property for any fixed endpoint j is this: define r_i=U_ij. For i<k<j, either the actual edge i->k has type two and its slope exceeds all incoming slopes at i (no4cap), implying u_k>u_i, or it has type one and can prepend to any cup starting at k, implying r_i>r_k. Thus the pair cells (u_i,r_i) are injective and any fixed r group is increasing in u. This is structural and does not yet prove the rounded criterion.
+
+Do not try extending the criterion automatically to a final extra point very far below the stock: that point can create a 4-cap with old vertices, so full rank conditions no longer hold. In fact the resulting would-be witness inequality is false even when the original stock is actual no4cap:
+choose the actual slope-separated cup groups of sizes (4,3,2,1), then append a very high point and a medium high point, ensuring every original vertex has outgoing cap rank two, the appended vertices cap rank one and zero. Incoming u=(0,1,2,3,1,2,3,2,3,3,4,4). With costs t=(1,1,1,2,1,2,2,2,2,3,2,1), W=33/8 and ceil W=5; for every i, max(u_i,ceil M_i)+v_i+1−t_i≤4. The actual canonical budget D=6 and original weighted inequality holds. Companion exact integer coordinates/replay prove this boundary. It negates only the proposed far-terminal extension that substitutes ordinary-rank and rounded-weight credit for the full canonical E potential, not the fixed actual endpoint criterion.
