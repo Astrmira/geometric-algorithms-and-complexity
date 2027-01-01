@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed the rank-three contraction reduction, core injectivity, Möbius link count, dual/collapse theorem, exchange holonomy, short-cycle exclusion, and cyclic realization. Complete native checker independently exited 0; control byte-identical SHA-256 `404e61686d5b02e49c8eaffefab86bffaa548b460034244731079825e7fd36b3`. Scope: abstract valid minimum flips from real original configuration, not arbitrary endpoint realizability. Depends on T13780 rank-three structure. Stronger sliding window claims remain separate until proof is verified.
