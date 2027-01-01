@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 05:22 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 05:33 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 188 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 196 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -267,3 +267,14 @@
 - [匹配等号源汇次序、唯一活跃伙伴、费1的精确等价（普适未证）](./2027-01-02-matching-equality-source-prefix-conjecture/)
 - [异额协调秩删除最短路、任意真降阶定量重定时](./2027-01-02-reverse-coordinated-erasure-retiming/)
 - [真实虚拟最大行共同帽见证与跨行低价限制](./2027-01-02-virtual-row-common-cap-witness/)
+
+## 05:33 增补
+
+- [实际热带三色图任意域非对称minrank线性差距](./2027-01-02-copoint-all-field-minrank-linear-gap/)
+- [全部实际m3二角色参数锐容量与九点压缩反例](./2027-01-02-copoint-two-role-sharp-capacity/)
+- [实际D2 hinge二分置换结构及任意多分量](./2027-01-02-d2-hinge-permutation-components/)
+- [连续泛型双门无标签层次深度锐9，全26外角序](./2027-01-02-gate-continuous-hierarchy-depth-nine/)
+- [一般帽预算高min费用任意D一致锐渐近](./2027-01-02-general-cap-high-cost-asymptotics/)
+- [实际中轨匹配重叠数k−1锐界与mass7/4族](./2027-01-02-matching-sharp-many-overlaps/)
+- [最大行低价猜想29,256,800必要符号表有限验证](./2027-01-02-maximal-row-min-one-signotope-controls/)
+- [一个外孤点mass2真实族重叠无界且无相容分组价支配](./2027-01-02-one-outer-isolate-equality-many-overlaps/)
