@@ -1,0 +1,50 @@
+# Mass-two equality with one outer isolate and arbitrarily many actual core overlaps; no compatible price-dominating bipartition
+
+Status: PROVED all k>=2. One-sided GP pinned G=2 equality stocks of height two may have one isolated label plus k disjoint core M edges and k−1 genuine overlapping core scan rectangles. This is a new explicit outer-isolate equality family, not a counterexample to the weighted inequality or the narrower no-isolation matching-equality conjecture. Furthermore they cannot be partitioned into two compatible substocks each satisfying local anchored-rank price dominance, even though the total mass is exactly two.
+
+## 1. The old core and the new physical isolated point
+
+Start with the actual k-component core from es-matching-sharp-many-overlaps: in A-view centers u_i=k-i+1,v_i=10k²+u_i², strict positive cup; in r,s coordinates (1/u_i,v_i/u_i) take sufficiently small anti-diagonal pairs p_i,q_i, all boxes separated, and actual original x order p_1,q_1,...,p_k,q_k. All cross pairs R, each pair M. Original exact scan words:
+  W1_(p_i)=V, W1_(q_i)=empty;
+  W2_p1=V, W2_q1=HV;
+  W2_(p_i)=W2_(q_i)=H^i V for 2<=i<k;
+  W2_(p_k)=W2_(q_k)=H^k.
+Thus core actual ranks (A=alpha,B=beta): p1:(0,2),q1:(1,1), middle p_i:(i,2),q_i:(i,1), final p_k:(k,1),q_k:(k,0). Prices t=A+B−1, exact G2, total mass7/4, and k−1 M-pair overlaps, as previously proved.
+
+Let center of outermost component in (r,s) be (r_1,s_1). Insert z=(lambda r_1,lambda s_1) with lambda>0 sufficiently small. Physically x_z=r_1/(r_1+s_1) is strictly between p1 and q1's original x's, while r_z,s_z are strictly smaller than every old coordinate. Hence z is isolated in the new middle graph, coordinatewise outer to every core label. All new pairs except p1→z are R (z comes before q1 and every later old label, outer→inner). The unique L pair is p1→z (inner before outer). No other old positions/orders or convex subsets are altered.
+
+In A-view, z=(u_1/lambda,v_1) lies strictly to the right of ALL old labels, its v strictly between p1 and q1's v's. Every A secant slope from an old label to z tends to zero as lambda decreases. Choose lambda so every such slope is strictly smaller than the smallest of all positive old A secant slopes (one of them can be negative, which is also allowed here). Old A slopes are all positive because every old pair is R or M. This condition, strict coordinates, and all desired orders hold for sufficiently small lambda. General position is preserved by avoiding finitely many exceptional lambda: the r,s line through the ray of center1 contains no old label (its fixed s/r ratio lies strictly between p1 and q1's ratios and above ratios of all later centers if the initial perturbation is sufficiently tiny). Hence no line through two old labels coincides with the ray, and each forbids at most one lambda; z's r,s distinct from all old also preserves GP with anchors. This is an actual rational point choice.
+
+## 2. Exact new words, unchanged old ranks and mass
+
+Phase1: the only new compatible L event is p1→z. The usual updates are Y(p1) from Y(z)+1 and X(z) from X(p1)+1. The outer isolated z has no phase1 V update because it has no further-outer target and is not M. The old source p1 has its mandatory V head before the new L event, and no old H increment. Thus the event leaves its rank unchanged and gives z exactly W1=H. No other old event/rank changes.
+
+Phase2: new R edges are z→q1 and z→all later old labels; in A horizontal order they are old→z positive edges, with strictly smaller slopes than every old positive event. They are processed AFTER all old phase2 events. They update the old X from X(z)+1=1 (z outermost, no incoming R or incoming M), and Y(z) from the old Y+1. Every targeted old X is already at least one (q1 has its mandatory H, and subsequent components have X=i>=2), so none changes. Old Y unaffected. The maximum old Y is one (including q1, since k>=2); hence W2(z)=VV. Thus all old actual rank words and anchored ranks are unchanged exactly, and z has A=1,B=2, t=A+B−1=2. Its mass is 1/4, making the full positive-price mass exactly 2. The same k−1 core M pairs overlap; compatible new z is disjoint from all.
+
+## 3. Exact G2 feasibility after insertion
+
+We prove all actual connector inequalities B_i+A_j>=H_ij in augmented original x order.
+
+First, any actual convex subset including z and at least one old point has at most FOUR vertices. In A-view z is rightmost. If there are two or more old vertices on a lower cup terminating at z, one strictly positive old secant slope would precede the final old→z slope, strictly smaller than all positive old slopes; this contradicts strictly increasing slopes. Thus the lower cup is direct from its old leftmost endpoint to z. All other old vertices of this convex subset must be on its upper cap. Three distinct old component centers cannot occur along the cap, because any three old labels from three distinct centers form an A-cup (preserved strict center cup). The cap can contain at most two labels of the same old group, and such a local steep M edge can occur only in the first group before any lower inter-group slope, not in a later group after a smaller cross slope. Thus there are at most three old vertices on the cap (at most two from its first old group, one from its other group), and including z the total is <=4. We count the shared cup/cap endpoints only once. This actual A-view convexity preserves actual physical convexity.
+
+Any old pair crossing the new original position of z has left endpoint p1, right endpoint q1 or a later old label. Other old H are unchanged because their original x-interval does not contain z. For p1→q1 the augmented interval is exactly three old/new points, giving H=3<=B_p1+A_q1=3. For p1→v of component j>=2, an old convex subset not using z already satisfies the previous core bound; if using z, it has at most four vertices, <=B_p1+A_v=2+j. For new connectors p1→z and z→q1, both consecutive H=2 and the potentials dominate. For z→v of component j>=2, H<=4 by the actual just-proved bound, <=B_z+A_v=2+j. Thus all connector inequalities hold with unchanged old potentials and A_z=1,B_z=2.
+
+Empty path value remains 2. The middle graph has height two and still at least one M edge, so H_ab=4 by the general established middle-cap characterization. It can also be checked here directly: all interior above chord, cup direct. A cap from a to b cannot contain the sole L edge p1→z (p1 is first old, its slope from a is smaller than the L edge, contradicting descending slopes). Nor any R edge u→v: it has slope smaller than the right-anchor ray at u, and every possible final old label at or after v belongs to a strictly more inner component than u in the r,s box order (including when u=z); its right-ray slope −1/s is larger than u's. Thus the cap's last slope could not be smaller than its earlier R slope. Only M edges among old labels remain, max one consecutively. A true cap a,p_i,q_i,b attains three edges. So exact H_ab=4.
+
+All A,B dominate exact anchored ranks (indeed equal), their sums equal t+1, and all required ordered H inequalities hold. By the exact pinned potential theorem (or summing these inequalities across a path), G<=2. Empty attains equality. This is a bona fide mass-two equality stock with arbitrary number of active core overlaps and one outer isolate, not a statement about no-isolation equality matching.
+
+## 4. No two compatible substocks can separately dominate the given fees
+
+Suppose one sought to prove the exact mass bound here by partitioning ALL old/new labels into two compatible (M-antichain) substocks P,Q, with t_i>=h_i^{its substock} where its rank sum is recalculated with the same two anchors. Compatible Kraft theorem would make each group's mass <=1. Since full mass=2, each group must have mass exactly1.
+
+Each core edge p_i,q_i must be split between the groups for compatibility; assigning both to one forbidden. The group containing z has z mass1/4, so the contribution of its k selected core labels must be exactly3/4. For i>=2 the p_i weight is strictly smaller than q_i's (p_i costs one more). For i=1 both have weight1/2. The MINIMUM possible total core weight for one chosen label per edge is exactly3/4:
+  1/2 + sum_{i=2}^{k-1}2^-(i+1) + 2^-k = 3/4
+(including k=2). Equality in this minimum forces every cheaper p_i for i>=2 and either p1 or q1 of the same weight. Thus only two candidate isolate-containing groups can have the required mass.
+
+If it chooses p1, its compatible substock contains p1,z,p2,b. The upper cap p1,z,b (L edge then downward to b, strict) and lower cup p1,p2,b (R edge below right-anchor ray) are actual distinct hull chains at the same endpoints, giving H_p1,b>=4 and local h_p1>=2. But t_p1=1. If it chooses q1 instead, it contains z before q1 and p2 after q1. Therefore the two actual anchor triangles a,z,q1 and q1,p2,b force H_a,q1>=3,H_q1,b>=3, so local h_q1>=2>t_q1=1. Either partition violates the assumed local price dominance.
+
+Thus the natural strategy of assigning isolated labels (even allowing arbitrary swaps of matched source/sink across the two groups) into two compatible stock proofs with separately dominating local prices cannot be universal. This example requires either a genuine global geometric condition or a different code/charge argument. It does not claim no other partition into more groups or exterior certificate exists.
+
+## 5. Native checks
+
+The replay builds rational actual stocks, old core with coordinates as before and new isolate via positive scale lambda=10^-6 (in homogeneous coordinates its denominator y-coordinate numerator is 10^6, preserving ratio). It independently recomputes all orientations, ranks, old/new scan words, each ordered connector inequality, mass exactly2, pinned optimum2, physical isolation and all core overlaps. It verifies both possible minimum-mass compatible groups by direct rank recomputation, including the strict violating outer label. The proof above works for arbitrary k and sufficiently small lambda; finite controls are not an induction premise.

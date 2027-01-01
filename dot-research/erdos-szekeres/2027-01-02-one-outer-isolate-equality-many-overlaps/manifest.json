@@ -1,0 +1,30 @@
+{
+  "title": "Outer-isolate mass-two equality with many overlaps and no compatible price-dominating bipartition",
+  "status": "proved all k actual equality and two-substock obstruction",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "b03c1c4c1613d2de12d9a9b60682c4b6a3693ffbe55c0f3b02bcae28ce4c0107",
+      "bytes": 10107
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "731d267a9e95e5f62e589d90dff973222286dfa15819060ec754704581344ae4",
+      "bytes": 6903
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "506cc2949d2e9e885d446ac59cb093fb5fafc2eda61f43df0b7afb515b2a521c",
+      "bytes": 487
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "6af8410d62aa5038ea3f02b8fbcb115486ddcc03e10e113adb0608144fd541bd",
+      "bytes": 1508
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ]
+}
