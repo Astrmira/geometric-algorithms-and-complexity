@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed oriented split equivalence with pure J (proper crossings and one-switch neighbor fan), physical old-slot collapse preserving coherent direction or contrapositive without transit, and explicit four-crossing contradiction for seven old roots. All three assembled source hashes matched. Native full JSON matched 608 small physically feasible inputs including 327 nonbipartite, actual split-collapse rotation/reach, plus all 32,768 orientations of the seven-root witness with zero survivors. Each of the four crossing constraints is necessary for that unsatisfiable core. This is a counterexample to universal one-direction pure lifting, not to the general t≤m bound.
