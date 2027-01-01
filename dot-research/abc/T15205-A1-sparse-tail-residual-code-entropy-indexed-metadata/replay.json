@@ -1,0 +1,201 @@
+{
+  "noncontiguous_high_fibers": 300,
+  "sparse": {
+    "banks": 96,
+    "exceptions": 805,
+    "lookups": 12512,
+    "scales": [
+      {
+        "D_log2": 8,
+        "exception_probability": "13/128",
+        "prefix_cutpoint": 26,
+        "q": 1
+      },
+      {
+        "D_log2": 12,
+        "exception_probability": "17/2048",
+        "prefix_cutpoint": 34,
+        "q": 1
+      },
+      {
+        "D_log2": 16,
+        "exception_probability": "41/65536",
+        "prefix_cutpoint": 41,
+        "q": 1
+      },
+      {
+        "D_log2": 20,
+        "exception_probability": "47/1048576",
+        "prefix_cutpoint": 47,
+        "q": 1
+      },
+      {
+        "D_log2": 32,
+        "exception_probability": "1/67108864",
+        "prefix_cutpoint": 64,
+        "q": 1
+      },
+      {
+        "D_log2": 64,
+        "exception_probability": "51/9223372036854775808",
+        "prefix_cutpoint": 102,
+        "q": 1
+      },
+      {
+        "D_log2": 128,
+        "exception_probability": "81/170141183460469231731687303715884105728",
+        "prefix_cutpoint": 162,
+        "q": 1
+      },
+      {
+        "D_log2": 4,
+        "exception_probability": "1/2",
+        "prefix_cutpoint": 8,
+        "q": 2
+      },
+      {
+        "D_log2": 8,
+        "exception_probability": "3/64",
+        "prefix_cutpoint": 12,
+        "q": 2
+      },
+      {
+        "D_log2": 12,
+        "exception_probability": "7/2048",
+        "prefix_cutpoint": 14,
+        "q": 2
+      },
+      {
+        "D_log2": 16,
+        "exception_probability": "1/4096",
+        "prefix_cutpoint": 16,
+        "q": 2
+      },
+      {
+        "D_log2": 20,
+        "exception_probability": "9/524288",
+        "prefix_cutpoint": 18,
+        "q": 2
+      },
+      {
+        "D_log2": 32,
+        "exception_probability": "23/4294967296",
+        "prefix_cutpoint": 23,
+        "q": 2
+      },
+      {
+        "D_log2": 64,
+        "exception_probability": "1/576460752303423488",
+        "prefix_cutpoint": 32,
+        "q": 2
+      },
+      {
+        "D_log2": 128,
+        "exception_probability": "23/170141183460469231731687303715884105728",
+        "prefix_cutpoint": 46,
+        "q": 2
+      },
+      {
+        "D_log2": 4,
+        "exception_probability": "1/4",
+        "prefix_cutpoint": 4,
+        "q": 4
+      },
+      {
+        "D_log2": 8,
+        "exception_probability": "3/128",
+        "prefix_cutpoint": 6,
+        "q": 4
+      },
+      {
+        "D_log2": 12,
+        "exception_probability": "3/2048",
+        "prefix_cutpoint": 6,
+        "q": 4
+      },
+      {
+        "D_log2": 16,
+        "exception_probability": "7/65536",
+        "prefix_cutpoint": 7,
+        "q": 4
+      },
+      {
+        "D_log2": 20,
+        "exception_probability": "7/1048576",
+        "prefix_cutpoint": 7,
+        "q": 4
+      },
+      {
+        "D_log2": 32,
+        "exception_probability": "1/536870912",
+        "prefix_cutpoint": 8,
+        "q": 4
+      },
+      {
+        "D_log2": 64,
+        "exception_probability": "11/18446744073709551616",
+        "prefix_cutpoint": 11,
+        "q": 4
+      },
+      {
+        "D_log2": 128,
+        "exception_probability": "13/340282366920938463463374607431768211456",
+        "prefix_cutpoint": 13,
+        "q": 4
+      },
+      {
+        "D_log2": 4,
+        "exception_probability": "3/16",
+        "prefix_cutpoint": 3,
+        "q": 8
+      },
+      {
+        "D_log2": 8,
+        "exception_probability": "3/256",
+        "prefix_cutpoint": 3,
+        "q": 8
+      },
+      {
+        "D_log2": 12,
+        "exception_probability": "3/4096",
+        "prefix_cutpoint": 3,
+        "q": 8
+      },
+      {
+        "D_log2": 16,
+        "exception_probability": "1/16384",
+        "prefix_cutpoint": 4,
+        "q": 8
+      },
+      {
+        "D_log2": 20,
+        "exception_probability": "1/262144",
+        "prefix_cutpoint": 4,
+        "q": 8
+      },
+      {
+        "D_log2": 32,
+        "exception_probability": "1/1073741824",
+        "prefix_cutpoint": 4,
+        "q": 8
+      },
+      {
+        "D_log2": 64,
+        "exception_probability": "1/4611686018427387904",
+        "prefix_cutpoint": 4,
+        "q": 8
+      },
+      {
+        "D_log2": 128,
+        "exception_probability": "5/340282366920938463463374607431768211456",
+        "prefix_cutpoint": 5,
+        "q": 8
+      }
+    ]
+  },
+  "unary": {
+    "banks": 93,
+    "max_expected_unary_bits": "3221225439001/1073741823001",
+    "tailchecks": 1369
+  }
+}
