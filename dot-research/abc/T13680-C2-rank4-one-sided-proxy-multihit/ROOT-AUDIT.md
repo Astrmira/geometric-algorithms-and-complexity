@@ -1,0 +1,1 @@
+Root independently checked repeated strong net argument, mass and rowwise false-positive hypotheses, and critical lower substitution. Native node check.js full exact JSON MATCH with original hashes. No assertion for rank5 or actual R3 balls.
