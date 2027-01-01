@@ -1,0 +1,22 @@
+{
+  "status": "proved",
+  "scope": "R9 actual finite E8 root pair graph 240/16 and growing E8 lattice ratio1/16 exactly; R25 Leech bound (2/3)^12; no d3 claim",
+  "files": {
+    "proof.md": {
+      "sha256": "5f3c6659758dbdcbd049f56c396fee9c3342fbb0b2597d12e0d6b68a98beeb7f",
+      "bytes": 10446
+    },
+    "exact.py": {
+      "sha256": "230cebb27eac98166645c92c53aae127b222568f1c03fe0fae6a2d8962a82b63",
+      "bytes": 1227
+    }
+  },
+  "dependencies": [
+    "abc-c5-critical-pair-packing-contact-thick-connected-curve"
+  ],
+  "external": [
+    "Viazovska Annals 185 (2017) https://annals.math.princeton.edu/2017/185-3/p07",
+    "Cohn et al Annals 185 (2017) https://annals.math.princeton.edu/2017/185-3/p08"
+  ],
+  "scope_exclusion": "No novel sphere packing theorem, no global curve density optimum, no H16."
+}
