@@ -1,0 +1,24 @@
+{
+  "schema": "c4-subcritical-finite-matching-curve-v1",
+  "scope": "Separated compact three-color bank exact finite-Lambda actual matching curve in subcritical 2 Lambda Kmax <1, Poisson component law, tree cavity identity. No global finite-Lambda or supercritical claim.",
+  "dependencies": [
+    "c4_finite_critical_poisson_degree_final",
+    "c4_local_second_rare_triple_coefficient_final",
+    "c4_critical_concurrence_zonotope_final"
+  ],
+  "native": "python check.py",
+  "files": {
+    "proof.md": {
+      "sha256": "90e129c710acaf8fa57e8a1a80e883814aee88f01a368c0e8aceb06d36cf6706",
+      "bytes": 23653
+    },
+    "check.py": {
+      "sha256": "c6f0cbca29092b06550257d6ce1d9376f3c7221dd3e26b1431278ecb235e228c",
+      "bytes": 4270
+    },
+    "result.txt": {
+      "sha256": "f6703e13ac06e289607cef1d3fc22832d828449d8260104f99af5b87775804ff",
+      "bytes": 21
+    }
+  }
+}
