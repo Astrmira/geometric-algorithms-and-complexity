@@ -1,0 +1,42 @@
+{
+  "scope": "Log-minor exact necessary framework; physical identity controls only. No global numeric claim in this framework absent full exact all-axis certificate cover.",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 12477,
+      "sha256": "6d1cbd466e82d73fbf023e33c55b8dd4cb4ace7e971b0beee713ccd179ae3d82"
+    },
+    {
+      "file": "model.py",
+      "bytes": 12974,
+      "sha256": "f5c1a2f5b86ea36faea015d5cc0103a35946489bcd296a5700f95fbd1fe7401c"
+    },
+    {
+      "file": "final-exact-witnesses.json",
+      "bytes": 3225,
+      "sha256": "1112b096b9c4084fd83732099d29a2639fa02870326a17148a7938db89515882"
+    },
+    {
+      "file": "result.txt",
+      "bytes": 907,
+      "sha256": "51688ddd369e7bd0c92e1e2b15391b76873c4777b7d1f3c30bc5818fdfe1af24"
+    }
+  ],
+  "dependencies": [
+    "T6595 exhaustive seven-class atlas",
+    "T2260 necessary axis-order enumeration",
+    "T6150 forced nonzero rank-five signs",
+    "T2300 3 rational strict witnesses"
+  ],
+  "control": "python3 -B model.py final-exact-witnesses.json",
+  "expected_axis_pairs": [
+    119,
+    119,
+    119,
+    119,
+    221,
+    180,
+    180
+  ],
+  "physical_identities": 16252
+}
