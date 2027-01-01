@@ -1,0 +1,36 @@
+# Exact one-site all-plane stability of complementary cup-cap projections
+
+This is a finite actual-geometry stability certificate for eight true 20-label extremizers in the two-direction d≤1 sector T(6;3,3,1), not a proof of a universal extremal or rigidity conjecture. We use the same conventions as main sector.md: first and swapped cup lengths count edges, negative-slope cup length is at most one, convex size at most six. The ordinary complementary projection asks for one strict linear projection direction in which cup and cap lengths are both at most three.
+
+## 1. Exact reduction in one-point order-type cell
+
+Let P have strict x/y orders and no collinear triple; keep all labels except q fixed. The open convex polygon C of allowed q consists of the actual strict halfplane signs of all lines through two fixed labels and the vertical/horizontal lines through each fixed label. All q∈C preserve the entire orientation and x/y rank data, hence preserve both directional chain restrictions, convex size, and nonlayered property.
+
+Partition directed projection directions on a circle by the oriented rays parallel to all fixed-fixed chords. In an open sector between consecutive rays A,B the fixed labels have one strict order under the linear functional u↦det(u,v), v=A+tB, t>0 (the sign convention of the code is v_y u_x−v_x u_y). Positive scaling is irrelevant. The angle between consecutive directed rays is strictly less than π because the fixed labels contain a noncollinear triple. Test each insertion position of q in this order by using the fixed orientation chirotope. Ordinary cup/cap lengths in this proposed order are fully determined by the signs of consecutive triples; the standard endpoint DP therefore returns an exact list G of eligible (ray sector, insertion slot) pairs. Slots failing either bound can never become good within C. If a valid strict ordinary projection exists, it belongs to one of these pairs, since by definition no tie is permitted.
+
+For a fixed eligible pair, let p,r be the immediately preceding and following fixed labels, omitting a missing endpoint. Its actual geometric feasibility is a pair (or one) of inequalities:
+```
+det(q−p,A)+t det(q−p,B)>0,
+det(r−q,A)+t det(r−q,B)>0, t>0.
+```
+For each inequality the constant and linear coefficient switch signs only on lines through p or r parallel to A or B. Within the open order-type cell C the mutual comparison of the two possible threshold roots can change sign only when their cross-multiplied numerator vanishes. That numerator equals, up to a fixed sign, det(q−p,r−q) det(A,B); the first determinant is strictly fixed-sign on C, and the second is nonzero. Thus the slot feasibility is constant on every open cell obtained by cutting C with these finitely many relevant parallel lines. A single missing endpoint merely gives one linear inequality and the same conclusion. Both coefficients cannot vanish while q is distinct from p/r and A,B independent. Testing strict feasibility is just maintaining the lower/upper rational t bounds, including t>0. 
+
+We need only open cells to exclude a q with no strict ordinary projection, but there is an important boundary issue: in general a finite union of open feasible regions can leave a missing isolated boundary. Here we additionally test boundary feasibility at relevant interior vertices and along relevant line segments/rays; see replay verifier for the boundary procedure. This prevents a false conclusion on an exact parallelism wall.
+
+## 2. Exact wall arrangement and coverage
+
+Normalize each integer line by gcd and a sign convention. C is an actual strict intersection of halfplanes and is nonempty (original q). A candidate wall is relevant iff its restriction to every strict original inequality gives a nonempty open parameter interval; this is checked by one-dimensional rational interval arithmetic. The true facet lines of the closure of C are found in the same manner while omitting that line itself. Each facet has an open interval lying strictly on the correct side of all other original lines. The original vertical and horizontal order constraints make the closure of C pointed: its recession cone contains no full line, since a direction and its negative satisfying all these inequalities must have both coordinates zero.
+
+For every pair of nonparallel active facet or relevant wall lines compute the exact rational intersection V[X:Y:W], reduced and W>0. Retain intersections in the closure of C and all incident directions. Intersections strictly in C of m distinct relevant walls contribute m−1 to the open cell count:
+```
+1 + (# relevant walls) + Σ_{interior vertices}(m−1).
+```
+This follows by successively splitting the convex regions with each traversing line. Every new open region closure is a pointed convex polygon, unbounded allowed, so has a vertex. Sample all open angular sectors about every retained vertex. For adjacent primitive integral ray directions d_1,d_2, d=d_1+d_2 lies strictly between them; at V use [XT+d_x,YT+d_y,WT], where integer T exceeds every absolute linear derivative |line(d)| among original and relevant lines. Every nonzero integral homogeneous evaluation is then sign-preserved, and all line signs on through-V lines agree with d. Retain samples in C, deduplicate by wall signs, and check the exact count. There are no random tolerances.
+
+For walls' open one-dimensional faces, the same vertex-direction construction uses a single incident ray d along the wall, not a sum; all other signs are strict where required, and the large T keeps the sample before any next intersection. Pointedness ensures each nonempty wall segment/ray in C has a finite endpoint in its closure. Retain samples lying strictly in C and deduplicate by ternary wall signs. Every interior intersection itself is separately tested. Verify that the strict interior wall segments/rays count equals #walls + sum over strictly interior intersection points of the number of incident walls. Test G at all these lower-dimensional cells too.
+
+## 3. Exact finite scope
+
+The first six input stocks were selected out of the 225 previously checked nonlayered real extremizers with the fewest complementary ordinary projection cells: four undirected good cells each. We test all 20 single-label move cells per stock, then two additional actual stocks with exactly one undirected good cell. These two stocks are obtained by actual single-label rational movements preserving the entire x/y order and chirotope of their listed parent. All coordinates are decimal strings and are parsed directly as arbitrary precision integers.
+
+The original discovery found 511 open subcells in 120 original one-label cells and 267 in 40 further one-label cells. The final exact replay includes the lower-dimensional strata as above; only the authoritative stored replay output specifies their counts. The results do not prove all realizations of even a single order type have a good projection, since simultaneous changes of multiple sites may alter the relevant wall arrangement. They also do not rule out other order types or bigger stocks. The saturation rigidity conjecture remains unproved.
