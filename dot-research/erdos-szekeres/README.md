@@ -387,3 +387,22 @@
 - [双头连续行高费指数偿债与费用1极值刚性](./2027-01-02-double-head-run-high-debt/)
 - [无double-tight孤点二部负边异向skew exterior界](./2027-01-02-sector-bipartite-no-double-tight-skew-tags/)
 - [任意嵌套区间强制路径精确正常型](./2027-01-02-sector-forced-nested-path-normal-form/)
+
+## 07:45 增补
+
+- [无限极小不可加性三重秩序反例，逐点删除整数实现](./2027-01-02-copoint-additive-rank-infinite-minimal-trades/)
+- [真实任意元双源全序中心支配输运](./2027-01-02-copoint-arbitrary-two-source-total-center-transport/)
+- [第二个五元单向prime任意子体支配注入](./2027-01-02-copoint-five-prime-second-nested-shear/)
+- [第三个五元单向prime任意子体支配注入](./2027-01-02-copoint-five-prime-third-nested-shear/)
+- [329种真实五元宏观完备分类，67个双向prime及3个单向prime](./2027-01-02-copoint-five-root-exact-rank-classification/)
+- [循环Jacobian all-low条件下单调输运加强](./2027-01-02-copoint-four-jacobian-scoped-monotone/)
+- [真实负边轨道交叉、Radon直线分离及精确两池合并](./2027-01-02-d1-crossed-rails-radon-order/)
+- [端点二择真几何凸桥，δ4 51026→39364](./2027-01-02-d1-endpoint-dichotomy-bridge/)
+- [传播秩域的起终点凸桥，δ4 39364→28617](./2027-01-02-d1-propagated-rank-endpoint-bridge/)
+- [任意forward标号free27必要CNF，真26全SAT控制（非上界）](./2027-01-02-gate-free-forward-sat-encoding/)
+- [真实任意双锚库存七层秩域压缩（非全局上界）](./2027-01-02-gate-global-mask-block-compression/)
+- [指定真实32点阶型不可再添一点，完整RUP证书](./2027-01-02-gate-specific-order-type-extension-obstruction/)
+- [无四帽真实点分裂质量守恒与异费1归一化](./2027-01-02-no4cap-mass-preserving-clones/)
+- [任意真实正边分层块数锐界及饱和任意子体拼接](./2027-01-02-sector-layered-all-block-counts/)
+- [Pascal 分区猜想 P 与直线版本 PL（PL 已被推翻）](./2027-01-02-sector-pascal-line-partition-conjecture/)
+- [24点反驳PL，任意固定复杂度分隔均不足](./2027-01-02-sector-pascal-line-separator-refutation/)
