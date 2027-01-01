@@ -1,0 +1,31 @@
+{
+  "title": "Sharp middle-chain mass capacities under inner triangle witnesses",
+  "status": "proved exact all-size capacities 3/2 and 3/4",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "ce67aed45f987b046ba4195e50a12512079a3cb48a97be4665fa6dfebef72ab7",
+      "bytes": 8908
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "0d9487892951a9062c880ace8cdb99e6136107eb5fe5e458b21a99adcf205981",
+      "bytes": 15958
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "8a94433202a720141d8b6ccb0b79c760ed62c9d8c32d5f44a43eb50fac78a304",
+      "bytes": 2489
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "598b4badbed85b7aadf6e99ba988162ddc3a5fe5af1694fc76b1224bdee6a842",
+      "bytes": 3359
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ],
+  "note": "Manifest paths normalized; original sources unchanged."
+}

@@ -1,0 +1,1 @@
+Independent root review checks strict inner witness rank gains, the half-integer lattice mass loss including endpoints, sharp examples, and one-chain+one-isolate classification. Small and default hosted modes matched. The chain-only capacities 3/2 and 3/4 are sharp; not a universal G2 proof.
