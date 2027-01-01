@@ -1,0 +1,3 @@
+# Independent mathematical and native audit
+
+All three source digests verified. Native rational Node replay parsed MATCH. Reviewed uniform m-th-hit majority localization, sampling-scale count bounds, inward radius comparison, actual stock contradiction for negative chart patch, uniform C2 tangent graph expansion, bounded coefficient subsequences, semidefiniteness and mandatory singularity using an actual m-th-distance hit, finite/infinite sphere focal conclusions, local kernel concentration, and iid regular count proof with dyadic nets and Chernoff/Borel-Cantelli. Fixed smooth manifold and explicit regular-count/rank premises, conditional hard residual family; not arbitrary full C1/C2 closure. Controls are real geometric examples, not proofs of hard family existence.
