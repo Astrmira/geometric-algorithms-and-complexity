@@ -1,0 +1,23 @@
+{
+  "version": "c4-physical-pressure-density-crossover-v1",
+  "scope": "Sharp physical three-hyperbola weak-pressure LP near-opt AC Lp divergence, endpoint critical p=7, general beta scalar theorem; no discrete-bank density assertion.",
+  "files": {
+    "check.py": {
+      "sha256": "62885c0661b198dd6aec4a1e254aa6f1ee56d85a645fa8fa570e1ebc1b114611",
+      "size": 2535
+    },
+    "proof.md": {
+      "sha256": "ff800492c0684bbe0af0e73a28c3f53a4f56daee3298428c0b6e3c884584f8e1",
+      "size": 20073
+    },
+    "results.txt": {
+      "sha256": "3aeb4d3fc35c71cd0ae90b82ddb64db8afbc508a737d50ee58baded3b2107a63",
+      "size": 184
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "c4_physical_three_asymptote_interior_final manifest 97869f8574cf935ebfcf9d9eaeeee63a4915c931507ed656fdaf209408cc0e1f",
+    "T10435 full physical weak-pressure transport"
+  ]
+}
