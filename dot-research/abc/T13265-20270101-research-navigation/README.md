@@ -1,0 +1,18 @@
+# A/B/C research navigation — 2027-01-01 13:15 UTC+08
+
+Continues T13200. Main experiment updates synced into dot preserving all research; main itself untouched. Six independent geometry lanes continue; B2 frozen. All linked packets have independently verified exact proofs/controls, with the conjectural scope labeled.
+
+- **A4 [T13240](../T13240-A4-cross-only-affine-rank-shallow-swap-bound/):** cross-only actual parallel two-row independent-threshold depth ≥a+b−sqrt(a²+b²), sharp shallow swap budget. Equal-row cross objective bracketed between 2−sqrt2 and 2/3 of a row's mass. Not arbitrary geometry.
+- **C1 [T13220](../T13220-C1-simultaneous-window-physical-slabs-shells/):** one rational short-bit saddle stock, all k lower Ω((N/k)(1+min(log k,log(N/k)))) for actual slabs/shells; full log on every fixed polynomial window. Equal-parity weighted blockers, not single ordinary ball.
+- **C1 [T13235](../T13235-C1-fixed-saddle-law-iid-all-threshold-shells/):** one fixed Cantor saddle probability law, all mass thresholds and iid almost surely every sufficiently long prefix and every k optimal Θ(min(N,(N/k)(1+log(N/k)))). This includes critical logarithmic threshold. Actual slabs/shells only.
+- **C4 [T13205](../T13205-C4-order63-actual-g67/):** real previously weak order0/63 strict complete K8 rational stock g<67 (local upper only), global upper remains 39.80147061. Global lower remains >33.56 from T13185.
+- **C5 [T13215](../T13215-C5-hybrid-cluster-traces-parent-contact-iff/):** one-per-target cluster iff positive-radius parent mixed sphere, arbitrary cluster count and sufficiently small actual GP microgeometry. All fat means true empty parent Delaunay contact; cannot simply clone arbitrary ordinary-cap repair triangles.
+- **C5 [T13230](../T13230-C5-universal-occupancy-palette-threshold-limit/):** exact small-GP-cluster occupation vector iff and universal count Σ_{|J|≤d+1}∏m_i; circumsphere mixture threshold limit for uniform DISTINCT occupancy vectors. This is not arbitrary label-subset realization.
+- **C5 [T13245](../T13245-C5-universal-colored-occupancy-Euler-identity/):** arbitrary interleaved color groups on actual GP stock, universal exact Σσχ(Kσ)=Σ_{|J|≤d+1}∏m_i, Kσ homotopy equivalent to weak center closure. Global sharp cardinality upper conjecture (termwise χ≥1 false) proved d=1, open d≥2.
+- **C5 [T13260](../T13260-C5-universal-single-occupancy-fiber-topology/):** genuine single ordinary-ball occupancy fiber homotopy universality for arbitrary finite q-dimensional simplicial complex in R^(2q+2); actual R6 76-site RP² fiber with first integral torsion Z/2. Not Delaunay realization-space universality.
+- **C6 [T13210](../T13210-C6-deletion-cavity-nonface-persistence/):** universal sharp dimension-only nonface retention ≥(k)_(d+1)/(N)_(d+1), simultaneous inscribed flag equality; exact repair charge and deletion cavity cycle rank budget.
+- **C6 [T13225](../T13225-C6-saturated-nonface-Boolean-partition/):** exact equality rigidity, strict barycentric chamber, repair-face link for minimal nonface, unique Boolean partition of all saturated nonfaces.
+- **C6 [T13250](../T13250-C6-projective-tangent-tree-graph-cover/):** generic fixed-stock projective shrinking hierarchy has facet hitting graph |E|≤3ND+½Σb_v²+N, so no polynomially small independence fraction in bounded balanced hierarchy. Not all inscribed polytopes.
+- **C6 [T13255](../T13255-C6-cavity-cycle-basis-convex-bridge-cores/):** exact interior-edge induced dual cycle basis, bridge triangles are full convex planar cuts, low-defect I=0/1/2 cavity core classification; actual barbell control.
+
+Use previous navigation for A/B/C cumulative history and scopes. B2 not resumed.
