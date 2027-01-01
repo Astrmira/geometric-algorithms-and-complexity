@@ -1,0 +1,31 @@
+{
+  "title": "C4 analytic universal conic coefficient lower 1/12 from nested triple-cluster type scales",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 10206,
+      "sha256": "ae33a522725f78360f943b92ee0589e76646c8e7c34753fbdece071e8cacd5b6"
+    },
+    "check.py": {
+      "bytes": 3032,
+      "sha256": "766ca8a878130594a3ff37e574e3767b2acefca96e560c20fb4a7f7a1ca634f9"
+    },
+    "stocks.json": {
+      "bytes": 152,
+      "sha256": "1e375a9c2aabf2b1cf44beebd214e2e10af98f9f2043692c781aa80a6cf6ac1f"
+    },
+    "results.txt": {
+      "bytes": 679,
+      "sha256": "126ae4d99aa5a2463de74ca701398998e162f0e4a4fe17a50f56e484263dc5cf"
+    }
+  },
+  "dependencies": {
+    "c4_noncompact_conic_worst_palette_finite_block_variational_v2_final/manifest.json": "77540f331ba2178b1becbb5416538491d214c399dc26e9c0f73908b60faca5e0",
+    "c4_circle_noncompact_worst_palette_universality_final/manifest.json": "4337d8125e81f82db12761851175885ef513c86c03e4b38e9604c164800bf154",
+    "c4_diagonal_run_square_packing_upper_final/manifest.json": "a6972fcadb2e117fe6bc14c54fd4a650bff98a7f88071d8ced51404a87b3f02b",
+    "c4_finite_parabolic_genericification_final/manifest.json": "a92fbad91eb09e8766bbf5f374c7885479d79b7d2717228c17d43b672b383841",
+    "c4_microscopic_palette_coefficient_universality_final/manifest.json": "6577929b5dd266eb3355fda58a7b495016a270931daee8782f2163c2fba328c3"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "analytic lower C>=1/12; fixed finite m,r then occurrence replication then r→∞ then m→∞; true strict pair-support windows for complete SPD metric palette; global upper remains3/25; conjecture equality unproved"
+}
