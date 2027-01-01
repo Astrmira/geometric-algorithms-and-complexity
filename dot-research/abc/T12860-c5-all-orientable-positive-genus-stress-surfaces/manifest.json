@@ -1,0 +1,43 @@
+{
+  "proof": "abc-c5-all-orientable-positive-genus-stress-surfaces/proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "6d51b45b3a3d6df9e2db79d33b6c43b6da30660302091fbca90464b5202f1619",
+      "bytes": 7149
+    },
+    {
+      "path": "control.py",
+      "sha256": "61070b9756a430a7b279fdbf9a1e7dab8fc795e7552bf869e01591e6a65a9aba",
+      "bytes": 2099
+    },
+    {
+      "path": "control.json",
+      "sha256": "d2257fe820cfb36625dfe09781f3f964d52cf9f98ce6587ff3cb267b7b4adb0f",
+      "bytes": 9899
+    }
+  ],
+  "base": [
+    "abc-c5-arbitrary-selected-cone-chain/manifest.json",
+    "abc-c5-visible-tangency-link-girth-surface-obstruction/manifest.json"
+  ],
+  "replay": [
+    "python3 control.py"
+  ],
+  "results": {
+    "all_positive_orientable_genus_actual_selected": true,
+    "sites": "12g+2",
+    "cells": {
+      "ten": "3(g−1)",
+      "six": "g+6"
+    },
+    "quotient": "20g−6",
+    "rank": "20g−7",
+    "stress": 1,
+    "exact_germ": "R^(4g+11) × split cone signature(6g+1,6g+1)",
+    "closed_surface_genus": "g",
+    "native_surface_controls": 60,
+    "full_Delaunay_after_deletion": "not asserted",
+    "arbitrary_mesh": "open"
+  }
+}
