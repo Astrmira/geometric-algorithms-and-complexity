@@ -1,0 +1,418 @@
+{
+  "scope": "No actual 21-point central T(K;3,3,1), K≤6,d=1,C-height≤2 with exactly three outer isolated outgoing B rank types. Together with m≤2 and m4–6 packets gives all height≤2 (n≤20), not general central sector.",
+  "dependencies": [
+    "central-h2-ideal-occupancy-screen (prior published packet)",
+    "central-h2-two-outer-rank-proof (prior published packet)",
+    "central-h2-four-to-six-global-rank-proof (prior published packet)"
+  ],
+  "proof": "proof.md",
+  "small_sources": {
+    "central_m3_categories.cpp": {
+      "size": 7325,
+      "sha256": "b774b50f6c930f5552e2c15d372d9d0cdefcc9958eadc061ef365b1ff41a5dcc"
+    },
+    "central_m3_categories.out": {
+      "size": 9513,
+      "sha256": "f11b94a43e4db18be464c019fa0c7ce2be69cefa70d5cbf9234fa2806f78ca33"
+    },
+    "central_h2_optional_rank.py": {
+      "size": 6953,
+      "sha256": "37c66a17d7d34766cbfb4bd5ecf85504a9acfbf1214fb7710aec3890ba9fb486"
+    },
+    "central_h2_global_rank.py": {
+      "size": 8362,
+      "sha256": "e9f4d8ad9fc2f9076abb489f6ba4bb14ab5599f4232a87a8284eafa1148b0377"
+    },
+    "central_h2_optional_m3cats.py": {
+      "size": 1794,
+      "sha256": "c5b370e5eccb47921c5c89f5ac95d40599214ef83a6651dace5a8e35b878c426"
+    },
+    "central_h2_global_m3res.py": {
+      "size": 1477,
+      "sha256": "450166fec7253e4d73fa90087a394e8e52edb1154127d69cb3e50da7db3edd18"
+    },
+    "central_h2_m3_split_reduced.py": {
+      "size": 1662,
+      "sha256": "b402060f1816b0e0b9ffa0d37aebd46f87b4a1276b8f4bbec2bfd9d7e44333ef"
+    },
+    "rebuild_central_h2_m3_short.py": {
+      "size": 4030,
+      "sha256": "4e86bc138cd8f4e15e280e786211adf277f20b23ce31560b31a4a28c1deb29bb"
+    },
+    "rank_rup_monotone_fast.cpp": {
+      "size": 2918,
+      "sha256": "34d8a2abced4cc5aaaf616f6eca1113a574d8a81f8b7c85715f68e84ee4d5dd2"
+    },
+    "central-h2-m3cats-result.json": {
+      "size": 6399,
+      "sha256": "94dddb6a85423207550d48a49b99644e606d1d9c5dfeb304b5616ef78998935e"
+    },
+    "central-h2-m3res-global.json": {
+      "size": 336,
+      "sha256": "1a06a631961339c1d15d982524c9fade9caa7ad3cd699ad0a82d903d76b11499"
+    },
+    "central-h2-m3split.json": {
+      "size": 1426,
+      "sha256": "8ab3920adf5e45fcefbe281495ec5bc542d3965c796ac45d5b121ff5a2fc82dc"
+    }
+  },
+  "run": "run.sh",
+  "m3_assignments": 1126400,
+  "m3_necessary_screen_survivors": 21260,
+  "category_count": 285,
+  "optional_residual_count": 6,
+  "cnfs": {
+    "central-h2-m3cats-full": {
+      "native_path": "central-h2-m3cats-full.cnf",
+      "size": 8388021,
+      "sha256": "efbfa3cc691182ed8146064bce8e606453ec87364ff0484302d8c843b348a1a5",
+      "header": "p cnf 27245 287894"
+    },
+    "central-h2-m3res-global": {
+      "native_path": "central-h2-m3res-global.cnf",
+      "size": 5907442,
+      "sha256": "2531df58564d4d08b4bb93c6868a8edc9895ca05f9b1413aefef0f7b79de3380",
+      "header": "p cnf 73650 311690"
+    },
+    "central-h2-m3split-0": {
+      "native_path": "central-h2-m3split-0.cnf",
+      "size": 1489092,
+      "sha256": "f868b23b1e48b8e0ee9ac8ea40563d35219cea71d8a1ab8a0f146ed5d6bab183",
+      "header": "p cnf 73650 81765"
+    },
+    "central-h2-m3split-1": {
+      "native_path": "central-h2-m3split-1.cnf",
+      "size": 1575054,
+      "sha256": "737b723418b60593fe53c69885e7bf1b821488a37294cf2f2159db830067df48",
+      "header": "p cnf 73650 86079"
+    },
+    "central-h2-m3split-2": {
+      "native_path": "central-h2-m3split-2.cnf",
+      "size": 1558195,
+      "sha256": "1062b93bcf64cd77e61c2725ec14337c67f2548063753fef7897286f37f53987",
+      "header": "p cnf 73650 85262"
+    },
+    "central-h2-m3split-3": {
+      "native_path": "central-h2-m3split-3.cnf",
+      "size": 1563173,
+      "sha256": "dc736593bba4391b0b2154689b82a268f1fde2037cb60f1b38a90c9b8037db4d",
+      "header": "p cnf 73650 85264"
+    },
+    "central-h2-m3split-4": {
+      "native_path": "central-h2-m3split-4.cnf",
+      "size": 1493964,
+      "sha256": "e3cb74e06a82f8ce776703c38decd8364fe5674a23a430c8e36a342131a37a5f",
+      "header": "p cnf 73650 81767"
+    },
+    "central-h2-m3split-5": {
+      "native_path": "central-h2-m3split-5.cnf",
+      "size": 1580064,
+      "sha256": "e0433244c3855eeb439731e17b6bccb6951f83734ddafb8e977c55c4b99d233d",
+      "header": "p cnf 73650 86081"
+    }
+  },
+  "raw_proofs_and_units": {
+    "central-h2-m3cats-full": {
+      "drat": {
+        "size": 3433440,
+        "sha256": "358a8698c9de798cfa2aee7fe65a70de770f3660dbbdc116611c7da61c63ca47",
+        "records": 100308,
+        "path": "central-h2-m3cats-full.drat"
+      },
+      "rup": {
+        "size": 1034187,
+        "sha256": "3d9dc8d018b86a54a35ae57e3264d747328f3ad000b33b162ba94b627f678088",
+        "additions": 26982
+      },
+      "gzip": {
+        "size": 208569,
+        "sha256": "94c48f18d375b25b698087803b7008a44a192f78a437dee23d76d69f5152856c",
+        "path": "central-h2-m3cats-full.rup.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3cats-full.rup.gz.part-01",
+            "bytes": 208569,
+            "sha256": "94c48f18d375b25b698087803b7008a44a192f78a437dee23d76d69f5152856c"
+          }
+        ]
+      }
+    },
+    "central-h2-m3split-0-g4": {
+      "drat": {
+        "size": 49907,
+        "sha256": "70c887c24af030597a60587ffa0922ad5e8dcd30bda3d8d040a58392c7d47687",
+        "records": 2407,
+        "path": "central-h2-m3split-0-g4.drat"
+      },
+      "rup": {
+        "size": 13776,
+        "sha256": "83b998577dd438d2eda057193668a904452870919ed6e66b0169d4fff3e452be",
+        "additions": 485
+      },
+      "gzip": {
+        "size": 4610,
+        "sha256": "7e8f9dd2da82e9bde37b4075934885c33e88ad887fa4be7475bcedb3f8211a04",
+        "path": "central-h2-m3split-0-g4.rup.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-0-g4.rup.gz.part-01",
+            "bytes": 4610,
+            "sha256": "7e8f9dd2da82e9bde37b4075934885c33e88ad887fa4be7475bcedb3f8211a04"
+          }
+        ]
+      }
+    },
+    "central-h2-m3split-1-g4": {
+      "drat": {
+        "size": 53292,
+        "sha256": "25f1e813a0419a57d686ad86df5064993e087dacbb219c6bcda1a06ba0a02f66",
+        "records": 2598,
+        "path": "central-h2-m3split-1-g4.drat"
+      },
+      "rup": {
+        "size": 10906,
+        "sha256": "aede0c8d433d7735dfbfacf2124a7dfe7d380cd4ceaabc5b86aeb713d2a00388",
+        "additions": 389
+      },
+      "gzip": {
+        "size": 3731,
+        "sha256": "f016434ba65f1b696f274e98325dff6f341ffbc8ed95919f3b8723200ec7d942",
+        "path": "central-h2-m3split-1-g4.rup.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-1-g4.rup.gz.part-01",
+            "bytes": 3731,
+            "sha256": "f016434ba65f1b696f274e98325dff6f341ffbc8ed95919f3b8723200ec7d942"
+          }
+        ]
+      }
+    },
+    "central-h2-m3split-2-g4": {
+      "drat": {
+        "size": 250333,
+        "sha256": "0204d3c35623ed53a8ee91fb6817b90aff2500a2f4205788955390dec59be477",
+        "records": 12116,
+        "path": "central-h2-m3split-2-g4.drat"
+      },
+      "rup": {
+        "size": 15807,
+        "sha256": "55f9f8c082d4dba08cff6f7af32da5cd38510f57e4e28089a5c9ee8afdade864",
+        "additions": 534
+      },
+      "gzip": {
+        "size": 5326,
+        "sha256": "b67522230a263202d43ccc265ab1cea47d6def1d19bdd9e2ac6b263d23922067",
+        "path": "central-h2-m3split-2-g4.rup.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-2-g4.rup.gz.part-01",
+            "bytes": 5326,
+            "sha256": "b67522230a263202d43ccc265ab1cea47d6def1d19bdd9e2ac6b263d23922067"
+          }
+        ]
+      }
+    },
+    "central-h2-m3split-3-g4": {
+      "drat": {
+        "size": 287127,
+        "sha256": "dc40a948f5220b54402fb5dd344a8b521bb227179d7a5bfa193ab64bf980b8ca",
+        "records": 14229,
+        "path": "central-h2-m3split-3-g4.drat"
+      },
+      "rup": {
+        "size": 12406,
+        "sha256": "3a72b4c36e1be81c7c11e6d4cecea53ffa4355ce7c5a585292a7a765011913d0",
+        "additions": 425
+      },
+      "gzip": {
+        "size": 4311,
+        "sha256": "e264023714350b41d1e835fd37cdb529b3df6e2f325650fcaffcbf24b0da0342",
+        "path": "central-h2-m3split-3-g4.rup.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-3-g4.rup.gz.part-01",
+            "bytes": 4311,
+            "sha256": "e264023714350b41d1e835fd37cdb529b3df6e2f325650fcaffcbf24b0da0342"
+          }
+        ]
+      }
+    },
+    "central-h2-m3split-4-g4": {
+      "drat": {
+        "size": 263410,
+        "sha256": "64c3444dabb53003385dca8fa9d40cbcd559362e36c30dcdb00571b7bcb90eb8",
+        "records": 12660,
+        "path": "central-h2-m3split-4-g4.drat"
+      },
+      "rup": {
+        "size": 9788,
+        "sha256": "835c5f4e446ede4149a4d5dc3d6af9c8f0d5ed24ef85359752059e53f631290d",
+        "additions": 391
+      },
+      "gzip": {
+        "size": 3466,
+        "sha256": "94a5d0ac2320f955d7036cc080374fb73bed718b37e8cd1b70ccff083a546218",
+        "path": "central-h2-m3split-4-g4.rup.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-4-g4.rup.gz.part-01",
+            "bytes": 3466,
+            "sha256": "94a5d0ac2320f955d7036cc080374fb73bed718b37e8cd1b70ccff083a546218"
+          }
+        ]
+      }
+    },
+    "central-h2-m3split-5-g4": {
+      "drat": {
+        "size": 48650,
+        "sha256": "d844a1b335829bf1b79ff0442a151bf606cf24bba431ce5dac69be2e8958ffbe",
+        "records": 2430,
+        "path": "central-h2-m3split-5-g4.drat"
+      },
+      "rup": {
+        "size": 8693,
+        "sha256": "59fd3c6bcd1714801745156a48ff52ffa19596f0a4fd27a399b0f1101047dbd9",
+        "additions": 341
+      },
+      "gzip": {
+        "size": 3160,
+        "sha256": "1bf224ddef725379699018ba49fa8a628bf91150911d1b90b86e2bf1cca26bb8",
+        "path": "central-h2-m3split-5-g4.rup.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-5-g4.rup.gz.part-01",
+            "bytes": 3160,
+            "sha256": "1bf224ddef725379699018ba49fa8a628bf91150911d1b90b86e2bf1cca26bb8"
+          }
+        ]
+      }
+    },
+    "unit-0": {
+      "raw": {
+        "size": 309907,
+        "sha256": "08db5037079325f7b1136cc7d077c53cc20e51c0af1f033c2bcb718540e382d3",
+        "path": "central-h2-m3split-0.units.json"
+      },
+      "gzip": {
+        "size": 105656,
+        "sha256": "0f8e0ef67b5b426539340b14d56656d19c33b65d69e2d7c2631247049053477d",
+        "path": "central-h2-m3split-0.units.json.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-0.units.json.gz.part-01",
+            "bytes": 105656,
+            "sha256": "0f8e0ef67b5b426539340b14d56656d19c33b65d69e2d7c2631247049053477d"
+          }
+        ]
+      }
+    },
+    "unit-1": {
+      "raw": {
+        "size": 304676,
+        "sha256": "b110316eada608a166b338d2cff0c477e32b0c39f9714d04b34f1bba56746524",
+        "path": "central-h2-m3split-1.units.json"
+      },
+      "gzip": {
+        "size": 104031,
+        "sha256": "1effc4b4cb15a94baa122a90fdf66cc87fe632d6d53b1951dbaebcee7a735a72",
+        "path": "central-h2-m3split-1.units.json.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-1.units.json.gz.part-01",
+            "bytes": 104031,
+            "sha256": "1effc4b4cb15a94baa122a90fdf66cc87fe632d6d53b1951dbaebcee7a735a72"
+          }
+        ]
+      }
+    },
+    "unit-2": {
+      "raw": {
+        "size": 305256,
+        "sha256": "5c82997f7d86ed1cd9c287a46027d3b9dc1640956346c810b9207e5ee1e80ee2",
+        "path": "central-h2-m3split-2.units.json"
+      },
+      "gzip": {
+        "size": 104884,
+        "sha256": "b37f1ac850c9a14269740af1779de3396f86199d5089b41a24a75e19db100f2c",
+        "path": "central-h2-m3split-2.units.json.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-2.units.json.gz.part-01",
+            "bytes": 104884,
+            "sha256": "b37f1ac850c9a14269740af1779de3396f86199d5089b41a24a75e19db100f2c"
+          }
+        ]
+      }
+    },
+    "unit-3": {
+      "raw": {
+        "size": 305428,
+        "sha256": "732456299e5bcdfb3e948cba6e86ac8dc442df8f23d933107d730e10c4592305",
+        "path": "central-h2-m3split-3.units.json"
+      },
+      "gzip": {
+        "size": 104294,
+        "sha256": "303887520412e08d08907433a0ea9f91b6549196a98aef94f0bb4e7d605d4444",
+        "path": "central-h2-m3split-3.units.json.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-3.units.json.gz.part-01",
+            "bytes": 104294,
+            "sha256": "303887520412e08d08907433a0ea9f91b6549196a98aef94f0bb4e7d605d4444"
+          }
+        ]
+      }
+    },
+    "unit-4": {
+      "raw": {
+        "size": 310079,
+        "sha256": "a4b8e6afcf74db935923a746281ae514330f991030f1f19c720e8cc33f66eb7e",
+        "path": "central-h2-m3split-4.units.json"
+      },
+      "gzip": {
+        "size": 105285,
+        "sha256": "8587096845eb5846d330f8a7f3018dbc9e9b6b599533100c94c61f3c8ea4a909",
+        "path": "central-h2-m3split-4.units.json.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-4.units.json.gz.part-01",
+            "bytes": 105285,
+            "sha256": "8587096845eb5846d330f8a7f3018dbc9e9b6b599533100c94c61f3c8ea4a909"
+          }
+        ]
+      }
+    },
+    "unit-5": {
+      "raw": {
+        "size": 304854,
+        "sha256": "70e8599410be3e3048eff6e9e6d0436713c34b5a9b3ac1c9aadd5947755c8e65",
+        "path": "central-h2-m3split-5.units.json"
+      },
+      "gzip": {
+        "size": 103792,
+        "sha256": "965ecd707da8d92222ea38e98d8a0ea306f8fb616c3e04d811c2f46fa744d58c",
+        "path": "central-h2-m3split-5.units.json.gz",
+        "parts": [
+          {
+            "path": "central-h2-m3split-5.units.json.gz.part-01",
+            "bytes": 103792,
+            "sha256": "965ecd707da8d92222ea38e98d8a0ea306f8fb616c3e04d811c2f46fa744d58c"
+          }
+        ]
+      }
+    }
+  },
+  "independent_verification": {
+    "optional_full": "active RUP full 100308 records/26982 additions/0 RAT; independent monotone RUP also PASS at record100274/addition26948",
+    "six_bcp": "SIX SELECTOR REDUCTIONS VERIFIED by independent occurrence-list replay; all eight full DIMACS SHA match",
+    "six_rup": [
+      "MONOTONE RUP PASS records 2406 additions 484 ignoredDeletes 1922 baseUnits 3952",
+      "MONOTONE RUP PASS records 2597 additions 388 ignoredDeletes 2209 baseUnits 7538",
+      "MONOTONE RUP PASS records 12115 additions 533 ignoredDeletes 11582 baseUnits 2617",
+      "MONOTONE RUP PASS records 14228 additions 424 ignoredDeletes 13804 baseUnits 3910",
+      "MONOTONE RUP PASS records 12659 additions 390 ignoredDeletes 12269 baseUnits 2458",
+      "MONOTONE RUP PASS records 2429 additions 340 ignoredDeletes 2089 baseUnits 4580"
+    ]
+  },
+  "note": "All seven complete additions-only RUP gzip streams and six BCP unit-list gzip files supplied as binary parts; deterministically regenerate CNFs from the included sources; original DRAT SHA retained as reference metadata. Large direct m3 proof is redundant and not used."
+}
