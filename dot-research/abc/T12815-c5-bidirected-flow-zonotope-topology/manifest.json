@@ -1,0 +1,63 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "69844d44393ed9ce5acfd2ce096ad1c536a9954bb94f4998db65c9d6be27e774",
+      "bytes": 12137
+    },
+    {
+      "path": "bidirected-control.py",
+      "sha256": "34e941fe0358654a98775c24b5f5b7b25645b716b239b360d9c2fdc44dcfa931",
+      "bytes": 2711
+    },
+    {
+      "path": "bidirected-control.json",
+      "sha256": "8316fd0a3828bfab25bc8906d3e8b25b0c11e1d4d41abe196806683da6fee76c",
+      "bytes": 20806
+    },
+    {
+      "path": "D4-region-screen.py",
+      "sha256": "d7e869131692f64fd3f2fb19bbfec3afe31a3b12a54a4f179d65cced5c57c2ba",
+      "bytes": 2003
+    },
+    {
+      "path": "D4-region-screen.json",
+      "sha256": "385bee22155a9ce2b338ba95b0139e67fa11b2b1c4d29e1ddf00eccdbd9fd8cf",
+      "bytes": 625
+    }
+  ],
+  "base": [
+    "T12610 abstract circulation stable universality",
+    "T12750 actual D4 cyclic complete germ"
+  ],
+  "replay": [
+    "python3 bidirected-control.py (last line)",
+    "python3 D4-region-screen.py (last line)"
+  ],
+  "results": {
+    "bidirected_general_stable_spheres": true,
+    "covectors_graphical_zonotope_exact": true,
+    "arbitrary_graph_nodes_le5_torsion_free": true,
+    "D4_partition_regions_le4": true,
+    "D4_pure_region_flow_torsion_no_go": true,
+    "controls": {
+      "graphs": 81,
+      "all_J": 56631,
+      "optional_faces": 156933,
+      "covectors": 3689,
+      "GF2_GF3": true
+    },
+    "region_screen_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 16,
+      "7": 0,
+      "8": 408
+    }
+  },
+  "scope": "abstract all bidirected/≤5 graph flow links; D4 region-flow-only obstruction, not all actual Delaunay topology"
+}
