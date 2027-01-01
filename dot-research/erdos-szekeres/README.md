@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 06:30 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 06:39 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 236 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 244 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -333,3 +333,14 @@
 - [全方向五个混合外角类精确图谱14/22/22/22/26](./2027-01-02-gate-all-hull-first-five-exact-atlas/)
 - [leading width2条件前缀分配和真实Hall、分数覆盖反例](./2027-01-02-leading-width-two-trie-obstructions/)
 - [全局tight DAG点割降阶的充分归约，mincut≤2仍未证](./2027-01-02-tight-dag-vertex-cut-retiming/)
+
+## 06:39 增补
+
+- [第二种真三色all-one混合体积定理，全部真三元macro强闭合](./2027-01-02-copoint-allone-ternary-mixed-volume/)
+- [第一种真三色all-two三元任意反阻断体体积超可加](./2027-01-02-copoint-alltwo-ternary-anti-blocking-volume/)
+- [全参数缺槽链矩形债与真实outer antichain闭合](./2027-01-02-d1-word-vacancy-debt-antichain/)
+- [任意无孤点二部负边高端D2全系数，异步scan](./2027-01-02-d2-high-terminal-arbitrary-bpg-partial-scan/)
+- [混合外角2,12/18全连续锐26及mask等价](./2027-01-02-gate-all-hull-12-18-exact-atlas/)
+- [任意真实单向uniform module二叉树与分离实现严格等价](./2027-01-02-gate-one-sided-module-separated-realization/)
+- [leading width2异额与d1零surplus扇区严格双向等价](./2027-01-02-leading-width-two-sector-equivalence/)
+- [分离杯族真实tight-DAG最后record割定理](./2027-01-02-separated-tight-dag-record-gateway/)
