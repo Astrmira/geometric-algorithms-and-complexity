@@ -1,0 +1,3 @@
+# Root audit
+
+Replayed the actual 15 T11750 physical stocks and T11795 guard-free stock0 (tag100), skipping one stock with only 15 points. Every retained best 16-stock was independently re-enumerated by actual rank4/rank5 sphere-power arrangement; all subset indices, triple masks, safe-five masks, candidate counts and minima matched the frozen records. Frozen records omit coordinate duplication (regenerated from public exact source banks and selected indices). MATCH 16 records, 3,615 subset attempts, best actual safe-five count 212. Stocks >19 use limited deterministic random starts and local swaps, not exhaustive. This is a negative control of the localized architecture only, much worse than known genuine best 13 safe fives; H(16,3) stays open.
