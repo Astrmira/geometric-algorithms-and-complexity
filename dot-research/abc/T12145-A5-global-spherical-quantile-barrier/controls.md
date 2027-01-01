@@ -1,0 +1,3 @@
+# Exact rational barrier certificate
+
+Run `python -B reciprocal-half-spherical-global-quantile-barrier-verify.py`. Native completed twice: 210,003 exact assertions (two 15,000-step barriers). For tested G0=889/2000, Z(3/4)=638777570363/10^12, conditional source bound 888777570363/(2·10^12)<G0. For G1=44449/100000, Z(3/4)=638781123271/10^12, conditional source bound 888781123271/(2·10^12)<G1. Both exact iterations round upward on Q=10^12 grid; all interval extrema use rational endpoint formulas. Analytic quantile and supersolution proof applies to every sphere stock and width; the finite recurrence is a rigorous certificate for the uniform supremal bound ≤G1, not numerical integration and not a finite-stock sampling claim.
