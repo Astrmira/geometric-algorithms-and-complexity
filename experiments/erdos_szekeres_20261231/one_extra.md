@@ -85,16 +85,17 @@ $$
 | 8 | 146 | 1,965 | 17,069 | 42,902 |
 | 9 | 310 | 2,829 | 32,228 | 123,191 |
 | 10 | 632 | 4,033 | 60,228 | 381,688 |
+| 11 | 1,240 | 5,729 | 111,081 | 1,154,753 |
 
-共 1,177 张表，七份证明合计新增 569,114 条，均为 RUP。采用 `python-sat 1.9.dev28` 和 CaDiCaL 3.0.0，在本目录运行以下 PowerShell 命令。
+共 2,417 张表，八份证明合计新增 1,723,867 条，均为 RUP。采用 `python-sat 1.9.dev28` 和 CaDiCaL 3.0.0，在本目录运行以下 PowerShell 命令。
 
 ```powershell
-python -B one_extra.py
+python -B one_extra.py 11
 python -B one_extra_check.py
-python -B one_extra_sat.py oneproofs 4 5 6 7 8 9 10
+python -B one_extra_sat.py oneproofs 4 5 6 7 8 9 10 11
 rustc -O trace.rs -o trace.exe
 $files = @(Get-ChildItem -LiteralPath oneproofs -Filter 'one_*.cnf' | ForEach-Object { $_.FullName })
 .\trace.exe @files
 ```
 
-另有[凸末段的替换](end_switch.md)，不需要限定 $K$ 或中心数。上表的枚举没有用到这条限制。
+另有[凸末段的替换](end_switch.md)，不需要限定 $K$ 或中心数。[内部紧边的流量](inner_flow.md)还要求 $H_{1f}=H_{0f}$，且首点与 $f$ 的连线是前缀凸包边。上表的枚举没有用到这些限制。
