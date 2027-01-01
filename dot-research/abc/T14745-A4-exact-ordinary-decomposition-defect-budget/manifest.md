@@ -1,0 +1,1 @@
+Frozen generalized exact ordinary-decomposition iff and defect-budget cut. proof.md, verify.py, certificate.json, replay.json, manifest.md; Python stdlib. 25 stocks/4921 targets/9842 mixtures, 20308 peel steps, exact prime cut certificates. Higher k Iga historical context; A4 open.
