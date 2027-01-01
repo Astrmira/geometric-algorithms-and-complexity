@@ -1,0 +1,1 @@
+Root independently read Euler cell multiplicities and pair-cluster sharp construction. All SHA-256 hashes matched manifest; python exact_control.py reproduced exact.json in full. The all-q planar Euler identity and generic infinitesimal pair-cluster q=3 maximum are proven; global compensation is explicitly a conjecture. Actual unrestricted q=3 k=2 maximum 36, k≥3 unresolved.
