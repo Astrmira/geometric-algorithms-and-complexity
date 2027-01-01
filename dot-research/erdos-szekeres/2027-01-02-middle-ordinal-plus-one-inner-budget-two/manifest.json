@@ -1,0 +1,31 @@
+{
+  "title": "Pinned budget-two ordinal middle stock plus one strictly inner point",
+  "status": "proved all-size upper, also central-inner sufficient branch",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "7b253732582341e487536524d0d3dddfef253c9855ad0568dfa080873d9d50e1",
+      "bytes": 9661
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "969def3ecb94218748378fe157fb6cc0e000a535c49bd61e07eadf53005c511e",
+      "bytes": 19387
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "1dd1488eaf16799e0c216068a73dac56a262261ee54c5efb85d6f86d297a7535",
+      "bytes": 3698
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "edbc78f3270863e5a788352454d17acfff490726388f76299be8d475d182386a",
+      "bytes": 4418
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ],
+  "note": "Manifest paths normalized; source files unchanged."
+}

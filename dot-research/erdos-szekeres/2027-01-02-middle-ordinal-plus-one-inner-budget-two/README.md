@@ -1,0 +1,1 @@
+Independent root proof audit checks preservation of each old local cap, full outside-level cap extension, central lattice loss covering p and the scope of partial-comparability condition. Both exact hosted replay modes matched. Arbitrary ordinal sum plus one strictly inner witness G2 mass closes; other classes remain open.
