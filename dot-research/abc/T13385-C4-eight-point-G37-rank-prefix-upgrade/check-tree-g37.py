@@ -1,0 +1,707 @@
+"""Rank-one axis-order necessities (adapted from T2260 axis_order_cone.py). Full standard-library checker."""
+from itertools import combinations, permutations
+from functools import lru_cache
+from collections import defaultdict
+
+N=8; E=list(combinations(range(N),2)); EN={e:i for i,e in enumerate(E)}; T=sorted(combinations(range(N),3),key=lambda t:(t[2],t[0])); TN={t:i for i,t in enumerate(T)}; Q=tuple(combinations(range(N),4)); C=28 # constant zero angle
+
+def parity(t):return (-1)**sum(a>b for a,b in combinations(t,2))
+def ori(code,t):return (1 if code>>TN[tuple(sorted(t))]&1 else -1)*parity(t)
+def cross_edges(code,q):
+    a,b,c,d=q
+    for x,y in [((a,b),(c,d)),((a,c),(b,d)),((a,d),(b,c))]:
+        if ori(code,x+(y[0],))*ori(code,x+(y[1],))<0 and ori(code,y+(x[0],))*ori(code,y+(x[1],))<0:return x,y
+    return None
+@lru_cache(None)
+def determinants(code):
+    g=defaultdict(list);A=[]
+    for q in Q:
+        r=cross_edges(code,q)
+        if r is not None:
+            x,y=r;g[x].append(y);g[y].append(x);A.append((q,x,y))
+    col={}
+    for e in g:
+        if e in col:continue
+        assert not col # all seven necessary eight-point charts have one component
+        col[e]=0;stack=[e]
+        while stack:
+            u=stack.pop()
+            for v in g[u]:
+                if v in col:assert col[v]!=col[u]
+                else:col[v]=1-col[u];stack.append(v)
+    dx={};dy={}
+    for q,e,f in A:
+        if col[e]:e,f=f,e
+        w=e+f;sg=ori(code,e+(f[0],));dx[q]=-sg*parity(w);dy[q]=sg*parity(w)
+    for q in Q:
+        if q in dx:continue
+        inside=[]
+        for d in q:
+            a,b,c=(x for x in q if x!=d);z=ori(code,(a,b,c))
+            if all(ori(code,t)==z for t in ((a,b,d),(b,c,d),(c,a,d))):inside.append((a,b,c,d,z))
+        assert len(inside)==1
+        *w,z=inside[0];dx[q]=dy[q]=z*parity(w)
+    return dx,dy,col
+
+def signed_monotone(code,D,P):
+    # For four x-ordered nodes, the second divided differences in omit-descending
+    # order are monotone with sign of the third divided difference. For the y
+    # projection both second and third signs reverse, so same test applies.
+    for w in combinations(P,4):
+        vals=[ori(code,t) for t in combinations(w,3)];s=D[tuple(sorted(w))]*parity(w)
+        if any(s*(b-a)<0 for a,b in zip(vals,vals[1:])):return False
+    # For any five nodes, third divided differences are a3+a4*sum(nodes).
+    for w in combinations(P,5):
+        vals=[D[tuple(sorted(t))]*parity(t) for t in combinations(w,4)]
+        if sum(a!=b for a,b in zip(vals,vals[1:]))>1:return False
+    return True
+@lru_cache(None)
+def axis_orders(code,axis):
+    D=determinants(code)[axis]
+    return tuple(P for P in permutations(range(N)) if P[0]<P[-1] and signed_monotone(code,D,P))
+
+def pair_ok(code,X,Y):
+    y={a:i for i,a in enumerate(Y)}
+    for a,b,c in combinations(X,3):
+        z=ori(code,(a,b,c))
+        if y[b]>max(y[a],y[c]) and z>0:return False
+        if y[b]<min(y[a],y[c]) and z<0:return False
+    return True
+@lru_cache(None)
+def order_pairs(code):
+    return tuple((x,y) for x in axis_orders(code,0) for y0 in axis_orders(code,1) for y in (y0,y0[::-1]) if pair_ok(code,x,y))
+
+
+from collections import defaultdict
+from itertools import combinations as Cmb
+E=list(Cmb(range(8),2));T=list(Cmb(range(8),3));Q=list(Cmb(range(8),4));V=list(Cmb(range(8),5))
+def Fm(*tt):
+ d=defaultdict(int)
+ for t,s in tt:
+  for j,c in t:d[j]+=c*s
+ return tuple(sorted((j,c)for j,c in d.items() if c))
+def unit(i):return ((i,1),)
+class Model:
+ def __init__(self,code,X,Y):
+  dx,dy,col=determinants(code);self.code=code;self.X=X;self.Y=Y;self.row=[];self.b=[];self.ids=[];self.II=[];self.JJ=[];self.VV=[];self.nn=0;self.terms={};self.signs={}
+  banks=[('x',E),('y',E),('A',T),('U',Q),('V',Q),('W',V),('R',Q)]
+  off=0
+  for l,b in banks:
+   for t in b:
+    self.terms[l,t]=unit(off);off+=1
+  self.cap=off;self.low=off+1;self.high=off+2;self.n=off+3
+  self.pos={l:{a:i for i,a in enumerate(P)}for l,P in [('x',X),('y',Y)]}
+  for l in ('x','y'):
+   for i,j in E:self.signs[l,(i,j)]=1 if self.pos[l][i]<self.pos[l][j] else -1
+  for t in T:self.signs['A',t]=ori(code,t)
+  for t in Q:self.signs['U',t]=dx[t];self.signs['V',t]=dy[t]
+  for t in V:
+   signs=[]
+   for S in Cmb(t,3):
+    a,b=(i for i in t if i not in S)
+    sx,tx=self.det('U',S+(a,));sy,ty=self.det('V',S+(b,));sx2,tx2=self.det('U',S+(b,));sy2,ty2=self.det('V',S+(a,))
+    if sx*sy==-sx2*sy2:signs.append(sx*sy*ori(code,S)*parity(S+(a,b)))
+   assert signs and len(set(signs))==1
+   self.signs['W',t]=signs[0]
+  self.ids=[];self.ident=[]
+  # x and y gap addition
+  for l,P in [('x',X),('y',Y)]:
+   for a,b,c in Cmb(P,3):
+    self.add([(1,self.mag(l,(a,c))),(-1,self.mag(l,(a,b))),(-1,self.mag(l,(b,c)))],'gap')
+  # triangle determinant in pair gaps; all choices of anchor
+  for T0 in T:
+   for a in T0:
+    b,c=(i for i in T0 if i!=a)
+    dA=self.det('A',(a,b,c));x1=self.det('x',(a,b));y1=self.det('y',(a,c));x2=self.det('x',(a,c));y2=self.det('y',(a,b))
+    self.add([dA,(-x1[0]*y1[0],Fm((x1[1],1),(y1[1],1))),(x2[0]*y2[0],Fm((x2[1],1),(y2[1],1)))],'area')
+  # rank-one dX,dY divided differences, all 6 shared pair comparisons:
+  # sorting by axis, D_axis = +/- Vandermonde * 3rd div difference.
+  # d2(omit i) - d2(omit j) = (x_j-x_i)*d3 all i<j (check sign)
+  for axis,l in [('x','U'),('y','V')]:
+   P=self.X if axis=='x' else self.Y
+   for q in Cmb(P,4):
+    d=self.det(l,q)
+    V4=Fm(*[(self.mag(axis,e),1)for e in Cmb(q,2)])
+    ds=[]
+    for i in q:
+     t=tuple(j for j in q if j!=i)
+     a=self.det('A',t);V3=Fm(*[(self.mag(axis,e),1)for e in Cmb(t,2)])
+     ds.append((a[0],Fm((a[1],1),(V3,-1))))
+    for i,j in Cmb(range(4),2):
+     # omit first => last trio, higher d2; identity ds_i-ds_j=(x_j-x_i)*d3;
+     # for y both A and D negate, so using signed A and D same.
+     si,mi=ds[i];sj,mj=ds[j]
+     rhs=Fm((d[1],1),(V4,-1),(self.mag(axis,(q[i],q[j])),1))
+     self.add([(si,mi),(-sj,mj),(-d[0],rhs)],'div')
+  # rank-5 Schur
+  for t in V:
+   for S in Cmb(t,3):
+    a,b=(i for i in t if i not in S)
+    A=self.det('A',S);W=self.det('W',S+(a,b));U=self.det('U',S+(a,));V0=self.det('V',S+(b,));U2=self.det('U',S+(b,));V2=self.det('V',S+(a,))
+    self.add([(A[0]*W[0],Fm((A[1],1),(W[1],1))),(-U[0]*V0[0],Fm((U[1],1),(V0[1],1))),(U2[0]*V2[0],Fm((U2[1],1),(V2[1],1)))],'schur')
+  # all rank-3,4,5 3-term Plucker
+  for l,r in [('A',3),('U',4),('V',4),('W',5)]:
+   for S in Cmb(range(8),r-2):
+    for a,b,c,d in Cmb([i for i in range(8)if i not in S],4):
+     terms=[]
+     for sg,(u,v),(w,z) in [(1,(a,b),(c,d)),(-1,(a,c),(b,d)),(1,(a,d),(b,c))]:
+      p=self.det(l,S+(u,v));q=self.det(l,S+(w,z));terms.append((sg*p[0]*q[0],Fm((p[1],1),(q[1],1))))
+     self.add(terms,'plucker'+l)
+  # flag incidence for A⊂U,V ⊂W; S size r-1, three other points
+  for l,m,r in [('A','U',3),('A','V',3),('U','W',4),('V','W',4)]:
+   for S in Cmb(range(8),r-1):
+    for a,b,c in Cmb([i for i in range(8)if i not in S],3):
+     ts=[]
+     for si,u,v,w in [(1,a,b,c),(-1,b,a,c),(1,c,a,b)]:
+      p=self.det(l,S+(u,));q=self.det(m,S+(v,w));ts.append((si*p[0]*q[0],Fm((p[1],1),(q[1],1))))
+     self.add(ts,'flag'+l+m)
+  # crossing explicit rank-one difference: |D_x| |cross(e,f)| = |A(c,d,a)A(c,d,b) dx_e² - A(a,b,c)A(a,b,d) dx_f²|.
+  # if e low color, x product e smaller and y product e greater
+  for q in Q:
+   ef=cross_edges(code,q)
+   if ef is None:continue
+   e,f=ef
+   if col[e]:e,f=f,e
+   a,b=e;c,d=f
+   M1=Fm((self.mag('A',(c,d,a)),1),(self.mag('A',(c,d,b)),1))
+   M2=Fm((self.mag('A',(a,b,c)),1),(self.mag('A',(a,b,d)),1))
+   R=self.mag('R',q);self.add([(1,R),(-1,self.mag('A',(a,b,c))),(-1,self.mag('A',(a,b,d)))],'crossarea1');self.add([(1,R),(-1,self.mag('A',(c,d,a))),(-1,self.mag('A',(c,d,b)))],'crossarea2')
+   for axis,l,sg in [('x','U',1),('y','V',-1)]:
+    A=Fm((M1,1),(self.mag(axis,e),2));B=Fm((M2,1),(self.mag(axis,f),2));C=Fm((R,1),(self.mag(l,q),1));self.add([(1,C),(sg,A),(-sg,B)],'crossrank')
+   w0=Fm((self.mag('U',q),1),(self.mag('V',q),-1))
+   self.put(Fm((w0,1),(unit(self.high),-1)),0,'cap-hi')
+   self.put(Fm((w0,-1),(unit(self.low),1)),0,'cap-lo')
+  self.put(((self.high,1),(self.low,-1),(self.cap,-2)),0,'capdiff')
+  self.bounds=[(None,None)]*self.n;self.bounds[self.cap]=(0,None)
+  for l,P in [('x',X),('y',Y)]:self.bounds[self.mag(l,(P[0],P[-1]))[0][0]]=(0,0)
+ def mag(self,l,t):return self.terms[l,tuple(sorted(t))]
+ def det(self,l,t):return self.signs[l,tuple(sorted(t))]*parity(t),self.mag(l,t)
+ def put(self,a,b,kind):
+  k=self.nn;self.nn+=1
+  for j,v in a:self.II.append(k);self.JJ.append(j);self.VV.append(v)
+  self.b.append(b);self.ids.append((kind,a,b))
+ def add(self,ts,kind):
+  self.ident.append((kind,ts))
+  # identity signed exp forms: singleton sign minority equals sum others
+  n=sum(s>0 for s,_ in ts)
+  if n in (0,3):raise ValueError(('sign contradiction',kind,ts))
+  big=next(t for s,t in ts if s==(1 if n==1 else -1));other=[t for s,t in ts if s!= (1 if n==1 else -1)]
+  p,q=other
+  self.put(Fm((p,1),(big,-1)),0,kind);self.put(Fm((q,1),(big,-1)),0,kind)
+  for a,b in [(1,2),(1,4),(3,4)]:
+   self.put(Fm((p,a),(q,b-a),(big,-b)),(-1386294 if b==2 else -2249340),kind)
+
+W0=[11259033427116627,28099140433384273,562937067976513,3588788773021710,30328992650626643,27021617719842801,30394929302078209]
+from fractions import Fraction as F
+from collections import Counter
+import hashlib,json,math
+def log_bounds(x,N=150):
+ x=F(x);assert x>=1;r=(x-1)/(x+1);a=F(0);p=r
+ for k in range(N):a+=2*p/(2*k+1);p*=r*r
+ return a,a+2*p/((2*N+1)*(1-r*r))
+assert 2*log_bounds(2)[0]>F(1386294,10**6)
+assert log_bounds(F(256,27))[0]>F(2249340,10**6)
+def rows_for(code,X,Y):
+ m=Model(code,tuple(X),tuple(Y));R=tuple(sorted(set((a,int(b))for _,a,b in m.ids)))
+ return m,R
+def determinant(M):
+ n=len(M);return sum(parity(p)*math.prod(M[i][p[i]]for i in range(n))for p in permutations(range(n)))
+def physical_control(rec):
+ P=[tuple(map(F,r))for r in rec['P']];X=tuple(sorted(range(8),key=lambda i:P[i][0]));Y=tuple(sorted(range(8),key=lambda i:P[i][1]));code=rec['orientation_code'];m,R=rows_for(code,X,Y);vals={}
+ for (l,t),j in m.terms.items():
+  if l in ('x','y'):
+   ax=int(l=='y');x=P[t[1]][ax]-P[t[0]][ax]
+  elif l=='A':x=determinant([[1,*P[i]]for i in t])
+  elif l in ('U','V'):
+   ax=int(l=='V');x=determinant([[*P[i],P[i][ax]**2,1]for i in t])
+  elif l=='W':x=determinant([[1,*P[i],P[i][0]**2,P[i][1]**2]for i in t])
+  else:
+   ee=cross_edges(code,t)
+   if ee is None:x=1
+   else:
+    e,f=ee;a,b=(P[i]for i in e);c,d=(P[i]for i in f);x=abs((b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]))
+  if l!='R':assert x*m.signs[l,t]>0,(l,t,x,m.signs[l,t])
+  assert x;vals[j[0][0]]=abs(x)
+ checks=Counter()
+ for k,ts in m.ident:
+  v=sum(s*math.prod(vals[j]**c for j,c in t)for s,t in ts)
+  assert not v,(k,ts,v)
+  checks[k]+=1
+ # actual wall ratios must all be in the archived strict metric interval
+ lo,hi=F(rec['rho_low']),F(rec['rho_high'])
+ for q in Q:
+  if cross_edges(code,q) is not None:
+   a=vals[m.mag('U',q)[0][0]];b=vals[m.mag('V',q)[0][0]];assert lo<a/b<hi
+ print('CONTROL',m.code,len(m.ident),dict(checks),'unique entropy rows',len(R),flush=True)
+ return len(m.ident)
+def check_certificate(R,cap,packet):
+ # packet: [common denominator, [[row index,numerator],...]]
+ den=int(packet[0]);assert den>0;ee=defaultdict(int);used=set();v=0
+ for i,a in packet[1]:
+  assert type(i)==int and 0<=i<len(R) and i not in used
+  used.add(i);a=int(a);assert a>0
+  c,b=R[i];v-=a*b
+  for j,z in c:ee[j]+=a*z
+ assert {j:z for j,z in ee.items()if z}=={cap:-den}
+ return F(v,den*10**6),frozenset(R[i]for i in used)
+
+from functools import lru_cache
+def pos_relations(m,extra=True):
+ out=set()
+ for kind,ts in m.ident:
+  n=sum(s>0 for s,_ in ts);assert n in (1,2)
+  sg=1 if n==1 else -1
+  a=next(t for s,t in ts if s==sg);p=tuple(sorted(t for s,t in ts if s!=sg))
+  out.add((a,p))
+ if extra:
+  # Nonconvex rank-one Jensen and pair variance; all real area/gap terms positive.
+  for Q0 in Q:
+   if cross_edges(m.code,Q0) is not None:continue
+   inside=[]
+   for d in Q0:
+    a,b,c=(i for i in Q0 if i!=d);z=ori(m.code,(a,b,c))
+    if all(ori(m.code,t)==z for t in ((a,b,d),(b,c,d),(c,a,d))):inside.append((a,b,c,d))
+   assert len(inside)==1
+   a,b,c,d=inside[0];outer=(a,b,c);A=m.mag('A',outer);h={i:m.mag('A',tuple(j for j in Q0 if j!=i))for i in outer}
+   out.add((A,tuple(sorted(h.values()))))
+   for axis,l in [('x','U'),('y','V')]:
+    D=m.mag(l,Q0)
+    out.add((D,tuple(sorted(Fm((h[i],1),(m.mag(axis,(i,d)),2))for i in outer))))
+    out.add((Fm((D,1),(A,1)),tuple(sorted(Fm((h[i],1),(h[j],1),(m.mag(axis,(i,j)),2))for i,j in Cmb(outer,2)))))
+ return tuple(sorted(out))
+@lru_cache(None)
+def log_int(n):
+ assert type(n)==int and n>0
+ if n==1:return F(0),F(0)
+ p=n.bit_length()-1;v=F(n,2**p);l,h=log_bounds(v,30);a,b=log_bounds(2,30)
+ return l+p*a,h+p*b
+@lru_cache(None)
+def entropy_const(ps):
+ assert all(type(p)==int and p>=0 for p in ps) and sum(ps)>0
+ q=sum(ps);z=q*log_int(q)[0]-sum(p*log_int(p)[1]for p in ps if p)
+ return z.numerator*10**6//z.denominator
+def tangent_row(rel,ps):
+ a,ts=rel;assert len(ts)==len(ps);q=sum(ps);assert q>0
+ return Fm((a,-q),*[(t,p)for t,p in zip(ts,ps)if p]),-entropy_const(tuple(ps))
+def exact_dual(rows,z,cap,n):
+ I=[k for k,x in enumerate(z)if x>1e-10]
+ if not I:return None
+ Z=[float(z[i]) for i in I]
+ eqs=[{} for j in range(n)];rhs=[F(0)]*n;rhs[cap]=F(-1)
+ for k,i in enumerate(I):
+  a,b=rows[i]
+  for j,v in a:eqs[j][k]=F(v)
+ # columns variables: z. Eliminate one pivot per iteration, select sparsest pivot eq.
+ E=[(a,b)for a,b in zip(eqs,rhs)if a or b]
+ piv=[];used=set()
+ while E:
+  h=min(range(len(E)),key=lambda i:len(E[i][0]))
+  a,b=E.pop(h)
+  if not a:
+   if b:return None
+   continue
+  # choose large magnitude or least occurrences to control fill
+  freqs=Counter(k for d,_ in E for k in d)
+  k=min(a,key=lambda k:(freqs[k],-abs(a[k])))
+  v=a.pop(k);a={j:x/v for j,x in a.items()};b/=v;piv.append((k,a,b));used.add(k)
+  J=[]
+  for d,c in E:
+   if k in d:
+    mul=d.pop(k)
+    for j,x in a.items():
+     t=d.get(j,F(0))-mul*x
+     if t:d[j]=t
+     elif j in d:del d[j]
+    c-=mul*b
+   if d or c:J.append((d,c))
+  E=J
+ x={k:F(z[I[k]]).limit_denominator(10**12)for k in range(len(I))if k not in used}
+ for k,a,b in reversed(piv):x[k]=b-sum(v*x[j]for j,v in a.items())
+ if min(x.values())<0:return None
+ # exact target and objective
+ bank={rows[I[k]]:v for k,v in x.items()if v}
+ C=defaultdict(F);val=F(0)
+ for (a,b),v in bank.items():
+  val-=v*F(b,10**6)
+  for j,q in a:C[j]+=q*v
+ if {j:q for j,q in C.items()if q}!={cap:F(-1)}:return None
+ return val,bank
+
+def recover_support(R,cap,ids,source=None,supplied=()):
+ """Literal rational solve A^T w=-e_cap. Sparse elimination, deterministic pivot.
+ If columns are dependent, exactly the free coordinate values must be supplied."""
+ assert ids==sorted(set(ids)) and ids and all(type(i)==int and 0<=i<len(R) for i in ids)
+ n=max(cap+1,max(j for i in ids for j,_ in R[i][0])+1)
+ eqs=[{} for _ in range(n)];rhs=[F(0)]*n;rhs[cap]=F(-1)
+ for k,i in enumerate(ids):
+  a,b=R[i]
+  for j,v in a:eqs[j][k]=F(v)
+ E=[(a,b)for a,b in zip(eqs,rhs)if a or b];piv=[];used=set()
+ while E:
+  h=min(range(len(E)),key=lambda i:(len(E[i][0]),i));a,b=E.pop(h)
+  if not a:
+   assert b==0;continue
+  freqs=Counter(k for d,_ in E for k in d)
+  k=min(a,key=lambda k:(freqs[k],-abs(a[k]),k))
+  v=a.pop(k);a={j:x/v for j,x in a.items()};b/=v;piv.append((k,a,b));used.add(k)
+  J=[]
+  for d,c in E:
+   if k in d:
+    mul=d.pop(k)
+    for j,x in a.items():
+     t=d.get(j,F(0))-mul*x
+     if t:d[j]=t
+     elif j in d:del d[j]
+    c-=mul*b
+   if d or c:J.append((d,c))
+  E=J
+ free=sorted(set(range(len(ids)))-used)
+ if source is not None:
+  assert not supplied;x={k:source[k]for k in free}
+ else:
+  assert [k for k,v in supplied]==free;x={k:F(v)for k,v in supplied}
+ for k,a,b in reversed(piv):x[k]=b-sum(v*x[j]for j,v in a.items())
+ assert set(x)==set(range(len(ids))) and min(x.values())>0
+ if source is not None:assert x==source
+ Z=defaultdict(F);value=F(0)
+ for k,i in enumerate(ids):
+  c,b=R[i];z=x[k];value-=z*F(b,10**6)
+  for j,q in c:Z[j]+=z*q
+ assert {j:z for j,z in Z.items()if z}=={cap:F(-1)}
+ return value,frozenset(R[i]for i in ids),[(k,str(x[k]))for k in free]
+
+
+def complete_flag_relations(m):
+ # Existing adaptive positive-sum relations (unmodified history).
+ base=set(pos_relations(m));ext=set();count=Counter();bad=[]
+ # Column subspaces: L=1, X=(1,x), Y=(1,y), A=(1,x,y),
+ # Px=(1,x,x²), Py=(1,y,y²), U and V as previously, W rank5.
+ r={'L':1,'x':2,'y':2,'A':3,'Px':3,'Py':3,'U':4,'V':4,'W':5}
+ flags={
+ 'L':('x','y','A','Px','Py','U','V','W'),
+ 'x':('A','Px','U','V','W'),
+ 'y':('A','Py','U','V','W'),
+ 'A':('U','V','W'),
+ 'Px':('U','W'),
+ 'Py':('V','W'),
+ 'U':('W',),'V':('W',)}
+ def D(l,t):
+  if l=='L':assert len(t)==1;return 1,()
+  if l not in ('Px','Py'):return m.det(l,t)
+  axis='x' if l=='Px'else 'y';tt=[m.det(axis,e)for e in Cmb(t,2)]
+  return math.prod(s for s,_ in tt),Fm(*[(p,1)for s,p in tt])
+ def add(ts,kind):
+  n=sum(s>0 for s,_ in ts);k=len(ts);count[kind,'all']+=1
+  if n in (0,k):bad.append((kind,ts));return
+  if n not in (1,k-1):return
+  sg=1 if n==1 else -1;a=next(t for s,t in ts if s==sg);p=tuple(sorted(t for s,t in ts if s!=sg))
+  z=(a,p)
+  if z not in base:ext.add(z);count[kind,'pos']+=1
+ for l in ('x','y','Px','Py'):
+  for S in Cmb(range(8),r[l]-2):
+   for a,b,c,d in Cmb([i for i in range(8)if i not in S],4):
+    ts=[]
+    for sg,(u,v),(w,z) in [(1,(a,b),(c,d)),(-1,(a,c),(b,d)),(1,(a,d),(b,c))]:
+     p=D(l,S+(u,v));q=D(l,S+(w,z));ts.append((sg*p[0]*q[0],Fm((p[1],1),(q[1],1))))
+    add(ts,'plucker-'+l)
+ for l,ls in flags.items():
+  for h in ls:
+   for S in Cmb(range(8),r[l]-1):
+    for B in Cmb([i for i in range(8)if i not in S],r[h]-r[l]+2):
+     T=[]
+     for i,b in enumerate(B):
+      p=D(l,S+(b,));q=D(h,S+tuple(c for c in B if c!=b))
+      T.append(((-1)**i*p[0]*q[0],Fm((p[1],1),(q[1],1))))
+     add(T,'flag-'+l+'-'+h)
+ return tuple(sorted(set(base)|ext)),count,bad
+
+def geom_upper(m):
+ R=[];tags=[]
+ def put(a,b,tag):R.append((a,b));tags.append(tag)
+ def span(l,t):
+  p=m.pos[l];a=min(t,key=p.get);b=max(t,key=p.get);return m.mag(l,(a,b))
+ # |triangle doubled area| <= axis bounding rectangle area.
+ for t in T:
+  put(Fm((m.mag('A',t),1),(span('x',t),-1),(span('y',t),-1)),0,('abox',t))
+ for q in Q:
+  # Vandermonde coefficient sum: (p+q)(q+r)(p+r) <= (p+q)(q+r)(p+q+r).
+  for axis,l in [('x','U'),('y','V')]:
+   a,b,c,d=sorted(q,key=m.pos[axis].get);other='y' if axis=='x'else 'x'
+   put(Fm((m.mag(l,q),1),(span(other,q),-1),(m.mag(axis,(a,c)),-1),(m.mag(axis,(b,d)),-1),(m.mag(axis,(a,d)),-1)),0,('vand',axis,q))
+  if cross_edges(m.code,q)is not None:
+   h=log_int(2)[1];up=-((-h.numerator*10**6)//h.denominator)
+   put(Fm((m.mag('R',q),1),(span('x',q),-1),(span('y',q),-1)),up,('crossbox',q))
+  else:
+   # Bhatia-Davis variance exact upper via strict interior barycentric mean.
+   inside=[]
+   for d in q:
+    a,b,c=(i for i in q if i!=d);z=ori(m.code,(a,b,c))
+    if all(ori(m.code,t)==z for t in ((a,b,d),(b,c,d),(c,a,d))):inside.append((a,b,c,d))
+   assert len(inside)==1
+   a,b,c,d=inside[0];outer=(a,b,c);H=m.mag('A',outer)
+   for axis,l in [('x','U'),('y','V')]:
+    i=min(outer,key=m.pos[axis].get);j=max(outer,key=m.pos[axis].get)
+    put(Fm((m.mag(l,q),1),(H,-1),(m.mag(axis,(i,d)),-1),(m.mag(axis,(d,j)),-1)),0,('BD',axis,q))
+    h=log_int(4)[0];b0=h.numerator*10**6//h.denominator
+    put(Fm((m.mag(l,q),1),(H,-1),(span(axis,outer),-2)),-b0,('Popo',axis,q))
+ for t in V:
+  h=log_int(16)[1];up=-((-h.numerator*10**6)//h.denominator)
+  put(Fm((m.mag('W',t),1),(span('x',t),-3),(span('y',t),-3)),up,('Wbox',t))
+ return tuple(sorted(set(R))),tags
+from itertools import combinations_with_replacement,permutations
+def rank_aware_upper(m):
+ R=set();info=[]
+ edges=tuple(Cmb(range(4),2));choices=list(combinations_with_replacement(edges,3))
+ def dominates(g,h):
+  return any(all(a<=c and d<=b for (a,b),(c,d)in zip(g,p))for p in permutations(h))
+ for q0 in Q:
+  for axis,l in [('x','U'),('y','V')]:
+   q=tuple(sorted(q0,key=m.pos[axis].get));other='y'if axis=='x'else 'x';sig=m.det(l,q)[0]*(1 if axis=='x'else -1)
+   # U in x-order coefficients (-V0,+V1,-V2,+V3); V opposite.
+   def cb(J):
+    J=set(J)
+    if len(J)in (1,3):
+     j=next(iter(J))if len(J)==1 else next(i for i in range(4)if i not in J)
+     s=(-1)**(j+1)*(1 if len(J)==1 else -1)
+     return s,tuple(Cmb([i for i in range(4)if i!=j],2)),1,None
+    a=tuple(sorted(J))
+    if a in ((1,3),(0,2)):
+     return (1 if a==(1,3)else -1),((0,2),(1,3),(0,3)),1,None
+    if a in ((0,1),(2,3)):
+     return (1 if a==(0,1)else -1),((0,1),(2,3),(0,3)),2,None
+    # c1+c2 = q span (r-p); c0+c3 is its negative.
+    z=1 if a==(1,2)else -1
+    return 0,((1,2),(0,3),(0,3)),1,z
+   O=tuple(sorted(q,key=m.pos[other].get));terms=[]
+   for k in range(3):
+    J0=[q.index(i)for i in O[k+1:]];s,p,c,unk=cb(J0);s*=sig
+    if s>=0:terms.append((k,s,p,c,None if unk is None else unk*sig))
+   assert terms
+   if len(terms)==1 and terms[0][1]==0:
+    k,s,p,c,unke=terms[0];# actual positive determinant forces this coefficient positive
+    terms=[(k,1,((1,2),(0,3),(2,3)if unke==1 else (0,1)),1,None)]
+   lo=min(t[0]for t in terms);hi=max(t[0]for t in terms);othergap=m.mag(other,(O[lo],O[hi+1]));fac=max(t[3]for t in terms)
+   # all minimal interval triple dominators; many but affine rows dedup.
+   valid=[g for g in choices if all(dominates(g,t[2])for t in terms)]
+   # drop dominated products: if g dominates h then h tighter.
+   minimal=[]
+   for g in valid:
+    if not any(h!=g and dominates(g,h) and not dominates(h,g)for h in valid):minimal.append(g)
+   for g in minimal:
+    A=Fm((m.mag(l,q0),1),(othergap,-1),*[(m.mag(axis,(q[a],q[b])),-1)for a,b in g])
+    u=log_int(fac)[1];B=-((-u.numerator*10**6)//u.denominator)
+    R.add((A,B));info.append((axis,q0,g,lo,hi,fac,len(terms)))
+ return tuple(sorted(R)),info
+def nested_rg_rows(m,px,py):
+ R=set();adj={}
+ for l,P,prefix in [('x',m.X,px),('y',m.Y,py)]:
+  adj[l]=[m.mag(l,(a,b))for a,b in zip(P,P[1:])]
+  for i,k in enumerate(prefix):
+   for j in range(7):
+    if j not in prefix[:i+1]:R.add((Fm((adj[l][j],1),(adj[l][k],-1)),0))
+  for i,j in Cmb(range(8),2):
+   mx=next((k for k in prefix if i<=k<j),None)
+   if mx is None:continue
+   big=m.mag(l,(P[i],P[j]))
+   for a,b in Cmb(range(i,j+1),2):
+    if a==i and b==j or not a<=mx<b:continue
+    small=m.mag(l,(P[a],P[b]));n=1+(j-i)-(b-a);h=log_int(n)[1];up=-((-h.numerator*10**6)//h.denominator)
+    R.add((Fm((big,1),(small,-1)),up))
+ return R,adj
+
+
+@lru_cache(None)
+def prefix_ratio_rows(prefix):
+ rem=tuple(i for i in range(7)if i not in prefix);H=[];mask=0
+ for k in prefix:
+  mask|=1<<k;H.append(mask)
+ for u in range(1,1<<len(rem)):
+  h=mask
+  for j,k in enumerate(rem):
+   if u>>j&1:h|=1<<k
+  H.append(h)
+ # no empty H needed; all nonzero threshold sets allowed.
+ I=[(i,j,((1<<j)-1)^((1<<i)-1))for i,j in Cmb(range(8),2)]
+ counts={x:[(x&h).bit_count()for h in H]for i,j,x in I};out=[]
+ for i,j,a in I:
+  ca=counts[a]
+  for k,l,b in I:
+   if (i,j)==(k,l):continue
+   cb=counts[b]
+   if any(x==0 and y>0 for x,y in zip(ca,cb)):continue
+   v=max(F(y,x)for x,y in zip(ca,cb)if x)
+   assert v>0
+   out.append((i,j,k,l,v))
+ return tuple(out)
+def sharp_rg_rows(m,px,py):
+ R=set();adj={}
+ for l,P,prefix in [('x',m.X,tuple(px)),('y',m.Y,tuple(py))]:
+  adj[l]=[m.mag(l,(a,b))for a,b in zip(P,P[1:])]
+  for i,j,k,n,v in prefix_ratio_rows(prefix):
+   a,b=log_int(v.numerator);c,d=log_int(v.denominator);h=b-c;up=-((-h.numerator*10**6)//h.denominator)
+   R.add((Fm((m.mag(l,(P[k],P[n])),1),(m.mag(l,(P[i],P[j])),-1)),up))
+ return R,adj
+
+def rg_rows(m,px,py):
+ A,adj=nested_rg_rows(m,px,py);B,_=sharp_rg_rows(m,px,py);return A|B,adj
+
+
+def replay_setup(pk):
+ m,R=rows_for(W0[0],*order_pairs(W0[0])[63]);rel,cc,bad=complete_flag_relations(m);assert not bad;S=set(R);S.update(tangent_row(rel[i],tuple(p))for i,p in pk['extra']);S.update(geom_upper(m)[0]);S.update(rank_aware_upper(m)[0])
+ for l,P in [('x',m.X),('y',m.Y)]:
+  for a,b in Cmb(P,2):
+   n=P.index(b)-P.index(a);h=log_int(n)[1];S.add((m.mag(l,(a,b)),-((-h.numerator*10**6)//h.denominator)))
+ S.add((((m.cap,-1),),0))
+ return m,rel,S
+def replay_leaf(m,rel,S,mode,rec,G):
+ if mode==2:px,py,extra,ids,free,v=rec
+ else:px,py,ids,free,v=rec;extra=[]
+ px=tuple(px);py=tuple(py);assert px and py and len(set(px))==len(px) and len(set(py))==len(py) and all(0<=k<7 for k in px+py)
+ br,adj=(nested_rg_rows(m,px,py)if mode==0 else rg_rows(m,px,py))
+ for l,p in [('x',px),('y',py)]:
+  g=adj[l][p[0]];br.add((g,0));br.add((Fm((g,-1)),0))
+ ext=set()
+ for i,p in extra:
+  assert type(i)==int and 0<=i<len(rel);ext.add(tangent_row(rel[i],tuple(p)))
+ assert len(ext)==len(extra)
+ R=tuple(sorted(S|br|ext));val,used,actual_free=recover_support(R,m.cap,ids,supplied=free);assert val==F(v)
+ assert val>log_int(G)[1]
+ assert ext.issubset(used)
+ return val,len(ids),len(extra)
+def check_tree(pk,leaves,branches,G):
+ m,rel,S=replay_setup(pk);L={};B={}
+ for mode,rec in leaves:
+  k=tuple(rec[0]),tuple(rec[1]);assert k not in L;L[k]=mode,rec
+ for px,py,ax,*_ in branches:
+  k=tuple(px),tuple(py);assert k not in B and k not in L;assert ax in (0,1);B[k]=ax
+ todo=[((i,),(j,))for i in range(7)for j in range(7)];vis=set();values=[];counts=Counter()
+ while todo:
+  k=todo.pop();assert k not in vis;vis.add(k)
+  if k in B:
+   ax=B[k];p=k[ax];assert len(p)<7;counts['branches']+=1
+   for i in range(7):
+    if i not in p:todo.append((k[0]+(i,),k[1])if ax==0 else(k[0],k[1]+(i,)))
+  else:
+   assert k in L,k;mode,rec=L[k];v,n,e=replay_leaf(m,rel,S,mode,rec,G);values.append(v);counts['leaves']+=1;counts['weights']+=n;counts['adaptive_rows']+=e;counts['mode'+str(mode)]+=1
+ assert vis==set(L)|set(B);assert counts['leaves']==len(L);print('TREE MATCH',dict(counts),'G',G,'min-log',str(min(values)),'display',math.exp(float(min(values))),flush=True)
+ return counts,min(values)
+
+def product_interval_coeff(prefix,indices):
+ H=[];h=0;rem=[i for i in range(7)if i not in prefix]
+ for i in prefix:h|=1<<i;H.append(h)
+ for k in range(1,1<<len(rem)):
+  a=h
+  for j,i in enumerate(rem):
+   if k>>j&1:a|=1<<i
+  H.append(a)
+ I=list(Cmb(range(8),2));assert len(indices)==2 and all(0<=i<len(I)for i in indices)
+ D=[]
+ for k in indices:
+  u,v=I[k];a=((1<<v)-1)^((1<<u)-1);D.append([(a&x).bit_count()for x in H])
+ coeff=[D[0][i]*D[1][j]+(D[0][j]*D[1][i]if i!=j else 0)for i,j in combinations_with_replacement(range(len(H)),2)]
+ return coeff
+def product_row(m,px,py,rec):
+ ax,num,den,nn,dd=rec;assert ax in (0,1) and nn>0 and dd>0
+ prefix=px if ax==0 else py
+ a,b=product_interval_coeff(prefix,num),product_interval_coeff(prefix,den)
+ assert all(x==0 or y>0 for x,y in zip(a,b));v=max(F(x,y)for x,y in zip(a,b)if y);assert F(nn,dd)==v and v>0
+ h=log_int(nn)[1]-log_int(dd)[0];B=-((-h.numerator*10**6)//h.denominator)
+ I=list(Cmb(range(8),2));l='x'if ax==0 else'y';P=m.X if ax==0 else m.Y
+ def mag(i):
+  u,v=I[i];return m.mag(l,(P[u],P[v]))
+ return Fm(*[(mag(i),1)for i in num],*[(mag(i),-1)for i in den]),B
+def replay_product_leaf(m,rel,S,rec,G):
+ px,py,ex,ids,free,val=rec;assert px and py
+ br,adj=rg_rows(m,px,py)
+ for l,p in [('x',px),('y',py)]:
+  g=adj[l][p[0]];br.add((g,0));br.add((Fm((g,-1)),0))
+ E={product_row(m,tuple(px),tuple(py),r)for r in ex};assert len(E)==len(ex)
+ R=tuple(sorted(S|br|E));v,s,_=recover_support(R,m.cap,ids,supplied=free);assert v==F(val) and v>log_int(G)[1] and E<=s
+ return v,len(ids),len(E)
+
+def replay_combined_leaf(m,rel,S,mode,rec,G):
+ if mode!=3:return replay_leaf(m,rel,S,mode,rec,G)
+ px,py,fx,pxtr,ids,free,val=rec
+ assert px and py and len(set(px))==len(px) and len(set(py))==len(py) and all(0<=k<7 for k in px+py)
+ br,adj=rg_rows(m,px,py)
+ for l,p in [('x',px),('y',py)]:
+  g=adj[l][p[0]];br.add((g,0));br.add((Fm((g,-1)),0))
+ E0={tangent_row(rel[i],tuple(p))for i,p in fx};E1={product_row(m,tuple(px),tuple(py),r)for r in pxtr}
+ assert len(E0)==len(fx) and len(E1)==len(pxtr) and not E0.intersection(E1)
+ R=tuple(sorted(S|br|E0|E1));v,s,free2=recover_support(R,m.cap,ids,supplied=free)
+ assert v==F(val) and v>log_int(G)[1] and E0|E1<=s
+ return v,len(ids),len(E0)+len(E1)
+def replay_new_part(PK,LP,idx):
+ m,rel,S=replay_setup(PK);vals=[];ct=Counter()
+ for mode,rec in LP:
+  v,n,e=replay_combined_leaf(m,rel,S,mode,rec,37);vals.append(v);ct['leaves']+=1;ct['weights']+=n;ct['mode'+str(mode)]+=1
+  ct['flags']+=len(rec[2]);ct['products']+=len(rec[3])if mode==3 else 0
+ print('G37 PART MATCH',idx,dict(ct),str(min(vals)),math.exp(float(min(vals))),flush=True)
+
+def read_ref(folder,r):
+ from pathlib import Path
+ assert Path(r['file']).name==r['file'];b=(folder/r['file']).read_bytes()
+ assert len(b)==r['bytes'] and hashlib.sha256(b).hexdigest()==r['sha256'],r['file']
+ return b
+def load_upgraded(old,new):
+ from pathlib import Path
+ old=Path(old);new=Path(new);M=json.loads(old.read_bytes());N=json.loads(new.read_bytes())
+ assert M['format']=='C4 exact rank-prefix log-minor certificate v1' and M['threshold']==36
+ assert N['format']=='C4 G37 additive rank-prefix upgrade v1' and N['threshold']==37
+ assert hashlib.sha256(old.read_bytes()).hexdigest()==N['old_rank_manifest_sha256']
+ PK=json.loads(read_ref(old.parent,M['flag_packet']));B=json.loads(read_ref(old.parent,M['branches']));L=[]
+ for r in M['leaves']:
+  a=json.loads(read_ref(old.parent,r));assert len(a)==r['count'];L.extend(a)
+ D={}
+ for r in N['overrides']:
+  a=json.loads(read_ref(new.parent,r));assert len(a)==r['count']
+  for mode,x in a:
+   k=tuple(x[0]),tuple(x[1]);assert k not in D and mode in (2,3);D[k]=mode,x
+ assert len(D)==N['counts']['overrides']==69
+ seen=set();up=[]
+ for mode,x in L:
+  k=tuple(x[0]),tuple(x[1]);assert k not in seen;seen.add(k);assert mode in (0,1)
+  # Every old leaf not replaced is required to have exact bound strictly above log37.
+  if k in D:up.append(D[k])
+  else:
+   assert F(x[-1])>log_int(37)[1];up.append((mode,x))
+ assert set(D)<=seen and len(up)==len(L)==278
+ return N,PK,up,B,D
+def replay_coverage(L,B):
+ leaves={(tuple(rec[0]),tuple(rec[1]))for mode,rec in L};assert len(leaves)==len(L)
+ branches={(tuple(rec[0]),tuple(rec[1])):rec[2]for rec in B};assert len(branches)==len(B) and not leaves.intersection(branches)
+ todo=[((i,),(j,))for i in range(7)for j in range(7)];vis=set()
+ while todo:
+  k=todo.pop();assert k not in vis;vis.add(k)
+  if k in leaves:continue
+  assert k in branches,('missing node',k);ax=branches[k];assert type(ax)==int and ax in (0,1) and len(k[ax])<7
+  for i in range(7):
+   if i not in k[ax]:todo.append((k[0]+(i,),k[1])if ax==0 else(k[0],k[1]+(i,)))
+ assert vis==leaves|set(branches)
+ print('G37 COVERAGE MATCH',49,'roots',len(B),'branches',len(L),'leaves',len(vis),'nodes',flush=True)
+def replay_upgraded(old,new,full=True):
+ N,PK,L,B,D=load_upgraded(old,new);replay_coverage(L,B)
+ m,rel,S=replay_setup(PK);ct=Counter();vals=[]
+ for mode,rec in L:
+  if full or mode>=2:
+   v,n,e=replay_combined_leaf(m,rel,S,mode,rec,37)
+  else:v,n=F(rec[-1]),len(rec[2])
+  vals.append(v);ct['leaves']+=1;ct['mode'+str(mode)]+=1;ct['weights']+=n
+  if mode>=2:ct['flags']+=len(rec[2]);ct['products']+=len(rec[3])if mode==3 else 0
+ assert ct['leaves']==N['counts']['leaves'] and ct['weights']==N['counts']['weights'] and ct['flags']==N['counts']['flag_rows'] and ct['products']==N['counts']['product_rows']
+ assert str(min(vals))==N['min_log_lower']
+ print('G37 MATCH',dict(ct),'full',full,'min exact log',str(min(vals)),'display',math.exp(float(min(vals))),flush=True)
+ return min(vals)
+if __name__=='__main__':
+ import sys
+ if not __debug__:raise RuntimeError('assertions required')
+ if len(sys.argv)>3 and sys.argv[3]=='--coverage-only':
+  N,PK,L,B,D=load_upgraded(sys.argv[1],sys.argv[2]);replay_coverage(L,B)
+ elif len(sys.argv)>3 and sys.argv[3]=='--overrides-only':
+  replay_upgraded(sys.argv[1],sys.argv[2],False)
+ elif len(sys.argv)>3:
+  N,PK,L,B,D=load_upgraded(sys.argv[1],sys.argv[2]);replay_coverage(L,B)
+  from pathlib import Path
+  p=Path(sys.argv[2]);sel=list(map(int,sys.argv[3:]));assert len(sel)==len(set(sel)) and all(0<=i<len(N['overrides'])for i in sel)
+  for i in sel:replay_new_part(PK,json.loads(read_ref(p.parent,N['overrides'][i])),i)
+ else:replay_upgraded(sys.argv[1],sys.argv[2],True)
