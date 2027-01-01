@@ -1,0 +1,44 @@
+{
+  "name": "b4-histogram-menu-additive-log-lambert-law",
+  "status": "PROVED original RAT histogram menu log size A_n+O(log n), Lambert W formula and second-order log expansion; simultaneously second-order optimal menu and sharp cycle-rank swap rate. No reduction.",
+  "dependency": {
+    "file": "b4-incidence-cycle-rank-sharp-swap-information-tradeoff-manifest.json",
+    "sha256": "0759effd8b432f41d498635a9a2443cdfbd843acef7e1763b3e503b2ea5ad9aa"
+  },
+  "assembly": [
+    "node replay.js small",
+    "node replay.js default",
+    "concatenate native-default-part1.txt and native-default-part2.txt byte-for-byte for exact default JSON comparison"
+  ],
+  "files": [
+    {
+      "name": "b4-histogram-menu-additive-log-lambert-law-proof.md",
+      "sha256": "b7bd2c76cc6632ac612c03a69d8113faf9220ba55e92de25f57c7d8b26d36e26",
+      "bytes": 15450
+    },
+    {
+      "name": "b4-histogram-menu-additive-log-lambert-law-replay.js",
+      "sha256": "c9320cc05f5eda221dcddd5726d1a4eab8328b89ff86ca08f6051cc6e7ab0e19",
+      "bytes": 3769
+    },
+    {
+      "name": "b4-histogram-menu-additive-log-lambert-law-native-small.json",
+      "sha256": "6ef4f89c397d5b8fe5d3eb12a0d66c7147ab9400b932054cb3cd7de795caa46f",
+      "bytes": 23106
+    },
+    {
+      "name": "b4-histogram-menu-additive-log-lambert-law-native-default-part1.txt",
+      "sha256": "e323665ee4ee819b9857c941e432f005bdbd87e57c9b48874f694d6443c8556c",
+      "bytes": 30247
+    },
+    {
+      "name": "b4-histogram-menu-additive-log-lambert-law-native-default-part2.txt",
+      "sha256": "c1d6b13255ee6f58f15170a757669112e6101c20551520a23195956ca93d5db3",
+      "bytes": 30248
+    }
+  ],
+  "defaultAssembled": {
+    "sha256": "da810e86be22f2a6a70a85844d1c99acbe332f7e2ae376f99fa6f5376a920332",
+    "bytes": 60495
+  }
+}
