@@ -1,0 +1,3 @@
+# EXT030 — Q4 p1 Latschev counterexamples
+
+T16365 proves the unqualified p=1 fixed-scale analogue fails for interval, Euclidean chord circle, and intrinsic geodesic round circle: at every fixed 0<r<diam(A)/2, arbitrarily GH-close finite negative-type metrics have actual p1 VR and intrinsic Čech (strict and closed) with arbitrarily large b1. Construction adds an arbitrarily small off-diagonal distance, yielding marked long edges with no admitted triangular coface, independent cycles and a true whole-face homotopy model. This complements positive all-finite-p>1 chordal positive-reach result T16350/EXT029. General p>1 geodesic target and other restricted p1 analogues remain different questions. External Q4 scoped answer, no priority claim.
