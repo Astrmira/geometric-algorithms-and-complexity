@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 06:21 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 06:30 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 230 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 236 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -324,3 +324,12 @@
 - [真实七点单零锚推翻通用碰撞质量及poor质量截断](./2027-01-02-d2-one-zero-overlap-cap-counterexample/)
 - [真四中心门序001122任意连续二叉后代锐26](./2027-01-02-gate-quaternary-001122-exact-26/)
 - [固定终点入杯rank≤2圆整命题已证，一般命题真实19点反例](./2027-01-02-rounded-prefix-lowrank-and-general-counter/)
+
+## 06:30 增补
+
+- [任意元两色真joint可达计数downset及连续反阻断体超可加](./2027-01-02-copoint-actual-count-anti-blocking-two-color-superadditivity/)
+- [稀疏Monge-LCS精确容量oracle O(N(G+1)log N)，非基数界](./2027-01-02-copoint-sparse-monge-capacity-oracle/)
+- [高右端完整二部负边子族D2全系数及尖锐重叠上确界](./2027-01-02-d2-one-zero-high-terminal-exact-coefficients/)
+- [全方向五个混合外角类精确图谱14/22/22/22/26](./2027-01-02-gate-all-hull-first-five-exact-atlas/)
+- [leading width2条件前缀分配和真实Hall、分数覆盖反例](./2027-01-02-leading-width-two-trie-obstructions/)
+- [全局tight DAG点割降阶的充分归约，mincut≤2仍未证](./2027-01-02-tight-dag-vertex-cut-retiming/)
