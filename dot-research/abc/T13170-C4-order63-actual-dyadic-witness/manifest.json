@@ -1,0 +1,38 @@
+{
+  "scope": "Actual strict complete K8 stock, class0 axis order63, g<10164; no unrestricted upper improvement.",
+  "dependency": "T13040 model.py SHA f5c1a2f5b86ea36faea015d5cc0103a35946489bcd296a5700f95fbd1fe7401c",
+  "run": "python3 -B check.py witness.json",
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 3398,
+      "sha256": "07aff257b6b4a966a887beffbe20e2bb2951c94f83c2e7bfce0bafe56b50fce5"
+    },
+    {
+      "file": "check.py",
+      "bytes": 2697,
+      "sha256": "1edbaf553b7224098531abfdb40d8e39e434be9163936f09094458a006c972f0"
+    },
+    {
+      "file": "witness.json",
+      "bytes": 1107,
+      "sha256": "f0116d021698abb4f74be9beb90edf033a2da60cae4ad10e3412944a72d7c131"
+    },
+    {
+      "file": "result.txt",
+      "bytes": 161,
+      "sha256": "676ccc8af3ff0fc7270252e76b755682193d9bbd8d3d35e8fa2e9d4bd0e98b2b"
+    }
+  ],
+  "controls": {
+    "orientation": 56,
+    "rank_one": 140,
+    "crossing_walls": 24,
+    "strict_pairs": [
+      18,
+      18
+    ],
+    "union": 28,
+    "outsider_power_checks": 216
+  }
+}
