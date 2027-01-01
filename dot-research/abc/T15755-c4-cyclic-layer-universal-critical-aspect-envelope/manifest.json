@@ -1,0 +1,25 @@
+{
+  "title": "C4 cyclic-group layered universal critical-aspect kernel neighborhood envelope",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 12239,
+      "sha256": "0309472b94e7c3a04656acffd271604dd018c41b0eae438e9c89c2750424afc2"
+    },
+    "check.py": {
+      "bytes": 4088,
+      "sha256": "21e56d6b33071e328bc1b1ba08e3be4b966c0ddb83178d1f8d07e9be56245983"
+    },
+    "results.txt": {
+      "bytes": 2295,
+      "sha256": "5c603bc6459539d3304f846aeeee4ab67b56b71746337e1156b0da2fc8faf975"
+    }
+  },
+  "dependencies": {
+    "c4_uniform_weight_critical_aspect_activation_final/manifest.json": "1f0323cd5c97f142bea9df5927369e5ac66050ee083faa51a789babead7c7ac6",
+    "c4_sharp_aspect_exponent_critical_capacity_final/manifest.json": "3bed072b25d73f40bfb9d3224b8846f8501a6420f11baab77ef323a8d457edf5",
+    "c4_fixed_arity_kernel_maximal_oscillation_final/manifest.json": "5bf8d41ddbc6499122e87a287f6cc09c769eaef204d2a108bf0dc28a68a532c5"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "All finite kernels and weighted coordinate l1 neighborhoods: uniform critical-aspect lower envelope ≥(1/2−3ρ)^d/(1+K0/(ρC)), thus ≥2^-d−O_d(C^-1/2) and Θ_d(C) small C, constant independent old kernel and tiny new weight. Dense cyclic subgroup layer construction. No exact envelope or stronger-topology lower assertion."
+}
