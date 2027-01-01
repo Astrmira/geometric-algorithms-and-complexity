@@ -1,0 +1,11 @@
+{
+  "scope": "Exact full local nonface positive-circuit catalog / arbitrary simplicial auxiliary marked-facet polytope correspondence, both directions actual GP, reverse inscribed; sharp LBT/UBT, not joint catalogs or free independence.",
+  "sha256": {
+    "proof.md": "6c2cfd7d0b3bc82a33fc974c545041d889c24708cc3a4368fdcdaf9ef9781aff",
+    "forward-check.js": "89a630cb322698af77fcc4898df1319c0d7aa644f6089e949d99d4d7c355dfd0",
+    "forward-control.json": "5cba9367c2bfcd788c117f0584e72ca497bcefe281808f45fbf0c60922d1652c",
+    "reverse-check.js": "a27c2c0475a5889858826e4ce281d1a8afa44a674993b38a2acaad4291bf76c8",
+    "reverse-control.json": "0538b202c96d3771a5d187484b6392542629a623ecb421e0c931b1468478055a"
+  },
+  "replay": "node forward-check.js; node reverse-check.js; compare full JSON controls"
+}
