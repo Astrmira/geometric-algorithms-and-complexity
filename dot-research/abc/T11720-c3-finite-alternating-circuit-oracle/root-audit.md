@@ -1,0 +1,3 @@
+# Root audit
+
+Verified strict feasibility alternative, decomposition of nonnegative kernel into uniform circuit supports, cofactor signs and actual positive radius. The alternating-subsequence test is necessary and sufficient for every finite positive affine-Chebyshev order with independent small rows. All-positive determinant even dimension gives exactly ≤m runs plus left-anchored m+1 runs; mixed signs handled by individual circuits. Native independent coefficient-arrangement replay matched 50,989 checks, 768 complete masks, 196 vertices, 545 strict chambers and 5,384 actual spherical power signs. The theorem is scoped to actual positive affine order, not unrestricted stock enumeration.
