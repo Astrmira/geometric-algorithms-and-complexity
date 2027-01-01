@@ -1,0 +1,3 @@
+# Independent scope and audit
+
+Full all-margin dual reviewed, including antisymmetric full row price, overflow consolidation, exact medium endpoint reductions, three residual ranges with overlapping bridge at R0, unbounded high-margin branch, and fixed-type fairness limit. Both symbolic and finite controls rerun exactly (258,118 checks); the separately published low residual T11585 certificates were also rerun. This is the second full unrestricted infinite phase family q+m/(2m+1), q≥1,m≥2, via the previously proved exact geometry variational relation. It does not assume actual pure rows, residual margin cap, or PSD in the upper. No result for all n≥3 is claimed.
