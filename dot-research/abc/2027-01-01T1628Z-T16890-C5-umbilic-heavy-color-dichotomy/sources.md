@@ -1,0 +1,5 @@
+Primary sources and distinction:
+- Main packet: exact ordinary-ball variable-radius heavy chromatic theorem, negative answer to Damásdi et al. *Coloring Geometric Hypergraphs: A Survey*, arXiv:2512.09509v1 Problems 6.5=9.7; https://arxiv.org/html/2512.09509v1.
+- G. Damásdi and D. Pálvölgyi, *Realizing an m-uniform four-chromatic hypergraph with disks*, arXiv:2011.12187v1, 24 Nov 2020; https://arxiv.org/abs/2011.12187. This prior lower-bound theorem gives exact finite heavy value four on both planar and spherical carriers by local scaling or stereographic transfer; its novelty is not claimed here.
+- Four Color Theorem and planar Delaunay support are classical; proof §3 gives direct support proofs including degenerate stocks and large spherical caps. C² total umbilicity classification is proved locally without differentiating the continuous principal curvature.
+All enhancements concern variable radii or nondegenerate radius intervals, not fixed unit radii, and no external priority/peer-review assertion is made.
