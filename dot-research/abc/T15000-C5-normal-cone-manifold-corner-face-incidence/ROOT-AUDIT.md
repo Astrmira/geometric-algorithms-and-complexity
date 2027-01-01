@@ -1,0 +1,3 @@
+# Independent root proof audit
+
+Raw proof SHA verified before citation sanitization. Reviewed uniform C2 orthant chart quadratic normal inequality and unique nearest labels, exact convex envelope, simplicial cone-plus-lineality truncation and all face/minimal-face classification, unique affine maximum gradient and genuine nonexposed subfaces, compact fixed-subset sheets with varying frames, compact F0 and clopen X for codim0, actual smooth boundary incidence. Hypothesis is compact embedded manifold with globally labeled closed facets/local orthant structure, not arbitrary singular manifold. Analytic proof-only, no external priority or H(16,3) claim.
