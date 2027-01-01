@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed substitution of the N=7 cyclic constants, distinct ± edge directions, strict cap-to-ordinary-ball pole criterion and full-support alternating stress. All twelve raw artifact hashes and all five independent native records matched: all affine quadruples certified by both ±ρ determinant products (2,002 and 4,284), exact residual rank13/quotient14; full hull supporting signs and true ridge closure both matched f=(15,71,98,42), yielding 30 ordinary maximal cells (23 tetra and 7 six-site). The parent exact Lorentz angle-defect identity and kernel decomposition apply to N=7, giving R^15×split quadratic cone signature(7,7) as the full local labeled incidence zero-layer. No safe-five or elementary-cell-only universality claim.

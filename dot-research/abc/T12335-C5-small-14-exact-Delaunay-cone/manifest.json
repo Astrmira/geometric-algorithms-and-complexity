@@ -1,0 +1,104 @@
+{
+  "proof": "proof.md",
+  "general_construction": "../T12175-C5-actual-empty-sphere-stress/proof.md",
+  "exact_angle_cone": "../T12280-C5-full-Delaunay-realization-exact-cone/exact-angle-cone.md",
+  "artifacts": [
+    {
+      "path": "mod-primary.py",
+      "sha256": "ae2bd42f4e7613c4b49a69658dd6b28baf7fdbb8346b69dfb727db41d0485999",
+      "bytes": 3084
+    },
+    {
+      "path": "mod-independent.py",
+      "sha256": "7a9634e031c4ebe30a7ee3459177755035124c9e2deb3adf06d0ca782228a60f",
+      "bytes": 4084
+    },
+    {
+      "path": "interval.py",
+      "sha256": "d15de325b9cc949a8c5b485bf9225ceb269727d628e41b5c950cde2100de13ef",
+      "bytes": 3170
+    },
+    {
+      "path": "hull-discovery.py",
+      "sha256": "3563fb08814dd1db19162e15e2d56d70fb213a16cf73cc274c7f1af8efd3d217",
+      "bytes": 929
+    },
+    {
+      "path": "hull-interval.py",
+      "sha256": "91091926c83acc8cafe0ccb86ae00941801fa2daea076276943e195003d443f9",
+      "bytes": 4831
+    },
+    {
+      "path": "hull-integer-error-bound.py",
+      "sha256": "77f8d2e97783ed68d7112b23c3ba0a175d8950bb8db6f1253e85837cff40a73d",
+      "bytes": 5245
+    },
+    {
+      "path": "mod-primary.json",
+      "sha256": "db8b6b7c48a00d7618c542aba74669053709f6fb171f01ebdfabd8da8677615f",
+      "bytes": 596
+    },
+    {
+      "path": "mod-independent.json",
+      "sha256": "a14a43d26647ad1fb349ca15ae945d598146fa373bdf59d4311233aa282ab525",
+      "bytes": 398
+    },
+    {
+      "path": "interval.json",
+      "sha256": "88c5414bfbee39bd72edce735cfc49139cf1aed03c2773289d6642f56ad55285",
+      "bytes": 3480
+    },
+    {
+      "path": "candidate-facets.json",
+      "sha256": "b892118f2ff739475a5ae318dd47d9aaaa1f6b934e3983d684bdd1420d02f864",
+      "bytes": 2362
+    },
+    {
+      "path": "hull-interval.json",
+      "sha256": "a3b3ac74e88eca2c4499cf308977b2a07879c411e49dba3a06d478dc8aee1b53",
+      "bytes": 590
+    },
+    {
+      "path": "hull-integer-error-bound.json",
+      "sha256": "4a62829ebef8169c19470131dca5f45962d32b07ab526c4d2c0322abbabbb314",
+      "bytes": 789
+    }
+  ],
+  "results": {
+    "sites": 14,
+    "empty_six_label_spheres": 7,
+    "contacts": 42,
+    "outside_strict": 56,
+    "affine_GP_primary_mod_checks": 2002,
+    "affine_GP_independent_mod_checks": 4284,
+    "quotient": 14,
+    "rank": 13,
+    "stress_dimension": 1,
+    "full_f_vector": [
+      15,
+      71,
+      98,
+      42
+    ],
+    "finite_cells": 30,
+    "tetra_cells": 23,
+    "six_cells": 7,
+    "local_realization_germ": "R^15 x split quadratic cone signature 7,7",
+    "local_homology_degrees": [
+      22,
+      28
+    ],
+    "similarity_slice_degrees": [
+      15,
+      21
+    ]
+  },
+  "replay": [
+    "python3 interval.py",
+    "python3 mod-primary.py",
+    "python3 mod-independent.py",
+    "cat candidate-facets.json | python3 hull-interval.py",
+    "cat candidate-facets.json | python3 hull-integer-error-bound.py"
+  ],
+  "scope": "actual 14-site ordinary affine-GP full local Delaunay stratum; no H16 safe-five implication, no five-cell-only universality"
+}
