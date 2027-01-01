@@ -1,0 +1,3 @@
+# Multiway effective depth corollary
+
+For any generic multiway separated hierarchy satisfying the same complete actual pair-gate and convexity hypotheses, choose one leaf from a distinct sibling at each branching node of a root-to-leaf path, together with its final leaf. The induced stock on these actual representatives and the six hull points is an actual binary comb in the generic depth theorem. Each induced split uses the corresponding ancestor quotient ray; ancestor comparability ensures the required nonparallelity. Hence the number of effective branching ancestors is at most nine. This follows by taking a genuine substock, not attempting to binarize the entire nonconvex quotient tree.
