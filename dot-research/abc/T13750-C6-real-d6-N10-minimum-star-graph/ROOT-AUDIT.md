@@ -1,0 +1,2 @@
+# Independent audit
+Root retrieved the primary realizability classification and downloaded the precise upstream coordinate stock. Git blob `5fef1cfc387a534138ecfdd3da4395e49687375e`, 30,401 bytes. Independent native execution produced byte-identical control JSON, SHA-256 `801abec0f1d94d7b20fb20e9b0e60b7828ce8c29c25d6378c3abfa19a94ac6ba`. All 37 actual types, valid directed minimum-star transitions and label-transport generators checked. This is an exact finite parameter theorem, not universal connectivity or a physical point-motion theorem.
