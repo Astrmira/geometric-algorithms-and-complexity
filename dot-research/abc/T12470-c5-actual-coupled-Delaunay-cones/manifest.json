@@ -1,0 +1,99 @@
+{
+  "proof": "proof.md",
+  "base": "../T12335-C5-small-14-exact-Delaunay-cone/",
+  "artifacts": [
+    {
+      "path": "mod-primary.py",
+      "sha256": "74181f7914ee551a1eb004158fd16a7c67d6b83fc0c9a391a426531eadc02fea",
+      "bytes": 3736
+    },
+    {
+      "path": "mod-independent.py",
+      "sha256": "50ac32c80f20c1fe6e34ea1fc1bf8bb7a5aa3e8491858f18793b5767f6dbab78",
+      "bytes": 4996
+    },
+    {
+      "path": "hull-numeric-discovery.py",
+      "sha256": "365508787d1b4cbbc58777da373a6e187fb3a89df9fe3b8dbe53bef03ed2461d",
+      "bytes": 1354
+    },
+    {
+      "path": "hull-interval.py",
+      "sha256": "38743a46a3bb301ccd42569ab39a85b817a8a1d99ce2bcb19ce7d72491dae9d0",
+      "bytes": 6785
+    },
+    {
+      "path": "hull-independent.py",
+      "sha256": "f2343d24b8be398d2f396f57aa9916bf4e8f230d56e313dc42a5e51b1dc19850",
+      "bytes": 6683
+    },
+    {
+      "path": "mod-primary.json",
+      "sha256": "9d9a36d46abdac6ebab6efb7ed8f213b9e0250cba4b1ee366869d3af1d027d2b",
+      "bytes": 594
+    },
+    {
+      "path": "mod-independent.json",
+      "sha256": "6bee579295df374c69e0bc7f901d2e1d64cc787260dd45e828195ca8b5fffa09",
+      "bytes": 810
+    },
+    {
+      "path": "candidate-facets.json",
+      "sha256": "8d63a8627ba080f1c834c16b3de5a337b3a64d24b329719ee909741fdf1a9d6c",
+      "bytes": 4330
+    },
+    {
+      "path": "hull-interval.json",
+      "sha256": "89b592b75114270017d8cfc8778ec6a1fe3401a1353713be09340f22231b42b5",
+      "bytes": 819
+    },
+    {
+      "path": "hull-independent.json",
+      "sha256": "9cf002841cfb74bbe3282c0ebb6d271423ef0b7d71dfde212b8c30faa078f30d",
+      "bytes": 1204
+    }
+  ],
+  "results": {
+    "actual_sites": 27,
+    "chosen_cells": {
+      "eleven": 3,
+      "six": 8
+    },
+    "true_contacts": 81,
+    "full_f_vector": [
+      28,
+      140,
+      187,
+      75
+    ],
+    "full_maximal_Delaunay_cells": 65,
+    "finite_tetra": 54,
+    "quotient": 37,
+    "physical_derivative_rank": 35,
+    "stress_dimension": 2,
+    "joint_angle_rank": 25,
+    "private_block_angle_rank": 12,
+    "plane_parameter_dim": 44,
+    "tangency_free_dim": 19,
+    "full_local_germ": "R^19 times two coupled split quadratic cones sharing one variable",
+    "transverse_link_homology": {
+      "12": 3,
+      "13": 1,
+      "18": 4,
+      "24": 1
+    },
+    "local_homology": {
+      "32": 3,
+      "33": 1,
+      "38": 4,
+      "44": 1
+    }
+  },
+  "replay": [
+    "python3 mod-primary.py",
+    "python3 mod-independent.py",
+    "cat candidate-facets.json | python3 hull-interval.py",
+    "cat candidate-facets.json | python3 hull-independent.py"
+  ],
+  "scope": "actual complete ordinary 27-site Delaunay local zero-layer, distinct coupled topology, not elementary five or arbitrary universality"
+}
