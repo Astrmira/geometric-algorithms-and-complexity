@@ -1,0 +1,3 @@
+# Root audit
+
+Verified simultaneous multi-source cut frontier via first eligible path and degree-excess bound 2β−2+2|A|. Common S–S and S–H visibility and length eligibility permit core Delaunay strict progress against external targets, with only source-incident edges bought; total ≤42βL. Independent native matched 294 real graphs, 2,880 multi-source pools and 54,390 rows; 152 actual common-pool eligible blocks, 1,014 unpaid rows repaired, 503 edges, 10,776 plane pair checks. 89 source visibility and eight shared-coverage failures explicitly logged. This is a conditional linear repair subclass, not an unrestricted linear rank bound.
