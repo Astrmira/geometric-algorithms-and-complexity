@@ -1,0 +1,1 @@
+Root independently reproduced complete JSON with exact face and measure mapping checks. This addendum proves monotone transport only under the all-low in-box condition; unrestricted cyclic-Jacobian theorem remains volume-only.
