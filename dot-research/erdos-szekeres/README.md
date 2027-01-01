@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 02:41 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 02:49 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 47 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 55 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -22,6 +22,9 @@
 
 - [任意长真实选中路径的常数拆分收益反例](./2027-01-01-constant-cost-gap-bank-obstruction/)
 
+- [所有旧可选路径最优解都无法独立拆分的真实9点反例](./2027-01-01-all-optimal-independent-split-counter/)
+- [固定旧最优解独立拆分失效的8点反例](./2027-01-01-optimal-cover-independent-split-counter/)
+
 ## 归一化字、hinge 与跨 bank 补偿
 
 局部组合归约逐步强化，但必须进行真实几何的联合证明；多种局部容量猜想已被反例排除。
@@ -36,6 +39,9 @@
 - [四种分割/hierarchy 局部证明捷径真实反例](./2027-01-01-four-proof-shortcut-obstructions/)
 
 - [D=2 所有 F_i≤2 的完整异额系数定理与锐构造（Baek 推论）](./2027-01-01-cap-bounded-heterogeneous-coefficients/)
+
+- [D2真实无4-cap任意标签完整系数](./2027-01-01-actual-no4cap-arbitrary-label-coefficients/)
+- [简化满cup证法及D3 signed累计失败反例](./2027-01-01-no4cap-simplification-and-d3-boundary/)
 
 ## 双方向 sector 与零锚点
 
@@ -52,6 +58,9 @@
 
 - [固定20点全平面新增点精确排除，22,301 区域](./2027-01-01-sector-fixed20-insertion-exclusion/)
 
+- [中央sector高度2含孤立点的必要CNF分支（未证UNSAT）](./2027-01-01-sector21-height-two-isolated-cnf/)
+- [225真实20点非layered极值样本和饱和刚性猜想（未证）](./2027-01-01-sector20-extremal-mutations-rigidity-conjecture/)
+
 ## Gate、连续扫掠与旋转
 
 当前 K=6,D=3、两侧三边 gate 真几何内点区间 [26,42]；26上界未证。
@@ -62,6 +71,8 @@
 - [真实26内点+6外点，推广 C(K,D−1)+C(K,D+1)−4](./2027-01-01-gates-middle-26-physical-construction/)
 - [固定 gate 真实Q9 flexible consecutive trim UNSAT；九单删见证](./2027-01-01-fixed-gate-q9-flexible-trim-obstruction/)
 - [同一真实点集三组 opposite gates 都使该证明方法失败](./2027-01-01-all-opposite-gate-trim-obstruction/)
+
+- [39真实内点上界：632基础核、1512对称核及紧凑穷尽证书](./2027-01-01-gates6-exact-39-inner-upper/)
 
 ## Copoint、外代数与奇数层
 
@@ -80,3 +91,5 @@
 
 - [任意 copoint 一圈循环对应真实凸 clique](./2027-01-01-arbitrary-copoint-one-wrap-clique/)
 - [真实 h=K=16 四圈65实体正循环，排除一般 offset](./2027-01-01-copoint-multiwrap-positive-cycle/)
+
+- [奇数真实凸包子集强/弱两种Hall猜想的反例，均已撤回](./2027-01-01-odd-hull-hall-two-counterexamples/)
