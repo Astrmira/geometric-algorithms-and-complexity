@@ -1,0 +1,3 @@
+# Independent root audit
+
+Read actual polar edge face geometry, no alternating block order, gluing of two noncrossing partitions, rational K2,m extremal catalogue, and weighted one-level linear-family bound. Native exact Node replay parsed identically. Source SHA proof b3f882d8e6079209c0cf7a147eb7cfb33a58c5de57b2eddbafac512ec43fcb61, checker 77a04f6246a2b7eb50c2763db02fba22b3f74a67c0371c85bd1b856c1e3d042e, control ca7180da5c22b63de5fa5c50e25adbb872e147b46b9324cd0b855769648b29ab. This is a strict first-order distinct-parent no-go, consistent with T14875 actual second-order tie construction; not a global C6 upper.
