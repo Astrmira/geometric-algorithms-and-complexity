@@ -1,0 +1,2 @@
+Replay python3 verify.py. 490 actual feasible tables D2..8; 4183 common-prefix subtrees; 9685 occupied pair chains; 36503 hole visits; 35270 prefix holes; 1433 D'=2 entropy premise certificates; exact head-choice and D3 local fiber obstructions. The theorem is a conditional global constraint, not full ES or D2 resolution.
+Raw replay stdout (93,539 ASCII bytes) is split into `replay-part01.txt`, `replay-part02.txt`, `replay-part03.txt` (32,000+32,000+29,539 bytes); concatenate literally in this order with no inserted separators to compare to python stdout.
