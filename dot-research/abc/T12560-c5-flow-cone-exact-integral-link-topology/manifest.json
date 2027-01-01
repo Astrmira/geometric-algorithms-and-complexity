@@ -1,0 +1,41 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "768e8410d2e6cb6d680f36ba2705047372a85ac9490acba175ad209a2c09d134",
+      "bytes": 13138
+    },
+    {
+      "path": "control.py",
+      "sha256": "dcb8b56bfadb9e545bad8a8de5ea420a7edd256d45d937ccd36df9f32ecb6040",
+      "bytes": 2749
+    },
+    {
+      "path": "control.json",
+      "sha256": "bca7b7f00c2cba620a310659a2d0a566c0953ce7c52075c167659bfe2b696a17",
+      "bytes": 1307
+    }
+  ],
+  "base": "../T12535-c5-arbitrary-selected-cone-chain/",
+  "replay": [
+    "python3 control.py (final line equals control.json)"
+  ],
+  "results": {
+    "general_directed_graph_integral_homology_decomposition": true,
+    "actual_selected_chain_all_k": true,
+    "total_reduced_betti": "3^k",
+    "torsion_free": true,
+    "word_degree": "6k+5c+firstA+lastB+transitionsBA−1",
+    "full_Delaunay_only_k_le3": true,
+    "native_controls": {
+      "k_up_to": 6,
+      "all_subsets": 149790,
+      "optional_faces": 1978488,
+      "homology_primes": [
+        2,
+        3
+      ]
+    }
+  }
+}
