@@ -1,0 +1,53 @@
+# C6 — abundance of minimum-link middle faces in neighborly even-dimensional polytopes
+
+## 1. Results and precise conjecture
+
+Let P be a GP m-neighborly convex polytope of dimension d=2m>=4 on n>=d+3 vertices. Let s(P) count its minimum-link m-label faces R, i.e. those with link equal to the boundary of an m-simplex on m+1 other vertices. By the preceding exact bijection these are also the saturated missing (m+1)-sets, equivalently the degree-(n-d-1) vertices in the middle-face Radon incompatibility graph.
+
+We prove universally that every vertex is incident to at least TWO minimum-link m-faces, hence s(P)>=ceil(2n/m). This is sharp when m=2. We also prove s(P)>=n in all even dimensions for n=d+3 or d+4, and that cyclic P has s(P)=n for every n>=d+3. All these are actual polytopal results.
+
+Conjecture (not proved in general): s(P)>=n for every GP neighborly even-dimensional polytope n>=d+3. A stronger local conjecture is that every vertex belongs to at least m such faces. This would be sharp on cyclic polytopes. It would establish a universal abundance of extreme local geometric bistellar loci and sharp nonface-repair configurations, rather than merely count facets or missing faces. It is a separate research conjecture, not an asserted unrestricted C6 facet independence estimate.
+
+## 2. At least two minimum-link faces through every vertex
+
+Fix original vertex v, and let B be the visible deletion cavity of Q=conv(V minus v) (the projected (2m-1)-ball triangulating the vertex figure). The elementary central projection and boundary-neighbor arguments from the deletion packet apply in dimension 2m. Every interior face of B is an old nonface repaired by deleting v. Since P is m-neighborly, B has no interior faces on <=m vertices.
+
+The visible facets admit a shelling: the classical Bruggesser-Mani line shelling theorem for convex polytopes, starting at an interior point y of Q and travelling towards the exterior point v, lists the visible facets as an initial segment of a line shelling in the order their supporting hyperplanes are crossed. Choose y generic so the crossings are distinct. The visible segment is a shelling of B.
+
+For a simplicial ball of dimension D=2m-1 write
+h_B(z)=sum_{F in B} z^|F|(1-z)^(2m-|F|),
+h_rel(z)=sum_{F interior B} z^|F|(1-z)^(2m-|F|).
+The relative identity h_rel(z)=z^(2m) h_B(1/z) follows directly from the Euler characteristic of links. For completeness expand in u=1-z. The target sum z^(2m)h_B(1/z)=sum_{F in B}(-u)^(2m-|F|). In the relative sum, the coefficient associated to each fixed subset face F at u^(2m-|F|) is sum_{G interior,G superset F} (-1)^(|G|-|F|). This is (-1)^(2m-|F|) by the sphere Euler characteristic when F is interior (link is a sphere), or by the relative Euler characteristic of its ball link when F is a boundary face. The empty face is treated as boundary of this ball for this calculation. This gives the claimed equality. Since no interior faces have size <=m, the coefficients h_rel,0,...,h_rel,m are all zero. Hence h_B,j=0 for j>=m.
+
+In a simplicial shelling the new faces of a facet form the interval from its restriction face to the facet itself; consequently h_B,j counts the number of facets whose restriction face has size j (substitute that Boolean interval into the h expression). Thus every restriction face in a shelling of B has at most m-1 labels.
+
+For the terminal simplex sigma in a shelling its restriction face is contained in no other facet of B, since it is new at the last step. Extend that face inside sigma to a face F of size m-1, which is also contained in no other maximal simplex. It is a boundary face by the absence of low-dimensional interior faces. Its link in B is exactly the simplex on sigma minus F (m+1 labels, since sigma contains 2m), so its link in boundary B is that simplex's boundary. In the original polytope, boundary B is the vertex link of v, so R=F union {v} is an actual m-face with link equal to that simplex boundary.
+
+There are at least two distinct possible terminal visible facets. Indeed B has more than one facet: it has all n-1 old vertices on its boundary by neighborliness and n-1>=2m+2>2m. For fixed generic interior y, the last facet crossed on the shelling segment y -> v is the first visible supporting hyperplane crossed on the reversed segment v -> y. Suppose a single facet T were always first on this reversed segment for all generic interior y. Approach a point y_0 in relint(T) from within Q. The crossing parameter from v towards y for T tends to 1, while the one for any other visible facet G tends strictly below 1, because y_0 is strictly on the interior side of G's hyperplane. For generic y sufficiently near y_0 this contradicts T being first. Therefore choose two shelling orders with distinct terminal facets. The two constructed faces F are distinct, each being contained in just its own terminal simplex. This gives two different R through the fixed vertex v. Summing over all vertices and dividing by m incidences per R proves s(P)>=ceil(2n/m).
+
+The line shelling result is classical; see H. Bruggesser and P. Mani, "Shellable Decompositions of Cells and Spheres," Math. Scand. 29 (1971), 197-205, DOI 10.7146/math.scand.a-11045. The stackedness context for the vertex links of neighborly even polytopes is classical Bagchi-Datta (2013), DOI 10.1112/S0025579313000016, and see Novik et al., "Missing faces of neighborly and nearly neighborly polytopes and spheres," arXiv:2505.20699, Sec.4. Our free terminal-face argument and abundance count use these standard structural tools.
+
+## 3. The first two nontrivial excess sizes have the stronger n bound
+
+All missing (m+1)-sets are minimal because P is m-neighborly. Their total count is determined by n and m: the lower face skeleton fixes the h-vector by Dehn-Sommerville symmetry, hence the total number of (m+1)-faces is the same as for the cyclic (2m)-polytope.
+
+For a cyclic even polytope, its facets are unions of m disjoint adjacent pairs in the cyclic order (Gale evenness). A set of m+1 labels is a face iff it contains an adjacent pair. If it contains none, no union of m disjoint adjacent pairs can cover it. Conversely if it contains an adjacent pair, group its labels into consecutive runs. Pair neighboring labels inside each even run, and for an odd run pair its last vertex with the following outside gap point after internally pairing the others. These pairs are disjoint (distinct runs have different following gap vertices). The number of matching edges is sum ceil(run_length/2) <= m because at least one run has length>=2 and the total number of selected labels is m+1. Extend this matching, if necessary, to size m by successive augmenting paths in the cycle graph (maximum matching size >=m and augmentation does not unmatch any already matched vertex). Thus the set is contained in a cyclic facet. Consequently the missing (m+1)-sets are exactly cycle-independent (m+1)-sets, numbering
+M=n/(n-m-1) * binom(n-m-1,m+1)
+(the standard circular gap count, obtained by counting a marked selected vertex and positive unselected gap sizes summing to n-m-1, then dividing by m+1).
+
+For n=d+3=2m+3, this equals n. Every missing set is saturated by the one-extra circuit theorem, hence s(P)=n, irrespective of combinatorial type.
+
+For n=d+4=2m+4, M=n(m+2)/2. Each (d+2)-subset gives a unique Radon partition into two (m+1)-sets by neighborliness. Thus the sum of their projected positive circuit counts is twice binom(n,d+2)=n(n-1). Every saturated set has c=3, every unsaturated set has c>=4 by the sharp count gap theorem. With s=s(P) this yields
+n(n-1)>=3s+4(M-s)=4M-s,
+so s>=4M-n(n-1)=n.
+This is the stronger bound for all even dimensions at this excess size and relies on the exact geometry of the repair count, not simulation.
+
+## 4. Cyclic polytopes attain n for every permitted size
+
+Let R be any m-label simplex of C(2m,n); m-neighborliness gives all such sets as faces. The vertex set of its link comprises exactly labels x outside R such that R union {x} is a face. By the adjacency characterization above, if R itself contains an adjacent pair, every outside label is a link vertex, and there are n-m>=m+3 of them, not minimum. If R is independent in the cycle, a label x belongs to its link exactly when x is adjacent in the original cyclic order to some member of R.
+
+Decompose R into its maximal alternating chains (consecutive selected vertices at circular distance two, exactly one unselected label between). Since n>=2m+3 at least one gap has more than one unselected vertex, so these are paths, not an entire circular chain. Different chains have disjoint sets of neighboring outside labels. A chain of length l has l+1 such outside neighbors; hence link vertex count is m plus the number of chains. It equals the minimum m+1 iff R is a single alternating chain, of which there are exactly n choices (choose the unique selected start immediately following the long outside gap). In a simplicial sphere of dimension m-1, having the minimum possible m+1 vertices forces the simplex boundary: every ridge belongs to two facets, and closure from any facet on this vertex set forces all m+1 facets. Thus these and only these n chains have minimum-size links. Each vertex belongs to exactly m chains by cyclic symmetry. Therefore cyclic stocks realize equality in the proposed universal and stronger local bounds.
+
+## 5. Exact shelling controls
+
+check.js constructs actual integer cyclic stocks in dimensions 4,6,8 with n=d+3,...,min(d+6,13). For each vertex it computes the full true visible deletion cavity and all faces/boundary faces, verifies relative h reversal and vanishing high terms exactly, then obtains two explicit shellings by sorting exact rational crossing parameters along generic lines from an interior weighted barycenter to v. The second interior target approaches the first terminal facet's relative interior and the checker verifies the terminal orders differ. For each shelling, the entire new-face interval relative to the earlier union is checked face by face and the restriction-count histogram equals the computed h-vector. It constructs an actual unique boundary (m-1)-face from each terminal restriction, transfers it to an m-face through v and checks its entire actual facet star is R * boundary(A). Across 11 real stocks, 112 cavities, 224 line shellings, 490304 shelling interval membership checks, 3068 restriction checks and 788 relative h checks all pass. Two distinct terminal minimum-link witnesses per vertex are verified; the full cyclic minimum-link total is 112, exactly one per vertex on average (each face counted once). This does not prove the stronger conjecture outside the cyclic and n=d+3,d+4 cases.
