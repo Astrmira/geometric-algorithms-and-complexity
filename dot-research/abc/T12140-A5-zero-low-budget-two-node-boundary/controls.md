@@ -1,0 +1,3 @@
+# Exact controls
+
+Run `python -B reciprocal-half-zero-low-budget-two-node-boundary-verify.py`. Native execution: 1,029 exact rational assertions. Twenty-eight exact rational donor/hidden-receiver sphere models with D from 1/100 down to 1/1,000,000; 112 exact cut checks, all-source equality and strict donor-to-receiver edge and receiver sink capacity. 707 exact scalar maximum controls for the upper crossing argument. The finite-rare realization theorem supplies actual clean-primary bank sequences at every feasible positive-D model point; the independent analytic two-node upper proves the limit. No global arbitrary-node claim inferred.
