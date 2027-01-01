@@ -1,0 +1,30 @@
+{
+  "title": "Unbounded exact projective middle-component separation penalty",
+  "status": "proved all k; actual GP counterfamily",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "dab085ef15cdcf55f145e619644e3f0ccd117ae6794683fd007d4f0293fe57dd",
+      "bytes": 10423
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "cc2d75a26ba172cb69f69871b87fe87f4683973156a02ec9987859a249410c1c",
+      "bytes": 3911
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "4beb966a30ecfa02a2ef926d84fca563319932b39610f36d8b0d1cbfaf13550c",
+      "bytes": 460
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "e50a05cd8cd8dcbb782e9bcc3859d816b71a9cb50a921ea9c18becb28b98e47b",
+      "bytes": 1378
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ]
+}
