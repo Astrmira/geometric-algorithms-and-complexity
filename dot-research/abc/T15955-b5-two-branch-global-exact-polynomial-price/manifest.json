@@ -1,0 +1,43 @@
+{
+  "name": "b5-two-branch-two-homotopy-rectangular-flip-global-price",
+  "status": "PROVED connected b<=2 exact global polynomial price; at most two filled assignments and one simultaneous rectangular seam flip",
+  "dependency": {
+    "replaySha": "247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed",
+    "annularFolder": "../T15895-b5-two-branch-annular-exact-price/",
+    "factorFolder": "../T15940-b5-two-branch-fixed-class-polynomial-price/"
+  },
+  "assembly": "node local-lemma.js > local-native.json; assemble previous replay.js; node integration.js small replay.js > small.json; node integration.js default replay.js > default.json",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 18914,
+      "sha256": "6b482e18394b0774e90cb585ea717502c7283879e03e88c430cbada9eddfff23"
+    },
+    {
+      "name": "local-lemma.js",
+      "bytes": 8377,
+      "sha256": "a52780b7dfa198eef4c014c38981ff067a20baeb61ab935f1653bd59d5b41b3d"
+    },
+    {
+      "name": "local-native.json",
+      "bytes": 4725,
+      "sha256": "74a37abe65f69fe69bfb2561d39e2f12c6ca285c5e0447c8c3d9597d308ac800"
+    },
+    {
+      "name": "integration.js",
+      "bytes": 13679,
+      "sha256": "e7524e9bde6fe06634be3a8364b0c6376ea687087848d9eec6eb5e3709341c74"
+    },
+    {
+      "name": "small.json",
+      "bytes": 203,
+      "sha256": "fe62ee92f451e816941e73276f9882bcd66fc0fa19b7c90b37ce8c6c58e5ccbd"
+    },
+    {
+      "name": "default.json",
+      "bytes": 2463,
+      "sha256": "4d2a2067b33dffb42aedc61bb41bdfccd41b4639714ded3aa4ef8d6284b4c861"
+    }
+  ],
+  "root_replay": "local dual exact solution set, small and default integration all MATCH"
+}

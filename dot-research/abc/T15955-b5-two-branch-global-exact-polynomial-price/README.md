@@ -1,0 +1,1 @@
+Assemble `replay.js` from `../T15895-b5-two-branch-annular-exact-price/source1.js` through source7.js without separators; verify SHA256 in manifest. `node local-lemma.js`, `node integration.js small replay.js`, `node integration.js default replay.js`. Root ran all three independently and compared parsed JSON exactly; all match. Fixed-class polynomial theorem is T15940.
