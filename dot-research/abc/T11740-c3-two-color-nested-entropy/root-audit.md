@@ -1,0 +1,3 @@
+# Root audit
+
+Verified actual monic no-cubic quartic trace correspondence, equal folded interval centers and exact ceil-count metric with permanent four endpoints; independent τ~N/k. The two-color entropy insertion cost couples folded and one track splits and maximizes at u=1/3, weighted summation gives 1/H(1/3), strictly larger than 1/ln2. Integer ternary phase seed construction gives 2/ln3 upper. Independent native 44,011 checks, 971 true traces, 1,364 endpoint-augmented nets, 1,359 genuine maximizing circles. This is a sharp separation (not exact optimum) on a true planar stock also physically embedded in R3, no universal C3 closure.
