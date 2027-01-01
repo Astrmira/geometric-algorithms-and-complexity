@@ -1,0 +1,1 @@
+Independent root review: exact binary-price equality insertion theorem, including the two-positive endpoint and ES(4)=5 bases. Fresh Python replay matched results.json (185 banks, 2,815 equality insertion cells, 3,571 incomparable-pair reductions). The unrestricted weighted inequality is not established.
