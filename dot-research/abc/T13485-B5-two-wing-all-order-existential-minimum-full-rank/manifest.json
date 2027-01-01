@@ -1,0 +1,18 @@
+{
+  "status": "PROVED all feasible circular two-wing domino orders have SOME true minimum paid full common rank C-t; exact local ab observation row-drop and separated rank criterion; all-minimum conjecture remains false, global existential open",
+  "files": {
+    "proof.md": {
+      "bytes": 10600,
+      "sha256": "a6c696c1bfc3ec84022915eda4fa412ab232f0f5bf59f39a8df46229916834bf"
+    },
+    "replay.js": {
+      "bytes": 279811,
+      "sha256": "0e335957db60260c80f2de2c88ac41f2c70872579bc07f868f99dfb0d2eba1b1"
+    },
+    "native-summary.json": {
+      "bytes": 22604,
+      "sha256": "a71c05fbbd32f906155a55fcccc7fd0e12573027fbf3cfbbb6b9ee0ebb546ca9"
+    }
+  },
+  "replay": "node replay.js small; node replay.js default; compare full JSON to native-summary.json"
+}
