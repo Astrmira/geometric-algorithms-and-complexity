@@ -1,0 +1,96 @@
+# C1/C2: sublog nets for one-sided curve-height thresholds with arbitrary rank-interval clipping
+
+This extends 218's exact one-parameter active-interval system to a genuine variable threshold, in a geometrically important special case: label heights are affine functions of the one query parameter (or complete single-crossing pseudolines in general position). A query can choose its threshold freely **and** clip any interval in a second fixed rank order. These ranges have O(R loglog R) strong nets, without any thickness/radius palette restriction. A new stable canonical prefix-envelope cell records both the t interval and its lifetime over increasing rank prefixes. This supplies a sublog bound for certain one-sided near-contact pencils, while arbitrary two-sided distances and arbitrary semialgebraic curve families remain outside the result.
+
+## 1. Result
+
+Let N labels have a fixed total order 1,…,N, and for every label i let \(f_i(t)\) be a real affine function of a one-dimensional parameter t. A query chooses t, threshold w, and any contiguous rank interval [a,b], selecting
+\[
+                              \{i:a≤i≤b,\ f_i(t)<w\}.              \tag{1}
+\]
+Closed threshold tests \(f_i≤w\) are equally allowed (or both simultaneously). For threshold integer k, \(R=N/k≥1\), the worst strong net size of this system satisfies
+\[
+                             \tau_k=O\!\left(R(1+\ln\ln(4R))\right).
+                                                                    \tag{2}
+\]
+The bound is uniform in all real affine coefficients, in data order (which need not have any relation to slopes), and in allowed t/w parameter subdomains. It applies in particular to planar halfplanes clipped by an arbitrary interval in a fixed point order, even if that order has no relation to coordinate geometry: normalize either a positive or negative nonzero coefficient of one planar coordinate, giving finitely many one-parameter affine height systems. Axial boundary cases can instead be put in the other chart; strict finite witness perturbation also works. A finite union of these systems only changes the constant. It remains true for fixed s≥1 if each label's height is the pointwise minimum of at most s full affine functions (equivalently maxima under reversed threshold), with constant depending on s. A general-position continuous pseudoline bank with each pair crossing at most once, with strict sign reversal and unique pairwise crossing positions, has the same one-function-per-label proof, but we rely on affine strictification for arbitrary degeneracies.
+
+This is a **sublogarithmic** upper; we do not claim the loglog factor is necessary or that linear nets fail. Absolute values \(|a_i t+b_i|\) are maxima of two lines, so the bound covers their **exterior** thresholds, not their interior thin-distance strips \(|a_i t+b_i|<w\). It does not apply to general multi-crossing semialgebraic families merely because their parameter dimension is one. It is not a bound for arbitrary approximate double-contact curves in 217/218 or for all 3D ordinary balls.
+
+## 2. Strictification, fixed t domain and one-sided rank prefixes
+
+First choose one actual witness \((t,w,[a,b])\) for each of the finitely many distinct traces to be upper-bounded. For open tests lower its w slightly so every included/excluded height sign is strict; for closed tests raise w instead. Since the original block membership is determined by the rank interval, only the threshold inequalities for labels in that block need be preserved. Perturb every affine height (or each of the finitely many component lines) by a sufficiently small generic change of coefficients to preserve all these finite strict labels. A perturbed traced family may be larger than the original; hitting it on the same original labels is a valid upper bound. We can assume no parallel distinct lines, no triple concurrence, no two different relevant crossing abscissae equal (though only uniqueness of cross positions with a given line is needed), and choose a fixed compact t interval J containing every witness t in its interior with endpoints avoiding all pairwise crossings. Rank order is unchanged. For a min-of-s-lines label, a threshold can be strictified at the min value, so all component perturbations small enough preserve every original chosen trace. After perturbation included and excluded strict witness signs suffice for both conventions.
+
+First restrict the queries to initial rank prefixes \(i≤u\) for u=0,…,N, rather than arbitrary intervals. A sample S yields a sequence of lower envelopes of its sampled lines restricted to that prefix, as u increases and labels in S are inserted in their fixed order. At any cutoff u, the lower envelope is formed by at most one connected t interval per present line (over J), because the set where it is ≤every other line is an intersection of half-intervals. Distinct support lines share only actual crossing endpoints. No line can attain an isolated minimum without an associated nondegenerate support interval in this generic position (no triple concurrence, no crossing at domain endpoint). The empty envelope before first insertion is treated as a single full-J sentinel.
+
+For each active support line L, its exact closed interval K in J can only shrink as more sampled labels are inserted. A **lifespan cell** is a maximal consecutive range of prefix cutoffs over which L is present and that exact interval K is its support interval, with K nondegenerate. One may have several lifespans for one L as its interval boundaries change. Distinguish the endpoint identity of each active interval (another support line for internal t endpoints, fixed domain endpoint otherwise). For a min-of-lines label the individual component lines are tracked, with their common original label and position; all components of a sampled label are inserted at that label's cutoff.
+
+The total number of lifespan cells over all prefixes of S is \(O(s|S|+1)\). For a single new line, its strict-below-old-envelope region in J is an interval (intersection of its pairwise strict-below regions), possibly empty. On this interval it becomes the new lower envelope. This creates at most one new support interval, clips at most two old intervals at the two ends, and removes any others wholly inside. Removed intervals cannot recur, since lines are only added. A boundary shape change of an old support interval requires a new lifespan; there are at most two such partial changes per insertion. Hence at most three new cells per inserted component line, plus the empty sentinel. For simultaneous insertion of a group of s components, process them hypothetically one at a time to bound the number of changes; the actual discrete prefix states before/after whole-label insertion can only have fewer new lifespans. All intervals considered have connected domains, so an old interval cannot split into two by an insertion (the new line's comparison against it is a half-interval). This special property fails in general for multi-crossing curves.
+
+## 3. Exact appearance condition for a canonical lifespan
+
+We give it for one line per label, then note the group extension. A potential nonempty cell record is a supporting line L of label i, its closed support interval K=[\(\alpha,\beta\)]⊂J, the beginning prefix index v and ending before index e (lifespan u=v,…,e−1), plus the identities \(j_\alpha,j_\beta\) of the opposing lines at any internal endpoints of K. If the endpoint equals a domain boundary no opposing line is needed. The final endpoint e is either the actual next sampled label that changes/removes the interval, or e=N+1 (lifetime through last cutoff). A potential record is required to occur for at least one sample. All recorded objects are therefore consistent with a true generic lower envelope.
+
+Define
+- \(D(T)\): label i, the opposing labels at internal \(\alpha,\beta\), and e if e≤N. Thus \(|D(T)|≤4\).
+- \(C(T)\): every original label j of index j<e whose height is **strictly below** the supporting line somewhere on K.
+
+Then D and C are disjoint, since in the original occurring sample that lower envelope is valid on K at cutoff e−1. The exact appearance criterion is
+\[
+             T\text{ occurs on sample }S
+                \quad\Longleftrightarrow\quad
+                    D(T)\subset S,\quad C(T)\cap S=\varnothing .  \tag{3}
+\]
+Necessity is immediate.
+
+To prove sufficiency including maximal lifetimes, first observe in the original occurrence that its start index v is the maximum of label i and the opposing-label indices at internal K endpoints. The support line has to be present, and at each non-domain endpoint the unique opposing line must have been inserted to impose that endpoint. Conversely as soon as all of these supporting/endpoint labels are present, they restrict the interval of L to be at most K; all other then-present lines are above or equal on K (they were also present at cutoff e−1). Hence its interval is exactly K from that moment. Before the last such label is inserted, either L is absent, or some internal endpoint has lost its unique opposing line. In the latter case, if L is present, its interval extends strictly beyond that endpoint: the remaining finitely many present lines are all ≥L on K and strictly above L at the lost endpoint by no triple concurrence (the other internal endpoint, if any, is distinct). By continuity a little extension is possible. The endpoint lies in the interior of J, giving room. Therefore the same K cannot have been present earlier. This proves the assertion about v.
+
+Now for any S satisfying the right side of (3), all the defining support/endpoint labels are present by v, and restrict L's interval to K. There is no sampled line of index <e below L on K. Hence at each prefix from v through e−1, K is precisely its lower support interval with the same unique endpoint identities. The previous argument also prohibits the same K before v. At e if real, the recorded inserted line was known in the original occurrence to be strictly below L somewhere on K, because its insertion changed the nondegenerate interval. Mere equality at a single t endpoint cannot effect a change under generic crossing positions: at an internal endpoint it would create a triple concurrence, at a domain endpoint an avoided boundary crossing, and at an interior point a strict crossing gives a region below. Thus the presence of e in S ensures the same K ends there. If e=N+1 no further cutoff exists. Monotonic shrinking prohibits a later recurrence of the same exact interval after it has changed. This proves (3).
+
+The empty-prefix sentinel cell records e of the first sampled label (or N+1), with \(D=\{e\}\) if real, \(C=\{j<e\}\). It is present exactly when this D/C condition holds. It has interval J and lifespan prefix 0,…,e−1. These potential records are finite over all sample subsets.
+
+For multiple affine components per label, the record keeps component identity for L and its internal opposing lines but D contains their original labels. Generic crossings again identify a unique opposing component at each internal boundary. Its label insertion index equals the first prefix where it is available; all same-label components are inserted simultaneously. The start v is still the maximum of the original indices of L and the opposing components, because before the latest missing original label its defining component is absent and there is no other component crossing L at that endpoint. If the latest index is L itself, the active component was absent earlier. If multiple defining components share the same latest index, the same reasoning applies to any missing internal endpoint when L already present. The final label e changes the interval iff some one of its components is strictly below L on K. In C include any label j<e having at least one component strictly below L somewhere on K. Thus the proof of (3) is unchanged, \(|D|≤4\) counts original labels (not component lines), and all samples/repairs operate on original labels. The cell count is O(s|S|+1) as above.
+
+**Whole conflict.** If a query (t,w,initial prefix u) misses S, then at its cutoff window there is a support cell with t∈K and u in its lifespan, or the sentinel if no sampled label present. In the nonempty case absence of sampled hits implies \(w≤L(t)\) in the open convention after strictification. Every hit label j has j≤u<e and some component below w≤L(t), thus j∈C(T). The sentinel C includes all prefix labels. Therefore the whole missed prefix trace lies in one C. At a crossing any one of the incident support cells suffices, since K includes its endpoint. For the perturbed family we use open threshold; every original closed trace was retained as a strict open trace. Suffixes are treated by reversing rank order, without changing any geometry.
+
+## 4. Combine prefixes and suffixes through a balanced fixed index tree
+
+Let \(h=\lceil k/2\rceil\). For k small (say k≤4) take all N labels. Otherwise build a balanced binary tree on the original fixed label order, splitting contiguous blocks into two nearly equal halves, stopping when a block has size <h. The tree is fixed **independently of the random sample**. Its depth is O(1+ln(N/h)); its total number of blocks is O(N/h) because every stopped nonempty block has size at least (h−1)/2 when obtained by splitting a parent of size≥h, except the trivial root case. Use all nontrivial child blocks (or all tree blocks) as subproblems, and in each block consider both its prefix and suffix clipped families. Blocks with size<h can be discarded, since they cannot contain h hits anyway.
+
+For any rank interval [a,b] on the original labels that is k-heavy for a threshold (t,w), it cannot lie completely inside a stopped block. Choose the lowest tree block whose two children contain its two endpoints in different children. Its left part is a suffix within the left child, and its right part a prefix within the right child. Their selected label sets are disjoint and together the original selected range. At least one part contains at least h labels. Thus **only a constant factor threshold split** is needed, not a decomposition into logarithmically many small canonical intervals with a logarithmic threshold loss. Repairing every h-heavy prefix/suffix subquery in the chosen tree blocks suffices for all k-heavy original ranges.
+
+At a shared Bernoulli label sample of probability p', the expected total number of canonical cells of all these subproblems is
+\[
+                           O_s(p' N (1+\ln R)+R).                 \tag{4}
+\]
+Indeed at each tree depth the disjoint blocks together have at most the total sample size; sum the O(s|S_block|+1) bound over O(1+lnR) depths and O(R) blocks, counting both orders. Empty blocks contribute a sentinel cell and are fully included in the count. Shared samples are essential: we do not sum independent sample budgets at each depth.
+
+## 5. Shared sampling and repairs
+
+The original range system and each of its prefix/suffix restrictions have bounded VC dimension (depending on s). On c labels there are at most \(O((s c)^2)\) component crossing positions in t, producing that many open sectors and endpoint times; in each state the component height order is fixed (with ties at endpoints), so threshold w gives at most sc+1 active subsets. Rank prefix/suffix supplies at most c+1 choices, or arbitrary interval at most (c+1)^2. Thus a polynomial trace-count bound. Consequently repair any conflict list C with |C|≥h using a standard VC strong net on its original labels at threshold h, cost at most \(C_s (|C|/h)(1+\ln(|C|/h))\).
+
+Take a single shared Bernoulli sample with
+\[
+ p=1-e^{-B/h},\quad p'=p/(B+1),\quad
+       B=\ln L+8\ln(2+\ln L)+B_0,\qquad L=2+\ln(4R),
+\]
+where fixed \(B_0\) makes B≥4. Then for every tree subproblem, (3) gives exact occurrence probabilities and \(|D|≤4\). The same comparison as 209/218 yields
+\[
+                  \frac{\Pr_p(T)}{\Pr_{p'}(T)}
+                      ≤(B+1)^4 e^{-(B-2)|C|/h}.
+\]
+For x=|C|/h≥1, the product of its right side with \(x(1+\ln x)\) is at most a constant times \((B+1)^4e^{-B}\). Summing over all potential cells in all tree prefix/suffix families, using (4), bounds total expected repair by
+\[
+                 C_s(B+1)^4 e^{-B}(p' N L+R).
+\]
+Since \((B+1)^4 e^{-B}L=O(1)\) (in fact tends to zero), this is \(O_s(p'N+R)\). The shared original sample cost is pN≤BN/h=O(R(1+\ln L)), and by §4 and the whole-conflict property all missed k-heavy queries are repaired. Hence an expected-size outcome of \(O_s(R(1+\ln\ln(4R)))\) exists, proving (2). This argument needs neither a range-specific universe reduction nor a separate sample at every depth; both would obscure the sublogarithmic count.
+
+For a general-position single-crossing continuous pseudoline bank, each pair's strict-below set is still a half-interval (or all/empty), and distinct internal support crossings have the same uniqueness and true sign-change property. Thus the cell count and appearance proof apply verbatim on a fixed t interval, and the crossing-order bound for VC likewise works. If original pseudolines have tangencies, simultaneous crossings or degeneracies that cannot be generically perturbed preserving the single-crossing property, no extension is inferred from the affine proof without a separate strictification.
+
+## 6. Geometric significance and open extension
+
+This may be viewed as a nontrivial one-sided robustness extension of 218's exact one-parameter contact-curve incidence model: the threshold w can change continuously, and the rank clipping adds two independent query endpoints. In particular the lower-envelope types from true one-sided affine distance comparisons, and finite minima of these (exterior/one-sided variants), retain sublog net cost even with arbitrary additional rank-interval clipping. This gives another natural class of one-parameter approximate contact mechanisms that cannot yield the full logarithm required by the free short-bit hard stock. It also gives a general combinatorial/algorithmic strong-net lemma independent of curve contact geometry.
+
+However, interior strip thresholds such as \(|a_i t+b_i|<w\), or arbitrary two-crossing semialgebraic height functions, are not covered: a new such graph can change the old lower envelope on multiple disconnected intervals, and the incremental prefix lifespan count may be superlinear. Nor is a general near-double spherical power proved to reduce to our one-sided model. Therefore this result does not settle the actual ordinary free C1/C2 problems. A sharp characterization of the height families allowing near-linear incremental lower-envelope complexity, and whether actual contact residual pencils satisfy a useful subclass, is a separate structural direction.
+
+The independent controls use finite rational affine line banks in general position, compute actual continuous lower-envelope intervals via exact half-interval intersections for every sample and prefix, build maximal lifespans, check appearance iff (3) over all subsets, and verify all exact finite clipped queries missed by sample have their whole label trace in one appropriate prefix or suffix conflict. Exact Bernoulli occurrence checks supplement the geometric counting.

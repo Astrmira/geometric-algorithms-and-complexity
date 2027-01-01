@@ -1,0 +1,3 @@
+# Independent audit
+
+Verified finite strictification, interval monotonicity of incremental lower envelopes, lifespan maximality encoded by at most four defining labels and canonical conflict, whole missed-prefix capture, balanced-tree two-part heavy split, and common Bernoulli repair leading to O(R(1+loglog(4R))). All three artifact hashes and native full JSON matched 1,149,155 checks including 24,762 exact lifespans and 365,312 occurrence iff tests. Applies to one-sided affine or minima of boundedly many heights (maxima with reversed threshold), not arbitrary interior two-sided distance strips or free balls.
