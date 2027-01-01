@@ -1,0 +1,30 @@
+{
+  "scope": "complete true central a=b3,d1 original upper and sharpness within actual fully saturated S/V; general strip-critical geometry; deficient boundaries remain",
+  "files": {
+    "full_boundary_strip_controls.py": {
+      "bytes": 6477,
+      "sha256": "b8a465aa4a432cbb111d7283556e85cbf8d5dfe38fa66d462d3bc992d1beae24"
+    },
+    "full_boundary_strip_controls.out": {
+      "bytes": 2510,
+      "sha256": "ce32cd636fe108d3373d039c3264fdae4e54af3bf4b025f432fa03c892484595"
+    },
+    "proof.md": {
+      "bytes": 9179,
+      "sha256": "1a659852dd25ad5d397ebde17b5124e24ea305c02f693a14d3b38aa7af0ff5b7"
+    }
+  },
+  "controls": {
+    "stocks": 36,
+    "points": 900,
+    "witnesses": 102,
+    "actualPrepend": 18,
+    "rawCentralAndTranspose": true
+  },
+  "replay": "python3 full_boundary_strip_controls.py > replay.out; cmp replay.out full_boundary_strip_controls.out",
+  "dependencies": [
+    "d1-full-rank-boundary-dual (prior research packet)",
+    "d1-augmented-boundary-critical-tracks (prior research packet)",
+    "sector-d1-height-phase (prior research packet)"
+  ]
+}
