@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 03:27 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 03:38 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 92 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 100 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -138,3 +138,14 @@
 - [固定真实20点整个保凸射影轨道扩张排除](./2027-01-02-nonrigid20-projective-orbit-exclusion/)
 - [379工具的三条严格方法局限](./2027-01-02-spectral-method-boundaries/)
 - [随价格变化的真实cap profile高价格充分条件](./2027-01-02-variable-cap-high-cost-weighted/)
+
+## 03:38 增补
+
+- [相容G2旧等式表任意插入饱和](./2027-01-02-compatible-g2-equality-saturation/)
+- [主仓库中心corona p=0 对所有K的全Hall匹配](./2027-01-02-corona-central-hall/)
+- [一个近中央27占位纯秩独立RUP排除（含完整证书）](./2027-01-02-gates27-one-swap-rank-certificate/)
+- [无限饱和d1构型无普通M/M投影](./2027-01-02-infinite-saturation-nonrigidity/)
+- [中轨高度2、无孤点G2锐质量](./2027-01-02-middle-height-two-no-isolation/)
+- [中轨完备任意分层G2锐质量](./2027-01-02-middle-ordinal-sum-budget-two/)
+- [实际无4-cap任意零/≥5价格混合完全闭合](./2027-01-02-no4cap-high-right-tail-closure/)
+- [小预算锚隙全部等式插入饱和](./2027-01-02-small-pinned-gap-equality-saturation/)
