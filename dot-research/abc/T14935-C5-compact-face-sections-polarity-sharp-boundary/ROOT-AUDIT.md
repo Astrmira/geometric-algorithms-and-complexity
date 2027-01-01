@@ -1,0 +1,3 @@
+# Root independent proof audit
+
+Source proof digest matched. Reviewed supporting-face inheritance, finite nondegenerate edge/facet counting and planar extreme-point closedness, exact two-ball section collapsing positive-dimensional exposed faces and fixed remaining factors, sharp R4 rational sequence, planar parallel body smooth supporting normals and polarity failure, local transverse chart using Hausdorff direction/centroid continuity and invariance of domain. Derived from background research observation and independently expanded by C5 worker. This is a structural byproduct of EXT-006, not another externally posed open-problem closure. Proof-only; no native numeric test or priority claim.
