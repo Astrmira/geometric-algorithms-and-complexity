@@ -1,0 +1,11 @@
+{
+  "scope": "Any a,b≥1 real GP d=1, full actual S,V (or two specified augmented ladders) yields convex length a+b+r_D−2 for every common-small type D with actual S,V endpoints. At K=a+b full actual S,V excludes all middle; previous theorem separately excludes W. Not unrestricted deficiency result.",
+  "proof": "proof.md",
+  "verifier": {
+    "source": "verify.py",
+    "size": 1539,
+    "sha256": "01f3fdff52069f5b03b9589d520fb747a03a67e1db38321d952b7b3ae973c8b2",
+    "native_output": "EXACT PASS 64 12869 417525"
+  },
+  "controls": "All a,b=1..8, all 12,869 common ideal types, exact 417,525 assertions of nested ladder rank min/max, cross boundary differences and zero cases. Not physical stock search; theorem analytic."
+}
