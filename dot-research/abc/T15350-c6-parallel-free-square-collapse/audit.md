@@ -1,0 +1,1 @@
+Root reviewed link forest Euler count, side incidence and simultaneous distinct free-side selection, geometric decay of remaining squares and k≤2 corner argument. Native exact replay MATCH, 66048 graph controls, 126891 squares and 380673 reverse attachment sides. No bound on PL triangulation size or assertion of straight geometric realization.
