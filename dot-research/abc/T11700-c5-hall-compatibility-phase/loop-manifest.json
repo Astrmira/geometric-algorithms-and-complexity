@@ -1,0 +1,165 @@
+{
+  "scope": "actual generic local 3D finite curve clusters; free H16 remains open",
+  "source": {
+    "path": "verifier.py",
+    "sha256": "c61358a4a9781a12ea3998a4e76084757d106c94c92873b5f37282424328c977"
+  },
+  "proof": {
+    "path": "proof.md",
+    "sha256": "9a5f0597b0f7eeea97dd56fa64d6c2aa755c1998043857da703ec8003ad5c13b"
+  },
+  "records": [
+    {
+      "file": "stock-0.json",
+      "raw_sha256": "77b73f7bf8edded1dac99a2e059d9a1b91d2f2f242586d45ca9cc182698d80cd",
+      "raw_bytes": 3388,
+      "S": [
+        5,
+        3,
+        3
+      ],
+      "det4": 330,
+      "det5": 462,
+      "endpoint_miss": 23,
+      "kind": "complete-loop",
+      "loops": [
+        0,
+        1,
+        2
+      ],
+      "patterns": 21,
+      "products": 261,
+      "q": 3,
+      "traces": 562,
+      "types": 36
+    },
+    {
+      "file": "stock-1.json",
+      "raw_sha256": "7dd4ca2bf5c5788f53aa0fd9047692ed71109c0ad68258b5049adbdaff921784",
+      "raw_bytes": 5770,
+      "S": [
+        5,
+        3,
+        3
+      ],
+      "det4": 330,
+      "det5": 462,
+      "endpoint_miss": 22,
+      "kind": "complete-loop",
+      "loops": [],
+      "patterns": 21,
+      "products": 244,
+      "q": 3,
+      "traces": 562,
+      "types": 36
+    },
+    {
+      "file": "stock-2.json",
+      "raw_sha256": "c4ebdc5d84e455e55f89785a23a09febb7b0350b46842503aee81b6af2d5866d",
+      "raw_bytes": 5125,
+      "S": [
+        5,
+        3,
+        3
+      ],
+      "det4": 330,
+      "det5": 462,
+      "endpoint_miss": 22,
+      "kind": "complete-loop",
+      "loops": [
+        1
+      ],
+      "patterns": 21,
+      "products": 245,
+      "q": 3,
+      "traces": 562,
+      "types": 36
+    },
+    {
+      "file": "stock-3.json",
+      "raw_sha256": "c1836d89dd6af5c292f470d41aa4e7529937df51e15b1f11a65d241b302e94de",
+      "raw_bytes": 4031,
+      "S": [
+        5,
+        3,
+        3
+      ],
+      "det4": 330,
+      "det5": 462,
+      "endpoint_miss": 23,
+      "kind": "complete-loop",
+      "loops": [
+        0,
+        2
+      ],
+      "patterns": 21,
+      "products": 260,
+      "q": 3,
+      "traces": 562,
+      "types": 36
+    },
+    {
+      "file": "stock-4.json",
+      "raw_sha256": "9502db6cabb0bbb2bbb3c9710e94bd8364daffb868727b94987308ddb380fbff",
+      "raw_bytes": 7910,
+      "S": [
+        5,
+        3,
+        3,
+        3,
+        3
+      ],
+      "det4": 2380,
+      "det5": 6188,
+      "endpoint_miss": 41,
+      "kind": "complete-loop",
+      "loops": [
+        1,
+        3,
+        4
+      ],
+      "patterns": 126,
+      "products": 619,
+      "q": 5,
+      "traces": 3214,
+      "types": 196
+    },
+    {
+      "file": "stock-5.json",
+      "raw_sha256": "fe5c0b59705c3bc28fd71159faf814f73d4324e5a760be3a46c2ae47a9b4809f",
+      "raw_bytes": 9487,
+      "S": [
+        5,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "det4": 4845,
+      "det5": 15504,
+      "endpoint_miss": 53,
+      "kind": "complete-loop",
+      "loops": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "patterns": 252,
+      "products": 874,
+      "q": 6,
+      "traces": 6196,
+      "types": 378
+    }
+  ],
+  "totals": {
+    "types": 718,
+    "patterns": 462,
+    "det4": 8545,
+    "det5": 23540,
+    "traces": 11658,
+    "products": 2503,
+    "endpoint_miss": 184
+  }
+}
