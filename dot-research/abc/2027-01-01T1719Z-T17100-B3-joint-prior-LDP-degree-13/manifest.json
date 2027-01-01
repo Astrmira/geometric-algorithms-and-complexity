@@ -1,0 +1,42 @@
+{
+  "title": "B3 joint prior LDP, first-order distortion and exact degree-13 transition",
+  "scope": "All bounded prescribed degree spectra: original joint degree-conditioned hidden class fractions satisfy full LDP. Fixed mean-four 3/K family prior TV=o(1) for K<=12 and TV→1 with nonvanishing prior displacement for K>=13. Not detection or reduction.",
+  "replayAssembly": {
+    "name": "prior-transition-replay.js",
+    "sha256": "53c86976790219ac4213be304d8b51626688fa911c89b8d62fd4f1360de1a84f",
+    "bytes": 61895,
+    "parts": [
+      "replay-part-1.txt",
+      "replay-part-2.txt",
+      "replay-part-3.txt"
+    ],
+    "command": "cat replay-part-1.txt replay-part-2.txt replay-part-3.txt > prior-transition-replay.js; node prior-transition-replay.js"
+  },
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "bbd2e247f4232a28d764b98e230577c8645e056f22e2c92d8f0df84d98200786",
+      "bytes": 22254
+    },
+    {
+      "name": "replay-part-1.txt",
+      "sha256": "e5c3c2702cc837aae4272bddd25b368eeabc0aa435d5188dfa2853c1cd1edd15",
+      "bytes": 23986
+    },
+    {
+      "name": "replay-part-2.txt",
+      "sha256": "c4920134c77acfda58fd8cf2a4a3a385ec65988bb3fd50445c60db9bdc1169a3",
+      "bytes": 23969
+    },
+    {
+      "name": "replay-part-3.txt",
+      "sha256": "4ee0bd2f58fceabd4043863a03c940debe03389ed67a8e0169496a80aeaf9c3b",
+      "bytes": 13940
+    },
+    {
+      "name": "prior-transition-native.json",
+      "sha256": "72516f710b5790030da2a2ce69dc7d9d6d4089cfd425c15a9d05b3b735a6e131",
+      "bytes": 369
+    }
+  ]
+}
