@@ -1,0 +1,2 @@
+# Freeze manifest
+Four files, execute python3 verify.py; compare parsed replay. 24 actual planar stocks, 2370 centroid nodes, 1482 initial approximate queries (132 exact-match terminal),1350 exact queries, 6363 exact-pass gate distances +3350 initial gates on nonzero cases,150 true near branching centroids, max exact visits15, max input n512; 160 k≤1 queries with185 exact gate reads. Every branching threshold and explicit leaf/visit bound exact. Not a general planar NN priority claim; same real topology-native index.
