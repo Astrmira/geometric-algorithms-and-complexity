@@ -1,0 +1,494 @@
+{
+  "rankCensus": {
+    "pairs": 576,
+    "feasible": 151,
+    "infeasible": 425,
+    "vertices": 40898
+  },
+  "classes": 29,
+  "byClass": [
+    {
+      "key": "000100110111",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 38
+    },
+    {
+      "key": "000100110112",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 24
+    },
+    {
+      "key": "000100110122",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 95
+    },
+    {
+      "key": "000100110222",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 5
+    },
+    {
+      "key": "000100111112",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 42
+    },
+    {
+      "key": "000100111120",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 48
+    },
+    {
+      "key": "000100111122",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 152,
+      "module": [
+        1,
+        2,
+        3
+      ],
+      "quotient": [
+        1,
+        0
+      ],
+      "rankWitness": [
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "000100111220",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 90
+    },
+    {
+      "key": "000100111222",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 48,
+      "module": [
+        2,
+        3
+      ],
+      "quotient": [
+        2,
+        0,
+        1
+      ],
+      "rankWitness": [
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "000100120121",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 0
+    },
+    {
+      "key": "000100120122",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 0
+    },
+    {
+      "key": "000100120222",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 52
+    },
+    {
+      "key": "000100121122",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 94,
+      "module": [
+        2,
+        3
+      ],
+      "quotient": [
+        2,
+        0,
+        1
+      ],
+      "rankWitness": [
+        [
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "000100121220",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 58
+    },
+    {
+      "key": "000100121222",
+      "mode": "prime",
+      "checks": 240,
+      "minSurplus": 88
+    },
+    {
+      "key": "000100220221",
+      "mode": "twoColor",
+      "checks": 240,
+      "minSurplus": 67
+    },
+    {
+      "key": "000100221222",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 62,
+      "module": [
+        0,
+        1
+      ],
+      "quotient": [
+        0,
+        2,
+        3
+      ],
+      "rankWitness": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          0
+        ],
+        [
+          7,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "000101121120",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 104,
+      "module": [
+        1,
+        2,
+        3
+      ],
+      "quotient": [
+        1,
+        0
+      ],
+      "rankWitness": [
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "000101121122",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 21,
+      "module": [
+        2,
+        3
+      ],
+      "quotient": [
+        2,
+        0,
+        1
+      ],
+      "rankWitness": [
+        [
+          6,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "000101121220",
+      "mode": "prime",
+      "checks": 240,
+      "minSurplus": 147
+    },
+    {
+      "key": "000101121222",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 41,
+      "module": [
+        2,
+        3
+      ],
+      "quotient": [
+        2,
+        0,
+        1
+      ],
+      "rankWitness": [
+        [
+          6,
+          5,
+          0
+        ],
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "000101122120",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 0,
+      "module": [
+        1,
+        2
+      ],
+      "quotient": [
+        1,
+        0,
+        3
+      ],
+      "rankWitness": [
+        [
+          4,
+          4,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          9,
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "000101222120",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 24,
+      "module": [
+        1,
+        2
+      ],
+      "quotient": [
+        1,
+        0,
+        3
+      ],
+      "rankWitness": [
+        [
+          4,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "000102222111",
+      "mode": "prime",
+      "checks": 240,
+      "minSurplus": 120
+    },
+    {
+      "key": "001101121200",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 0,
+      "module": [
+        0,
+        1
+      ],
+      "quotient": [
+        0,
+        2,
+        3
+      ],
+      "rankWitness": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          4,
+          0
+        ],
+        [
+          7,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "001101121220",
+      "mode": "prime",
+      "checks": 240,
+      "minSurplus": 27
+    },
+    {
+      "key": "001101221220",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 0,
+      "module": [
+        2,
+        3
+      ],
+      "quotient": [
+        2,
+        0,
+        1
+      ],
+      "rankWitness": [
+        [
+          6,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "001201211200",
+      "mode": "contract",
+      "checks": 240,
+      "minSurplus": 18,
+      "module": [
+        0,
+        1
+      ],
+      "quotient": [
+        0,
+        2,
+        3
+      ],
+      "rankWitness": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0
+        ],
+        [
+          6,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "key": "001201211220",
+      "mode": "prime",
+      "checks": 240,
+      "minSurplus": 28
+    }
+  ],
+  "twoColor": 12,
+  "contract": 12,
+  "prime": 5,
+  "inputs": 6960,
+  "faceEqual": 23040,
+  "compositionEqual": 2880,
+  "strictFaces": 46
+}
