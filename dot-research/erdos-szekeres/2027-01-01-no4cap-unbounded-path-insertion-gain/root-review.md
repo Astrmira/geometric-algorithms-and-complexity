@@ -1,0 +1,3 @@
+# Root independent review
+
+Independent hosted exact BigInt replay matched complete JSON across four explicit real integer stocks through a=10,b=20, including all GP and endpoint rank checks. The analytic cross-slope formula differs from q+a by strictly between 0 and 1; consecutive mixed edges therefore cannot form a four-point cap. The two strictly convex blocks meet at i with a downward slope break. Every h→j cup has at most a edges and a cap of two edges exists, giving exact insertion gain b−1, unbounded even with fixed a=1. This excludes imposing only actual no-4-cap to obtain a uniform individual insertion-gain bound, not the weighted path theorem or the proven D2 no-4-cap coefficient result.
