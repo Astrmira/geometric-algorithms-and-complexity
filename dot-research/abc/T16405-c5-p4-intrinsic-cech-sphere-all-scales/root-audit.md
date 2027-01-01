@@ -1,0 +1,3 @@
+# Independent root analytic audit
+
+Checked actual augmented moment PSD domain and prior continuous finite section T16095, exact p4 intrinsic center-cost g, normalized mean comparison at common witness for g<0 (strict a≤0), null direction at every moment-boundary point and concavity outward from excluded central maximum. Low/high/final phases and strict/closed endpoints, common deformation targets, transition null by dimension and natural finite-support comparison verified. Complete p4 Euclidean chordal sphere Čech case; together with T16095 VR both full p4 branches, not all p or intrinsic geodesic sphere. No priority claim.
