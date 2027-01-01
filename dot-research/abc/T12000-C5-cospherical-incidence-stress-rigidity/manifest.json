@@ -1,0 +1,92 @@
+{
+  "scope": "generic first-order physical resolution of co-spherical degeneracies, all spheres or chosen subset; no all-empty Delaunay obstruction assertion",
+  "files": {
+    "proof": "5c8c05b70da32fc6984ca43bfdb0a1db7687f5c292477f4c88464075b4c74c68",
+    "two_ring_rigidity": "c64484c6b67dadeaa983b445e654dbeba7f7e6259a8d0887e951ac0d414248b2",
+    "generator": "4d9310707b530c0bb1577a9c70076e6f4c5a5c496a143b228a70d678faf2f22e",
+    "audit": "ed9cfee78491b3f6d1b95bbf8e2d10e0f94f1971add9fe8e0df41b8ab7c210a2"
+  },
+  "records": [
+    {
+      "id": "rings",
+      "file": "rings.json.gz.b64",
+      "base64_sha256": "8dc7a056bd8c0c8d4594337d96fa5b1ad4eab3abc0d3b0f5e7b87507d3b41bba",
+      "raw_sha256": "4609affab2baa314541f09375d6ce6ab37b608b6370db7150ccd0e101a0779f2",
+      "raw_bytes": 46733,
+      "audit": {
+        "circle_count": 74,
+        "id": "rings",
+        "nonzero_stress_support": 16,
+        "quotient": 82,
+        "rank": 24,
+        "zero_circuits": 212
+      },
+      "all_zero_circuits": 212,
+      "circles": 74,
+      "physical_rank": 24,
+      "quotient": 82,
+      "relation_support": 16,
+      "stress_dim": 58
+    },
+    {
+      "id": "single3",
+      "file": "single3.json.gz.b64",
+      "base64_sha256": "574aab51145051f813f7eee5388346b9fccee52b814d689fb4e5263b1edf4e37",
+      "raw_sha256": "c74bb22844821da39e277a175f973c5babd62e820afc9e103a580f7881ef6d6f",
+      "raw_bytes": 7644,
+      "audit": {
+        "actual_lift_checks": 168,
+        "circle_count": 1,
+        "id": "single3",
+        "quotient": 3,
+        "rank": 3,
+        "resolutions": 8,
+        "zero_circuits": 21
+      },
+      "actual_resolutions": 8,
+      "physical_rank": 3,
+      "quotient": 3,
+      "zero_circuits": 21
+    },
+    {
+      "id": "transverse2",
+      "file": "transverse2.json.gz.b64",
+      "base64_sha256": "1b514d9892da0beb0ea52b2ec031b357492662d2fac9e7a5b7c75a7f439e7142",
+      "raw_sha256": "35b0db1eb1b9b48e94ad138cf7bc827005a73fed46be64a103e6d2c70c518260",
+      "raw_bytes": 1922,
+      "audit": {
+        "actual_lift_checks": 60,
+        "circle_count": 2,
+        "id": "transverse2",
+        "quotient": 2,
+        "rank": 2,
+        "resolutions": 4,
+        "zero_circuits": 2
+      },
+      "actual_resolutions": 4,
+      "physical_rank": 2,
+      "quotient": 2,
+      "zero_circuits": 2
+    },
+    {
+      "id": "tangent2",
+      "file": "tangent2.json.gz.b64",
+      "base64_sha256": "bfa72aace1410c2451bf583c579d1627ff6e1f92e79dd94e6c9c111aae30c00f",
+      "raw_sha256": "3064061973d250f82412bef3deef8f6270910ff085f14d6b716a2d7c59a3e357",
+      "raw_bytes": 2141,
+      "audit": {
+        "actual_lift_checks": 140,
+        "circle_count": 2,
+        "id": "tangent2",
+        "quotient": 2,
+        "rank": 2,
+        "resolutions": 4,
+        "zero_circuits": 2
+      },
+      "actual_resolutions": 4,
+      "physical_rank": 2,
+      "quotient": 2,
+      "zero_circuits": 2
+    }
+  ]
+}
