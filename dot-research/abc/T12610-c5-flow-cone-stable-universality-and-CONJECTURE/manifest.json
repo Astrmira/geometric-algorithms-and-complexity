@@ -1,0 +1,41 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "b2c5b782ff83757f442092329c36eb647ccd51d051367aa938c9498fee3598a2",
+      "bytes": 11332
+    },
+    {
+      "path": "rp2-control.py",
+      "sha256": "5cb09a1c6af240ab80bc858c8720e5437f3484b5b25b5722956d1b92b9a29a20",
+      "bytes": 3371
+    },
+    {
+      "path": "rp2-control.json",
+      "sha256": "318de4cdc8dd7b7d61559fea0ff7e354dfd623d317e7bac85d407fab7b1b69b6",
+      "bytes": 449
+    }
+  ],
+  "base": "../T12560-c5-flow-cone-exact-integral-link-topology/",
+  "replay": [
+    "python3 rp2-control.py"
+  ],
+  "results": {
+    "general_stable_wedge": true,
+    "abstract_degree_3_shared_graph_universality": true,
+    "balanced_private_root_arcs_m_ge4": true,
+    "abstract_direct_integral_cohomology_summands": true,
+    "real_Delaunay_torsion_universality": "UNPROVED conjecture, candidate maximum cell contacts11",
+    "rp2_control": {
+      "graph_vertices": 2938,
+      "fixed_arcs": 3626,
+      "optional_arcs": 31,
+      "optional_ghosts": 34537,
+      "all_fixed_reachability_pairs": 961,
+      "cycle_tests": 36657,
+      "balanced_m": 13,
+      "link_torsion_degree": 34564
+    }
+  }
+}
