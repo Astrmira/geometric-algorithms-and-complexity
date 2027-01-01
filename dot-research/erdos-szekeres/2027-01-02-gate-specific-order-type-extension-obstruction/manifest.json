@@ -1,0 +1,57 @@
+{
+  "title": "Specific real32 point order-type-preserving single-inner opposite-gate extension impossible",
+  "scope": "27 projection insertion possibilities, fixed old 32 labeled order type only; genuine checked aggregate RUP; not full ES upper",
+  "files": {
+    "proof.md": {
+      "bytes": 5806,
+      "sha256": "42ac49e58473f6413279565fbb7c89235fe71f3a633c4f6ce577a4d1c5fc7fa6"
+    },
+    "check.py": {
+      "bytes": 1819,
+      "sha256": "11aa4992a144b9ba2b7cfc86a0c500cfcfe3eefb79eae808b161fc238c4776b4"
+    },
+    "actual-helper.py": {
+      "bytes": 2580,
+      "sha256": "fc0e534e7817be38f1ba41056820c1f916410ae225674bbd3c937b2b9903801d"
+    },
+    "build.py": {
+      "bytes": 7750,
+      "sha256": "8bd030c2ecfb196619ccdd5c221603f17b6e0a94f6b5ed665f3cb257aef3330e"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "build-extension.py": {
+      "bytes": 1562,
+      "sha256": "dc8417a549822998192899aea93180c9efcdfda3b0e18ecf7ee31e629e8cd21d"
+    },
+    "solve-extension.py": {
+      "bytes": 605,
+      "sha256": "424c9e99f1aa7f3ee26dfda26e547d69a18a9a9877ed3b6ed287a7ea7e3a8a95"
+    },
+    "rup-independent.cpp": {
+      "bytes": 2345,
+      "sha256": "db87962731504f0d4316e8cab8c3ab16a818ed5e3678d0b371a93daf5296f703"
+    },
+    "fixed26.json": {
+      "bytes": 59352,
+      "sha256": "28f5d502b5fa6582c1d373da8ae1312538c7e3d42a38f66371afbeeffbcaceb9"
+    },
+    "cores.json": {
+      "bytes": 27583,
+      "sha256": "dc751b2116d802aeab40b5dc1982cb4f75d9a514d6c92a7c98999d7c9e458db3"
+    },
+    "extension.drup": {
+      "bytes": 80275,
+      "sha256": "e5e364f88a719493649cc787c0964d38f08e694800746a578f93c0cc4bebb907"
+    },
+    "extension.solve.log": {
+      "bytes": 180,
+      "sha256": "2b106317b07aaacb7f0932edd88b4bc06a083a96c229dc236caa5098f1a870fb"
+    }
+  },
+  "base_sha256": "2a1f9e71ae4781ff1e81ae040b8e1f1d769c0402b1bd06119155b68eb5cbaefb",
+  "aggregate_sha256": "dc93fd80f9a6bd5bd73b08a6d06cc932c13cd16fa85419915d47253bd34b0c21",
+  "replay": "python check.py"
+}
