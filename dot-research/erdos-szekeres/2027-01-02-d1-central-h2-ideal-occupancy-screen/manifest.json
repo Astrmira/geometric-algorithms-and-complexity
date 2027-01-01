@@ -1,0 +1,63 @@
+{
+  "scope": "actual central h<=2,d1 K6, exact necessary ideal occupancy exclusion; residual abstract only",
+  "files": {
+    "central_ideal_occupancy.cpp": {
+      "bytes": 2766,
+      "sha256": "8b8bbbb94f7756c3557c92ed6813a35c349b45e3279a0f22bbe3f324c45869c1"
+    },
+    "central_ideal_occupancy.out": {
+      "bytes": 3298,
+      "sha256": "ed508202979219f585a421e077ed284494d34d134e93ff45a4733e51411bc505"
+    },
+    "central_ideal_occupancy_v2.cpp": {
+      "bytes": 3331,
+      "sha256": "e1a32d3d5ad8c227a06e83951f2fd50178096464c734a11fd572266ce6e97001"
+    },
+    "central_ideal_occupancy_v2.out": {
+      "bytes": 3298,
+      "sha256": "a02cc92f1b6169f3c57e2b41e0f4acf38e341aea88ce818358dac69d374e1d1f"
+    },
+    "central_ideal_occupancy_v3.cpp": {
+      "bytes": 5025,
+      "sha256": "1a52c5e1ad1407a4568156003faea57305a01c8921e67a4078082ea8434e8efb"
+    },
+    "central_ideal_occupancy_v3.out": {
+      "bytes": 3339,
+      "sha256": "9ae7bb8a9b5694b138352ed694af96e639369457df34f76d8b2ab31a5e03291a"
+    },
+    "central_ideal_occupancy_v4.cpp": {
+      "bytes": 7145,
+      "sha256": "48c0ddeeecbde45b73fa29e4d4b6555972af8013d5de58ca64696065e63007fd"
+    },
+    "central_ideal_occupancy_v4.out": {
+      "bytes": 3339,
+      "sha256": "929e857600eb76e0a735cc40d35f518c3d3f89566572924b7fb79d669429629d"
+    },
+    "proof.md": {
+      "bytes": 8294,
+      "sha256": "0a43f59c2598450d87daf260541744a45abb96ef5470f7e6ad7fb578c4ead39d"
+    },
+    "run.sh": {
+      "bytes": 458,
+      "sha256": "de75037286150b1e26922ba9956039672d6884518e71e30ef57802b54fa7ae91"
+    },
+    "analytic-addendum.md": {
+      "bytes": 1176,
+      "sha256": "ed5a7e5d8b5464417583aae4e9aa702f310fa077ca8e91f6a9f3159a75177584"
+    }
+  },
+  "counts": {
+    "all": 18662592,
+    "blocked1": 17226560,
+    "blocked2": 17274636,
+    "blocked3": 17346030,
+    "blocked4": 17355697,
+    "residual": 1306895,
+    "intervalBlockedFinal": 81061,
+    "intervalTestsFinal": 1850267
+  },
+  "replay": "sh run.sh",
+  "dependencies": [
+    "d1-full-rank-boundary-dual (prior geometric proof packet)"
+  ]
+}

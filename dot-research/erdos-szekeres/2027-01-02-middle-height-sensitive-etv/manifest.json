@@ -1,0 +1,30 @@
+{
+  "title": "Height-sensitive projective cap decomposition and exact central pinned profile at middle height two",
+  "status": "proved geometric reduction; central exact uses Schroeder 2026 Thm5.2; remaining ETV conditional",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "0763e796aa7340151f0f28f4db4c7ea5c8ae4be8c15cd24928ae386180097523",
+      "bytes": 10517
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "2520d571448bb3c4a670bd2f63869a63b6eea619423d2166b68cdce38d544d67",
+      "bytes": 9123
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "8c28d2469666e255f312f882d4a4427cbbe9fa0fe06d7d3a6166414d90ab496a",
+      "bytes": 395
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "f08bd1fd66ab54de39c8373c01730602f69ce1729e525d3fe2882649cc169a47",
+      "bytes": 425
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ]
+}
