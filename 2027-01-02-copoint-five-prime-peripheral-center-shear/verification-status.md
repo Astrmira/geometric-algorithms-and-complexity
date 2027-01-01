@@ -1,0 +1,1 @@
+Root independently reviewed the four-child nested map and all five-child face cases, ran `node check.js` in a fresh directory, and compared the complete JSON result against `control.json` (exact semantic match). This is the stated genuine five-root one-way prime only, not the other two or general macros.
