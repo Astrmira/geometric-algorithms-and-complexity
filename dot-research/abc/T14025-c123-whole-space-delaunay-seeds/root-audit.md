@@ -1,0 +1,1 @@
+Root all three original SHA256 matched. Native checker exit zero and byte-equal results.json; whole-space finite/infinite true seed conditional on exact nearest, constant list per site for fixed clearance, no full cavity or throughput claim.
