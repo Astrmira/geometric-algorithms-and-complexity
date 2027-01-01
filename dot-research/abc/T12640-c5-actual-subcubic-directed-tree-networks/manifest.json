@@ -1,0 +1,132 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "edc2b32f23d7737d12532e86d2c1a0db14099d2e922eefbc54b3f3f68b900eb7",
+      "bytes": 16303
+    },
+    {
+      "path": "port-interval.py",
+      "sha256": "1088d3e109ff2a06dcf5db0de16a607d04bb1919e39a501c021ef024518a7350",
+      "bytes": 4984
+    },
+    {
+      "path": "port-interval.json",
+      "sha256": "8845d33337db583667a04688c5c6eb7c53cd24fc32b8294e2834deabc40a5aaf",
+      "bytes": 1021
+    },
+    {
+      "path": "port-mod1.py",
+      "sha256": "836d8306256ff1778063d4f35c386dd6a060b0c296a227272814326b5fd674fa",
+      "bytes": 4065
+    },
+    {
+      "path": "port-mod1.json",
+      "sha256": "0dd99d57b0eb8379ae39a11fff892cdcdd5b1e57eae0556281bb4deb88255009",
+      "bytes": 382
+    },
+    {
+      "path": "port-mod2.py",
+      "sha256": "bff2ced174b5c41f92684144e552b7992cee75161d7c4fc882eb394347caa639",
+      "bytes": 4302
+    },
+    {
+      "path": "port-mod2.json",
+      "sha256": "7f695f78f8daaccf4c93a9cb10359351ca362a9b6d4cd8f955ccae6172fe77f0",
+      "bytes": 383
+    },
+    {
+      "path": "hull-numeric-discovery.py",
+      "sha256": "bd3a93942386fef87f864b0f2842f80031de628975de25e01dc3de215c72dcb5",
+      "bytes": 868
+    },
+    {
+      "path": "candidate-facets.json",
+      "sha256": "4ac83971879a1aecdc97a09be2983c2f71963e09cf7be6a7c48e517299abd4d2",
+      "bytes": 1859
+    },
+    {
+      "path": "hull-interval.py",
+      "sha256": "0aae7cd7abc4dca825ccb7c129b663de2178262e434700820a8528dfaf965170",
+      "bytes": 6101
+    },
+    {
+      "path": "hull-interval.json",
+      "sha256": "c3788edad83952b90321059949c852a4ea1b90f182d129803fa2adb5a1b2c4a3",
+      "bytes": 682
+    },
+    {
+      "path": "hull-independent.py",
+      "sha256": "b0f5bb232416f23d4a6dce11f485b71de980a803e56cf4e6f602b53787895892",
+      "bytes": 5721
+    },
+    {
+      "path": "hull-independent.json",
+      "sha256": "b48e2b3b24df233596730879c1ddc389f7d16457360bd5353659ec04ccd3995f",
+      "bytes": 1174
+    },
+    {
+      "path": "tree-homology-control.py",
+      "sha256": "02c2fbc348f77d5963bc042c6d113bd2d378e2af0b7ad67692014cddc2393a2d",
+      "bytes": 2714
+    },
+    {
+      "path": "tree-homology-control.json",
+      "sha256": "63c7fbe6376d1479474732f2c45c6fc08925d249c8235e36909883192d568015",
+      "bytes": 15680
+    }
+  ],
+  "base": [
+    "../T12535-c5-arbitrary-selected-cone-chain/",
+    "../T12560-c5-flow-cone-exact-integral-link-topology/"
+  ],
+  "replay": [
+    "python3 port-interval.py",
+    "python3 port-mod1.py",
+    "python3 port-mod2.py",
+    "cat candidate-facets.json|python3 hull-interval.py",
+    "cat candidate-facets.json|python3 hull-independent.py",
+    "python3 tree-homology-control.py (last line matches JSON)"
+  ],
+  "results": {
+    "actual_arbitrary_directed_tree_max_degree3": true,
+    "sites": "25k+1",
+    "selected_cells": {
+      "eleven": "3(k−1)",
+      "six": "7k+6"
+    },
+    "relative_quotient": "35k−9",
+    "rank": "34k−9",
+    "stress": "k",
+    "angle_rank": "24k+1",
+    "plane_free_dim": "16k+11",
+    "base_hull_f_vector": [
+      27,
+      158,
+      236,
+      105
+    ],
+    "base_Delaunay": {
+      "tetra": 70,
+      "six": 13
+    },
+    "gp_pair_port_tests": 7800,
+    "nonparallel_ports": 338,
+    "all_sign_port_triples": true,
+    "total_reduced_betti": "3^k",
+    "link_degree": "13k+12c−r−1",
+    "torsion_free": true,
+    "full_Delaunay_germ_only_k1": true,
+    "tree_controls": {
+      "oriented_trees": 55,
+      "cases": 558093,
+      "optional_faces": 5256527,
+      "sphere_summands": 9201,
+      "homology_primes": [
+        2,
+        3
+      ]
+    }
+  }
+}
