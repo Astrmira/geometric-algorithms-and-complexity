@@ -1,0 +1,3 @@
+# Independent audit
+
+The preceding actual unrestricted flow cancellation retains positive weighted primary diagonal ψ after paying the short-row subtraction. Each virtual missing slot contains at most n−1 original primary cells; weighted Cauchy and Jensen give ψ≥(n/M*)θ²/(n−1), with n/M*→1 after the same ordered cutoffs. Verified the factorization 4(n−1)[z²+θ²/(n−1)]−n(z+θ)²=(z−θ)[(3n−4)z+(n−4)θ]≥0 for all n≥2 and z≥θ≥0. Native full JSON matched all 96,760 checks (50,266 slots,5,040 measures,36,288 factorizations and63 upper/lower comparisons). Strengthens previous unrestricted upper to 2(1−1/n), not exact finite-n value.
