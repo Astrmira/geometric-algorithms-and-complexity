@@ -1,0 +1,3 @@
+# Independent audit
+
+Verified moment-curve owner supporting polynomial, generic interior translation giving linear independence of owner normals, actual polar face domains with exact owner incidences, pairwise span condition from linearity and degree≤floor(d/2), independent representatives and simultaneous rational polynomial nonvanishing. Isolated labels and small full-dimensional cases correctly handled. Native full JSON matched six actual ordinary polytope banks in d=4,5,6, 205 origin minors,730 supports and37 affine ranks. This is true ordinary convex-polytope simplex facet realization, not common-sphere inscribed or Euclidean Delaunay realization.
