@@ -1,0 +1,25 @@
+{
+  "title": "C4 blocking special leaves strengthen guillotine upper to C<=2/21",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 15099,
+      "sha256": "49a4a40c34954b7f7e0cf35c0b3c7aca620641a3e107768f31c016c2371d4519"
+    },
+    "check.py": {
+      "bytes": 7178,
+      "sha256": "01968b2322288e5436c5de021cd8830c1301707abf280475dc8791bf73c93bd0"
+    },
+    "results.txt": {
+      "bytes": 835,
+      "sha256": "16308585b14814247c4c79f0faa70f1ee4885bceb1a39903e7b21366cd3f6f50"
+    }
+  },
+  "dependencies": {
+    "c4_width_debt_separator_upper_final/manifest.json": "e2342c9d9e0f253231b1cd36c0b166ee871398d3848cc151ac5a83e05e57af19",
+    "c4_higherjet_stationary_tuning_global_gap_final/manifest.json": "83c0349cbf19ae53d905ee878db950f3a08278db55319eead743ca241344dd44",
+    "c4_hierarchical_triple_type_lower_final/manifest.json": "9e1169601b72da6957697fc78b97862017b814449dd12e76518043c7eee4bb40"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "physical consecutive-neighbor all-gap finite packs P<=4/21 padded area, strict 1/12<=C<=2/21; global analytic gap 1/8−5/(336 D_Gamma); no sharp coefficient claim"
+}
