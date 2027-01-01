@@ -1,0 +1,3 @@
+# Independent root review
+
+Checked quasianalytic finite-shift weight classes and independent-jet Wronskian nonvanishing, finite zeros and inherited DS3 repair; nonquasianalytic smaller-weight box convolution continuous derivatives, positive bump, arbitrary Beurling amplitude bound and C∞ gluing at accumulation, actual fixed unit cylinder all-depth banks with vertically separated nodes and robust arbitrary horizontal compression. Native Node matched 47,087 assertions including 22,736 actual unit-ball signs and all-smaller-alpha certificates. Class-level existence iff nonquasianalytic, not every curve hard; no low-bit, universal same-stock or priority claim. Classical Denjoy–Carleman input credited.
