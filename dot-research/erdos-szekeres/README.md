@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 06:12 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 06:21 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 222 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 230 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -312,4 +312,15 @@
 - [中央K6 h3 δ2必要分类55160→710→389，全部blocking证书](./2027-01-02-d1-central-h3-deficit-two-optional-screen/)
 - [D2 dyadic星森林真实必要费界、抽象锐cap、有序BPG DP](./2027-01-02-d2-hinge-dyadic-star-fee/)
 - [角归一充要与真实22点不可比门边界](./2027-01-02-gate-angularization-boundary/)
-- [真实前缀锚归约、全局信用反例及有限圆整rank猜想](./2027-01-02-prefix-anchor-credit-and-rounded-rank-conjecture/)
+- [真实前缀锚归约、全局信用反例及有限圆整rank猜想（一般版已被真实反例推翻）](./2027-01-02-prefix-anchor-credit-and-rounded-rank-conjecture/)
+
+## 06:21 增补
+
+- [单向skew外积秩5真见证突破旧双向rank≥6障碍](./2027-01-02-copoint-one-sided-skew-subspace-rank-five-witness/)
+- [中央h3 n21欠满2完整排除，195案全独立RUP及可重建包](./2027-01-02-d1-central-h3-deficit-two-complete-exact/)
+- [任意n高度的十一个真实类型双轨纯解析禁型](./2027-01-02-d1-eleven-type-coupled-track-obstruction/)
+- [真D2全等号任意完整碰撞星及完全二部子族锐系数](./2027-01-02-d2-exact-collision-full-star-forests/)
+- [所有真实BPG等号对数费用实现，与抽象锐cap相差≤4 bit](./2027-01-02-d2-hinge-logarithmic-fee/)
+- [真实七点单零锚推翻通用碰撞质量及poor质量截断](./2027-01-02-d2-one-zero-overlap-cap-counterexample/)
+- [真四中心门序001122任意连续二叉后代锐26](./2027-01-02-gate-quaternary-001122-exact-26/)
+- [固定终点入杯rank≤2圆整命题已证，一般命题真实19点反例](./2027-01-02-rounded-prefix-lowrank-and-general-counter/)
