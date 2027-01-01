@@ -1,0 +1,3 @@
+# Independent audit
+
+Verified energy and full-row tail budget estimates, rare/low cross bound and vanishing raw square errors, physical weighted short interactions and missing-slot relaxation, individual rare height cap, multi-rare weighted moment and one-rare two-case sharp high-degree inequality. Native full JSON matched all 63,476 assertions (1,800 virtual split rows, 7,200 weighted tests, 9,375 pointwise tests, 2,160 one-rare measures, 4,160 polynomial branch tests, 56 physical tables). This is an upper for a flexible near-packed primary finite-mesoscopic architecture; no unrestricted upper is claimed. For one rare type the existing true lower and this upper tend to 2 as n grows.
