@@ -1,0 +1,1 @@
+Root independently checked rational Euclidean realization and exposing-site deformation retraction, fixed-rank middle-homology examples and far-site stability. Exact Python full replay JSON MATCH. General affine-halfspace-count sublevels on the pair bisector, not arbitrary sets, and no claim about practical ANN performance.
