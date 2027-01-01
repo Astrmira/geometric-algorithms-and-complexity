@@ -1,0 +1,9 @@
+# Exact two-sided cusp controls
+
+Run python -B sharp-two-sided-linear-gap-cusp-at-proper-depth-two-phases-verify.py (SymPy and Fraction). Symbolic identities independently verify the limiting left potential deficit and perturbed-mean centering completed square.
+
+Seven proper depth-two phases across n=1,2,3,4,6 and m=2,3,4. For each, exact right depth-three and left depth-four families at tail quotient 64,128,256; fixed rational perturbation step 1/[10000(nm+1)^3] for BOTH families within each phase (positive selected-margin sign right, negative sign left). Independent tree construction and node-potential traversal, exact selected-column flow solution; 12,544 actual tiny edges across 84 actual sparse selected-choice tables, including 12,502 decreasing tiny edges individually checked against bounded-subtree derivative L/(T−1). Every row and column total exact; exact two-choice probability repair gives equal type average, strictly positive gap. At q=0,1,100 the actual two-type PSD matrix including full pure translation verified exactly (both signs). Native 126 full PSD controls. This is an asymptotic cusp theorem; small tail quotients need not have the favorable left derivative, and they are deliberately not claimed.
+
+80 independent exact mean-perturbation clipping penalty controls for n≥3, both δ signs and high r_i up to10000, q=0,1,1000 completed squares. They check H'=H+δ/a and penalty dominance but are deterministic margin controls, not fabricated PSD table experiments. Total 609,538 exact assertions.
+
+The analytic proof, not this finite test, gives constants for every fixed proper depth-two phase and all nearby real ratios, using monotonicity and E-Lipschitz transfer between adjacent family members. The result gives sharp two-sided first-power order of the gap, not exact slope coefficients. Reciprocal/integers accumulation phases are outside the lower theorem because exact zeros accumulate there.
