@@ -1,0 +1,3 @@
+# Root independent audit
+
+Native physical chamber enumeration and positive witness replay parsed identically. All actual low-support stars tested (not only rotational subsets); both exact oriented dual separators give strictly negative target, and positive rotations attain maximum winding four. These are finite rational stocks, not a general upper or universal original A4 closure. Raw file digests recorded here: proof c8a642521cdbd84b4bf83d69c95441d5094b35d6c901c99bb613278b1a5f426c; verify 34dd1a5b96f5c17e8da74a50ebdd702c0a074cfe8061788acd1f3d641003373f; certificate 4cf5c5fdda0533be7e9353aef83e1a222ac2d3854d7cf25da701c697eb90ffcf; replay 9b52f00e79392c761cf0e37a7905d3dbca1f6b53fb67eb2a04c4c732be5e1430.

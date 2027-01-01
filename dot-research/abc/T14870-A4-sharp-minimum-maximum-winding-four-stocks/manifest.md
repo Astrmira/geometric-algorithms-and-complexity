@@ -1,0 +1,1 @@
+Frozen literal near-regular n26,n28 A4 sharp min max winding4. proof.md,verify.py,certificate.json,replay.json,manifest.md. Exact all physical low stars/positive rotation witnesses; no universal A4 closure.
