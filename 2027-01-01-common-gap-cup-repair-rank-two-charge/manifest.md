@@ -1,0 +1,1 @@
+Replay `python3 verify-rank2.py` and `python3 verify-gap.py`; compare corresponding raw replay-rank2.json and replay-gap.json. Frozen exact low-rank charge and common-gap isolated repair theorem, no arbitrary multi-gap or nonisolated exact charge claim.

@@ -1,0 +1,52 @@
+# ES reverse-path deficit: physical repair in a common gap, and exact rank-two hole charging
+
+This supplement strengthens the crude missing-intermediate congestion bound from the previous reverse-prefix and near-complete packets, but does not close the global deficit conjecture. The theorem below applies to **any** legal reverse table and any fixed artificial head order, not only to Kraft completion. All real event-order and dominance properties are from the earlier packets. We use the same actual word W_i with H-count E_i and V-count F_i, and virtual extensions to common K. On a natural first-bit pair A=Vw,B=Hw with actual distinct occupied labels i<j, write the real incoming cup deficiency as E_j−U_ij and the cap deficiency as F_i−C_ij; these are nonnegative by the table upper ranks. The natural cup path in virtual words is obtained by moving the leading extra V successively to each later H position of B, then flipping it to H. Its relevant portion is its first E_j operations, after which all remaining words already extend the actual endpoint j. Thus earlier relevant occupied vertices are distinct actual labels, and the terminal actual label is present.
+
+## Common-gap repair of two isolated missing intermediate words
+
+Let z be a missing virtual word used as a **relevant** internal cup vertex of one of the natural pairs. It begins H. Its actual virtual endpoints are B obtained by flipping one of z's V positions p≥2 to H, and A obtained from that B by changing the first H to V. Relevance means p≤l_B (actual B word length). Let r be the position of the last H in z before p, and let s be the position of the next H in z after p, or K+1 if absent. In this notation, when the immediate predecessor and successor of z along the natural virtual cup are occupied (the **isolated** case), they are
+
+    L_p = z with bit r changed H→V and bit p changed V→H,
+    R_p = z with bit p changed V→H and (if s≤K) bit s changed H→V.
+
+If s=K+1 then R_p=B. These virtual words are inside the relevant path portion (the successor of the final relevant missing word is the actual terminal label, possibly with extended suffix). The incoming/outgoing transition intervals about z are [r,p−1] and [p,s−1], interpreting s=K+1 as a flip interval through K. They do not overlap adjacent operation intervals.
+
+Consider two isolated charges at the same missing z, with V positions p<q in the **same H gap**; thus the same r,s surround both. Denote their real predecessor/successor labels by l_p,r_p and l_q,r_q. These are actual occupied virtual words. Comparing their prefix H-count functions gives:
+
+    l_q ≤ l_p < r_q < r_p
+
+where only the first inequality may be an equality of actual labels. In detail L_p dominates L_q on [p,q−1] (only the added H is earlier), while R_p dominates R_q on the same interval. R_q dominates L_p with positive difference on [r,p−1] and [q,s−1], and zero elsewhere. Each of L_p,R_q shares the prefix of missing z up to r−1, and R_p,R_q share it up to p−1. Distinct virtual words in either of those latter comparisons cannot terminate in a common actual leaf within the common prefix, since that would occupy missing z. Thus l_p<r_q and r_q<r_p strictly. L_p and L_q need not be distinct because their common prefix includes a removed H; if equal, the shared actual word must terminate before their first different position p.
+
+The real edge l_p→r_q has its two incomparable post-event states in one of the two intervals [r,p−1] or [q,s−1]. Indeed the two virtual paths coincide as grid vertices for every index in the separating interval [p,q−1], and such common vertices make all earlier/later vertices on opposite sides comparable. Its allowed positive-difference components are exactly the two listed intervals. If l_p=l_q, this actual leaf has length <p, forcing the edge in the earlier interval.
+
+* If l_p→r_q is in the earlier interval [r,p−1], replace the missing z on pair p's chain by the actual label r_q. The edge r_q→r_p has its real event in [p,q−1], because its words differ only by exchanging the H at p and q. Hence l_p,r_q,r_p is a true cup segment, and its intervals lie within [r,s−1], in strictly increasing order, fitting all earlier and later retained operations of pair p.
+* Otherwise l_p→r_q is in [q,s−1]. Then l_q≠l_p. Replace z on pair q's path by the actual l_p. The edge l_q→l_p has real event in [p,q−1], and l_p→r_q is later. This is a strict actual cup segment within [r,s−1], again fits the rest of pair q.
+
+All comparisons are in real x order by the previously proved dominance lemma. The earlier/later edge states must lie on real actual reverse-scan paths, not synthetic head positions. Strict intervals at the shared point imply strictly increasing physical slopes. At least one of any two isolated relevant charges of the same missing word in the same H gap can therefore be repaired by one concrete actual replacement.
+
+## Aggregate isolated-gap bound, with simultaneous repairs
+
+For each missing z and each H gap containing at least one isolated relevant occurrence, consider the family of such occurrences from all occupied natural pairs. Call an occurrence reparable if the geometric two-pair rule above supplies an available helper. There is at most one irreparable occurrence per nonempty gap group: any two of them would give a repair to one by the lemma. This classification can use the original present predecessor/successor vertices; auxiliary labels may be used by multiple witness chains because only the natural selected endpoint pairs, not unlisted geometric chain witnesses used in their L scores, have capacity constraints.
+
+For each natural pair's cup, delete nonisolated missing relevant words (as in earlier missing-word proof), and replace each reparable isolated one by a chosen concrete helper. The repairs are simultaneously valid: a replacement sits strictly between its original real predecessor and successor in x order, and its two event intervals lie inside the union of just those two consecutive operation intervals. Distinct isolated missing occurrences are separated by at least one occupied virtual vertex. If adjacent repairs share that occupied endpoint, their respective open step ranges remain consecutive and disjoint; otherwise they are separated by unchanged or merged retained edges. Thus their real slope events are still strictly increasing, all actual replacement points distinct along this chain, and each such repair restores exactly the one deleted transition. Consecutive unrepairable or nonisolated missing vertices can be skipped with the original disjoint-interval argument.
+
+Let N_U be the total number of nonisolated relevant missing visits in the virtual cup lists over all occupied natural pairs. Let G_U be the number of nonempty groups (missing H-side word z, its H gap) with at least one isolated relevant visit. Then
+
+    sum_{occupied pairs} [E_j−U_ij] ≤ N_U+G_U.                 (A)
+
+For the cap mirror the entire argument, swapping H,V and reversing order. Formally rotate the actual plane by 180 degrees, reversing projection indices and exchanging incoming cup with outgoing cap; swap E,F and X,Y, and swap each fixed head word's letters. Edge slopes remain the same, and the reverse scan rules swap; thus the transformed words are precisely the swapped reverse-path words of reversed labels. Applying (A) gives the analogous bound for cap deficits, with nonisolated missing cap visits and nonempty V gaps of missing V-side words. This is often a stronger count than charging every natural missing-intermediate visit separately. It still does not establish that each missing word incurs total deficit≤1: it only resolves one H or V gap at a time and leaves interacting missing runs and multiple gaps open.
+
+## Exact rank-two charge corollary
+
+For any occupied natural pair whose right endpoint real rank E_j≤2, its cup deficiency is zero if E_j=1 (it cannot be zero as a rank since i<j gives u_j≥1). If E_j=2, the relevant cup portion has precisely one intermediate virtual word z, obtained from B by flipping its **actual second H** at position p to V. When z is occupied there is a true two-edge cup. If the actual deficit is nonzero, it is exactly one and z must be missing. The occurrence is isolated since its predecessor is A and its successor already the actual terminal leaf B. If two such nonzero occurrences charge the same z, their positions p,q are necessarily in the same first H gap of z: their B words' actual second H's are p,q, so z has no H in the entire positions strictly between 1 and either p or q. The common-gap lemma would repair at least one, contradiction. This remains valid when their actual A labels repeat: equality forces the early event as proved. Distinct B labels follow also from the fact that their actual second H positions occur at p and q, so no common terminating prefix before p.
+
+Therefore the map assigning this unique missing H-side virtual word to every nonzero E_j≤2 cup deficit is injective:
+
+    sum_{occupied pairs with E_j≤2} (E_j−U_ij)
+      ≤ #missing H-side virtual words.
+
+Similarly the total cap deficit on pairs with F_i≤2 is at most the number of missing V-side words. These are exact global one-unit-per-hole charging bounds for the low-rank portions of arbitrary actual reverse tables, not requiring a uniform length of the actual words. If all occupied pair endpoints obey both low-rank conditions, this gives the desired combined total-deficit bound there, and for D=2 implies μ≤3/4 by the earlier counting argument. It is not a general assumption one can impose. The arbitrary E,F multi-gap and nonisolated-run cases are still missing.
+
+## Native physical controls
+
+Two independent replay scripts. The rank-two one checks 2,705 actual tables, 16,466 qualifying cup pairs (559 charged) and 533 cap pairs (440 charged), 59 same-hole double-candidate comparisons including 22 repeated actual A labels. The general same-gap replay checks 1,139 actual tables and both original and reflected scopes: 11,966 paired paths, 910 isolated and 24,055 nonisolated missing visits, 880 nonempty gap groups, 31 same-gap pair comparisons including 20 repeated L labels, and 30 actual repairs applied to entire real chains. It checks actual strict slopes and x order after every simultaneous repair, real endpoint rank deficits, and the aggregate inequalities. The aggregate residual loss is 23,840, bounded by the claimed counts. Finite controls supplement the proof; no conjecture inferred from the larger empirical total-charge searches.
