@@ -1,0 +1,40 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "5a62a6f21fb4e0f40a56a25982245985d746909c58fc70ec84cb08f81fcb6d1c",
+      "bytes": 15943
+    },
+    {
+      "path": "verify.py",
+      "sha256": "e4979f767e86154928a3f08de74b1b56d14a651de9da23e2ca5deab99d55df34",
+      "bytes": 3421
+    },
+    {
+      "path": "verify.json",
+      "sha256": "dfbf3bd759f1f6d1d57f65b1a3df0c7286e9d2f3d2fc299b55d329d3233d1e08",
+      "bytes": 4303
+    }
+  ],
+  "replay": "python3 verify.py",
+  "dependencies": [
+    "T12815 bidirected flow-link zonotope covector theorem",
+    "T12985 complete 72-site K4 Delaunay germ",
+    "T13045 general Whitney support partition theorem"
+  ],
+  "results": {
+    "actual_unstable_wedge_general_balanced_bundles_min2_rank_min2": true,
+    "explicit_semialgebraic_loop_lifting": true,
+    "stable_desuspension_Freudenthal": true,
+    "actual_K4_ambient_wedge_spheres": 75,
+    "actual_K4_ambient_connectivity": 34,
+    "actual_K4_singular_link_wedge_spheres": 121,
+    "actual_K4_singular_link_pi1": "free group rank6",
+    "singular_link_dimension": 33,
+    "actual_K4_singular_inclusion_nullhomotopic": true,
+    "actual_K4_collapsed_link_wedge_spheres": 196,
+    "weighted_balanced_controls": 104
+  },
+  "scope": "True unstable homotopy equivalences upgrading previous stable topology; complete actual Delaunay germ applied. Y is normal singular-locus link, not suspended physical link. No torsion/universality/H16 closure."
+}
