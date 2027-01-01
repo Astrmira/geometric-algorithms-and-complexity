@@ -1,0 +1,44 @@
+{
+  "files": {
+    "proof.md": {
+      "sha256": "9529ea029a8aaf78dc506022e17e10b94a4d93f3ddfd58217e40669cfd6dea27",
+      "bytes": 17701
+    },
+    "verify-insertion.py": {
+      "sha256": "66dc6fa44dbfad846057f587a02c439f7d677d949f31591180b19b31e0e4947d",
+      "bytes": 4645
+    },
+    "replay-insertion.json": {
+      "sha256": "1dbba7c9a97aa7d61a276bfb86be7e49c9354a3d6de89bcbd9c7917cc3c0555e",
+      "bytes": 17362
+    },
+    "verify-parity-lower.py": {
+      "sha256": "b9fa408ca5d0fbc59ce5186a22727371bbd8a5f29ea793f153deee24d2081294",
+      "bytes": 3043
+    }
+  },
+  "scope": "all-dimensional unrestricted exact anchor split exponent, odd/even parity and sublinear transport; GP3D forced pair drop; conjecture separate; H16 open",
+  "reassembled": {
+    "replay-parity-lower.json": {
+      "sha256": "49e28b230b5ad8121d156e0f3ad0b660891938304326c3e88879ab8295d47867",
+      "bytes": 68743,
+      "parts": [
+        {
+          "name": "replay-parity-lower.part00",
+          "sha256": "b75eb8635f3be637f5d4ca629a611f21f00e4539587f9086fbd76ff17aa696b9",
+          "bytes": 25000
+        },
+        {
+          "name": "replay-parity-lower.part01",
+          "sha256": "2ed4cf4b702cc6bb73279a62dbd17660dbfd35e1d6b5715e08da838c5a06df04",
+          "bytes": 25000
+        },
+        {
+          "name": "replay-parity-lower.part02",
+          "sha256": "6f2c31afd21232ed4490f84b7a8eae6e7d524e4082c4bb6fe9e86c503681d116",
+          "bytes": 18743
+        }
+      ]
+    }
+  }
+}
