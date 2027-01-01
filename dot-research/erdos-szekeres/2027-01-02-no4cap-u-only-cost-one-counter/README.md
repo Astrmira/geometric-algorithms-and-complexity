@@ -1,0 +1,1 @@
+Independent root proof audit verifies the actual seven-point counter to dropping cap bonuses at cost one, full H minimal D=3, and the weakened row-phase estimates. Exact hosted replay matches. This only refutes the weakened U-only premise; the complete legal weighted conjecture remains intact.
