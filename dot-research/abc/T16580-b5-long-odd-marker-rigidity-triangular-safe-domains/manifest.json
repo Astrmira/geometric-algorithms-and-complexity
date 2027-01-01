@@ -1,0 +1,64 @@
+{
+  "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains",
+  "status": "PROVED full B5 nontriangular odd marker coordinate rigidity; triangular-count t safe per-edge generation and bound 2^max(0,t−1); polynomial feasibility+unique class t≤1, no t=2 2SAT or general FPT/paid claim; real pentagon chain raw exponential separation",
+  "dependencies": [
+    {
+      "file": "replay.js",
+      "sha256": "247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed",
+      "manifest": "b5-two-branch-annular-fixed-class-exact-price-manifest-v2.json"
+    },
+    {
+      "file": "general.js",
+      "sha256": "926e20aa077895474d4cb37ec77744f3c7deccb1d86139ff06a2cf9097ab46ab",
+      "manifest": "b5-general-cover-fixed-class-exact-price-finite-interior-manifest.json"
+    }
+  ],
+  "assembly": "node safe.js small/large replay.js; node safe.js chain-small/chain-large replay.js; node winding.js small/large replay.js general.js",
+  "files": [
+    {
+      "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains-proof.md",
+      "sha256": "551a66398b455682df717ad7c3151915f4b4c5f4a0adea3a7a0f25b5e939e0b9",
+      "bytes": 21149
+    },
+    {
+      "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains-safe.js",
+      "sha256": "dd2d47efdefbab3aacc4c4f53546de7e7ec33af66a5484141c713447b5f6e2c8",
+      "bytes": 9003
+    },
+    {
+      "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains-small.json",
+      "sha256": "579a3c415317ef260a374a1b86d0eb1c95000ef17842736564a7ebfce07c597f",
+      "bytes": 546
+    },
+    {
+      "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains-large.json",
+      "sha256": "74d3bcedc7eeeee6e8672142f7bd261c3199930e7c076ebb62ac92e801d23c4d",
+      "bytes": 1175
+    },
+    {
+      "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains-chain-small.json",
+      "sha256": "6d029f00c558920a9c6ea458352e60c053411f3991178682cfc91a932ec6ac38",
+      "bytes": 5823
+    },
+    {
+      "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains-chain-large.json",
+      "sha256": "2a3bd7bc085e78d90f849a7c2c78f469c30192373e177572f1666a41bdc09e88",
+      "bytes": 14809
+    },
+    {
+      "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains-winding.js",
+      "sha256": "bfd2c22b23205979b55731e3585fde67c302d3797925c469c0be977576c310f8",
+      "bytes": 11646
+    },
+    {
+      "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains-winding-small.json",
+      "sha256": "94f13096e22b433c922f1953f433b05326b54e290e0274cf66523ba70e1de5cf",
+      "bytes": 628
+    },
+    {
+      "name": "b5-general-long-odd-marker-rigidity-triangular-safe-domains-winding-large.json",
+      "sha256": "7425ac285e397c241bae961d63286c6a88460dedeaa6ee20cdad03d863a2c9c6",
+      "bytes": 2660
+    }
+  ]
+}
