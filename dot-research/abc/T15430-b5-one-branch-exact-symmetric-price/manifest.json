@@ -1,0 +1,78 @@
+{
+  "status": "PROVED exact polynomial minimum paid-pair price for connected ordinary B5 H with o(H)≤1; symmetric pure lift objective and equivariant canonical core, arbitrary symmetric old residual cover, actual quotient and bounded width factorization. Separate raw lift actual controls.",
+  "files": {
+    "proof.md": {
+      "bytes": 33625,
+      "sha256": "b243426a6d7a937bee8b33e832cb37bee3aa460f633b91e8a5dcd8fe3ca684a4",
+      "public_parts": [
+        "proof.md"
+      ]
+    },
+    "replay.js": {
+      "bytes": 62215,
+      "sha256": "8efbd7723e223d0074cc6bfb752bcdee0505117d0d9f5a3a6f5f658a1482a2b0",
+      "public_parts": [
+        "replay.js"
+      ]
+    },
+    "stocks.json": {
+      "bytes": 637286,
+      "sha256": "7084fb204f90308b42b04ed6087de6faa67e987261320f56fd8538d6d11379cd",
+      "public_parts": [
+        "stocks.json.part01",
+        "stocks.json.part02",
+        "stocks.json.part03",
+        "stocks.json.part04",
+        "stocks.json.part05",
+        "stocks.json.part06",
+        "stocks.json.part07",
+        "stocks.json.part08"
+      ]
+    },
+    "small.json": {
+      "bytes": 55611,
+      "sha256": "9918b1a80416fb9d62c7c4612c03f1c9a91fc1a6cccf21937ab8a16a14152967",
+      "public_parts": [
+        "small.json"
+      ]
+    },
+    "default.json": {
+      "bytes": 55613,
+      "sha256": "d7c6b4b2c5022325c09837dbcb1c65f63983bb2a995cda0fdd9a47978bbeaa9a",
+      "public_parts": [
+        "default.json"
+      ]
+    },
+    "raw-lift.js": {
+      "bytes": 131822,
+      "sha256": "619cd7512a63382e379dd57c88be1d832b338a6b80747f8706b888fd3d9862c6",
+      "public_parts": [
+        "raw-lift.js.part01",
+        "raw-lift.js.part02"
+      ]
+    },
+    "raw-small.json": {
+      "bytes": 13652,
+      "sha256": "0cfbf186f07a371b83d5460ea7720a2e80ba9f7559dd049ac791a2be3dc99f84",
+      "public_parts": [
+        "raw-small.json"
+      ]
+    },
+    "raw-default.json": {
+      "bytes": 14989,
+      "sha256": "df4a6622767179d40829feb44ace411e740129ac0728c20df267498ca883ff2d",
+      "public_parts": [
+        "raw-default.json"
+      ]
+    }
+  },
+  "commands": [
+    "cat stocks.json.part* > stocks.json",
+    "cat raw-lift.js.part* > raw-lift.js",
+    "node replay.js small",
+    "node replay.js default",
+    "node raw-lift.js small",
+    "node raw-lift.js default"
+  ],
+  "native": "All four root replays MATCH; exact raw SHA256 checked before public split."
+}
