@@ -1,0 +1,28 @@
+{
+  "title": "C4 nonadditive microscopic rank-one four-corner packing obstruction and SPD repair",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 9761,
+      "sha256": "249351fd87189cf48511978bb14bafa578983a6ca9eb8588f03e4d5cdf94052a"
+    },
+    "check.py": {
+      "bytes": 3024,
+      "sha256": "56dfd6537cfa5c8110e74fef6f9593d84309c8a76e10398064647cc91d56c860"
+    },
+    "stocks.json": {
+      "bytes": 22,
+      "sha256": "708982c62f7ae961820590b383e6d89d2cfde9704eb6f8171c58debfeabd295a"
+    },
+    "results.txt": {
+      "bytes": 209,
+      "sha256": "1fed06f226d1b5b320e05507ba34a6008c48eb40f8ca97e5114f2571d285f527"
+    }
+  },
+  "dependencies": {
+    "c4_global_oval_monotone_rank1_upper_final/manifest.json": "c268329963941fb22677f6960ca253de0e523845d7536b7ef5fc09321f34f628",
+    "c4_diagonal_run_square_packing_upper_final/manifest.json": "a6972fcadb2e117fe6bc14c54fd4a650bff98a7f88071d8ced51404a87b3f02b"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "arbitrary tiny one-arc near-rank1 four-corner windows impossible additive; actual explicit shared SPD repair, no four-metric lower or global conjecture falsification"
+}
