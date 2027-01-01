@@ -1,0 +1,24 @@
+{
+  "version": "c4-overcomplete-interior-singular-transport-v1",
+  "scope": "Overcomplete nonlinear marginal-domination local transport, unique interior singular optimizer and sharp AC density near-opt blow-up for smooth scalar targets; physical conic realization separate.",
+  "files": {
+    "check.py": {
+      "sha256": "be1ae6d6f0b8da0f7a341f131bf177654668fff6c03a84efdd0fca7487e177d4",
+      "size": 3530
+    },
+    "proof.md": {
+      "sha256": "3cbfe17ea72b84fce2d354ebfca76d9266b09176f4ca460475e87c070c08f5b1",
+      "size": 18646
+    },
+    "results.txt": {
+      "sha256": "309df78ed4baf3d1955da1665d46aabcd7aed79f6acb20fbdd0c3224c155834f",
+      "size": 194
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "Elementary strict supermodular swap inequalities and compactness",
+    "Inverse function theorem and symmetric regularization",
+    "T10195/T10220 for scalar stochastic interpretation only"
+  ]
+}
