@@ -1,0 +1,3 @@
+# Root audit
+
+Reviewed uniform-in-m base phase dual slope upper 3/n+O(b), including n≤2 scalar coefficients and n≥3 actual shifted spectral inequality H′=H+δ/A, α,H=O(b). E recursion with small-mean t² cap gives matching increment lower slope 3/n−O(b). Adjacent depth-two phase spacing O(b²) yields universal left gap O(b³). Actual [0;n,m,2] two-choice tree perturbation with selected step κb, fairness repair O(κ² b³), singleton-high exact PSD gives matching strict lower along sequence, not pointwise lower due to accumulating equality phases. Independent native matched 325,098 checks, 30 actual banks and 90 PSD, 144 shifted slope controls. Uniform in integer q; exact limsup coefficient and reciprocal-right behavior remain open.
