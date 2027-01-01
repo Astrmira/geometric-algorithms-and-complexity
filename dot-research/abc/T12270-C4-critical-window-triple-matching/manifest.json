@@ -1,0 +1,23 @@
+{
+  "scope": "Hereditary actual shape pairing of arbitrary demand subsets; exact first critical power window E=(D−maximum true triple-share matching)/2+o(D); all finite critical windows endpoints Λ→0/∞ match neighboring plateaus; first-window strict expected bonus at each Λ and gap from right plateau for small Λ. Exact finite-Λ coefficient/limit NOT established.",
+  "dependencies": [
+    "c4_global_power_guard_plateau_staircase_final",
+    "c4_power_staircase_separated_scale_transition_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "974c6416a0f2b17e0f3408fb5acf39a31056a96402c4bf97e829a5f147c9f65f",
+      "bytes": 27514
+    },
+    "check.py": {
+      "sha256": "f65e67f6be2dc43495bc2caf6b87d5376e1e1d1d265e61b738aef936914c030b",
+      "bytes": 8178
+    },
+    "result.txt": {
+      "sha256": "854446b69b0644cbb4ee0dcfd360293f1c97e98cf2464161bcf7a3ebc4512b73",
+      "bytes": 27
+    }
+  },
+  "replay": "python check.py",
+  "native": "MATCH 12 36 24 1124 150 84"
+}
