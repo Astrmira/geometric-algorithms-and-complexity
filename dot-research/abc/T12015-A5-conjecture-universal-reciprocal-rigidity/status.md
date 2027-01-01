@@ -1,0 +1,1 @@
+UNPROVED conjecture, explicitly not listed as a result. Established lower T12005, necessary structural constraints T12010; exact upper, universal q-independence and optimizer rigidity remain open. Record for future falsification, not an accepted theorem.
