@@ -1,0 +1,341 @@
+{
+  "format": "C4 complete weak Delaunay rigidity and nondegenerate near-conformal palette v1",
+  "scope": "planar n>=7 and n=5 exact weak clique classification, n6 genuine cyclic-annulus exception, near-conformal nondegenerate bank leading n/2 and exact even n",
+  "files": [
+    {
+      "file": "arc-apex-11.json",
+      "bytes": 324,
+      "sha256": "cad2ea997cb002402961c4e685ad9e1323812bb176a6c0a553e84dc55ae7f612"
+    },
+    {
+      "file": "arc-apex-13.json",
+      "bytes": 375,
+      "sha256": "66751d2f4bd1a3124703068243c6eb008af44e2659a52ba06324c8a549c3bd39"
+    },
+    {
+      "file": "arc-apex-17.json",
+      "bytes": 501,
+      "sha256": "5a916e03e6b36fcf963575a8b09488599667fb65596bd4ad69bfbbbb656f05e5"
+    },
+    {
+      "file": "arc-apex-5.json",
+      "bytes": 207,
+      "sha256": "c94428a005320a83eb052ecc68ffc0a21eb12751585427e80c8bf3461aecf41d"
+    },
+    {
+      "file": "arc-apex-7.json",
+      "bytes": 208,
+      "sha256": "d76b8f215c68339ae6365e75d4c38346c42c98eaf0ac002c9a5444b312def892"
+    },
+    {
+      "file": "arc-apex-8.json",
+      "bytes": 214,
+      "sha256": "acd992ccd46812432759aadae2a98a8e393278ea122f018931668ba5e402d4fa"
+    },
+    {
+      "file": "arc-apex-9.json",
+      "bytes": 281,
+      "sha256": "78e5f6e417f337242f4cdc7f4dd1b53fbdcf08166c4cc318ac383b43d1cb4d70"
+    },
+    {
+      "file": "check.py",
+      "bytes": 3193,
+      "sha256": "0ddf46078c5f2bd13924af7e342f2c4572c5e0e28256520311c5c5f94e33b482"
+    },
+    {
+      "file": "exception-6-three-trapezoids.json",
+      "bytes": 214,
+      "sha256": "971846b6f58b9f740c13f6aab93e4a1f893bec3c6183ec7efc85825642ed5d92"
+    },
+    {
+      "file": "generator.py",
+      "bytes": 3613,
+      "sha256": "75b89fb501a2addffaa788bd2ef62bf5bc067de3dac7c81b32869ab500baa3b5"
+    },
+    {
+      "file": "literal-result.txt",
+      "bytes": 2350,
+      "sha256": "f8302b9ed24b6380fb06f83140d4991650891ab13062650c09815b5891eb25db"
+    },
+    {
+      "file": "one-circle-13.json",
+      "bytes": 346,
+      "sha256": "fc058447cb35f532da0b488b740bd457de63a3c6865bae2c779af293f8421ea7"
+    },
+    {
+      "file": "one-circle-7.json",
+      "bytes": 191,
+      "sha256": "f786f3364e27517c04c374fcb58d66beb919b51757809b3f260d330ea6ccf09d"
+    },
+    {
+      "file": "one-circle-9.json",
+      "bytes": 232,
+      "sha256": "e23e7999ba801dd58158d594df1e84c79e759e16504ea1f32600ecf7043dadd3"
+    },
+    {
+      "file": "proof.md",
+      "bytes": 18450,
+      "sha256": "e2e145f654196d911a3a6a6b46ad816efe24bbc7e5994338e2cd7b3e3cd424e5"
+    }
+  ],
+  "stocks": [
+    "exception-6-three-trapezoids.json",
+    "arc-apex-5.json",
+    "arc-apex-7.json",
+    "arc-apex-8.json",
+    "arc-apex-9.json",
+    "arc-apex-11.json",
+    "arc-apex-13.json",
+    "arc-apex-17.json",
+    "one-circle-7.json",
+    "one-circle-9.json",
+    "one-circle-13.json"
+  ],
+  "results": [
+    {
+      "name": "exception-6-three-trapezoids",
+      "n": 6,
+      "hull": 3,
+      "cells": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "weak_edges": 15,
+      "largest": 4,
+      "triangle_budget": 7,
+      "extra_diagonals": 3,
+      "exact_circle_tests": 120,
+      "near_conformal_two_metric_covers": [
+        [
+          "1/100",
+          12,
+          12,
+          15
+        ],
+        [
+          "1/10000",
+          12,
+          12,
+          15
+        ],
+        [
+          "1/1000000",
+          12,
+          12,
+          15
+        ]
+      ]
+    },
+    {
+      "name": "arc-apex-5",
+      "n": 5,
+      "hull": 3,
+      "cells": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 10,
+      "largest": 4,
+      "triangle_budget": 5,
+      "extra_diagonals": 1,
+      "exact_circle_tests": 50,
+      "near_conformal_two_metric_covers": [
+        [
+          "1/1000000",
+          9,
+          9,
+          10
+        ],
+        [
+          "1/100000000",
+          9,
+          9,
+          10
+        ]
+      ]
+    },
+    {
+      "name": "arc-apex-7",
+      "n": 7,
+      "hull": 3,
+      "cells": [
+        6,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 21,
+      "largest": 6,
+      "triangle_budget": 9,
+      "extra_diagonals": 6,
+      "exact_circle_tests": 245,
+      "near_conformal_two_metric_covers": []
+    },
+    {
+      "name": "arc-apex-8",
+      "n": 8,
+      "hull": 3,
+      "cells": [
+        7,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 28,
+      "largest": 7,
+      "triangle_budget": 11,
+      "extra_diagonals": 10,
+      "exact_circle_tests": 448,
+      "near_conformal_two_metric_covers": []
+    },
+    {
+      "name": "arc-apex-9",
+      "n": 9,
+      "hull": 3,
+      "cells": [
+        8,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 36,
+      "largest": 8,
+      "triangle_budget": 13,
+      "extra_diagonals": 15,
+      "exact_circle_tests": 756,
+      "near_conformal_two_metric_covers": []
+    },
+    {
+      "name": "arc-apex-11",
+      "n": 11,
+      "hull": 3,
+      "cells": [
+        10,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 55,
+      "largest": 10,
+      "triangle_budget": 17,
+      "extra_diagonals": 28,
+      "exact_circle_tests": 1815,
+      "near_conformal_two_metric_covers": []
+    },
+    {
+      "name": "arc-apex-13",
+      "n": 13,
+      "hull": 3,
+      "cells": [
+        12,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 78,
+      "largest": 12,
+      "triangle_budget": 21,
+      "extra_diagonals": 45,
+      "exact_circle_tests": 3718,
+      "near_conformal_two_metric_covers": []
+    },
+    {
+      "name": "arc-apex-17",
+      "n": 17,
+      "hull": 3,
+      "cells": [
+        16,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 136,
+      "largest": 16,
+      "triangle_budget": 29,
+      "extra_diagonals": 91,
+      "exact_circle_tests": 11560,
+      "near_conformal_two_metric_covers": []
+    },
+    {
+      "name": "one-circle-7",
+      "n": 7,
+      "hull": 7,
+      "cells": [
+        7
+      ],
+      "weak_edges": 21,
+      "largest": 7,
+      "triangle_budget": 5,
+      "extra_diagonals": 10,
+      "exact_circle_tests": 245,
+      "near_conformal_two_metric_covers": []
+    },
+    {
+      "name": "one-circle-9",
+      "n": 9,
+      "hull": 9,
+      "cells": [
+        9
+      ],
+      "weak_edges": 36,
+      "largest": 9,
+      "triangle_budget": 7,
+      "extra_diagonals": 21,
+      "exact_circle_tests": 756,
+      "near_conformal_two_metric_covers": []
+    },
+    {
+      "name": "one-circle-13",
+      "n": 13,
+      "hull": 13,
+      "cells": [
+        13
+      ],
+      "weak_edges": 78,
+      "largest": 13,
+      "triangle_budget": 11,
+      "extra_diagonals": 55,
+      "exact_circle_tests": 3718,
+      "near_conformal_two_metric_covers": []
+    }
+  ]
+}
