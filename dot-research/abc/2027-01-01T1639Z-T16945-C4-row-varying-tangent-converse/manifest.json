@@ -1,0 +1,24 @@
+{
+  "version": "c4-row-varying-tangent-converse-v1",
+  "scope": "Common bottom tangent, row-wise common shape, arbitrary horizontal center per cell; sharp continuous and sparse drawing depth, not unrestricted-planar affine net order.",
+  "files": {
+    "check.py": {
+      "sha256": "250a2e7d95764ab95ae2e5adade318b32ada02dd212bc07811ce152e95bd1058",
+      "size": 4556
+    },
+    "proof.md": {
+      "sha256": "68ae02f20ce5cfe64218bbd827ea7d9d77badf14fa59835c12344b3432507c21",
+      "size": 23799
+    },
+    "results.txt": {
+      "sha256": "374a7249475a5a7a02cee10fb3eece70c3aea3abc5d0c062dda185368f87f2ae",
+      "size": 181
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "Monograph 05-tangent.tex original Cartesian lower and charge method",
+    "Monograph 05-offsets.tex synchronized split-profile restriction",
+    "Monograph routing lemma and fixed ratio classification"
+  ]
+}
