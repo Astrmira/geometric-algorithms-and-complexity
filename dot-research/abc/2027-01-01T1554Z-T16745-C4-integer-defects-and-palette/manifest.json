@@ -1,0 +1,27 @@
+{
+  "theorem": "Sharp near-round integer semiaxis-budget via additive-defect pseudodisk colors; full-coordinate polynomial-excess sufficiency; common-quadrant arbitrary palette bounds and sharp worst",
+  "scope": "axis-only sharp for integer axes bounded M, centers/sites unbounded; full absolute coordinate sufficient Mw≥C R^C, intermediate open; rational-target and irrational upper; common quadrant prescribed individual general lower remains open",
+  "files": {
+    "check.py": {
+      "bytes": 8960,
+      "sha256": "ba66590f857008d530f0e6ab46b8b71f8b6c8431f33fb4e65d5635234279c498"
+    },
+    "proof.md": {
+      "bytes": 31080,
+      "sha256": "1b0a7c5e45ad2a53a6d8331eacb9c0d6253064430e37db3c1452f11f6321f1a3"
+    },
+    "results.txt": {
+      "bytes": 400,
+      "sha256": "b414b11e944396cddfc9691bc0b72f24d5247c24ccba00482312d717eff78c82"
+    }
+  },
+  "replay": "python check.py > actual.txt; cmp actual.txt results.txt",
+  "dependencies": [
+    "main paper/geometric-transversals/chapters/04-cubic.tex",
+    "main paper/geometric-transversals/chapters/05-offsets.tex",
+    "main paper/geometric-transversals/chapters/05-bucket.tex",
+    "main paper/geometric-transversals/chapters/05-global.tex",
+    "c4_affine_common_quadrant_linear_final",
+    "Raman-Ray ESA 2018 DOI 10.4230/LIPIcs.ESA.2018.69 Theorem18 (weaker estimate only)"
+  ]
+}
