@@ -1,0 +1,49 @@
+{
+  "name": "b5-general-cover-fixed-class-exact-price-finite-interior",
+  "status": "proved arbitrary b>=2 fixed-class exact actual paid price; finite global class/flag min, not polynomial claimed",
+  "dependency": {
+    "replaySha": "247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed",
+    "folder": "../T15895-b5-two-branch-annular-exact-price/"
+  },
+  "largeSha": "fc7e1d81aaa9b58a979ec8c459acb8538d788e9aea9965de70f747e8a729016c",
+  "largeBytes": 84884,
+  "assembly": "Assemble previous replay.js; node general.js small replay.js > small.json; node general.js large replay.js > large.json. The frozen large JSON is raw concatenation of four part files.",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 30715,
+      "sha256": "5e2af378bda7dd5fa8a8c78ec8bf8f343330b31a7f11461bbd1ea6040254a54d"
+    },
+    {
+      "name": "general.js",
+      "bytes": 18038,
+      "sha256": "926e20aa077895474d4cb37ec77744f3c7deccb1d86139ff06a2cf9097ab46ab"
+    },
+    {
+      "name": "small.json",
+      "bytes": 12960,
+      "sha256": "bb1b790420845bdf3a68741f8bdedda97413987ba41be32d8c1341784b7c36d5"
+    },
+    {
+      "name": "large.json.part1",
+      "bytes": 25000,
+      "sha256": "dfa301a256d07ed6f10c2278b7ef907d42ae35157363c8461b00a25b69426d05"
+    },
+    {
+      "name": "large.json.part2",
+      "bytes": 25000,
+      "sha256": "e58f1df641311e0eda1a0c1de9fbb23419bccdce43b09f5441e2c5baadcedb8e"
+    },
+    {
+      "name": "large.json.part3",
+      "bytes": 25000,
+      "sha256": "10073e6fa9893a1babfb9f7da7157ada9edbcf5979c046845eaa54e62a2c60f2"
+    },
+    {
+      "name": "large.json.part4",
+      "bytes": 9884,
+      "sha256": "328401234a577996131ac12b5b856e3dfc686c8d13f07f091682ac29deca0e59"
+    }
+  ],
+  "root_replay": "small and large MATCH"
+}
