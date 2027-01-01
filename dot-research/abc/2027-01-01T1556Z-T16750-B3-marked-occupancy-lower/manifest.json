@@ -1,0 +1,43 @@
+{
+  "name": "b3-marked-occupancy-comonotone-second-moment-1202",
+  "status": "PROVED TV o(1) and vanishing mean-squared centered-label correlation for c<=1.202 in original fixed-count model, via marked occupancy/comonotone concave envelope.",
+  "dependency": {
+    "file": "b3-fixed-count-isolate-occupancy-conditioned-second-moment-1198-manifest.json",
+    "sha256": "0ab889602c2a95c36900795b11cdb2a721ca297dc8b835066f50ce8f982c3bfe"
+  },
+  "assembly": [
+    "concatenate tiles-part1.txt then tiles-part2.txt byte-for-byte to tiles.json",
+    "node verify.js tiles.json"
+  ],
+  "files": [
+    {
+      "name": "b3-marked-occupancy-comonotone-second-moment-1202-proof.md",
+      "sha256": "cc9122cf30e6c1d0a98985f32758905bb4965028882e593d4312dd83381b1315",
+      "bytes": 14196
+    },
+    {
+      "name": "b3-marked-occupancy-comonotone-second-moment-1202-verify.js",
+      "sha256": "80dc0f5ae8b698952f42103338b579990253240174d5f46ab8733cecee398f8c",
+      "bytes": 5127
+    },
+    {
+      "name": "b3-marked-occupancy-comonotone-second-moment-1202-native.json",
+      "sha256": "1b5b340fdee19c5c1955cfa81a6ad4ec8990ba57e29cd9f67db8865c62a66e1a",
+      "bytes": 158
+    },
+    {
+      "name": "b3-marked-occupancy-comonotone-second-moment-1202-tiles-part1.txt",
+      "sha256": "514cae92afb28e5d72ede79bb48b07a82dd638adefee1be64d0faa8051e44aaf",
+      "bytes": 27069
+    },
+    {
+      "name": "b3-marked-occupancy-comonotone-second-moment-1202-tiles-part2.txt",
+      "sha256": "5a43f89aca46c629d3d0717addf711431e8c21bf3b7c50930c2d5e9e42e69a42",
+      "bytes": 27069
+    }
+  ],
+  "assembledTiles": {
+    "sha256": "2ffde958971ab707278e0e15037bb9c57333fc6781d7f443d3dcb82f065424a8",
+    "bytes": 54138
+  }
+}
