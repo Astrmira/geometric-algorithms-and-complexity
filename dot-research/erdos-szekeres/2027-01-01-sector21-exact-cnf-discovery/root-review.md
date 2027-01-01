@@ -1,0 +1,3 @@
+# Root independent review
+
+All three frozen payload SHA-256 values and manifest SHA match. Regenerated the 21-label base CNF independently, exactly 2,401 variables and 298,742 clauses, matching DIMACS SHA-256 c38a7c1589568efbac71d885404548d24d59822837976f6649a7e0b626654aae. Independently executed the actual 20-point assignment check: all 217,532 clauses PASS, K=6. The sector restrictions, x/y transitivity, slope orientation and endpoint convex-chain flags are necessary for every actual counterexample. This packet is an exact reproducible discovery formulation only; no SAT/UNSAT result for n=21, and no sector upper or ES closure is asserted.
