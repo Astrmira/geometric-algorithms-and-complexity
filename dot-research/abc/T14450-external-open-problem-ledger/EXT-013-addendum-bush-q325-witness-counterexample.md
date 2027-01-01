@@ -1,0 +1,7 @@
+# EXT-013 addendum — Bush Question 3.2.5 (intended Čech interpolation condition)
+
+The original [2021 thesis, printed p.47](https://people.clas.ufl.edu/henry-adams/files/JohnBush_PhdThesis2021.pdf#page=55) proposes a support-union condition to keep straight measure interpolation inside a closed Čech thickening. The thesis writes radius r literally, which is vacuous at r≥π on the unit circle. The intended nontrivial condition needed for Theorem 3.2.6 is containment in a witnessing radius-r/2 arc (length r). This precise intended strengthened statement is false; the literal phrase and the separate Rips clause are not refuted.
+
+An exact rational three-atom measure at k=2 has unique witness K={cos θ≥−12/37}, r=2 arccos(−12/37). The first two Fourier moments give a strictly positive definite Toeplitz test at factor 29/20, hence its radial boundary factor λ*>29/20. The nonnegative polynomial F=(cos θ+12/37)(1+sin θ) on K has radial-endpoint integral 12/37−λ*1428/6253<0. Thus the endpoint has support outside the only admissible original arc and every nontrivial straight mixture leaves the same closed thickening. Exact proof and independent rational checks: [T15905](../T15905-c5-bush-q325-witness-counterexample/proof.md).
+
+This negative pointwise result does not challenge the Čech homotopy theorem in EXT-013; our proof uses a different incidence argument. No priority claim or Rips conclusion.
