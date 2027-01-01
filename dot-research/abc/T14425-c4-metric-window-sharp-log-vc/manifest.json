@@ -1,0 +1,136 @@
+{
+  "format": "C4 linear metric pair window complexity and exact leading logarithmic VC v1",
+  "scope": "planar affine GP strict empty ellipse pair, at most 2n+4 sides before disk, O(k²n) patterns, both VC/log2 n→1 even contrast fixed K>1",
+  "dependency_sha256": "aa4dc36bd9d82f99225d14e8375a8f8999daa5a268b94d19efe83f35dc953635",
+  "files": [
+    {
+      "file": "check.py",
+      "bytes": 3094,
+      "sha256": "4689551180aede744bca3ed9d62c8f94ab00fa52eed58f41c1b6b06ff9c08d3d"
+    },
+    {
+      "file": "generator.py",
+      "bytes": 3530,
+      "sha256": "56c642c974ed557fd0ed125470a281b5f8a3014a4c59b46e0e97c8111759898c"
+    },
+    {
+      "file": "literal-result.txt",
+      "bytes": 1018,
+      "sha256": "841f93707b8103d6e7758ca305ce7a68d5eefb32f11162ddcd798d7ca4c7022b"
+    },
+    {
+      "file": "parabola-18-7.json",
+      "bytes": 599,
+      "sha256": "3bb533649b1db7661b56c5a48c2565d7b2eda27d445b538ee234a185b78603ac"
+    },
+    {
+      "file": "proof.md",
+      "bytes": 10611,
+      "sha256": "5f2468841b5e9f6d1a2e41c5b0e6a444aaa0d8cc2980e1d9cc1151ed63488eac"
+    },
+    {
+      "file": "random-12-3.json",
+      "bytes": 538,
+      "sha256": "d06f160926b2f4d06ddd3412f02f17e6f95822c132176d39047c52ca5db83035"
+    },
+    {
+      "file": "random-18-4.json",
+      "bytes": 612,
+      "sha256": "d299ff1e7ff3cd9d2d02ca157f6178e93c6cf413252c8c3e65f74c4b5948867d"
+    },
+    {
+      "file": "random-24-5.json",
+      "bytes": 682,
+      "sha256": "8b3402fba3a5a3a857ccf946eee440ff3ab1c96275daf86b77b6dca53c947504"
+    },
+    {
+      "file": "random-4-1.json",
+      "bytes": 455,
+      "sha256": "4224739b61a5c35932748b46b6df6cf7d2c7c82ae7c9b98c856b18136b0e6441"
+    },
+    {
+      "file": "random-8-2.json",
+      "bytes": 491,
+      "sha256": "ba3b10a28d33271330ab282aadfb0186dbf306ada55f7a9c843d757e9215a2a3"
+    },
+    {
+      "file": "slender-18-6.json",
+      "bytes": 571,
+      "sha256": "39de3108256f3a37311d35caddddcb8d4504d73fb1849eb31eeb1cec4dc6673e"
+    }
+  ],
+  "stocks": [
+    "random-4-1.json",
+    "random-8-2.json",
+    "random-12-3.json",
+    "random-18-4.json",
+    "random-24-5.json",
+    "slender-18-6.json",
+    "parabola-18-7.json"
+  ],
+  "results": [
+    {
+      "name": "random-4-1",
+      "n": 4,
+      "pairs": 6,
+      "raw_opposite_halfplanes": 2,
+      "projected_sides": 24,
+      "max_sides": 4,
+      "metric_window_checks": 144
+    },
+    {
+      "name": "random-8-2",
+      "n": 8,
+      "pairs": 28,
+      "raw_opposite_halfplanes": 158,
+      "projected_sides": 159,
+      "max_sides": 8,
+      "metric_window_checks": 672
+    },
+    {
+      "name": "random-12-3",
+      "n": 12,
+      "pairs": 66,
+      "raw_opposite_halfplanes": 1144,
+      "projected_sides": 451,
+      "max_sides": 11,
+      "metric_window_checks": 1584
+    },
+    {
+      "name": "random-18-4",
+      "n": 18,
+      "pairs": 153,
+      "raw_opposite_halfplanes": 7286,
+      "projected_sides": 1225,
+      "max_sides": 17,
+      "metric_window_checks": 3672
+    },
+    {
+      "name": "random-24-5",
+      "n": 24,
+      "pairs": 276,
+      "raw_opposite_halfplanes": 24086,
+      "projected_sides": 2348,
+      "max_sides": 21,
+      "metric_window_checks": 6624
+    },
+    {
+      "name": "slender-18-6",
+      "n": 18,
+      "pairs": 153,
+      "raw_opposite_halfplanes": 7024,
+      "projected_sides": 1244,
+      "max_sides": 18,
+      "metric_window_checks": 3672
+    },
+    {
+      "name": "parabola-18-7",
+      "n": 18,
+      "pairs": 153,
+      "raw_opposite_halfplanes": 6120,
+      "projected_sides": 930,
+      "max_sides": 15,
+      "metric_window_checks": 3672
+    }
+  ]
+}
