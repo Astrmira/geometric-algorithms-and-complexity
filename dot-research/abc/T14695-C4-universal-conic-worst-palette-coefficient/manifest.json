@@ -1,0 +1,27 @@
+{
+  "title": "C4 common worst-palette coefficient for compact and noncompact conics",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 10157,
+      "sha256": "75e10bf50f1d754e179d9898abd232a7f2b36e3347937c8d0dd3757cc4bd8575"
+    },
+    "check.py": {
+      "bytes": 2568,
+      "sha256": "ef3aa0217fdb251fea1078b3b3706d2c046dfa0aef25beefd0e92fa61a196a39"
+    },
+    "motifs.json": {
+      "bytes": 291,
+      "sha256": "2fe050f66b4e1ad63ce4c6a9b3c522ac9c3a9333dbc87844a3421b41295d8215"
+    },
+    "results.txt": {
+      "bytes": 247,
+      "sha256": "2c7916544ed8a9852cd2d92d20a3cd8c29bcf338ef76bfde85366efc9317fe4e"
+    }
+  },
+  "dependencies": {
+    "c4_noncompact_conic_worst_palette_finite_block_variational_v2_final/manifest.json": "77540f331ba2178b1becbb5416538491d214c399dc26e9c0f73908b60faca5e0"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "deterministic circle/ellipse, parabola, one hyperbola branch; same quadratic full-pair palette coefficient, not numerical sharp C, not all oval stocks"
+}
