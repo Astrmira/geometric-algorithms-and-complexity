@@ -1,0 +1,6 @@
+# Frozen 2027-01-01
+- proof.md: full analytic singly-cyclic-block MST-subtracted upper κ, old sharp subcase, independent short-visible lemma.
+- check.js: attributed Node exact rational high-lift adaptation and exact squared/radical controls.
+- control.json: literal exact output.
+301 true stocks, 239 cyclic blocks (64 missing local MST edge), 74 actual bad-edge lens witnesses, 53 cross-cut lens radius controls, 148 directed common helpers, 458 target suffix checks, 20 later first-wedge choices, 168 radical length caps, 45 rigorous scalar κ and 45 actual output cost enclosures, 5 true crossing-group simultaneous repairs, 2,216 true repair navigation rows, 235 zero-bad valid stocks, 148 short individual T-visible controls with 50 actual crossings (42 separated T cut and 8 bridge; remaining analytic same-side cases not reached in this finite bank). All pass.
+Prior geometric machinery credited T11070/T11180/T11455; proof analytic and no claim κ sharp. The exact coefficient κ≈6.239 upper applies original plane-length against MST residual for β1 or bridge-separated singly cyclic blocks; T-contained case separately sharp two.
