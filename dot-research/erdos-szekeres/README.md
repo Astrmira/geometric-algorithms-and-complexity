@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 04:33 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 04:43 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 142 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 156 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -203,3 +203,20 @@
 - [全分层等式严格外插入简化证明](./2027-01-02-ordinal-equality-outer-insertion-saturation/)
 - [任意真实G2 min(A,B)≤2常价锐界及条件ETV归约](./2027-01-02-pinned-constant-profile-baek-etv/)
 - [递归斜率分离任意帽预算异额加权锐包络](./2027-01-02-recursive-separated-weighted-envelope/)
+
+## 04:43 增补
+
+- [饱和边界端点解析交错机制](./2027-01-02-d1-boundary-endpoint-interval/)
+- [中央满层6/10标号真实必要profile精确双枚举](./2027-01-02-d1-central-boundary-profile/)
+- [中央h≤2必要占型排除17,355,697/18,662,592，剩余非物理解](./2027-01-02-d1-central-h2-ideal-occupancy-screen/)
+- [任意a,b满源汇加孤点实际凸界及占型恒等式](./2027-01-02-d1-full-rank-boundary-dual/)
+- [实际22点六bad包含极大，全部22,604插入符号胞腔](./2027-01-02-gate-sixbad-inclusion-maximal/)
+- [真实嵌套11/12内点六bad与263安全插入](./2027-01-02-gate-sixbad-insertion-chain/)
+- [十feature优先序精确trace 1,696,320类](./2027-01-02-gate-ten-feature-trace-classes/)
+- [十feature三种严格RUP禁核，含五标号](./2027-01-02-gate-threshold-priority-smallcores/)
+- [一般K,D gate端点闭包与精确中央2SAT](./2027-01-02-general-gate-endpoint-closure/)
+- [任意真实高度2 G2中心预算(3,3)锐20及费用≤5](./2027-01-02-middle-height-sensitive-etv/)
+- [全K真实三角凸包锐候选下界，热带树立方主常数1/6](./2027-01-02-nonuniform-tropical-tree-sharp-lower-all-k/)
+- [任意中轨高度两head二分精确外代数充分证书](./2027-01-02-two-head-defect-bipartite/)
+- [head defect染色界与有序整数区间证书](./2027-01-02-two-head-defect-level-interval/)
+- [独立双向路径分数松弛实际五/七点反例](./2027-01-02-two-sided-score-relaxation-counter/)
