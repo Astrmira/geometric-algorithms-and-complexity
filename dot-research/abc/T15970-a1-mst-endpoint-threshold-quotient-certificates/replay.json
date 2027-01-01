@@ -1,0 +1,163 @@
+{
+  "samples": [
+    {
+      "G": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "T": [
+        [
+          0,
+          1
+        ]
+      ],
+      "approx": true,
+      "components": 2,
+      "cross_edges": 2,
+      "failed_rows": 0,
+      "full": false,
+      "n": 4,
+      "original_components": 2,
+      "quotient_connected": true,
+      "tag": "two-disconnected-diagonals-approx-quotient-sharp",
+      "tau": 1
+    },
+    {
+      "G": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "approx": false,
+      "components": 4,
+      "cross_edges": 3,
+      "failed_rows": 0,
+      "full": false,
+      "n": 4,
+      "original_components": 1,
+      "quotient_connected": true,
+      "tag": "MST-rows-not-full-nav",
+      "tau": 0
+    },
+    {
+      "G": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "approx": false,
+      "components": 4,
+      "cross_edges": 3,
+      "failed_rows": 0,
+      "full": false,
+      "n": 4,
+      "original_components": 1,
+      "quotient_connected": true,
+      "tag": "Euclidean-MST-rows-not-full-nav",
+      "tau": 0
+    },
+    {
+      "G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "approx": false,
+      "components": 4,
+      "cross_edges": 3,
+      "failed_rows": 4,
+      "full": false,
+      "n": 4,
+      "original_components": 1,
+      "quotient_connected": true,
+      "tag": "failed-row-count",
+      "tau": 0
+    }
+  ],
+  "stats": {
+    "certified_runs": 608,
+    "cross_edges": 6619,
+    "failed_MST_rows": 355,
+    "failure_count_controls": 724,
+    "merge_events": 3438,
+    "row_only_or_failure_runs": 183,
+    "runs": 724,
+    "threshold_components": 4162,
+    "threshold_controls": 3623
+  }
+}
