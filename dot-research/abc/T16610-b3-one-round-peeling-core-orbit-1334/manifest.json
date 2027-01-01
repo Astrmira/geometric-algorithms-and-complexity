@@ -1,0 +1,47 @@
+{
+  "name": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334",
+  "status": "PROVED original B3 fixed-count p13/25 strong information detection c>=667/500=1.334 via exact leaf marginalization and residual signature orbit; finite typical normalization robust, not efficient or exact threshold",
+  "reference": "main paper/geometric-transversals/chapters/20-fixed-count.tex / RA7; supersedes sufficient upper 1.345 by independent stronger argument",
+  "dependency": {
+    "previous": "b3-fixed-count-orbit-multiplicity-detection-1345-manifest.json",
+    "sha256": "867f8426dd0d6da34eeb1dadc5915a1d0eeaa3aded8eda3975aed16a9da3bb82"
+  },
+  "assembly": "node certificate.js; node certificate.js marginal; node simulate.js small; node simulate.js large",
+  "files": [
+    {
+      "name": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334-proof.md",
+      "sha256": "59e3c19d8944487f4d34dd5857c952fd3806238a3c537343c808fe82b1915491",
+      "bytes": 18581
+    },
+    {
+      "name": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334-certificate.js",
+      "sha256": "fdd2cc07716f1be6d0ebd635fb609c663480512506a0690856618736d5214c92",
+      "bytes": 7358
+    },
+    {
+      "name": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334-certificate-native.json",
+      "sha256": "b6a5146935fad5fe754566b7fea2fb345ac219b3ce0f410bae199008b6cb1d2b",
+      "bytes": 1365
+    },
+    {
+      "name": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334-marginal-native.json",
+      "sha256": "9d3201b6e1f6e042ae21253a6c99d9f52e7e6dcc918efcef7db096d142b88510",
+      "bytes": 116
+    },
+    {
+      "name": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334-simulate.js",
+      "sha256": "26c569f478b8bd1b7a28218490a55bca38f0da6b304fa77cdcb94a8d5300d12a",
+      "bytes": 4577
+    },
+    {
+      "name": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334-simulation-small.json",
+      "sha256": "f8e8b40f9145659c5002206d927dca2638d17454d3eb536247dd5c3caa177468",
+      "bytes": 2431
+    },
+    {
+      "name": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334-simulation-large.json",
+      "sha256": "5abda46b1e8a6b069f7b5e1a06b04c4808617e93693469e73e3bbf1409c1bb6b",
+      "bytes": 5201
+    }
+  ]
+}
