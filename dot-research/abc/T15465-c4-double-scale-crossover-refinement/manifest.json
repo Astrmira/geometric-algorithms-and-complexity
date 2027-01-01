@@ -1,0 +1,24 @@
+{
+  "title": "C4 double-scaling crossover refinement: padded interpolation and iid random dimer/triple mixture",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 14338,
+      "sha256": "a2e3a1276d2d2d27a935e2c28334f554b1341df04ac61d530c4dd4b3a5555876"
+    },
+    "check.py": {
+      "bytes": 4458,
+      "sha256": "745a0a96c482ba2bce12399ec530c05e887063e2e9aa652215fe2c8bcea1fb2d"
+    },
+    "results.txt": {
+      "bytes": 305,
+      "sha256": "3c9c8cd4cd04a79b78472b27bd2f5f4f54598fb96087abe1508586060471a65e"
+    }
+  },
+  "dependencies": {
+    "c4_weighted_locality_arity_phase_final/manifest.json": "24399018a1b063be8656e7500e7a7b379b611592b0462c17ee1614f7c092245d",
+    "c4_higher_arity_sum_window_variational_v2_final/manifest.json": "b78c2c8eeb79d4b939b0f087ad2bae4067c01ade7ff3a59c3008ee1129225a67"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "rigorous lower rate log3−log(3/2)*min(tau/log2,1), and iid random dimer/triple tilted upper rate log(theta/a+(1−theta)/b) for theta log m<tau; any tau>0 limsup<log3, large tau approaches log2 exponentially; not exact crossover"
+}
