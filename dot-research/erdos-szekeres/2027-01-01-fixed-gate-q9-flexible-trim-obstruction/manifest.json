@@ -1,0 +1,85 @@
+{
+  "title": "Recovered original fixed-gate flexible consecutive trim obstruction",
+  "files": {
+    "check.py": {
+      "bytes": 10368,
+      "sha256": "e07f133b98f035032f1b20d6931c2407b7fc0611e60f0b873e10a4dc485c4bb9"
+    },
+    "proof.b64": {
+      "bytes": 651260,
+      "sha256": "f11bbac4cd67b05ef8c1c0f17cc0b358a1df2bdf6f16305f34f4fd965e632590"
+    },
+    "proof.md": {
+      "bytes": 6834,
+      "sha256": "e7572f0565672e010512f8b4b617502fdf1b0db04b83e7a6daffb366b3b13ee7"
+    },
+    "results.txt": {
+      "bytes": 1355,
+      "sha256": "41a23cb57f7a2d1af801b0795a68f37d024fc898f11b6a1243f62a9d9c39b813"
+    },
+    "witness.json": {
+      "bytes": 9220,
+      "sha256": "e9edacc120c207f61c7b891fac169ade98033b4b94bfd039ce9f0e130698b2a6"
+    }
+  },
+  "replay": "Concatenate proof-00.b64 through proof-13.b64 in lexical order with no extra separator as proof.b64. Then python3 check.py proof.b64 witness.json.",
+  "scope": "Q9 fixed gate UNSAT; actual Q11 canonical deficit but flexible repair; not ES counterexample.",
+  "proof_shards": [
+    {
+      "file": "proof-00.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-01.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-02.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-03.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-04.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-05.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-06.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-07.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-08.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-09.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-10.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-11.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-12.b64",
+      "bytes": 48000
+    },
+    {
+      "file": "proof-13.b64",
+      "bytes": 27260
+    }
+  ]
+}

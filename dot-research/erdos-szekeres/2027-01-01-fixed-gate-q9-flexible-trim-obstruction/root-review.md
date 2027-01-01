@@ -1,0 +1,3 @@
+# Root independent review
+
+Recovered raw packet SHA values verified (all five original files match their manifest). Independent native checker replay exactly matches results.txt: 180,393 records, 56,222 RUP additions, 124,171 deletions, zero RAT, empty clause. Actual Q9 and Q11 integer geometry and all deletion/repair witnesses also verified. The original base64 proof is archived as 14 exact sequential chunks to permit reliable transport; concatenate them lexically with no added separator and verify its SHA-256 f11bbac4cd67b05ef8c1c0f17cc0b358a1df2bdf6f16305f34f4fd965e632590, then run checker. This is the original fixed-gate obstruction, distinct from the stronger three-gate obstruction; no ES counterexample or universal 26 upper bound.
