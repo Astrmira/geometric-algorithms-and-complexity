@@ -1,0 +1,3 @@
+# Independent proof audit
+
+Source proof digest verified. Reviewed relative-interior transverse intersection at an arbitrary point, genuine section-boundary coordinate chart and its inverse, converse by equal-dimension invariance of domain, local-flat zero-section and disk-bundle embedding, orientation characters. Smooth sufficient realization vs locally-flat necessary embedding clearly distinguished. The accompanying literature scope note distinguishes classical extreme-set realization from stronger compact-all-ranks normal sheet data; it reports primary vs secondary access separately. No priority claim.
