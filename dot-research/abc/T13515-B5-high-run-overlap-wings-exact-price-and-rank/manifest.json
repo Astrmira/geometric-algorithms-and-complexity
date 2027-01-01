@@ -1,0 +1,18 @@
+{
+  "status": "PROVED all-order common-group two-wing feasibility; for both restricted run counts>=3 exact paid price sum r plus indicator per shared group mass>=2, actual theta connector lower and full common rank minimum; low-run price not claimed",
+  "files": {
+    "proof.md": {
+      "bytes": 24679,
+      "sha256": "ea1ce88dcc3f548b1da42869056a876f29621c99a3bafbfbdf609a5f02eab22a"
+    },
+    "replay.js": {
+      "bytes": 279775,
+      "sha256": "4f01e399264f9fc4f922ce89c1a41052d6121ffc389b92a41dd0e6e82177bfba"
+    },
+    "native-summary.json": {
+      "bytes": 72887,
+      "sha256": "5497a8c6e8fc828b7d7514a3cc0a8ca605b10aed421c94d988d9f43a2fef48a5"
+    }
+  },
+  "replay": "node replay.js small; node replay.js default; compare full JSON controls"
+}
