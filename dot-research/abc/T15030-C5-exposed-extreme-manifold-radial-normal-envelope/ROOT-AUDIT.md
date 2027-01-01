@@ -1,0 +1,3 @@
+# Independent proof audit
+
+Source proof digest 0cecc7feb2402fe2d2110949e90de948525579dc5077d6ec322ff66ac8b8a813 matched. Reviewed compact unit normal parameter set, uniform radial affine comparison and nearest-label strictness, exact inside/outside quadratic glue, round projection top facet, genuine whole ray edge and exposed apex/rim singleton, complete actual face classification including nonexposed, compact all rank strata and clopen X, exact F1 bundle. Classical extreme point realization has extensive prior literature (Klee, Collier, Bronshtein); no first or general extreme-set classification claim. Specific additional all-rank compactness and exact normal-segment incidence audited. Analytic proof only.
