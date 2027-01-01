@@ -1,0 +1,7 @@
+# Directed shared-contact control supplement to sharp three
+
+This literal six-point integer stock exercises BOTH shared internal contact branches that were not hit in the main random verifier:
+    P=[(-21,-56),(-22,41),(-52,43),(140,-29),(116,-44),(103,-49)],
+    G={01,03,12,25,34,45}, T={01,05,12,34,45}.
+G is the actual strictly navigating six-cycle; missing f=05, crossing surplus e1=03 and e2=25. Local split product selects e2=5→2 as retained guide and substitutes 0→5 plus 3→2. The common internal T contact is h=01 for ALL THREE directions 5→2, 2→5 and 3→2. The forward 5→2 and new 3→2 choose the same h endpoint, while reverse 2→5 and new 3→2 have sources on the opposite sides of h's line. Exact angular sweep and final actual graph checks yield J={01,02,05,12,13,15,34,45}, navigating and plane.
+The self-contained checker is the parent sharp-three verifier with this single literal input and explicit assertions that exactly one same-endpoint and one opposite-halfplane shared-contact case occur. It verifies all 30 original ordered rows, all actual crossing geometry, the exact signed cost bound and 15 original suffix checks. This is an independent branch-coverage control, not a new theorem or modification of the main frozen proof.
