@@ -1,0 +1,1 @@
+Independent root review of reach normal bound, lower/upper tuples, flat sharp exact union, finite-lattice candidate growth, randomized two-input coupling, and countable one-sided-isolated fiber proof. Native Python exact replay parsed MATCH. Raw source digests recorded. These are projection residual information-model bounds not HNSW or measured production IO.
