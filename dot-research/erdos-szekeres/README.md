@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 03:38 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 03:45 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 100 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 104 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -149,3 +149,10 @@
 - [中轨完备任意分层G2锐质量](./2027-01-02-middle-ordinal-sum-budget-two/)
 - [实际无4-cap任意零/≥5价格混合完全闭合](./2027-01-02-no4cap-high-right-tail-closure/)
 - [小预算锚隙全部等式插入饱和](./2027-01-02-small-pinned-gap-equality-saturation/)
+
+## 03:45 增补
+
+- [外冠Ferrers角点精确copoint及全K均匀1 corona Hall](./2027-01-02-corona-outer-corner-uniform1/)
+- [d1完整Pascal系数等价与非归一化路径/二分容量对偶](./2027-01-02-d1-weighted-sector-matching-dual/)
+- [中央一孔稳定性全部2488轨道及18个可复用禁核（完整RUP）](./2027-01-02-gates-one-hole-stability/)
+- [实际无4-cap全部价格≥3任意异额加权界](./2027-01-02-no4cap-cup-splice-high-weighted/)
