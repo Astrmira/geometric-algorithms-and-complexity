@@ -1,0 +1,3 @@
+# Root independent review
+
+Hosted exact BigInt replay matches the complete frozen JSON. Independent direct and slope-sorted ranks, 84 GP triple checks, all 9,330 unordered disjoint nonempty optional old pairs and exact exhaustive independent splits confirm that the only four F(2)=16 optima all cover every label and each has maximum independent split total22. None can attain the desired 23, whereas global F(4)=23 has explicit cross-group witness. Thus the previous fixed-optimum counter is strengthened to every globally optimal old optional collection, without refuting the global increment. This precision matters because the q=2→4 absolute bound is already known; this is a methodology obstruction requiring genuinely joint reassignment.
