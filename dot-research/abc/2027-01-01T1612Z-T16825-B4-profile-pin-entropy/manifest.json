@@ -1,0 +1,31 @@
+{
+  "name": "b4-full-profile-sublinear-pin-entropy-stability",
+  "status": "PROVED original weighted full-count cover relation uniform sublinear pin exponential entropy stability, quantitative sufficiently-small linear pin bound. No reduction or entropy value.",
+  "dependency": "main 20-profiles.tex original RAP reservoir/extension theorem; original fixed-count law",
+  "assembly": [
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "files": [
+    {
+      "name": "b4-full-profile-sublinear-pin-entropy-stability-proof.md",
+      "sha256": "977a1a6d6fb748d8b9f1fe8840708ee204531e9d12b9be12649124c1c253c4a4",
+      "bytes": 16327
+    },
+    {
+      "name": "b4-full-profile-sublinear-pin-entropy-stability-replay.js",
+      "sha256": "fa31e93562e3921545c2b08d18cef706d0a74dfa00253c3726bafb0b5ac707b8",
+      "bytes": 3802
+    },
+    {
+      "name": "b4-full-profile-sublinear-pin-entropy-stability-native-small.json",
+      "sha256": "27750238fdc26b4e0ad76ffe344746bcd07b6e5f53256d0ce4f028f2e1248826",
+      "bytes": 40282
+    },
+    {
+      "name": "b4-full-profile-sublinear-pin-entropy-stability-native-default.json",
+      "sha256": "624e8376a1178f1ba65f3f14793667a0cd05a1ecb118178470a9d78439da3406",
+      "bytes": 40291
+    }
+  ]
+}
