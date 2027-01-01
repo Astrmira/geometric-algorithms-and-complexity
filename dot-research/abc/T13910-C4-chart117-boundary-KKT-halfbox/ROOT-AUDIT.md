@@ -1,0 +1,2 @@
+# Independent audit
+All manifest file hashes matched (manifest SHA `007dac5a9ce39081b30692056fd6abd7fdcda709cbc2694189cfd8649bab41fb`). Independent standard-library native checker exited 0, all literal Krawczyk, LICQ/SOSC, sign/wall, polynomial halfbox and physical upper perturbation output lines match the corresponding frozen results. Root log includes additional quantitative uniform halfbox gap and explicit witness packet. Scope one-sided strict local boundary minimum and local halfbox physical exclusion only; not full chart117 lower or global G39.8.

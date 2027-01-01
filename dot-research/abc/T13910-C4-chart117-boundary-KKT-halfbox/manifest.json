@@ -1,0 +1,91 @@
+{
+  "format": "C4 class4 order117 exact one-sided boundary local algebraic optimum and halfbox v1",
+  "class": 4,
+  "origin": 117,
+  "scope": "local strict constrained optimum on y1=y2 boundary, actual strict chart approachable; local halfbox exclusion only",
+  "local_g_lower": "39.8936491882174807504832806572913310399492",
+  "local_g_upper": "39.8936491882174807504832806572913310399493",
+  "actual_chart_upper": "39.893650",
+  "halfbox_threshold": "19901/500",
+  "halfbox_radius": "1/1250",
+  "counts": {
+    "unknowns": 21,
+    "active_walls": 8,
+    "inactive_walls": 22,
+    "orientation": 56,
+    "rank4": 140,
+    "rank5": 56,
+    "critical_rank": 7,
+    "positive_wall_multipliers": 8,
+    "positive_boundary_multiplier": 1,
+    "halfbox_monomials": 24967,
+    "actual_edges": 28
+  },
+  "stock": {
+    "file": "stock.json",
+    "bytes": 1006,
+    "sha256": "00264c33313ec3f084b326933da66c6456192b7cc9e95361b43e7b7289a292f6"
+  },
+  "root": {
+    "file": "root.json",
+    "bytes": 1540,
+    "sha256": "a2aa89ea7eb63de31545bf25304ec2c94da577a17b4b9c6d88aed073b6c15a2c"
+  },
+  "inverse_parts": [
+    {
+      "file": "inverse-00.json",
+      "bytes": 9633,
+      "sha256": "626b6e1fd4c13b53bab6b1344589f041be7ac4400fe23bc0176c33fa5b38657f"
+    },
+    {
+      "file": "inverse-01.json",
+      "bytes": 9656,
+      "sha256": "6aae0becb7e294157a64ae08434890db7f4b268811e0bbf9b252841c4a936b09"
+    },
+    {
+      "file": "inverse-02.json",
+      "bytes": 9706,
+      "sha256": "3f91024dc5056129a67402c2a41a60f27897effda81546eb6f39cfac2fb3db3f"
+    }
+  ],
+  "halfbox": {
+    "file": "halfbox.json",
+    "bytes": 899,
+    "sha256": "e07daf3d63b813081e65070446d74a4ed719ca4d929fbc42089908b410fc3142"
+  },
+  "actual_chart_witness": {
+    "file": "actual-witness.json",
+    "bytes": 2685,
+    "sha256": "2a0c9ab69327d25a05c4b814dba2f9c00633033541abcf1324f718cad3eb49b1"
+  },
+  "kkt_checker": {
+    "file": "check-kkt.py",
+    "bytes": 8774,
+    "sha256": "6009d616feb7dcdf1bf68abf409aaef60483146724880a06ddcc6a4e1aaae695"
+  },
+  "halfbox_checker": {
+    "file": "check-box.py",
+    "bytes": 4069,
+    "sha256": "e5ec3b8a72d974eb075422a3a6055504e9c0a5d2077f969921da3a0f8ac0f6ac"
+  },
+  "witness_checker": {
+    "file": "check-witness.py",
+    "bytes": 12313,
+    "sha256": "df225b8550f04d958368bf4d4d7700dce4445ca705e7f9b09ae12b9f99a41fd2"
+  },
+  "checker": {
+    "file": "check.py",
+    "bytes": 970,
+    "sha256": "d421f2bc1cd1e1b6c6b9ec2c03ad7ae7794f3b630a765c194434690219a5b0f3"
+  },
+  "proof": {
+    "file": "proof.md",
+    "bytes": 8333,
+    "sha256": "78e5ef1b062818f3624c3e8f8abb431574b13362aafc71f68901f04545e31ca0"
+  },
+  "literal_result": {
+    "file": "literal-result.txt",
+    "bytes": 1434,
+    "sha256": "6c9ce22fbee27d1d0809b9feb2d5e2979d58ba89804044bc50fab4de72037681"
+  }
+}
