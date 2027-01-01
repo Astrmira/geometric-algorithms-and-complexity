@@ -1,0 +1,20 @@
+{
+  "title": "Three-edge / three-edge gate physical lower construction",
+  "scope": "K>=6, 3<=D<=K-3. 26 inner + 6 hull at K=6,D=3. No universal upper.",
+  "version": 1,
+  "files": {
+    "check.py": {
+      "bytes": 5667,
+      "sha256": "4ac0ae0e5134227a2ac9f306e1fa28a35ca0dfabad9067da035fa8d74c6b09d4"
+    },
+    "proof.md": {
+      "bytes": 13964,
+      "sha256": "7883e82cbd9fe29330cb9dd70cc6748a43962455d6a930c296d89522c10f967e"
+    },
+    "results.json": {
+      "bytes": 2951,
+      "sha256": "b773a425dbc5b7593a2ee956d34d6d786a1c71e9b12d8204ce7b45c652f5b7d7"
+    }
+  },
+  "replay": "python check.py > actual.json; compare actual.json with results.json (diagnostics on stderr)."
+}
