@@ -1,0 +1,3 @@
+# EXT034 — Exact even-p intrinsic Čech circle preterminal and terminal spheres
+
+T16435: for chordal S¹, p=2s≥4, B_s=binom(2s,s), strict h=B_s−2 and a positive preceding interval give S^{2s−3}; strict B_s−2<h≤B_s gives S^{2s−1}; closed boundaries shifted as stated in proof. The sharp polarization bound and equality from Li–Zhao–Li [arXiv:2612.28383](https://arxiv.org/pdf/2612.28383), Theorem 3.2 (Dec 2026), are explicitly credited. The topology follows via canonical ≤s atom moment boundary, removal of its standard regular-gon circle, and semialgebraic triviality below the endpoint. Initial sphere for chord p≥2 up to r=√2 also proved. Q5 partial for s≥3; s=2 all-scale already T16405 and T16095. No priority claim.
