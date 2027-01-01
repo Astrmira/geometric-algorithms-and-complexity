@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 04:43 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 04:52 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 156 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 168 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -220,3 +220,18 @@
 - [任意中轨高度两head二分精确外代数充分证书](./2027-01-02-two-head-defect-bipartite/)
 - [head defect染色界与有序整数区间证书](./2027-01-02-two-head-defect-level-interval/)
 - [独立双向路径分数松弛实际五/七点反例](./2027-01-02-two-sided-score-relaxation-counter/)
+
+## 04:52 增补
+
+- [可负担行前缀降阶精确条件与真实七点反例](./2027-01-02-affordable-row-prefix-reduction/)
+- [单坏根分裂热带树锐上界与异常叶剪除（一般剪除仍猜想）](./2027-01-02-copoint-tree-exceptional-inflation-pruning/)
+- [热带三序共同区间与任意模板替换，真实三点binary profile反例](./2027-01-02-copoint-tropical-modular-substitution/)
+- [满增广边界s≥1精确子族与临界轨](./2027-01-02-d1-augmented-boundary-critical-tracks/)
+- [全参数满边界coatom轨真实凸界](./2027-01-02-d1-coatom-critical-track/)
+- [实际低价极端斜率克隆严格充分条件](./2027-01-02-extreme-clone-cost-one-conversion/)
+- [全严格内孤点严格质量缺口](./2027-01-02-g2-inner-isolated-strict-deficit/)
+- [1500新增任意padding V2真几何禁核](./2027-01-02-gate-h3-new-v2-cores/)
+- [十feature完整物理SAT等价及430万条正控，27仍开放](./2027-01-02-gate-threshold-complete-cnf/)
+- [任意K,D阈特征trace计数与渐近m!/e](./2027-01-02-general-gate-threshold-traces/)
+- [头部角色子空间等价证书与实际余可比猜想（未证）](./2027-01-02-head-role-subspace-repair/)
+- [逆向head-rich精确路径松弛与真实等号stabbing反例](./2027-01-02-reverse-head-rich-hinge-relaxation/)
