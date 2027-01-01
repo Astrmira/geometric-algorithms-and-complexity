@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 02:35 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 02:41 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 42 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 47 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -20,6 +20,8 @@
 - [缺前缀熵约束；特殊 D=2 界](./2027-01-01-reverse-prefix-global-hole-constraint/)
 - [真实同缺口修复及 rank-two 单位注入；多缺口仍开](./2027-01-01-common-gap-cup-repair-rank-two-charge/)
 
+- [任意长真实选中路径的常数拆分收益反例](./2027-01-01-constant-cost-gap-bank-obstruction/)
+
 ## 归一化字、hinge 与跨 bank 补偿
 
 局部组合归约逐步强化，但必须进行真实几何的联合证明；多种局部容量猜想已被反例排除。
@@ -33,6 +35,8 @@
 - [真实8点证明纯后缀三位 bank 至多7为锐，6上界失败](./2027-01-01-pure-suffix-seven-owner-sharp/)
 - [四种分割/hierarchy 局部证明捷径真实反例](./2027-01-01-four-proof-shortcut-obstructions/)
 
+- [D=2 所有 F_i≤2 的完整异额系数定理与锐构造（Baek 推论）](./2027-01-01-cap-bounded-heterogeneous-coefficients/)
+
 ## 双方向 sector 与零锚点
 
 原题的真实几何子问题；已证若干锐相位，中心 T(6;3,3,1) 的21点不存在仍未证。
@@ -45,6 +49,8 @@
 - [实际17点 height2 正周期，排除完整周期势捷径](./2027-01-01-sector-height-two-periodic-obstruction/)
 - [必要几何 CNF 生成器 21标签；真实20下界验证，未有UNSAT](./2027-01-01-sector21-exact-cnf-discovery/)
 - [基于已知低半径精确界的额外 rank-cardinality cuts；未有UNSAT](./2027-01-01-sector21-necessary-rank-capacity-cuts/)
+
+- [固定20点全平面新增点精确排除，22,301 区域](./2027-01-01-sector-fixed20-insertion-exclusion/)
 
 ## Gate、连续扫掠与旋转
 
@@ -71,3 +77,6 @@
 - [任意 r 的双色盘奇数层计数，m≤3≤2K+3C(K,3)](./2027-01-01-two-palette-graded-copoint-count/)
 - [真实 K7 的简单 rank-gap compression 反例](./2027-01-01-two-palette-rank-gap-counter/)
 
+
+- [任意 copoint 一圈循环对应真实凸 clique](./2027-01-01-arbitrary-copoint-one-wrap-clique/)
+- [真实 h=K=16 四圈65实体正循环，排除一般 offset](./2027-01-01-copoint-multiwrap-positive-cycle/)
