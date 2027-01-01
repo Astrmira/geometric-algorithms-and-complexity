@@ -1,0 +1,1 @@
+Fresh exact JS replay matches the entire census and collision. The example is genuine general-position geometry, K=h=5. It refutes only the fixed gate-outward gluing and rank-threshold rules; all four actual roots admit a full virtual-code matching.
