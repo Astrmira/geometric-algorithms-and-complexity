@@ -1,0 +1,1 @@
+Root independently replayed all exact controls and obtained complete JSON match. The angular obstruction equivalence and stated counterexamples are proved; both Pascal partition existence and line partition existence remain conjectures. The finite bank is evidence only.

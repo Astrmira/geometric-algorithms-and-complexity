@@ -1,0 +1,1 @@
+Root independently enumerated all rank pairs and compared the full 329-type ledger by concatenating seven shards, plus all counts and three prime records. Exact semantic match. The three genuine one-way primes now have separate proved transport packets; the remaining two-way-only prime cases are not implicitly resolved.
