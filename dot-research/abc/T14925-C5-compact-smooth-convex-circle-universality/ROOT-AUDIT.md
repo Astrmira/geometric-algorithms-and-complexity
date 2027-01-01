@@ -1,0 +1,3 @@
+# Root independent proof audit
+
+Raw digest 872f4c0c05dd8c874cd5aea35eacaba30f89535f8cb9ea13e3e3d93a2fd50743 matched before citation sanitization. Reviewed flat radial positive-Hessian baseline off origin, scale separation and all-order derivative bounds for smooth max, exact affine transformations, flat transverse path and compact embedded circle closure, strict tangent support throughout, and normalized hyperplane forms + shrinking arc + repeated Rolle argument for finite-type/analytic obstruction. Analytic proof-only; no arbitrary circular-order claim or entire continuous face-poset classification. Primary KW Problem3 is broad; record as strong finite-order-type answer, not full closure.
