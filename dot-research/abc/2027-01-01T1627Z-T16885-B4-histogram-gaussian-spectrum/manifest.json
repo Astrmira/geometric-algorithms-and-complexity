@@ -1,0 +1,42 @@
+{
+  "name": "b4-histogram-menu-gaussian-information-spectrum",
+  "status": "PROVED fixed-delta minimum histogram menu information-spectrum Gaussian quantile for both original targets, exact A_n−log n plus J and sqrt J terms. Uses main degree-history one-bin TV only, no algorithm or reduction.",
+  "dependencies": [
+    "main paper/geometric-transversals/chapters/20-degrees.tex Theorem degree-history (one bin TV o(1) actual distinct model)",
+    "main 20-transfer.tex RAT exact histogram reachability",
+    {
+      "file": "b4-histogram-menu-additive-log-lambert-law-manifest.json",
+      "sha256": "22b9d192031383ac70d6f14f9313f1b59240a0395fa8cc6448dabb26dd5a307f"
+    },
+    {
+      "file": "b4-histogram-menu-minus-logn-normalization-manifest.json",
+      "sha256": "58614bfafac353f2bd17db8c47f0e4a8a83c71252928cda0f460b8f1b08d63c4"
+    }
+  ],
+  "assembly": [
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "files": [
+    {
+      "name": "b4-histogram-menu-gaussian-information-spectrum-proof.md",
+      "sha256": "b4e140fd484fc87fdc0df8229cb3698cae3985dfcdfabbe5c399ae4aee39e4dc",
+      "bytes": 15499
+    },
+    {
+      "name": "b4-histogram-menu-gaussian-information-spectrum-replay.js",
+      "sha256": "c5b486c12237d012f20459cea21ff9444edfd12083c326f842572165b1e42e38",
+      "bytes": 2928
+    },
+    {
+      "name": "b4-histogram-menu-gaussian-information-spectrum-native-small.json",
+      "sha256": "e7d0f23bf77fea6a3baade60d7e8f4f7b2b6fabded163a360e64ae280cfb0390",
+      "bytes": 6489
+    },
+    {
+      "name": "b4-histogram-menu-gaussian-information-spectrum-native-default.json",
+      "sha256": "451724ce9ff7109e6ba030f7028b809c4936e04f5c5722f7a9971824454d8ea5",
+      "bytes": 7803
+    }
+  ]
+}
