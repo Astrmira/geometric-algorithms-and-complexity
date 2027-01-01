@@ -1,0 +1,1 @@
+Root independently reviewed the top nonlast type-two bound, the uniform 1/4 gap, and the exact seven-point physical D=1 extremizer; the full integer replay matches. D=1 min2 exact maximum 7/4, all D≥1 ≤D+3/4, not universal min-one closure.

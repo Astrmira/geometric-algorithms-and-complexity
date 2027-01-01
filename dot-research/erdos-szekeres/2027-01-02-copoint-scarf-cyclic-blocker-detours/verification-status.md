@@ -1,0 +1,1 @@
+Root independently reviewed the exact blocker intervals, clean terminal endpoint lemma and directed visible Scarf detours. The exact replay matches full JSON. Primary Felsner–Zickfeld orthogonal-surface paper metadata and geometry verified at https://page.math.tu-berlin.de/~felsner/Paper/swaos-llncs.pdf . No general count bound follows solely from these paths.
