@@ -1,0 +1,1 @@
+Root native replay exit zero and parsed/raw controls except terminal LF exact; actual rational N576 torus marked 48 strict tetrahedra/27456 outsider signs/192 layer comparisons; full GP existence analytically by intrinsic perturbation, no full finite GP census. Sharp f3=Theta(N^1.5) for quasiuniform torus via prism regular lifts, no matching alpha exponent claim.
