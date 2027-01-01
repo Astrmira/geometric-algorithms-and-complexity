@@ -1,0 +1,3 @@
+# Independent audit
+
+All source hashes matched and native Python byte-identical. Reviewed continuous dual contact SPD shape, divided-difference determinant and monotone derivative weights, uniform gap-relative order error with scalar ratio tuned away from finite cancellation slopes, common SPD actual full-stock support, core partition and closed-set weak limit bound, symmetric matrix chord/tangent conic rigidity, analytic nonellipse fiber ODE and uniform finite zero counts. Upper applies at any nonatomic weak limit and near-1/8 conditional concentration; it is neither general exact C nor proof that 1/8 attained. No priority claim.

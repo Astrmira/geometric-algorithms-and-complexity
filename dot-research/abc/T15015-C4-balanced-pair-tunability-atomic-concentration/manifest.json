@@ -1,0 +1,28 @@
+{
+  "title": "C4 balanced pair tunability and conic atomic concentration",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 22348,
+      "sha256": "44881f6f6e8cc7728ed37f56221bedbc91248c32c32cf21f27d0794bd5f0ad9e"
+    },
+    "check.py": {
+      "bytes": 4638,
+      "sha256": "8edd9cbefce4053c6c6bb584bfcc73c02e47c6134087bbcc0276871b165552c2"
+    },
+    "stocks.json": {
+      "bytes": 4342,
+      "sha256": "6076a80cebc8667e345a999b70b76424ed9e794be21d1b26af1fdf5752be505f"
+    },
+    "results.txt": {
+      "bytes": 1350,
+      "sha256": "f791b3e6c8a08ed649fa9b0621a5f1ffc3d71d27ce87f2491bcd2a5e6d8b0b74"
+    }
+  },
+  "dependencies": {
+    "c4_global_oval_monotone_rank1_upper_final/manifest.json": "c268329963941fb22677f6960ca253de0e523845d7536b7ef5fc09321f34f628",
+    "c4_diagonal_run_square_packing_upper_final/manifest.json": "a6972fcadb2e117fe6bc14c54fd4a650bff98a7f88071d8ced51404a87b3f02b"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "fixed positive-curvature C4 oval, local unbalanced two-arc tunable exact weighted additive order; empirical mass distribution limsup <=3/25+mu²(B)/200; analytic nonellipse finite balanced fibers; clique tangent conic rigidity; near1/8 finite atomic concentration. Not exact global C"
+}
