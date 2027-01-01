@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 04:52 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 04:59 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 168 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 172 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -235,3 +235,10 @@
 - [任意K,D阈特征trace计数与渐近m!/e](./2027-01-02-general-gate-threshold-traces/)
 - [头部角色子空间等价证书与实际余可比猜想（未证）](./2027-01-02-head-role-subspace-repair/)
 - [逆向head-rich精确路径松弛与真实等号stabbing反例](./2027-01-02-reverse-head-rich-hinge-relaxation/)
+
+## 04:59 增补
+
+- [真实三元模板全分类及二/三元层次自适应整格上界，主常数1/6](./2027-01-02-copoint-ternary-adaptive-simplex-packing/)
+- [中央d1实际满源/汇任意K锐20+6(K−6)，原扇区欠满仍开放](./2027-01-02-d1-full-central-boundary-closure/)
+- [真实等号六点否定最大费用兄弟删除](./2027-01-02-equality-binary-pruning-obstruction/)
+- [真实等号六点否定任意最大费用点对线段替换](./2027-01-02-equality-segment-pruning-obstruction/)
