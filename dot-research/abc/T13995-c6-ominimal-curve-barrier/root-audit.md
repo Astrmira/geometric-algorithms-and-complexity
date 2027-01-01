@@ -1,0 +1,1 @@
+Root native replay exited 0; complete parsed JSON matched control.json, only trailing LF differs. Independent exact controls: 151074 determinants, 755370 facet-side tests, 391 facets. Scope: fixed definable one-dimensional families; no 2D surface obstruction.
