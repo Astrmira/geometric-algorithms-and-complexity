@@ -1,0 +1,1 @@
+General weighted A4 halfplane cover O(μ log m), N(k,2)≤64k(1+ln k), sharpened leading 4k ln k+O(k ln ln k). Entropy harmonic explicit all-Radon circular incidence relaxation Θ(log m), no actual geometric lower. Exact standard-library native 35,384 clustered and 679,644 entropy length checks. Separate from integer-gap and universal fractional conjecture. Frozen 2027-01-01 UTC.
