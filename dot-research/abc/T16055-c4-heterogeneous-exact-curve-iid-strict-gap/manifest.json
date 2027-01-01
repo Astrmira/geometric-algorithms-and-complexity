@@ -1,0 +1,36 @@
+{
+  "title": "Exact heterogeneous critical-aspect capacity and strict common-law iid gap, singleton guard sums",
+  "scope": "Any fixed d≥2,C>0; hetero full curve; common-law iid strict positive loss only on 0<C<2^(1−d). No general-kernel equality.",
+  "dependencies": [
+    "c4_arithmetic_aspect_saturation_thresholds_final",
+    "c4_all_arity_iid_exact_aspect_saturation_final",
+    "c4_universal_small_aspect_exact_slope_final"
+  ],
+  "commands": [
+    "python check.py",
+    "python verify-gap.py"
+  ],
+  "files": {
+    "proof.md": {
+      "bytes": 20183,
+      "sha256": "1667345b0696359a6413e5667eb8094c50e3eef86154f1b51f6f949d6c10f26d"
+    },
+    "check.py": {
+      "bytes": 5935,
+      "sha256": "8e381456466557e6641a199b7bfac94adeffaa152814c85a892370899066a0c0"
+    },
+    "results.json": {
+      "bytes": 9324,
+      "sha256": "428948ccf31e49dc7a69ff3b0daf5c13f5c6fb0d5b62bca91be7ba55859f9774"
+    },
+    "verify-gap.py": {
+      "bytes": 776,
+      "sha256": "027984c7e9c24cc8f6d810d84ece407a1564bfe52167cd69206b251aa704a993"
+    },
+    "gap-results.json": {
+      "bytes": 648,
+      "sha256": "19b1a0169c20ea135d8e3793dc40fbf2a49329eeb0204883cba4306d956987c7"
+    }
+  },
+  "root_replay": "check.py and verify-gap.py MATCH"
+}
