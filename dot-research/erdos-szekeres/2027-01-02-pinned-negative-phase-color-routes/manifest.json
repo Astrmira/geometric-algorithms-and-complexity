@@ -1,0 +1,61 @@
+{
+  "title": "Three exact geometric failures of restricted phase-color schemes",
+  "status": "proved scoped negative; counted prefix/total unrestricted remain open",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "1e0d5fa3f28fdcc66cde8f944a36db84036cbb51e10525a0f425d309b4151eb7",
+      "bytes": 8902
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "a3efcdc7c6be46e3b33e78ff2cae80bbad48ea7ff66f83d6b85365321eed158a",
+      "bytes": 16836
+    },
+    "native.json": {
+      "path": "native.json",
+      "sha256": "09afecb09ed3abf5cd02de6aa6942b2b916cc95d6d0e3f1491c854e0deab77de",
+      "bytes": 808
+    },
+    "certificate.json": {
+      "sha256": "b4045a35f1d94a6fd118e61ede1ba4fee0c78166fc38415c6f9fa7f1a4e71ed4",
+      "bytes": 301251,
+      "assembledFromChunks": true,
+      "chunks": [
+        {
+          "path": "certificate-part-01.txt",
+          "length": 50000
+        },
+        {
+          "path": "certificate-part-02.txt",
+          "length": 50000
+        },
+        {
+          "path": "certificate-part-03.txt",
+          "length": 50000
+        },
+        {
+          "path": "certificate-part-04.txt",
+          "length": 50000
+        },
+        {
+          "path": "certificate-part-05.txt",
+          "length": 50000
+        },
+        {
+          "path": "certificate-part-06.txt",
+          "length": 50000
+        },
+        {
+          "path": "certificate-part-07.txt",
+          "length": 1251
+        }
+      ]
+    }
+  },
+  "reproduction": [
+    "python3 assemble.py",
+    "node replay.js certificate.json > replay.json; compare against native.json."
+  ],
+  "note": "Complete original certificate is supplied as plain text chunks with no separators; assembler checks original byte hash."
+}
