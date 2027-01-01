@@ -1,0 +1,73 @@
+{
+  "format": "C4 exact local algebraic contrast and actual upper v1",
+  "class": 4,
+  "origin": 123,
+  "orientation_code": "30328992650626643",
+  "scope": "isolated strict local physical wall-spread infimum under normalized 12-coordinate shape gauge; actual global upper only; not global optimality",
+  "local_g_lower": "39.8014705967588398852416461277368721994523",
+  "local_g_upper": "39.8014705967588398852416461277368721994525",
+  "global_actual_upper": "39.8014705967588398852416461277368721995",
+  "counts": {
+    "unknowns": 22,
+    "active_walls": 8,
+    "inactive_walls": 22,
+    "orientation": 56,
+    "rankone": 140,
+    "positive_multipliers": 8,
+    "active_difference_rank": 6,
+    "actual_edges": [
+      17,
+      17,
+      28
+    ],
+    "actual_outsider_powers": 204,
+    "crossing_thresholds": 30
+  },
+  "old_stock": {
+    "file": "stock.json",
+    "bytes": 1006,
+    "sha256": "00264c33313ec3f084b326933da66c6456192b7cc9e95361b43e7b7289a292f6"
+  },
+  "root": {
+    "file": "root-center.json",
+    "bytes": 1557,
+    "sha256": "2f189ed7427f7acb185aa946f4ea97a0c3fa6b81e0aaaa5c4a1b7d96e34eaa7a"
+  },
+  "inverse_parts": [
+    {
+      "file": "inverse-00.json",
+      "bytes": 14649,
+      "sha256": "347ff2e5ce5c1d745d1cfd3bf24a59d6e325420d3c1b5b7a98f2ef358cb6e37c"
+    },
+    {
+      "file": "inverse-01.json",
+      "bytes": 14750,
+      "sha256": "efd988aa5384e5fa90f2cefbc2e0122904ee5767f1332d19563ae077197c568c"
+    }
+  ],
+  "upper_stock": {
+    "file": "upper-witness.json",
+    "bytes": 2594,
+    "sha256": "aef77e89345f77338eaf1fe036c4689fc17bbcfc7756c4d76b5daf433baa90bc"
+  },
+  "checker": {
+    "file": "check.py",
+    "bytes": 11915,
+    "sha256": "efc87af324da883da55d2bdef472fc430bdbec1670136ec859492d4ad4d0d008"
+  },
+  "proof": {
+    "file": "proof.md",
+    "bytes": 12306,
+    "sha256": "15209788220d1ded2fa540e3b4782192e4c90226ddd6528c9b22e31f434a8be1"
+  },
+  "literal_result": {
+    "file": "literal-result.txt",
+    "bytes": 1059,
+    "sha256": "0fa848f15d4a7834e9317fe79910f9260174c234a26352cfae74b4db511abdab"
+  },
+  "numerical_candidate": {
+    "file": "numerical-candidate.py",
+    "bytes": 4237,
+    "sha256": "6ecca5cddffb92384cf2d1faebb58796a3716f545cbae4b9b8302ccdf0ec2c99"
+  }
+}
