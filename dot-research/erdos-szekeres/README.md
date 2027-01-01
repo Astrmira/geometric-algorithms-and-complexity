@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 06:49 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 07:15 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 250 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 270 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -332,7 +332,7 @@
 - [高右端完整二部负边子族D2全系数及尖锐重叠上确界](./2027-01-02-d2-one-zero-high-terminal-exact-coefficients/)
 - [全方向五个混合外角类精确图谱14/22/22/22/26](./2027-01-02-gate-all-hull-first-five-exact-atlas/)
 - [leading width2条件前缀分配和真实Hall、分数覆盖反例](./2027-01-02-leading-width-two-trie-obstructions/)
-- [全局tight DAG点割降阶的充分归约，mincut≤2仍未证](./2027-01-02-tight-dag-vertex-cut-retiming/)
+- [全局tight DAG点割降阶的充分归约（普适mincut≤2已被真实反例推翻）](./2027-01-02-tight-dag-vertex-cut-retiming/)
 
 ## 06:39 增补
 
@@ -353,3 +353,26 @@
 - [任意前置孤点高端D2全horizon系数，shared扫描](./2027-01-02-d2-high-terminal-leading-isolates-shared-scan/)
 - [D2额外帽约束incoming ideal二元重复精确计数与真实反例](./2027-01-02-d2-sector-incoming-ideal-binary/)
 - [外部公开成果（非我方）：Baek laced cups猜想5及启发](./2027-01-02-external-baek-laced-cup-context/)
+
+## 07:15 增补
+
+- [任意D极端零锚双侧纯cap层全系数定理](./2027-01-02-arbitrary-d-extreme-zero-pure-cap-levels/)
+- [任意D前置孤点个体亏费≤1分配（大horizon）及真实头码反例](./2027-01-02-arbitrary-d-pure-cap-leading-single-deficit/)
+- [真实2734根凸盒子族所有二分体积递归反例](./2027-01-02-copoint-adaptive-binary-partition-physical-counter/)
+- [all-two真三色三元单轴单调注入，所有单调权重](./2027-01-02-copoint-alltwo-ternary-dominating-injection/)
+- [第三个四元prime反向循环双shear单调注入](./2027-01-02-copoint-four-constant-extra-fiber-cycle/)
+- [第四个四元prime循环隐式Jacobian与互补偿付真体积定理](./2027-01-02-copoint-four-cyclic-jacobian-volume/)
+- [第二个四元prime双shear真实坐标支配注入](./2027-01-02-copoint-four-split-cycle-double-shear/)
+- [已证任意子体macro统一尾分布及单调可分矩超可加](./2027-01-02-copoint-tail-superadditive-monotone-moments/)
+- [两色任意元及center4单调运输加强，all-one特例](./2027-01-02-copoint-two-color-center-monotone-transport/)
+- [中央h3 δ3必要筛885390→1858，完整独立blocking证明](./2027-01-02-d1-central-h3-deficit-three-necessary-screen/)
+- [通用common-small双轨交错区间及缺槽债](./2027-01-02-d1-common-small-interlaced-ladders/)
+- [任意实际极端零锚radial二部负边全系数，无高端假设](./2027-01-02-d2-extreme-zero-radial-bipartite-direct/)
+- [额外帽D2扇区F+G改进及等号条件](./2027-01-02-d2-sector-universal-F-plus-G/)
+- [真实三任意宏观中心distinct balanced012、mixed内部锐26](./2027-01-02-gate-macro-ternary-012-sharp-26/)
+- [真实非共同中心proper-node二叉模块锐26，完整全方向图谱](./2027-01-02-gate-proper-binary-module-sharp-26/)
+- [真实no4cap可见弦非交叠树与upper backbone分裂rank](./2027-01-02-lower-visible-tree-backbone-cap-split/)
+- [实际无4帽任意D且费用混合1/2全weighted锐界闭合](./2027-01-02-no4cap-cost-one-two-weighted/)
+- [抽象全交错缺槽债不足反例（非实际几何）](./2027-01-02-sector-all-interlaced-vacancy-obstruction/)
+- [实际部分outer incoming/global outgoing互补与向上空槽运输](./2027-01-02-sector-outer-upward-transport/)
+- [真实12点mincut5/2否定普适单步预算降阶](./2027-01-02-tight-dag-single-step-real-counter/)
