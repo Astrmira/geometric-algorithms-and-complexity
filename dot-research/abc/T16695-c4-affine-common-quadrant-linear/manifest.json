@@ -1,0 +1,24 @@
+{
+  "theorem": "Full-axis all inner affine slopes: common quadrant center separation gives linear primal and dual; curvature-ratio cross-bin no ABAB; cross-bin word splicing",
+  "scope": "all sites/dual queries in one fixed quadrant, all centers southwest; no unrestricted-plane inner-affine primal closure",
+  "files": {
+    "check.py": {
+      "bytes": 5323,
+      "sha256": "e419a6ed01fed61780c35b36bf6b0727df71596d62cb03c4615881a3287b5b3d"
+    },
+    "proof.md": {
+      "bytes": 23843,
+      "sha256": "a553055107937d72ea31fcc51451651680cdaea101eb6b9db4670448de6e2d8b"
+    },
+    "results.txt": {
+      "bytes": 264,
+      "sha256": "8c76544494d8734cfec41e6971b582d3e405f2a7fc3b65c986f87b62358e6eba"
+    }
+  },
+  "replay": "python check.py > actual.txt; cmp actual.txt results.txt",
+  "dependencies": [
+    "main paper/geometric-transversals/chapters/05-shape-law.tex",
+    "main paper/geometric-transversals/chapters/05-bucket.tex",
+    "main paper/geometric-transversals/chapters/05-global.tex"
+  ]
+}
