@@ -1,0 +1,3 @@
+# Independent reproduction
+
+The proof of the rank dichotomy was reviewed: at rank two the pointed nonnegative support cone has dimension at most two, hence at most two extreme rays whose analytic zero sets cannot cover an open wedge; at rank one the Wronskian and repeated Rolle argument force 2q jets to vanish. The rational dictionary construction uses a common positive squared denominator on actual labels. The source density and arithmetic-progression quantifiers are verified. The independent native replay matched the complete control JSON (1,032 points, 1,312 lines, 529,556 carrier checks, 960 progression approximations, 500 Wronskians and 500 Hermite minors).
