@@ -1,0 +1,2 @@
+# Freeze manifest
+Files proof.md, verify.py, replay.json, manifest.md. Execute python3 verify.py, compare parsed JSON. Exact rational stars: 90 cases, dimension to100, 533 actual branch leaves, 22,518 original ordered rows, plus three-care planar threshold controls. Analytic cap capacity and phase proof is independent. No ANN production claims beyond precise branch-exclusion geometry.
