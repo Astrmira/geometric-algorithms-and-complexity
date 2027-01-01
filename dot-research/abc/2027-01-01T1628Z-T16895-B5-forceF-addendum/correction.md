@@ -1,0 +1,14 @@
+# Add-only replay correction: scope the forced reference-F replacement to spineCSP
+
+In T16770 (effective triangular parameter) and the later single-root anchor localization packet (T16795), the embedded patch to original T15365 replay used String.replace on the entire concatenated source for the text "let F=maximalNC(n,H,P.H||[]);". An earlier independent function also contained that text, and was accidentally matched first. As a result the optional forceF argument in the modified spineCSP was declared but ignored; chain-mode exact oracle computations used the original canonical maximum-odd F instead of the physically supplied maximum-odd F recorded in the output. The earlier independent function with the stray undefined forceF was not invoked by either packet's small/large/chain modes.
+
+This affects **only the reference used by the chain oracle**, not the proven statements, physical chain construction, exact literal BFS/rotation/odd-face count, or the original canonical full class comparisons. Small/large exhaustive modes passed no forceF and remain canonical as intended. T16840 paired-marker price resource proof/replay uses a different dependency and is unaffected. The arbitrary-maximal-F switch presentation packet directly builds every F' skeleton with baseDissect and evaluates it against actual canonical class winding; its result does not depend on forceF either.
+
+The two corrected additive verifiers below remove that first global replacement, find the actual function spineCSP declaration, and apply replacement only at/after it. Assertions reject a stray replacement before that function or missing replacement within it. No original file overwritten. Run each with the same original T15365 concatenated replay dependency, e.g. node verify-effective-corrected.js chain replay.js; node verify-anchor-corrected.js chain replay.js.
+
+Corrected chain mode V8 independent replay:
+- T16770 seven real central-pentagon/cap-chain stocks n7..55, b3..19,t2: both original canonical and supplied-F replay still exactly two classes; safe/selected counts, actual physical witnesses and all output JSON are byte-identical to original chain.json (including line order aside from newline transport).
+- Single-root localization six K5+pentagon-cap stocks n5..53, b3..19,t3: supplied-F replay exactly five classes with five distinct local pivot patterns, same sets of pattern words and same physical audit results as original canonical replay. Only the order of the five listed patterns changes. Corrected chain-anchor.json retains that actual supplied-F order.
+- The small/large modes' expected JSON remains the originals; the corrected replacement is not used when no forceF is passed. The proof and primary all-size scopes unchanged; no false extra class or rank claim.
+
+This is a provenance/verification precision correction only. It does not retrospectively relabel canonical output as supplied-F output.
