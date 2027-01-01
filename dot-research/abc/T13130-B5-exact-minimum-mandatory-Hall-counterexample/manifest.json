@@ -1,0 +1,18 @@
+{
+  "status": "PROVED actual parametric exact minimum-price geometry with comparison-essential no-thin optimum refuting mandatory-bank Hall even in minimum witness; general t<=m and optional-any-route Hall remain open",
+  "files": {
+    "proof.md": {
+      "bytes": 26320,
+      "sha256": "0defe44505a9dd2311b7bc004c5c509afb26243768198e7f22af6592afaa402e"
+    },
+    "replay.js": {
+      "bytes": 243677,
+      "sha256": "3773b620f3b26d6c5cda877c408c19d372cee6fd6fe5a6f88434894d453d3cd6"
+    },
+    "native-summary.json": {
+      "bytes": 142092,
+      "sha256": "76f0bd283457050ca3ae4a3e7037a6cf1722d0f3230295a5ae4b7c837bbb7935"
+    }
+  },
+  "replay": "node replay.js small; node replay.js default (match native-summary.json respective keys)"
+}
