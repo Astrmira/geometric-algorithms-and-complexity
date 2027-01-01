@@ -1,0 +1,18 @@
+{
+  "status": "PROVED all arbitrary orders feasibility and exact minimum price for complete bipartite wings sharing sole old edge; true-min defective common rank mass family with strict independent rank gap; alternate same-price full rank one fewer comparison for each",
+  "files": {
+    "proof.md": {
+      "bytes": 25647,
+      "sha256": "fe8a6b49ed3881739fc7cddbfd3287c6e3c0bf71009a03d5b24eb0934c4428b1"
+    },
+    "replay.js": {
+      "bytes": 276928,
+      "sha256": "79d898dc81257a7ea960d3f7e299458b17a61c22952ee9597590d77f7b9742d0"
+    },
+    "native-summary.json": {
+      "bytes": 58207,
+      "sha256": "7f13847f46f9e97ae13b386257e82877600dc0081f97a4510fb3ef27d06f1c2c"
+    }
+  },
+  "replay": "node replay.js small; node replay.js default; compare each full JSON against native-summary.json"
+}
