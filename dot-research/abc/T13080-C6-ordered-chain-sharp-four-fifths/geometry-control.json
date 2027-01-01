@@ -1,0 +1,724 @@
+{
+  "counts": {
+    "banks": 20,
+    "macroPairs": 346,
+    "rankChecks": 346,
+    "strictMacroSigns": 1632,
+    "projectedStrictTriples": 14910,
+    "chainEdges": 1275,
+    "stockSizes": 507,
+    "scales": 40,
+    "facetCandidates": 54908,
+    "actualMixedFacets": 2592,
+    "predictedMixedFacets": 2592,
+    "detChecks": 684679,
+    "allSphereSigns": 1014,
+    "interiorOnlyCandidateChecks": 160426,
+    "interiorOnlyMixedFacets": 104,
+    "interiorOnlyNon22Mixed": 0,
+    "interiorOnlyInternalFacets": 52,
+    "interiorOnlyDetChecks": 1241472
+  },
+  "banks": [
+    {
+      "M": 5,
+      "k": 2,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 3,
+          "predicted": 10,
+          "actual": 10,
+          "candidates": 10,
+          "tests": 60,
+          "inner": {
+            "candidates": 0,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 0
+          }
+        },
+        {
+          "e": 5,
+          "predicted": 10,
+          "actual": 10,
+          "candidates": 10,
+          "tests": 60,
+          "inner": {
+            "candidates": 0,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 0
+          }
+        }
+      ]
+    },
+    {
+      "M": 5,
+      "k": 3,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 3,
+          "predicted": 16,
+          "actual": 16,
+          "candidates": 90,
+          "tests": 593,
+          "inner": {
+            "candidates": 5,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 13
+          }
+        },
+        {
+          "e": 5,
+          "predicted": 16,
+          "actual": 16,
+          "candidates": 90,
+          "tests": 593,
+          "inner": {
+            "candidates": 5,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 13
+          }
+        }
+      ]
+    },
+    {
+      "M": 5,
+      "k": 4,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 3,
+          "predicted": 24,
+          "actual": 24,
+          "candidates": 360,
+          "tests": 2779,
+          "inner": {
+            "candidates": 210,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 861
+          }
+        },
+        {
+          "e": 5,
+          "predicted": 24,
+          "actual": 24,
+          "candidates": 360,
+          "tests": 2779,
+          "inner": {
+            "candidates": 210,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 851
+          }
+        }
+      ]
+    },
+    {
+      "M": 5,
+      "k": 5,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 77,
+          "actual": 77,
+          "candidates": 1000,
+          "tests": 9472,
+          "inner": {
+            "candidates": 1365,
+            "mixed": 5,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 7282
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 77,
+          "actual": 77,
+          "candidates": 1000,
+          "tests": 9472,
+          "inner": {
+            "candidates": 1365,
+            "mixed": 5,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 7282
+          }
+        }
+      ]
+    },
+    {
+      "M": 5,
+      "k": 6,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 76,
+          "actual": 76,
+          "candidates": 2250,
+          "tests": 23419,
+          "inner": {
+            "candidates": 4845,
+            "mixed": 4,
+            "non22": 0,
+            "internal": 4,
+            "detChecks": 31159
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 76,
+          "actual": 76,
+          "candidates": 2250,
+          "tests": 23432,
+          "inner": {
+            "candidates": 4845,
+            "mixed": 4,
+            "non22": 0,
+            "internal": 4,
+            "detChecks": 31163
+          }
+        }
+      ]
+    },
+    {
+      "M": 5,
+      "k": 7,
+      "retries": 4,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 59,
+          "actual": 59,
+          "candidates": 4410,
+          "tests": 48111,
+          "inner": {
+            "candidates": 12650,
+            "mixed": 3,
+            "non22": 0,
+            "internal": 9,
+            "detChecks": 91021
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 59,
+          "actual": 59,
+          "candidates": 4410,
+          "tests": 48111,
+          "inner": {
+            "candidates": 12650,
+            "mixed": 3,
+            "non22": 0,
+            "internal": 9,
+            "detChecks": 91021
+          }
+        }
+      ]
+    },
+    {
+      "M": 6,
+      "k": 2,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 3,
+          "predicted": 15,
+          "actual": 15,
+          "candidates": 15,
+          "tests": 120,
+          "inner": {
+            "candidates": 0,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 0
+          }
+        },
+        {
+          "e": 5,
+          "predicted": 15,
+          "actual": 15,
+          "candidates": 15,
+          "tests": 120,
+          "inner": {
+            "candidates": 0,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 0
+          }
+        }
+      ]
+    },
+    {
+      "M": 6,
+      "k": 3,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 38,
+          "actual": 38,
+          "candidates": 135,
+          "tests": 1177,
+          "inner": {
+            "candidates": 15,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 48
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 38,
+          "actual": 38,
+          "candidates": 135,
+          "tests": 1177,
+          "inner": {
+            "candidates": 15,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 48
+          }
+        }
+      ]
+    },
+    {
+      "M": 6,
+      "k": 4,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 59,
+          "actual": 59,
+          "candidates": 540,
+          "tests": 5212,
+          "inner": {
+            "candidates": 495,
+            "mixed": 1,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 2422
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 59,
+          "actual": 59,
+          "candidates": 540,
+          "tests": 5210,
+          "inner": {
+            "candidates": 495,
+            "mixed": 1,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 2422
+          }
+        }
+      ]
+    },
+    {
+      "M": 6,
+      "k": 5,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 3,
+          "predicted": 92,
+          "actual": 92,
+          "candidates": 1500,
+          "tests": 17233,
+          "inner": {
+            "candidates": 3060,
+            "mixed": 7,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 20030
+          }
+        },
+        {
+          "e": 5,
+          "predicted": 92,
+          "actual": 92,
+          "candidates": 1500,
+          "tests": 17230,
+          "inner": {
+            "candidates": 3060,
+            "mixed": 7,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 20103
+          }
+        }
+      ]
+    },
+    {
+      "M": 6,
+      "k": 6,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 110,
+          "actual": 110,
+          "candidates": 3375,
+          "tests": 42881,
+          "inner": {
+            "candidates": 10626,
+            "mixed": 10,
+            "non22": 0,
+            "internal": 4,
+            "detChecks": 79735
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 110,
+          "actual": 110,
+          "candidates": 3375,
+          "tests": 42883,
+          "inner": {
+            "candidates": 10626,
+            "mixed": 10,
+            "non22": 0,
+            "internal": 4,
+            "detChecks": 79735
+          }
+        }
+      ]
+    },
+    {
+      "M": 6,
+      "k": 7,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 5,
+          "predicted": 129,
+          "actual": 129,
+          "candidates": 6615,
+          "tests": 92185,
+          "inner": {
+            "candidates": 27405,
+            "mixed": 17,
+            "non22": 0,
+            "internal": 9,
+            "detChecks": 239485
+          }
+        },
+        {
+          "e": 7,
+          "predicted": 129,
+          "actual": 129,
+          "candidates": 6615,
+          "tests": 92185,
+          "inner": {
+            "candidates": 27405,
+            "mixed": 17,
+            "non22": 0,
+            "internal": 9,
+            "detChecks": 239485
+          }
+        }
+      ]
+    },
+    {
+      "M": 7,
+      "k": 2,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 3,
+          "predicted": 21,
+          "actual": 21,
+          "candidates": 21,
+          "tests": 210,
+          "inner": {
+            "candidates": 0,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 0
+          }
+        },
+        {
+          "e": 5,
+          "predicted": 21,
+          "actual": 21,
+          "candidates": 21,
+          "tests": 210,
+          "inner": {
+            "candidates": 0,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 0
+          }
+        }
+      ]
+    },
+    {
+      "M": 7,
+      "k": 3,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 53,
+          "actual": 53,
+          "candidates": 189,
+          "tests": 1985,
+          "inner": {
+            "candidates": 35,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 133
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 53,
+          "actual": 53,
+          "candidates": 189,
+          "tests": 1985,
+          "inner": {
+            "candidates": 35,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 133
+          }
+        }
+      ]
+    },
+    {
+      "M": 7,
+      "k": 4,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 71,
+          "actual": 71,
+          "candidates": 756,
+          "tests": 8787,
+          "inner": {
+            "candidates": 1001,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 5889
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 71,
+          "actual": 71,
+          "candidates": 756,
+          "tests": 8787,
+          "inner": {
+            "candidates": 1001,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 5889
+          }
+        }
+      ]
+    },
+    {
+      "M": 7,
+      "k": 5,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 95,
+          "actual": 95,
+          "candidates": 2100,
+          "tests": 27646,
+          "inner": {
+            "candidates": 5985,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 42751
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 95,
+          "actual": 95,
+          "candidates": 2100,
+          "tests": 27646,
+          "inner": {
+            "candidates": 5985,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 42751
+          }
+        }
+      ]
+    },
+    {
+      "M": 8,
+      "k": 2,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 3,
+          "predicted": 28,
+          "actual": 28,
+          "candidates": 28,
+          "tests": 336,
+          "inner": {
+            "candidates": 0,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 0
+          }
+        },
+        {
+          "e": 5,
+          "predicted": 28,
+          "actual": 28,
+          "candidates": 28,
+          "tests": 336,
+          "inner": {
+            "candidates": 0,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 0
+          }
+        }
+      ]
+    },
+    {
+      "M": 8,
+      "k": 3,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 65,
+          "actual": 65,
+          "candidates": 252,
+          "tests": 3202,
+          "inner": {
+            "candidates": 70,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 308
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 65,
+          "actual": 65,
+          "candidates": 252,
+          "tests": 3202,
+          "inner": {
+            "candidates": 70,
+            "mixed": 0,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 308
+          }
+        }
+      ]
+    },
+    {
+      "M": 8,
+      "k": 4,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 3,
+          "predicted": 100,
+          "actual": 100,
+          "candidates": 1008,
+          "tests": 13143,
+          "inner": {
+            "candidates": 1820,
+            "mixed": 1,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 11762
+          }
+        },
+        {
+          "e": 5,
+          "predicted": 100,
+          "actual": 100,
+          "candidates": 1008,
+          "tests": 13131,
+          "inner": {
+            "candidates": 1820,
+            "mixed": 1,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 11756
+          }
+        }
+      ]
+    },
+    {
+      "M": 8,
+      "k": 5,
+      "retries": 1,
+      "scales": [
+        {
+          "e": 4,
+          "predicted": 158,
+          "actual": 158,
+          "candidates": 2800,
+          "tests": 43789,
+          "inner": {
+            "candidates": 10626,
+            "mixed": 4,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 87806
+          }
+        },
+        {
+          "e": 6,
+          "predicted": 158,
+          "actual": 158,
+          "candidates": 2800,
+          "tests": 43790,
+          "inner": {
+            "candidates": 10626,
+            "mixed": 4,
+            "non22": 0,
+            "internal": 0,
+            "detChecks": 87807
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "Sharp abstract ordered-chain model and exact actual rank-one geometry bridge; not a physical realization of finite-field upper or unrestricted independence bound",
+  "files": {
+    "proof.md": "787d2522fcdfe4ecdf4b150661667978456d64b2ef3d9eb368b7072780f773cb",
+    "check-abstract.js": "8a0d0caf09dddc4cf720f1bab92ebfafc35504c2dbaa112299c62110613856ea",
+    "abstract-control.json": "8ff956491371a35f5f01f9c707210273f26c93126c6a47c232128aeaba601542",
+    "check-geometry.js": "c8800d091cb9877308f7ec44b087e2cf31d3bc8f9d610840931d187ff6eaaf9f",
+    "geometry-control.json": "7aafa3acd100a5f84b8183dc212df0c4299b78386b8e2a59e43bc53803cbfabe"
+  },
+  "replay": [
+    "node check-abstract.js",
+    "node check-geometry.js"
+  ],
+  "actual": "40 rational sphere stocks/scales; 2592 exact mixed facets match prediction; 104 surviving mixed all 2+2, 52 internal"
+}
