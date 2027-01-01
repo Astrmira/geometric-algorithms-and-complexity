@@ -1,0 +1,141 @@
+{
+  "scope": "true Bregman balls, exact finite D; no global/free H16 closure",
+  "files": {
+    "proof": "b8aa3fca57f336eea36db77931664bd72995cec9c21a07f0295aae79c35d1690",
+    "pd_density": "62456b032bc43815bd506329e3a27b6a112bf42b6a9c744350271021dffe7e5c",
+    "finite_c2": "dfffcba6cf793776053cc8667ef6ca9fd605c17c260f54e9d4ac022198340fb5",
+    "exact_control": "ec1824d20f0fe088bd8e90f5f7ec96ae2471c0807f9d02b890164bd93c69ff39",
+    "generator": "c50e180831608b4a345ce754cd5d4b71fe56472d8d3a415510fe6874d7e48eb8",
+    "audit": "8a14a7a6b7821baeb110e87084dacbcc77444390e10c4219bb6ee83117a4a35f"
+  },
+  "records": [
+    {
+      "id": 0,
+      "source_guardfree_stock": 0,
+      "source_raw_sha256": "7200f47804dea251069a0948a3af0bf78d56ad404b7891305215feb7922ed705",
+      "raw_sha256": "3984781753af87c5b62a7517bca8cc75632dad2796bff18e8e1d8f1873837a5a",
+      "raw_bytes": 20017,
+      "parts": [
+        {
+          "file": "stock-0.json.gz.b64.part-00",
+          "chars": 7112,
+          "sha256": "6cf192238127d12674f4e6339ef1b8c3202dd204237b2bb61ad5c736002c2e40"
+        }
+      ],
+      "audit": {
+        "d": 3,
+        "id": 0,
+        "negative_certs": 4,
+        "physical_power_checks": 285,
+        "true_bregman_balls": 15
+      },
+      "anchors": 4,
+      "d": 3,
+      "delta_power": -27,
+      "negative_certs": 4,
+      "nodes": 15,
+      "physical_power_checks": 285,
+      "q": 3,
+      "true_Bregman_balls": 15
+    },
+    {
+      "id": 1,
+      "source_guardfree_stock": 1,
+      "source_raw_sha256": "0e34ebc486c16a144dab201ac4078c8b14a1ba519fb913ca9d72efe40c914546",
+      "raw_sha256": "f5733e4d1576d0f891b0a01d6cf2e2da59ed95516e1126f948599c24c6ba5b03",
+      "raw_bytes": 31442,
+      "parts": [
+        {
+          "file": "stock-1.json.gz.b64.part-00",
+          "chars": 10832,
+          "sha256": "a6e0fd3d62d7831ad39009678a28bf0c16f0f74c483284dc008b58c26476b8ac"
+        }
+      ],
+      "audit": {
+        "d": 4,
+        "id": 1,
+        "negative_certs": 4,
+        "physical_power_checks": 345,
+        "true_bregman_balls": 15
+      },
+      "anchors": 8,
+      "d": 4,
+      "delta_power": -35,
+      "negative_certs": 4,
+      "nodes": 15,
+      "physical_power_checks": 345,
+      "q": 3,
+      "true_Bregman_balls": 15
+    },
+    {
+      "id": 2,
+      "source_guardfree_stock": 2,
+      "source_raw_sha256": "9c677bf7fe958b44275a328f05e68ca83a27a4a98a0f2a5ca809957912670c7b",
+      "raw_sha256": "e7903ab1a29ba7ff49c45f483c37163792d6fcc9df3d42e201283ebc6f604c48",
+      "raw_bytes": 118576,
+      "parts": [
+        {
+          "file": "stock-2.json.gz.b64.part-00",
+          "chars": 35000,
+          "sha256": "eeea31b1bd636eecc71770fde060e7c6010face7b51756036c5cd5960cf97f97"
+        },
+        {
+          "file": "stock-2.json.gz.b64.part-01",
+          "chars": 4996,
+          "sha256": "9e133a6b229782c1e1dc5b7a343ec30a928be70568d492bcab867716140a3474"
+        }
+      ],
+      "audit": {
+        "d": 5,
+        "id": 2,
+        "negative_certs": 4,
+        "physical_power_checks": 783,
+        "true_bregman_balls": 27
+      },
+      "anchors": 8,
+      "d": 5,
+      "delta_power": -86,
+      "negative_certs": 4,
+      "nodes": 21,
+      "physical_power_checks": 783,
+      "q": 3,
+      "true_Bregman_balls": 27
+    },
+    {
+      "id": 4,
+      "source_guardfree_stock": 4,
+      "source_raw_sha256": "54700ecb993f7fa749df64fe2ded674a10cabf06b46d0a4b57804c139ea030d1",
+      "raw_sha256": "80325fa1259d36f09ef372091f1a74be07609efe63ae7c1d5c7c303838584f12",
+      "raw_bytes": 23583,
+      "parts": [
+        {
+          "file": "stock-4.json.gz.b64.part-00",
+          "chars": 8836,
+          "sha256": "4c363a20ecacfda5598c69bc9541029b2eb4919f2258b1417d8994ff305bf6a4"
+        }
+      ],
+      "audit": {
+        "d": 7,
+        "id": 4,
+        "negative_certs": 1,
+        "physical_power_checks": 72,
+        "true_bregman_balls": 6
+      },
+      "anchors": 3,
+      "d": 7,
+      "delta_power": -39,
+      "negative_certs": 1,
+      "nodes": 9,
+      "physical_power_checks": 72,
+      "q": 1,
+      "true_Bregman_balls": 6
+    }
+  ],
+  "totals": {
+    "nodes": 60,
+    "anchors": 23,
+    "physical_power_checks": 1485,
+    "true_Bregman_balls": 63,
+    "negative_certs": 13
+  }
+}
