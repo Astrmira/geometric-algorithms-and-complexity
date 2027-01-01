@@ -1,0 +1,3 @@
+# Root audit
+
+Verified construction adds b′ so ab is no longer compulsory, U remains F-compatible and any plane optimizer nevertheless buys a barrier ab or ab′ via actual a→b row; both obstruct every cheap c_i d. The residual minimum-price rows have disjoint purchases and analytic exact unique optima. Native 9 polynomial banks, 47,956 rows, 34,932 visibility and 270 unavoidable barrier crossings, 5,774 minimum costs all passed. Along fixed m as ε→0 the true ratio tends to (β+1)/2. Combined with T11705 this proves sharp linear worst-order dependence on β within F-compatible restriction, not the exact constant at each β.
