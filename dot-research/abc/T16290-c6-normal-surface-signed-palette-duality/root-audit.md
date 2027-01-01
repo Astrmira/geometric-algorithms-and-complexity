@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed PL normal surface/collar construction, Alexander duality and Mayer–Vietoris component/genus law, link-circle heavy parity, closed ribbon intersection and isotropic rank bound, cochain square cup formula and integral unimodular cross pairing. Checked sharpness arguments for alternating cyclic stock and abstract two-layer collar with actual rational stellar preservation. Both native Node replays matched all 2,004 partitions, 16,560 mixed 2+2 controls, 8 cyclic banks, and two actual 33/60-vertex collar banks with local quotient rank 2/6 and induced rank 1/3. Complete facet data required; no implication for arbitrary partial lists or unrestricted C6 independence.
