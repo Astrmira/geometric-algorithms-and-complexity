@@ -1,0 +1,1 @@
+Original manifest SHA e3ebbfab498ae1b07a15cf61428a6ba83a68c0999c042e2d2ab52ab6f4968471. All source hashes matched; root native PASS46 exit zero, first JSON line byte-identical. Sharp local four rows GP physical stocks and strict spheres; exact b4 identity and hull-birth correction valid GP, not H16 closure or new UBT.
