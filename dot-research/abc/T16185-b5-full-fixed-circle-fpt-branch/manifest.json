@@ -1,0 +1,42 @@
+{
+  "title": "Full ordinary fixed-circle B5 FPT(b)",
+  "dependencies": [
+    "T15365",
+    "T15560",
+    "T15895 replay.js (SHA256 247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed)",
+    "T16045",
+    "universal-center Catalan fan enumeration"
+  ],
+  "commands": [
+    "node global-fpt.js small replay.js",
+    "node global-fpt.js large replay.js",
+    "node global-fpt.js extra replay.js",
+    "node global-fpt.js disconnected replay.js"
+  ],
+  "files": {
+    "proof.md": {
+      "bytes": 26449,
+      "sha256": "65ef3527108bd18f59e7996edde1447642e4cdc91d115a5489f78ec3505c3ee7"
+    },
+    "global-fpt.js": {
+      "bytes": 22375,
+      "sha256": "ead267958d2607a69f31979d2d53b63670e451e6319d513e66cbf97a10557403"
+    },
+    "small.json": {
+      "bytes": 687,
+      "sha256": "0008ca7310200d82ed39dbb4f510baf1a40c3799d28ef080d712fbfa25159cf1"
+    },
+    "large.json": {
+      "bytes": 1068,
+      "sha256": "d15fb72f39f13959c76d038cb136191e3fa2a3ab8403844333dd4b8596412a08"
+    },
+    "extra.json": {
+      "bytes": 1935,
+      "sha256": "f61627a8eeb723e20ca86eb5538449457455048aad2d6851f820673fb01904fa"
+    },
+    "disconnected.json": {
+      "bytes": 719,
+      "sha256": "d843f5d6ae21e86ad7deed106d5006226922dd6e969f460ddf434a44096147a3"
+    }
+  }
+}

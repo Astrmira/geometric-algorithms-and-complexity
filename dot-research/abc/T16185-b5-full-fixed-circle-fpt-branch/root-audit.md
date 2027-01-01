@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed the b−1 coarse-seam cut, uniqueness of filled route words, literal carrier alignment impossibility of both signs (old self demand), induced universal-neighborhood restriction and fixed-orientation switch necessities. Verified completeness through exact candidate lookup and rectangle tests, and component isolation and noninterlacing additive price. Native replays small/large/extra/disconnected matched all four JSON exactly, including 12,138 connected b≥2 stocks, 2,455 complete assignments, 19 additional b≤8 families, and 296 disconnected stocks. This is ordinary fixed-circle B5 FPT in odd branch count; it is neither unrestricted uniform P nor a theorem for other problems. Sharper Catalan bound remains open.
