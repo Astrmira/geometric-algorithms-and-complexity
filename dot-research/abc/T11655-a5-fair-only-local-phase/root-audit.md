@@ -1,0 +1,3 @@
+# Root audit
+
+The proof recovers integer regular column categories via actual mass, charge loss, and Jensen variance, not a pure-core assumption. The split weighted cross is controlled as −bV+O(εV); substitution gives strict negative quadratic for n=2,3. The explicit two-type fair-only construction has positive quadratic for all n≥4, m≥2 and violates the true PSD constraint. Native independent rerun matched 57,648 exact checks, 126 rational families and literal n4m3 T=20,696. This is a phase transition in the fair-only relaxation; the true D remains locally stable and its n≥3 global formula is not established.
