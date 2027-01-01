@@ -1,0 +1,1 @@
+Root native raw replay byte-identical, actual m13 positive fractional stock, 651 distinct eligible signatures, all subsets up to7 exhaustive Algorithm X, 1716 size7 with exactly two negatives; size≤6 all exact; fractional 52 centers 6084 membership checks. On THIS stock line-null integer fan root gap min7, not universal seven-root threshold or continuous failure.
