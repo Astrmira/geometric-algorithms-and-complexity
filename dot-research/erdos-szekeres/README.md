@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 02:49 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 03:17 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 55 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 81 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -63,7 +63,7 @@
 
 ## Gate、连续扫掠与旋转
 
-当前 K=6,D=3、两侧三边 gate 真几何内点区间 [26,42]；26上界未证。
+当前 K=6,D=3、两侧三边 gate 真几何内点区间 [26,38]；26上界未证。
 
 - [全部严格可分前缀扫掠及 winding 障碍](./2027-01-01-separating-sweep-winding/)
 - [真实内点两圈 winding](./2027-01-01-gates6-inner-winding-obstruction/)
@@ -93,3 +93,34 @@
 - [真实 h=K=16 四圈65实体正循环，排除一般 offset](./2027-01-01-copoint-multiwrap-positive-cycle/)
 
 - [奇数真实凸包子集强/弱两种Hall猜想的反例，均已撤回](./2027-01-01-odd-hull-hall-two-counterexamples/)
+
+## 后续增补（截至 03:17）
+
+原幸福结局猜想仍未解决；采用指定的 379/382/387/389 理论为研究前提，其中已有可核验的 379 张量限制构造和刚性结论。
+
+- [真实无4-cap所有高价格加权定理（t≥5）](./2027-01-01-actual-no4cap-all-high-cost-weighted/)
+- [规范 gate 条件因果及精确七种双点标号](./2027-01-01-canonical-gate-conditional-causality/)
+- [中央sector刚性候选的真实20点反例](./2027-01-01-central-saturation-rigidity-counterexample/)
+- [D-shift删除边界及反例](./2027-01-01-d-shift-deletion-boundaries/)
+- [二值价格逐项系数定理](./2027-01-01-elementary-binary-cost-coefficients/)
+- [等式插入饱和等价归约](./2027-01-01-equality-insertion-saturation-equivalence/)
+- [39内点上界独立RUP复算附录](./2027-01-01-gates39-independent-rup-addendum/)
+- [分级cup-cap锐界与单相满度匹配](./2027-01-01-graded-cupcap-singleton-phase-matching/)
+- [无4-cap选中路径插入收益无界](./2027-01-01-no4cap-unbounded-path-insertion-gain/)
+- [固定预算1投影Kraft](./2027-01-01-pinned-budget-one-projective-kraft/)
+- [反向前缀扩大头部缺码收费](./2027-01-01-reverse-expanded-head-hole-charge/)
+- [固定20点单点投影稳定性](./2027-01-01-sector20-one-site-projection-stability/)
+- [虚拟奇码相位Hall猜想（尚未证明）](./2027-01-01-virtual-phase-majority-hall-conjecture/)
+- [XES虚拟相位精确编码双射](./2027-01-01-xes-virtual-phase-code-bijection/)
+- [二值等式表任意一般位置插入饱和定理](./2027-01-02-binary-equality-insertion-saturation/)
+- [共同对边gate多分区匹配](./2027-01-02-common-opposite-gate-matching/)
+- [双视图相容投影Kraft及混合G≤2](./2027-01-02-compatible-projective-kraft-mixed-budget-two/)
+- [等式价格降阶区间资源与Hall（固定stock条件）](./2027-01-02-equality-deprice-interval-resource/)
+- [gate共享码弦交叉与重叠精确公式](./2027-01-02-gate-thrackle-code-overlaps/)
+- [K6 opposite gate 真几何38内点上界](./2027-01-02-gates6-exact-38-inner-upper/)
+- [379欧氏张量价格与区间资源：实际限制、刚性及定量角差](./2027-01-02-interval-resource-euclidean-tensor/)
+- [非刚性20点给定stock全仿射插入排除](./2027-01-02-nonrigid20-all-affine-insertion-exclusion/)
+- [相位positroid与外代数匹配等价形式](./2027-01-02-phase-positroid-exterior-equivalence/)
+- [固定凸内点锐质量与嵌套预算2](./2027-01-02-pinned-convex-sharp-mass-and-nested-two/)
+- [379交点关系筛选与全局Hall张量；未证全局Hall](./2027-01-02-spectral-intersection-hall-filter/)
+- [379相位零价格复制与严格顺序过滤](./2027-01-02-spectral-phase-zero-copy-order-filter/)
