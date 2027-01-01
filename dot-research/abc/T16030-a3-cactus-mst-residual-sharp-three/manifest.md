@@ -1,0 +1,5 @@
+# Freeze manifest
+
+Files: proof.md, verify.py, replay.json, manifest.md. Run python3 verify.py; compare parsed JSON. This extends the sharp-three result to arbitrary cactus vertex-block trees, not merely bridge-separated cycles. Sharp lower remains the companion A3-unicyclic-missing-MST-lower-three. Existing general multi-cycle per-block bound is separate.
+
+Exact native: 330 stocks, 12 multi-cycle cacti, 229 cycle blocks, 763 bridge blocks, 63 missing MST (29 crossing,34 noncrossing), 3,191 virtual gate rays, 9 virtual actual first contacts, 5,742 true cross-gate comparisons, 828 distinct-gate ray pair controls, 9,776 plane base pairs, 735 incident blocks, 463 nonincident hull separations, 10 actual potential shared-gate chord crossing witnesses, 555 short spokes, 1,889 suffix rows, 176 local crossing transfer rows, 8,732 final true ordered rows. Includes genuine touching cyclic blocks with overlapping hulls, and missing-MST core with two cyclic petals. No sample count is used as the basis of a proof.
