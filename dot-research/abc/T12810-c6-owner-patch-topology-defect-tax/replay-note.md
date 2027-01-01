@@ -1,0 +1,1 @@
+Native replay matched all geometric/topological results and exposed triples exactly. Native JS sort comparator invoked 73 times; frozen run 70; comparator count is implementation dependent. Both controls preserved.
