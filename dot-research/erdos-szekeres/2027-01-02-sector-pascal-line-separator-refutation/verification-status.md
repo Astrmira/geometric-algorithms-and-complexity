@@ -1,0 +1,1 @@
+Root independently reviewed the convex-cluster rank upper, explicit line impossibility and arbitrary-degree polynomial zero-set obstruction. Fresh exact verifier matches all original results. PL is false even for B-only stocks; P (unrestricted partition) and unrestricted ES remain open.
