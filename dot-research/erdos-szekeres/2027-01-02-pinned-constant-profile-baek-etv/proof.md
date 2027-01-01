@@ -1,0 +1,70 @@
+# General constant-potential binomial theorem at min(A,B)<=2, and an exact reduction to off-diagonal Erdős–Tuza–Valtr
+
+Status: PROVED for all actual pinned budget-two stocks in the stated low-coordinate profiles, using a published theorem for coordinate two. This implies the entire coefficientwise pinned profile (hence the mass bound) for all input positive fees at most four. A broader exact one-sided constant-profile reduction to an external open ETV statement is proved; the general profile remains open and no unsettled ETV case is asserted.
+
+## 1. Setup and low-coordinate theorem
+
+Use the actual two-anchor pinned model, G<=2, positive integer fees and feasible integer potentials
+  A_i>=H_ai-2, B_i>=H_ib-2, B_i+A_j>=H_ij (i<j), A_i+B_i=t_i+1.
+The empty sequence gives H_ab<=4. These conditions are the previously established exact potential characterization. For a uniform profile layer with A_i=r, B_i=s (r,s nonnegative and r+s>=2), or to prove its universal cardinality bound, restrict the stock to those labels plus the anchors. All ranks can only decrease by restriction, so the same constant potential inequalities hold:
+  H_ai<=r+2, H_ib<=s+2, every interior H_ij<=r+s, H_ab<=4.
+The following theorem applies to this restricted actual stock even if it has fewer side types or a different middle order.
+
+**Theorem:** if min(r,s)<=2, the number of interior labels is at most binom(r+s,r).
+
+For a mixed-side stock both sides of ab are represented and H_ab<=4, so the earlier exact compatible-order product Kraft/count-preserving code applies (both one-sided triangle orders nested). In a single-side stock reflect if needed to put all points above ab; also exchange a,b and reverse x if s is the smaller coordinate. Thus in the main proof r=0,1,2 and all points strictly above ab.
+
+Choose the A-view (u,v)=(y/x,(1-x)/x) in 0<x<=1 after affine normalization a=(0,0), b=(1,0). This sends a to the vertical upward infinity and b to actual finite point (0,0). The map's positive denominator preserves finite convex position; GP and distinct original anchor rays give general position and distinct horizontal coordinates u for all finite images including b. The a-at-infinity convexity rule is the same as the previously proved anchored-rank identity: a finite subset of an A-view strict lower cup is the set of finite vertices of an actual convex set when augmented by a in original coordinates. For completeness membership of an original point x in conv(a,S) corresponds exactly to its A-image lying in conv(A(S))+R_{>=0}(0,1) by normalizing each original barycentric weight at s by x_s/x_x (positive denominator). A strict finite lower cup has each point extreme in that convex epigraph and thus adding a in the original plane preserves its extremality. Conversely we only need this forward implication here. The argument also permits b in S (its denominator 1 is positive).
+
+The following consequences are immediate and global, not anchored at arbitrary chosen x endpoints:
+* The finite old A-view set has no (r+2)-cup (counting vertices), since adding a to such a cup would give a convex set of r+3 old+anchor vertices and its old rightmost i would force H_ai>=r+3.
+* The finite old A-view set together with b has no cup of four points that includes b, because adding a gives a convex set of five containing BOTH actual anchors, forcing H_ab>=5.
+* If r,s>=2, the finite set old+b has no convex (r+s+1)-gon: an old-only convex set cannot exceed r+s by its original x-extreme pair's H, and a set including b cannot exceed s+2<=r+s by the H bound at its original leftmost interior point. (One point alone or b alone is trivial.) Positive denominator projective invariance was used for both cases.
+
+If r=0, there cannot be two interior points, since adding a to any two gives convex three and H_ai>=3 for the later one. Bound 1 matches. If r=1, the A-view old stock has no 3-cup, so every triple is a strict cap in the horizontally sorted A order; the entire old stock is a strict cap and hence in convex position in actual coordinates as well. Its size is at most r+s=s+1 by H for its original extreme pair, exactly binom(r+s,1). Singletons/empty cases also satisfy the bound.
+
+## 2. Coordinate two: exact use of Baek's theorem with one added finite anchor
+
+When r=2 and s>=2, the previous consequences show that the actual finite A-view stock old+b has no 4-cup whatsoever (whether or not the cup includes b) and no convex (s+3)-gon. Apply the mirror of Jineon Baek's theorem, *On the Erdős–Tuza–Valtr Conjecture*, arXiv:2206.04260 / European Journal of Combinatorics 124 (2025), 104085, Theorem 1.6. In his notation the proved statement P(n,4,n) says precisely: any binom(n-1,2)+2 actual general-position points with distinct horizontal coordinate contain a 4-cap or a convex n-gon. Reflection in a horizontal line exchanges cup and cap without affecting convex position or horizontal distinctness. With n=s+3 the hypotheses here match, so
+   |old+b| <= binom(s+2,2)+1.
+There is exactly ONE extra finite point b (not an asymptotic construction or an unselectable clone). Subtract it to obtain
+   |old| <= binom(s+2,2)=binom(r+s,r).
+This extra-point displacement is essential to the sharp binomial value; just applying the published upper bound to the old interior set would leave an unwanted +1. The symmetry in an exchanged a,b proves coordinate two on the other side.
+
+Primary source: https://arxiv.org/abs/2206.04260, published DOI/article landing https://www.sciencedirect.com/science/article/pii/S0195669824001707 (Theorem 1.6). This uses the published theorem as an input, not a new proof of it or a claim about all off-diagonal cases.
+
+## 3. Consequences for uniform and heterogeneous profiles
+
+For uniform fee T, the potentials have A_i+B_i=T+1. Restrict the stock to a fixed A_i=r layer; the deletion only reduces H, so the theorem of Sections 1--2 gives
+   #{i:A_i=r} <= binom(T+1,r)
+whenever min(r,T+1-r)<=2. This holds for every feasible potential, not merely the minimum-DP choice. In particular if T<=4 then T+1<=5, so every layer is covered. Summing proves N<=2^(T+1) for all actual pinned G2 stocks at these uniform fees, with the full coefficientwise profile rather than just total size.
+
+Use the previous actual pinned clone/profile theorem: replacing each original label i by a balanced antichain bank of depth T-t_i produces uniform fee T, exact G and feasible cloned potentials A'=A_i+u_local, B'=B_i+v_local, whose distribution is exactly binomial in depth. The anchors and H_ab remain fixed. Thus for an arbitrary positive fee input with max_i t_i<=4, homogenize to T=max_i t_i and obtain the complete inequality
+  sum_i x^{A_i}y^{B_i}(x+y)^{T-t_i} <=_coeff (x+y)^{T+1}.
+Multiplying both sides by any further (x+y)^d preserves coefficientwise inequality, so all higher homogenizations also follow for these fee inputs. In particular evaluating x=y=1/2 gives the complete weighted pinned G2 bound sum_i2^-t_i<=2 for these fees, independent of middle poset class. More generally for any arbitrary original fees and any T>=max fees, the exact same profile clone shows the coefficient inequalities at ranks r with min(r,T+1-r)<=2. General interior coefficients for larger fees remain open.
+
+## 4. Exact reduction of the general constant layer to a single ETV statement
+
+This section gives a conditional bridge valid for r,s>=2, with an explicit bank, not a proof of unestablished ETV cases.
+
+Set n=r+s+1. From Section 1, in A view the old set has no (r+2)-cup, the old finite set augmented by b has no convex n-gon (indeed any mixed convex set with b has size<=s+2), and a cup with b has at most three vertices. We replace the LOWEST-HORIZONTAL finite point b=(0,0) by a suitably small low-slope bank C of exactly
+   M=sum_{j=0}^{r-2} binom(n-2,j)
+points with no r-cup and no convex n-gon. The bank is fully explicit as follows.
+
+For nonnegative integers u,v a standard high-cross binary recursion gives binom(u+v,u) GP points with maximum cup edge length at most u and maximum cap edge length at most v. Start with singleton if u=0 or v=0. For u,v>0, put the (u-1,v) bank on the left and (u,v-1) on the right with every cross slope larger than the slopes internal to either group. A mixed cup can use many left vertices and at most one right (internal right slopes too low after the high cross); the mixed cap dually at most one left with many right. Thus the ranks are bounded exactly as stated, and sizes add by Pascal's identity. Arbitrarily separated integer translations/shears or sufficiently small copies about suitable centers realize the strict comparisons and GP.
+
+For j=0,...,r-2 choose such a bank with u=j,v=n-2-j. Size binom(n-2,j). Place the blocks in increasing j x order with every cross slope strictly higher than internal slopes of its two participating blocks (e.g. inductively place the next block far above the finite union; choose positions strictly and avoid finitely many collinearities, or localize tiny banks). A cup spanning blocks first j through at most r-2 has at most j+1 vertices from its first block and at most one from each later block (an internal edge there would follow a higher cross slope), so total <= (j+1)+(r-2-j)=r-1. A convex set spanning first and last blocks j<k is a cup plus cap sharing its extreme endpoints; every middle block contributes at most one distinct vertex, the first j at most j additional vertices beyond one (only the cup can use multiple there), and last k at most n-2-k additional (only the cap can use multiple there). To see that the middle count is truly at most one in the union of the two chains, use that any two distinct labels of a middle group cannot both be extreme: both local chains may select one, but interior labels of a convex union need not coincide. Here we ensure this by the usual separated tiny-cluster geometry with centers themselves forming a strict cup. Then the convex subset's projected upper cap cannot have three or more group centers (strict cup), so all middle groups occur on the lower cup alone. Within first/last groups upper/lower counts are as above. Explicit construction: choose distinct center x's, all on a strict cup parabola plus sufficiently steep common shear, then scale the finitely many classical banks tiny so all cross slopes are above local slopes and every three-distinct-center orientation preserved. Thus the convex count bound is
+    (k-j+1)+j+(n-2-k)=n-1.
+Within one block the two chain edge bounds sum n-2, so no convex n-gon there either. GP holds from strict cross/local slope distinction and preservation across three groups. This constructs the required bank and avoids reliance on any open ETV lower assertion.
+
+Now place C in a tiny neighborhood of b in the finite A-view old+b configuration with all C internal slopes strictly below all slopes between groups (apply common upward shear and independently downward-shear bank). The bank and every old singleton group have disjoint horizontal intervals; all distinct-center orientations are preserved, and GP actual. Label any bank member by center b for projection. A cup that uses bank and old points can use multiple bank labels only in its initial bank part, contributing at most r-2 EXTRA edges beyond the projected original cup (bank has at most r-1 cup vertices). Thus total cup vertices <=3+r-2=r+1. Cups wholly old or wholly bank are also smaller than r+2. Any mixed convex subset has its leftmost endpoint in the bank; the cap uses at most one bank label (a low local cap edge would be followed by a higher cross slope). The cup uses at most r-1 bank vertices, so its extra count beyond the projected shared endpoint is at most r-2. The projected mixed subset is an actual convex subset in old+b: its cup and cap projected separately strictly preserve every triple of distinct centers, share b and old rightmost endpoint, and are on opposite sides of their chord as usual. So it has at most s+2 projected vertices, giving total <=s+2+r-2=r+s=n-1. Bank-only and old-only convex subsets are also smaller than n. Thus the enlarged actual set Y contains neither an (r+2)-cup nor a convex n-gon.
+
+The single ETV conjectural statement P(n,n,r+2) (equivalently P(n,r+2,n) by reflection) is that the maximum number of points with no such two patterns is
+   sum_{j=0}^{r} binom(n-2,j).
+This is the specialization of the Erdős–Tuza–Valtr formula N(n,a,b)=sum_{j=n-b}^{a-2} binom(n-2,j), since n-caps are already excluded by no n-gon and binomial symmetry. If that statement holds for these parameters, subtract the exact bank size M from |Y|=|old|+M to deduce
+   |old| <= binom(n-2,r-1)+binom(n-2,r)=binom(n-1,r)=binom(r+s,r).
+For r=2 this is the proven Baek case (and the bank is a singleton) and yields Sections 2--3. For general r>=3 we do not invoke an unproved ETV upper bound. This is a conditional bridge to a specific published off-diagonal conjecture, not circular identification of our geometric model with that conjecture. In particular the enlarged stock is highly special (has an exact saturated bank), so the reverse implication from our desired constant bound to ETV is not claimed.
+
+## 5. Controls
+
+The native replay extracts actual constant-potential subsets from arbitrary physical G2 stocks and checks each anchor and pair rank bound, the finite A-view GP/distinct horizontals with b, the absence of the two patterns in the finite transformed stock where required, and all small-parameter binomial counts. For r,s>=2 it also constructs the explicit classical banks and high-cross block bank with strict cup center orders, places a tiny low-slope replacement at b, and independently computes every actual cup and convex maximum in the enlarged Y (checking the ETV hypotheses and exact subtraction). No experimental use of ETV's unresolved general bound is made. The all-size proofs above are analytic except the cited published Baek theorem.

@@ -1,0 +1,31 @@
+{
+  "title": "Pinned constant profiles min(A,B)<=2 via Baek, with ETV reduction",
+  "status": "proved low coordinate and all fees <=4; general ETV reduction conditional",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "839eab594c977d9213e5d921d9170639889f63d91cdc33475e49ab5cbc3b2619",
+      "bytes": 13885
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "8ae746a47448471ffaa044e5462f3ca04d8e97cc2b53943b0ef46c4a4c6cce89",
+      "bytes": 27502
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "fe69e2610844b0bd0683c168542f2727d6d9d21cbfb9e21c0d00f7bd9fe7ed27",
+      "bytes": 223
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "8e2f45439d9632a74bb2e326dcff927b3dc2dd86b1ca94c11e8e8208eeb5b53c",
+      "bytes": 233
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ],
+  "note": "Manifest paths normalized; source files unchanged."
+}
