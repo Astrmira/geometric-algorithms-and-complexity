@@ -1,0 +1,3 @@
+# Root audit
+
+Verified actual thin-pole physical contraction, preserved old and retained-literal reach with mate-expanded arcs, no self and duplicate/reflexive removal. Minimum C≥2t follows from hidden/old incidences. Full-edge annihilator arbitrary 2t pole potentials telescopes exactly, injection by old-anchored productivity valid in every characteristic; span rank C−t. Native independent replay matched 343 stocks, 686 dual-prime rank checks, 38,590 basis records, 30 actual contractions and 27,976 retained-reach checks. Dimension ≥t at optimum is a true monomial span result; essential-incidence rank ≥t and finite response Jacobian rank are conjectural, not direct t≤m proof.
