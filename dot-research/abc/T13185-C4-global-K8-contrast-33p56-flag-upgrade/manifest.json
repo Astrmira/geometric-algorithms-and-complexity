@@ -1,0 +1,40 @@
+{
+  "scope": "Exact order0/63 local uniform log lower >log(839/25); global upgrade only when combined complete G33 base coarse corpus replay succeeds.",
+  "dependencies": [
+    "T13040 model.py SHA f5c1a2f5b86ea36faea015d5cc0103a35946489bcd296a5700f95fbd1fe7401c",
+    "previous G33 complete base manifest SHA fa76e5a0999dd405f9532cfdb704b20eaa774898d1ff340fca09d20b88c1995d",
+    "G33 Jensen model (positive relations reproduced in checker)"
+  ],
+  "files": [
+    {
+      "file": "proof.md",
+      "bytes": 5320,
+      "sha256": "15030a6e481a20da09f4c521e19f6d6f8dfac7ddc95812cbe1cba822023470a2"
+    },
+    {
+      "file": "flag-check.py",
+      "bytes": 7240,
+      "sha256": "98f807c3030db93afe3948bc18cb1805e6143761dd559708823542a80d78c85b"
+    },
+    {
+      "file": "flag-packet.json",
+      "bytes": 11371,
+      "sha256": "d7ff75db34a5172eb46d3125c842cc3977b5e7972c19fadbac3396b241be4c42"
+    },
+    {
+      "file": "result.txt",
+      "bytes": 646,
+      "sha256": "f1bf15d594fd1b43e598b5713565c6ed5d0a25ffca25f46647c2fbd386a5911c"
+    },
+    {
+      "file": "check-global-upgrade.py",
+      "bytes": 5209,
+      "sha256": "eef450f3cdfd61aed18118a8f75590d811640165a64d46aa22f48508e279d04f"
+    }
+  ],
+  "local_replay": "python3 -B flag-check.py flag-packet.json final-exact-witnesses.json",
+  "combined_replay": "Stage flag-check.py, flag-packet.json and check-global-upgrade.py alongside the previous G33 base manifest and all files; python3 -B check-global-upgrade.py manifest.json [optional class indices]",
+  "weights": 236,
+  "new_flag_selected": 41,
+  "physical_controls": 11908
+}
