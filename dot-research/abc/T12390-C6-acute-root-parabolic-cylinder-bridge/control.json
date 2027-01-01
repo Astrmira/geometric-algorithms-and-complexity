@@ -1,0 +1,91 @@
+{
+  "cylinderSigns": 12,
+  "rootSupports": 48,
+  "actualSphereSigns": 48,
+  "invertedSigns": 260,
+  "slabChecks": 48,
+  "acuteBounds": 16,
+  "banks": [
+    {
+      "eta": [
+        "1",
+        "1000"
+      ],
+      "sites": 13,
+      "tetra": 5,
+      "originDoublings": 10,
+      "maxTanSq": [
+        "13",
+        "250000"
+      ]
+    },
+    {
+      "eta": [
+        "1",
+        "10000"
+      ],
+      "sites": 13,
+      "tetra": 5,
+      "originDoublings": 14,
+      "maxTanSq": [
+        "13",
+        "25000000"
+      ]
+    },
+    {
+      "eta": [
+        "1",
+        "100000"
+      ],
+      "sites": 13,
+      "tetra": 5,
+      "originDoublings": 17,
+      "maxTanSq": [
+        "13",
+        "2500000000"
+      ]
+    },
+    {
+      "eta": [
+        "1",
+        "1000000"
+      ],
+      "sites": 13,
+      "tetra": 5,
+      "originDoublings": 20,
+      "maxTanSq": [
+        "13",
+        "250000000000"
+      ]
+    }
+  ],
+  "oversizeEta": {
+    "eta": [
+      "1",
+      "10"
+    ],
+    "bad": [
+      {
+        "i": 4,
+        "power": [
+          "-1521",
+          "250000"
+        ]
+      },
+      {
+        "i": 8,
+        "power": [
+          "-1521",
+          "250000"
+        ]
+      },
+      {
+        "i": 10,
+        "power": [
+          "-283",
+          "125000"
+        ]
+      }
+    ]
+  }
+}
