@@ -1,0 +1,23 @@
+{
+  "scope": "Global physical power staircase extends to arbitrary separated load thresholds H/μ^(k−1)→0, μ^k/H→0 (μ=n⁶H⁵), including critical exponent log/slowly varying sides. Fixed-rank L1 cover with codegree o(1) classical regime (self-contained proof, Kahn attributed). Exact finite positive critical window remains open.",
+  "dependencies": [
+    "c4_global_power_guard_plateau_staircase_final",
+    "c4_explicit_entropy_budget_rank_cover_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "c9e0fc4473555b57cf32c5b8d7b3cf03bf0c85d42e21ff14383fae3642647df3",
+      "bytes": 12921
+    },
+    "check.py": {
+      "sha256": "8b733fa0d7ce9dc0abf47e9407060e4aaf8271387a20da650c43941d657c8e97",
+      "bytes": 2383
+    },
+    "result.txt": {
+      "sha256": "bf0af1d0d8ce38a318ade80c15069498fc9b556238b2200011d00ba0a0649171",
+      "bytes": 22
+    }
+  },
+  "replay": "python check.py",
+  "native": "MATCH 18 18 74 207 12"
+}

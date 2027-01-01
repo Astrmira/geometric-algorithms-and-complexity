@@ -1,0 +1,3 @@
+# Independent audit
+
+The separated-load limits imply all original factorial and geometry conditions; the geometric-mean far separation and near-line deletion thresholds replace the polynomial gaps. Reviewed fixed-rank weighted-cover finite-round L1 error recurrence, conditioning and Efron–Stein variance; this is an elementary version of a classical integrality regime, not a novelty claim. The Kahn (1996) fractional matching theorem is independently supported by its primary publisher abstract. All three artifact hashes and native control output matched. At H=n^-alpha_j L, L→0 and L→infinity give adjacent plateaus, while finite positive critical window remains open.
