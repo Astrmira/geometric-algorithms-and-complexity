@@ -1,0 +1,89 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "8d4f36faf62e7d913685c6117f818f8648f2ef61933cdb37c9ecbe6d846e8577",
+      "bytes": 17392
+    },
+    {
+      "path": "literal-one-input.json",
+      "sha256": "7c5515c0619b8dcdb3f90113462600388b1982de17cb06748330da25a003d064",
+      "bytes": 799
+    },
+    {
+      "path": "literal-one-exact.py",
+      "sha256": "a45783f19a93e130e05101ad761366aab6c2bc2ee382decbbb00c6b1297502e3",
+      "bytes": 1651
+    },
+    {
+      "path": "literal-one-exact.json",
+      "sha256": "655d17c5fbc267bed4a09cde39bf92bdeb8643e41f3518d043e54359543a362b",
+      "bytes": 399
+    },
+    {
+      "path": "regular-split-input.json",
+      "sha256": "19f1dc5002000c7c7aa831279c53fe4256927697e04c668a7ab5de4ba36b055e",
+      "bytes": 4004
+    },
+    {
+      "path": "regular-split-exact.py",
+      "sha256": "09b1908c08013ec4e78a39d47022127261b02cc7b1725b452fdd9702e166b1c8",
+      "bytes": 1861
+    },
+    {
+      "path": "regular-split-exact.json",
+      "sha256": "755798485f35a546afeee4e1d559e05bde2d74ea9f1531eab251b1b0f1de391c",
+      "bytes": 612
+    },
+    {
+      "path": "global-two-gadget-input.json",
+      "sha256": "ad5fa846f1af569c21ac512efd0d0b726e1d8d93ddcacba6094b2a4232459302",
+      "bytes": 11225
+    },
+    {
+      "path": "global-two-gadget-exact.py",
+      "sha256": "68af317d9ff1e0ca7824e6b0db218af8cbd4cab08f5ebe613206a3a221f209d9",
+      "bytes": 2774
+    },
+    {
+      "path": "global-two-gadget-exact.json",
+      "sha256": "e906e968bf9eeee3c22e9e0292dc55885c4a028a1a30386a9a749fb6be02ae37",
+      "bytes": 3088
+    }
+  ],
+  "replay": [
+    "cat literal-one-input.json | python3 literal-one-exact.py",
+    "cat regular-split-input.json | python3 regular-split-exact.py",
+    "cat global-two-gadget-input.json | python3 global-two-gadget-exact.py"
+  ],
+  "dependencies": [
+    "T13115 tiny nonextendable cap complex",
+    "T13155 linear arbitrary Steiner lower bound",
+    "T13100 matching peeling and Markov stress"
+  ],
+  "results": {
+    "tiny_all35_literal_geometric_min_Steiner": 1,
+    "tiny_literal_cells": 24,
+    "tiny_literal_regular_with_any_extra_vertices": false,
+    "tiny_all35_regular_subdivided_min_Steiner": 1,
+    "tiny_regular_split_edge": [
+      0,
+      4
+    ],
+    "tiny_regular_split_point": [
+      "0",
+      "-1",
+      "-1",
+      "8"
+    ],
+    "tiny_regular_subtriangles": 37,
+    "tiny_regular_maximal_cells": 22,
+    "tiny_regular_min_support_gap": 4,
+    "packed_selected_4m_requests_min_literal_geometric_Steiner": "m=floor(N/8)",
+    "packed_selected_4m_requests_min_regular_subdivision_Steiner": "m=floor(N/8)",
+    "global_two_gadget_strict_local_lower_cells": 44,
+    "global_two_gadget_Steiner": 2
+  },
+  "scope": "Exact sharp one-point completion of all35 tiny cap triangles, no literal regularity under any extras, and exact global packed count for selected requests only. No upper bound on entire global cap complex, no H16 closure."
+}
