@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed maximal cap/kernel arguments, explicit 5–8 point constructions, finite LP equivalence, weak closedness and simple-crossing smoothing, and isolated triple smoothing criterion. Both native control programs independently exited 0; complete small/finite JSON objects match replay.json, including all 4,800 cap equalities and 392,108 certified finite-bank signs. General all-m fractional/continuous measure conjecture remains open; no all-m integer conclusion.
