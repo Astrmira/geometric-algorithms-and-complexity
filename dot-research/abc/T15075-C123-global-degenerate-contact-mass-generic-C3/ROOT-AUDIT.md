@@ -1,0 +1,3 @@
+# Independent audit
+
+All three frozen SHA-256 digests matched; native Node replay parsed exactly MATCH. Checked the compact normalized sphere/plane family including the identically zero restriction, positive-definite local contacts and chart count comparison, the universal VC guard and small exceptional-mass allocation, the surjective finite perturbation jets, conditional Fubini and upper-semicontinuity. The result is for a fixed compact C2 carrier with two-sided positive density, polynomial thresholds; Baire-generic C3 embeddings give zero leading logarithmic coefficient. No claim for unrestricted finite stocks or a converse to zero exceptional mass.
