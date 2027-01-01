@@ -1,0 +1,110 @@
+{
+  "format": "C4 planar anchored metric windows and arbitrary binary incidence v1",
+  "scope": "exact local disk polygons; simultaneous exact on compact SPD domain; arbitrary finite incidence in one rational GP stock with parallel disjoint pairs arbitrarily near isotropic",
+  "files": [
+    {
+      "file": "check.py",
+      "bytes": 3505,
+      "sha256": "641e0b1e8aea0d7f4b7c6e06c87ced70a6d8a2f45b878abb00aba91ce7138b44"
+    },
+    {
+      "file": "generator.py",
+      "bytes": 4735,
+      "sha256": "2a9cfd8de6e3175b0715fe648d1440008b30aae828bfb21f21c6b339e24f78b6"
+    },
+    {
+      "file": "irregular-7x19.json",
+      "bytes": 7365,
+      "sha256": "5712aeb4065e68e0fe3c45c20dbb7bdf606bae75059c1688805bd8a5f302f7ed"
+    },
+    {
+      "file": "literal-result.txt",
+      "bytes": 1147,
+      "sha256": "6751624abef36594cb924896e505796dccfc1d4214352b3643762cd9f5454fc1"
+    },
+    {
+      "file": "metric-shatter-4.json",
+      "bytes": 3747,
+      "sha256": "aa90bd859ee2930e2f4e3e23fcc5ca79e289b9e8c29ce5894ae903c0d9eafe74"
+    },
+    {
+      "file": "metric-shatter-5.json",
+      "bytes": 8562,
+      "sha256": "b948229ddb0893395e7948c214c0c45efc4d661d63a235d40c52402c030d1c65"
+    },
+    {
+      "file": "pair-shatter-5.json",
+      "bytes": 8704,
+      "sha256": "f5c606cb194523f34b4a3aff771f500f1873a21d08cfef5c69369c388c62ab6a"
+    },
+    {
+      "file": "proof.md",
+      "bytes": 13879,
+      "sha256": "b958b1d237f2c385d4133ac5a295e0ffebf7fd11abdd186d9dc539e82274e281"
+    }
+  ],
+  "stocks": [
+    "metric-shatter-4.json",
+    "metric-shatter-5.json",
+    "pair-shatter-5.json",
+    "irregular-7x19.json"
+  ],
+  "results": [
+    {
+      "name": "metric-shatter-4",
+      "vertices": 96,
+      "metrics": 4,
+      "requests": 16,
+      "ones": 32,
+      "zeros": 32,
+      "strict_outsiders": 3008,
+      "negative_strict_gaps": 32,
+      "gp_triples": 142880,
+      "contrast": "1001/999",
+      "min_positive_margin": 0.00004069948527345317,
+      "min_negative_bound_gap": 0.00010790307002465596
+    },
+    {
+      "name": "metric-shatter-5",
+      "vertices": 224,
+      "metrics": 5,
+      "requests": 32,
+      "ones": 80,
+      "zeros": 80,
+      "strict_outsiders": 17760,
+      "negative_strict_gaps": 80,
+      "gp_triples": 1848224,
+      "contrast": "1001/999",
+      "min_positive_margin": 0.00002404194779222126,
+      "min_negative_bound_gap": 0.00006631299393657311
+    },
+    {
+      "name": "pair-shatter-5",
+      "vertices": 170,
+      "metrics": 32,
+      "requests": 5,
+      "ones": 80,
+      "zeros": 80,
+      "strict_outsiders": 13440,
+      "negative_strict_gaps": 80,
+      "gp_triples": 804440,
+      "contrast": "1001/999",
+      "min_positive_margin": 4.0748886988346164e-7,
+      "min_negative_bound_gap": 0.0000013124528065028661
+    },
+    {
+      "name": "irregular-7x19",
+      "vertices": 186,
+      "metrics": 7,
+      "requests": 19,
+      "ones": 59,
+      "zeros": 74,
+      "strict_outsiders": 10856,
+      "negative_strict_gaps": 74,
+      "gp_triples": 1055240,
+      "contrast": "1001/999",
+      "min_positive_margin": 0.000011008888411156143,
+      "min_negative_bound_gap": 0.000031880263084794496
+    }
+  ]
+}
