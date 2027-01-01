@@ -1,0 +1,30 @@
+{
+  "title": "C4 high-jet one-sided stationary tuning and strict analytic global coefficient gap",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 24675,
+      "sha256": "c40c7cd1f4344772e89ac640de12ed80d0b20e06cada4890ce91ee536a4f30f8"
+    },
+    "check.py": {
+      "bytes": 2874,
+      "sha256": "bb7a283c08bc86f0268266abf6d107ef2cfe7237ebe86c7b761ca01f07048d0b"
+    },
+    "stocks.json": {
+      "bytes": 2367,
+      "sha256": "63eba5f1c356668be1663f1ea08cb4fda5244e55b477f9db355075d4489ab869"
+    },
+    "results.txt": {
+      "bytes": 1517,
+      "sha256": "c6aa5e09c26b9385859135308d546b927ea4005f8144ba2ad1b99c857892ddc3"
+    }
+  },
+  "dependencies": {
+    "c4_one_arc_nonstationary_tunability_final/manifest.json": "e50c4a37629d3f63662bccdb035c1f16b57915f387c40faa1ec6f04af9305fb4",
+    "c4_balanced_pair_tunability_concentration_final/manifest.json": "309561be9afe9143d732b10cdd879de79ae483c8e66088537e70d619db45da13",
+    "c4_global_oval_monotone_rank1_upper_final/manifest.json": "c268329963941fb22677f6960ca253de0e523845d7536b7ef5fc09321f34f628",
+    "c4_width_debt_separator_upper_final/manifest.json": "e2342c9d9e0f253231b1cd36c0b166ee871398d3848cc151ac5a83e05e57af19"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "analytic first conic departure r odd full signed, r even same side; uniform arbitrary gaps bounded core size; true total SPD; global fixed nonellipse analytic limsup <=1/8 -1/(80D_Gamma) where D_Gamma finite balanced fiber bound; exact C open"
+}
