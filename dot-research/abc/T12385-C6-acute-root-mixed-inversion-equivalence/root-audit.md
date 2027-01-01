@@ -1,0 +1,3 @@
+# Independent audit
+
+Verified inversion through distinguished root, strict exposed root triangles, positive origin offsets and nonroot strict sphere transforms, required inward/off-site/outside-ball inversion origin, and existence of a suitable far origin when root triangle normals share an open hemisphere. Reverse construction preserves nondegenerate tetra contacts and angular equivalence. Native full JSON matched 16 root planes,24 nonroot spheres,1,080 mixed supports,108 inverse round trips. This is a proved reformulation/falsifier condition of the UNPROVED acute-root conjecture, not a general realization theorem.
