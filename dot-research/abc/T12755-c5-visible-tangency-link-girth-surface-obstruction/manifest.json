@@ -1,0 +1,50 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "7e4a69cdaad68c6d23e0db296b750b1aa8eb779c95deb47ea43af2446043e950",
+      "bytes": 12595
+    },
+    {
+      "path": "d4-cycle-flex.py",
+      "sha256": "561d074a54c3026390af8b6380e8247f539e333d735a8b499a541c33f2a0a70b",
+      "bytes": 4330
+    },
+    {
+      "path": "d4-cycle-flex.json",
+      "sha256": "eff82c2a6ca2d71e49c3aee37115e8f6838a10743ed7927df3568bcb597aa55c",
+      "bytes": 7336
+    },
+    {
+      "path": "forced-four-control.py",
+      "sha256": "8eadb042b2f12194c87787ef3dbf57751e8d99536729d09ac2c7d82f8c609561",
+      "bytes": 1972
+    },
+    {
+      "path": "forced-four-control.json",
+      "sha256": "bb3b6abea5c24716adf51aebb57cd7e184ef26453fb533822e0bc84be34dc56b",
+      "bytes": 403
+    }
+  ],
+  "base": "../T12670-c5-independent-three-port-flex/",
+  "replay": [
+    "python3 d4-cycle-flex.py (last line)",
+    "cat d4-cycle-flex.json|python3 forced-four-control.py (last line)"
+  ],
+  "results": {
+    "visible_tangencies_planar_C4_free": true,
+    "closed_checkerboard_pseudomanifold_stress_euler_nonpositive": true,
+    "spherical_stress_surface_no_go": true,
+    "D4_3_octahedra_control": {
+      "sites": 21,
+      "rank": 18,
+      "baseline_concyclic": 195,
+      "first_order_break": 177,
+      "unbroken": 18,
+      "exact_four_cycle_sites": 18,
+      "all_unbroken_explained": true
+    },
+    "genus_ge1_realization_conjecture": "UNPROVED except torus constructions"
+  }
+}
