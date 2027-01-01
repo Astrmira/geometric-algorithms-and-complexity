@@ -1,0 +1,29 @@
+{
+  "status": "PROVED physical cactus exact positive analytic same-graph loop-removing simple-path reweight and exact generic common Jacobian block-Hall rank; all positive full rank for comparison-essential pseudoforest; restricted pseudoforest t≤m; explicit strict independent/common rank gap on nonminimum essential bouquet",
+  "files": {
+    "proof.md": {
+      "bytes": 39652,
+      "sha256": "b67e86fe058deb47bd602a70d1864eaa45752c008abe2f8d5b1eaf40ca930372"
+    },
+    "replay.js": {
+      "bytes": 266003,
+      "sha256": "d7e8e5d4d7f51db0117f961e89581ebd0af63846dbb87ee94837e074e0f31af0"
+    }
+  },
+  "compact": {
+    "bytes": 128570,
+    "sha256": "48cbaa2e1245d2e827da7282d891df1ac4ccb337198682fd341518ba685d6946",
+    "projection": "x=>({general:x.general.stats,bouquet:x.bouquet.map(q=>({mass:q.mass,n:q.n,actual:q.actual})),examples:x.bouquet.filter(q=>q.B!==null).map(q=>({mass:q.mass,B:q.B,ell:q.ell,mu:q.mu}))})"
+  },
+  "native_outputs": {
+    "small": {
+      "bytes": 427296,
+      "sha256": "d2887b0505e1d00e8d24f666730a6d9328ba26ddde654191bd9d13cee5328fb9"
+    },
+    "default": {
+      "bytes": 427309,
+      "sha256": "e669e0f796e8cc27e9ce7e6fa4c35a3aa3e80bc61b71b2a95962649d3643a8f9"
+    }
+  },
+  "replay": "node replay.js small; node replay.js default; verify hashes with final newline, then compact projection comparison"
+}
