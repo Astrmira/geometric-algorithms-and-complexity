@@ -1,0 +1,30 @@
+{
+  "title": "C4 arbitrary-arity sum-window packing, corrected single-axis limit and computable iid variational coefficient",
+  "schema": 2,
+  "supersedes": "c4_higher_arity_sum_window_variational_final/manifest.json (single axis Gamma_1 must equal 1, all d>=2 results unchanged)",
+  "files": {
+    "proof.md": {
+      "bytes": 20453,
+      "sha256": "93039e74fbe3c67b10e009ec882201f74c6edf42cff5b375322be31435a60738"
+    },
+    "check.py": {
+      "bytes": 5892,
+      "sha256": "09d82906389bf229edfe6beeffc7f36b364a870e0609a97fb02956848c795244"
+    },
+    "pair_potential.json": {
+      "bytes": 11645,
+      "sha256": "9fa40ebc978113e6d1710f136474e9f43821c84960c2b1f751c2d4110bd2398c"
+    },
+    "results.txt": {
+      "bytes": 1546,
+      "sha256": "d7c1d7b41dfafc9b224604aed47701843e55ca64ff8f85762f6bb12f4c4a7dfc"
+    }
+  },
+  "dependencies": {
+    "c4_thin_strip_automata_global_potential_final/manifest.json": "cad7bb757adc0b1268fb27d9ba25c5c787c5e0ba991b2e99e10b6da959b7fe34",
+    "c4_noncompact_conic_worst_palette_finite_block_variational_v2_final/manifest.json": "77540f331ba2178b1becbb5416538491d214c399dc26e9c0f73908b60faca5e0",
+    "c4_hierarchical_triple_type_lower_final/manifest.json": "9e1169601b72da6957697fc78b97862017b814449dd12e76518043c7eee4bb40"
+  },
+  "execution": "python3 check.py; compare results.txt; pair_potential.json exact copy of preceding verified 643-state table",
+  "scope": "Gamma_1=1 since consecutive open intervals touch and all are disjoint; d>=3 finite upper, ordered iid limit computable, d>=2 bracket [1/(2*3^(d-1)),2/(11*3^(d-2))], heterogeneous equal-size lower6/35. No geometric higher ellipsoid identity, exact-law conjecture restricted d>=2."
+}
