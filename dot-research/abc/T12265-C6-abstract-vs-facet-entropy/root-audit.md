@@ -1,0 +1,3 @@
+# Independent audit
+
+Primary Alon 1986 author PDF confirms the labeled fixed-dimensional polytope type upper n^{d² n(1+o(1))}: https://web.math.princeton.edu/~nalon/PDFS/Publications2/The%20number%20of%20polytopes%2C%20configurations%2C%20and%20real%20matroids.pdf. Reviewed facet count, uniform without-replacement bounds, maximum degree and short-cycle alteration, independent-set union bound, inverse-fiber entropy and numerator geometry upper; deletion of auxiliary vertices preserves strict prescribed facets. Full native JSON matched 7,700 hypergraphs, 139,440 ordered cycle checks, 7,700 induced alpha/degree checks and 81 inverse-fiber checks. The counting obstruction is for labeled strict facet subfamilies, not arbitrary proper straight tetrahedra.
