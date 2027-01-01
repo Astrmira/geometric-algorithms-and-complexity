@@ -1,0 +1,29 @@
+{
+  "title": "C4 finite-n exact parabolic genericification by maximum-pack contact exchange",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 19481,
+      "sha256": "d9e18029eb7453764d310104fb39464d335596d9028f94d74f8a69f891eeab3b"
+    },
+    "check.py": {
+      "bytes": 3944,
+      "sha256": "8128e31f83b83859141ae7e39d213931ba029143b7428bdc65cbdadbc4c1f3e2"
+    },
+    "stocks.json": {
+      "bytes": 16879,
+      "sha256": "0d40f2e1b9e12d28cc9b4b7e653b7fee03483a8eb087257da2680243519c9db4"
+    },
+    "results.txt": {
+      "bytes": 8901,
+      "sha256": "653df884d2372bd263cf41b2bfefa74aa5cf0b473ad76a6c046b0adb0005cfab"
+    }
+  },
+  "dependencies": {
+    "c4_noncompact_conic_exact_metric_palette_final/manifest.json": "1cb9c21fe2bfd7629480825d257f63fc6a14b4ab62691f332c5e4705698dd82c",
+    "c4_noncompact_conic_worst_palette_finite_block_variational_v2_final/manifest.json": "77540f331ba2178b1becbb5416538491d214c399dc26e9c0f73908b60faca5e0",
+    "c4_microscopic_palette_coefficient_universality_final/manifest.json": "6577929b5dd266eb3355fda58a7b495016a270931daee8782f2163c2fba328c3"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "any fixed n>=3 parabolic or log-hyperbolic point stock can be arbitrarily-near genericified preserving maximum palette lower; P_gen(n)=B_n exactly and C_gen=C; arbitrary prescribed pack strictification false; global oval conjecture remains open"
+}
