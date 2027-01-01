@@ -1,0 +1,346 @@
+{
+  "scope": "central actual h<=2,d1,K6 n21 m<=2 outer isolated types all excluded; no unrestricted",
+  "files": {
+    "central_m2.cpp": {
+      "bytes": 5186,
+      "sha256": "1d4d44d4186a4d09f0cf84373464ad90bd0dfef355370642728f2717d59718c4"
+    },
+    "central_m2.out": {
+      "bytes": 3034,
+      "sha256": "e82c1277b1db38d64d5dce13bab4333d68b7908eadab555ee8aba02768f2536e"
+    },
+    "central_m2_rank_cells.py": {
+      "bytes": 2728,
+      "sha256": "b0cfeb51161f9c3fb783f504f1bc3478ab0fb1e71e823a7ae6a6bdbb689921e4"
+    },
+    "central_m2_rank_full.py": {
+      "bytes": 5854,
+      "sha256": "c5922913237a724fee868855016ed1d9708431366ecfe39c74f76d6a4a2f0ec5"
+    },
+    "central-m2-rank-result.json": {
+      "bytes": 4215,
+      "sha256": "65a345e3ca392f5d27491a34e7062bdb0f2b99edc9d21d0407c9c4072600bd64"
+    },
+    "central-m2-full-result.json": {
+      "bytes": 2702,
+      "sha256": "2177e04c87eecc91f29f136babdacfa3b15e98722841bb22135eabe801785693"
+    },
+    "rank_rup_check.cpp": {
+      "bytes": 2062,
+      "sha256": "a7884041ded45382ca93bb42c81bcc8f95f6e07a47338041b7b9848a26544306"
+    },
+    "proof.md": {
+      "note": "Editorial replay paths normalized; mathematical proof unchanged."
+    }
+  },
+  "raw": {
+    "central-m2-full-00.drat": {
+      "drat": {
+        "bytes": 1155984,
+        "sha256": "39b35f554967ddeefa35b5006a3c087b86103112325099f1400be25d6bc6abf8"
+      },
+      "cnf": {
+        "bytes": 583788,
+        "sha256": "36d67ef5e5eea312821ae86a048e0bd99aed5110045988a40eb5c55b7383c537"
+      },
+      "rup": {
+        "bytes": 321802,
+        "sha256": "efc3e45be50591224fad1066d21c1e49db9b0a373183fa183d6d077e11e5b516"
+      },
+      "gzip": {
+        "bytes": 84575,
+        "sha256": "112058e349e72409187b343751eba41c80b4ec0e6901bc8b84b76eeecaec2f38"
+      },
+      "additions": 17431,
+      "path": "central-m2-full-00.rup.gz.b64"
+    },
+    "central-m2-full-02.drat": {
+      "drat": {
+        "bytes": 1177258,
+        "sha256": "afc81b9d32fc02cab00222004a211961b9825aeb64624b1a30dc773c9fa23935"
+      },
+      "cnf": {
+        "bytes": 581272,
+        "sha256": "adc8b16caa5a838fd404862aa38a96244f811d4e5bb42e6af703439bd6487765"
+      },
+      "rup": {
+        "bytes": 327476,
+        "sha256": "4a70a1bfabeecc14cf6a7b12358980af446d2498b547ff0f5f5b1aa898375143"
+      },
+      "gzip": {
+        "bytes": 87757,
+        "sha256": "0636c0ff9735b5ce62a617f493065b70468990225dcd1acdd9abdfef4491df1d"
+      },
+      "additions": 18230,
+      "path": "central-m2-full-02.rup.gz.b64"
+    },
+    "central-m2-full-06.drat": {
+      "drat": {
+        "bytes": 1114063,
+        "sha256": "7a00722acaa12cca10a0f9333576c7c095a382a02866916ce523dfc9d56a6190"
+      },
+      "cnf": {
+        "bytes": 528561,
+        "sha256": "e2ab2c580244316bec355b2932cc051f16105831bd84aa5935168d74947c5231"
+      },
+      "rup": {
+        "bytes": 322146,
+        "sha256": "bcf36443e9f814140a87908f35c384294d07b230b9cb02439eb8a0078faecb05"
+      },
+      "gzip": {
+        "bytes": 80578,
+        "sha256": "67f3c85dabe48431c75c62b1556f0c419f9a157061f262eb87336dcf312e0ad3"
+      },
+      "additions": 17287,
+      "path": "central-m2-full-06.rup.gz.b64"
+    },
+    "central-m2-full-07.drat": {
+      "drat": {
+        "bytes": 1106085,
+        "sha256": "d0e6926a32bba28e176c78bb4c9f2f50c4c6b879273139a8b6c776b0046d3423"
+      },
+      "cnf": {
+        "bytes": 530611,
+        "sha256": "62ec25189b62a2a60207ad70d3081195914b153e7909f64f049190d968ec7324"
+      },
+      "rup": {
+        "bytes": 315807,
+        "sha256": "5b1c5d0c8fcc77f887e12a949895a1b83acde5d37f89d713c9996c9cde6efffa"
+      },
+      "gzip": {
+        "bytes": 79918,
+        "sha256": "7116f9203762559ebb56966d8a8353de89a9db3c7e355372031c3bf1fdb5dad4"
+      },
+      "additions": 17135,
+      "path": "central-m2-full-07.rup.gz.b64"
+    },
+    "central-m2-full-09.drat": {
+      "drat": {
+        "bytes": 1090379,
+        "sha256": "3e822bbbfa4fb527873d1ce77ad12c3551b6f0f2b8eeb0ebae9e6d906b5b5d15"
+      },
+      "cnf": {
+        "bytes": 515287,
+        "sha256": "5fb55e60191e890a3f4756c6cec0f86bc6b0b2048fc4674e6b84df4b3ad802b7"
+      },
+      "rup": {
+        "bytes": 310644,
+        "sha256": "dd470f977df4b35bc44282d1f2f80c763122f004a4cddb7cedc1ae97a788b665"
+      },
+      "gzip": {
+        "bytes": 80679,
+        "sha256": "0ff856aa5efeed13495ba2ed3d908616c8fb9cc3d574be1f6c6c83e0f5167027"
+      },
+      "additions": 18023,
+      "path": "central-m2-full-09.rup.gz.b64"
+    },
+    "central-m2-full-10.drat": {
+      "drat": {
+        "bytes": 1084412,
+        "sha256": "138f9a4a35b5a25cc4346d0cb6b288a9d3456ad633d6f5f17d64473f8df27b0d"
+      },
+      "cnf": {
+        "bytes": 515246,
+        "sha256": "4a14ffb5f82272f32c31006f894523f9018cfb97d95434c0ef94f7e8d5ecf6e0"
+      },
+      "rup": {
+        "bytes": 311736,
+        "sha256": "34b6d14aa873cf5f54c9cedad1995810a444ec2304d99153c80605b1f8ce7eb4"
+      },
+      "gzip": {
+        "bytes": 81674,
+        "sha256": "4ef05527b526ca3a1e59cb5640b78a6a3773fc0649ad491502bf3bde530ba76c"
+      },
+      "additions": 18358,
+      "path": "central-m2-full-10.rup.gz.b64"
+    },
+    "central-m2-rank-01.drat": {
+      "drat": {
+        "bytes": 63667,
+        "sha256": "47211b7193a17dac726a982e0cd989abebfe41330f117f04825bb44d29e7f5a7"
+      },
+      "cnf": {
+        "bytes": 64804,
+        "sha256": "86ee5c21e3fe4ad2e50fc07f60bb6eea0576a0fc4630a7a68e44d523ecd41a52"
+      },
+      "rup": {
+        "bytes": 24585,
+        "sha256": "7b1f53fca6ed4d11867dfbbebc2b8d2b8c75b897fc943ad094cf52bf52c64315"
+      },
+      "gzip": {
+        "bytes": 6734,
+        "sha256": "322c1bbec7439702f906c7e3a67773adc68a811b16bb61b5be8ef1dd9eef6969"
+      },
+      "additions": 1681,
+      "path": "central-m2-rank-01.rup.gz.b64"
+    },
+    "central-m2-rank-03.drat": {
+      "drat": {
+        "bytes": 63389,
+        "sha256": "cbad76b2815fd0f3370ef34481ef9816cf91e85ee7dfbdca85d597cab0ba4786"
+      },
+      "cnf": {
+        "bytes": 64634,
+        "sha256": "84818be6eac28535d1fd971b2d28a15d462e4ac7717e5ff8dcb13a3323f720e5"
+      },
+      "rup": {
+        "bytes": 24564,
+        "sha256": "0d377e565dc5693610ea6b13fe5547fd2a7ad250b796586d1266af1e5af3d957"
+      },
+      "gzip": {
+        "bytes": 6768,
+        "sha256": "552df36bf71fb86b31fc346614948cae513b39315260ddedd5cdeb9cf3031fbc"
+      },
+      "additions": 1672,
+      "path": "central-m2-rank-03.rup.gz.b64"
+    },
+    "central-m2-rank-04.drat": {
+      "drat": {
+        "bytes": 30814,
+        "sha256": "69a6b5a65a73d33059785f6c3754c33f09bebab1034ade37c066c035a6e5a93e"
+      },
+      "cnf": {
+        "bytes": 89807,
+        "sha256": "0c09664908026256147506a77fa2457fa6d55508ac951dd7a6247e9d2ebc075a"
+      },
+      "rup": {
+        "bytes": 8806,
+        "sha256": "533ace4bbeb52b0092c6a5c0dc93b4332097b85e649f8206d77718c81db0a1d9"
+      },
+      "gzip": {
+        "bytes": 2608,
+        "sha256": "a0115b3db3b5a70ee712962a4433dcce064fa05181ae2f0b13745bfbb693a140"
+      },
+      "additions": 711,
+      "path": "central-m2-rank-04.rup.gz.b64"
+    },
+    "central-m2-rank-05.drat": {
+      "drat": {
+        "bytes": 61787,
+        "sha256": "3112d08603f9431692a214d05395a194dfbbf5d0ee72a303b86a0652eabc547e"
+      },
+      "cnf": {
+        "bytes": 89900,
+        "sha256": "f8a7f4469235b441c8debee3f335b4cc0e9cd5719e21e03261ae528f150d2107"
+      },
+      "rup": {
+        "bytes": 22649,
+        "sha256": "b0ebe6ef4b31fdd4f360bd16797938a64311bdefb3c9e0086d26d1a9b0e2519b"
+      },
+      "gzip": {
+        "bytes": 6171,
+        "sha256": "f59d2cd4ab08efeeb063a5a306d0dce64dde38ff401a83c3aa26e9208dca091d"
+      },
+      "additions": 1541,
+      "path": "central-m2-rank-05.rup.gz.b64"
+    },
+    "central-m2-rank-08.drat": {
+      "drat": {
+        "bytes": 76512,
+        "sha256": "8dce823d7b5b4c19ae16a62036ed861604a9c903cc44779b125c12343404f2ea"
+      },
+      "cnf": {
+        "bytes": 92545,
+        "sha256": "efbb2803eb747ff61adfdec78a20c9d309eba7f60ba40a9c3eac4a3447db3dbd"
+      },
+      "rup": {
+        "bytes": 20997,
+        "sha256": "ea9874d9f4d8c140688f58f6f637153e156001dbe8ac80a57dda27967048fd93"
+      },
+      "gzip": {
+        "bytes": 5881,
+        "sha256": "949104b0073d854f2c2fc86bc0f81cfaf0479a30dabc1d8014f5b708a285dcc9"
+      },
+      "additions": 1476,
+      "path": "central-m2-rank-08.rup.gz.b64"
+    },
+    "central-m2-rank-11.drat": {
+      "drat": {
+        "bytes": 77797,
+        "sha256": "03c94f6ccfbedf0abd1b78f1fde79ff623a3be34157e52c1d9c654bbb6f7b38e"
+      },
+      "cnf": {
+        "bytes": 92638,
+        "sha256": "c8e84082f2a3d5b2c9ea8ee2d824e1cc744ef46ede7af603e279de6ddb33803c"
+      },
+      "rup": {
+        "bytes": 21063,
+        "sha256": "f85f590d03a1695f433239199b19673dd210d03ebe980e0c30e74bf8fc00a46a"
+      },
+      "gzip": {
+        "bytes": 5823,
+        "sha256": "0c88d00399f48f7466f81a6d5759928c6764494d13d0fcdedaaef50505fbf021"
+      },
+      "additions": 1467,
+      "path": "central-m2-rank-11.rup.gz.b64"
+    },
+    "central-m2-rank-12.drat": {
+      "drat": {
+        "bytes": 93260,
+        "sha256": "941cf72a15481419c9b0cda9f28f34e3f6562528bff414afbe64fa41af045cbe"
+      },
+      "cnf": {
+        "bytes": 103690,
+        "sha256": "ecd9f31c74f1d02fcfd0f42364ef47bc4d5a17fb5633d613a3f1bbeff74ae540"
+      },
+      "rup": {
+        "bytes": 23953,
+        "sha256": "df09d033cbb41a5eb3c10d3ae16c21456e16aa2f6e2c6599b7e4fa6a23214d1e"
+      },
+      "gzip": {
+        "bytes": 6799,
+        "sha256": "b1de649b496c7c0954facbce8ce24aa3fc751f3f3f480222d250d8b913eb233b"
+      },
+      "additions": 1692,
+      "path": "central-m2-rank-12.rup.gz.b64"
+    },
+    "central-m2-rank-13.drat": {
+      "drat": {
+        "bytes": 86005,
+        "sha256": "150634408111f5fc898839cae54759ae95275cecc81aab9b02a49b2b9e836a70"
+      },
+      "cnf": {
+        "bytes": 103802,
+        "sha256": "75031dc0d44aec255d0779c2f67ea92fbee087765ac3450bf2ef4e0cb8ddc1e9"
+      },
+      "rup": {
+        "bytes": 23175,
+        "sha256": "3bdddddc753324ffeb8ce28d88d90cc9fe74908f78228395d56206904d9e320a"
+      },
+      "gzip": {
+        "bytes": 6442,
+        "sha256": "6c91ecb40ea64c4c85ec800486858046e5c35154a4816a513358feadc1fec34c"
+      },
+      "additions": 1615,
+      "path": "central-m2-rank-13.rup.gz.b64"
+    }
+  },
+  "counts": {
+    "typeAssignments61440": 61440,
+    "remainingCategories": 14,
+    "remainingAssignments": 1344,
+    "initialUnsat": 8,
+    "enhancedUnsat": 6
+  },
+  "independentRUP": {
+    "rank01": 1681,
+    "rank03": 1672,
+    "rank04": 711,
+    "rank05": 1541,
+    "rank08": 1476,
+    "rank11": 1467,
+    "rank12": 1692,
+    "rank13": 1615,
+    "full00": 17431,
+    "full02": 18230,
+    "full06": 17287,
+    "full07": 17135,
+    "full09": 18023,
+    "full10": 18358
+  },
+  "dependencies": [
+    "central-h2-ideal-occupancy-screen (prior packet)",
+    "d1-full-rank-boundary-dual (prior packet)"
+  ],
+  "replay": "python3 replay.py; standard-library Python and C++17; all compressed RUP streams included in base64"
+}
