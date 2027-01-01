@@ -1,0 +1,36 @@
+# Additional analytic critical-track bounds and a full augmented-boundary surplus subfamily
+
+All use full-stock B rank ideals of genuine GP d1 sector stocks. Let alpha=a-1,beta=b-1, N=a+b, F=binom(N,a), G=binom(N-2,a-1), and small R=[alpha]x[beta]. Assume a,b>=2. Definitions and the global interlacing theorem are in the preceding full-rank-boundary-dual packet. A common outgoing type specifies actual C-cap track; it does not assert arbitrary B-type transitions.
+
+## 1. Constructive inner types
+
+For any D in the smaller [alpha-1]x[beta-1], add a complete first row and first column to form E in R, with shifted inner type D. This E hits both extremes of R. Apply the full-stock rank interlacing construction with effective parameters alpha,beta to the start type E. This gives a B cap of length beta to endpoint D using types in [alpha]x[beta-1], and a B cup of length alpha to D using types in [alpha-1]x[beta]. This application only uses true edge-rank separation and the fact that the particular chain type differences bound their edge ranks; it does not assume the full stock has reduced directional parameters. In particular these chains exist within any saturated middle C-level, or in the small-type subcensus of a fully saturated source/sink boundary as appropriate, because all required types exist and the chosen labels there are B-only.
+
+For any type-D actual C track through an earliest and latest saturated such level, with r_D actual track labels including those endpoints, choose the upper cap E_early->D_early length beta and lower cup E_late->D_late length alpha. The equal E_early,E_late labels give actual negative C edge. Concatenate upper cap then D cap track, and lower negative edge then cup. Both full chains strictly curved, so true convex size beta+r_D-1+1+alpha=r_D+N-2. For the two fully saturated boundary groups this works without any restriction on middle-level defects: take every actual D copy in between. For middle groups choose the track portion between the chosen endpoints. In central a=b=3, the smaller rectangle yields exactly D=0 and singleton D=1, and E respectively coatom E7 and full small E15. This recovers the common-start existence formerly obtained from finite ordinary saturation profiles without reliance on that enumeration (profiles of other endpoints remain valid separate data).
+
+## 2. Whole small rectangle as a critical type in fully saturated source/sink
+
+Assume fully saturated S and V groups separately, no assumption regarding W or intermediate layers. Their full outgoing ideals exhaust respective boundary rectangles, so the actual source of type [a]x[b-1] is first in the B order of S and actual sink of type [a-1]x[b] first in V. Those first source and first sink have a negative C edge: the first nonisolated label by x must be a source (every sink has a C predecessor), and the lowest nonisolated y label must be a sink (every source has C successor). Since internal group x and y order agree, first source precedes first sink in x and has larger y.
+
+From the full source type, remove cells of its last column u=a in decreasing c one by one until reaching R (beta edges). All actual chosen types exist in S and inclusion forces B order. For each edge its outgoing rank is the unique removed cell. First-coordinate ranks are constant a, so if two consecutive slopes increased, the first's B-cup rank would exceed the second's by at least one, contradiction. Thus a genuine beta-cap from first source to S_R. Likewise remove the last row c=b of the full sink type, decreasing u, to get genuine alpha-cup from first sink to V_R by constant cap rank. The first-source/first-sink C edge and the R C track now yield a true convex r_R+N-2.
+
+Consequently if all middle layers and both boundaries are saturated, ANY actual such stock (even without any isolated labels) has chi>=h+N-2. In the no-isolated case its size F+(h-2)G therefore forces this precise threshold, not just a constructed example. Also if both boundaries saturated and the total missing Type-slots at middle levels is smaller than the number of distinct critical types (all ideals of [a-2]x[b-2] plus the full R), at least one of these critical full tracks survives and again chi>=h+N-2. For central 3/3 there are three such critical types 0,1,15. This remains necessary scoped geometry, not unrestricted sector proof.
+
+## 3. A broad additional exact surplus subfamily
+
+Here boundary saturation is AUGMENTED: every type in R_S occupied by S+W and every type in R_V occupied by V+W (delta'_S=delta'_V=0). Let m be number of outer-type isolated labels, z0 number of small-type isolated labels. Each outer shape maps bijectively to its diagonal inner D in R. Let t_D be the number of middle labels with type D (one per level at most, but may be absent); no such label shares type with any W because W is B-related to every label. In general h not necessarily2, exact counting is
+  n=F+m-z0+sum_(D in R ideals) t_D.
+Every small-type D that is not an isolated type has an actual source and actual sink copy, so actual type-track size 2+t_D.
+
+Suppose K=N+s with integer s>=1. Assume that for any small type D WITHOUT corresponding outer W, if D is outside [a-2]x[b-2], then t_D=0. This middle-occupancy restriction is essential for the proof; it is automatic if all G outer types are present. No restriction on which actual source/sink boundary types have been replaced by isolated labels (as long as augmented occupancy is full).
+
+- D itself an isolated type: t_D=0.
+- D not isolated with corresponding outer W: full-stock interlacing constructs the cap b and cup a through augmented groups (intermediate isolated labels allowed), hence chi>=N+(2+t_D)-1 and t_D<=s-1.
+- D not isolated, no corresponding outer W, and D in inner rectangle: expand to E as in §1. Every required type exists in appropriate augmented group. If E not isolated, actual source E and sink E have equal type C edge, and two B paths from them give chi>=N+t_D, so t_D<=s. If E is isolated, the two B paths share this one true vertex rather than a negative E pair. By the same strict upper/lower assembly, convex size beta+alpha+(2+t_D)-1=N+t_D-1, so t_D<=s+1. The map D->E is injective; there are at most z0 such losses. Paths sharing any internal isolated intermediate would violate genuine opposite curvature, so no double-count ambiguity in an actual stock.
+- Remaining types have t_D=0 by assumption (<=s).
+
+Let m_bad be number of outer W whose inner D is an isolated type; m_bad<=z0 by outer-inner bijection. Let e_bad be number of inner D in the third case with E an isolated type, e_bad<=z0. Summing yields
+  sum_D t_D <= s(G-z0) - (m-m_bad) + e_bad.
+Hence n<=F+sG + m_bad+e_bad-(s+1)z0 <= F+sG, since s>=1. This proves the desired d1 sector upper exactly for the stated real subfamily. If every outer type occurs one has e_bad=0 and no middle restriction. For s=0 the two charge sets may overlap and the last inequality does not automatically follow; in height2 with augmented boundary full, the prior simpler bijective argument DOES prove zero surplus (no middle). No extension to arbitrary deficient boundaries or arbitrary D types is claimed.
+
+All arguments are theorem-level geometric rank comparisons and exact counting, not extrapolations from finite verified cases.

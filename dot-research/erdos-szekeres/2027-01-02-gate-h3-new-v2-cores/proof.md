@@ -1,0 +1,9 @@
+# Incremental exact arbitrary-label conflict corpus: 1500 additional V2 cores
+
+This is a new reusable finite corpus of 1500 arbitrary-padding forbidden label subsets for the true K=6 opposite-three-edge-gate model. Every core is independently contradicted by the previously audited complete V2 geometric option propagation. They are hereditary in any larger real label stock; the proven actual bit-complement/word-reversal symmetries yield their corresponding excluded images. This packet intentionally makes no new numerical global upper bound or three-hole stability theorem.
+
+The discovery phase targeted 27-label subsets that omit three central labels and select four noncentral labels, after applying the previously verified h≤2 core corpus. We used sound exact geometric option propagation and a heuristic provenance extractor to locate smaller forbidden subsets. Each proposed core was independently checked from full initial domains with the original V2 checker, so neither any provenance assumption nor any search failure is imported into the certificate. The full initial V2 constraints, proof of their geometric necessity, hereditary arbitrary-label restriction, and actual complement/reversal symmetries are those in the already checked 38-upper and two-hole-stability theorems.
+
+The included standard-library/C++17 replay reconstructs all 1431 pair domains, all 24804 triple row/sign relations, every proper-arc path prohibition and same-end opposite-chain prohibition. It must independently derive a contradiction on all 1500 distinct base masks. It also checks the symmetry union by exact word transformations and the original middle26 label mask as a positive control. The result is a globally reusable corpus, not merely exclusion of its initial 27-label discovery masks.
+
+Run python check.py. No external SAT solver, numerical optimizer, or canonical padding assumptions are used.
