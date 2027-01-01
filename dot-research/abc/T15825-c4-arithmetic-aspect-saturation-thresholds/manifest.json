@@ -1,0 +1,25 @@
+{
+  "title": "C4 exact critical-aspect saturation: mixed radix and iid pair-specific prime codes",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 15751,
+      "sha256": "28614cf68ccd76a29b722d8f368d2b75ef36ca22be1ab28081e72f873c2735e4"
+    },
+    "check.py": {
+      "bytes": 4747,
+      "sha256": "cb1e2f4fecb2052520c9653d285afc199685808121d622993d326bde32946dce"
+    },
+    "results.txt": {
+      "bytes": 2593,
+      "sha256": "f6f209c8b38c1d7f3b98efa35bbdcda6b3a0b58860c231ab2b5b8f7f64f1ca3f"
+    }
+  },
+  "dependencies": {
+    "c4_sharp_aspect_exponent_critical_capacity_final/manifest.json": "3bed072b25d73f40bfb9d3224b8846f8501a6420f11baab77ef323a8d457edf5",
+    "c4_weighted_locality_arity_phase_final/manifest.json": "24399018a1b063be8656e7500e7a7b379b611592b0462c17ee1614f7c092245d",
+    "c4_higher_arity_sum_window_variational_v2_final/manifest.json": "b78c2c8eeb79d4b939b0f087ad2bae4067c01ade7ff3a59c3008ee1129225a67"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Universal occupied-slice aspect upper C/(1+2^(d−1)C); singleton hetero saturation exact C>=2^(−(d−1)) all d; singleton iid d2 exact same C>=1/2 via pair-specific prime gcd using classical PNT fixed relative intervals. Exact deterministic local-law replication d2 and finite-label Vandermonde all d. No iid d>=3 saturation claim."
+}
