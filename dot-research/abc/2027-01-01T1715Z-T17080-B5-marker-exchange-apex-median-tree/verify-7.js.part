@@ -1,0 +1,105 @@
+;i++)for(let j=i+1;j<N.length;j++)if(has(N[i],N[j])){let p=M.get(tri(u,N[i],N[j]));ck(p>=i&&p<j,'actual marker equals anchor in interval');for(let k=i+1;k<j;k++){ck(oneAlignment(A,Z,N[i],N[j],u,N[k])===+(k>p),'winding marker agrees with exact lift-switch pivot');st.pivotAlignments++}}
+   }
+  }
+  st.feasible+=+(X.length>0);st.classes+=X.length;if(t===2)st.maxClassesT2=Math.max(st.maxClassesT2,X.length);
+  let B=st.byT[t]||(st.byT[t]={stocks:0,classes:0,yes:0,max:0});B.stocks++;B.classes+=X.length;B.yes+=+(X.length>0);B.max=Math.max(B.max,X.length);
+  if(b>t&&X.length>0&&!examples.some(a=>a.t===t&&a.classes===X.length))examples.push({n,H,F:A.F,b,t,classes:X.length});
+ }
+ for(let n=3;n<=(mode==='large'?6:5);n++){let E=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);for(let z=0;z<1<<E.length;z++)one(n,E.filter((_,i)=>z>>i&1))}
+ return {st,examples};
+}
+function spineAny(n,H,{maxB=20,maxSearch=100000,forceF=null,safe=true}={}){let F=forceF||maximalNC(n,H,[]),P={b:noncrossOdd(n,F).b};if(P.b>maxB||new Set(ncComponents(n,H)).size!==1)return{scope:false,b:P.b};if(new Set(ncComponents(n,F)).size!==1)return{scope:true,b:P.b,ok:false,F,why:'disconnected skeleton'};let G=baseDissect(n,F);if(G.odd.length!==P.b)return{scope:false,b:P.b,why:'nonmaximal odd skeleton'};let T=buildLiftSpine(G),m=H.length,I=new Map(H.map((e,i)=>[e.join(','),i])),D=H.map(([a,b],i)=>(safe?T.safeCand(a,b,(x,y)=>x!==y&&I.has([Math.min(x,y),Math.max(x,y)].join(','))):T.cand(a,b)).map(W=>{let R=T.reverse(W).map(d=>T.tau[d]);return{w:W,r:R,u:a,v:b,V:T.vlist(T.term[2*a],W),Q:T.vlist(T.term[2*b],R)}})),Stats={b:P.b,domains:D.map(v=>v.length),options:D.reduce((s,a)=>s+a.length,0),tests:0,align:0,alternates:0,clauses:0,conflicts:0,search:0};if(D.some(A=>!A.length))return{scope:true,b:P.b,ok:false,F,Stats,why:'empty voltage-compatible class domain'};let cache=new Map;
+ function need(a,b,W,force){if(a===b)return false;let e=I.get(Math.min(a,b)+','+Math.max(a,b));if(e===undefined)return false;let k=D[e].findIndex(z=>(a<b?z.w:z.r).join(',')===W.join(','));if(k<0)return false;if(force.has(e)&&force.get(e)!==k)return false;force.set(e,k);return true}
+ function effect(i,x,j,y){let key=i+','+x+','+j+','+y;if(cache.has(key))return cache.get(key);let A=D[i][x],B=D[j][y],force=new Map([[i,x],[j,y]]);Stats.tests++;let ok=true;for(let ta of [0,1])for(let tb of [0,1]){let a=ta?A.v:A.u,b=ta?A.u:A.v,c=tb?B.v:B.u,d=tb?B.u:B.v,X=ta?A.r:A.w,Y=tb?B.r:B.w,V=ta?A.Q:A.V,U=tb?B.Q:B.V;for(let p=0;p<V.length&&ok;p++)for(let q=0;q<U.length&&ok;q++)if(V[p]===U[q]){Stats.align++;let W=[T.reverse(X.slice(0,p)),X.slice(p),T.reverse(Y.slice(0,q)),Y.slice(q)];if(!altWords(T,V[p],W))continue;Stats.alternates++;let g=T.reduce(T.reverse(W[0]).concat(W[3])),h=T.reduce(T.reverse(W[2]).concat(W[1]));if(!need(a,d,g,force)||!need(c,b,h,force))ok=false}}if(!ok){Stats.conflicts++;cache.set(key,null);return null}let A0=[...force];Stats.clauses+=A0.length-((i===j)?1:2);cache.set(key,A0);return A0}
+ function prop(A,e,k){let Q=[[e,k]],old=new Set;for(let [i,x]of Q){if(A[i]>=0){if(A[i]!==x)return false;continue}A[i]=x;for(let j=0;j<m;j++)if(A[j]>=0){let z=effect(Math.min(i,j),i<=j?x:A[j],Math.max(i,j),i<=j?A[j]:x);if(!z)return false;for(let [v,w]of z){if(A[v]>=0&&A[v]!==w)return false;if(A[v]<0)Q.push([v,w])}}}return true}
+ function rec(A){Stats.search++;if(Stats.search>maxSearch)return undefined;let e=-1;for(let i=0;i<m;i++)if(A[i]<0&&(e<0||D[i].length<D[e].length))e=i;if(e<0)return A;for(let k=0;k<D[e].length;k++){let B=A.slice();if(prop(B,e,k)){let x=rec(B);if(x!==null)return x}}return null}
+ return {scope:true,b:P.b,F,G,T,D,Stats,effect,prop,rec}
+}
+
+function solveIntrinsic(n,H,A,st){
+ if(!A.D)return [];
+ let{D,G,effect}=A,t=G.odd.filter(f=>G.faces[f].length===3).length,I=new Map(H.map((e,i)=>[e.join(),i])),has=(a,b)=>a!==b&&I.has([Math.min(a,b),Math.max(a,b)].join()),S=chooseTriSeams(G),choices=[];
+ function bit(i,k,e){let W=D[i][k].w.filter(d=>Math.floor((d>>1)/2)===e);ck(W.length===1,'one effective cut crossing');return(W[0]>>1)%2}
+ for(let e of S){let[u,v]=G.F[e],N=Array.from({length:n-1},(_,i)=>(u+i+1)%n).filter(x=>has(u,x)),pos=new Map(N.map((x,i)=>[x,i])),Z=[];
+  for(let i=0;i+1<N.length;i++)if(has(N[i],N[i+1]))Z.push(i);
+  if(Z.length>t)return [];let B=[],R=[];
+  for(let i=0;i<H.length;i++){let[a,b]=H[i];if(!cross(a,b,u,v))continue;let A0=has(a,v)&&has(u,b),A1=has(a,u)&&has(v,b);if(!A0&&!A1)return [];if(!A0||!A1){B.push([i,A0?0:1]);continue}
+   let ia=pos.get(a),ib=pos.get(b),k=pos.get(v),lo=Math.min(ia,ib),hi=Math.max(ia,ib);ck(ia!=null&&ib!=null&&k>lo&&k<hi);if(!Z.some(p=>p>=lo&&p<hi))return [];R.push({i,lo,hi,k,rev:ia>ib?1:0})
+  }
+  let M=new Map;for(let tree of choicesTrees(Z)){let W=B.slice();for(let z of R){let p=tree.find(p=>p>=z.lo&&p<z.hi);ck(p!=null);W.push([z.i,(z.k<=p?1:0)^z.rev])}W.sort((a,b)=>a[0]-b[0]);M.set(W.flat().join(),W)}choices.push([...M.values()]);st.seams++;st.patterns+=M.size;
+ }
+ let W=H.map(([a,b],i)=>{let E=S.filter(e=>cross(a,b,...G.F[e])),M=new Map;D[i].forEach((z,k)=>{let s=E.map(e=>bit(i,k,e)).join();ck(!M.has(s));M.set(s,k)});return{E,M}}),C=H.map(()=>new Map),out=new Map;
+ function rec(j){if(j===S.length){st.combos++;let X=[];for(let i=0;i<H.length;i++){let{E,M}=W[i],k=M.get(E.map(e=>C[i].get(e)).join());if(k===undefined)return;X.push(k)}
+ for(let i=0;i<H.length;i++)for(let j=i;j<H.length;j++){let z=effect(i,X[i],j,X[j]);if(!z||z.some(([e,k])=>X[e]!==k))return}out.set(X.join(),X);return}
+ for(let z of choices[j]){for(let[i,s]of z)C[i].set(S[j],s);rec(j+1);for(let[i,s]of z)C[i].delete(S[j])}
+ }
+ rec(0);return [...out.values()];
+}
+function intrinsicPacket(mode){
+ let st={graphs:0,anyDomains:0,feasible:0,classes:0,triangles:0,longStocks:0,anchors:0,maxT:0,seams:0,patterns:0,combos:0,branchDifferencesOnNo:0};for(let n=3;n<=(mode==='large'?6:5);n++){
+  let E=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)E.push([a,b]);for(let z=0;z<1<<E.length;z++){let H=E.filter((_,i)=>z>>i&1),A=spineCSP(n,H,{safe:true}),C=spineAny(n,H,{safe:true});st.graphs++;let X=allExact(A),Y=solveIntrinsic(n,H,C,st),Z=allExact(C);
+   st.anyDomains+=+(!!C.D);ck(X.length===Y.length&&Y.length===Z.length&&Z.every(z=>Y.some(y=>z.join()===y.join())),'arbitrary greedy intrinsic t solver vs both exact CSPs');
+   if(!X.length){st.branchDifferencesOnNo+=+(A.b!==C.b);continue}
+   let t=C.G.odd.filter(f=>C.G.faces[f].length===3).length,b=C.b,t2=A.G.odd.filter(f=>A.G.faces[f].length===3).length;ck(b===A.b&&t===t2,'intrinsic b,t across references');st.feasible++;st.classes+=Y.length;st.maxT=Math.max(st.maxT,t);st.longStocks+=+(b>t);
+   let I=new Map(H.map((e,i)=>[e.join(),i])),ix=(a,b)=>I.get([Math.min(a,b),Math.max(a,b)].join()),has=(a,b)=>a!==b&&ix(a,b)!==undefined,L=C.G.odd.reduce((a,f,i)=>a|(C.G.faces[f].length>=5?1n<<BigInt(i):0n),0n);
+   for(let Y0 of Y){let w=Y0.map((k,i)=>cyclicMarkerWeights(C,C.D[i][k].w,H[i][0],H[i][1]));let T=new Set;for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)if(has(a,b)&&has(a,c)&&has(b,c)){let q=w[ix(a,b)]^w[ix(a,c)]^w[ix(b,c)];ck(q>0n&&(q&(q-1n))===0n&&!(q&L),'actual old triangle only triangular marker');T.add(q);st.triangles++}ck(T.size===t,'all and only triangular markers seen by old triangles');
+   for(let u=0;u<n;u++){let N=Array.from({length:n-1},(_,i)=>(u+i+1)%n).filter(x=>has(u,x)),z=0;for(let j=0;j+1<N.length;j++)if(has(N[j],N[j+1]))z++;ck(z<=t);st.anchors+=z}
+   }
+  }
+ }
+ return st;
+}
+function colorProfile(n,H,A,X){let I=new Map(H.map((e,i)=>[e.join(),i])),w=H.map((e,i)=>cyclicMarkerWeights(A,A.D[i][X[i]].w,...e)),tr=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++){let e=[I.get([a,b].join()),I.get([a,c].join()),I.get([b,c].join())];if(e.some(x=>x===undefined))continue;let z=e.reduce((p,k)=>p^w[k],0n);ck(z>0n&&(z&(z-1n))===0n,'unit physical marker');let m=0;while(z>1n){z>>=1n;m++}tr.push({q:[a,b,c],m})}return tr}
+function medianDP(n,tr){if(n<=2)return {count:1n,tree:null,valid:0};let M=new Map;
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){let side=new Map;for(let {q,m}of tr){let z=+(q.reduce((p,v)=>p+ +(a<=v&&v<b),0)>=2);side.set(m,(side.get(m)||0)|(1<<z))}M.set(a+','+b,[...side].filter(([m,s])=>s===3).map(([m])=>m))}
+ let D=Array.from({length:n},()=>Array(n).fill(0n)),C=Array.from({length:n},()=>Array(n).fill(-1)),valid=0,allowed=[];
+ for(let a=0;a+1<n;a++)D[a][a+1]=1n;
+ for(let k=2;k<n;k++)for(let a=0;a+k<n;a++){let c=a+k;for(let b=a+1;b<c;b++){let colors=new Set([...M.get(a+','+b),...M.get(b+','+c),...M.get(a+','+c)]);for(let {q,m}of tr){let z=q.map(v=>a<=v&&v<b?0:b<=v&&v<c?1:2);if(new Set(z).size===3)colors.add(m)}if(colors.size>1)continue;valid++;allowed.push([a,b,c]);if(D[a][b]&&D[b][c]){if(C[a][c]<0)C[a][c]=b;D[a][c]+=D[a][b]*D[b][c]}}}
+ function recover(a,c){if(c===a+1)return {gaps:[a,c]};let b=C[a][c];ck(b>=0);return {gaps:[a,b,c],left:recover(a,b),right:recover(b,c)}}
+ return {count:D[0][n-1],tree:D[0][n-1]?recover(0,n-1):null,valid,allowed};}
+function calcControl(){let st={stocks:0,classes:0,nonTree:0,treeChecks:0,maxN:0,maxTrees:0,unique:0,validTriangles:0},ex=[];for(let n=3;n<=6;n++){let trees=planeTrees(n),E=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)E.push([a,b]);for(let z=0;z<1<<E.length;z++){let H=E.filter((_,i)=>z>>i&1),A=spineAny(n,H,{safe:true});if(!A.D)continue;let C=allExact(A);if(!C.length)continue;st.stocks++;for(let X of C){let tr=colorProfile(n,H,A,X),R=medianDP(n,tr),count=trees.filter(T=>treeRepresentability(T,tr.map(z=>[z.q.join(),z.m]))).length;ck(R.count===BigInt(count),'DP/exhaustive median mismatch');st.classes++;st.treeChecks+=trees.length;st.maxTrees=Math.max(st.maxTrees,count);st.maxN=n;st.unique+=+(count===1);st.validTriangles+=R.valid;if(!count){st.nonTree++;if(ex.length<3)ex.push({n,H,F:A.F,X,tr})}}}}return {st,ex}}
+function arbitraryControl(){let st={stocks:0,no:0,treeChecks:0,classes:0},seed=0x993b173a;function rr(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+ for(let n=3;n<=9;n++){let trees=planeTrees(n),T=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)T.push([a,b,c]);let loops=n===3?4:n===4?256:n<8?1000:200;
+ for(let q=0;q<loops;q++){let V=T.map((v,i)=>({q:v,m:n<=4?(q>>(2*i))&3:rr(n)})).filter(v=>v.m!==0),A=medianDP(n,V),count=trees.filter(R=>treeRepresentability(R,V.map(z=>[z.q.join(),z.m]))).length;ck(BigInt(count)===A.count,'arbitrary color DP/exhaustive mismatch');st.stocks++;st.no+=+(count===0);st.treeChecks+=trees.length;st.classes+=count}}
+ return st;}
+function constructApexMedian(n,H,tr,u,V=Array.from({length:n},(_,i)=>i)){
+ let M=new Map(tr.map(z=>[z.q.join(),z.m])),I=new Set(H.map(e=>e.join())),has=(a,b)=>I.has([Math.min(a,b),Math.max(a,b)].join()),key=(a,b,c)=>[a,b,c].sort((x,y)=>x-y).join(),N=V.filter(v=>v!==u&&has(u,v)).sort((a,b)=>(a-u+n)%n-(b-u+n)%n),W=new Set(tr.flatMap(z=>z.q));if([...W].some(v=>v!==u&&!N.includes(v)))return null;
+ let P=[],C=new Map;for(let i=0;i+1<N.length;i++)if(has(N[i],N[i+1])){let m=M.get(key(u,N[i],N[i+1]));ck(m!==undefined);ck(!C.has(m),'distinct root anchor markers');P.push(i);C.set(m,i)}
+ let G=new Map(P.map(i=>[i,new Set])),ind=new Map(P.map(i=>[i,0]));for(let a=0;a<N.length;a++)for(let b=a+1;b<N.length;b++)if(has(N[a],N[b])){let m=M.get(key(u,N[a],N[b])),p=C.get(m);ck(p>=a&&p<b,'root pivot lies in interval');for(let q of P)if(q>=a&&q<b&&q!==p&&!G.get(p).has(q)){G.get(p).add(q);ind.set(q,ind.get(q)+1)}}
+ let Z=P.filter(p=>ind.get(p)===0);for(let p of Z)for(let q of G.get(p)){ind.set(q,ind.get(q)-1);if(!ind.get(q))Z.push(q)}ck(Z.length===P.length,'root priorities acyclic');for(let i=0;i+1<N.length;i++)if(!P.includes(i))Z.push(i);
+ let priorities=new Map(Z.map((p,j)=>[p,j])),byP=new Map([...C].map(([m,p])=>[p,m])),labels=new Map,adj=new Map,Vcounter=n;
+ function edge(a,b){if(!adj.has(a))adj.set(a,new Set);if(!adj.has(b))adj.set(b,new Set);adj.get(a).add(b);adj.get(b).add(a)}
+ function tree(a,b){if(a===b)return N[a];let p=a;for(let q=a+1;q<b;q++)if(priorities.get(q)<priorities.get(p))p=q;let v=Vcounter++;if(byP.has(p))labels.set(v,byP.get(p));edge(v,tree(a,p));edge(v,tree(p+1,b));return v}
+ if(!N.length){ck(tr.length===0);let v=Vcounter++;for(let x of V)edge(x,v);return{adj,labels}}
+ let r=tree(0,N.length-1);edge(u,r);for(let x of V.filter(v=>v!==u&&!N.includes(v)).sort((a,b)=>(a-u+n)%n-(b-u+n)%n)){let order=V.filter(v=>adj.has(v)).sort((a,b)=>(a-u+n)%n-(b-u+n)%n),target=order.find(v=>(v-u+n)%n>(x-u+n)%n)??u;let p=[...adj.get(target)][0],q=Vcounter++;adj.get(target).delete(p);adj.get(p).delete(target);edge(q,p);edge(q,target);edge(q,x)}
+ function path(a,b){let Q=[a],P=new Map([[a,-1]]);for(let v of Q)for(let w of adj.get(v))if(!P.has(w)){P.set(w,v);Q.push(w)}let L=[];for(let v=b;v>=0;v=P.get(v))L.push(v);return L}
+ for(let {q:[a,b,c],m}of tr){let X=path(a,b),Y=path(a,c),Z=path(b,c),Q=X.filter(v=>Y.includes(v)&&Z.includes(v));ck(Q.length===1&&labels.get(Q[0])===m,'apex constructive actual median')}
+ return{adj,labels};
+}
+function apexControl(){let st={stocks:0,classes:0,apexClasses:0,apexRoots:0,apexStock:0,apexNoUniversal:0,apexTriangles:0,cutChecks:0,cutClasses:0,blockApexClasses:0,blockOnlyClasses:0},examples=[];
+ function rec(n,V,H,tr,depth=0){let W=new Set(tr.flatMap(z=>z.q)),I=new Set(H.map(e=>e.join())),has=(a,b)=>I.has([Math.min(a,b),Math.max(a,b)].join());for(let u of V){let seen=new Set([u]),C=[];for(let v of V)if(!seen.has(v)){let Q=[v];seen.add(v);for(let a of Q)for(let b of V)if(!seen.has(b)&&has(a,b)){seen.add(b);Q.push(b)}C.push(Q)}
+ if(C.length<=1)continue;let all=new Set,ord=V.filter(v=>v!==u).sort((a,b)=>(a-u+n)%n-(b-u+n)%n);st.cutChecks++;for(let A of C){let pos=A.map(v=>ord.indexOf(v));ck(Math.max(...pos)-Math.min(...pos)+1===A.length,'cut component circular interval');let B=new Set([u,...A]),T=tr.filter(z=>z.q.every(v=>B.has(v))),S=new Set(T.map(z=>z.m));for(let m of S){ck(!all.has(m),'cut component marker sets disjoint');all.add(m)}}
+ return C.every(A=>{let B=new Set([u,...A]),E=H.filter(e=>e.every(v=>B.has(v))),T=tr.filter(z=>z.q.every(v=>B.has(v)));return rec(n,[...B].sort((a,b)=>a-b),E,T,depth+1)})}
+ return V.some(u=>[...W].every(v=>v===u||has(u,v))&&constructApexMedian(n,H,tr,u,V));}
+ for(let n=3;n<=6;n++){let E=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)E.push([a,b]);for(let z=0;z<1<<E.length;z++){let H=E.filter((_,i)=>z>>i&1),A=spineAny(n,H,{safe:true});if(!A.D)continue;let C=allExact(A);if(!C.length)continue;st.stocks++;let stockApex=false;for(let X of C){st.classes++;let tr=colorProfile(n,H,A,X),V=Array.from({length:n},(_,i)=>i),R=[];for(let u of V)if(constructApexMedian(n,H,tr,u)){R.push(u);st.apexRoots++;st.apexTriangles+=tr.length}
+ if(R.length){stockApex=true;st.apexClasses++;if(!R.some(u=>H.filter(e=>e.includes(u)).length===n-1))st.apexNoUniversal++}
+ let b=st.cutChecks,ok=rec(n,V,H,tr);st.cutClasses+=+(st.cutChecks>b);if(ok){st.blockApexClasses++;if(!R.length){st.blockOnlyClasses++;if(examples.length<2)examples.push({n,H,F:A.F,X,tr})}}}st.apexStock+=+stockApex}}
+ return {st,examples};
+}function checkExchange(n,H,A,X,tr,st){
+ let M=new Map(tr.map(z=>[z.q.join(),z.m])),I=new Set(H.map(e=>e.join())),has=(a,b)=>I.has([Math.min(a,b),Math.max(a,b)].join()),key=(...x)=>x.sort((a,b)=>a-b).join(),color=(...q)=>M.get(key(...q));
+ function exchange(T,x,y){let {q,m}=T;if(q.includes(x)||q.includes(y))return null;let [a,b,c]=q,inside=(a,b,x)=>(x-a+n)%n<(b-a+n)%n&&(x-a+n)%n>0,ix=q.findIndex((a,i)=>inside(a,q[(i+1)%3],x)),iy=q.findIndex((a,i)=>inside(a,q[(i+1)%3],y));ck(ix>=0&&iy>=0);if(ix===iy)return null;if((ix+1)%3!==iy){[ix,iy]=[iy,ix];[x,y]=[y,x]}ck((ix+1)%3===iy);[a,b,c]=[q[ix],q[iy],q[(iy+1)%3]];ck(cross(a,b,x,y)&&cross(b,c,x,y));let s=oneAlignment(A,X,a,b,x,y),t=oneAlignment(A,X,b,c,x,y);st.crossings++;st.phases[s+','+t]=(st.phases[s+','+t]||0)+1;
+ if(s&&t){ck(color(b,c,x)===m&&color(a,b,y)===m,'same/same two color exchange triangles');return [b,c,x]}
+ if(s&&!t){ck(color(a,c,y)===m,'same/opp complement triangle');return [a,c,y]}
+ if(!s&&t){ck(color(a,c,x)===m,'opp/same complement triangle');return [a,c,x]}
+ throw Error('opp/opp creates self');}
+ for(let T of tr)for(let [x,y]of H)exchange(T,x,y);
+ for(let u=0;u<n;u++){let N=Array.from({length:n-1},(_,i)=>(u+i+1)%n).filter(v=>has(u,v)),pos=new Map(N.map((v,i)=>[v,i])),P=new Map;for(let i=0;i+1<N.length;i++)if(has(N[i],N[i+1])){let m=color(u,N[i],N[i+1]);ck(!P.has(m));P.set(m,i)}
+ for(let {q,m}of tr.filter(z=>z.q.includes(u))){let [a,b]=q.filter(v=>v!==u).sort((a,b)=>pos.get(a)-pos.get(b)),p=P.get(m),i=pos.get(a),j=pos.get(b);ck(p>=i&&p<j);if(i<p){ck(color(u,N[p],b)===m,'left shrink root anchor');i=p;a=N[p];st.rootShrinks++}if(j>p+1){ck(color(u,a,N[p+1])===m,'right shrink root anchor');j=p+1;b=N[j];st.rootShrinks++}ck(color(u,a,b)===m)}}
+ for(let i=0;i<tr.length;i++)for(let j=i+1;j<tr.length;j++)if(tr[i].m===tr[j].m){let T=tr[i],Q=tr[j];st.samePairs++;if(T.q.some(v=>Q.q.includes(v))){st.sharedPairs++;continue}st.disjointPairs++;let found=null;for(let k=0;k<3;k++){let r=exchange(T,Q.q[k],Q.q[(k+1)%3]);if(r){found=r;break}}ck(found&&found.some(v=>Q.q.includes(v))&&found.filter(v=>T.q.includes(v)).length===2,'same marker disjoint triangles bridge')}
+}
+function exchangeControl(){let st={stocks:0,classes:0,crossings:0,phases:{},rootShrinks:0,samePairs:0,sharedPairs:0,disjointPairs:0};for(let n=3;n<=6;n++){let E=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)E.push([a,b]);for(let z=0;z<1<<E.length;z++){let H=E.filter((_,i)=>z>>i&1),A=spineAny(n,H,{safe:true});if(!A.D)continue;let C=allExact(A);if(!C.length)continue;st.stocks++;for(let X of C){st.classes++;checkExchange(n,H,A,X,colorProfile(n,H,A,X),st)}}}return st}
+function colorConnect(n,H,tr){let colors=[...new Set(tr.map(z=>z.m))],fail=[];for(let m of colors){let S=tr.filter(z=>z.m===m),Q=S.length?[0]:[],seen=new Set(Q);for(let i of Q)for(let j=0;j<S.length;j++)if(!seen.has(j)&&S[i].q.filter(v=>S[j].q.includes(v)).length>=2){seen.add(j);Q.push(j)}if(Q.length<S.length)fail.push({m,S,Q})}return fail}
+function colorConnectScan(){let st={stocks:0,classes:0,fail:0},examples=[];for(let n=4;n<=6;n++){let E=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)E.push([a,b]);for(let z=0;z<1<<E.length;z++){let H=E.filter((_,i)=>z>>i&1),A=spineAny(n,H,{safe:true});if(!A.D)continue;let C=allExact(A);if(!C.length)continue;st.stocks++;for(let X of C){let tr=colorProfile(n,H,A,X),f=colorConnect(n,H,tr);st.classes++;if(f.length){st.fail++;if(examples.length<2)examples.push({n,H,F:A.F,X,tr,f})}}}}return{st,examples}}function randomMedian(){let st={attempts:0,physical:0,classes:0,nonTree:0,maxN:0,maxT:0,maxB:0,maxCount:"0",profiles:0},seed=0xa81277d3,examples=[];function rr(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+for(let n of [7,8,9,10,12,14,16,18,20])for(let k=0;k<120;k++){let H0=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if((b===a+1||(a===0&&b===n-1))||rr(100)<6+4*(k%5))H0.push([a,b]);let P=layoutGeneric(n,H0),sign=P.C.map(()=>rr(2)),W=directedCounterRotation(n,{...P,sign},false,true);st.attempts++;if(W.self.length)continue;let T=directedCounterRotation(n,{...P,sign},true,true);ck(T.learned.join()===W.learned.join()&&!T.self.length);st.physical++;let A=spineAny(n,W.learned,{safe:true,maxB:100,maxSearch:100000}),X=A.D?A.rec(Array(W.learned.length).fill(-1)):null;ck(X,'actual random with one exact completion');let tr=colorProfile(n,W.learned,A,X),R=medianDP(n,tr);st.classes++;st.maxN=Math.max(st.maxN,n);st.maxB=Math.max(st.maxB,A.b);st.maxT=Math.max(st.maxT,new Set(tr.map(z=>z.m)).size);st.profiles+=tr.length;if(R.count>BigInt(st.maxCount))st.maxCount=String(R.count);if(colorConnect(n,W.learned,tr).length){st.nonTree++;examples.push({n,H:W.learned,F:A.F,X,tr});if(examples.length>=3)return{st,examples}}}
+return {st,examples};}
+if(typeof module!=='undefined' && require.main===module){let mode=process.argv[2]||'exchange';console.log(JSON.stringify(mode==='apex'?apexControl():mode==='connect'?colorConnectScan():mode==='random-connect'?randomMedian():exchangeControl()));}
