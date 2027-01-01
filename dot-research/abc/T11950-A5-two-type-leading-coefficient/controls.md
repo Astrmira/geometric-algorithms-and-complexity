@@ -1,0 +1,3 @@
+# Exact controls
+
+Run `python -B reciprocal-right-two-type-sharp-leading-coefficient-verify.py`. Native completed twice: 28,093 exact assertions. 37 legitimate mixed-tail compressed banks for n=2..13, 111 full true PSD q tests including q=10000, 37 coefficient comparisons, plus an explicit physical U/S bank with n=2, k=24, ell=202, T=500, total 1,000 actual columns and 1,504 row-one rows. Each mixed tail row has exactly high mass beta and low mass 1-beta. All actual margins, raw energies, fairness mixture and Gram verified. Independent rational scalar checks confirm the derivative sign and maximal squared coefficient for n=2..99. Infinite parameter inequalities and limit stability are proved analytically, not inferred from these samples.
