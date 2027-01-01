@@ -1,0 +1,31 @@
+{
+  "title": "C4 common microscopic generic worst coefficient and secondary zoom law",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 20698,
+      "sha256": "a3388aaf9f587b27afc8ec27a7546320230a11b1f6274816c23ba28748b73f77"
+    },
+    "check.py": {
+      "bytes": 7957,
+      "sha256": "0c90f9392448da19493888f89a7a32955d9792bc73e53f81704f48a66f6c8135"
+    },
+    "stocks.json": {
+      "bytes": 3763,
+      "sha256": "d92bbb4417b3a37c50edd2cb2354a11f318bafc9765cd57e3b6ab1b528790e6a"
+    },
+    "results.txt": {
+      "bytes": 1884,
+      "sha256": "5254c0b2d9d0fab43f6fa80566abe55640b6ada78926a6e6fbd28a91240afc17"
+    }
+  },
+  "dependencies": {
+    "c4_noncompact_conic_worst_palette_finite_block_variational_v2_final/manifest.json": "77540f331ba2178b1becbb5416538491d214c399dc26e9c0f73908b60faca5e0",
+    "c4_circle_noncompact_worst_palette_universality_final/manifest.json": "4337d8125e81f82db12761851175885ef513c86c03e4b38e9604c164800bf154",
+    "c4_diagonal_run_square_packing_upper_final/manifest.json": "a6972fcadb2e117fe6bc14c54fd4a650bff98a7f88071d8ced51404a87b3f02b",
+    "c4_local_equiaffine_curvature_phase_final/manifest.json": "cbfd242068cc68fdbd6101f839786981009031db238b92304789e216902f0b75",
+    "c4_finite_osculating_jet_exact_incidence_final/manifest.json": "8b11c2aa1a26c2488ad2713dee916e6f690d9520d534a35a82340ee635bbd2bc"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "all fixed-generic microscopic analytic local types share extremal C_gen; P_gen(n)≤J(n+2)≤P_gen(n+2), C_gen≤C, 11/162≤C_gen≤3/25; global oval conjecture separate unproved"
+}
