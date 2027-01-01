@@ -1,0 +1,3 @@
+# Independent root and worker audit
+
+This candidate was derived from a separate research pass and independently checked by C5. Reviewed exact additive marginal energies, common radial descending-face deformation and scale-compatible embedding, pulling triangulation, integral pivot basis, signed tensor differential and minimum-gap filtered unimodular exterior basis. Independently ran Node audit: 120 stocks, 44,440 faces and 22,280 bars matched, including exact two ternary example. Primary Q8/Q9 §9 is a general finite-metric question; this gives a concrete all-scale same-label and barcode solution only to categorical product metrics, not arbitrary metrics or the general semialgebraic calculation question. Product-of-marginals prior max-metric mechanism credited.
