@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed general original-gap and transformed-stock uppers, periodic residue narrow count and exact chosen widths, upper-triangular free-residue start differences with positive diagonal, bounded real start perturbation and periodic closing gaps, inherited tuple-specific CRT and exact separation, aspect and count limits, even-support exact moderate curve and unrestricted d2/endpoints. Native Python matched 20 actual stocks, 1,278 endpoint/CRT controls, 1,264 original gaps and 3,742 true moving-average sum intervals. Arbitrary positive real weights covered analytically; native rational witnesses. General gcd-one coefficient and unrestricted higher-dimensional interior not closed.
