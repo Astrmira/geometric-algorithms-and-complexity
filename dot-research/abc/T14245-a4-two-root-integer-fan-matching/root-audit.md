@@ -1,0 +1,1 @@
+Root native raw replay byte-identical. 31 actual generic n5..14 stocks,1413 root pairs,10272 matched points,498060 exact triangle memberships,706440 strict chord signs. Universal any two distinct roots, full fans each central cap unit, physical m−4 strict points; not all roots or a tie-allowed different formulation.
