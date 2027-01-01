@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 03:45 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 04:02 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 104 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 119 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -156,3 +156,21 @@
 - [d1完整Pascal系数等价与非归一化路径/二分容量对偶](./2027-01-02-d1-weighted-sector-matching-dual/)
 - [中央一孔稳定性全部2488轨道及18个可复用禁核（完整RUP）](./2027-01-02-gates-one-hole-stability/)
 - [实际无4-cap全部价格≥3任意异额加权界](./2027-01-02-no4cap-cup-splice-high-weighted/)
+
+## 04:02 增补
+
+- [射影copoint边楔可见性与换chart精确突变](./2027-01-02-copoint-projective-wedge-chart-mutation/)
+- [整个非负参数corona构造族真实相位Hall双射](./2027-01-02-corona-full-phase-hall-bijection/)
+- [固定20+任意d1单点增入完整加权系数排除](./2027-01-02-d1-all-insertion-weighted-exclusion/)
+- [d1两层孤立点到sink精确加权点覆盖归约](./2027-01-02-d1-height-two-isolated-sink-cover/)
+- [两次增点后100个实际完整Pascal等式profile](./2027-01-02-d1-two-insertion-pascal-profiles/)
+- [全局gate端点类别两个精确秩切割（RUP）](./2027-01-02-gate-endpoint-class-rank-cuts/)
+- [gate端点闭包与精确2SAT、真实全中央压缩反例](./2027-01-02-gate-endpoint-closure-2sat/)
+- [d1两层孤立点简单分组实际8点反例](./2027-01-02-height2-isolated-partition-refutation/)
+- [中轨链真实内见证的3/2和3/4锐容量](./2027-01-02-middle-chain-inner-witness-capacity/)
+- [无孤立二层旧等式构型孤立插入饱和](./2027-01-02-middle-height-two-equality-isolated-insertion/)
+- [无孤立二层旧等式构型非孤立插入饱和（合并得全插入）](./2027-01-02-middle-height-two-equality-nonisolated-insertion/)
+- [任意完整中轨分层外加一个严格内孤点G2上界](./2027-01-02-middle-ordinal-plus-one-inner-budget-two/)
+- [无4帽行势扩展至选定价格1及尾部0](./2027-01-02-no4cap-row-potentials-low-price-addendum/)
+- [无4帽行势全D异额价格≥2纯解析定理](./2027-01-02-no4cap-row-potentials/)
+- [纯中轨链等式任意插入饱和](./2027-01-02-pure-middle-chain-equality-saturation/)
