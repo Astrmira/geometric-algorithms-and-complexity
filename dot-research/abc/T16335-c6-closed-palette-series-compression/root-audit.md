@@ -1,0 +1,3 @@
+# Independent root audit
+
+Verified nonheavy participating row ⇔ induced free edge via circular edge link, collapse-to-graph H1 surjection, cochain circulation equations, bridge deletion and degree-two series type compression. Checked signed rectangle completeness, Euler defect identities and actual cubic prism stacked face/bipyramid construction with distinct coedge classes by 3-edge connectivity. Native replay matched 2,004 bipartitions, 7 alternating cyclic banks and 6 actual rational prism/bipyramid banks attaining 3g−3 types. No universal sparse pair-cover or unrestricted independence closure.
