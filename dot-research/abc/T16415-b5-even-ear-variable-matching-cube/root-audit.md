@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed central even unbranched disk lifts with alternating old literal orientation, ear-ear class direction, required cross attachments, parity and shared-variable switch arguments including k=4, complementary options forcing nonalternating matching, and actual pairwise CSP independence. Sharp independent physical cap gluing preserves old nontransit. Native exact small/large MATCH: full 16,384 four-ear masks (219 feasible), all sharp k=4..12 even with 4..64 complete assignments and 124 actual rotations/20,480 darts; additional 195 feasible perturbations. Scope prescribed even central cycle/one ear each only, no general B5 price or Catalan conjecture claim.
