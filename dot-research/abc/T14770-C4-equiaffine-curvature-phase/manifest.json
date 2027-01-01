@@ -1,0 +1,24 @@
+{
+  "title": "C4 negative equiaffine curvature exact local parabolic incidence and positive osculating quintic phase",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 14200,
+      "sha256": "d5c36d442347a023a4d80f9ac77bc5a56eb51bc5f7afb80a90c5e0bb1b56c662"
+    },
+    "check.py": {
+      "bytes": 3731,
+      "sha256": "f48810502d76682e5535f890b8b8642357b078241af3013ca0efeab258f2c0a8"
+    },
+    "stocks.json": {
+      "bytes": 1303,
+      "sha256": "7dae80983018374712ca8569eba0c8fe599e3a56ec61201b70c0628ebe465561"
+    },
+    "results.txt": {
+      "bytes": 984,
+      "sha256": "9fe9fb6b252a8923bb63db8923e1e5d12966a7cb2b5a9499a03fcaf66356f509"
+    }
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "fixed four-sum generic stock, C4 negative curvature exact all common metric pair families; C5 positive nonstationary curvature strict quintic sufficiency + actual 12-site incompatibility-to-parabola witness; no global smooth stock coefficient"
+}
