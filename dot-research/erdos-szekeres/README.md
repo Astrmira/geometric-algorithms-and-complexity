@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 05:44 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 06:00 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 204 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 215 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -45,7 +45,7 @@
 
 ## 双方向 sector 与零锚点
 
-原题的真实几何子问题；已证若干锐相位，中心 T(6;3,3,1) 的21点不存在仍未证。
+原题的真实几何子问题；已证若干锐相位，中心 T(6;3,3,1) 高度≤2 已证锐20；任意高度的21点不存在仍未证。
 
 - [逐项系数：相邻零锚 E 间距≤2 的完整不等式](./2027-01-01-zero-anchor-gap-two-coefficients/)
 - [混合侧 gap3 的完整子情形](./2027-01-01-anchor-boundaries-and-mixed-gap-three/)
@@ -284,8 +284,22 @@
 - [共同帽见证持续条件下严格跨行偿债](./2027-01-02-conditional-row-compensation/)
 - [中央K6 h≤2 m4–6完整几何必要CNF和独立RUP](./2027-01-02-d1-central-h2-four-to-six-global-rank-proof/)
 - [中央K6全部h≤2锐20完整闭合，m3七组证明补足](./2027-01-02-d1-central-h2-three-outer-short-proof/)
-- [平衡完美匹配置换图及孪生膨胀真D2等号实现](./2027-01-02-d2-hinge-equality-realization/)
+- [平衡完美匹配置换图及孪生膨胀真D2等号实现（全图类后续见下）](./2027-01-02-d2-hinge-equality-realization/)
 - [实际D2 hinge图类恰全无孤点二分置换图](./2027-01-02-d2-hinge-exact-graph-class/)
 - [固定外角序3/3连续任选斜率无标签二叉层次锐26](./2027-01-02-gate-continuous-balanced-profile-exact-26/)
 - [一般帽预算精确尾部和递归上界强化](./2027-01-02-general-cap-exact-tail-recursive-upper/)
 - [真mass2无孤点匹配任意多活跃重叠，旧源前缀猜想被推翻](./2027-01-02-matching-equality-sharp-many-active-overlaps/)
+
+## 06:00 增补
+
+- [规范最小E一单位松弛及真实9点双行补偿反例](./2027-01-02-canonical-minimum-e-slack-and-row-obstructions/)
+- [热带真实incoming poset逐层锐容量](./2027-01-02-copoint-incoming-poset-layer-capacity/)
+- [热带真实饱和crop与单向module等价](./2027-01-02-copoint-saturated-crop-oneway-module/)
+- [全a,b真实双轨源汇边界及同型重数凸界](./2027-01-02-d1-two-track-full-boundary-bridge/)
+- [全部无孤点二分置换图真实D2等号实现](./2027-01-02-d2-hinge-all-equality-graphs/)
+- [真实二叉层次亦出现中央路径压缩反例](./2027-01-02-gate-hierarchy-central-obstruction/)
+- [全泛型外角序3/3二叉层次统一锐26，真实几何转移](./2027-01-02-gate-outer-angular-transfer/)
+- [十个rank cell深度放松锐10但真几何χ7反例](./2027-01-02-gate-rank-cell-depth-ten-relaxation/)
+- [原始三门各一的真实三角根商及任意连续二叉后代锐26](./2027-01-02-gate-ternary-012-exact-26/)
+- [真实一个外孤点等号族任意新增孤点精确G=3](./2027-01-02-outer-isolate-equality-isolated-saturation/)
+- [任意真实中心秩码严格匹配扩张，质量1+普通Kraft](./2027-01-02-universal-ordinary-rank-code-wrapper/)
