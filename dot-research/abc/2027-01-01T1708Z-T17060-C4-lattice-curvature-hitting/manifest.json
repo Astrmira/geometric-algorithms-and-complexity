@@ -1,0 +1,23 @@
+{
+  "version": "c4-lattice-rolling-curvature-v1",
+  "scope": "Universal strong hitting and constant witness map for lattice points and minimum inner rolling-ball radius, all fixed dimensions; strict narrow integer ellipse precision upper. Not tightness.",
+  "files": {
+    "check.py": {
+      "sha256": "7ea9b07b89f29e7900507935b9d9eea4a979b7eb3c53a62c61189b26f2cac365",
+      "size": 3590
+    },
+    "proof.md": {
+      "sha256": "8e58d2c147f33f51f1b7eb1453a4d00428de1d31ed196607d737dda7c40b2c14",
+      "size": 12159
+    },
+    "results.txt": {
+      "sha256": "d1823a71c36084487c1b06e42d7e97cfd4fa309a94ea35e8f17b3f7937614582",
+      "size": 169
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "Classical Caratheodory theorem",
+    "Elementary lattice facet determinant and tangent ball inequalities"
+  ]
+}
