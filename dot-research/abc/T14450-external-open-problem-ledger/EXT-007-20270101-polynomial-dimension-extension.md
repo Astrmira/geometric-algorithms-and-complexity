@@ -1,0 +1,3 @@
+# EXT-007 update: isometric fixed-radius construction at fixed dimension
+
+T14775 improves T14760 with O(r²D) ambient dimension independent of desired arbitrarily small radius, where D is starting isometric dimension; explicit generic-phase rows + trigonometric harmonic support + exact residual metric. Nash extension covers every smooth Riemannian manifold (compact and noncompact, bounded image not proper in noncompact case). This strengthens the intrinsic metric positive answer to KW Problem4, no claim about ambient chord distance, optimal dimensions or Problem5. [T14775](../T14775-C5-isometric-neighborly-phase-hashing-fixed-dimension).
