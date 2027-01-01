@@ -1,0 +1,3 @@
+# Independent root review
+
+Verified the exact labeled secondary shadow correspondence, pointed activity cone, cyclic interval and winding law. Both native Node replays matched archived data (five full 4D GP stocks, all Catalan triangulations, 2 actual main tree controls). The original main convexity inheritance follows from E<g² secant margin with X-axis copies and positive projective normalization. Constant weak-color conjecture is explicitly refuted, not pending. The stronger quantitative rate α_min=Θ(N√(lnln N/ln N)) has proved upper bound via main, but lower bound is entirely conjectural. No unrestricted C6 closure.
