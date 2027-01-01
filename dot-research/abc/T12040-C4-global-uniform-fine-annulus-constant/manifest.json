@@ -1,0 +1,28 @@
+{
+  "scope": "Global whole-oval unrestricted SPD INTEGER fine-guard annulus exact iterated coefficient 25/6 · (1−a^4)(∫f³)^2/48, uniform positive analytic germ parameter and effective tangent. Global all-shape mesh across regular patches, dyadic analytic rank decomposition with log scale integrability, uniform short-chord composition/coarea and actual omitted neighborhoods. NOT physical circle, not simultaneous θ_n, not full all-scales/ordinary fixed θ leading value.",
+  "dependencies": [
+    "c4_fine_annulus_exact_composition_coefficient_final",
+    "c4_physical_log_load_ld_shared_lower_final",
+    "c4_physical_two_shape_modpoisson_high_load_final",
+    "c4_exact_load_entropy_integer_upper_final",
+    "c4_uniform_global_analytic_germ_sharp_final",
+    "c4_optimal_palette_pressure_concentration_final",
+    "c4_general_steiner_tritangency_triple_count_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "3087815dee502b66e4640efc6fca53571a36b80732a3de0c94aaf5e1984e9d07",
+      "bytes": 34005
+    },
+    "check.py": {
+      "sha256": "03009390a3f288dd51ca0f1e763d3a05ef882826c498c2b9ea53b60c289f084a",
+      "bytes": 5927
+    },
+    "result.txt": {
+      "sha256": "baff368a35b79ce2a68faca2b4fd60b3deb5796832f536010f3fd06e897c95d6",
+      "bytes": 32
+    }
+  },
+  "replay": "python check.py",
+  "native": "MATCH 40 240 480 2030 60 960764"
+}
