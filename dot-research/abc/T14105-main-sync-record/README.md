@@ -1,0 +1,3 @@
+# Main synchronization, 2027-01-01 08:11 UTC
+
+Merged main commit `03c3ba3e662709b666680dc1498ffb49050396778765c8fec117a96a1ed2a002` into dot at `faac7bbab0b7962a197833e170c2fd0b147bb0fc8c7f70289224c57cb9927517`. Main remained unchanged. Verified three-way base `d9b5cbc37842631f75d0d393ae606825f885838d7df3ead7f9e15a838c5007a5`, no conflict, only the updated `experiments/erdos_szekeres_20261231` subtree applied, three changed paths: README.md, different.md, different.py. Every other dot root subtree and experiments sibling verified unchanged; dot-research archive unchanged by merge. Dot ref was updated non-force with expected prior head; both branch heads read back.
