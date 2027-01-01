@@ -1,0 +1,1 @@
+Frozen 2027-01-01. Conjecture is historical/open for n≥6; exact theorem for n≤5 only. verify.py independently specifies proof template and all integer sign checks. Expected 55 assertions, 5 lower triangular faces, 9 pair witnesses, 5 singleton witnesses, one uv crossing. Native Python replay requested of root; equivalent integer replay completed.
