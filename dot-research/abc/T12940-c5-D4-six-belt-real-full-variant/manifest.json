@@ -1,0 +1,128 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "bytes": 14049,
+      "sha256": "d001601befad8739af317da5fb383649f0cceacbcde465285c7a9eecf66323d9"
+    },
+    {
+      "path": "ring-combinatorics.py",
+      "bytes": 3824,
+      "sha256": "e6ca179e0c95ede7710ff370054ea55fe2a0ca310899e21925aad03d353ebcca"
+    },
+    {
+      "path": "ring-combinatorics.json",
+      "bytes": 956,
+      "sha256": "5bbb807dffbac9d9df1b4a71ad47e082452fe0772cb2d7315946c88b1e2ab5cf"
+    },
+    {
+      "path": "belt-input.json",
+      "bytes": 2846,
+      "sha256": "bdd8b77ea29e1e40ae53800fdd962ef7cb29457b445f7e547060c3d4f2af002d"
+    },
+    {
+      "path": "virtual-mod1.py",
+      "bytes": 5185,
+      "sha256": "6ed5833e9b041e8d5bb361dd07237de71202a4b4b2a21045c894761af65b116b"
+    },
+    {
+      "path": "virtual-mod1.json",
+      "bytes": 184689,
+      "sha256": "4bf27568e58ea6ab6b46e5fbfbb0437a80004bcbdf3683a8a49f94cae60c67c9"
+    },
+    {
+      "path": "virtual-mod2.py",
+      "bytes": 5185,
+      "sha256": "10d560301df31a2a56c7487ee98c9706c872b2c056d1cbd41784fa43405e4dd3"
+    },
+    {
+      "path": "virtual-mod2.json",
+      "bytes": 184939,
+      "sha256": "27a34f3c5125fe63b68a2a64e0c7a4c7b41faf78d3397cfb242690dbde846050"
+    },
+    {
+      "path": "line-mod1.py",
+      "bytes": 5076,
+      "sha256": "910affde34da893e53d88a59b5c60c329788250c662e66fb4a91d680d84d4422"
+    },
+    {
+      "path": "line-mod1.json",
+      "bytes": 6213,
+      "sha256": "521d1632f1a546ccb0656d845b92c1ec0a1106f3e713e76af165b8999242c1a1"
+    },
+    {
+      "path": "line-mod2.py",
+      "bytes": 5076,
+      "sha256": "2124d424b3cd92a03f27342655de2e596b02d8aaaaa5bb9805607254a5ad75cf"
+    },
+    {
+      "path": "line-mod2.json",
+      "bytes": 6213,
+      "sha256": "663379833d6256421e4a27176aa6b1b0a7e5852426aba3cac733a82e9180774a"
+    },
+    {
+      "path": "cubic-input.json",
+      "bytes": 73335,
+      "sha256": "964cf269930063320da50e5aec07882b55309762b9131080df09fd548d056fc2"
+    },
+    {
+      "path": "cubic.py",
+      "bytes": 8162,
+      "sha256": "dedce63b015b53f3d3f4a600b2d9b8e607c3e792067544aa2ef99e4d6cd60683"
+    },
+    {
+      "path": "cubic.json",
+      "bytes": 3732,
+      "sha256": "2257263e2e75b016226160da034e710034cc2dd54f2b571d519d3c6548ef1b78"
+    },
+    {
+      "path": "independent-jet-input.json",
+      "bytes": 3554,
+      "sha256": "b2704752e08670c5cb1c86dc8142c0e10819e5affdea64b54acae0a5640d9274"
+    },
+    {
+      "path": "independent-jet.py",
+      "bytes": 4578,
+      "sha256": "8f94f17769c7183f4d85198ceee954a34ba2fb9e0fc6de626fe567aced84b587"
+    },
+    {
+      "path": "independent-jet.json",
+      "bytes": 229,
+      "sha256": "cbba81a8044b9f3ca8fafbf6dcacd7bc067f21036ec110eca75e78342d44af4f"
+    }
+  ],
+  "base": "\"abc-c5-D4-cyclic-cut-real-complete-Delaunay/manifest.json\"",
+  "replay": [
+    "cat belt-input.json|python3 ring-combinatorics.py (last line)",
+    "python3 virtual-mod1.py (last line)",
+    "python3 virtual-mod2.py (last line)",
+    "cat belt-input.json|python3 line-mod1.py (last line)",
+    "cat belt-input.json|python3 line-mod2.py (last line)",
+    "cat cubic-input.json|python3 cubic.py (JSON lines collected into array)",
+    "cat independent-jet-input.json|python3 independent-jet.py (last line)"
+  ],
+  "results": {
+    "actual_complete_GP_sites": 60,
+    "nontri_Delaunay": {
+      "six": 18,
+      "nine": 12
+    },
+    "original_angle_rank": 58,
+    "original_tangency_manifold_dim": 38,
+    "all_triples_plus_six_belts_tangency_dim": 37,
+    "relative_quotient": 96,
+    "residual_rank": 94,
+    "stress": 2,
+    "additional_belt_line_rank": 12,
+    "additional_belt_on_tangent_M_rank": 1,
+    "bad4_all_break": 4515,
+    "all_extra_five_first_break": 576,
+    "other_ring_extra_five_cubic_break": 36,
+    "kept_ring_five_sets": 36,
+    "exact_factor_common_h1": true,
+    "virtual_h2_second": "-34873503626071/500000000000",
+    "complete_analytic_germ": "two stress quadrics pulled back by analytic belt elimination",
+    "link_topology": "not claimed"
+  }
+}
