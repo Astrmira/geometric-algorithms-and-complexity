@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed true graph planar facet pair deficit, nonedge multiplicity≤2, residual deletion upper and robust missing-degree consequence, tilted weighted spread, dual local budget. Complete native output byte-identical SHA-256 `7e4f8440f821a5fcc15281086b7e45aac2875e6525685aff2ba7d749df8c3e93`. Sjoberg–Ziegler global incidence inequality credited in packet. Scope strictly true facet contact traces; not arbitrary spherical caps or ordinary ball traces. Weighted spread requires all stated balance and degree assumptions, not just linear hitting.
