@@ -1,0 +1,10 @@
+# Full-plane second insertion for one high-risk actual 21-center stock
+This is a fixed-realization exclusion, not a bound for all 22-center stocks. The input is the actual 21-center equality stock from base 2 in the preceding two-insertion slice bank. It comprises the prior nonrigid 20-center stock and one strictly generic rational addition, scaled to common integer coordinates. Base 2 had the largest number (17) of distinct equality profiles among those finite second-insertion slice experiments; it was therefore selected for the complete two-dimensional test.
+
+The proof and three deterministic generators are identical to the earlier fixed20 weighted insertion packet:
+the earlier all-insertion weighted-exclusion theorem and included deterministic generators.
+No new geometric or discrete search assumption is introduced. At 21 labels the full arrangement of old pair lines and old horizontal/vertical coordinate lines comprises 252 lines and 26,376 distinct vertices, with 106,344 sector samples covering exactly 27,049 strict open arrangement cells. The earlier proof explains why every allowed generic addition lies in an open cell and all signs and coordinate-order comparisons are constant there. Exactly 3,681 cells preserve the negative-cup bound d<=1. Full arbitrary-precision rank evaluation yields 1,123 distinct actual rank tables u,v,H.
+
+The exact max dyadic weight is at most 1 over all integer amplification parameter tables with s=0, and 182 rank tables attain equality. Full coefficient DP has no violation across every A,B,s>=0 (the finite K0 cap, all smaller degrees, omission and propagation, and increasing s cutoff are justified in the previous proof). This is stronger than the scalar and finite slice checks, yet applies only to this fixed actual 21-center configuration and one additional point: it does not establish the d1 sector conjecture or any unrestricted bound on 22 centers.
+
+The raw generated banks are deterministic; each hash and byte length is in the manifest. Run the included commands with the three unchanged JS generators supplied in this folder. All integer coordinates in the input are decimal strings, never binary64.

@@ -1,0 +1,66 @@
+{
+  "scope": "one fixed physical21, all strictly generic 22nd insertions retaining d<=1, all eligible E,F,A,B,s; not unrestricted",
+  "files": {
+    "input.json": {
+      "bytes": 1577,
+      "sha256": "e31467767239d22bfd57fa1ad234311861b69975a4a65c9361b6b75c8b9d27ac"
+    },
+    "run.sh": {
+      "bytes": 347,
+      "sha256": "650690d3a3b37f4a633314313728428b3b515a1fcfd9940f1b580f9f5c6220d5"
+    },
+    "proof.md": {
+      "note": "Editorial path and replay wording normalized for this publication."
+    }
+  },
+  "dependencies": {
+    "path": ".",
+    "files": {
+      "d1_insertions.js": "e7d34314b79e3afc2fdec2be94997d624a2ac088739d81253943eb5d8d2b47e7",
+      "sector_weight_search.js": "881c986d654790149ed9c5f33febe1dad0239c5e074250ee3516fecc42dd0c59",
+      "sector_coeff_search.js": "5089ba6a951192892c7d6042df472d6d05d0e857bfc4367d404e3e87c3ca04e8"
+    }
+  },
+  "generated": {
+    "samples.json": {
+      "bytes": 962251,
+      "sha256": "c2359b043149e72f504ad0b1a9e0781b2ea5834ea6229b7282b9f8222a08e2d3"
+    },
+    "weight.data.json": {
+      "bytes": 1614021,
+      "sha256": "4976937dac8258cda48e456ff1851b3205336453c43ffa163989983c3d6ecbe4"
+    },
+    "weight.result.json": {
+      "bytes": 117058,
+      "sha256": "aa0b8e28e6775d8ccd16c1bf65720f8382abe22506d28fcf4592a961eb5aa881"
+    },
+    "coeff-s0.json": {
+      "bytes": 31809,
+      "sha256": "3b4f453e83851c7f41ad992e68d14b78ccd52746863631a85380468ddd5de64c"
+    },
+    "coeff-alls.json": {
+      "bytes": 32705,
+      "sha256": "c9e7b636dc593a7dc9e98950a5b7f06a158d284827e0164673327f82e676aee0"
+    }
+  },
+  "counts": {
+    "lines": 252,
+    "vertices": 26376,
+    "samples": 106344,
+    "allCells": 27049,
+    "d1Cells": 3681,
+    "rankTables": 1123,
+    "dyadicEqual": 182,
+    "dyadicTransitions": 559964,
+    "s0Tests": 153702,
+    "s0Transitions": 31750601,
+    "s0Equal": 88522,
+    "allTests": 1317438,
+    "allTransitions": 134808834,
+    "allEqual": 407497,
+    "maxStates": 6,
+    "violations": 0,
+    "resourceSkips": 0
+  },
+  "replay": "sh run.sh (all three exact generators included)"
+}
