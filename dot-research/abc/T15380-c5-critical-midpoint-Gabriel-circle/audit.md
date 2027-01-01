@@ -1,0 +1,1 @@
+Root independently reviewed transversality from reach normal guard, unique intrinsic short arc for a chord <2τ, closed diameter case forced midpoint, exact circle chord Gabriel exclusion, angular cycle size and α≤2 degree bound with previous global clique bound. Analytic proof; no claims of α≥n/4 or resolved finite residuals or H16.
