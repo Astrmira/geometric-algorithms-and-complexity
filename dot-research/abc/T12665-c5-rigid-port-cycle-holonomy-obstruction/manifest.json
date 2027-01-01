@@ -1,0 +1,31 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "a8d21a455c7e65bfe576c60a1c57c01162186d20fd0f79de91d81d2947b66375",
+      "bytes": 5059
+    },
+    {
+      "path": "control.py",
+      "sha256": "9bf017bd3ca5681fc646feb26ab31a5b699ad0ed14efaec1085659434be5e0eb",
+      "bytes": 4899
+    },
+    {
+      "path": "control.json",
+      "sha256": "6a40f2065a3e08454d81e653fafb0d7a14c97954d70b164a6aefc0223c8df918",
+      "bytes": 249
+    }
+  ],
+  "base": "../T12640-c5-actual-subcubic-directed-tree-networks/",
+  "replay": [
+    "python3 control.py"
+  ],
+  "results": {
+    "exact_large_shift_cycle_no_go": true,
+    "canonical_threshold_shift_norm": 20,
+    "all_port_chord_distinct": true,
+    "port_pair_checks": 325,
+    "scope": "canonical rigid source copy with sufficiently large shift; no claim all real sphere systems or all shifts"
+  }
+}
