@@ -1,0 +1,70 @@
+{
+  "proof": "proof.md",
+  "exact_cone": "exact-angle-cone.md",
+  "parent_actual_geometry": "../T12175-C5-actual-empty-sphere-stress/manifest.json",
+  "artifacts": [
+    {
+      "path": "numeric-discovery.py",
+      "sha256": "95cc92a8d0559a35f74edfc6ec33bd2be90d6e2a60adff68fd735a0d97671c74",
+      "bytes": 940
+    },
+    {
+      "path": "audit-interval.py",
+      "sha256": "e53696aa2d202308a9cf6da7c39c6b813374799f0cd2c7de7487f4f2b98cde3b",
+      "bytes": 4845
+    },
+    {
+      "path": "audit-integer-error-bound.py",
+      "sha256": "be1c66e6c6937fdca8f37844a6c6b98771566f35696d54365a0779020b052474",
+      "bytes": 5261
+    },
+    {
+      "path": "candidate-facets.json",
+      "sha256": "5c11861761b7a345dc246179e7ad41f6468cc63e36034187c10493fccdfacddb",
+      "bytes": 37821
+    },
+    {
+      "path": "audit-interval.json",
+      "sha256": "26a01ec94297614b4318c70714ef398738c101ba730710fa42b38ec0f7ca5dab",
+      "bytes": 603
+    },
+    {
+      "path": "audit-integer-error-bound.json",
+      "sha256": "d31c68633d23c944d484695b72f6a097e50bc6cd256d9998e49119f2e92cd5cd",
+      "bytes": 799
+    }
+  ],
+  "results": {
+    "vertices": 107,
+    "f_vector": [
+      107,
+      918,
+      1516,
+      705
+    ],
+    "tetrahedral_facets": 652,
+    "six_vertex_facets": 53,
+    "pole_facets": 72,
+    "finite_Delaunay_cells": 633,
+    "finite_tetrahedral_cells": 580,
+    "finite_six_vertex_cells": 53,
+    "strict_tetra_support_checks_each": 67156,
+    "strict_six_support_checks_each": 5353,
+    "six_ridge_checks_each": 3180,
+    "true_ridges": 1516,
+    "local_realization_germ": "R^107 x split quadratic cone signature 53,53",
+    "local_homology_degrees": [
+      160,
+      212
+    ],
+    "similarity_slice_degrees": [
+      153,
+      205
+    ]
+  },
+  "replay": [
+    "cat candidate-facets.json | python3 audit-interval.py",
+    "cat candidate-facets.json | python3 audit-integer-error-bound.py"
+  ],
+  "scope": "complete actual Delaunay subdivision; exact full local realization stratum, no global result"
+}
