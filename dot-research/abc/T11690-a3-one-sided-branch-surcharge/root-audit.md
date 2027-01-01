@@ -1,0 +1,3 @@
+# Root audit
+
+The earlier nearest-selector bound can discard mutual cycles; this proof preserves all mutual edges in the analysis baseline and charges only omitted one-sided outgoing SCC arcs. The contacted mutual-edge length is bounded by true guide length via both nearest inequalities, so unused long mutual edges need no global cap. The selected external arc cut has tail SCCs with no smaller nearest distance; retained original full F unchanged. Native rerun passed 218 actual graphs, 12,620 rows, 7,942 bridge cut tests and 6,924 local budgets; four genuine mutual cycles and ten zero-surcharge tied graphs. This is a stronger additive surcharge theorem and no unadjusted bound for arbitrary ties.
