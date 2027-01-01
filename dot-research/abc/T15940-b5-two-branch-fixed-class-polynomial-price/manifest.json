@@ -1,0 +1,32 @@
+{
+  "name": "b5-two-branch-fixed-class-polynomial-factor-price",
+  "status": "proved fixed-class polynomial exact paid price; global all-class optimum remains open",
+  "dependency": {
+    "sourceSha": "247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed",
+    "folder": "../T15895-b5-two-branch-annular-exact-price/"
+  },
+  "assembly": "Assemble previous frozen replay.js; node factor.js small replay.js > small.json; node factor.js large replay.js > large.json",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 24598,
+      "sha256": "f0a384f2f7902c49a6c431a5e4cd3d41420c1cb49e93dcd576f6e9cc826e9cef"
+    },
+    {
+      "name": "factor.js",
+      "bytes": 13787,
+      "sha256": "9c61ced01bb63eb80c9e6b2a1cf9ca73463d916ed6f5ac57096e652a68115a7d"
+    },
+    {
+      "name": "small.json",
+      "bytes": 1569,
+      "sha256": "401e9df666ba0813e0b7183c647eae251023b2aea6e561c3820285b3f88707ac"
+    },
+    {
+      "name": "large.json",
+      "bytes": 9261,
+      "sha256": "3338917a41bacb5343ed6519fde42785ea6b45a974ece81df29059d3150ef5da"
+    }
+  ],
+  "root_replay": "small and large MATCH"
+}

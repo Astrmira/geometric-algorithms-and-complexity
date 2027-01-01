@@ -1,0 +1,1 @@
+Assemble `../T15895-b5-two-branch-annular-exact-price/source1.js` through `source7.js` in order with no separators as `replay.js` (SHA256 as in manifest). Run `node factor.js small replay.js` or `node factor.js large replay.js`; compare parsed JSON to the archived controls. Both independent native runs matched at archive time.
