@@ -1,0 +1,3 @@
+# Historical status update: universal conjecture false
+
+The logical equivalence proved in the original packet remains valid. The universal assertion that all positive matching-only mass-two equality stocks have source-prefix order (equivalently a unique active pair / a matched V,H pair) is now disproved by the actual rational all-size family in [the subsequent matching-equality overlap theorem](../2027-01-02-matching-equality-sharp-many-active-overlaps/proof.md). In the smallest displayed six-old-point witness all three equivalent properties fail, with G=2 and total mass=2. The original conjecture document is retained unchanged for history.

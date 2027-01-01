@@ -1,0 +1,30 @@
+{
+  "title": "Sharp arbitrary many active overlaps even on matching mass-two equality",
+  "status": "proved all k; refutes matching equality source-prefix and unique-active conjecture",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "a1abdc2695022e8b133d2b3d46b88c538d042eb5635b9257c964946329adb0a1",
+      "bytes": 11058
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "1f4b4a6e58be6b247b8f1e985f9d14a1ee9ad463658421b370026e14f7367753",
+      "bytes": 7356
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "cea0c1b06266303f44e2307836e3b945955b3bf90502853d261c9ed012f98835",
+      "bytes": 495
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "e6ab98652a5ee4121d615e10f3984fe545a189d901be6a95dc6d0b4de7708ead",
+      "bytes": 1573
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ]
+}
