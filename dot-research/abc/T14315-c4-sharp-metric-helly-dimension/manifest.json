@@ -1,0 +1,100 @@
+{
+  "format": "strict common SPD pair Helly dimension v2 raw integer stock preservation",
+  "scope": "d>=2 exact physical Helly d(d+1)/2, arbitrary convex metric family D+1, perturbation-stable lower in one stock",
+  "files": [
+    {
+      "file": "check.py",
+      "bytes": 5227,
+      "sha256": "5cf7e8a24cd90aec83ad9983c0cbe4b547148799352d5cb25a36e052c330176c"
+    },
+    {
+      "file": "generator.py",
+      "bytes": 6575,
+      "sha256": "ad15c56f5d96bccbdb841cadbc4d975104fb99754d3aae25cf0b4c66ba8c09a6"
+    },
+    {
+      "file": "literal-result.txt",
+      "bytes": 1187,
+      "sha256": "8a6d39800c4b0bc9aa654081e5075411021d3f557c2c7089582cb0e2e73f0fd3"
+    },
+    {
+      "file": "proof.md",
+      "bytes": 16598,
+      "sha256": "74980194d0dd4a8d0aa53b9742ce568311c4dc50014fd92fb0160b4bfb39b4ad"
+    },
+    {
+      "file": "stock-02.json",
+      "bytes": 663,
+      "sha256": "16ba37ffc642f245cd4cc20fc03eac106bd6b7f4ce41c33912ef00a1781e9d0d"
+    },
+    {
+      "file": "stock-03.json",
+      "bytes": 2371,
+      "sha256": "8dcc99424fa7a17ec17ab5ec8aea50f9be931decec21e17b54a6b167de1ecb16"
+    },
+    {
+      "file": "stock-04.json",
+      "bytes": 5975,
+      "sha256": "cc767481e577dee7d420660a9218c4bb74aaf3ae22d1cd7e7dfdf2d8d90ca946"
+    },
+    {
+      "file": "stock-05.json",
+      "bytes": 12726,
+      "sha256": "76dc52080cb9b5b242c4abc72a4d82beaa5067adc415a203346d764fd8aed51c"
+    }
+  ],
+  "results": [
+    {
+      "d": 2,
+      "helly": 3,
+      "vertices": 12,
+      "metrics": 3,
+      "simultaneous_pair_traces": 6,
+      "strict_outsiders": 60,
+      "global_affine_gp_minors": 220,
+      "local_circuit_nonzero_coefficients": 12,
+      "negative_pivot_min": 0.0009154821767499415,
+      "metric_pivot_min": 0.4171392530875428,
+      "margin_min": 0.09067463971775698
+    },
+    {
+      "d": 3,
+      "helly": 6,
+      "vertices": 30,
+      "metrics": 6,
+      "simultaneous_pair_traces": 30,
+      "strict_outsiders": 840,
+      "global_affine_gp_minors": 27405,
+      "local_circuit_nonzero_coefficients": 30,
+      "negative_pivot_min": 0.00006727571117350624,
+      "metric_pivot_min": 0.31508592856809076,
+      "margin_min": 0.010024959226499658
+    },
+    {
+      "d": 4,
+      "helly": 10,
+      "vertices": 60,
+      "metrics": 10,
+      "simultaneous_pair_traces": 90,
+      "strict_outsiders": 5220,
+      "global_affine_gp_minors": 0,
+      "local_circuit_nonzero_coefficients": 60,
+      "negative_pivot_min": 0.000012626514139518827,
+      "metric_pivot_min": 0.24327762835697989,
+      "margin_min": 0.0025127212580136078
+    },
+    {
+      "d": 5,
+      "helly": 15,
+      "vertices": 105,
+      "metrics": 15,
+      "simultaneous_pair_traces": 210,
+      "strict_outsiders": 21630,
+      "global_affine_gp_minors": 0,
+      "local_circuit_nonzero_coefficients": 105,
+      "negative_pivot_min": 0.000003633600995555723,
+      "metric_pivot_min": 0.19683310377137953,
+      "margin_min": 0.0009048092747364527
+    }
+  ]
+}
