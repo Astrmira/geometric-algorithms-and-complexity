@@ -1,0 +1,1 @@
+Root native checker exited zero; all output bytes match frozen control apart from trailing LF. Exact N25 four banks 212520 bases/1062600 side tests, N19 full11628 5-minors, strict double-antipodal saddle-necessary facet. Theorem only fixed macro and local offsets common first-order cluster limit, 2+2 subfamily, no general fixed-surface or dimension-four conclusion.
