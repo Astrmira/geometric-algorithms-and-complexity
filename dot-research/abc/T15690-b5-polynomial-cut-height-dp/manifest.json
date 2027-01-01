@@ -1,0 +1,32 @@
+{
+  "title": "Exact polynomial cut-height lower bound via greedy two-prefix DP",
+  "scope": "ordinary B5 cut height invariant; not full paid price",
+  "dependency": {
+    "file": "cut-interval.js",
+    "sha256": "86c8cc272cee14486b117c3b5478ac9edee1cd2843b9b642c0d98c9960d3b4c4",
+    "manifest": "T15655-b5-ordered-cut-interval-paid-height/manifest.json"
+  },
+  "commands": [
+    "copy verified prior cut-interval.js next to cut-height-dp.js",
+    "node cut-height-dp.js small > small.json",
+    "node cut-height-dp.js default > default.json"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "9753c8853a601a2e1256a5efc163a8fa4fa3a84b67c84342be70a428f0de01e2",
+      "bytes": 12901
+    },
+    "cut-height-dp.js": {
+      "sha256": "02c061f8ffba37c6e2d80128a71e71c80cf7b25eab6631ce71289a6fd2f7bc33",
+      "bytes": 7863
+    },
+    "small.json": {
+      "sha256": "d30893c8baae2b9da79d161801e00d1f6474d9e15286406477377d90b1e651b1",
+      "bytes": 1785
+    },
+    "default.json": {
+      "sha256": "99b19a4d683479e8b3dcf29c43f50208a35919601a7b83f2f4421488a85ab4d3",
+      "bytes": 2297
+    }
+  }
+}
