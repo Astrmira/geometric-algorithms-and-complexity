@@ -1,0 +1,185 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "bytes": 21642,
+      "sha256": "ae72105c7b09667b29c591a99044ddb608134248b54e0b3db10ec886dc4c77d9"
+    },
+    {
+      "path": "orientation.py",
+      "bytes": 4403,
+      "sha256": "86793b18d5ba41ad20e66aca7aa849fa8cde055191260ed48d4715a937f820cd"
+    },
+    {
+      "path": "orientation.json",
+      "bytes": 2020,
+      "sha256": "0f03cc583e137e1216c54a52b8fb0d76238de211db8c6ba4e6cbe6ffbcc2ce12"
+    },
+    {
+      "path": "box-input.json",
+      "bytes": 2977,
+      "sha256": "c6cbc18448304cb6c2e3ad54378ded29c0f50db456804654b7c78c7ea3326ba5"
+    },
+    {
+      "path": "box-exact.py",
+      "bytes": 7041,
+      "sha256": "70711c3be594a0950a9728fb05b909e8b87e96bad86089773d29000c3e3c50e4"
+    },
+    {
+      "path": "box-exact.json",
+      "bytes": 3497,
+      "sha256": "a4e6a6ea70875876f16c23ef4b9fa50dd7e5da5b0b305b093c3fce6159166bce"
+    },
+    {
+      "path": "independent-input.json",
+      "bytes": 6266,
+      "sha256": "714f7686423e3e28dadce266256bb2a8274a8b6bdc1ab32c95b623d693cecb41"
+    },
+    {
+      "path": "independent-gram-mod.py",
+      "bytes": 5775,
+      "sha256": "c8158ef602475d3920715a8a59f3a2ef82b8cb45e6c69f432ad0664c9f40f42d"
+    },
+    {
+      "path": "independent-gram-mod.json",
+      "bytes": 358,
+      "sha256": "9e68063188bf08fb50659342d87c14b8776c9e8f050c34013dad0f6eb47cb13e"
+    },
+    {
+      "path": "hull-discovery.py",
+      "bytes": 1951,
+      "sha256": "c566f6814efa0bce1ce1e7d4d25c29ddd1402a2cf83b1bef011a7c7720e8912d"
+    },
+    {
+      "path": "hull-candidate.json",
+      "bytes": 3261,
+      "sha256": "df79cf195f7db9d2de127a787aafd48c2f470544a9c68e37c4455db0a66dea82"
+    },
+    {
+      "path": "hull-audit-input.json",
+      "bytes": 2717,
+      "sha256": "a4c27a236f30426ece179249e3b8c517af59fd5259f6f542f56e8125a17814e4"
+    },
+    {
+      "path": "hull-exact.py",
+      "bytes": 4071,
+      "sha256": "6890079734e1f541e165c3e206a839d04db5fdf750511df8cd90b7b9471ba507"
+    },
+    {
+      "path": "hull-exact.json",
+      "bytes": 261,
+      "sha256": "6852e9394b6294af2bdcd99d31f4b7a9d0c27dee8e9ec4dc3ba03f22040025cd"
+    },
+    {
+      "path": "extra-input.json",
+      "bytes": 5470,
+      "sha256": "7c84594cee9e0e3c8b037e8c4e636d55d82ea6d9b598752a437a4043ca45fa94"
+    },
+    {
+      "path": "extra-first.py",
+      "bytes": 6267,
+      "sha256": "4effcd953a9ad45c44925c2ec7f56cdd1602c45c8197fac7616ceb4576d1f8bc"
+    },
+    {
+      "path": "extra-first.json",
+      "bytes": 3091,
+      "sha256": "2d161db0bbdeef0dcc3e8ab5f12683e9bdec3a6ea89ea43c6d52a73c638c9e7b"
+    },
+    {
+      "path": "extra-second-negative.py",
+      "bytes": 9564,
+      "sha256": "0947c04b00f04494eec3cd3b615bd9011811d62a88a1c69284722db3f31a5ce8"
+    },
+    {
+      "path": "extra-second-negative.json",
+      "bytes": 261,
+      "sha256": "e52ad9197068ac78d77e65260abc22c51f50b8c8bab9e30eb95cc4b23892fe13"
+    },
+    {
+      "path": "extra-cubic.py",
+      "bytes": 11200,
+      "sha256": "7b74c88463bd06aefbf84165dd466a6e0e950e985cddc8fd142fed2221e0e971"
+    },
+    {
+      "path": "extra-cubic.json",
+      "bytes": 438,
+      "sha256": "84a6f74b6d20193cf8db22709e3b39c6721562c606f43850222c1aff3e5b54f0"
+    },
+    {
+      "path": "virtual-row.py",
+      "bytes": 5677,
+      "sha256": "67758d385607a3113acda4bc48721d6990b3d6eb9255f09705c63add1e74060c"
+    },
+    {
+      "path": "virtual-row.json",
+      "bytes": 325,
+      "sha256": "53f047ce7131ecb4afeca1ed0f50cf53bfb44867d8d635ada970508496fef6dd"
+    },
+    {
+      "path": "link.py",
+      "bytes": 498,
+      "sha256": "dbf673ae2baea8ea97e9c4139bb8657252526dedbd601b828146166f08c58705"
+    },
+    {
+      "path": "link.json",
+      "bytes": 2447,
+      "sha256": "ac6035aa1a1bd2d053e5854194016ffd32b193015e803c9872893a980783419d"
+    }
+  ],
+  "dependencies": "[\"abc-c5-D4-cyclic-cut-real-complete-Delaunay/manifest.json\",\"abc-c5-bidirected-flow-zonotope-topology/manifest.json\"]",
+  "replay": [
+    "python3 orientation.py (last line)",
+    "cat box-input.json | python3 box-exact.py (last line)",
+    "cat independent-input.json | python3 independent-gram-mod.py (last line)",
+    "cat box-input.json | python3 hull-discovery.py (nomination only)",
+    "cat hull-audit-input.json | python3 hull-exact.py (last line)",
+    "cat extra-input.json | python3 extra-first.py (last line)",
+    "cat extra-input.json | python3 extra-second-negative.py (last line; optional negative)",
+    "cat extra-input.json | python3 extra-cubic.py (last line; additionally emits exact extra-first.json)",
+    "cat box-input.json | python3 virtual-row.py (last line)",
+    "python3 link.py"
+  ],
+  "results": {
+    "actual_complete_Delaunay": true,
+    "affine_GP_sites": 72,
+    "maximal_nonsimplicial_cells": 24,
+    "all_nonsimplicial_cells_size": 9,
+    "base_rank": 67,
+    "regular_rank": 69,
+    "plane_free": 27,
+    "residual_rank": 117,
+    "relative_quotient": 120,
+    "stress": 3,
+    "contraction_box": "1/10000000",
+    "bad4_all_broken": 9270,
+    "independent_primes": [
+      1000000007,
+      1000000009
+    ],
+    "base_hull_facets": 83,
+    "base_hull_ridges": 310,
+    "extra_five_total": 270,
+    "first_order_broken": 132,
+    "third_order_broken": 138,
+    "unbroken": 0,
+    "geometry": "4 connected orientable tori; bidirected K4 with six arcs each direction",
+    "reduced_link_betti": {
+      "35": 24,
+      "40": 36,
+      "45": 6,
+      "51": 8,
+      "68": 1
+    },
+    "physical_local_betti": {
+      "63": 24,
+      "68": 36,
+      "73": 6,
+      "79": 8,
+      "96": 1
+    },
+    "torsion": false,
+    "H16_closed": false
+  },
+  "scope": "Rigorous actual real existence from regular blow-up IFT branch, not a rounded explicit final stock. Complete ordinary Delaunay, no abstract graph-only claim. All raw finite coefficient digest checks regenerated by deterministic exact scripts."
+}
