@@ -1,0 +1,65 @@
+{
+  "iterations": [
+    {
+      "base": 0,
+      "level": 0,
+      "max_coord_bits": 14,
+      "size": 8,
+      "support": 5
+    },
+    {
+      "base": 0,
+      "level": 1,
+      "max_coord_bits": 37,
+      "size": 16,
+      "support": 13
+    },
+    {
+      "base": 0,
+      "level": 2,
+      "max_coord_bits": 130,
+      "size": 27,
+      "support": 24
+    },
+    {
+      "base": 1,
+      "level": 0,
+      "max_coord_bits": 17,
+      "size": 8,
+      "support": 5
+    },
+    {
+      "base": 1,
+      "level": 1,
+      "max_coord_bits": 63,
+      "size": 16,
+      "support": 13
+    },
+    {
+      "base": 1,
+      "level": 2,
+      "max_coord_bits": 232,
+      "size": 27,
+      "support": 24
+    }
+  ],
+  "modes": {
+    "affine": 64,
+    "circle": 34,
+    "edge": 63
+  },
+  "totals": {
+    "banks": 161,
+    "cap_checks": 4948,
+    "longcaps": 460,
+    "m": 833,
+    "max_step": 88,
+    "n": 1277,
+    "retained": 17160,
+    "splits": 444,
+    "step": 1003,
+    "switch": 3724,
+    "triangle_checks": 194820,
+    "triples": 14832
+  }
+}

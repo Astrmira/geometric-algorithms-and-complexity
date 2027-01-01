@@ -1,0 +1,3 @@
+# Independent audit
+
+Revised proof digest c654782e67d8e7772de18a5908e605b9d78c60b9708300f455a35212a7baef0c matches worker's attribution update; all source files staged and exact Python replay parsed MATCH. Reviewed strict convexity, finite old open-cell representatives, corner intersection expansion, all nonneighbor cap switches, adjacent enlarged three-step cap orientation, strict core and complement. This strengthens earlier single insertion, not first local preservation and not unrestricted original A4. Source checker 9d6a3067bf20b3483c99e8aa9c30d19fba99fd5a66d0fc7d14c6d2fde99d9805, replay d06160c69bfd05880569fca5b3322289c3decd28ba3e86e72c115f74a8af11a0.
