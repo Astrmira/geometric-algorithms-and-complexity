@@ -1,0 +1,15 @@
+{
+  "status": "PROVED every feasible H has actual no-self simultaneous max-capacity witness with generic full m-dimensional numerical response, using local grid transfer submersions and sparse algebraic port channels; congestion-squared bound; linear V(H) conjecture UNPROVED.",
+  "original-native-summary-sha256": "4aee4213d95986467f399e71a283c10be52e87c8fdff5de7fb2b56263cb3d41c",
+  "files": {
+    "proof.md": {
+      "sha256": "6489e9bdb41ac96bb7d0079d7486cbcbd54f46b1bed1be3f5e4fdc74b6c53925",
+      "bytes": 26706
+    },
+    "replay.js": {
+      "sha256": "79b2225cf542eebb7001270371da219df9ea39ff16e997d5816226152e0ffc37",
+      "bytes": 215256
+    }
+  },
+  "native": "Run node replay.js small and node replay.js default, parse both JSON objects, then serialize JSON.stringify({small,default},null,2)+newline. Exact full raw SHA256 above."
+}
