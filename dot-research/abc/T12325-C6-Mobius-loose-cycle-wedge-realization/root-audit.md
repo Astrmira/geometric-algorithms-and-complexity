@@ -1,0 +1,3 @@
+# Independent audit
+
+Verified rational center fan with multiple prior incident spheres, acute distinguished cycle root and pair-of-fresh-contact choice, exact inversion power and reflected-center identities with exterior pole, and small-scale one-site wedge attachment preserving all old/new strict sphere gaps, full volumes and common hemisphere. Native full JSON matched both 28-site/10-tetra banks, 272 source signs, 204 inversion identities, 80 reflection checks, 40 volumes and 560 final strict signs. Applies only to one-site-attached loose cycles/tetra block trees, not arbitrary incidence cactus, shared hyperedge nodes or two-site gluing.
