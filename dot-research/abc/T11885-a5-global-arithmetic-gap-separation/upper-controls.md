@@ -1,0 +1,3 @@
+# Exact diagnostic controls
+
+Run `python -B global-linear-upper-distance-to-arithmetic-zero-set-verify.py`. Final JSON matches the replay file by parsed content. Native execution: 39,332 exact rational assertions, 99 n,m pairs (including n,m up to 1001), 3,259 scalar dual columns, 324 points through each lower half-gap and 1,944 shifted two-type margin banks. Low/gap/high caps, arbitrarily oversized columns (r=1000), exact completed square for q=1,2,10,10000, reciprocal penalty and uniform perturbation cost are tested. This diagnostic is independent of the algebraic all-parameter bound in the proof; its synthetic margins are not claimed to be realizable optima.
