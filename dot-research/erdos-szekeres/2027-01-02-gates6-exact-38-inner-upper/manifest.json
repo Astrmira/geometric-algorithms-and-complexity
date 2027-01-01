@@ -1,0 +1,32 @@
+{
+  "title": "Exact three-edge gate upper bound 38 inner points",
+  "scope": "K=6 opposite gate; no universal 26 closure",
+  "files": {
+    "base-cores.json": {
+      "bytes": 40848,
+      "sha256": "c5edba525fc0b50979432093ecdec4249322304c03d893d57792111f3622d31c"
+    },
+    "check.py": {
+      "bytes": 2360,
+      "sha256": "61a7cdbefbba6a114ca9909cdcc08e50c17c46026af77d53296ee983fd33c1f4"
+    },
+    "full-cores.json": {
+      "bytes": 132009,
+      "sha256": "2be1f3b23f8fc784b81ca88c5b428d2e9ef85f493204f3da485e78c15fe28372"
+    },
+    "hit.cpp": {
+      "bytes": 3537,
+      "sha256": "cd9f1c13677faa4249c9a009c1b37acfad3dbb863b33f36a1b349e4d63316b21"
+    },
+    "proof.md": {
+      "bytes": 18823,
+      "sha256": "b3374e9276a3f50c43fa46a396c48400b3bcf1660e38fe71929c8a421dbdc3c0"
+    },
+    "propagate.cpp": {
+      "bytes": 11086,
+      "sha256": "ea5a8d099e0039c53b97780df4824aa8e9d620dd00bc1af663505baca105eef5"
+    }
+  },
+  "replay": "python check.py",
+  "outer": "1097 base -> 3338 symmetric, 11939034 branch nodes; 39 occupied excluded"
+}
