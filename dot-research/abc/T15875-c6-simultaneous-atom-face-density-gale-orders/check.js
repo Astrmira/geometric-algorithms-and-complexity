@@ -1,0 +1,28 @@
+
+"use strict";
+function assert(x,msg="assertion failed"){if(!x)throw Error(msg)}
+const B=n=>BigInt(n), abs=x=>x<0n?-x:x;
+function gcd(a,b){a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a}
+function lcm(a,b){return abs(a/gcd(a,b)*b)}
+function comb(n,k){let out=[];function go(i,a){if(a.length===k){out.push(a.slice());return}for(let j=i;j<=n-k+a.length;j++){a.push(j);go(j+1,a);a.pop()}}go(0,[]);return out}
+function det(M){let A=M.map(r=>r.slice()),n=A.length,sgn=1n,old=1n;if(!n)return 1n;for(let k=0;k<n-1;k++){let p=k;while(p<n&&!A[p][k])p++;if(p===n)return 0n;if(p!==k){[A[p],A[k]]=[A[k],A[p]];sgn=-sgn}let piv=A[k][k];for(let i=k+1;i<n;i++)for(let j=k+1;j<n;j++){let x=A[i][j]*piv-A[i][k]*A[k][j];assert(x%old===0n,"Bareiss divisibility");A[i][j]=x/old}for(let i=k+1;i<n;i++)A[i][k]=0n;old=piv}return sgn*A[n-1][n-1]}
+function support(rows,ids){let r=rows[0].length, A=ids.map(i=>rows[i]);let c=Array.from({length:r},(_,j)=> (j%2?-1n:1n)*det(A.map(row=>row.filter((_,k)=>k!==j))));return c}
+function dot(a,b){return a.reduce((s,x,i)=>s+x*b[i],0n)}
+function pair(a,b){return a<b?[a,b]:[b,a]}
+function key(S){return S.join(",")}
+function matchingList(d,E){let arr=[];let has=new Set(E.map(key));function go(left,A){if(!left.length){arr.push(A.slice());return}let a=left[0];for(let b of left.slice(1))if(has.has(key([a,b]))){A.push([a,b]);go(left.filter(x=>x!==a&&x!==b),A);A.pop()}}go(Array.from({length:d},(_,i)=>i),[]);return arr}
+function signsBipartite(d,E){let A=Array.from({length:d},()=>[]);for(let [a,b]of E){A[a].push(b);A[b].push(a)}let s=Array(d).fill(0);for(let i=0;i<d;i++)if(!s[i]){s[i]=1;let Q=[i];for(let a of Q)for(let b of A[a]){if(!s[b]){s[b]=-s[a];Q.push(b)}else assert(s[a]!==s[b],"not bipartite")}}return s}
+function checkBank(d,m,orders,G,Z,coeff,C,D,name){const h=G.length;let ranks=orders.map(o=>o.map((_,i)=>o.indexOf(i)));assert(orders.length===d&&Z.length===h);let rows=[];for(let i=0;i<d;i++)rows.push(Array.from({length:d+1},(_,a)=>a===i?1n:0n));let checks=0, selected=0, positiveCircuitChecks=0;
+ for(let i=0;i<h;i++){let v=Array.from({length:d},(_,a)=>C**B(ranks[a][i]));for(let j=-1;j<m-1;j++)rows.push([...v.map((x,a)=>x*(D+(j<0?0n:Z[i][a][j]))),D]);for(let t=0;t<G[i].length;t++){let S=G[i][t],c=coeff[i][t];assert(c.every(x=>x>0n));for(let l=0;l<m-1;l++){assert(S.reduce((s,a,p)=>s+c[p]*Z[i][a][l],0n)===0n);positiveCircuitChecks++}let A=S.map(a=>Z[i][a]);assert(A.some((_,j)=>det(A.filter((_,p)=>p!==j))!==0n));for(let j=0;j<h;j++)if(j!==i){assert(S.some(a=>ranks[a][i]<ranks[a][j]));checks++}selected++}}
+ assert(rows.every(r=>r.slice(0,d).reduce((s,x)=>s+x,0n)>0n));
+ let actual=0,signTests=0, allE=new Set(), matchE=new Set(),matchWords=new Set(),actualFamilies=[];
+ for(let i=0;i<h;i++){let set=new Set(G[i].map(key)),E=[];for(let S of comb(d,m)){let ids=Array.from({length:d},(_,a)=>a).filter(a=>!S.includes(a)).concat(Array.from({length:m},(_,j)=>d+m*i+j));let c=support(rows,ids);for(let a of ids)assert(dot(c,rows[a])===0n);let O=rows.filter((_,a)=>!ids.includes(a)).map(r=>dot(c,r));signTests+=O.length;let yes=O.every(x=>x>0n)||O.every(x=>x<0n);if(set.has(key(S)))assert(yes,"selected facet fails "+i+" "+S);
+ if(yes){actual++;E.push(S);allE.add(key(S))}}
+ actualFamilies.push(E);
+ if(m===2){for(let M of matchingList(d,E)){matchWords.add(M.map(key).join(";"));for(let e of M)matchE.add(key(e))}}}
+ return {name,d,m,h,vertices:rows.length,selected,actual,allUnion:allE.size,matchedUnion:matchE.size,perfectMatchings:matchWords.size,orderChecks:checks,positiveCircuitChecks,facetOutsiderSignTests:signTests,homogeneousRows:rows.map(r=>r.map(String)),selectedFamilies:G,actualFamilies,orders,C:String(C),D:String(D)}
+}
+function pairBank(k){let d=2*k,h=2*k+1,center=k;let L=Array.from({length:k},(_,i)=>i),R=L.map(i=>i+k);let cross=L.flatMap(a=>R.map(b=>[a,b])),matching=L.map(a=>[a,a+k]);let G=[];for(let i=0;i<k;i++)G.push(matching.concat(L.filter(a=>a!==i).map(a=>pair(i,a))));G.push(cross);for(let i=0;i<k;i++)G.push(matching.concat(R.filter(a=>a!==i+k).map(a=>pair(i+k,a))));let orders= L.map(a=>[a,...L.filter(b=>b!==a),center,...L.filter(b=>b!==a).map(b=>k+1+b),k+1+a]);orders=orders.concat(orders.map(o=>o.slice().reverse()));let Z=G.map(E=>signsBipartite(d,E).map(s=>[B(s)])),coeff=G.map(E=>E.map(()=>[1n,1n]));let r=checkBank(d,2,orders,G,Z,coeff,9n,5n,"pair-full-union");assert(r.allUnion===d*(d-1)/2);assert(r.matchedUnion===k*k);let f=1;for(let i=1;i<=k;i++)f*=i;assert(r.perfectMatchings===f);return r}
+function cyclicBank(d,m,h){let t=Array.from({length:d},(_,i)=>B(i+1)),den=t.map(x=>t.filter(y=>y!==x).reduce((p,y)=>p*(x-y),1n));let L=den.reduce((l,a)=>lcm(l,a),1n),Z0=t.map((x,i)=>Array.from({length:m-1},(_,j)=>L*x**B(j)/den[i]));let g=[],c=[];for(let S of comb(d,m)){let C=t.filter((_,i)=>!S.includes(i));let s=S.map(a=>C.reduce((p,x)=>p*(t[a]-x),1n));if(s.every(x=>x>0n)||s.every(x=>x<0n)){if(s[0]<0n)s=s.map(x=>-x);g.push(S);c.push(s)}}let Z=Array.from({length:h},()=>Z0),G=Array.from({length:h},()=>g),coeff=Array.from({length:h},()=>c);let order=Array.from({length:h},(_,i)=>i),orders=Z0.map(row=>row[0]>0n?order.slice():order.slice().reverse());let maxsum=c.reduce((x,row)=>{let s=row.reduce((a,b)=>a+b,0n);return x>s?x:s},1n),maxz=Z0.flat().reduce((s,x)=>s>abs(x)?s:abs(x),1n);let r=checkBank(d,m,orders,G,Z,coeff,4n*maxsum+1n,4n*maxz+1n,"all-atoms-sharp-cyclic");assert(r.actual===r.selected);return r}
+let results=[pairBank(2),pairBank(3),pairBank(4),cyclicBank(6,3,3),cyclicBank(9,3,4),cyclicBank(8,4,3)];
+if(typeof module!=="undefined")module.exports=results;if(typeof process!=="undefined"&&process.argv[1]&&require.main===module)console.log(JSON.stringify(results));
