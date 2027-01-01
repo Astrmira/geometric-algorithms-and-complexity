@@ -1,0 +1,1 @@
+Fresh independent native replay confirms actual integer eight-point GP stock and all four partition assignments. Only the proposed isolated-label split shortcut fails, not the candidate binomial upper.
