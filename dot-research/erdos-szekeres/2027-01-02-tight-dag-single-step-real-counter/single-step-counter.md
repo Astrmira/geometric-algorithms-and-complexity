@@ -1,0 +1,9 @@
+# Exact failure of single-budget cut <=2 and all one-level binary retimings
+
+Actual twelve points have x=0,...,11 and y=(9652,6227,1740,-103,-4521,-3566,-7535,-3352,7476,-1575,2680,7194), costs (5,5,4,1,2,4,1,1,1,1,2,2). All 220 triples are noncollinear, actual cap bound two. Canonical D=5, E=(0,1,1,2,2,3,4,4,5,5,6,7), u=(0,1,1,2,2,3,3,4,5,5,6,7), v=(2,2,2,2,2,2,2,2,1,1,1,0). Exact integer dyadic maxflow/mincut in the canonical tight DAG is 5/2, with minimum cut {3,7,8,9,10,11}. Hence the proposed universal mincut<=2 is FALSE even for all costs at least one, although all previous finite tests and exact separated gateway theorem remain valid on their stated domains.
+
+Retiming via this cut costs exactly 5/4 (next D=4). Direct top-lowering set T={6,7,8,9,10,11} likewise loses 5/4. Moreover exhaustive enumeration of all one-level binary S retimings containing T (lower each selected S exactly one, leave others unchanged, recompute canonical E and costs) that keep every cost>=1 has minimum net mass loss exactly 5/4. Thus even permitting gain on unlowered high-cost vertices cannot save the universal **single-step** loss<=1 conjecture.
+
+The original weighted inequality is nowhere near false: W=55/16<6, regular row mass39/16<5. Continuing mincut retiming from D=4 gives loss3/4 on the next step, so the first two combined losses are exactly2; further losses are 3/8,7/16,1/4 down to D=0. This exhibit motivates amortized multi-level retiming or a global budget-credit argument, rather than uniform per-step cut bounds. It does not prove any amortized bound.
+
+The native replay verifies all actual orientations/ranks, exact dyadic maxflow/mincut, every feasible binary one-step lowering, and the full repeated retiming sequence. 
