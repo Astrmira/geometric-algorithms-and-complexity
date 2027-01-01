@@ -1,0 +1,3 @@
+# Independent audit
+
+Verified compact strict shared-endpoint partner uniqueness, normalized complete matching gates across branches, measure-zero bad determinant/boundary set and exact color-free coarea. The four-cycle nonidentity proof changes local variables to two compatible lines, varies each along its line, and contradicts Δ≠0 local diffeomorphism; this provides qualitative zero-measure suppression, including possible coincident opposite endpoints in limits. Reviewed overlap cycle label-loss exponents and repeated-demand shell sum with δ-separated correction. Native hashes and full output MATCH3496 6992 13984 36 1362. Scope is any finite compact regular strict incidence atlas, not yet all global singular boundary regions.
