@@ -1,0 +1,62 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "c147513d5ea13ff2f89464b5cefb5071f51611936c7f114810de98e4b4548c06",
+      "bytes": 12481
+    },
+    {
+      "path": "port-interval.py",
+      "sha256": "3dfb95757647b97490a93a6f5ce8d168a98e939a9651ae0566e47e66280c7c0a",
+      "bytes": 4279
+    },
+    {
+      "path": "port-interval.json",
+      "sha256": "5cf8ceac2519b23de3c0e3383c55781b50a313c28050d939f68170f9fab3162f",
+      "bytes": 1036
+    },
+    {
+      "path": "port-mod1.py",
+      "sha256": "70c48833e2e216e27af3d7f0cb057ced6ea068e5db8aa0b78f778f5c80109798",
+      "bytes": 2810
+    },
+    {
+      "path": "port-mod1.json",
+      "sha256": "fe2830a16cf29037e3faff3bb0deccd95ce83b1d1fbc4aa07d64b3f8bb046695",
+      "bytes": 172
+    },
+    {
+      "path": "port-mod2.py",
+      "sha256": "79239c65082e44c7937d27c5ad8124fee8bf1eeb8352574b60916953601ce4fb",
+      "bytes": 2811
+    },
+    {
+      "path": "port-mod2.json",
+      "sha256": "d59907f8f9afb47538a6ed0e755f49a3c07bfb85d524ad8d113fc4f3eb49ea3c",
+      "bytes": 173
+    }
+  ],
+  "base": "../T12510-c5-actual-40-site-coupled-chain/",
+  "replay": [
+    "python3 port-interval.py",
+    "python3 port-mod1.py",
+    "python3 port-mod2.py"
+  ],
+  "results": {
+    "all_k": true,
+    "sites": "13k+1",
+    "selected_cells": {
+      "eleven": "3(k−1)",
+      "six": "k+6"
+    },
+    "quotient": "23k−9",
+    "rank": "22k−9",
+    "stress": "k",
+    "angle_rank": "12k+1",
+    "free_plane_dim": "4k+11",
+    "actual_affine_GP": true,
+    "actual_strict_ordinary_selected_cells": true,
+    "complete_Delaunay_germ_only_k_le3": true
+  }
+}
