@@ -1,0 +1,79 @@
+{
+  "version": "final-v1",
+  "scope": "Actual seventeen-point K6 stock with all three opposite gate choices (and their reversals) flexible consecutive trim UNSAT; deletion-minimal for all-gate failure",
+  "files": {
+    "proof.md": {
+      "bytes": 9289,
+      "sha256": "73d88435589a16928d5da977152a17c8e8f5767e2a3e95f909a69c3f13a7426c"
+    },
+    "check.py": {
+      "bytes": 10510,
+      "sha256": "cb11600b28822b8dcadeb0f4dd1188f371ec36c1cfb555b93952b2ab727e674d"
+    },
+    "results.txt": {
+      "bytes": 2302,
+      "sha256": "28e1a1cde371f56da054d49c6843362ef8cf78a2ae180aa8f981e8847839f656"
+    },
+    "witness.json": {
+      "bytes": 13731,
+      "sha256": "929abfc2f424b35d2f1dfe7421d46dc3a65f38d92202850070e1d0c3d1144891"
+    }
+  },
+  "proof_parts": {
+    "proof-00.b64": {
+      "bytes": 48000,
+      "sha256": "7f21a7a6ba470029b8f24034c3f7a631b1489128d31f5017e808b1392802ef57"
+    },
+    "proof-01.b64": {
+      "bytes": 48000,
+      "sha256": "13231da8af4d02219f7d18f48ae17659d0365364f8379f1226b3015c49c7df3a"
+    },
+    "proof-02.b64": {
+      "bytes": 48000,
+      "sha256": "5ca5c9e8db03560ae0830709130532be324159f4d090ca9c6bffb818191962b8"
+    },
+    "proof-03.b64": {
+      "bytes": 48000,
+      "sha256": "21faab2453f26ae893699a4b991c8d3f398555acc7c2800ba50644efe15fa542"
+    },
+    "proof-04.b64": {
+      "bytes": 48000,
+      "sha256": "22a25a4e1f187b95b5c3f3201797581ecd98d9f87eebef96e6765295c7ec5697"
+    },
+    "proof-05.b64": {
+      "bytes": 48000,
+      "sha256": "157f8ff6b58e2c315d01b30c4131a2dba198e0420947df6f996c8299097b91f8"
+    },
+    "proof-06.b64": {
+      "bytes": 48000,
+      "sha256": "7fff702dbcb085ccf4fecfc9493480b42613d08ce70acb51c93e1ce04563d499"
+    },
+    "proof-07.b64": {
+      "bytes": 48000,
+      "sha256": "d788097938a3da92f95b9eeeea899d71348691cdd0cc53585ea5a7ebec0c9d45"
+    },
+    "proof-08.b64": {
+      "bytes": 48000,
+      "sha256": "994ad65c9890690028dd90ddaf0fa2b59ea9ae677b7762813cf093fc509d0b52"
+    },
+    "proof-09.b64": {
+      "bytes": 48000,
+      "sha256": "dcae73d6179572dc14b9c47c16875a1a6c09b8d0d9339a4f8151b6e0136da8b8"
+    },
+    "proof-10.b64": {
+      "bytes": 16828,
+      "sha256": "0e23a3e05c975c8fca0dc376d3d72dc10586ec2978d2ebece2b3f898de5576df"
+    }
+  },
+  "concat_sha256": "8b887527d7ac3df6f930252f677ffd24ee482484709cb5bd38f6a1c773ff1a06",
+  "replay": "cat proof-*.b64 > proof.b64; python check.py proof.b64 witness.json",
+  "raw_proof_sha256": [
+    "f2a1963f613c545f0aa5407598b450031c44b1c48f0b8390bffcfdb247e8b5a3",
+    "76d1e41bd327dc6ea9ffd0781b6deaaa6c1bee2c6b8518fb6e263c184a766717",
+    "017ef9eaf94e7eb66004f6245e2f2ab769869d91f17d8177fce37f202dab12b7"
+  ],
+  "dependencies": [
+    "gates6_flexible_trim9_final manifest SHA256 adcd44811bedccf039d58124b4172758c28d53e5924883fe1be6460358d1fc52",
+    "main experiments/erdos_szekeres_20261231/gates.md eq (3), README periodic geometry"
+  ]
+}
