@@ -1,0 +1,3 @@
+# Root audit
+
+Checked actual productive all-walk potential construction by prefix/suffix invariance and mate reversal, injective alternating comparison gauge, characteristic ≠2, exact old-support semantics, Jordan alternating carrier lower bound for cycle blowups (each group size at least two), and forced signatures of every optimum. Comparison-minimal saturated even C_k gauges are genuine but redundant comparison edges may break them. Native independent closure under augmented linear propagation matched 385 physical stocks, 770 rank checks over two primes, 5,826 source runs, 39,806 basis vectors and 17 free gauge components. This is an all-walk span theorem, not a finite numerical boundary Jacobian rank theorem or general B5 price solution.

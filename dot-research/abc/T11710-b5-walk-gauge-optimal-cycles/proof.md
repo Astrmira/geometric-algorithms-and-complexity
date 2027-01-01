@@ -1,0 +1,96 @@
+# The exact matched-pair walk gauge and a genuinely optimal even-cycle obstruction
+
+**Scope: ordinary signed planar B5 with exact prescribed old support and no old self.** This packet has two parts:
+
+1. A general exact linear-algebra characterization of the rank of physical paid-pair visit-count vectors of all old-demand literal walks, valid for every productive physical witness. Equivalently it characterizes all multiplicative matched-pair scalings preserving every formal boundary walk response.
+2. An independent exact physical family of minimum, reach-saturated, comparison-minimal fixed-circle B5 witnesses with a nontrivial such gauge. Even an optimal saturated canonical Hasse model can have dependent matched-pair walk counts. This refutes a direct argument for a sharp universal price bound by requiring every optimal witness to be identifiable from its matched-pair weights. It does not refute a price bound itself or an alternative boundary parameterization involving comparison weights.
+
+## 1. Setup and the walk-span theorem
+
+Let the t paid pairs have physical poles p,p*; the old terminals are nontransit, modeled by separate old source x^+ and sink x^- at the same physical old label x. A comparison p--q induces literal arcs p→q* and q→p*, using the source if an old physical endpoint is at the tail and the sink for its mate at the head. Thus the arc represents physical comparison followed by the matching step at its hidden target. An actual literal walk from any old source to any old sink visits a sequence of hidden literal states. Count the underlying paid pair once for each hidden literal visit, with multiplicities if a walk revisits a state. Its vector \(\nu(W)\in\mathbb Z_{\ge0}^t\) records these t visit counts. We include ALL finite old-demand walks, not only simple paths. A walk cannot realize an old self by the feasibility hypothesis. Assume every paid pair is productive, i.e. each of its two orientations is usable on an old-demand walk, equivalently it has both an old-source prefix and old-sink suffix. Every minimum witness has this property after deletion of unused pairs.
+
+Form the undirected comparison graph C on all physical poles and old vertices, keeping comparison edges only (not matching edges). Call a connected component free if it contains no old vertex and is bipartite. Let g be the number of free components.
+
+**Theorem.** Over the reals, and over any field of characteristic different from 2 after reducing the integer visit counts, the span of all \(\nu(W)\) has rank exactly \(t-g\). Its orthogonal complement is obtained, bijectively, by assigning a scalar potential \(\phi\) to physical poles and old vertices subject to
+\[
+ \phi(x)=0\ (x\ {\rm old}),\qquad
+ \phi(p)+\phi(q)=0\quad\text{for each actual comparison }p--q,
+\]
+and taking \(c_i=\phi(p_i)+\phi(p_i^*)\) on each physical paid pair.
+
+This uses neither planarity nor saturation; its exact physical B5 constraints, especially actual mate reversals and productive old-to-old reach, are essential.
+
+### 1.1. Every annihilating pair vector gives the potential
+
+Suppose \(c\) is orthogonal to every old-demand walk count. For any hidden literal v, choose any true old-source prefix reaching v. Define \(\phi(v)\) as the sum of c on the prefix's hidden visits, including its final visit v. This value is independent of the prefix: append any fixed true suffix from v to an old sink. The concatenation in each case is a finite literal walk from an old source to an old sink, and the no-self condition ensures it is one of the demanded pairs. The total count has weight zero, and the suffix contributes the same weighted count excluding its initial v. Thus all prefix sums to v are equal. Productivity supplies the necessary prefixes and suffixes in both orientations. Define \(\phi(x)=0\) for old physical labels.
+
+For a hidden pair v,v*, reverse a prefix reaching v and mate every literal in it. The actual paired comparison arcs give a true suffix from v* to the original old source's sink. In this suffix the weight of the hidden states strictly after v* is \(\phi(v)-c_i\), since the original final visit v is excluded. Concatenate any prefix reaching v*. Orthogonality implies
+\[
+ \phi(v^*)+\phi(v)-c_i=0.
+\]
+Hence \(c_i=\phi(v)+\phi(v^*)\).
+
+For a comparison p--q between hidden poles, the arc p→q* extends a prefix to p with one additional paid visit, so \(\phi(q^*)=\phi(p)+c_{i(q)}\). Substitute the just-established pair identity for q to get \(\phi(p)+\phi(q)=0\). If the comparison joins old x to hidden q, the one-hop prefix x^+→q* has weight \(c_{i(q)}\), so \(\phi(q^*)=c_{i(q)}\), and again \(\phi(q)=0=-\phi(x)\). Old-old comparisons are forbidden in the B5 model.
+
+### 1.2. Every potential annihilates all walks
+
+Conversely let such a pole potential be given and define c by the pair sum. From any old or hidden current physical pole u, a comparison u--q followed by traversal of the matched pair q,q* contributes
+\[
+ c_{i(q)}=\phi(q)+\phi(q^*)=\phi(q^*)-\phi(u).
+\]
+This telescopes along the old-demand literal walk. The initial old potential is zero. The final comparison from the last hidden pole to an old sink forces that last pole potential to be zero. Thus the weighted visit sum is exactly zero. This argument includes walks with repeated SCC vertices and cannot introduce old transit.
+
+### 1.3. Dimension
+
+On a connected comparison-only component, the signs of the potentials are forced to alternate along all edges. If the component contains an old vertex, all its potentials must vanish. An odd comparison cycle also forces all potentials to vanish in characteristic different from 2. Every hidden-only bipartite component provides exactly one scalar degree of freedom, independent of other comparison components.
+
+The map from all such potentials to paid-pair c is injective. Indeed, if all pair sums are zero, then the potential also alternates along every matching edge. Every connected component of the full physical graph containing a productive paid pair contains some old vertex (there is a real old prefix), and all potentials then vanish by propagation from an old vertex. Isolated old labels already have zero potential. Thus the orthogonal complement has dimension g and the visit span rank is t−g.
+
+This proves an exact finite-dimensional structural result about the infinite family of old-demand walks. It does NOT claim the count vectors of only simple paths have the same span in arbitrary SCC situations; nor does full walk-span rank alone establish local injectivity of a finite number of numerical response entries.
+
+## 2. Boundary walk response interpretation
+
+Assign each physical bank a formal variable \(x_i\) used in either orientation; every comparison edge has unit weight. For an old pair (a,b), its formal response is the sum over all finite literal walks a^+→b^- of the monomials \(x^{\nu(W)}\). There are finitely many walks of any bounded total visit count, because no old transit or old-old comparison allows free steps and the physical graph is finite. Thus these are well-defined formal power series, also convergent analytic functions for all positive x sufficiently small. Mate reversal makes the responses symmetric; an entry is nonzero exactly on a demanded unordered edge.
+
+For any pole potential from Section 1, scale real positive bank weights by \(x_i\mapsto x_i\exp(\lambda c_i)\). Every individual walk weight is preserved, so every formal/analytic response is preserved. Conversely if such a one-parameter multiplicative scaling preserves all formal series, for every monomial with nonzero coefficient its exponent vector must be annihilated by c (all coefficients are nonnegative walk multiplicities and equality is formal; a single scaling for all real λ implies exponent zero). Thus the dimension of the exact multiplicative bank-weight gauge space is g. This is the scaling invariance statement, not a general full nonlinear identifiability theorem.
+
+## 3. A genuinely optimal physical gauge: grouped cycle blow-ups
+
+Let k≥5. Put k nonempty old groups G_0,...,G_{k-1} around the old circle in this cyclic order, each group consecutive and of size at least 2. The exact old demand graph H has all edges between neighboring groups G_i and G_{i+1} (indices modulo k), and no other old edges. There are no edges within groups. We prove independently that its minimum paid price in this fixed circular order is k, and that the natural k-bank realization is reach-saturated. In particular for every even k≥6 it has an unavoidable gauge in the saturated comparison-minimal Hasse/cover representation, although redundant comparison edges in other representations may break it.
+
+### 3.1. Actual construction
+
+Use k matched pairs f_i+,f_i−. Embed their contracted physical vertices at the corners of a small convex k-gon inside the old disk. Connect the inner poles f_i−--f_{i+1}− by the sides of that inner polygon, and connect each f_i+ to all the old terminals of G_i by a fan in its own exterior sector. Concentric near-circular placement suffices; old group sizes are realized by placing their boundary roots in a small disjoint arc and fanning within it. Both inner-neighbor incidences occupy one contiguous rotation block and the group-fan incidences occupy the complementary block. Thus split each contracted vertex inside a small disk into its two poles and matching edge, with no intersections. The construction is actual physical planar geometry with no old-old comparisons. The native replay gives exact integer convex positions, segment checks and the pole rotations for two-point groups; larger groups can be added as same-sector fan leaves.
+
+From an old root of G_i the literal arc reaches f_i−, then an inner comparison followed by the match reaches f_j+ for exactly j adjacent to i, then the only literal options are old sinks of G_j. There are no other transit routes, and no hidden cycles in this witness's positive/negative literal graph. Thus the old support is exactly H with no old self. The hidden signatures are
+\[
+ C_i^-=(G_{i-1}\cup G_{i+1},\,G_i),\qquad
+ C_i^+=(G_i,\,G_{i-1}\cup G_{i+1}),
+\]
+where the first component lists old sinks, the second old origins. All SCCs are singleton and the only strict hidden reaches are \(C_i^-\to C_j^+\) for adjacent i,j. The inclusion-product condition from global saturation is exactly this same relation: distinct groups are disjoint, the neighbor-union sets of distinct cycle vertices are different and both contain exactly two macro groups, and \(G_j\subseteq G_{i-1}\cup G_{i+1}\) exactly when adjacent. Thus this witness is reach-saturated and has paid price k.
+
+### 3.2. Exact global lower bound for arbitrary curved physical witnesses
+
+We give an independent proof not assuming any old blow-up pricing formula. Fix a center group G_i, choose two distinct old roots b_1,b_2 in that group and arbitrary roots u∈G_{i-1}, v∈G_{i+1}. Since the group blocks are consecutive, their cyclic order (after possible reversal) allows a choice of two requested edges from u/v to different b roots with alternating endpoints. E.g. in order u,b_1,b_2,v the pairs u-b_2 and v-b_1 alternate. Both requested old-edge literal carriers exist in any witness. Select simple literal paths. Their projection to physical matching/comparison routes is simple up to truncations: no old transit, no repeated literal states after erasure, and no visits to both mates of any paid pair (a reachable old origin seeing both mates would reach itself by contraposition). The two physical carriers must intersect by Jordan separation. Their four old endpoints are distinct, so the meeting is in a hidden physical pair or a comparison edge incident to one. At such a pair the two oriented carriers visit the same or opposite literal state. If opposite, splicing by true literal contraposition gives both forbidden old demands between u and v and between b_1 and b_2: the former groups are not adjacent in a cycle k≥5, and the latter share a group. Therefore the meeting is in the same literal state. Its productive SCC signature has both b roots in A and both u,v in B (or the swapped mate signature), by literal prefixes/suffixes. This is a paid signature centered at G_i with both neighboring groups represented on the other side.
+
+For any productive SCC in any actual witness, its old signature rectangle A×B consists solely of required edges and has disjoint sides. In the cycle blow-up, the sets of macro groups represented in A and B cannot both have at least two members, because that would exhibit a 4-cycle of distinct macro groups in C_k, impossible for k≥5. The signature forced for group i has two distinct groups G_{i-1},G_{i+1} on one side and G_i on the other. It can therefore be centered only at group i; their unique common macro neighbor is i. The mate signature just reverses sides. Hence the productive SCC orbits forced by the k different center groups are all distinct physical bank orbits. Each consumes at least one paid pair. Thus t≥k for every actual realization in the prescribed circle, independent of topology beyond the Jordan obstruction and literal path semantics. Together with the construction, t=k.
+
+### 3.3. The exact signature family and the comparison-minimal canonical gauge
+
+In any minimum witness of price k, the k forced distinct SCC orbits must each contain exactly one actual paid pair. For each i the center bank is unique. Repeat the preceding alternating carrier argument with every choice of distinct b roots in G_i and arbitrary u,v from its two neighbors. Every such forcing meeting must use that same center SCC orbit. Consequently its center side includes all G_i roots and its other side includes all roots of both neighboring groups. The no-C4 property and exact H forbid enlarging either side further. Thus the entire signature family of every minimum witness is precisely the above family (up to mates); no other productive banks are available.
+
+If this minimum witness is also globally reach-saturated, all strict hidden reaches are exactly \(C_i^-\to C_j^+\) for neighboring macro vertices, by product inclusion. These are cover relations without an intervening hidden literal. Each necessitates a direct physical comparison between f_i− and f_j−, and one such edge supplies the two reversed arcs. The primitive old ports must connect old G_i to f_i+ to reach its minimal hidden state \(C_i^-\). All other possible old comparisons go directly to an already reachable neighboring \(C_j^+\) and are redundant for old and hidden reach, because the mandatory ports and neighboring cover edges already provide them; hidden comparisons beyond the listed covers are excluded by the actual signatures (tautological self arcs, if admitted, are redundant). Therefore a comparison-minimal saturated optimum, in particular the exact old-minimal/Hasse representative, has precisely the comparison graph just constructed, up to parallel redundant copies and physical embedding.
+
+The comparison-only graph has one inner component C_k formed by the f_i− poles, with no old vertex, plus k old-anchored fan components. For even k the inner component is bipartite, so g=1. For odd k it is not bipartite and g=0. In the even case, every old demand path between neighboring groups visits exactly its two adjacent center banks, whose response monomial is \(x_i x_{i+1}\). Alternately multiplying the x_i by \(e^\lambda,e^{-\lambda}\) leaves all old responses fixed. The visit-vector rank is k−1, agreeing with Section 1. It is exactly k for odd k over characteristic different from 2. Disjoint copies of the even-cycle construction in disjoint boundary sectors give independent gauges and a linear-sized total gauge defect in comparison-minimal saturated optima; there is no need for a limiting or approximate example.
+
+The comparison-minimal qualification is important. A different saturated optimum may add redundant old comparisons in available exterior sectors and thereby anchor the inner comparison component, breaking this exact gauge. We do not assert that no optimal witness admits identifiable weights. We refute the claim that minimum price and reach saturation by themselves, or even their canonical Hasse/cover representation, imply full matched-bank parameter identifiability. We also do not claim priority over any more general cycle/blow-up price result; the lower bound here is fully re-proved from actual split-pole geometry.
+
+## 4. Independent actual walk-span controls
+
+The standalone JavaScript replay computes the connected components of the comparison-only graph and bipartition/old-anchoring status, with explicit c gauge vectors. It independently computes the span of ALL old-to-old walk counts over the two prime fields 101 and 103, without using the comparison-component formula in that algorithm. Specifically maintain, at every literal reachable from an old source, a Gaussian basis of augmented vectors (visit vector,1). An arc to a hidden target adds the last coordinate to its bank's coordinate; to an old sink it adds nothing. This is a linear transformation, so propagate a newly independent vector only; the finite process terminates in dimension≤t+1 at each state and its closure is exactly the span generated by actual finite walks. For each reached old sink drop the augmentation coordinate and take the combined rank. Self reach is checked absent. This independently checks the theorem even with directed literal cycles (unbounded walks), not merely enumeration of a few simple paths.
+
+The default native replay includes exact macro-cycle physical witnesses k=5,...,20 (all inner polygons, matching poles and old roots checked with integer determinant geometry and actual rotation/BFS); four exact double-slim grid controls; ten actual alternating-SCC-cycle controls; five earlier arbitrary/gadget witnesses; 350 arbitrary normalized physical controls. All 385 stocks match the formula in both prime fields, 770 exact rank checks, 5,826 actual source-span runs, 39,806 propagated literal-basis vectors, 34,644 arc propagations, 17,540 reached-sink basis records. There are 1,329 paid banks in these controls, 17 free components total, rank sum 1,312, and 14 stocks with nonzero defects. The cycle family alternates rank k for odd k with k−1 for even k. No optimality claim is made for the arbitrary normalized controls.
+
+## 5. Research implication
+
+The potential/gauge characterization explains why a bank-only boundary measurement may be insufficient even for exactly minimum physical formations. A stronger future inverse-problem direction would use comparison-edge parameters as well as matched-bank weights, modulo local pole scalings, and seek a reduced-network dimension theorem appropriate to signed plane matching geometry. This is analogous in spirit to planar directed/undirected network inverse problems and circular split/rectifier models, but their ordinary graph costs, orientation or positivity hypotheses do not immediately apply here. Whether an appropriate generic boundary-response dimension ≥t_min, implying the natural sharp t_min≤m conjecture, remains open. The present theorem is the exact gauge component necessary structure and its actual minimum counterexample, not that conjecture or its proof.
