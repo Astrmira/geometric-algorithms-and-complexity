@@ -1,0 +1,208 @@
+{
+  "counter": {
+    "D": 2,
+    "E": [
+      0,
+      1,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      3,
+      0
+    ],
+    "P": [
+      [
+        0,
+        13716
+      ],
+      [
+        1,
+        17515
+      ],
+      [
+        2,
+        2214
+      ],
+      [
+        3,
+        25928
+      ]
+    ],
+    "rows": [
+      {
+        "axis": "x",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "forced": [
+          0
+        ],
+        "level": 0,
+        "mask": 5,
+        "min_weight": 9
+      },
+      {
+        "axis": "x",
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "forced": [
+          0,
+          1
+        ],
+        "level": 1,
+        "mask": 7,
+        "min_weight": 13
+      },
+      {
+        "axis": "y",
+        "edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "forced": [
+          3
+        ],
+        "level": 0,
+        "mask": 12,
+        "min_weight": 9
+      },
+      {
+        "axis": "y",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "forced": [
+          3
+        ],
+        "level": 1,
+        "mask": 14,
+        "min_weight": 13
+      },
+      {
+        "axis": "y",
+        "edges": [],
+        "forced": [
+          0,
+          1,
+          3
+        ],
+        "level": 2,
+        "mask": 11,
+        "min_weight": 20
+      }
+    ],
+    "states": [
+      {
+        "i": 0,
+        "j": 1,
+        "rank": [
+          0,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "rank": [
+          0,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "rank": [
+          0,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "rank": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "rank": [
+          1,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "rank": [
+          1,
+          2,
+          3,
+          0
+        ]
+      }
+    ],
+    "t": [
+      0,
+      1,
+      3,
+      0
+    ]
+  },
+  "stats": {
+    "abstract_allocations": 141,
+    "abstract_rejects": 259,
+    "allocations": 220,
+    "common_edges": 5304,
+    "common_vertex_orders": 6230,
+    "erasures": 7920,
+    "nonzero_erasure": 2478,
+    "optimal_interval_erasure_checks": 5280,
+    "pairs": 1957,
+    "stocks": 220,
+    "substocks": 2640,
+    "sweep_rows_columns": 2386
+  }
+}
