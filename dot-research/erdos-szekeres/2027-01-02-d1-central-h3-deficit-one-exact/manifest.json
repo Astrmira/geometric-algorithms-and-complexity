@@ -1,0 +1,231 @@
+{
+  "scope": "Actual n21, central K≤6,d1,a=b3,C-height exactly3, augmented δ=20−|A|−|B|+|Z|≤1 excluded. δ subset not hereditary. Does not prove all h3.",
+  "dependencies": [
+    "../2027-01-02-d1-two-track-full-boundary-bridge/proof.md",
+    "../2027-01-02-d1-central-h2-three-outer-short-proof/combined-closure.md"
+  ],
+  "proof": "proof.md",
+  "small_sources": {
+    "central_h3_one_deficit.py": {
+      "size": 3151,
+      "sha256": "9f38794bdc297d03f72bb1abb9ce030f519eefc22c94173448e61a6ee38c0bd5"
+    },
+    "central-h3-one-deficit-cases.json": {
+      "size": 1512,
+      "sha256": "8b3509cc2b9bb9297c11f68e396fe3f7122512e932aced9d32de13b2f2a19c40"
+    },
+    "central_h3_reduced_rank.py": {
+      "size": 9894,
+      "sha256": "8e9cf77007e5bc2614d71de264b0edf73c36121154a30bb080e3a76110f960e1"
+    },
+    "central-h3-reduced-0-6-light.json": {
+      "size": 604,
+      "sha256": "75f28fd1db481530ce05dde95a9d252202cc6371b8746b4b62c5fa517030071a"
+    },
+    "central_h3_one_deficit_solve.py": {
+      "size": 2364,
+      "sha256": "e4b53d3347f2cb87fd68af4621430fbfc646f8db82e1f9d90d566cefdc34e3c4"
+    },
+    "central-h3-one-deficit-results.json": {
+      "size": 3592,
+      "sha256": "f620ebb1a0c3939e7ef42e4a2ff0bd97a5a60ec7501b0dd9a7a21e77d825d37a"
+    },
+    "rebuild_h3_one_deficit.py": {
+      "size": 2709,
+      "sha256": "09447a8ed542ea942fe90fc5b40b5dfd10f8499ee6048b04f3485ba3c237e1c2"
+    },
+    "rank_rup_monotone_fast.cpp": {
+      "size": 2918,
+      "sha256": "34d8a2abced4cc5aaaf616f6eca1113a574d8a81f8b7c85715f68e84ee4d5dd2"
+    }
+  },
+  "run": "run.sh",
+  "cases": {
+    "total": 1260,
+    "two_track": 1140,
+    "outer_track": 108,
+    "residual": 12,
+    "symmetry_orbits": 6
+  },
+  "original_cnf": {
+    "vars": 188461,
+    "clauses": 1042762,
+    "sha256": "3b46cccd2bbccdceba4b3c41e23d27503eb44a5acd628e764004e18f0b2930d9"
+  },
+  "raw_proofs_and_units": [
+    {
+      "central-h3-one-deficit-0.cnf": {
+        "size": 3529800,
+        "sha256": "815a9e32f944b74cd108056aefeedae9e390e0e02d232bac3908f983eac16fb7"
+      },
+      "central-h3-one-deficit-0.drat": {
+        "size": 976877,
+        "sha256": "de4e2932da43f3f88147352e8e944b8b5d111163b2b3b5a27d3ffe18e7d78084"
+      },
+      "rup": {
+        "size": 2711,
+        "sha256": "9f456457b4b15c9c3ddd9ab2bcf6d4c4a08cef5ab183ab39c6b9f889636013a0",
+        "additions": 121
+      },
+      "rup.gz": {
+        "size": 1035,
+        "sha256": "2f70175eb9cdff4967222b407c24b3acdc7227e265e6c2c632f4810c9ce51420"
+      },
+      "central-h3-one-deficit-0.units.json": {
+        "size": 1026687,
+        "sha256": "61591641f65e4fdb9e0bc32598b794cef4c5993b22c6145c10887d68b7ac5723"
+      },
+      "units.gz": {
+        "size": 312471,
+        "sha256": "076d4804c2dac708223eaa11c4d431b95333e0c4a144de6425aab5d451a422ba"
+      }
+    },
+    {
+      "central-h3-one-deficit-1.cnf": {
+        "size": 3634844,
+        "sha256": "31f32abc2c50bb7f0ec1dd50ad6847987cafc0c889c15c08690b360c3fba1572"
+      },
+      "central-h3-one-deficit-1.drat": {
+        "size": 197,
+        "sha256": "509feed6e79de9a41ae2fc82e8ec84bff862e8d89a60523e9d2a442bc3bf2d52"
+      },
+      "rup": {
+        "size": 197,
+        "sha256": "509feed6e79de9a41ae2fc82e8ec84bff862e8d89a60523e9d2a442bc3bf2d52",
+        "additions": 15
+      },
+      "rup.gz": {
+        "size": 118,
+        "sha256": "191a30cdf7746e2a47d6fcfa3cc8b1e88ed24d1b6028d6e012af9f7748b92f27"
+      },
+      "central-h3-one-deficit-1.units.json": {
+        "size": 1025428,
+        "sha256": "916448a27267c28b96cfdae581ca6c5b5ab104146fb8582590e659d68517bb3b"
+      },
+      "units.gz": {
+        "size": 313836,
+        "sha256": "2518f001240322054da056425860f7a5b9f41e5f3a1fd0094b071b17049c1dc8"
+      }
+    },
+    {
+      "central-h3-one-deficit-2.cnf": {
+        "size": 3732661,
+        "sha256": "e0cadf4571baec839874eb96228d38cfe545b97ed61feb88cce3d1ad56bf5872"
+      },
+      "central-h3-one-deficit-2.drat": {
+        "size": 46315,
+        "sha256": "fd9fee0b56b9df1b6e576136d76e5dbdc232f31b375d4a3d69070cadbbb29d55"
+      },
+      "rup": {
+        "size": 3862,
+        "sha256": "c00c0bab0e59d06dcf2b64ff330bdcf7b513c2ece7f609361edafc19b7c02eff",
+        "additions": 169
+      },
+      "rup.gz": {
+        "size": 1440,
+        "sha256": "3ebd5d233cac91666f8fdcaf464d4e8a67d2994f890771ea104bfee1073d327a"
+      },
+      "central-h3-one-deficit-2.units.json": {
+        "size": 1017379,
+        "sha256": "003cf7bc2fc7a8c52c3c4afcca7e69488a9ed47106715e2eba392af853592793"
+      },
+      "units.gz": {
+        "size": 310410,
+        "sha256": "9aa31b8ad2c664df444c0e816deb76823996951799192aad4af2ad3d50dab92a"
+      }
+    },
+    {
+      "central-h3-one-deficit-3.cnf": {
+        "size": 4471327,
+        "sha256": "43fbba7d3004c12d90445d74d3e2d90cb3ff4d6785144a17eb134f1092067415"
+      },
+      "central-h3-one-deficit-3.drat": {
+        "size": 20981,
+        "sha256": "7ffca8ff20025af252d07375430334d0b7f8926960e4a413abb9bb7649c17779"
+      },
+      "rup": {
+        "size": 1952,
+        "sha256": "d64b21fac60124bf1abbe3e7920982c454c18badd6790886f9fe2fb7750cc257",
+        "additions": 74
+      },
+      "rup.gz": {
+        "size": 764,
+        "sha256": "a1f420c51889fa55eac328f4b27fd729248ff8d2c73a5fd50274e1d9c2b1bd4e"
+      },
+      "central-h3-one-deficit-3.units.json": {
+        "size": 978278,
+        "sha256": "fcd642552301ce64c25a422e073f3315241377a3809665e80e025646943b63c8"
+      },
+      "units.gz": {
+        "size": 299962,
+        "sha256": "160d98cef11d1a4c11a4b516eed8c07f8c5b093c5bf76f82ea29c637aa68b553"
+      }
+    },
+    {
+      "central-h3-one-deficit-4.cnf": {
+        "size": 3730705,
+        "sha256": "40a04f6c0fe28b39bab69c1beae734e3e177394e4092a8f3cf1fc6a3b8e510fb"
+      },
+      "central-h3-one-deficit-4.drat": {
+        "size": 466776,
+        "sha256": "0f7b8f78039953863add7f6b313d9c32ee7ecd53efb7dc5374981daa890a44b3"
+      },
+      "rup": {
+        "size": 8935,
+        "sha256": "960db38508221485d7ae2cd1fba3a3467917d4c52a2a5b0be5cfc84c7468262d",
+        "additions": 327
+      },
+      "rup.gz": {
+        "size": 2998,
+        "sha256": "d76533c581ca9c5f2227f36dde062413c0f47a214de7e7e4951c745aac08d1d2"
+      },
+      "central-h3-one-deficit-4.units.json": {
+        "size": 1018039,
+        "sha256": "33932eda2a0444d6cf9b3370f31ce66bb12903b33bca7b72710ca0fd940ea492"
+      },
+      "units.gz": {
+        "size": 311007,
+        "sha256": "f1c89ac496bf15d34b4a2a2893ab382599969b4623557ce4bc16b38abd1d2ec4"
+      }
+    },
+    {
+      "central-h3-one-deficit-5.cnf": {
+        "size": 3779081,
+        "sha256": "bae6c9166e9f1560c2f01accab2c498da5ab01cbc8c82aa20f1cc0e72753ff7f"
+      },
+      "central-h3-one-deficit-5.drat": {
+        "size": 898627,
+        "sha256": "89e462d10a20bd63a8d7fcc8c32d126ce9da38d58d3b9933961efd9fea312794"
+      },
+      "rup": {
+        "size": 6313,
+        "sha256": "ad9e5cb019eb458e63d95dde483cead095d436ca52dee423a43cbf260993e86f",
+        "additions": 259
+      },
+      "rup.gz": {
+        "size": 2318,
+        "sha256": "b6562f81b56c0acec79ad7913c0815a3ac23fe2a4965375132607c9ac3ac6590"
+      },
+      "central-h3-one-deficit-5.units.json": {
+        "size": 1016159,
+        "sha256": "d6c8271172a570d9bf7feb928607a90b7614eed60ac8780ff1435f78d73f995c"
+      },
+      "units.gz": {
+        "size": 310916,
+        "sha256": "a3b442f5502d3d5f3deb663e1f1c45508c47e0de3effabe093fe3b91804775e2"
+      }
+    }
+  ],
+  "independent_verification": {
+    "original_and_six_reduced": "SIX H3 ONE-DEFICIT REDUCTIONS VERIFIED; original+six full DIMACS SHA match and all recorded units independently verified",
+    "RUP": [
+      "MONOTONE RUP PASS records 45596 additions 120 ignoredDeletes 45476 baseUnits 9021",
+      "MONOTONE RUP PASS records 14 additions 14 ignoredDeletes 0 baseUnits 9319",
+      "MONOTONE RUP PASS records 2318 additions 168 ignoredDeletes 2150 baseUnits 13979",
+      "MONOTONE RUP PASS records 1033 additions 73 ignoredDeletes 960 baseUnits 10304",
+      "MONOTONE RUP PASS records 21972 additions 326 ignoredDeletes 21646 baseUnits 6995",
+      "MONOTONE RUP PASS records 42607 additions 258 ignoredDeletes 42349 baseUnits 17607"
+    ]
+  },
+  "note": "Native compressed unit lists and additions-only proof streams retained. Gzip proof streams complete, checker stops at verified conflict prefix. Deterministic no-solver reproduction; PySAT 1.9.dev28 cardinality encoder only."
+}
