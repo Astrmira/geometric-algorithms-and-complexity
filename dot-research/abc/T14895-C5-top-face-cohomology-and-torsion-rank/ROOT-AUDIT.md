@@ -1,0 +1,3 @@
+# Root independent proof audit
+
+Source manifest and both file hashes verified before internal dependency citations were made publication-safe. Reviewed ambient retract restriction, twisted Thom and open/closed compact support sheaf sequence, Poincaré duality only on open manifold strata, rank-one monodromy coinvariants, component argument, UCT/Alexander lower barriers, actual trace-one PSD faces and trace-zero spectral sandwich SO(3)/V4, and simplex products. Analytic proof-only packet; no empirical control or external-priority claim. The all-(j,k) equality is explicitly an unproved conjecture; exact H1 threshold and the listed higher families are theorems.
