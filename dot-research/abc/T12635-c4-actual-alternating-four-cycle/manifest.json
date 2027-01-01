@@ -1,0 +1,27 @@
+{
+  "schema": "c4-actual-alternating-fourcycle-v1",
+  "scope": "Exact genuine physical alternating 4-cycle witness on radial cos3 tangent and positive e=1e-6,1e-4; strict continuum support via exact Gaussian-rational division. Not open cycle measure.",
+  "dependencies": [
+    "c4_multibranch_fourcycle_critical_pressure_final",
+    "c4_tangent_cos3_pair_probability_final"
+  ],
+  "native": "python check.py; python ray_check.py",
+  "files": {
+    "proof.md": {
+      "sha256": "87cc8824a8109b0d63e13ee33ddc4f3cfa29be6872dc9eb57592af9b073ec01e",
+      "bytes": 3941
+    },
+    "check.py": {
+      "sha256": "6069fa1d4a818618dc7ddec5e854220653efcae86bc28faf2e0b1d9c705ae3a9",
+      "bytes": 6552
+    },
+    "ray_check.py": {
+      "sha256": "eff0083cdaa74457c334815ce9ad6b29250a127d2b64be314391800bb7254f2d",
+      "bytes": 785
+    },
+    "result.txt": {
+      "sha256": "0e4b826bced973bb44bf3a01b37e4cc567cd1076e99c7dccd54d6a8a3b7c4e48",
+      "bytes": 460
+    }
+  }
+}
