@@ -1,0 +1,30 @@
+{
+  "title": "C4 exact infinite thin-strip automata, physical 6/5 strip, and global C<=1/11",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 16911,
+      "sha256": "3560aa9a8a4c23530ea6ddb53cad0a2003aebd51d96a5eca5886cbffff78ec54"
+    },
+    "check.py": {
+      "bytes": 11410,
+      "sha256": "e3f76e2daa9589ccb1587c4e467f38a1e6ff47e755495e3c41bf5c1b0079e25b"
+    },
+    "potential.json": {
+      "bytes": 11645,
+      "sha256": "9fa40ebc978113e6d1710f136474e9f43821c84960c2b1f751c2d4110bd2398c"
+    },
+    "results.txt": {
+      "bytes": 1543,
+      "sha256": "029450f277f09867c9a328cf7d8ca1ebfd6fdf54bb0fda592ddf0299088f0e22"
+    }
+  },
+  "dependencies": {
+    "c4_width_debt_separator_upper_final/manifest.json": "e2342c9d9e0f253231b1cd36c0b166ee871398d3848cc151ac5a83e05e57af19",
+    "c4_finite_flag_guillotine_potential_final/manifest.json": "858360ae8239c7ed1d13c5497fa9ff0faa499a43a77f72b304e5051908652cf9",
+    "c4_higherjet_stationary_tuning_global_gap_final/manifest.json": "83c0349cbf19ae53d905ee878db950f3a08278db55319eead743ca241344dd44",
+    "c4_hierarchical_triple_type_lower_final/manifest.json": "9e1169601b72da6957697fc78b97862017b814449dd12e76518043c7eee4bb40"
+  },
+  "execution": "python3 check.py; compare results.txt (standard library only; Dijkstra integer costs, all certificates exact)",
+  "scope": "exact fixed-height abstract all-rectangle width-debt automata h=2,3,4,5; true five-row physical limiting 6/5 strip counterexample to naive rectangular 1/6; all physical packs P<=2/11 padded area−8/11; global conic C<=1/11; global analytic gap refined; not sharp C proof"
+}
