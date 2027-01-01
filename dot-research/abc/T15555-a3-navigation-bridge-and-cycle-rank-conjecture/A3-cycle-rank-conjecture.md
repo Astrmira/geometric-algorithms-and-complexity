@@ -1,0 +1,15 @@
+# A3 unit-price Delaunay cycle-rank conjecture (2027-01-01)
+
+Status: **bold conjecture**, not a proved universal bound, and not a statement about Euclidean length.
+
+Let P be any finite planar stock of n≥2 distinct sites with all unordered distances distinct, no three collinear, and no four concyclic. Let U(P) be the minimum UNIT edge count of an undirected graph with a strictly distance-decreasing neighbor toward every other site from every source. Let D(P) be the minimum count subject to each available edge having an actual strictly empty circle through its endpoints. This is finite: the strong Delaunay graph's Voronoi halfspaces already give an improving neighbor at every non-target source. Navigation graphs are connected, so β=U−n+1 is the cycle rank of every optimal unrestricted graph.
+
+**Conjecture.** D(P)≤2U(P)−n+1, equivalently D−U≤β. The geometric price of replacing arbitrary navigation shortcuts by strictly empty-circle edges is paid entirely by the independent cycles of a count-optimal graph, with at most one extra edge per cycle. Bridges cost nothing.
+
+Why this is deep/natural: instead of a uniform multiplicative Delaunay restriction bound, the topological excess β controls the loss, even for stock sequences whose graph is almost a tree. A proof would uncover an unexpectedly tight relation between all-target greedy path geometry, planar Voronoi structure, and first homology of finite graphs. It would give a price bound varying with structural redundancy rather than dimension alone; e.g. if U=n−1+o(n), D/U→1. It applies to arbitrary point stocks, not a chosen witness family.
+
+Known sharp example: the separate exact theorem packet A3-unit-delaunay-restriction-five-and-family/ constructs 5m-label rational strict-general-position stocks with U=C=6m−1 and D=7m−1. Then β=m and D−U=m, giving equality for all m. This is a genuine geometric realization, not an abstract graph. Its count loss remains after imposing plane straight drawing, although the unrestricted optimum is already plane.
+
+Partial rigorous support: every bridge of ANY strictly navigating Euclidean graph (even allowing distance ties and any ambient dimension) is the unique shortest edge across its cut and has a strictly empty diameter ball; see independent proof A3-navigation-bridge-cut-minimum.md. In particular β=0 gives D=U=n−1. This does not imply a cycle-by-cycle replacement argument: a navigating cycle can itself have several non-Delaunay edges, and an optimum need not preserve its exact navigation paths. The related equality claim must concern the best Delaunay-restricted graph, not the edge count of an arbitrary repair strategy.
+
+No general proof at β≥1 is claimed. A counterexample must be an actual finite geometric stock, preferably strict GP, with both exact optimum prices and D−U>U−n+1. Random non-counterexamples and small finite inventories have no force as evidence of a universal theorem. This conjecture is separate from the original A3 Euclidean-length ratio and its known failure modes.

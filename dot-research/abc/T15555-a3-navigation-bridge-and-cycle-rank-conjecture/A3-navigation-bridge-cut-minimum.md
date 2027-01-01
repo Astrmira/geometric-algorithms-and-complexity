@@ -1,0 +1,15 @@
+# Every bridge of a strict Euclidean navigating graph is cut-minimum (2027-01-01)
+
+**Lemma.** Let P be finite distinct Euclidean sites in any ambient dimension and G an undirected strictly navigating graph: for all s≠t in P, G includes a neighbor of s strictly closer to t than s is (ties in other distances allowed). If ab is a bridge, write A,B for the components of G−ab containing a,b respectively. Then
+                         ||a−b|| < ||x−y||
+for every pair x∈A,y∈B except x=a,y=b. Thus ab is the unique shortest edge crossing this cut of the finite Euclidean complete graph, belongs to every Euclidean minimum spanning tree, and its closed diameter ball contains no third site. In the plane it is a strong Gabriel and strong Delaunay edge, without any general-position assumptions.
+
+Proof. Strict navigation can be iterated into a finite path to the target because each next distance is strictly smaller, so no vertex can be revisited. In particular G is connected. For x∈A and y∈B, take the strict navigating path x→y. It must cross the bridge a→b, entering a before crossing, so ||a−y||≤||x−y||, strict when x≠a. In the navigating path y→a, the last crossing is b→a; hence ||a−b||≤||a−y||, strict when y≠b. Combine. The ordinary MST exchange cut property now gives ab in every MST. If z other than a,b belongs to the closed diameter ball, the triangle squared identity
+               (z−a)·(z−b)≤0
+implies each of ||z−a|| and ||z−b|| is strictly less than ||a−b|| (since the other squared distance is positive). Regardless of whether z∈A or z∈B, one of these shorter distances contradicts the strict cut minimum. Hence the ball is strictly empty of other sites, making this very diameter sphere an actual Delaunay witness. QED.
+
+**Consequence.** If the unrestricted minimum UNIT edge count is U=n−1, an optimal graph is a tree and all its edges are such bridges. It is therefore an MST and an actual strong-Delaunay graph. The Delaunay-restricted count is exactly D=U=n−1. This proves the zero-cycle-rank endpoint of A3-cycle-rank-conjecture.md even without generic distinct-distance assumptions, whenever a tree navigates. It does not prove the converse that every MST navigates.
+
+**Further immediate articulation fact.** If v is an articulation separating components A and B of G−v, then for x∈A,y∈B strict navigating paths each way pass v, so ||v−x||<||y−x|| and ||v−y||<||x−y||. For any fixed y outside a branch, the affine squared-distance difference ||c−y||²−||c−v||² stays strictly positive for all c in the convex hull of the other branch together with v (including c=v). Thus any strict empty-circle or sphere witness for a pair in the latter branch, whose center lies in that convex hull and whose emptiness includes v if v is not an endpoint, survives against all y of the former branch. This is only a center-restricted transfer, not a claim about all local hull-edge circles.
+
+This short lemma follows directly from strict monotone paths; ordinary MST cut properties and Gabriel relations are standard. It supplements, rather than replaces or reclaims, independent A3 plane bridge-cut preservation work.
