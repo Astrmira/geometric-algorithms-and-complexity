@@ -1,0 +1,3 @@
+# Root audit
+
+Checked actual common-helper rectangle hypotheses and frontier, hidden source-source DT guide triangle transfer using a shared improving helper and fixed blocker endpoints, preserves all assigned rows; hull diameter ≤6R per rectangle, merge group k yields O(β k² R). Native independent common replay 509 graphs, 241 applicable blocks, 12 hidden source guide cases and 1,251 unpaid rows; exact minimum rectangle replay 303 graphs, 257 unpaid blocks, 529 selected rectangles, 2,084 rows and 11,338 plane checks. d histogram 1:75,2:116,3:44,4:20,5:2. The bound is parameterized O(Σ β R Σk_j²), no constant d or overlap assumption for arbitrary stocks and no universal linear proof.
