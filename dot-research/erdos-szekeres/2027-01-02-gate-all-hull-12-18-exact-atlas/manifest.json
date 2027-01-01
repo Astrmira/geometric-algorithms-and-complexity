@@ -1,0 +1,55 @@
+{
+  "title": "Exact 26 for two mixed non-dihedral classes (2,12),(2,18)",
+  "files": {
+    "proof.md": {
+      "bytes": 13462,
+      "sha256": "6dd6676b6c588a40a2fda9c3bb410f4ab19d18eb327b0b26f7fac4e62b8bca6a"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "witness.py": {
+      "bytes": 1308,
+      "sha256": "9ddfc9a5f68aa5713aa8cef76444466584840b2eeb244dc2ac826c450f68dd87"
+    },
+    "check.py": {
+      "bytes": 3338,
+      "sha256": "96be9f3d717bfbaaf8071a8f0c23ed25894df818da16f7740dd8a8276bdb2347"
+    },
+    "replay.py": {
+      "bytes": 919,
+      "sha256": "7fc02f4dc8444b2876c14d8b3397bca0881ff65706110e572675c92299b43f29"
+    },
+    "solve-bottom-symmetric.cpp": {
+      "bytes": 10437,
+      "sha256": "0f2f4efaf9e174d56d8dd267f4b87bbacca7fe2358f2a40c445e9784f6e21bc2"
+    },
+    "type-2-12.txt": {
+      "bytes": 270,
+      "sha256": "6eb2b4e7ecaa404bbe9934f0054d60d1badfd2e24f3bfa1af017ed8ff9198637"
+    },
+    "type-2-12.log": {
+      "bytes": 3338,
+      "sha256": "693ef362856ffe90caad259a9028fb5bad63bd0500c28bd8d0758fd638ecd30c"
+    },
+    "type-2-18.txt": {
+      "bytes": 270,
+      "sha256": "adb9ade2d0e122ce52547ec36aeddb9e1ad83ca83371c651a34ab83279b46d9f"
+    },
+    "type-2-18.log": {
+      "bytes": 3334,
+      "sha256": "c020c7543155310a448b99d09c696da3e78d7afbcccf2196a48b428309040804"
+    },
+    "result.json": {
+      "bytes": 60099,
+      "sha256": "3b01567b2592b7187d1998828877ee44dda088cf3323aec2c67f45611edab047"
+    }
+  },
+  "replay": [
+    "python check.py",
+    "python replay.py --type 2 12",
+    "python replay.py --type 2 18"
+  ],
+  "remaining": "(2,10) not claimed"
+}
