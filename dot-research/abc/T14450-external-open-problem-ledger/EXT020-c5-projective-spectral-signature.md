@@ -1,0 +1,3 @@
+# EXT020 — Chordal projective CROSS terminal spectral signature
+
+Adams–Mémoli–Moy–Wang AGT 24 (2024), arXiv:2109.15061 §9 Q6 asks about projective and other manifold thickenings. T16180 proves a general signed-kernel uniform-energy terminal law and exact harmonic sign formulas for all classical projective spaces and OP²; e.g. at p=6 the Cayley plane has terminal VR sphere S^2677 just below A0=30/91. For nonintegral p/2 with finite negative spectrum closed finite/complete can differ at equality. Partial Q6; intermediate scales, intrinsic Čech and intrinsic angle metric not concluded. No novelty claim.

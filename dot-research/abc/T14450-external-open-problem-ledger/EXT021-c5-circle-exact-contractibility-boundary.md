@@ -1,0 +1,3 @@
+# EXT021 — Euclidean circle all-power earliest contractibility boundary
+
+Adams–Mémoli–Moy–Wang AGT 24 (2024), arXiv:2109.15061 §9 Q5. T16190 proves no chordal metric VR_p circle thickening at any h below uniform p-energy is contractible, by finite equivariant Fourier cutoff and cyclic prime-group Borel cohomology. For all finite p, combine T16120/T16155 for the exact boundary and endpoint conventions. Also all finite-negative round spheres noncontractible below uniform energy. Partial all-radii question, not a full intermediate homotopy classification or intrinsic Čech theorem. Infinite-negative connectivity escalation is separately conjectural. No priority claim.
