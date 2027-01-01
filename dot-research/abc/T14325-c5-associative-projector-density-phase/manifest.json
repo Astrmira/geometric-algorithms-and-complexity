@@ -1,0 +1,90 @@
+{
+  "title": "Associative real/complex/quaternion projector fixed-support ordinary-ball density phase",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "3ff571656d2c10a7e1411fca2fe66cff3f193b17c0d31e713350818a6c38c22f",
+      "bytes": 12357
+    },
+    {
+      "path": "control.py",
+      "sha256": "ecb80b2a4e561dbd67176e543488b71fc030d638ba0de01547b1cfdba4526210",
+      "bytes": 6851
+    },
+    {
+      "path": "replay-generation.txt",
+      "sha256": "190dfa956dcd248d5f6782f6fdfe83d80522b89b98d22bd8b1d56deb49244721",
+      "bytes": 996
+    },
+    {
+      "path": "replay-fixed-raw-banks.txt",
+      "sha256": "c501d230031cbb1ade8af851c4a02e20cd3bb24a810a64a24b693108360aeb03",
+      "bytes": 1038
+    },
+    {
+      "path": "raw-00.part",
+      "sha256": "409893e6b83a561905d97a30ff0b1773064dd67db7ada44f0b3935bceb5d1883",
+      "bytes": 26000
+    },
+    {
+      "path": "raw-01.part",
+      "sha256": "cd6ecf90bafc8aae54c57d8b356b8615d61fd04e20c6f4c8ec48449d20bc4e0a",
+      "bytes": 26000
+    },
+    {
+      "path": "raw-02.part",
+      "sha256": "b3e3e5805e1a89ecd25baa168827ff8c347f115960fbb5246f4ee25ff56737d1",
+      "bytes": 26000
+    },
+    {
+      "path": "raw-03.part",
+      "sha256": "64c7636715f6c43c54a7665e035b908c0c6e110bb7e7d79e6ef066b64715d4c0",
+      "bytes": 26000
+    },
+    {
+      "path": "raw-04.part",
+      "sha256": "2c369343aa4a256247758988cb5229719e1694ad0a972cc60315d97d77d057c1",
+      "bytes": 26000
+    },
+    {
+      "path": "raw-05.part",
+      "sha256": "ef32580d2fd7e2d8909423e01611bb1b2834000afac2f0d5345cc2172e206a6e",
+      "bytes": 26000
+    },
+    {
+      "path": "raw-06.part",
+      "sha256": "948b9f17446ffa51676f0f71bf04a828b0bd65d1612248ddecc919258e998cfd",
+      "bytes": 26000
+    },
+    {
+      "path": "raw-07.part",
+      "sha256": "a0136106109e9f8e2a9d273e2a01229779b5146eccf4dbbc81045f4af80486f0",
+      "bytes": 11907
+    }
+  ],
+  "raw_concatenation": {
+    "files": [
+      "raw-00.part",
+      "raw-01.part",
+      "raw-02.part",
+      "raw-03.part",
+      "raw-04.part",
+      "raw-05.part",
+      "raw-06.part",
+      "raw-07.part"
+    ],
+    "sha256": "5ab624af1258a465987f3f5f2a1a92bbc349601a8a0958726e71117bbc0d1742",
+    "bytes": 193907
+  },
+  "native": {
+    "banks": 7,
+    "sites": 77,
+    "witnesses": 1277,
+    "power_checks": 15487,
+    "affine_ranks": 43,
+    "lift_ranks": 7
+  },
+  "scope": "Actual strict ordinary balls in fixed nonplanar analytic supports. All r<m traces; any area-AC limiting same support has o(n^r) exact r-traces for r≥m. Associative algebras only; no free H16 closure.",
+  "source_manifest_sha256": "cddc61055252a2d1ee936c72d9ffca85b74270b7f3170ea7dd5dd622c4982e75",
+  "note": "Source proof contains one internal cross-reference, replaced here with the published T14320 reference; all source hashes retained."
+}
