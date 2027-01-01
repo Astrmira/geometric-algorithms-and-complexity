@@ -1,0 +1,30 @@
+{
+  "title": "C4 nonstationary affine curvature one-arc uniform additive SPD tuning and stationary-atom refinement",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 16785,
+      "sha256": "77243a63622303d4d2588c18af2bc8c78e00f7e94c7dfb4289f12a111bb1225c"
+    },
+    "check.py": {
+      "bytes": 2738,
+      "sha256": "42bc46d25f263061dc93d97a1a802e3c644840a14ef449ed35faf001f6536afe"
+    },
+    "stocks.json": {
+      "bytes": 1567,
+      "sha256": "4fa3b6ed489a25a2f0546552c2ed1223a61ef73baa65d6c8416f6bd56dc59582"
+    },
+    "results.txt": {
+      "bytes": 705,
+      "sha256": "07368d276853ca428b54c526129b7fd587978970c660f6e05b4eb29cbe81fcb9"
+    }
+  },
+  "dependencies": {
+    "c4_global_oval_monotone_rank1_upper_final/manifest.json": "c268329963941fb22677f6960ca253de0e523845d7536b7ef5fc09321f34f628",
+    "c4_balanced_pair_tunability_concentration_final/manifest.json": "309561be9afe9143d732b10cdd879de79ae483c8e66088537e70d619db45da13",
+    "c4_rank1_four_corner_nonadditive_obstruction_final/manifest.json": "44718b183db8a092acbcb9a9fb8bd6be34c0a3ee2156fdad964a2521bd9f6378",
+    "c4_width_debt_separator_upper_final/manifest.json": "e2342c9d9e0f253231b1cd36c0b166ee871398d3848cc151ac5a83e05e57af19"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "uniform arbitrary site gaps near C5 nonstationary affine curvature point exact additive weighted order chosen real SPD slice; global analytic mass upper1/10+b*/40; near1/8 support finite stationary balanced clique; stationary concentration/global exact C open"
+}
