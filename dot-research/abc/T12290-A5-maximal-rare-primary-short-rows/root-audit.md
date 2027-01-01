@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed all short-row high primaries from distinct columns, high tails from other full-row columns, exact slot count and low filling, two exact fairness mixes, and actual full covariance. In particular H/H short row aggregate interaction subtracts j raw primary squares, giving ((j+B)^2−j)/n², so no same-row high cross is discarded. Strict parameter interval and all-n boundary algebra checked. Native full JSON matched 250,219 assertions, 48 genuine PSD controls, 288 full score checks, 192 exact high cross tests and four literal physical arrays. This yields the stated unrestricted lower (8/9 at n=2, tends 2), not an unrestricted upper or optimum.
