@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed exact six-root eligible saturation lemma and inherited annular ribbon-subgraph cover (reference sectors, reduced tree embedding preserving relative rotations), local bottom-source role consistency, variable complete rectangle uniformity, parity and no shared/alternating active cap pair, global pairwise CSP independence and actual cap gluing. All three native replays MATCH, including 1,327,104 local relations and 125 exact doubles with 148 eligible/148 varying, 408 larger lobe stocks, 55 feasible and 96 classes, 32 physical glued rotations. Scope chordless even center, local 0/1 markers, all-size exact cube, not general B5 or price recurrence.
