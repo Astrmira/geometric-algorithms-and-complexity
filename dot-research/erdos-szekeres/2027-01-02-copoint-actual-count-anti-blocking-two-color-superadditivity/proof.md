@@ -1,0 +1,63 @@
+# Exact feasible-count downset closure and anti-blocking volume inequality for arbitrary weighted two-color macros
+
+**Status: proved a stronger invariant than capacity-region packing, for arbitrary-arity macros whose directed class-i relation is total.** The result covers arbitrary finite integer downsets and arbitrary compact anti-blocking convex bodies under a precise face-gluing operation. In actual tropical geometry the operation is exactly the feasible role-count operation. This is not yet the general three-color macro or full Erdős–Szekeres theorem.
+
+## 1. Actual count sets versus capacity relaxation
+
+For a true pair-generic tropical stock X, consider its inflated role-copy clique graph. Let D_X⊂Z_{≥0}³ be the set of all count vectors of actual cliques, including the zero vector; coordinate r is the number of selected copies of role r. It is a downset: delete selected copies to decrease any desired coordinate. Let D_X^+ consist of vectors with all coordinates positive. Its convex hull K_X=conv(D_X) is a compact anti-blocking body (coordinatewise downward closed in the nonnegative orthant).
+
+Every D_X^+ is contained in the previous capacity region F_X determined by pure widths, pair capacities and total clique number. The inclusion may be strict even for four true tropical roots; the integer example
+    (8946,2921,0),(179,2211,0),(6752,3247,0),(5645,6527,0)
+has maximal feasible count vectors (1,2,1) and (1,1,3), hence capacity table [5,4,4,3,3,2,1,0]. The point (1,2,2) satisfies every capacity-region inequality but is not an actually feasible count vector. Thus the following theorem uses a truly stronger object than simply counting F_X.
+
+For any fixed macro class matrix c and child stocks X_v, true substitution gives the exact count operation
+    D_P = ⋃_(S⊆macro) Σ_(v∈S) [ D_(X_v)∩face_(B_v(S)) ],
+where B_v(S)={c(v,w):w∈S minus v}, face_B sets coordinates in B to zero, and the sum is a Minkowski sum of integer sets. This includes S=∅ giving the origin. Each macro child selected with nonzero role counts must avoid the classes of all other occupied children; within each child any such feasible vector can be selected independently, because all cross-child classes are uniform. A zero child contribution can be dropped, only relaxing restrictions. Thus the operation is exact. The same operation can be defined abstractly for arbitrary finite coordinatewise decreasing integer sets, not necessarily coming from actual child stocks.
+
+## 2. Every two-dimensional positive downset has an exact two-role permutation surrogate
+
+Let A⊂Z_{≥1}² be a nonempty finite downset, in the positive-order convention (decreasing coordinates is allowed while remaining at least one). Let U=max first coordinate. For h=1,...,U, let
+    L_h = max {d:(U−h+1,d)∈A}.
+These lengths are all positive and nondecreasing. Build U ordinary b-increasing blocks of lengths L_h with a decreasing inside each block, and a,c increasing across blocks, where c=a−b. As in our earlier two-role sharp construction, take sufficiently separated integer a coordinates to maintain these orders. It is a genuine pair-generic tropical stock with total directed class0 order; omitted role2 occurs within each block, omitted role1 between blocks, and there are no omitted0 pairs.
+
+We claim that its positive pair-count set of actual cliques with role0 forbidden is *exactly* A, not just compatible with its three scalar width/pair maxima. For a fixed b threshold separating the role2 roots b≤B from role1 roots b≥B, within a block h the role2 chain can have length at most L_h and role1 at most U−h+1, by the nondecreasing block lengths, the no-across-block rule for decreasing chains, and one-per-block rule for increasing chains. Between blocks, the bounds are contained in one of these rectangles; outside all blocks one role is empty, which does not contribute a positive pair. Thus every feasible positive pair lies in A. Conversely take the full h-th decreasing block for role2 and its last-in-b root together with one root from each later block for role1. Their shared last root's two copies are allowed, and all role2 b coordinates are at most all role1 b coordinates. This gives the corner (U−h+1,L_h). Deleting copies realizes every positive pair in A. The pure capacities of the surrogate are also the maximal axis projections of A, since role1 takes at most U roots and role2 at most max L_h and these bounds occur in the displayed joint corners. Thus any attainable pair with one zero coordinate is a coordinatewise projection/reduction of a point in A.
+
+The same construction works after renaming roles i,j,k. This is an exact realization of an arbitrary finite two-dimensional downset, extending the previous rectangular-triangular surrogate which only encoded three aggregate capacities.
+
+## 3. Exact lattice-point superadditivity for weighted two-color macro
+
+Fix a genuine macro stock whose class-i relation is total (equivalently no macro pair has omitted i). The other roles are j,k. Let each macro vertex v carry an arbitrary finite nonnegative integer downset D_v, containing the origin if nonempty. Form D_P by the face-Minkowski-union operation in §1. For every positive integer x, write
+    A_v(x)={ (y,z)∈Z_{≥1}² : (x,y,z) belongs to D_v },
+with coordinates ordered (i,j,k). We prove
+    |{(y,z)>0:(x,y,z)∈D_P}| ≥ Σ_v |A_v(x)|.
+Empty slices have zero contribution and are discarded. For each nonempty child slice A_v(x), take its exact total-class-i permutation surrogate from §2. Substitute these surrogates into the actual macro, scaling to preserve every strict directed inter-child class. The resulting genuine stock Q_x is itself a total class-i chain: the macro directed i-relation totally orders the children, and that same relation totally orders each surrogate. Its number of roots is exactly Σ_v |A_v(x)|.
+
+Use the reverse-end pair-rank injection in Q_x (for i=0, longest omitted2 and omitted1 chains beginning at a root in increasing a order, respectively b-decreasing and b-increasing): each root gives a distinct positive pair (y,z), and that pair is an actual two-role clique count, because both chains have a common root and their b threshold comparison ensures mutual compatibility. Distinctness follows since there are no omitted-i pairs; for any distinct roots the rank of their omitted j or k direction strictly changes. This rank injection needs no linear representation.
+
+We now lift the actual two-role clique giving (y,z) to a vector (x,y,z) in D_P. Group its copies by occupied macro child. The local pair counts (y_v,z_v) belong to the corresponding surrogate feasible count set. If both are positive, this is exactly A_v(x); if one is zero, it is a coordinatewise reduction of some positive A_v(x) pair by §2. Thus (x,y_v,z_v)∈D_v and also (0,y_v,z_v)∈D_v by the downset property. If a child contributes no copies it can be omitted from S.
+
+Choose the last occupied macro child v in the directed class-i total order. All earlier occupied children see v in class i, so their intended contributions with coordinate i=0 are safe relative to v. The last child sees all earlier occupied children in classes belonging to {j,k}; because its surrogate clique contribution is nonempty and forbids i, all those classes must coincide at one value s. Its count in role s is already zero. Hence we may choose the vector (x,y_v,z_v) in the last child's original downset without violating any of its external face restrictions. For every earlier child take (0,y_w,z_w), which satisfies its full external face restrictions because its original surrogate copies were compatible with the same occupied set and the new i coordinate is zero. If there is only one occupied child, its vector (x,y_v,z_v) is directly allowed without external restrictions. Adding all these vectors therefore yields (x,y,z)∈D_P exactly. This is a true joint count lift, not an inference from sums of scalar capacities.
+
+Every distinct rank pair of Q_x maps to a distinct feasible positive pair at the same x in the parent. This proves the asserted slice inequality. Summing the finite slices gives
+    |D_P^+| ≥ Σ_v |D_v^+|.
+In particular for actual child stocks, if each has at least one distinct actual positive count vector per root in aggregate (|D_(X_v)^+|≥|X_v|), then the substituted stock retains that stronger occupancy invariant. Since a leaf's D^+ consists exactly of (1,1,1), every hierarchy composed of such arbitrary weighted two-color macro substitutions satisfies N_inner≤|D_P^+|≤|F_P|≤binom(g_P,3). The first inequality is stronger than the preceding full capacity-region theorem, but the hierarchy restriction remains essential in the present proof. More generally any actual children satisfying this exact feasible-count lower bound can be combined in this way.
+
+## 4. Continuous anti-blocking-body version
+
+The same operation has a precise genuinely continuous volume form. Assign to each macro vertex v an arbitrary compact convex coordinatewise decreasing subset K_v⊂R_{≥0}³ (an anti-blocking body; lower-dimensional cases are allowed). Form
+    U_P = ⋃_(S⊆macro) Σ_(v∈S) [K_v∩face_(B_v(S))].
+This is a finite union of compact convex downward sets. For a genuine macro whose directed class-i relation is total,
+    Vol_3(U_P) ≥ Σ_v Vol_3(K_v).
+Consequently the same holds for its convex hull.
+
+Proof: fix real x>0. For integer q≥1 consider the finite positive downset
+    A_v(x,q)={(a,b)∈Z_{≥1}²:(x,a/q,b/q)∈K_v}.
+Use the exact permutation surrogate of §2 for these integer pairs, substitute them into the macro, and use the same reverse-end rank injection. For each two-role rank code (a,b), repeat the count lift of §3, replacing the actual child integer vectors by their scaled coordinate vectors (x,a_v/q,b_v/q) and (0,a_v/q,b_v/q). Every required vector belongs to the specified convex downward body and its pertinent face, so (x,a/q,b/q) lies in U_P. Thus the number of positive lattice mesh 1/q points in the parent section is at least the sum of the counts in the child sections. Divide by q² and let q→∞. Each individual fixed-x section is compact convex, and the section of U_P is a finite union of compact convex sets, so their planar boundaries have measure zero (including degenerate lower-dimensional components). The usual lattice Riemann-sum area limits hold, and excluding the coordinate axes costs zero area. We obtain area superadditivity at every x>0. Integrating over x by Fubini (all sets are bounded and measurable) proves the volume inequality. This proof does not assume any hidden continuity of the discrete role assignments.
+
+For actual stocks K_X=conv(D_X), face restrictions commute with this convexification because all coordinates are nonnegative: a convex combination with zero in a specified coordinate can only use vectors zero in that coordinate. Minkowski sums commute with convex hull. Therefore K_P is exactly conv(U_P) for the corresponding child count polytopes, so the same continuous volume monotonicity is valid for the actual substitution operation. A unit leaf's K is the unit cube of volume one. The inequality applies to all branches of the stated two-color substitution hierarchy.
+
+For a general genuine tropical stock with no decomposition hypothesis, the ambitious stronger conjecture would be Vol_3(K_P)≥|P|, or more strongly |D_P^+|≥|P|. Either would imply a cubic simplex bound (leading 1/6, and exact binomial via integer counts). These are not asserted proved. For a general genuine macro with all three omitted roles, it is likewise an open proposed inequality whether the same face-union operation is superadditive for arbitrary anti-blocking bodies. This is a structural convex-geometric question, not just the earlier scalar capacity formula.
+
+## 5. Exact independent controls
+
+Run node check.js. It checks the count-set identity for 390 synthetic arbitrary downset families and 390 actual integer-tropical substitutions, with exact macro face sums. For 137 small physical substituted stocks it independently brute-forces every root subset in the actual whole stock to verify all maximal feasible count vectors, not just total cardinality. It verifies 4,809 slice-superadditivity instances, 13,040 distinct actual surrogate rank pairs lifted into the parent actual count region, and 780 total-count inequalities; 29 instances attain equality. The explicit four-root relaxation counterexample is also independently verified from actual clique counts. These controls exercise the stricter count objects, not merely the previous table. The analytical surrogate and lift proves all stated parameters and, in the continuous version, the volume comparison without numerical volume estimation.
