@@ -1,0 +1,51 @@
+{
+  "files": {
+    "proof.md": {
+      "sha256": "579b183272ae02d719117bf5b08a232c7a67856d3000ca005d24f878973a8344",
+      "bytes": 10837
+    },
+    "verify.py": {
+      "sha256": "8c0cf810328170628e7a9bd8b7f4e21c00380d11f0e2e22057deb1218d649064",
+      "bytes": 4266
+    }
+  },
+  "scope": "fixed skew-line grid + fixed third-line segments, O(N^1.5) retained enrichment (horizontal O(N)), any discards; nonatomic o(grid), no H16 closure",
+  "reassembled": {
+    "replay.json": {
+      "sha256": "3477ff573f36ed2e5b08a851dfdd464573e5c530f2dd89911a345f48e51f8a70",
+      "bytes": 125421,
+      "parts": [
+        {
+          "name": "replay.part00",
+          "sha256": "9a2a08ffb03788363316e8626573c25f9bdc2cb94a32f79d421bce50b6a71c1c",
+          "bytes": 25000
+        },
+        {
+          "name": "replay.part01",
+          "sha256": "09275ce98789ad9bbe19548592d0f3a6a3fa5cd8034cc8d37bb199a06b51fe29",
+          "bytes": 25000
+        },
+        {
+          "name": "replay.part02",
+          "sha256": "8cd1f215e566fe5c574b83d56c8dba75bd39046b25483ea107210084baa8bf8f",
+          "bytes": 25000
+        },
+        {
+          "name": "replay.part03",
+          "sha256": "56d81d54417e6ce908767adbed9d8ee58ed4aa827d1d54772d005321750bfe74",
+          "bytes": 25000
+        },
+        {
+          "name": "replay.part04",
+          "sha256": "8d4cb513220a78b9fa0d496abc3cee807181c44682c0d2bfe9b26b06b9bb6324",
+          "bytes": 25000
+        },
+        {
+          "name": "replay.part05",
+          "sha256": "829d9d05cb6ecb6da31cdf92a34fa043234487552e323ce3e7bc63ef670ad98a",
+          "bytes": 421
+        }
+      ]
+    }
+  }
+}
