@@ -1,0 +1,1 @@
+Root native replay exit zero; parsed and raw controls match except terminal LF. Three rational diagonal-model and physical Clifford-torus stocks N14/21/28, all five-point sign patterns and exact alpha 8/11/14. Local nonumbilic transfer is one-way; alpha=3k+2 fixed-ratio construction, not alpha=o(N) or d4 tame intrinsic threshold closure.
