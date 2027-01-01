@@ -1,0 +1,3 @@
+# Root independent review
+
+Complete hosted exact BigInt replay matches all frozen JSON fields. For actual D2 no-4-cap n=5, all twelve feasible deletion budgets (including none) fail the general binary rank-shift feasibility test; mass remains below3. For actual D3 equality n=6, all thirteen feasible sets fail horizontal threshold shifts, but five admit nonthreshold DAG shifts. The exact tight-arc inequality s_i≥s_j and forced-rank implication propagation correctly describe a fixed recomputed substock, not the existence of a universally cheap deletion. Exploratory larger positive sample counts are not presented as independently proved results. Neither witness refutes the original weighted inequality or flexible general D≥3 reduction.
