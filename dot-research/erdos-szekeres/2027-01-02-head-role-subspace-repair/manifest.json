@@ -1,0 +1,30 @@
+{
+  "title": "Exact head role-component subspace repair and actual cocomparability conjecture",
+  "status": "exact scoped repair; conjecture unproved; no actual gain over bipartite in sampled stocks",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "274545a22b3d48ed0f50e84410c29cb9b702985ffc9e50c6bd92ec3a1717143d",
+      "bytes": 8619
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "16c34026f981c0882f3422ffb680c3b55d9595bf780e4d65d7ba3ef4e9603d83",
+      "bytes": 8567
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "8c9f9ff913bf2ee459c12f6d88f55406d81385bb01627e9f493142370302b8b9",
+      "bytes": 1007
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "31e444588a5a46a7d5b0214931a805efee1befe0935564454e75be272a9ed45b",
+      "bytes": 1020
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ]
+}
