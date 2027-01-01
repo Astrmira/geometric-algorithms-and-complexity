@@ -1,0 +1,25 @@
+{
+  "title": "Exact unrestricted iid d2 singleton critical-aspect curve",
+  "scope": "All common iid laws, arbitrary k-varying scales, singleton guard sums, d=2 only. Γ_2=x² for x²=C(1−x), C<1/2; saturation else. No d≥3 extreme-scale closure.",
+  "dependencies": [
+    "c4_iid_continuous_aspect_physical_lower_final",
+    "c4_tuple_reserved_exact_moderate_iid_pressure_final"
+  ],
+  "commands": [
+    "python check.py"
+  ],
+  "files": {
+    "proof.md": {
+      "bytes": 15006,
+      "sha256": "96fa7e9a2454ffaae2faf18924236e7fceb63b004c786d68fa05dc235550bd54"
+    },
+    "check.py": {
+      "bytes": 5519,
+      "sha256": "368de38e886de75bcbce60dabe6ae0c4c152dc7ea9ef71e5ea9cd63ee346c423"
+    },
+    "results.json": {
+      "bytes": 627,
+      "sha256": "830183d4fe06e7c841f504f884f53e2d56c1be1b448f85c673c0c543e2f62b3d"
+    }
+  }
+}

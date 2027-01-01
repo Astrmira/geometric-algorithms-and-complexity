@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed intrinsic volume deficit, uniform moderate/exreme discarded-window bounds, extreme slice/global tradeoff and T/μ≤1 uniformity, harmonic pair cap and exact factorization, mixed/low/high pair inequalities, and weighted-tail Cauchy–Schwarz integrated over unconditional iid statistics. Native Python replay matched 2,304 actual stocks, 478,296 windows, 188 nontrivial slice tradeoffs, 509,796 exact factor/sign controls and 600 rational iid laws. Lower construction is inherited from prior physical code. Exact unrestricted singleton d=2 curve only; d≥3 extreme-scale and broader C4 remain open.
