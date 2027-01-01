@@ -1,0 +1,24 @@
+{
+  "title": "C4 exact critical aspect exponent and linear critical-capacity law",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 11544,
+      "sha256": "2d98c95f90d345ca3fa4f9abc603b3a73fe95f9fe6af024720bfccbc3fbfcd43"
+    },
+    "check.py": {
+      "bytes": 3970,
+      "sha256": "f8b1c92e78e2614fc4ee9827beac673f6ff3d8b4e81611b085012a6e2399a745"
+    },
+    "results.txt": {
+      "bytes": 303,
+      "sha256": "66ff52aed52d133d1fa0161cc14ca18f74b42286bcc548d1ddfe5bb90c3d24a2"
+    }
+  },
+  "dependencies": {
+    "c4_locality_support_symbolic_spectrum_final/manifest.json": "6491686fe09e3af15aed0ff390f7f2e91a5874ba2b25aa7ce9374eb3f83db",
+    "c4_higher_arity_sum_window_variational_v2_final/manifest.json": "b78c2c8eeb79d4b939b0f087ad2bae4067c01ade7ff3a59c3008ee1129225a67"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Any fixed finite positive moving-average kernel d>=2; sharp individual motif aspect growth k^(d−1); critical budget C small has both envelopes Θ(C), entire coefficient recovered C→∞; finite random iid step replica and weighted shell collision; no asserted fixed-C limit."
+}
