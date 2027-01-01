@@ -1,0 +1,31 @@
+{
+  "title": "Outer-to-all ordinal middle equality insertion saturation",
+  "status": "proved all-size exact rise to 3 under outer placement",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "ebdd6f49b33d503b7c416239219eb6725a30de9616877c0d8506415628141a1d",
+      "bytes": 8891
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "1969c4184757ddb35b6a69140e36cbb5be707d9813e135631dbd4fd47e27370a",
+      "bytes": 22980
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "6c33feeff6b13569eeada2166a30faeca14ad8a394fcc799b1e2b2d2955302d6",
+      "bytes": 548
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "e7b26dd1b0fb96495d6c1ec5b497470ebf9056b4115fbbb4e2e60ac93adf16ae",
+      "bytes": 567
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ],
+  "note": "Manifest paths normalized; original sources unchanged."
+}

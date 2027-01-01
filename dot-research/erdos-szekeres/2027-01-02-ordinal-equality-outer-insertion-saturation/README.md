@@ -1,0 +1,1 @@
+Independent root audit and both hosted replay modes match. A direct shorter proof of strictly outer-to-all ordinal equality saturation via first/last local cap gains; independent of the full ordinal theorem's case split. The larger full insertion theorem is published separately.
