@@ -1,0 +1,26 @@
+{
+  "title": "C4 universal exact small critical-aspect slope and lossless local-law arithmetic replication",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 13893,
+      "sha256": "44abbcf4ab45eb78f397109bc2b5972899406a98f2bcb4db97bc91ca6fc01b1f"
+    },
+    "check.py": {
+      "bytes": 4406,
+      "sha256": "5c12a6b6c5fece6bc43fb93e5b00dcc44c62d93644b3cec7729a9597c9a38afe"
+    },
+    "results.txt": {
+      "bytes": 2516,
+      "sha256": "da05b0533caa9f5e54e0db9b63783661b84915eff683f998972c9dbf7de50def"
+    }
+  },
+  "dependencies": {
+    "c4_all_arity_iid_exact_aspect_saturation_final/manifest.json": "1fdb1fce1a37c130f31f06c03ea20923b0062187abef87410869ff4f78e790ce",
+    "c4_arithmetic_aspect_saturation_thresholds_final/manifest.json": "101ef9aab34a14724a0ddc0d3eb7ad38bd56f5a1ee2d53dbb7e5f134d717fec6",
+    "c4_sharp_aspect_exponent_critical_capacity_final/manifest.json": "3bed072b25d73f40bfb9d3224b8846f8501a6420f11baab77ef323a8d457edf5"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Every fixed finite moving-average support span q: Γ^-(C)≥max_p min((p+q)^−d,(pC)^(d/(d−1))), exact Γ±/C→1, uniform if q C^(1/d)→0 (separate k limits). Any finite local iid law lossless replication at C≥dD/(δ k0^(d−1)) by prime products, all d. No exact interior finite-C curve claim.",
+  "root_replay": "MATCH"
+}
