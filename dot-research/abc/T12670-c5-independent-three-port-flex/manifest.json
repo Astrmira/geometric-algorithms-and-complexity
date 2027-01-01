@@ -1,0 +1,103 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "24bf6f35133c79a661aa05b49267d0940feea914acdc72c2b0c5e5ee34b5ab51",
+      "bytes": 11574
+    },
+    {
+      "path": "interval.py",
+      "sha256": "fef10f9edfd2e4d74e1735c4b354fa1df6f70b6279d80abbd9b68b68bd71f93e",
+      "bytes": 3751
+    },
+    {
+      "path": "interval.json",
+      "sha256": "6e681bad5d018d47f787a0873dffa4116259393754eed2d85917eeef20c38c8e",
+      "bytes": 816
+    },
+    {
+      "path": "mod1.py",
+      "sha256": "010a92d39ade24f6e7b5070524197277852b4b2657108c4caea77e126b562d4c",
+      "bytes": 3228
+    },
+    {
+      "path": "mod1.json",
+      "sha256": "aa08e886cbbea0c6b78321e91d19c986a712f770801b6423974cba1e753d56a3",
+      "bytes": 493
+    },
+    {
+      "path": "mod2.py",
+      "sha256": "f19a7fe0b5b787fa7aaebc9b2c515fe4381015e2a20278371acb7915641f7d4a",
+      "bytes": 3463
+    },
+    {
+      "path": "mod2.json",
+      "sha256": "8b548229f9f49e9dbabdd929b830e83c925154823da253854c457fe594c988cb",
+      "bytes": 494
+    },
+    {
+      "path": "hull-numeric-discovery.py",
+      "sha256": "dbc82db6b67bb5a4b9f0e83cc05f4ba3226f361305ae8216e076fae669f0694f",
+      "bytes": 863
+    },
+    {
+      "path": "candidate-facets.json",
+      "sha256": "7b9d29dd63916f6a6b0da6ce337c700c9b2a913925419a4a56d1cdb5724d1faf",
+      "bytes": 2991
+    },
+    {
+      "path": "hull-interval.py",
+      "sha256": "fb3cd50be43e619324947fdd6d052f57c983b69dcd63686035cdb24c79168f87",
+      "bytes": 4992
+    },
+    {
+      "path": "hull-interval.json",
+      "sha256": "22d5fb7272c90bbef1eada70632e301b638e5f854e9288523c32fbfb1ab5270e",
+      "bytes": 629
+    },
+    {
+      "path": "hull-independent.py",
+      "sha256": "5f79806df09977fbd552e177261c3b74036d724239e1c8e904a78731bcb6111c",
+      "bytes": 5717
+    },
+    {
+      "path": "hull-independent.json",
+      "sha256": "0fee553b98a80bc7ebaaf1b2e87c744c3898f6c14af576359325aaf468049698",
+      "bytes": 1173
+    }
+  ],
+  "base": [
+    "../T12640-c5-actual-subcubic-directed-tree-networks/",
+    "../T12665-c5-rigid-port-cycle-holonomy-obstruction/"
+  ],
+  "replay": [
+    "python3 interval.py",
+    "python3 mod1.py",
+    "python3 mod2.py",
+    "cat candidate-facets.json|python3 hull-interval.py",
+    "cat candidate-facets.json|python3 hull-independent.py"
+  ],
+  "results": {
+    "actual38_source": true,
+    "all_4_sign_patterns_full_three_port_rank": true,
+    "full_defect_rank37": true,
+    "restricted_rank34": true,
+    "actual_local_tangency_dim39": true,
+    "independent_port_target_dim33": true,
+    "fiber_dim6": true,
+    "full_hull_f_vector": [
+      39,
+      243,
+      370,
+      166
+    ],
+    "full_Delaunay": {
+      "tetra": 113,
+      "six": 19
+    },
+    "conditional_arbitrary_graph_rank_and_germ": true,
+    "near_overlap_private_facet_no_go": true,
+    "real_cyclic_network": "NOT established"
+  }
+}
