@@ -1,0 +1,25 @@
+{
+  "title": "C4 fixed-arity kernel activation discontinuity and maximal local oscillation",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 18068,
+      "sha256": "61723d50a6b36834038977cefa15248224404e7ac932ad371a451eb769839c48"
+    },
+    "check.py": {
+      "bytes": 6263,
+      "sha256": "904d76bac1d035bc824fc7f7b0d9b1ad4c436375bc2e71004df958b1bc126167"
+    },
+    "results.txt": {
+      "bytes": 1318,
+      "sha256": "525fbc39f12b31b5e53633b01431712ab9e0fbe0682c4b14fccff0fc51ebd1d8"
+    }
+  },
+  "dependencies": {
+    "c4_locality_support_symbolic_spectrum_final/manifest.json": "6491686fe09e3af15aed0ff390f7f2e91a5874ba2b25aa7ce9374eb3f83db",
+    "c4_weighted_locality_arity_phase_final/manifest.json": "24399018a1b063be8656e7500e7a7b379b611592b0462c17ee1614f7c092245d",
+    "c4_thin_strip_automata_global_potential_final/manifest.json": "cad7bb757adc0b1268fb27d9ba25c5c787c5e0ba991b2e99e10b6da959b7fe34"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Uniform contiguous p equal-weight upper, arbitrarily near maximal fixed-d boundary jump, explicit three-tap d2 gap, variable-span nowhere continuity and maximal local oscillation all d>=3 in weighted l1 exponent alpha<d−2; upper envelope d>=2 in any fixed finite coordinate-weight norm. No d2 zero lower envelope or strong topology lower assertion."
+}
