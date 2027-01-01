@@ -1,0 +1,1 @@
+Root checked the actual rational banks and exact canonical census mapping using independent native replay MATCH. 19 pole and 152+152 strict signs, full general position. These two actual ordinary Delaunay positive cases plus T15435 and T15400 give 26/27 active N12 classes; no negative conclusion from search.
