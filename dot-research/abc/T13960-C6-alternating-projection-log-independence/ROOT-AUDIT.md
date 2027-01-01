@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed alternating five-label Radon witness including shared labels, noncrossing projected pair shadows for a consecutive cut, first-divergence balanced tree sparsity and weak coloring, upper/lower projection properness and positive inverse stereography. Independent native full output equals frozen control JSON (only final LF differs). Thus alternating projected order forces α≥N/(8 ceil(log2 N)) for full simplicial 4D facet family, any heights. This is an architecture no-go, not unrestricted C6 lower or tight logarithmic order.
