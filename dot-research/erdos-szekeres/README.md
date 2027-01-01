@@ -376,3 +376,14 @@
 - [抽象全交错缺槽债不足反例（非实际几何）](./2027-01-02-sector-all-interlaced-vacancy-obstruction/)
 - [实际部分outer incoming/global outgoing互补与向上空槽运输](./2027-01-02-sector-outer-upward-transport/)
 - [真实12点mincut5/2否定普适单步预算降阶](./2027-01-02-tight-dag-single-step-real-counter/)
+
+## 07:29 增补
+
+- [全部29种真实四元及以下宏观类型锐计数/体积闭合](./2027-01-02-copoint-all-four-macro-count-volume-closure/)
+- [首个真正五元单向prime任意子体支配注入](./2027-01-02-copoint-five-prime-peripheral-center-shear/)
+- [第五个四元双向prime双shear支配注入](./2027-01-02-copoint-four-nested-pair-double-shear/)
+- [150个严格矛盾核心跨亏额复用，独立复算](./2027-01-02-d1-central-cross-deficit-core150/)
+- [中央h3 δ3全部1858分支严排，完整证书](./2027-01-02-d1-central-h3-deficit-three-complete-exact/)
+- [双头连续行高费指数偿债与费用1极值刚性](./2027-01-02-double-head-run-high-debt/)
+- [无double-tight孤点二部负边异向skew exterior界](./2027-01-02-sector-bipartite-no-double-tight-skew-tags/)
+- [任意嵌套区间强制路径精确正常型](./2027-01-02-sector-forced-nested-path-normal-form/)
