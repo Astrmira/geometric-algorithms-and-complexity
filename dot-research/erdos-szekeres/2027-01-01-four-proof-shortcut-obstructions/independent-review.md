@@ -1,0 +1,1 @@
+Root verified all SHA-256 digests against the manifest and reran `python3 verify.py` on the saved packet: split exact PASS; tail exact PASS; level exact PASS; weighted exact PASS. These are four strictly realized integer-coordinate counterexamples to proposed strengthening/induction strategies, not to the original conjecture or the global equal-probability weighted inequality.
