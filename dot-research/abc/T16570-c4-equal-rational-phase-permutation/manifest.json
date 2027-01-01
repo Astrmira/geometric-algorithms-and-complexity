@@ -1,0 +1,25 @@
+{
+  "theorem": "Equal rational weights S={0,3,5,7}: 3/5 morphology lower and ordered high-arity coefficient 5/3, strict refutation of free-run conjecture d≥4",
+  "scope": "real common-iid locality kernel, fixed d≥2; finite-d exact coefficient not asserted",
+  "files": {
+    "check.py": {
+      "bytes": 7740,
+      "sha256": "9ce1744eb3967e72119143c1a989a2c07bb457d08e8e27c9cadfb864107c0d66"
+    },
+    "proof.md": {
+      "bytes": 15116,
+      "sha256": "9898607d2d7a44186c3a2edf8698f281799bb3a88411fcb91cb3b8c808363c34"
+    },
+    "results.txt": {
+      "bytes": 233,
+      "sha256": "91036db36d0deb4974c7bc16c888c8395d3edad10e7e64c3072db6dde85c567a"
+    }
+  },
+  "replay": "python check.py > actual.txt; cmp actual.txt results.txt",
+  "dependencies": [
+    "T15975 common block theorem",
+    "c4_tuple_reserved_exact_moderate_iid_pressure_final",
+    "c4_generic_weight_torus_controllability_final",
+    "c4_morphological_run_density_automata_v2_final"
+  ]
+}
