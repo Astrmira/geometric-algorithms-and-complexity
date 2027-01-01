@@ -1,0 +1,39 @@
+{
+  "derivative": {
+    "assertions": 4050,
+    "truncation_and_uniform_limits": 1350
+  },
+  "physical_geometry": {
+    "actual_windows": 112160,
+    "assertions": 3000,
+    "greedy_pack_total": 3228,
+    "stocks": 600
+  },
+  "poisson": {
+    "literal_joint_laplace_max_identities": 72
+  },
+  "symmetry": {
+    "d4_gap": "37/3840",
+    "derivative_arity_checks": 117,
+    "finite_examples": [
+      {
+        "C": "1/80",
+        "d": 4,
+        "homogeneous_upper": "86877480414481/10000000000000000",
+        "objective": "5460965827929/625000000000000",
+        "strict_gap": "497972832383/10000000000000000"
+      },
+      {
+        "C": "1/320",
+        "d": 6,
+        "homogeneous_upper": "31486512988028131489/15625000000000000000000",
+        "objective": "1061515456008837/500000000000000000",
+        "strict_gap": "1685845012248024761/15625000000000000000000"
+      }
+    ]
+  },
+  "two_axis": {
+    "assertions": 9800,
+    "laws": 1400
+  }
+}
