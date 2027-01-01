@@ -1,0 +1,1 @@
+Root native verify.py completed exit zero and raw replay.json exact. 651 root-forced integer flow checks; angle historical checker corrected exactly one line (sum initial Fraction(0) instead of int 0), independently executed and all parsed control fields unchanged against T13970. Universal quota feasibility remains open. Expected degree only, not integral rounding.
