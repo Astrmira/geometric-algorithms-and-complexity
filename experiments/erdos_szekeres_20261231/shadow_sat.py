@@ -167,26 +167,14 @@ def build(K, n, F):
 
 
 def solve(K, r, solver, folder=None):
-    import pysat.solvers as solvers
+    from sat_trace import exclude
     n, F = cases(K)[r]
     Y = build(K, n, F)
     print("核验", K, r, "点数", n, "禁形", F, "子句数", len(Y.clauses), flush=True)
     if folder:
         base = folder / f"s{K}_{r}"
         Y.save(base.with_suffix(".cnf"))
-    with solvers.Solver(name=solver, with_proof=bool(folder)) as s:
-        for L in Y.clauses:
-            s.add_clause(L)
-        if s.solve() is not False:
-            raise ArithmeticError("存在候选模型或未能判定")
-        if folder:
-            # 逐块导出，避免把大证明展开成字符串列表。
-            import shutil
-            solvers.pysolvers.flushpr(s.solver.prfp)
-            stream = s.solver.prfile
-            stream.seek(0)
-            with base.with_suffix(".proof").open("wb") as out:
-                shutil.copyfileobj(stream, out)
+    exclude(Y, solver, base.with_suffix(".proof") if folder else None)
     print("已排除", K, r, flush=True)
 
 
