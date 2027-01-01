@@ -1,0 +1,24 @@
+{
+  "status": "PROVED general same physical graph positive dimer existence via Cor16.5/Talaska, independent signed local algebraic equivalence and full global irreducible image closure/generic Jacobian rank equality; no general price or coefficient positivity claim",
+  "files": {
+    "proof.md": {
+      "bytes": 28300,
+      "sha256": "ff3e405afafb671e2cb8a775429e5fa00cb5641abbe681f874a102890b3f74ad"
+    },
+    "replay.js": {
+      "bytes": 238742,
+      "sha256": "288ba06476ed42fa295264cd3655377cd09a3c5d53acacaffe59b85a54c65bfe"
+    },
+    "native-summary.json": {
+      "bytes": 94478,
+      "sha256": "70dbe112f531d5c9225587c4598c79e21c873d2d9ea824613628dc042cf502b4"
+    }
+  },
+  "dependencies": [
+    "T13015 exact general SCC Pfaffian tensor gluing",
+    "T13060 general numeric positivity/exact linkage support",
+    "Postnikov arXiv:math/0609764 Corollary 16.5, Lemma 11.2, Theorem 10.1",
+    "Talaska arXiv:0801.4822 Theorems 1.1 and 3.2"
+  ],
+  "replay": "node replay.js small; node replay.js default (match native-summary.json respective keys)"
+}
