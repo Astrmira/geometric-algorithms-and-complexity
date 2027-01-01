@@ -1,0 +1,1 @@
+Root independently ran the deterministic native verifier in a fresh directory and obtained exact semantic equality to the archived default control result. Scope is exactly as stated in the proof; not generalized to all sector stocks.
