@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed finite-dimensional face closure, minimum face and compact dimension strata, centroid/inradius continuity using converging affine frames, interior chord continuity, weighted projected-basis chord selection including vanishing weights, and radial endpoint dominance on lower-stratum convergence. The inductive atom bound and exact moment-preserving strong retract follow. Strong hypothesis is compactness of each ordinary face dimension separately, not mere compact face union, general stable compacta, or a general continuous Choquet theorem. No external priority claim.
