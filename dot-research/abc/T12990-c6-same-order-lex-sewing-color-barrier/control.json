@@ -1,0 +1,838 @@
+{
+  "counts": {
+    "banks": 48,
+    "convexBanks": 24,
+    "interiorBanks": 24,
+    "prefixGraphs": 312,
+    "graphEdges": 612,
+    "lexSigns": 21444,
+    "kSigns": 10296,
+    "hullPrefixes": 536,
+    "hullFacets": 6792,
+    "facetHit": 6792,
+    "deletedLabels": 77,
+    "delaunayPrefixes": 264,
+    "delaunayTets": 2642,
+    "tetHit": 2642,
+    "persistedTets": 1776,
+    "peakBits": 169
+  },
+  "banks": [
+    {
+      "n": 5,
+      "cvx": true,
+      "b": 0,
+      "graphEdges": 7,
+      "maxNew": 2,
+      "actualVertices": 5,
+      "facets": 5,
+      "color": [
+        2,
+        1,
+        2
+      ],
+      "firstLiftDelaunay": 3,
+      "s": "1,1,1,1,1",
+      "t": "1,1,1,1,1"
+    },
+    {
+      "n": 5,
+      "cvx": true,
+      "b": 1,
+      "graphEdges": 7,
+      "maxNew": 2,
+      "actualVertices": 5,
+      "facets": 5,
+      "color": [
+        2,
+        2,
+        1
+      ],
+      "firstLiftDelaunay": 3,
+      "s": "-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1"
+    },
+    {
+      "n": 5,
+      "cvx": true,
+      "b": 2,
+      "graphEdges": 7,
+      "maxNew": 2,
+      "actualVertices": 5,
+      "facets": 5,
+      "color": [
+        2,
+        1,
+        2
+      ],
+      "firstLiftDelaunay": 3,
+      "s": "1,1,-1,1,1",
+      "t": "1,-1,1,-1,1"
+    },
+    {
+      "n": 5,
+      "cvx": false,
+      "b": 0,
+      "graphEdges": 5,
+      "maxNew": 2,
+      "actualVertices": 5,
+      "facets": 5,
+      "color": [
+        2,
+        2,
+        1
+      ],
+      "firstLiftDelaunay": 4,
+      "s": "1,1,1,1,1",
+      "t": "1,1,1,1,1"
+    },
+    {
+      "n": 5,
+      "cvx": false,
+      "b": 1,
+      "graphEdges": 7,
+      "maxNew": 2,
+      "actualVertices": 5,
+      "facets": 5,
+      "color": [
+        2,
+        2,
+        1
+      ],
+      "firstLiftDelaunay": 2,
+      "s": "-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1"
+    },
+    {
+      "n": 5,
+      "cvx": false,
+      "b": 2,
+      "graphEdges": 5,
+      "maxNew": 2,
+      "actualVertices": 5,
+      "facets": 5,
+      "color": [
+        2,
+        1,
+        2
+      ],
+      "firstLiftDelaunay": 3,
+      "s": "1,-1,-1,1,-1",
+      "t": "1,1,1,-1,1"
+    },
+    {
+      "n": 6,
+      "cvx": true,
+      "b": 0,
+      "graphEdges": 9,
+      "maxNew": 2,
+      "actualVertices": 6,
+      "facets": 9,
+      "color": [
+        2,
+        1,
+        3
+      ],
+      "firstLiftDelaunay": 6,
+      "s": "1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1"
+    },
+    {
+      "n": 6,
+      "cvx": true,
+      "b": 1,
+      "graphEdges": 9,
+      "maxNew": 2,
+      "actualVertices": 6,
+      "facets": 9,
+      "color": [
+        2,
+        3,
+        1
+      ],
+      "firstLiftDelaunay": 6,
+      "s": "-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1"
+    },
+    {
+      "n": 6,
+      "cvx": true,
+      "b": 2,
+      "graphEdges": 9,
+      "maxNew": 2,
+      "actualVertices": 6,
+      "facets": 8,
+      "color": [
+        2,
+        2,
+        2
+      ],
+      "firstLiftDelaunay": 6,
+      "s": "1,-1,1,1,1,-1",
+      "t": "-1,-1,-1,1,1,-1"
+    },
+    {
+      "n": 6,
+      "cvx": false,
+      "b": 0,
+      "graphEdges": 5,
+      "maxNew": 2,
+      "actualVertices": 6,
+      "facets": 8,
+      "color": [
+        4,
+        1,
+        1
+      ],
+      "firstLiftDelaunay": 5,
+      "s": "1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1"
+    },
+    {
+      "n": 6,
+      "cvx": false,
+      "b": 1,
+      "graphEdges": 7,
+      "maxNew": 2,
+      "actualVertices": 6,
+      "facets": 9,
+      "color": [
+        3,
+        2,
+        1
+      ],
+      "firstLiftDelaunay": 6,
+      "s": "-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1"
+    },
+    {
+      "n": 6,
+      "cvx": false,
+      "b": 2,
+      "graphEdges": 9,
+      "maxNew": 2,
+      "actualVertices": 6,
+      "facets": 8,
+      "color": [
+        3,
+        2,
+        1
+      ],
+      "firstLiftDelaunay": 5,
+      "s": "1,-1,1,1,1,1",
+      "t": "-1,-1,-1,-1,1,-1"
+    },
+    {
+      "n": 7,
+      "cvx": true,
+      "b": 0,
+      "graphEdges": 11,
+      "maxNew": 2,
+      "actualVertices": 7,
+      "facets": 14,
+      "color": [
+        2,
+        2,
+        3
+      ],
+      "firstLiftDelaunay": 10,
+      "s": "1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1"
+    },
+    {
+      "n": 7,
+      "cvx": true,
+      "b": 1,
+      "graphEdges": 11,
+      "maxNew": 2,
+      "actualVertices": 7,
+      "facets": 14,
+      "color": [
+        2,
+        3,
+        2
+      ],
+      "firstLiftDelaunay": 10,
+      "s": "-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1"
+    },
+    {
+      "n": 7,
+      "cvx": true,
+      "b": 2,
+      "graphEdges": 11,
+      "maxNew": 2,
+      "actualVertices": 7,
+      "facets": 11,
+      "color": [
+        3,
+        2,
+        2
+      ],
+      "firstLiftDelaunay": 10,
+      "s": "1,-1,1,1,1,-1,1",
+      "t": "-1,-1,1,-1,-1,-1,1"
+    },
+    {
+      "n": 7,
+      "cvx": false,
+      "b": 0,
+      "graphEdges": 9,
+      "maxNew": 2,
+      "actualVertices": 7,
+      "facets": 13,
+      "color": [
+        3,
+        2,
+        2
+      ],
+      "firstLiftDelaunay": 10,
+      "s": "1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1"
+    },
+    {
+      "n": 7,
+      "cvx": false,
+      "b": 1,
+      "graphEdges": 7,
+      "maxNew": 2,
+      "actualVertices": 7,
+      "facets": 12,
+      "color": [
+        4,
+        1,
+        2
+      ],
+      "firstLiftDelaunay": 9,
+      "s": "-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1"
+    },
+    {
+      "n": 7,
+      "cvx": false,
+      "b": 2,
+      "graphEdges": 11,
+      "maxNew": 2,
+      "actualVertices": 7,
+      "facets": 11,
+      "color": [
+        3,
+        2,
+        2
+      ],
+      "firstLiftDelaunay": 12,
+      "s": "1,1,1,1,1,-1,1",
+      "t": "-1,-1,1,1,-1,-1,1"
+    },
+    {
+      "n": 8,
+      "cvx": true,
+      "b": 0,
+      "graphEdges": 13,
+      "maxNew": 2,
+      "actualVertices": 8,
+      "facets": 20,
+      "color": [
+        2,
+        2,
+        4
+      ],
+      "firstLiftDelaunay": 15,
+      "s": "1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 8,
+      "cvx": true,
+      "b": 1,
+      "graphEdges": 13,
+      "maxNew": 2,
+      "actualVertices": 8,
+      "facets": 20,
+      "color": [
+        2,
+        3,
+        3
+      ],
+      "firstLiftDelaunay": 15,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 8,
+      "cvx": true,
+      "b": 2,
+      "graphEdges": 13,
+      "maxNew": 2,
+      "actualVertices": 8,
+      "facets": 17,
+      "color": [
+        3,
+        2,
+        3
+      ],
+      "firstLiftDelaunay": 15,
+      "s": "1,-1,-1,1,1,1,1,-1",
+      "t": "-1,-1,1,1,1,-1,1,1"
+    },
+    {
+      "n": 8,
+      "cvx": false,
+      "b": 0,
+      "graphEdges": 11,
+      "maxNew": 2,
+      "actualVertices": 8,
+      "facets": 16,
+      "color": [
+        4,
+        2,
+        2
+      ],
+      "firstLiftDelaunay": 11,
+      "s": "1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 8,
+      "cvx": false,
+      "b": 1,
+      "graphEdges": 11,
+      "maxNew": 2,
+      "actualVertices": 8,
+      "facets": 17,
+      "color": [
+        3,
+        2,
+        3
+      ],
+      "firstLiftDelaunay": 11,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 8,
+      "cvx": false,
+      "b": 2,
+      "graphEdges": 11,
+      "maxNew": 2,
+      "actualVertices": 8,
+      "facets": 20,
+      "color": [
+        4,
+        2,
+        2
+      ],
+      "firstLiftDelaunay": 16,
+      "s": "1,1,1,1,-1,1,1,-1",
+      "t": "-1,1,1,-1,-1,-1,-1,-1"
+    },
+    {
+      "n": 9,
+      "cvx": true,
+      "b": 0,
+      "graphEdges": 15,
+      "maxNew": 2,
+      "actualVertices": 9,
+      "facets": 27,
+      "color": [
+        3,
+        3,
+        3
+      ],
+      "firstLiftDelaunay": 21,
+      "s": "1,1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 9,
+      "cvx": true,
+      "b": 1,
+      "graphEdges": 15,
+      "maxNew": 2,
+      "actualVertices": 9,
+      "facets": 27,
+      "color": [
+        3,
+        3,
+        3
+      ],
+      "firstLiftDelaunay": 21,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 9,
+      "cvx": true,
+      "b": 2,
+      "graphEdges": 15,
+      "maxNew": 2,
+      "actualVertices": 9,
+      "facets": 21,
+      "color": [
+        2,
+        3,
+        4
+      ],
+      "firstLiftDelaunay": 21,
+      "s": "1,1,1,1,1,-1,1,-1,-1",
+      "t": "-1,-1,-1,-1,1,1,1,-1,-1"
+    },
+    {
+      "n": 9,
+      "cvx": false,
+      "b": 0,
+      "graphEdges": 11,
+      "maxNew": 2,
+      "actualVertices": 9,
+      "facets": 20,
+      "color": [
+        5,
+        2,
+        2
+      ],
+      "firstLiftDelaunay": 14,
+      "s": "1,1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 9,
+      "cvx": false,
+      "b": 1,
+      "graphEdges": 13,
+      "maxNew": 2,
+      "actualVertices": 9,
+      "facets": 22,
+      "color": [
+        3,
+        2,
+        4
+      ],
+      "firstLiftDelaunay": 15,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 9,
+      "cvx": false,
+      "b": 2,
+      "graphEdges": 15,
+      "maxNew": 2,
+      "actualVertices": 7,
+      "facets": 11,
+      "color": [
+        3,
+        2,
+        2
+      ],
+      "firstLiftDelaunay": 17,
+      "s": "1,1,1,1,1,-1,1,1,-1",
+      "t": "-1,-1,1,-1,1,1,-1,-1,1"
+    },
+    {
+      "n": 10,
+      "cvx": true,
+      "b": 0,
+      "graphEdges": 17,
+      "maxNew": 2,
+      "actualVertices": 10,
+      "facets": 35,
+      "color": [
+        3,
+        3,
+        4
+      ],
+      "firstLiftDelaunay": 28,
+      "s": "1,1,1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 10,
+      "cvx": true,
+      "b": 1,
+      "graphEdges": 17,
+      "maxNew": 2,
+      "actualVertices": 10,
+      "facets": 35,
+      "color": [
+        3,
+        3,
+        4
+      ],
+      "firstLiftDelaunay": 28,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 10,
+      "cvx": true,
+      "b": 2,
+      "graphEdges": 17,
+      "maxNew": 2,
+      "actualVertices": 10,
+      "facets": 20,
+      "color": [
+        4,
+        2,
+        4
+      ],
+      "firstLiftDelaunay": 28,
+      "s": "1,-1,1,1,1,-1,1,1,1,1",
+      "t": "1,1,-1,-1,1,1,1,-1,1,-1"
+    },
+    {
+      "n": 10,
+      "cvx": false,
+      "b": 0,
+      "graphEdges": 13,
+      "maxNew": 2,
+      "actualVertices": 10,
+      "facets": 26,
+      "color": [
+        5,
+        4,
+        1
+      ],
+      "firstLiftDelaunay": 17,
+      "s": "1,1,1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 10,
+      "cvx": false,
+      "b": 1,
+      "graphEdges": 13,
+      "maxNew": 2,
+      "actualVertices": 10,
+      "facets": 29,
+      "color": [
+        5,
+        3,
+        2
+      ],
+      "firstLiftDelaunay": 24,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 10,
+      "cvx": false,
+      "b": 2,
+      "graphEdges": 13,
+      "maxNew": 2,
+      "actualVertices": 10,
+      "facets": 32,
+      "color": [
+        5,
+        3,
+        2
+      ],
+      "firstLiftDelaunay": 27,
+      "s": "1,-1,-1,1,-1,1,1,1,-1,1",
+      "t": "-1,-1,-1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 11,
+      "cvx": true,
+      "b": 0,
+      "graphEdges": 19,
+      "maxNew": 2,
+      "actualVertices": 11,
+      "facets": 44,
+      "color": [
+        4,
+        3,
+        4
+      ],
+      "firstLiftDelaunay": 36,
+      "s": "1,1,1,1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 11,
+      "cvx": true,
+      "b": 1,
+      "graphEdges": 19,
+      "maxNew": 2,
+      "actualVertices": 11,
+      "facets": 44,
+      "color": [
+        3,
+        3,
+        5
+      ],
+      "firstLiftDelaunay": 36,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 11,
+      "cvx": true,
+      "b": 2,
+      "graphEdges": 19,
+      "maxNew": 2,
+      "actualVertices": 11,
+      "facets": 23,
+      "color": [
+        3,
+        4,
+        4
+      ],
+      "firstLiftDelaunay": 36,
+      "s": "1,1,-1,1,-1,1,1,-1,-1,1,-1",
+      "t": "1,1,-1,-1,-1,-1,-1,-1,-1,-1,1"
+    },
+    {
+      "n": 11,
+      "cvx": false,
+      "b": 0,
+      "graphEdges": 17,
+      "maxNew": 2,
+      "actualVertices": 11,
+      "facets": 36,
+      "color": [
+        4,
+        4,
+        3
+      ],
+      "firstLiftDelaunay": 26,
+      "s": "1,1,1,1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 11,
+      "cvx": false,
+      "b": 1,
+      "graphEdges": 11,
+      "maxNew": 2,
+      "actualVertices": 11,
+      "facets": 31,
+      "color": [
+        7,
+        2,
+        2
+      ],
+      "firstLiftDelaunay": 25,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 11,
+      "cvx": false,
+      "b": 2,
+      "graphEdges": 17,
+      "maxNew": 2,
+      "actualVertices": 10,
+      "facets": 21,
+      "color": [
+        5,
+        3,
+        2
+      ],
+      "firstLiftDelaunay": 35,
+      "s": "1,-1,-1,1,1,1,1,-1,-1,1,-1",
+      "t": "-1,-1,1,-1,1,1,-1,-1,1,1,-1"
+    },
+    {
+      "n": 12,
+      "cvx": true,
+      "b": 0,
+      "graphEdges": 21,
+      "maxNew": 2,
+      "actualVertices": 12,
+      "facets": 54,
+      "color": [
+        4,
+        4,
+        4
+      ],
+      "firstLiftDelaunay": 45,
+      "s": "1,1,1,1,1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 12,
+      "cvx": true,
+      "b": 1,
+      "graphEdges": 21,
+      "maxNew": 2,
+      "actualVertices": 12,
+      "facets": 54,
+      "color": [
+        3,
+        5,
+        4
+      ],
+      "firstLiftDelaunay": 45,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 12,
+      "cvx": true,
+      "b": 2,
+      "graphEdges": 21,
+      "maxNew": 2,
+      "actualVertices": 12,
+      "facets": 26,
+      "color": [
+        4,
+        4,
+        4
+      ],
+      "firstLiftDelaunay": 45,
+      "s": "1,1,-1,1,1,1,1,1,1,1,-1,1",
+      "t": "-1,1,1,1,-1,-1,-1,1,-1,-1,-1,1"
+    },
+    {
+      "n": 12,
+      "cvx": false,
+      "b": 0,
+      "graphEdges": 17,
+      "maxNew": 2,
+      "actualVertices": 12,
+      "facets": 40,
+      "color": [
+        6,
+        3,
+        3
+      ],
+      "firstLiftDelaunay": 27,
+      "s": "1,1,1,1,1,1,1,1,1,1,1,1",
+      "t": "1,1,1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 12,
+      "cvx": false,
+      "b": 1,
+      "graphEdges": 21,
+      "maxNew": 2,
+      "actualVertices": 12,
+      "facets": 36,
+      "color": [
+        4,
+        4,
+        4
+      ],
+      "firstLiftDelaunay": 23,
+      "s": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+      "t": "1,1,1,1,1,1,1,1,1,1,1,1"
+    },
+    {
+      "n": 12,
+      "cvx": false,
+      "b": 2,
+      "graphEdges": 17,
+      "maxNew": 2,
+      "actualVertices": 12,
+      "facets": 40,
+      "color": [
+        6,
+        4,
+        2
+      ],
+      "firstLiftDelaunay": 30,
+      "s": "1,1,1,1,1,1,1,1,1,1,1,1",
+      "t": "1,1,-1,1,-1,1,-1,-1,-1,-1,-1,-1"
+    }
+  ]
+}
