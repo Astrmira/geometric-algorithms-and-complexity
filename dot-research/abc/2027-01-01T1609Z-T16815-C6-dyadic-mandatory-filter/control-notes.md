@@ -1,0 +1,9 @@
+## Exact geometry-to-residue controls
+
+check.js builds two banks of independently mapped crossed coefficient stocks with 4 and 5 macro groups and an 8×8 local grid per group. The positive macro coordinates are nonuniform; every group's local affine time map is obtained by sending two different partner times to one chosen row and one chosen column activation of that group, so the maps have independent slopes, intercepts, and different local data. The checker:
+- computes the exact mandatory intervals and their dyadic distance-scale bucket sets for every alternate interior candidate after the own-time exclusion;
+- independently evaluates all partner-time profiles and checks every local triple determinant for nonzero (1,333,248 exact admitted no-three comparisons);
+- checks every candidate selected-label pair against all local outsiders as needed, certifies every actual strict lower edge among the candidates is of the claimed row/column form, and verifies that the high endpoint contains the actual partner distance scale in its mandatory K set (12,934 sign comparisons, 18 strict candidate edges; two mutual group pairs in the first bank);
+- uses deterministic residue conditional expectation and verifies that no mutually exposed candidate pair can be retained at both endpoints. It retains 18 of 36 alternate interior candidates in the first bank, 25 of 45 in the second, with scale inventories of four and five exponents.
+
+All quantities are exact BigInt rational expressions. These controls exercise the local geometric mandatory certificate and the labelwise scale filter; the full actual macro mixed-facet inverse and pure local coefficient-stock exclusion are the independently frozen analytic theorems, not inferred from finite controls here. The raw sizes 256,320 do not constitute a separate full-vertex audit of the macro lift. Replay: node check.js > actual.json ; cmp actual.json control.json
