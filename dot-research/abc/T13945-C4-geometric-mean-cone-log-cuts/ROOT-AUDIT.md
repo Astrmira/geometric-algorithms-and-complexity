@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed superadditivity/concavity of weighted geometric mean and the exact sharp maximum ray condition, positivity/unbounded denominator cases, convex log-sum-exp endpoint corollary and three-ray example. Manifest/file hashes matched; complete independent native output byte-identical. This is an exact finite-cone inequality tool for general linear forms; no adaptive termination or global physical threshold conclusion on its own.
