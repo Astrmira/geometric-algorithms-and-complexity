@@ -1,0 +1,127 @@
+{
+  "proof": "proof.md",
+  "generator": "generate.py",
+  "audit": "audit.py",
+  "records": [
+    {
+      "tag": 0,
+      "path": "bank-0.json",
+      "sha256": "3283bcb7048813bf12b81d578af9a8b47a6c8c6f6ad76704705ccbd0990899e0",
+      "bytes": 1725,
+      "audit": {
+        "cases": [
+          {
+            "mode": "one",
+            "same_minus": 0,
+            "same_plus": 6
+          },
+          {
+            "mode": "both",
+            "positive_bends": 6,
+            "strict_support_signs": 60,
+            "triangles": 12
+          }
+        ],
+        "faces": 6,
+        "n": 8,
+        "quotient": 6,
+        "residual_rank": 5
+      }
+    },
+    {
+      "tag": 1,
+      "path": "bank-1.json",
+      "sha256": "662fc822f63822526a55f7ed1f2984c68da3cc8abc86af1d194ddad228e059f1",
+      "bytes": 696,
+      "audit": {
+        "cases": [
+          {
+            "mode": "fan",
+            "positive_bends": 1,
+            "strict_support_signs": 12,
+            "triangles": 6
+          }
+        ],
+        "faces": 5,
+        "n": 5,
+        "quotient": 1,
+        "residual_rank": 1
+      }
+    },
+    {
+      "tag": 2,
+      "path": "bank-2.json",
+      "sha256": "e42d5da0e83204475e26fa7c42286cb911a20785e87bb25721585306f75f0f02",
+      "bytes": 1069,
+      "audit": {
+        "cases": [
+          {
+            "mode": "fan",
+            "positive_bends": 3,
+            "strict_support_signs": 24,
+            "triangles": 8
+          }
+        ],
+        "faces": 5,
+        "n": 6,
+        "quotient": 3,
+        "residual_rank": 3
+      }
+    },
+    {
+      "tag": 3,
+      "path": "bank-3.json",
+      "sha256": "e1f57bbadf1d003362d83eca947d1660e4152a9057cd7010a5fab4b7a60c3c0b",
+      "bytes": 2152,
+      "audit": {
+        "cases": [
+          {
+            "mode": "fan",
+            "positive_bends": 9,
+            "strict_support_signs": 112,
+            "triangles": 16
+          }
+        ],
+        "faces": 7,
+        "n": 10,
+        "quotient": 9,
+        "residual_rank": 9
+      }
+    },
+    {
+      "tag": 4,
+      "path": "bank-4.json",
+      "sha256": "8eb3973cf627d75ed8c01c33db8ea607293b6f8a5c9e6154c9e68e65a46e2cc9",
+      "bytes": 3279,
+      "audit": {
+        "cases": [
+          {
+            "mode": "one",
+            "same_minus": 0,
+            "same_plus": 12
+          },
+          {
+            "mode": "both",
+            "positive_bends": 12,
+            "strict_support_signs": 180,
+            "triangles": 20
+          }
+        ],
+        "faces": 8,
+        "n": 12,
+        "quotient": 12,
+        "residual_rank": 11
+      }
+    }
+  ],
+  "totals": {
+    "vertices": 41,
+    "faces": 31,
+    "quotient": 31,
+    "residual_rank": 29,
+    "actual_refined_triangles": 62,
+    "strict_support_signs": 388,
+    "positive_bends": 31
+  },
+  "scope": "full convex inscribed 3-polytope sphere-tangent facial residual; not arbitrary co-spherical circles or free H16"
+}
