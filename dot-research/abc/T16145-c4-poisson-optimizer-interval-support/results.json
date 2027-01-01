@@ -1,0 +1,63 @@
+{
+  "finite_residual": {
+    "loss_lower": "11888762497/14416000000",
+    "unsaturated_inventory": [
+      [
+        0,
+        1,
+        "1/4",
+        "1/8"
+      ],
+      [
+        1,
+        0,
+        "1/2",
+        "-1/8"
+      ],
+      [
+        2,
+        0,
+        "1/4",
+        "1/8"
+      ]
+    ],
+    "x_bracket": [
+      "801/1000",
+      "401/500"
+    ]
+  },
+  "hessian": {
+    "finite_support_gap_kinks": 13197,
+    "literal_insertion_differences": 68544,
+    "reciprocal_arities": 119
+  },
+  "witness": {
+    "one_third_lower": "164269/200000",
+    "witnesses": [
+      {
+        "H": "11437307/7680000",
+        "certified_upper": "410667/500000",
+        "decimal_interval": [
+          "0.821333080048",
+          "0.821333080048"
+        ],
+        "grid": 6,
+        "mean_sum": "229/600",
+        "polynomial_terms": 33,
+        "total_rate": "61/50"
+      },
+      {
+        "H": "227244596610921067/145152000000000000",
+        "certified_upper": "821327/1000000",
+        "decimal_interval": [
+          "0.821326255281",
+          "0.821326255281"
+        ],
+        "grid": 12,
+        "mean_sum": "229/600",
+        "polynomial_terms": 174,
+        "total_rate": "127/100"
+      }
+    ]
+  }
+}

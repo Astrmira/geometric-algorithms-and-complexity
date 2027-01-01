@@ -1,0 +1,24 @@
+{
+  "title": "Poisson sum/max variational optimizer: finite rate, exact balance, full interval support up to one-third; no discrete optimum",
+  "scope": "Poisson derivative of abstract iid scalar moderate-pressure model. No physical d≥4 lower assertion. Old one-third conjecture explicitly refuted.",
+  "dependencies": [
+    "c4_moderate_iid_pressure_symmetry_breaking_final"
+  ],
+  "commands": [
+    "python check.py"
+  ],
+  "files": {
+    "proof.md": {
+      "bytes": 23508,
+      "sha256": "cfe919b55a9a94f2716ba485f70ddf21574f0248dbe150738ea65d6faa9a8248"
+    },
+    "check.py": {
+      "bytes": 3393,
+      "sha256": "90485575ca6ba1e598e19d3f1f3e2ceca9834bb0230c7db4e595a44dd20748b4"
+    },
+    "results.json": {
+      "bytes": 1224,
+      "sha256": "eef2c098cb0c0d679b4a458702e1dc6fc8deebf983f1af13b3ff718573efaafa"
+    }
+  }
+}

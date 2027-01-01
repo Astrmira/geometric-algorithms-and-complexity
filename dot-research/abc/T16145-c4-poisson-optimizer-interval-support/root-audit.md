@@ -1,0 +1,3 @@
+# Independent root review
+
+Analytic review: weighted measure compactness, insertion derivative/thinning, positive-minimum slack exclusion, reflected hinge Hessian, finite residual, support-gap kink and 1/3 cutoff checked. Root independently ran `python check.py`: parsed JSON matched the supplied result (68,544 insertion differences; 13,197 gap kinks; 119 reciprocal arities). The rational four-mark witness has loss <0.821327, strictly beating the pure 1/3 optimum >0.821345. This is the abstract Poisson variational model from T16130, not a physical high-dimensional result. No claim of external novelty.
