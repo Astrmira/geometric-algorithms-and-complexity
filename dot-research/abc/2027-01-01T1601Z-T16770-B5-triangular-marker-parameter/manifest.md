@@ -1,0 +1,5 @@
+# Effective triangular marker parameter
+Files: proof.md, verify.js, small.json, large.json, chain.json.
+Native dependency: concatenate the original public dot-research/abc/T15365-b5-general-branched-cover-feasibility/replay.js.part1 and replay.js.part2 verbatim to replay.js (no extra newline).
+Run: node verify.js small replay.js; node verify.js large replay.js; node verify.js chain replay.js. Each output is a single JSON line including LF.
+Original T15365 exact finite-class effect/propagation oracle retained; T16580 safe-domain method embedded in the verifier. Added computation is the half-edge marker parity, anchor and effective-seam enumeration, full assignment check, plus actual chain-pole geometry. Exhaustive native n3..6: 33864 original graphs; 4944 nonempty safe-domain stocks, 4287 feasible, 4802 exact classes, 24880 independent lift-alignment pivot comparisons, no mismatch. Actual chain n7..55 all t=2,b3..19, two independently audited physical signed witness variants per size. No FPT(t) paid-price claim.
