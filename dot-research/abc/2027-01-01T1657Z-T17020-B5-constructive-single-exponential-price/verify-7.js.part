@@ -1,0 +1,211 @@
+;i++)for(let j=i+1;j<N.length;j++)if(has(N[i],N[j])){let p=M.get(tri(u,N[i],N[j]));ck(p>=i&&p<j,'actual marker equals anchor in interval');for(let k=i+1;k<j;k++){ck(oneAlignment(A,Z,N[i],N[j],u,N[k])===+(k>p),'winding marker agrees with exact lift-switch pivot');st.pivotAlignments++}}
+   }
+  }
+  st.feasible+=+(X.length>0);st.classes+=X.length;if(t===2)st.maxClassesT2=Math.max(st.maxClassesT2,X.length);
+  let B=st.byT[t]||(st.byT[t]={stocks:0,classes:0,yes:0,max:0});B.stocks++;B.classes+=X.length;B.yes+=+(X.length>0);B.max=Math.max(B.max,X.length);
+  if(b>t&&X.length>0&&!examples.some(a=>a.t===t&&a.classes===X.length))examples.push({n,H,F:A.F,b,t,classes:X.length});
+ }
+ for(let n=3;n<=(mode==='large'?6:5);n++){let E=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);for(let z=0;z<1<<E.length;z++)one(n,E.filter((_,i)=>z>>i&1))}
+ return {st,examples};
+}
+function spineAny(n,H,{maxB=20,maxSearch=100000,forceF=null,safe=true}={}){let F=forceF||maximalNC(n,H,[]),P={b:noncrossOdd(n,F).b};if(P.b>maxB||new Set(ncComponents(n,H)).size!==1)return{scope:false,b:P.b};if(new Set(ncComponents(n,F)).size!==1)return{scope:true,b:P.b,ok:false,F,why:'disconnected skeleton'};let G=baseDissect(n,F);if(G.odd.length!==P.b)return{scope:false,b:P.b,why:'nonmaximal odd skeleton'};let T=buildLiftSpine(G),m=H.length,I=new Map(H.map((e,i)=>[e.join(','),i])),D=H.map(([a,b],i)=>(safe?T.safeCand(a,b,(x,y)=>x!==y&&I.has([Math.min(x,y),Math.max(x,y)].join(','))):T.cand(a,b)).map(W=>{let R=T.reverse(W).map(d=>T.tau[d]);return{w:W,r:R,u:a,v:b,V:T.vlist(T.term[2*a],W),Q:T.vlist(T.term[2*b],R)}})),Stats={b:P.b,domains:D.map(v=>v.length),options:D.reduce((s,a)=>s+a.length,0),tests:0,align:0,alternates:0,clauses:0,conflicts:0,search:0};if(D.some(A=>!A.length))return{scope:true,b:P.b,ok:false,F,Stats,why:'empty voltage-compatible class domain'};let cache=new Map;
+ function need(a,b,W,force){if(a===b)return false;let e=I.get(Math.min(a,b)+','+Math.max(a,b));if(e===undefined)return false;let k=D[e].findIndex(z=>(a<b?z.w:z.r).join(',')===W.join(','));if(k<0)return false;if(force.has(e)&&force.get(e)!==k)return false;force.set(e,k);return true}
+ function effect(i,x,j,y){let key=i+','+x+','+j+','+y;if(cache.has(key))return cache.get(key);let A=D[i][x],B=D[j][y],force=new Map([[i,x],[j,y]]);Stats.tests++;let ok=true;for(let ta of [0,1])for(let tb of [0,1]){let a=ta?A.v:A.u,b=ta?A.u:A.v,c=tb?B.v:B.u,d=tb?B.u:B.v,X=ta?A.r:A.w,Y=tb?B.r:B.w,V=ta?A.Q:A.V,U=tb?B.Q:B.V;for(let p=0;p<V.length&&ok;p++)for(let q=0;q<U.length&&ok;q++)if(V[p]===U[q]){Stats.align++;let W=[T.reverse(X.slice(0,p)),X.slice(p),T.reverse(Y.slice(0,q)),Y.slice(q)];if(!altWords(T,V[p],W))continue;Stats.alternates++;let g=T.reduce(T.reverse(W[0]).concat(W[3])),h=T.reduce(T.reverse(W[2]).concat(W[1]));if(!need(a,d,g,force)||!need(c,b,h,force))ok=false}}if(!ok){Stats.conflicts++;cache.set(key,null);return null}let A0=[...force];Stats.clauses+=A0.length-((i===j)?1:2);cache.set(key,A0);return A0}
+ function prop(A,e,k){let Q=[[e,k]],old=new Set;for(let [i,x]of Q){if(A[i]>=0){if(A[i]!==x)return false;continue}A[i]=x;for(let j=0;j<m;j++)if(A[j]>=0){let z=effect(Math.min(i,j),i<=j?x:A[j],Math.max(i,j),i<=j?A[j]:x);if(!z)return false;for(let [v,w]of z){if(A[v]>=0&&A[v]!==w)return false;if(A[v]<0)Q.push([v,w])}}}return true}
+ function rec(A){Stats.search++;if(Stats.search>maxSearch)return undefined;let e=-1;for(let i=0;i<m;i++)if(A[i]<0&&(e<0||D[i].length<D[e].length))e=i;if(e<0)return A;for(let k=0;k<D[e].length;k++){let B=A.slice();if(prop(B,e,k)){let x=rec(B);if(x!==null)return x}}return null}
+ return {scope:true,b:P.b,F,G,T,D,Stats,effect,prop,rec}
+}
+
+function solveIntrinsic(n,H,A,st){
+ if(!A.D)return [];
+ let{D,G,effect}=A,t=G.odd.filter(f=>G.faces[f].length===3).length,I=new Map(H.map((e,i)=>[e.join(),i])),has=(a,b)=>a!==b&&I.has([Math.min(a,b),Math.max(a,b)].join()),S=chooseTriSeams(G),choices=[];
+ function bit(i,k,e){let W=D[i][k].w.filter(d=>Math.floor((d>>1)/2)===e);ck(W.length===1,'one effective cut crossing');return(W[0]>>1)%2}
+ for(let e of S){let[u,v]=G.F[e],N=Array.from({length:n-1},(_,i)=>(u+i+1)%n).filter(x=>has(u,x)),pos=new Map(N.map((x,i)=>[x,i])),Z=[];
+  for(let i=0;i+1<N.length;i++)if(has(N[i],N[i+1]))Z.push(i);
+  if(Z.length>t)return [];let B=[],R=[];
+  for(let i=0;i<H.length;i++){let[a,b]=H[i];if(!cross(a,b,u,v))continue;let A0=has(a,v)&&has(u,b),A1=has(a,u)&&has(v,b);if(!A0&&!A1)return [];if(!A0||!A1){B.push([i,A0?0:1]);continue}
+   let ia=pos.get(a),ib=pos.get(b),k=pos.get(v),lo=Math.min(ia,ib),hi=Math.max(ia,ib);ck(ia!=null&&ib!=null&&k>lo&&k<hi);if(!Z.some(p=>p>=lo&&p<hi))return [];R.push({i,lo,hi,k,rev:ia>ib?1:0})
+  }
+  let M=new Map;for(let tree of choicesTrees(Z)){let W=B.slice();for(let z of R){let p=tree.find(p=>p>=z.lo&&p<z.hi);ck(p!=null);W.push([z.i,(z.k<=p?1:0)^z.rev])}W.sort((a,b)=>a[0]-b[0]);M.set(W.flat().join(),W)}choices.push([...M.values()]);st.seams++;st.patterns+=M.size;
+ }
+ let W=H.map(([a,b],i)=>{let E=S.filter(e=>cross(a,b,...G.F[e])),M=new Map;D[i].forEach((z,k)=>{let s=E.map(e=>bit(i,k,e)).join();ck(!M.has(s));M.set(s,k)});return{E,M}}),C=H.map(()=>new Map),out=new Map;
+ function rec(j){if(j===S.length){st.combos++;let X=[];for(let i=0;i<H.length;i++){let{E,M}=W[i],k=M.get(E.map(e=>C[i].get(e)).join());if(k===undefined)return;X.push(k)}
+ for(let i=0;i<H.length;i++)for(let j=i;j<H.length;j++){let z=effect(i,X[i],j,X[j]);if(!z||z.some(([e,k])=>X[e]!==k))return}out.set(X.join(),X);return}
+ for(let z of choices[j]){for(let[i,s]of z)C[i].set(S[j],s);rec(j+1);for(let[i,s]of z)C[i].delete(S[j])}
+ }
+ rec(0);return [...out.values()];
+}
+function intrinsicPacket(mode){
+ let st={graphs:0,anyDomains:0,feasible:0,classes:0,triangles:0,longStocks:0,anchors:0,maxT:0,seams:0,patterns:0,combos:0,branchDifferencesOnNo:0};for(let n=3;n<=(mode==='large'?6:5);n++){
+  let E=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)E.push([a,b]);for(let z=0;z<1<<E.length;z++){let H=E.filter((_,i)=>z>>i&1),A=spineCSP(n,H,{safe:true}),C=spineAny(n,H,{safe:true});st.graphs++;let X=allExact(A),Y=solveIntrinsic(n,H,C,st),Z=allExact(C);
+   st.anyDomains+=+(!!C.D);ck(X.length===Y.length&&Y.length===Z.length&&Z.every(z=>Y.some(y=>z.join()===y.join())),'arbitrary greedy intrinsic t solver vs both exact CSPs');
+   if(!X.length){st.branchDifferencesOnNo+=+(A.b!==C.b);continue}
+   let t=C.G.odd.filter(f=>C.G.faces[f].length===3).length,b=C.b,t2=A.G.odd.filter(f=>A.G.faces[f].length===3).length;ck(b===A.b&&t===t2,'intrinsic b,t across references');st.feasible++;st.classes+=Y.length;st.maxT=Math.max(st.maxT,t);st.longStocks+=+(b>t);
+   let I=new Map(H.map((e,i)=>[e.join(),i])),ix=(a,b)=>I.get([Math.min(a,b),Math.max(a,b)].join()),has=(a,b)=>a!==b&&ix(a,b)!==undefined,L=C.G.odd.reduce((a,f,i)=>a|(C.G.faces[f].length>=5?1n<<BigInt(i):0n),0n);
+   for(let Y0 of Y){let w=Y0.map((k,i)=>cyclicMarkerWeights(C,C.D[i][k].w,H[i][0],H[i][1]));let T=new Set;for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)if(has(a,b)&&has(a,c)&&has(b,c)){let q=w[ix(a,b)]^w[ix(a,c)]^w[ix(b,c)];ck(q>0n&&(q&(q-1n))===0n&&!(q&L),'actual old triangle only triangular marker');T.add(q);st.triangles++}ck(T.size===t,'all and only triangular markers seen by old triangles');
+   for(let u=0;u<n;u++){let N=Array.from({length:n-1},(_,i)=>(u+i+1)%n).filter(x=>has(u,x)),z=0;for(let j=0;j+1<N.length;j++)if(has(N[j],N[j+1]))z++;ck(z<=t);st.anchors+=z}
+   }
+  }
+ }
+ return st;
+}
+
+function actualOdd(B){
+ let{rot,ring}=portCoreGraph(B),pairs=B.match,macro=new Map,sign=new Map;
+ for(let u of Object.keys(rot)){macro.set(u,u);sign.set(u,0)}
+ for(let[p,q] of pairs){macro.set(p,p);macro.set(q,p);sign.set(q,1)}
+ let E=B.comp.map(([a,b])=>({a,b,l:1^sign.get(a)^sign.get(b),ring:false}));
+ for(let i=0;i<ring.length;i++)E.push({a:ring[i],b:ring[(i+1)%ring.length],l:0,ring:true});
+ let dart=new Map();for(let i=0;i<E.length;i++){let{a,b}=E[i];ck(!dart.has(a+'>'+b));dart.set(a+'>'+b,2*i);dart.set(b+'>'+a,2*i+1)}
+ let R=new Map,cut=(p,q)=>{let A=rot[p],i=A.indexOf(q);ck(i>=0);return A.slice(i+1).concat(A.slice(0,i)).map(z=>dart.get(p+'>'+z))};
+ let matched=new Set(pairs.flat());for(let u of Object.keys(rot))if(!matched.has(u))R.set(u,rot[u].map(v=>dart.get(u+'>'+v)));
+ for(let[p,q] of pairs)R.set(p,cut(p,q).concat(cut(q,p)));
+ let seen=new Set,odd=0,F=0;for(let A of R.values())for(let d0 of A)if(!seen.has(d0)){let d=d0,p=0,outer=false;do{ck(!seen.has(d));seen.add(d);let e=E[d>>1];p^=e.l;outer||=e.ring;let v=macro.get((d&1)?e.a:e.b),L=R.get(v),j=L.indexOf(d^1);ck(j>=0);d=L[(j+1)%L.length]}while(d!==d0);F++;if(!outer)odd+=p;}
+ ck(seen.size===2*E.length&&R.size-E.length+F===2,'contracted signed face Euler');return odd;
+}
+
+function actualLongChain(m,signIndex){
+ let H0=[[0,1],[0,2],[0,3],[0,6],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[4,5],[5,6]],F0=H0.filter(e=>!['0,3','1,3','1,4'].includes(e.join())),B0=layoutGeneric(7,H0),sign=B0.C.map((_,j)=>signIndex>>j&1);
+ let B=convertBase(7,{...B0,sign}),A=F0.map(([a,b])=>['o'+a,'o'+b]),H=H0.map(([a,b])=>['o'+a,'o'+b]);let Q=B.old,a='o5',b='o6';
+ for(let k=0;k<m;k++){
+  let X=Array.from({length:3},(_,i)=>'new:'+k+':'+i),P=[a,...X,b],at=Q.indexOf(a);ck(Q[at+1]===b,'cap attachment rim adjacency');Q.splice(at+1,0,...X);for(let z of X)B.rot[z]=[];
+  for(let j=0;j<4;j++){let c=P[j],d=P[j+1],u='cap:'+k+':'+j+':0',v='cap:'+k+':'+j+':1';B.comp.push([c,u],[d,v]);B.match.push([u,v]);B.rot[u]=[c,v];B.rot[v]=[u,d];B.rot[c].unshift(u);B.rot[d].push(v);A.push([c,d]);H.push([c,d]);}
+  a=X[1];b=X[2];
+ }
+ let I=new Map(Q.map((x,i)=>[x,i])),E=L=>L.map(([a,b])=>[I.get(a),I.get(b)].sort((a,b)=>a-b)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let F=E(A),G=E(H),w=auditBase(B);ck(w.H.join()===G.join(),'chain exact physical audit');
+ let odd=actualOdd(B);ck(odd===m+3,'actual contracted odd marker count');return{n:Q.length,H:G,F,paid:w.paid,darts:w.darts,odd,physical:{comp:B.comp,match:B.match,rot:B.rot,old:B.old},signIndex};
+}
+function chainTest(){
+ let st={words:0,seams:0,candidates:0,maxUnknown:0,combos:0},rows=[];
+ for(let m of [0,1,2,4,8,12,16]){
+  let P=actualLongChain(m,15),Q=actualLongChain(m,30),A=spineCSP(P.n,P.H,{forceF:P.F,maxB:100,safe:true}),X=allExact(A),Y=solveNew(P.n,P.H,A,st),t=A.G.odd.filter(f=>A.G.faces[f].length===3).length;
+  ck(A.b===m+3&&t===2&&X.length===2&&Y.length===2&&X.every(x=>Y.some(y=>x.join()===y.join())),'long family full exact two classes');
+  ck(P.H.join()===Q.H.join()&&P.F.join()===Q.F.join(),'witness support match');
+  // Add independent raw full enumeration for b<=9.
+  let raw=null;if(A.b<=9){let R=spineCSP(P.n,P.H,{forceF:P.F,maxB:100,safe:false});let Z=allExact(R);ck(Z.length===2,'raw full class count');let W=Z.map(X=>X.map((k,i)=>R.D[i][k].w.join()).join('|')),V=X.map(X=>X.map((k,i)=>A.D[i][k].w.join()).join('|'));ck(W.every(x=>V.includes(x)),'raw safe exact class equality');raw=R.Stats.options}
+  rows.push({m,n:P.n,b:A.b,t,classes:X.length,safeOptions:A.Stats.options,rawOptions:raw,actualTwoWitnesses:[{sign:P.signIndex,paid:P.paid,darts:P.darts,physicalOdd:P.odd},{sign:Q.signIndex,paid:Q.paid,darts:Q.darts,physicalOdd:Q.odd}],maxDomain:Math.max(...A.Stats.domains),H:P.H,F:P.F,physical:m===2?[P.physical,Q.physical]:null});
+ }
+ return {st,rows};
+}
+
+function anchorPatterns(n,H,A,X,stats){
+ let G=A.G,t=G.odd.filter(f=>G.faces[f].length===3).length,L=G.odd.reduce((a,f,i)=>a|(G.faces[f].length>=5?1n<<BigInt(i):0n),0n),I=new Map(H.map((e,i)=>[e.join(),i])),ix=(a,b)=>I.get([Math.min(a,b),Math.max(a,b)].join()),has=(a,b)=>a!==b&&ix(a,b)!==undefined;
+ let W=X.map(Z=>Z.map((k,e)=>cyclicMarkerWeights(A,A.D[e][k].w,H[e][0],H[e][1]))),tri=(w,a,b,c)=>w[ix(a,b)]^w[ix(a,c)]^w[ix(b,c)];let centers=[];
+ for(let u=0;u<n;u++){let N=Array.from({length:n-1},(_,i)=>(u+i+1)%n).filter(x=>has(u,x)),P=[];for(let i=0;i+1<N.length;i++)if(has(N[i],N[i+1]))P.push(i);let Z=P.filter(i=>(tri(W[0],u,N[i],N[i+1])&L)===0n);if(Z.length!==t)continue;stats.centers++;
+  let pat=W.map(w=>{let map=new Map(P.map(p=>[tri(w,u,N[p],N[p+1]),p])),out=[];for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++)if(has(N[i],N[j]))out.push(map.get(tri(w,u,N[i],N[j])));return out.join()});
+  ck(new Set(pat).size===X.length,'anchor-cover full local pattern injection');centers.push({u,degree:N.length,patterns:pat});
+ }
+ return centers;
+}
+function anchorExhaust(mode){
+ let stats={multipleStocks:0,centers:0,maxClass:0};
+ for(let n=4;n<=(mode==='small'?5:6);n++){let E=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)E.push([a,b]);for(let z=0;z<1<<E.length;z++){let H=E.filter((_,i)=>z>>i&1),A=spineCSP(n,H,{safe:true});if(!A.D)continue;let X=allExact(A);if(X.length<2)continue;stats.multipleStocks++;stats.maxClass=Math.max(stats.maxClass,X.length);anchorPatterns(n,H,A,X,stats);}}
+ return stats;
+}
+function k5Chain(m,signIndex){
+ let H0=[];for(let a=0;a<5;a++)for(let b=a+1;b<5;b++)H0.push([a,b]);let F0=H0.filter(([a,b])=>a===0||b===a+1),K=layoutGeneric(5,H0),sign=K.C.map((_,j)=>signIndex>>j&1),B=convertBase(5,{...K,sign}),A=F0.map(([a,b])=>['o'+a,'o'+b]),H=H0.map(([a,b])=>['o'+a,'o'+b]),Q=B.old,a='o3',b='o4';
+ for(let k=0;k<m;k++){
+  let X=Array.from({length:3},(_,i)=>'new:'+k+':'+i),P=[a,...X,b],at=Q.indexOf(a);ck(Q[at+1]===b);Q.splice(at+1,0,...X);for(let z of X)B.rot[z]=[];
+  for(let j=0;j<4;j++){let c=P[j],d=P[j+1],u='cap:'+k+':'+j+':0',v='cap:'+k+':'+j+':1';B.comp.push([c,u],[d,v]);B.match.push([u,v]);B.rot[u]=[c,v];B.rot[v]=[u,d];B.rot[c].unshift(u);B.rot[d].push(v);A.push([c,d]);H.push([c,d]);}
+  a=X[1];b=X[2];
+ }
+ let I=new Map(Q.map((x,i)=>[x,i])),E=L=>L.map(([a,b])=>[I.get(a),I.get(b)].sort((a,b)=>a-b)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),F=E(A),G=E(H),w=auditBase(B),odd=actualOdd(B);ck(w.H.join()===G.join()&&odd===m+3,'K5 cap physical support/odd count');
+ return{n:Q.length,H:G,F,paid:w.paid,darts:w.darts,odd,signIndex};
+}
+function anchorChains(){let st={centers:0},rows=[];for(let m of [0,1,2,4,8,16]){
+ let stocks=[0,3,15,24,30].map(k=>k5Chain(m,k)),P=stocks[0];for(let Q of stocks)ck(P.H.join()===Q.H.join()&&P.F.join()===Q.F.join());let A=spineCSP(P.n,P.H,{forceF:P.F,maxB:100}),X=allExact(A),G=A.G,t=G.odd.filter(f=>G.faces[f].length===3).length;ck(A.b===m+3&&t===3&&X.length===5,'sharp five actual classes');
+ let U=anchorPatterns(P.n,P.H,A,X,st),c=U.find(a=>a.u===0);ck(c&&c.degree===4&&new Set(c.patterns).size===5);rows.push({m,n:P.n,b:A.b,t,classes:X.length,center:c,actualFiveWitnesses:stocks.map(({H,F,...Q})=>Q)});
+ }
+ return{st,rows};
+}
+
+function altGiven(A,i,x,di,j,y,dj){
+ let a=A.D[i][x],b=A.D[j][y],W=di?a.r:a.w,V=di?a.Q:a.V,R=dj?b.r:b.w,Q=dj?b.Q:b.V;
+ for(let p=0;p<V.length;p++)for(let q=0;q<Q.length;q++)if(V[p]===Q[q]&&altWords(A.T,V[p],[A.T.reverse(W.slice(0,p)),W.slice(p),A.T.reverse(R.slice(0,q)),R.slice(q)]))return true;
+ return false;
+}
+function constructiveCatalan(n,H,A,st){
+ if(!A.D)return [];let{D,G,T,effect}=A,b=A.b,ALL=(1n<<BigInt(b))-1n,marks=G.odd.reduce((a,f,i)=>a|(G.faces[f].length===3?1n<<BigInt(i):0n),0n),t=pc(marks),I=new Map(H.map((e,i)=>[e.join(),i])),ix=(a,b)=>I.get([Math.min(a,b),Math.max(a,b)].join()),has=(a,b)=>a!==b&&ix(a,b)!==undefined;
+ function pc(z){let n=0;while(z){z&=z-1n;n++}return n}
+ function parity(z){return pc(z)%2}
+ let TR=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)if(has(a,b)&&has(a,c)&&has(b,c))TR.push({q:[a,b,c],E:[ix(a,b),ix(a,c),ix(b,c)]});
+ if(TR.length&&!t)return [];
+ let TI=new Map(TR.map((v,i)=>[v.q.join(),i])),FMarkers=[];for(let i=0;i<G.odd.length;i++){let f=G.odd[i];if(G.faces[f].length!==3)continue;let key=G.faces[f].map(G.end).sort((a,b)=>a-b).join(),j=TI.get(key);ck(j!==undefined);FMarkers.push({j,m:1n<<BigInt(i)})}
+ let info=Array.from({length:n},(_,u)=>{let N=Array.from({length:n-1},(_,i)=>(u+i+1)%n).filter(x=>has(u,x)),pos=new Map(N.map((x,i)=>[x,i])),P=[],R=[],idx=(a,b)=>TI.get([u,a,b].sort((a,b)=>a-b).join());for(let i=0;i+1<N.length;i++)if(has(N[i],N[i+1]))P.push({p:i,q:idx(N[i],N[i+1])});for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++)if(has(N[i],N[j]))R.push({i,j,q:idx(N[i],N[j]),e:ix(N[i],N[j])});return{u,N,pos,P,R,rad:N.map(v=>({v,i:ix(u,v),dir:u>v?1:0}))}});
+ let cutE=H.map(([a,b])=>G.F.map((f,i)=>cross(a,b,...f)?i:-1).filter(i=>i>=0)),dict=D.map((L,i)=>{let M=new Map;L.forEach((z,k)=>{let word=cutE[i].map(e=>{let W=z.w.filter(d=>Math.floor((d>>1)/2)===e);ck(W.length===1);return(W[0]>>1)%2}).join();ck(!M.has(word),'full transverse word uniqueness');M.set(word,k)});return M});
+ let w= D.map((L,i)=>L.map(z=>cyclicMarkerWeights(A,z.w,...H[i]))),ownOK=D.map((L,i)=>L.map((_,x)=>!!effect(i,x,i,x))),altCache=new Map,pairCache=new Map;
+ function eff(i,x,j,y){return i<=j?effect(i,x,j,y):effect(j,y,i,x)}
+ function pair(i,x,j,y){let k=[i,x,j,y].join();if(!pairCache.has(k))pairCache.set(k,eff(i,x,j,y));return pairCache.get(k)}
+ function alt(i,x,di,j,y,dj){let k=[i,x,di,j,y,dj].join();if(!altCache.has(k))altCache.set(k,altGiven(A,i,x,di,j,y,dj));return altCache.get(k)}
+ function rootMeta(U,groups,grp){let P=groups.map(()=>[]);for(let z of U.P)P[grp[z.q]].push(z.p);if(P.some((A,j)=>A.length>pc(groups[j])))return null;for(let z of U.R)if(!P[grp[z.q]].some(p=>p>=z.i&&p<z.j))return null;return P}
+ function makePattern(U,trees,grp){let M=new Map;for(let z of U.R){let p=trees[grp[z.q]].find(p=>p>=z.i&&p<z.j);if(p===undefined)return null;M.set(z.e,p)}return M}
+ function radAlignment(U,p,i,v){let u=U.u,[a,b]=H[i],same=has(a,v)&&has(u,b),opp=has(a,u)&&has(v,b);if(!same&&!opp)return -1;if(!same||!opp)return same?1:0;let x=U.pos.get(a),y=U.pos.get(b),k=U.pos.get(v),q=p.get(i);ck(x!=null&&y!=null&&k>Math.min(x,y)&&k<Math.max(x,y)&&q!=null);return +(k>q)^(x>y?1:0)}
+ function decode(i,bits){let z=[];for(let f of cutE[i]){let q=bits(f);if(q<0)return -1;z.push(q)}let v=dict[i].get(z.join());return v===undefined?-1:v}
+ const out=new Map,cat=(n)=>{let z=1;for(let i=0;i<n;i++)z=z*(4*i+2)/(i+2);return z},pot=groups=>groups.reduce((a,g)=>a*cat(pc(g)),1);
+ function leaf(groups,grp,meta){
+  st.leafAttempts++;let patterns=info.map((U,i)=>makePattern(U,meta[i],grp)),X=[];
+  for(let i=0;i<H.length;i++){let k=decode(i,f=>{let[u,v]=G.F[f],q=radAlignment(info[u],patterns[u],i,v);return q<0?-1:1-q});if(k<0)return;X.push(k)}
+  for(let i=0;i<H.length;i++)for(let j=i;j<H.length;j++){let R=pair(i,X[i],j,X[j]);if(!R||R.some(([q,k])=>X[q]!==k))return}
+  // Independently check each final triangle's actual group membership against the accumulated state.
+  for(let q=0;q<TR.length;q++){let c=TR[q].E.reduce((a,e)=>a^w[e][X[e]],0n);ck(c>0n&&(c&(c-1n))===0n);ck(c&groups[grp[q]],'leaf actual group membership')}
+  out.set(X.join(),X);st.leafAccepted++;
+ }
+ function branch(U,p,groups,grp){
+  let rad=new Map;
+  for(let z of U.rad){let{v,i,dir}=z,k=decode(i,f=>{let e=I.get(G.F[f].join()),q=radAlignment(U,p,e,v);return q<0?-1:1-(q^dir)});if(k<0||!ownOK[i][k])return null;rad.set(i,k)}
+  for(let x=0;x<U.rad.length;x++)for(let y=x+1;y<U.rad.length;y++){let a=U.rad[x],b=U.rad[y],k=rad.get(a.i),l=rad.get(b.i);if(!pair(a.i,k,b.i,l)||alt(a.i,k,a.dir,b.i,l,b.dir)||alt(a.i,k,a.dir,b.i,l,b.dir^1))return null}
+  let S=[],R=[U.u,...U.N,U.u],used=0n;
+  for(let i=0;i+1<R.length;i++){let a=R[i],c=R[i+1],x=a===U.u?0n:w[ix(a,U.u)][rad.get(ix(a,U.u))],y=c===U.u?0n:w[ix(c,U.u)][rad.get(ix(c,U.u))],z=x^y;if(a>c)z^=ALL;if(z&used)return null;S.push(z);used|=z}
+  if(used!==ALL)return null;
+  let V=Array(H.length).fill(-1);for(let[i,k]of rad)V[i]=k;
+  for(let i=0;i<H.length;i++)if(V[i]<0){let[a,b]=H[i],requirements=[];for(let r of U.rad){let meets=cross(a,b,U.u,r.v),q=meets?radAlignment(U,p,i,r.v):-1;if(meets&&q<0)return null;requirements.push({r,meets,q})}
+   let found=-1;
+   candidate:for(let x=0;x<D[i].length;x++){st.candidateChecks++;if(!ownOK[i][x])continue;for(let{r,meets,q}of requirements){let y=rad.get(r.i),E=pair(i,x,r.i,y);if(!E||E.some(([e,k])=>rad.has(e)&&rad.get(e)!==k))continue candidate;
+     let same=alt(i,x,0,r.i,y,r.dir),opp=alt(i,x,0,r.i,y,r.dir^1);if(meets?(same!==!!q||opp===!!q):(same||opp))continue candidate;
+    }found=x;break}
+   if(found<0)return null;V[i]=found;
+  }
+  let sectorTR=[];
+  for(let q=0;q<TR.length;q++){let wind=TR[q].E.reduce((a,e)=>a^w[e][V[e]],0n),L=S.map((z,i)=>parity(z&wind)?i:-1).filter(i=>i>=0);if(L.length!==1)return null;sectorTR.push(L[0])}
+  for(let{p,q}of U.P)if(sectorTR[q]!==p+1)return null;
+  let H2=[],map=new Map;for(let g=0;g<groups.length;g++)for(let j=0;j<S.length;j++){let z=groups[g]&S[j];if(z){map.set(g+','+j,H2.length);H2.push(z)}}
+  let grp2=grp.map((g,q)=>map.get(g+','+sectorTR[q]));if(grp2.some(g=>g===undefined))return null;
+  for(let{j,m}of FMarkers)if(!(H2[grp2[j]]&m))return null;
+  return{groups:H2,grp:grp2};
+ }
+ function rec(groups,grp,depth){
+  st.nodes++;st.depth=Math.max(st.depth,depth);let meta=info.map(U=>rootMeta(U,groups,grp));if(meta.some(x=>!x))return;
+  let eligible=info.map((U,i)=>({U,P:meta[i],B:meta[i].reduce((a,z)=>a*cat(z.length),1)})).filter(z=>z.P.some(Q=>Q.length>=2));if(!eligible.length){leaf(groups,grp,meta);return}
+  eligible.sort((a,b)=>a.B-b.B||a.U.u-b.U.u);let{U,P,B}=eligible[0],trees=P.map(choicesTrees),cur=[],sum=0,seen=new Set;
+  function enumerate(g){if(g===trees.length){let p=makePattern(U,cur,grp),key=[...p.values()].join();if(seen.has(key))return;seen.add(key);st.patternAttempts++;let z=branch(U,p,groups,grp);if(!z){st.partialReject++;return}
+   ck(z.groups.length>groups.length,'strict group refinement on speculative surviving branch');for(let j=0;j<groups.length;j++)ck(z.groups.filter(x=>(x&groups[j])!==0n).length>=Math.max(1,P[j].length),'speculative anchor split lower bound');
+   let q=pot(z.groups);ck(B*q<=pot(groups),'per-child Catalan capacity');sum+=q;st.survivedBranches++;rec(z.groups,z.grp,depth+1);return}
+   for(let x of trees[g]){cur[g]=x;enumerate(g+1)}
+  }
+  enumerate(0);ck(sum<=pot(groups),'actual generated child capacity');st.capacityChecks++;
+ }
+ rec(t?[marks]:[],TR.map(()=>0),0);st.maxPatternCache=Math.max(st.maxPatternCache,altCache.size);return [...out.values()];
+}
+function constructionPacket(mode){
+ let st={graphs:0,domains:0,feasible:0,classes:0,nodes:0,depth:0,leafAttempts:0,leafAccepted:0,patternAttempts:0,survivedBranches:0,partialReject:0,capacityChecks:0,candidateChecks:0,maxPatternCache:0,greedyOddDifferencesNo:0},examples=[];
+ for(let n=3;n<=(mode==='large'?6:5);n++){let E=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)E.push([a,b]);for(let z=0;z<1<<E.length;z++){let H=E.filter((_,i)=>z>>i&1),A=spineAny(n,H,{safe:true});st.graphs++;if(!A.D)continue;st.domains++;
+  let X=allExact(A),Y=constructiveCatalan(n,H,A,st);if(X.length!==Y.length||!X.every(q=>Y.some(p=>p.join()===q.join())))throw Error('constructive mismatch '+JSON.stringify({n,H,F:A.F,b:A.b,X,Y}));st.feasible+=+(Y.length>0);st.classes+=Y.length;
+  if(Y.length>1){let t=A.G.odd.filter(f=>A.G.faces[f].length===3).length;if(!examples.some(a=>a.count===Y.length))examples.push({n,H,t,b:A.b,count:Y.length})}
+ }}
+ return{st,examples};
+}
+
+function cat(n){let z=1;for(let i=0;i<n;i++)z=z*(4*i+2)/(i+2);return z}
+function constructionExtra(){let st={stocks:0,classes:0,nodes:0,depth:0,leafAttempts:0,leafAccepted:0,patternAttempts:0,survivedBranches:0,partialReject:0,capacityChecks:0,candidateChecks:0,maxPatternCache:0},families=[];
+ for(let n=4;n<=8;n++){let H=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)H.push([a,b]);families.push({n,H,expect:cat(n-2),name:'K'+n})}
+ for(let p of [4,5])for(let q of [4,5]){let n=p+q-1,H=[];for(let V of [Array.from({length:p},(_,i)=>i),[0,...Array.from({length:q-1},(_,i)=>p+i)]])for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++)H.push([V[i],V[j]]);H.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);families.push({n,H,expect:cat(p-2)*cat(q-2),name:'K'+p+'+K'+q})}
+ for(let m of [0,2,6]){let P=actualLongChain(m,15);families.push({n:P.n,H:P.H,F:P.F,expect:2,name:'twoTriangleLongChain'+m})}
+ for(let m of [0,2,6]){let P=k5Chain(m,0);families.push({n:P.n,H:P.H,F:P.F,expect:5,name:'K5LongChain'+m})}
+ for(let sizes of [[4,4,4],[5,5,5],[4,5,6]]){let H=[],n=0,expect=1;for(let k of sizes){if(n)H.push([n-1,n]);for(let a=0;a<k;a++)for(let b=a+1;b<k;b++)H.push([n+a,n+b]);n+=k;expect*=cat(k-2)}H.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);families.push({n,H,expect,name:'linked-'+sizes.join('-')})}let rows=[];for(let P of families){let A=spineAny(P.n,P.H,{forceF:P.F,maxB:100,safe:true}),X=allExact(A);ck(X.length===P.expect,'extra actual class count');let nn=st.nodes,Y=constructiveCatalan(P.n,P.H,A,st);ck(X.length===Y.length&&X.every(x=>Y.some(y=>x.join()===y.join())),'constructive extra exact classes');st.stocks++;st.classes+=Y.length;rows.push({name:P.name,n:P.n,b:A.b,t:A.G.odd.filter(f=>A.G.faces[f].length===3).length,classes:Y.length,nodes:st.nodes-nn})}
+ return{st,rows};
+}
+
+function constructionRandom(){
+ let seed=0x859aa123;function rr(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+ let st={attempts:0,actual:0,stocks:0,classes:0,nodes:0,depth:0,leafAttempts:0,leafAccepted:0,patternAttempts:0,survivedBranches:0,partialReject:0,capacityChecks:0,candidateChecks:0,maxPatternCache:0,maxB:0,maxT:0};
+ for(let n of [7,8,9,10,12])for(let k=0;k<100;k++){let H0=[];

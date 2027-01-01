@@ -1,0 +1,5 @@
+for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if((b===a+1||(a===0&&b===n-1))||rr(100)<10+6*(k%4))H0.push([a,b]);let P=layoutGeneric(n,H0),sign=P.C.map(()=>rr(2)),W=directedCounterRotation(n,{...P,sign},false,true);st.attempts++;if(W.self.length)continue;let T=directedCounterRotation(n,{...P,sign},true,true);ck(T.learned.join()===W.learned.join()&&!T.self.length);st.actual++;let A=spineAny(n,W.learned,{safe:true,maxB:100});ck(A.D,'real random must have greedy safe domain');let X=allExact(A,100000),Y=constructiveCatalan(n,W.learned,A,st);ck(X.length>0&&X.length===Y.length&&X.every(x=>Y.some(y=>x.join()===y.join())),'random actual constructive exact class equality');st.stocks++;st.classes+=Y.length;st.maxB=Math.max(st.maxB,A.b);st.maxT=Math.max(st.maxT,A.G.odd.filter(f=>A.G.faces[f].length===3).length)}
+ return st;
+}
+
+if(typeof module!=='undefined' && require.main===module){let mode=process.argv[2]||'small';console.log(JSON.stringify(mode==='extra'?constructionExtra():mode==='random'?constructionRandom():constructionPacket(mode)));}
