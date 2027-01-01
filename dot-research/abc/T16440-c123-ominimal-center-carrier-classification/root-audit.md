@@ -1,0 +1,3 @@
+# Independent root review
+
+Checked finite C³ definable chart partition, finite prefix Wronskian zero-locus cell refinement, greedy nonzero prefix maximality via linear ODE uniqueness, ECT Rolle transfer and generic finite critical-value perturbation on possibly noncompact windows, then finite plane+curve decomposition vs nonflat 2D/open 3D patch. Native Node matched 40,338 assertions and 3,912 exact root checks on semialgebraic C³ piecewise analytic curve. Exact free-radius full-log dichotomy for fixed definable carrier, not fixed-radius or uniform arbitrary 1D set. Classical o-minimal cell decomposition/DS methods credited.
