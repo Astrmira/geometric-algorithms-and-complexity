@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed the coefficient normalization, balanced gap bound, three local residual types, reversed pair comparisons across a shared face, sliding-window and girth/parity/rotation proofs. Independent complete native output matched control.json byte for byte (SHA-256 `206619c98e82d1509bde475eb1742b6491fd6bf603b6bda510257d7bf5b593e2`), 21,871 full candidate checks. Actual fan-only failure included. Scope abstract valid minimum-support catalog at actual starting stock, not endpoint graph/path realizability.
