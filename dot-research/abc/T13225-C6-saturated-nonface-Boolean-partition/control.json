@@ -1,0 +1,66 @@
+{
+  "stocks": 43,
+  "gpDet": 2631,
+  "polytopeMasks": 2832,
+  "facetSides": 241981,
+  "vertexDeletion": 319,
+  "visibleTet": 1448,
+  "interiorFaces": 4071,
+  "faceRepairSets": 4072,
+  "positiveCircuitTests": 139472,
+  "repairMatches": 4072,
+  "retainedFaceChecks": 138210,
+  "persistenceChecks": 14373,
+  "sharp": [
+    {
+      "tag": "sharp-six",
+      "n": 6,
+      "d": 4,
+      "repair": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "persistence": [
+        [
+          6,
+          1,
+          1
+        ]
+      ],
+      "missingPairs": 1,
+      "edgeCavityBudget": 4
+    },
+    {
+      "tag": "sharp-seven",
+      "n": 7,
+      "d": 4,
+      "repair": [
+        3,
+        4,
+        5
+      ],
+      "persistence": [
+        [
+          6,
+          5,
+          2
+        ],
+        [
+          7,
+          1,
+          1
+        ]
+      ],
+      "missingPairs": 1,
+      "edgeCavityBudget": 3
+    }
+  ],
+  "saturatedFaces": 1984,
+  "saturatedBanks": 848,
+  "negativeChamberChecks": 33543,
+  "saturatedMinimal": 183,
+  "completeLinkChecks": 525,
+  "booleanPartitionChecks": 1984
+}
