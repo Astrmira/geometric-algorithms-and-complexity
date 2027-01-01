@@ -1,0 +1,3 @@
+# Root audit
+
+Reviewed scaled moment curve Hermite tangent powers, exact incident blocker limit A(u−r)(u−s), nonincident strict exterior, independent fourth-jet switch, and generic anchor-only perturbation. Each missing distinct edge has one private actual point entering only its tangent sphere; all desired edges and osculating spheres remain safe. Native independent 15-stock replay matched all raw SHA values: 41 blockers, 8,207 prefix types, 76,591 original rank4 and 276,862 lift rank5 signs, 96,352 actual traces, 13,662 anchor-free traces. With T11700 weighted Hall phase formula this makes every finite looped graph and positive weights physically realizable in fixed anchored local R3. No arbitrary graph without anchors or free H16 closure.

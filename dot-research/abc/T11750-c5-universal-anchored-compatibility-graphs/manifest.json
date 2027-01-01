@@ -1,0 +1,632 @@
+{
+  "scope": "actual generic anchored local 3D curve traces; free H16 remains open",
+  "proof": {
+    "file": "proof.md",
+    "sha256": "2fa1caf26c91295a8ed0a7b7e5a39ba4766d9226abac0dd8efabdd5e3538398d"
+  },
+  "source": {
+    "file": "verifier.py",
+    "sha256": "851a7c220100f17b49e09d6776285f784d95bc26973672a089b2c9f8d17bb97f"
+  },
+  "records": [
+    {
+      "file": "stock-0.json",
+      "raw_sha256": "01ea31b4a330eb088c56d5cbf8de7ffe9422baaaa6a20a2091fa2151a9769ac8",
+      "raw_bytes": 9617,
+      "M": 3,
+      "S": [
+        5,
+        5,
+        5
+      ],
+      "anchorfree": 466,
+      "det4": 3060,
+      "det5": 8568,
+      "edges": [],
+      "endpoint_miss": 20,
+      "id": 0,
+      "loops": [
+        0
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 36,
+      "products": 61,
+      "q": 3,
+      "traces": 4048,
+      "types": 168
+    },
+    {
+      "file": "stock-1.json",
+      "raw_sha256": "e04dfbe00f2c9e2e11d0a372f374cbfcde67202edfdac692c30e2197a6bce1b6",
+      "raw_bytes": 8675,
+      "M": 2,
+      "S": [
+        5,
+        5,
+        5
+      ],
+      "anchorfree": 566,
+      "det4": 2380,
+      "det5": 6188,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "endpoint_miss": 56,
+      "id": 1,
+      "loops": [
+        2
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 36,
+      "products": 286,
+      "q": 3,
+      "traces": 3214,
+      "types": 102
+    },
+    {
+      "file": "stock-2.json",
+      "raw_sha256": "0c6138b3c4e5682d29a34941078a7c1eea8a35f73b0fc59d084b83a2b176200d",
+      "raw_bytes": 6551,
+      "M": 2,
+      "S": [
+        5,
+        5,
+        5
+      ],
+      "anchorfree": 566,
+      "det4": 2380,
+      "det5": 6188,
+      "edges": [
+        [
+          0,
+          2
+        ]
+      ],
+      "endpoint_miss": 58,
+      "id": 2,
+      "loops": [
+        0,
+        1,
+        2
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 35,
+      "products": 316,
+      "q": 3,
+      "traces": 3214,
+      "types": 102
+    },
+    {
+      "file": "stock-3.json",
+      "raw_sha256": "6488af99ed24a1331662706e8855d4ce395e18307b8e8eea8b60b32ee6fbed45",
+      "raw_bytes": 8066,
+      "M": 1,
+      "S": [
+        5,
+        5,
+        5
+      ],
+      "anchorfree": 1141,
+      "det4": 1820,
+      "det5": 4368,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "endpoint_miss": 92,
+      "id": 3,
+      "loops": [
+        1
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 28,
+      "products": 511,
+      "q": 3,
+      "traces": 2517,
+      "types": 61
+    },
+    {
+      "file": "stock-4.json",
+      "raw_sha256": "70dfa86514b7f735cc25f2e7717fc86edecf70a5dd7c9ebac62960c31b600249",
+      "raw_bytes": 7563,
+      "M": 2,
+      "S": [
+        5,
+        5,
+        5
+      ],
+      "anchorfree": 791,
+      "det4": 2380,
+      "det5": 6188,
+      "edges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "endpoint_miss": 57,
+      "id": 4,
+      "loops": [
+        0,
+        2
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 30,
+      "products": 301,
+      "q": 3,
+      "traces": 3214,
+      "types": 102
+    },
+    {
+      "file": "stock-5.json",
+      "raw_sha256": "0d910a1e0648afa1bfa7e6c6c3ced57b8d48b2db2cc04e560d9a3e4d9e15e8d1",
+      "raw_bytes": 9082,
+      "M": 1,
+      "S": [
+        5,
+        5,
+        5
+      ],
+      "anchorfree": 941,
+      "det4": 1820,
+      "det5": 4368,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "endpoint_miss": 91,
+      "id": 5,
+      "loops": [],
+      "node_scale_exp": 14,
+      "patterns0": 28,
+      "products": 496,
+      "q": 3,
+      "traces": 2517,
+      "types": 61
+    },
+    {
+      "file": "stock-6.json",
+      "raw_sha256": "47bc33edbc39dc45b69ecadb61f0f3482b91a902dcdd183b3800f4e12f3fbba2",
+      "raw_bytes": 6958,
+      "M": 1,
+      "S": [
+        5,
+        5,
+        5
+      ],
+      "anchorfree": 891,
+      "det4": 1820,
+      "det5": 4368,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "endpoint_miss": 93,
+      "id": 6,
+      "loops": [
+        0,
+        1
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 29,
+      "products": 526,
+      "q": 3,
+      "traces": 2517,
+      "types": 61
+    },
+    {
+      "file": "stock-7.json",
+      "raw_sha256": "ae4fecaafc80f8112040e8a54c12d77341b7c0d3ef70c5bc6acda06b17e54e6f",
+      "raw_bytes": 6019,
+      "M": 0,
+      "S": [
+        5,
+        5,
+        5
+      ],
+      "anchorfree": 1941,
+      "det4": 1365,
+      "det5": 3003,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "endpoint_miss": 129,
+      "id": 7,
+      "loops": [
+        1,
+        2
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 21,
+      "products": 751,
+      "q": 3,
+      "traces": 1941,
+      "types": 36
+    },
+    {
+      "file": "stock-8.json",
+      "raw_sha256": "86b1880635622fc0e80bd4739ff8d5d77ea89618cfc7ec77ea1e306b62126030",
+      "raw_bytes": 16528,
+      "M": 6,
+      "S": [
+        5,
+        5,
+        3,
+        3
+      ],
+      "anchorfree": 338,
+      "det4": 7315,
+      "det5": 26334,
+      "edges": [],
+      "endpoint_miss": 17,
+      "id": 8,
+      "loops": [
+        0,
+        1
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 111,
+      "products": 73,
+      "q": 4,
+      "traces": 9109,
+      "types": 1232
+    },
+    {
+      "file": "stock-9.json",
+      "raw_sha256": "e1ee6df298838264fcf101da3aa76b22bdc00b0ffee81ddfe23727c77b3fbb2d",
+      "raw_bytes": 11755,
+      "M": 2,
+      "S": [
+        5,
+        5,
+        3,
+        3
+      ],
+      "anchorfree": 752,
+      "det4": 3060,
+      "det5": 8568,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "endpoint_miss": 65,
+      "id": 9,
+      "loops": [
+        1
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 87,
+      "products": 499,
+      "q": 4,
+      "traces": 4048,
+      "types": 231
+    },
+    {
+      "file": "stock-10.json",
+      "raw_sha256": "a26097d70d8c2fb3b9917b37c53e4ea7ffc70c623df75f64ad51428f16b64eb8",
+      "raw_bytes": 14599,
+      "M": 4,
+      "S": [
+        5,
+        5,
+        3,
+        3
+      ],
+      "anchorfree": 632,
+      "det4": 4845,
+      "det5": 15504,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "endpoint_miss": 53,
+      "id": 10,
+      "loops": [
+        0
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 94,
+      "products": 319,
+      "q": 4,
+      "traces": 6196,
+      "types": 552
+    },
+    {
+      "file": "stock-11.json",
+      "raw_sha256": "cdc4d6d650b10b55097a41624d0195d151f430473091a776736e5b3fcdbc0893",
+      "raw_bytes": 22062,
+      "M": 5,
+      "S": [
+        5,
+        5,
+        3,
+        3,
+        3
+      ],
+      "anchorfree": 963,
+      "det4": 10626,
+      "det5": 42504,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "endpoint_miss": 67,
+      "id": 11,
+      "loops": [
+        0
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 208,
+      "products": 541,
+      "q": 5,
+      "traces": 12951,
+      "types": 1452
+    },
+    {
+      "file": "stock-12.json",
+      "raw_sha256": "ed53f9fb65f0ead963b3c6af35aa912d54c70d65a61a5c3e02dc9c166caf5cdb",
+      "raw_bytes": 19461,
+      "M": 4,
+      "S": [
+        5,
+        5,
+        3,
+        3,
+        3
+      ],
+      "anchorfree": 1050,
+      "det4": 8855,
+      "det5": 33649,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "endpoint_miss": 53,
+      "id": 12,
+      "loops": [
+        1,
+        3
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 209,
+      "products": 605,
+      "q": 5,
+      "traces": 10903,
+      "types": 1002
+    },
+    {
+      "file": "stock-13.json",
+      "raw_sha256": "49057d5f08069a83274a6446baf6e882679f49ce1f5504c16877e96a91b76530",
+      "raw_bytes": 16406,
+      "M": 3,
+      "S": [
+        5,
+        5,
+        3,
+        3,
+        3
+      ],
+      "anchorfree": 1231,
+      "det4": 7315,
+      "det5": 26334,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "endpoint_miss": 44,
+      "id": 13,
+      "loops": [
+        0,
+        2,
+        4
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 182,
+      "products": 534,
+      "q": 5,
+      "traces": 9109,
+      "types": 681
+    },
+    {
+      "file": "stock-14.json",
+      "raw_sha256": "d1b3e7a2e698bd588085bfc47c571142dcd77798fd571f59349ed3733ac87b47",
+      "raw_bytes": 27309,
+      "M": 5,
+      "S": [
+        5,
+        5,
+        3,
+        3,
+        3,
+        3
+      ],
+      "anchorfree": 1393,
+      "det4": 17550,
+      "det5": 80730,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "endpoint_miss": 89,
+      "id": 14,
+      "loops": [
+        0,
+        1,
+        3
+      ],
+      "node_scale_exp": 14,
+      "patterns0": 416,
+      "products": 905,
+      "q": 6,
+      "traces": 20854,
+      "types": 2364
+    }
+  ],
+  "totals": {
+    "M": 41,
+    "types": 8207,
+    "patterns0": 1550,
+    "det4": 76591,
+    "det5": 276862,
+    "traces": 96352,
+    "anchorfree": 13662,
+    "products": 6724,
+    "endpoint_miss": 984
+  }
+}
