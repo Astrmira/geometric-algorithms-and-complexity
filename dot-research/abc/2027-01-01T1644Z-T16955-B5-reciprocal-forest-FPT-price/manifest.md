@@ -1,0 +1,6 @@
+# Full reciprocal forest and uniform polynomial fixed-class price
+Dependencies original T16045 pinned replay.js (T15560 seven source shards, concatenated exact SHA247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed) and T16025 general.js SHA926e20aa077895474d4cb37ec77744f3c7deccb1d86139ff06a2cf9097ab46ab; same as T16840, not original T15365 replay.
+Run node verify-order.js small replay.js general.js; large; node verify-k4.js small replay.js general.js; large. Standalone node verify-algebra.js. Compare each corresponding one-line JSON including LF.
+Order/winding large: 2325 stocks/2840 classes; 7718 lifted maximal rectangles, 4428 both-side-edge (triangles allowed), 69848 mixed-quartet pair patterns, 32474 actual bowties full marker XOR zero, 80 lifted reciprocal edges strict projected nesting both directions, 40 base reciprocal edges, 1213 residual bridge deletions. All base ranks zero, now analytic proof.
+K4-free actual exact price controls 1039 nontrianglefree feasible stocks and 41440 pole darts. Algebra/mixed quartet controls independent.
+Proved full general fixed-class polynomial price from actual base reciprocal forest, hence full ordinary fixed-circle FPT(t) using intrinsic marker/class theorem, exact price. Scope only ordinary fixed-circle B5.
