@@ -1,0 +1,1 @@
+Independent root replay rebuilt both DIMACS formulas and confirmed both exact SHA256 values, the actual 32-point control, and all 2,146,232 clauses of its complete satisfying model. Restore the two compressed files first, then `python verify_fixed.py`. No UNSAT result, no upper26 claim.

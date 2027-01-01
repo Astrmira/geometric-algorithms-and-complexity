@@ -1,0 +1,37 @@
+{
+  "title": "Necessary SAT model arbitrary forward-labelled opposite-gate n useful for ES7, with true26 positive control",
+  "scope": "Encoding only; no free27 UNSAT or upper result asserted",
+  "files": {
+    "proof.md": {
+      "bytes": 11508,
+      "sha256": "ae8d6c96fa751ec238c5f925301e11c203c0497d638170cb27e00d9d2592cf97"
+    },
+    "build.py": {
+      "bytes": 7750,
+      "sha256": "8bd030c2ecfb196619ccdd5c221603f17b6e0a94f6b5ed665f3cb257aef3330e"
+    },
+    "solve.py": {
+      "bytes": 1802,
+      "sha256": "9440ada732e77b811514d4778966b30bf5111ee56372bc231a58a600a4941fca"
+    },
+    "verify_fixed.py": {
+      "bytes": 2580,
+      "sha256": "fc0e534e7817be38f1ba41056820c1f916410ae225674bbd3c937b2b9903801d"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "fixed26.json": {
+      "bytes": 59352,
+      "sha256": "28f5d502b5fa6582c1d373da8ae1312538c7e3d42a38f66371afbeeffbcaceb9"
+    },
+    "fixed26.model.json": {
+      "bytes": 259108,
+      "sha256": "e649d6ef637446bd8f61dacf503080f42c4f45a4e9ae3aed6d6df0a8e4c6d6d8"
+    }
+  },
+  "fixed26_cnf_sha256": "d0b43d98ddbc12955bb508348fb325b3c41efeb6373af339f7c0ee6f4800b2f3",
+  "free27_cnf_sha256": "2a1f9e71ae4781ff1e81ae040b8e1f1d769c0402b1bd06119155b68eb5cbaefb",
+  "replay": "python verify_fixed.py"
+}
