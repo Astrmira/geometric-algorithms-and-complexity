@@ -1,0 +1,3 @@
+# Root audit
+
+Reviewed the actual Euclidean recursive transport tree, equal-energy unsplit leaves with unequal column potentials at every rational depth≥3, unique feasible tree flow perturbations, positive first derivative under label bias, rational two-column exact fairness repair, and singleton high-margin 2×2 original Gram PSD identity for every integer q. No limiting PSD assumption is used. Native replay matched 1,690,025 exact checks, 295 rational depth 3–7 stocks, each true sparse flow and q-dependent PSD. Combining T11685 and earlier base phases closes both directions for all rational fractional parts. Irrational converse still open; continuity or density alone does not prove it.
