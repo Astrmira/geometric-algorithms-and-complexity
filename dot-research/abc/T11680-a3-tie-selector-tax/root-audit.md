@@ -1,0 +1,3 @@
+# Root audit
+
+Verified selector SCC decomposition (nearest lengths nonincreasing; equal-level arcs mutual), optimal one-nearest forest via one mutual root per sink SCC, and the nonbridge descendant cut argument with weak length monotonicity under genuine ties. The earlier 64β repair charges omitted *compulsory* nearest edges as residual relative to F*, and still retains all F. Native Node rerun passed 147 actual graphs, 8,654 row checks, 5,336 local budgets; selector replay 602 stocks, 817 assignments, 815 forest assignments, 756 optima. This is an additive tie surcharge theorem, not a bound on the unadjusted tied ratio, and not an arbitrary spanning-forest claim.
