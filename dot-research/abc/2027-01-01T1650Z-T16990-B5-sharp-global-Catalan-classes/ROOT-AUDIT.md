@@ -1,0 +1,3 @@
+# Independent audit
+
+Checked the stronger induction on arbitrary actual class subfamilies with fixed triangle-group memberships, root pattern grouping, same radial punctured classes and simultaneous isotopy, sector-wise even double-cover monodromy, and Catalan log-convex concentration. The bound is on entire realized full classes, not speculative enumerated patterns. Independent Node replay of small/large/extra using original T15365 replay source (SHA256 19ae7122f19a0f7bd2188b7ff7cb1048f0369803f513c374fde3b3b62fc17496) byte-identical. Constructive single exponential enumeration is a separate obligation.
