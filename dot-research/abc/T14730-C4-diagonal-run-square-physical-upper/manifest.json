@@ -1,0 +1,24 @@
+{
+  "title": "C4 diagonal-run square packing and stronger C≤3/25",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 11059,
+      "sha256": "3c8c2fa55f57e0e8d9d5832c181a8d299d43819e4ba7237d46cab8976839d35a"
+    },
+    "check.py": {
+      "bytes": 3156,
+      "sha256": "1788eab095755a3b599818209d4d74e7d771587f6a9298409a4126048d7cf62e"
+    },
+    "results.txt": {
+      "bytes": 326,
+      "sha256": "8f759308ff8e5aacfd5dac17030ec86e1c50d551302c6c66137ed52dabcdca61"
+    }
+  },
+  "dependencies": {
+    "c4_noncompact_conic_worst_palette_finite_block_variational_v2_final/manifest.json": "77540f331ba2178b1becbb5416538491d214c399dc26e9c0f73908b60faca5e0",
+    "c4_circle_noncompact_worst_palette_universality_final/manifest.json": "4337d8125e81f82db12761851175885ef513c86c03e4b38e9604c164800bf154"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "arbitrary contiguous partitions sharp 1/4 grid density, physical consecutive-width strict λ triangle => ≤6/25 grid density, conic C≤3/25; no exact C claim"
+}
