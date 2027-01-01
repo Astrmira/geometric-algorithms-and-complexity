@@ -1,0 +1,1 @@
+Root independently reproduced the exact finite weighted row and legal-table controls. Strict bound at D≥1, quantitative slack and obstruction to every finite mass-preserving all-min-two normalization follow analytically; D=0 sharp counterboundary retained. Does not settle arbitrary heterogeneous costs.
