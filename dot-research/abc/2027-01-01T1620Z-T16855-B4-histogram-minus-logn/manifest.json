@@ -1,0 +1,34 @@
+{
+  "name": "b4-histogram-menu-minus-logn-normalization",
+  "status": "PROVED original histogram menu A_n−log n+o(log n) via self-information concentration and hypergeometric class comparison. Fixed-count pure shape statistics.",
+  "dependency": {
+    "file": "b4-histogram-menu-additive-log-lambert-law-manifest.json",
+    "sha256": "22b9d192031383ac70d6f14f9313f1b59240a0395fa8cc6448dabb26dd5a307f"
+  },
+  "assembly": [
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "files": [
+    {
+      "name": "b4-histogram-menu-minus-logn-normalization-proof.md",
+      "sha256": "758f6448f5fee70cd7c4a26eda1fe143343a088319cf0711b06214436dbde56c",
+      "bytes": 14697
+    },
+    {
+      "name": "b4-histogram-menu-minus-logn-normalization-replay.js",
+      "sha256": "6cba30126e934ae9065e342cf91621d3bf5a0a775e1edbd724bbdacbe94a6b60",
+      "bytes": 3497
+    },
+    {
+      "name": "b4-histogram-menu-minus-logn-normalization-native-small.json",
+      "sha256": "a98e3f47e5e0fa2fe72aec204ff5a93bcc97992b49839fc646e2257c8fba0703",
+      "bytes": 11420
+    },
+    {
+      "name": "b4-histogram-menu-minus-logn-normalization-native-default.json",
+      "sha256": "0cd3693937482eeca3dc155cb6be0a51ac77eed723f7e360490fc7b6257a9f7f",
+      "bytes": 26807
+    }
+  ]
+}
