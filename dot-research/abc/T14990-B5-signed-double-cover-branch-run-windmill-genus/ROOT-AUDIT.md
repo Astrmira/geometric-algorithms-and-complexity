@@ -1,0 +1,3 @@
+# Independent proof and native audit
+
+All four raw SHA digests matched. Native Node small/default parsed identically. Reviewed voltage parity gauge, orientable regular-neighborhood cover and Euler branching, joint branch/run bound with old boundary sectors, unique weighted shortest arborescence and forbidden aligned/mate cross-wing meetings, disjoint Jordan cap symmetric-difference two-chains, parity selection of distinct odd faces, and both attaining physical windmill witnesses. Genus is that of the signed double cover (physical base graph remains planar), not graph-genus nonplanarity or unrestricted price. Universal minimum windmill cover genus is sharp. No external original problem closure claim.
