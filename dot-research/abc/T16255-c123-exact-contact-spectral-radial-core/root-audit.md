@@ -1,0 +1,3 @@
+# Root review
+
+Checked maximal rank-density inequalities, Cauchy–Binet convex regularization and limiting leverage targets with finite invertible transforms, matrix conditional variance contraction and rank-deficiency lower bound, η full-contact distinction, balanced trace case and universal circle exact Gram example. Native replay matched all integer geometry counts (7,293 assertions, 547 spheres, 8,419 rational signed powers), and floating diagnostics agree to 1e−10, not bit-for-bit across engines. Proof is independent of numerical spectrum. Exact sphere contacts only, no strict-ball or unrestricted net result.
