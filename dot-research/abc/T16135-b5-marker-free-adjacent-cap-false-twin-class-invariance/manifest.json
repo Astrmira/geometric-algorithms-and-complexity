@@ -1,0 +1,50 @@
+{
+  "name": "b5-marker-free-adjacent-cap-false-twin-class-invariance",
+  "status": "PROVED adjacent nonedge common-target marker-free cap and class slide; F reference invariant; adjacent false-twin ensemble bijection; consecutive multipartite Cat(k-2)",
+  "dependencies": [
+    {
+      "file": "replay.js",
+      "sha256": "247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed",
+      "folder": "../T15895-b5-two-branch-annular-exact-price/"
+    },
+    {
+      "file": "general.js",
+      "sha256": "926e20aa077895474d4cb37ec77744f3c7deccb1d86139ff06a2cf9097ab46ab",
+      "folder": "../T16025-b5-general-cover-fixed-class-exact-price/"
+    }
+  ],
+  "assembly": "node cap.js physical-small replay.js general.js; node cap.js physical-large replay.js general.js; node cap.js sweep-small replay.js general.js; node cap.js sweep-large replay.js general.js",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 22753,
+      "sha256": "78e8f0a49628e57e1f5a0d0b0f38cdc4fa48f3b717a6d914a03efc4d2bfd477a"
+    },
+    {
+      "name": "cap.js",
+      "bytes": 8564,
+      "sha256": "7089e55eb67c113f0d17f285aa59b634769af263cd00a43ce219939f45ed7734"
+    },
+    {
+      "name": "physical-small.json",
+      "bytes": 1937,
+      "sha256": "8a6877ae444d680ab86dcac0a26f04482f0592349cf265ed9b98b9c507c0985e"
+    },
+    {
+      "name": "physical-large.json",
+      "bytes": 2334,
+      "sha256": "9cf46b49b2af105f61d069a8a8b291b09b275c99b1c1c09a9c56ac5b85322427"
+    },
+    {
+      "name": "sweep-small.json",
+      "bytes": 525,
+      "sha256": "02496e56eb6d8329fdc6d00ec522ec51dfa525a037e6ef1918349a278aeca0e3"
+    },
+    {
+      "name": "sweep-large.json",
+      "bytes": 651,
+      "sha256": "3d02156ca1422d893377409201d0d1ef17015fe48a55a3e34836775ba19c54ee"
+    }
+  ],
+  "root_replay": "all four modes MATCH"
+}
