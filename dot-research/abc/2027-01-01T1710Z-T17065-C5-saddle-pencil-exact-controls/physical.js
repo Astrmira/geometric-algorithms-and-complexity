@@ -1,0 +1,5 @@
+function physicalReplay(P,rows){
+ const gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a},rat=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(b<0n){a=-a;b=-b}let g=gcd(a,b);return[a/g,b/g]},parse=s=>{let t=String(s).split("/");return rat(t[0],t[1]||1)},add=(a,b)=>rat(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>rat(a[0]*b[0],a[1]*b[1]),sq=a=>mul(a,a),str=a=>String(a[0])+(a[1]===1n?"":"/"+String(a[1])),sum=a=>a.reduce(add,rat(0)),half=rat(-1,2),stock=P.map(p=>p.map(parse)),balls=[];let checks=0;
+ for(let row of rows){let [t,u,v,w]=row.C.map(parse),center=[u,v,t].map(x=>mul(half,x)),R2=sub(sum(center.map(sq)),w);if(R2[0]<=0n)throw Error("nonpositive radius");for(let i=0;i<P.length;i++){let pow=sub(sum(stock[i].map((x,j)=>sq(sub(x,center[j])))),R2);if(!pow[0]||((pow[0]<0n)!==row.labels.includes(i)))throw Error("actual ball incidence");checks++;}balls.push({labels:row.labels,center:center.map(str),radiusSquared:str(R2)});}
+ return{checks,balls};
+}

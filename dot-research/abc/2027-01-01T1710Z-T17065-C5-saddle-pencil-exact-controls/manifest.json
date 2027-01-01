@@ -1,0 +1,32 @@
+{
+  "title": "Exact diagonal ellipse and actual saddle free16 pencil controls",
+  "scope": "Restricted numerical discovery / exact generic replay. No H16 closure or historical-best improvement.",
+  "replay": "Evaluate census.js on axis.I with boxed=true and on axisPhysical.I,saddle.I with boxed=false, makeWitness=true; evaluate physical.js on actual point lists and rows, compare counts and hashes and verify inclusion of axis triples.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "1b29277167c9fe61d2c4add6542113e3dc6a881fa39b31df987d7ce7cf6176a6",
+      "bytes": 8252
+    },
+    {
+      "name": "input.json",
+      "sha256": "2e188c4cb472382a85dc457be46daffb658582274301520f23923eaad3a719ba",
+      "bytes": 9425
+    },
+    {
+      "name": "census.js",
+      "sha256": "88a08ec358bdde6d2c92a35beb3fad56e9f88ae91541e20f80be32dcec3bb0f8",
+      "bytes": 4603
+    },
+    {
+      "name": "physical.js",
+      "sha256": "a626fecff2e115968b1824f95ed8ea98de776a9d2c0c715a28028dccd1660fbe",
+      "bytes": 1009
+    },
+    {
+      "name": "result.json",
+      "sha256": "09b9f56e69131f6fd259808e7a14b67e57a9c6eba75f221629e25c2f7be799fa",
+      "bytes": 5958
+    }
+  ]
+}
