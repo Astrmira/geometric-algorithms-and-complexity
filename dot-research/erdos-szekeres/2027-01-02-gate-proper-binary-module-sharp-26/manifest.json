@@ -1,0 +1,77 @@
+{
+  "title": "Sharp total32 for true proper-node one-sided binary module double-gate stocks, no root angularization assumption",
+  "scope": "Necessary two-center join upper26; sharp actual stock; not unrestricted ES7",
+  "files": {
+    "proof.md": {
+      "bytes": 25485,
+      "sha256": "e668960f3f2f168faffe3feee9a56e4ae0b6644cae9eb419b0e78e8a021e3aa6"
+    },
+    "check.py": {
+      "bytes": 7852,
+      "sha256": "a6d79a3391d3b6413971f8c3d2f1aa592efe728185d4ec4f3b2da7c081cbe7e5"
+    },
+    "replay.py": {
+      "bytes": 2038,
+      "sha256": "c7ef2ee0d4a26860b4054a264f913459537cddef00b76a4d1d85d6be7d270752"
+    },
+    "solve-demand.cpp": {
+      "bytes": 12984,
+      "sha256": "c9bcf3050fcf05dd66357b106d0362e6e64a39f11de9eb1790985a2f883ce3c5"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "witness.py": {
+      "bytes": 1308,
+      "sha256": "9ddfc9a5f68aa5713aa8cef76444466584840b2eeb244dc2ac826c450f68dd87"
+    },
+    "module_check.py": {
+      "bytes": 9142,
+      "sha256": "fb135206800db7905da807f4ed3e3f9dd78e8635df3cdd7a73c6526870fba146"
+    },
+    "depth4-local-unprojected.txt": {
+      "bytes": 7133,
+      "sha256": "e9d4f9ff7446d9911247fa0e56f92a10fb6f38859a40f905b2dac58dca8ad686"
+    },
+    "es-proj-closure-2-12-d4.txt": {
+      "bytes": 7131,
+      "sha256": "97cd40053c02298907c4af2330fcb9280507e45ff5ba354d7a0bc3840958c5fd"
+    },
+    "es-proj-closure-2-12-d4.log": {
+      "bytes": 283,
+      "sha256": "fd0d13dd1dfc1270d0219316246164ac545c7854d1c16fd45d98b01846076026"
+    },
+    "es-proj-closure-2-12-full.txt": {
+      "bytes": 22915,
+      "sha256": "2d56e0f7cfa6ff5e24bdced2296772a5dd240e004113cccd0cc92fd8865e71e9"
+    },
+    "es-proj-closure-2-12-full.log": {
+      "bytes": 3323,
+      "sha256": "95f0ec4ee2060e87fef37ddb477f7d2a41a798056563da1ab71c9e69782874db"
+    },
+    "es-proj-closure-2-10-full.txt": {
+      "bytes": 23590,
+      "sha256": "045b6735d505a1c0906e49bc0bf35945424691660ebb955181d48e89be30d098"
+    },
+    "es-proj-closure-2-10-full.log": {
+      "bytes": 6765,
+      "sha256": "ae1ed23ec06acb5c9e6918c15ddf166638ce63a3d0d9a36cfb006a22a90824d9"
+    },
+    "result.json": {
+      "bytes": 334904,
+      "sha256": "1880c73290bece5198d93f3d0b91c123f19ec52b699cea9f86fcb5977a655e33"
+    },
+    "solve-depth4-control.cpp": {
+      "bytes": 12031,
+      "sha256": "194e57f29f28c26bf2ef59ec8e2bb90a98e01af4d0f92ab84c38363b67db28ad"
+    }
+  },
+  "replay": [
+    "python check.py",
+    "python replay.py --type 2 12",
+    "python replay.py --type 2 10",
+    "python replay.py",
+    "python replay.py --depth4-control"
+  ]
+}
