@@ -1,0 +1,43 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "8e19b3b0fa6c1bb02bac7058697e19af0ba42a473f0040f1066045c2b95cc514",
+      "bytes": 15128
+    },
+    {
+      "path": "input.json",
+      "sha256": "f10aad7fd5a6ad9159f774000530812d188c6df1747e07a98925e513f223b1af",
+      "bytes": 453
+    },
+    {
+      "path": "verify.py",
+      "sha256": "4ada71c68f68f8b40a3bcee71802906d6c7b18736f1aa796e0ce513a4fab1574",
+      "bytes": 4657
+    },
+    {
+      "path": "verify.json",
+      "sha256": "fa2edd5b92ce1abeb4035368ca480820bd0e02cc9e5496df06fdd155f1918d54",
+      "bytes": 16470
+    }
+  ],
+  "replay": "cat input.json | python3 verify.py",
+  "dependencies": [
+    "T13115 tiny actual nonextendable cap complex"
+  ],
+  "results": {
+    "general_d_hybrid_fat_singleton_cluster_iff": true,
+    "uniform_delta_independent_of_cardinality": true,
+    "necessity_pole_limit_vertical_handled": true,
+    "sufficiency_actual_equal_nearest_minima_contraction": true,
+    "finite_tie_hyperplanes_project_measure_zero": true,
+    "all_fat_ordinary_trace_iff_strict_empty_parent_Delaunay_contact": true,
+    "positive_real_banks": 6,
+    "pure_fat_positive_banks": 3,
+    "hybrid_missing_pair_positive_banks": 3,
+    "all_fat_missing_pair_negative_transversal_circuits": 8,
+    "augmented_GP_all_controls_nonzero_each_prime": true
+  },
+  "scope": "Free radii, parent lifted+pole GP and actual ordinary+lift GP; existence of one transversal exact trace, not every cluster-index combination. Uniform sufficiently small neighborhoods; no fixed-radius or free H16 closure."
+}
