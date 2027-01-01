@@ -1,0 +1,30 @@
+{
+  "title": "Sharp arbitrary many actual matching overlaps at feasible G2 mass seven quarters",
+  "status": "proved all k sharp k−1; refutes universal unique overlap, equality-only conjecture untouched",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "cc0ff0c6597275530ce3281d76d11dd71e272ad6ab4d348b737235e154400ff8",
+      "bytes": 11217
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "ebb3beee1831561f7dac450b3d05f4cb0c7a6727400cbdac5619ee58ec233ec3",
+      "bytes": 6725
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "41cef1b1ef1350158873662ab1fb2ff2b69017d454a3399faadfacbf4825bff8",
+      "bytes": 502
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "cfe2ff38b70ccc29d0f6acb9029f788bcc844e8858d46505cf9f6ed3385ce7fc",
+      "bytes": 1370
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ]
+}
