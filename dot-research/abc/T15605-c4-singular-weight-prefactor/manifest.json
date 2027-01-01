@@ -1,0 +1,25 @@
+{
+  "title": "C4 singular-weight prefactor blowup and replicated-dimer crossover",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 13954,
+      "sha256": "dff0c91c9d647f956ca621a952d8754ec8db6cd4dadb3b699571e4407d850464"
+    },
+    "check.py": {
+      "bytes": 3949,
+      "sha256": "6f50dc691df29710eae899cf77b7db4bc9736ba3153ece667f9401f5a28f7f0c"
+    },
+    "results.txt": {
+      "bytes": 425,
+      "sha256": "4e70c5e1a92c85c090c19fd74aea36d6fa023d472aa945331e87bbb0b3acff08"
+    }
+  },
+  "dependencies": {
+    "c4_weighted_locality_arity_phase_final/manifest.json": "24399018a1b063be8656e7500e7a7b379b611592b0462c17ee1614f7c092245d",
+    "c4_double_scaling_crossover_refinement_final/manifest.json": "d18736e01b6000d79a6a91e428a4d69e33b356d802c778a606da509615f055ae",
+    "c4_higher_arity_sum_window_variational_v2_final/manifest.json": "b78c2c8eeb79d4b939b0f087ad2bae4067c01ade7ff3a59c3008ee1129225a67"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Fixed λ iid normalized prefactor divergent as λ↓0 with 1/(6log2) lower and log_2(3/2) upper power; improved finite all-d upper and all-m replicated dimer joint-rate construction; no exact prefactor or crossover equality"
+}
