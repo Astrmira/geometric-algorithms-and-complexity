@@ -1,0 +1,1 @@
+Proof-only supplement to [T11510](../T11510-a5-unrestricted-local-spectral-rigidity/), independently audited. Uniform constants depend only on n,m, no bound on finite type weights/counts or q. This is a local sup-margin neighborhood theorem; remote competitors not excluded, no new global equality claimed.
