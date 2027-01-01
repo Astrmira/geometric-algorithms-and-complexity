@@ -1,0 +1,43 @@
+{
+  "name": "b5-long-odd-center-marker-rigid-adjacent-lobe-rectangular-cube",
+  "status": "PROVED chordless odd central k≥5 arbitrary zero/one marker lobes; center marker rigid and adjacent collar rectangles form matching cube, sharp 2^floor((b−1)/2); k3 explicitly excluded",
+  "dependencies": [
+    {
+      "file": "replay.js",
+      "sha256": "247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed",
+      "manifest": "b5-two-branch-annular-fixed-class-exact-price-manifest-v2.json"
+    },
+    {
+      "file": "general.js",
+      "sha256": "926e20aa077895474d4cb37ec77744f3c7deccb1d86139ff06a2cf9097ab46ab",
+      "manifest": "b5-general-cover-fixed-class-exact-price-finite-interior-manifest.json"
+    },
+    {
+      "proofDependency": "b5-even-center-arbitrary-zero-one-marker-lobes-rectangular-cube-manifest.json",
+      "sha256": "ca05798681c668364939f7676b9c75d53b2426f3bf2955fff5c3c2ddafdd11de"
+    }
+  ],
+  "assembly": "node odd-lobes.js small replay.js general.js; node odd-lobes.js large replay.js general.js",
+  "files": [
+    {
+      "name": "b5-long-odd-center-marker-rigid-adjacent-lobe-rectangular-cube-proof.md",
+      "sha256": "ea01b07ef4c3da4afa0dabc7f00041ebf946779f494e52168fb8a11c5fdd7345",
+      "bytes": 20871
+    },
+    {
+      "name": "b5-long-odd-center-marker-rigid-adjacent-lobe-rectangular-cube-odd-lobes.js",
+      "sha256": "b22a8110e0f4f06681bfc168ad1c86f75e086a1a2d92bf8f0cb4ec11e2804173",
+      "bytes": 11515
+    },
+    {
+      "name": "b5-long-odd-center-marker-rigid-adjacent-lobe-rectangular-cube-small.json",
+      "sha256": "1803b06d67de7527d546c0abd61a0f0535ce131a37d9c2bff37bf6105fcf1677",
+      "bytes": 4549
+    },
+    {
+      "name": "b5-long-odd-center-marker-rigid-adjacent-lobe-rectangular-cube-large.json",
+      "sha256": "23351ee8d4b168dc052f132af61992189f3cb168d342a7b8a14befcfb66dec22",
+      "bytes": 30686
+    }
+  ]
+}
