@@ -1,0 +1,1 @@
+Root audited first-difference tropical realization with strict dominant-coordinate ratios, exact rooted closure, eight-state recurrence including zero endpoints, closed-form induction and sharp homogeneous product balance. Fresh hosted semantic JSON exact. Genuine h=3 all-inner-m3 stocks achieve cubic order; coefficient 1/27 is sharp only in this homogeneous lex architecture.
