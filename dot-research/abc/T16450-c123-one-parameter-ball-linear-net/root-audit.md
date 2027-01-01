@@ -1,0 +1,3 @@
+# Independent root audit
+
+Checked definable uniform fiber intervals and compact QA fixed finite-dimensional normalized coefficient argument for uniform zeros via finite multiplicity/Rolle. Greedy end-cell order handles all endpoint inclusion and repeated-label components; each choice charges k fresh pieces. Fixed-radius private singleton construction follows uniform C² Taylor remainder along n⊥c',c'' and positive tangent projection, preserving all strict signs under tiny inward offsets. Native Node exact MATCH 20 true variable-radius banks with 320 greedy checks, six actual singleton banks with 5,460 certified signs. Prescribed one-parameter family, not radius freely independent. Strict-heavy lower adjusted to floor(1/(2ε)).
