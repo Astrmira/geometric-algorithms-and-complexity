@@ -1,0 +1,108 @@
+{
+  "fiberCases": {
+    "all": 64,
+    "big": 22,
+    "mixedThree": 18,
+    "uniformThree": 2,
+    "powerBounds": 40
+  },
+  "fullPermutationLink": {
+    "vertices": 9,
+    "edges": 18,
+    "triangles": 6,
+    "facesIfPlanar": 11,
+    "perimeterMin": 38,
+    "actualPerimeter": 36
+  },
+  "mixedTransposition": {
+    "vertices": 8,
+    "edges": 16
+  },
+  "mixedPaletteBipartite": {
+    "forbiddenPairOverlapHistogram": [
+      6,
+      48,
+      12
+    ],
+    "eligible": 1741,
+    "maximum": 9,
+    "maximizing": 24
+  },
+  "ag": [
+    {
+      "n": 1,
+      "N": 4,
+      "lines": 1,
+      "pairs": 6,
+      "rootNeighbors": 3
+    },
+    {
+      "n": 2,
+      "N": 16,
+      "lines": 20,
+      "pairs": 120,
+      "rootNeighbors": 15
+    },
+    {
+      "n": 3,
+      "N": 64,
+      "lines": 336,
+      "pairs": 2016,
+      "rootNeighbors": 63
+    },
+    {
+      "n": 4,
+      "N": 256,
+      "lines": 5440,
+      "pairs": 32640,
+      "rootNeighbors": 255
+    }
+  ],
+  "hj": [
+    {
+      "n": 1,
+      "total": "4",
+      "independentLayer": "1"
+    },
+    {
+      "n": 2,
+      "total": "16",
+      "independentLayer": "4"
+    },
+    {
+      "n": 3,
+      "total": "64",
+      "independentLayer": "12"
+    },
+    {
+      "n": 4,
+      "total": "256",
+      "independentLayer": "44"
+    },
+    {
+      "n": 8,
+      "total": "65536",
+      "independentLayer": "8092"
+    },
+    {
+      "n": 16,
+      "total": "4294967296",
+      "independentLayer": "379061020"
+    },
+    {
+      "n": 32,
+      "total": "18446744073709551616",
+      "independentLayer": "1157402982351003420"
+    },
+    {
+      "n": 64,
+      "total": "340282366920938463463374607431768211456",
+      "independentLayer": "15137316919523980995052277793317142300"
+    },
+    {
+      "n": 100,
+      "total": "1606938044258990275541962092341162602522202993782792835301376",
+      "independentLayer": "57242034619270362937382437190634267017275481128848792904944"
+    }
+  ]
+}
