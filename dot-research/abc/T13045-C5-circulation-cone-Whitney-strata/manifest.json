@@ -1,0 +1,42 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "24450140a01992ccbdb525a3666ecaba89eb1395cc795b9f8a1d77aaa4964212",
+      "bytes": 17427
+    },
+    {
+      "path": "verify.py",
+      "sha256": "bc4748eadc9b413be012dac816bfc31c697d639271b9cd5c5a2b451d538ec3ba",
+      "bytes": 5211
+    },
+    {
+      "path": "verify.json",
+      "sha256": "5d59f8fb3b29bb7e0af9183cbc6001638da7050348cd6f5000ff195f7b1d07dc",
+      "bytes": 1881
+    }
+  ],
+  "replay": "python3 verify.py",
+  "dependencies": [
+    "T12985 complete 72-site K4 Delaunay germ",
+    "T12815 bidirected flow-link zonotope covector theorem",
+    "T12750 complete 60-site cyclic Delaunay germ"
+  ],
+  "results": {
+    "general_analytic_quotient": true,
+    "general_support_feasibility": true,
+    "general_Whitney_ab": true,
+    "partition_stratum_dimension": true,
+    "actual_K4_physical_connected_strata": 15,
+    "distinct_local_topological_types": 5,
+    "frontier_cover_relations": 31,
+    "proper_refinement_pairs": 45,
+    "local_betti_all_torsion_free": true,
+    "actual_relative_residual_rank_formula": "121-c",
+    "actual_stress_dimension_formula": "c-1",
+    "physical_dimension": 96,
+    "general_exact_graph_controls": 420
+  },
+  "scope": "General real circulation-cone local stratification theorem plus physical application to complete real 72-site Delaunay germ. No torsion/universality/free H16 closure."
+}
