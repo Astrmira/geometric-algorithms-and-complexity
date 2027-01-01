@@ -1,0 +1,25 @@
+{
+  "title": "C4 uniform-in-positive-weight symbolic capacity at sharp aspect and fixed-budget activation jumps",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 12102,
+      "sha256": "8bc51b6bac8e2c37efd2667d063cbc6366edb213ca411b4f66b7832f1ec99079"
+    },
+    "check.py": {
+      "bytes": 3227,
+      "sha256": "1b449db61587fb15ef97e063c30d16e259e0d5ec25d0cbc2fd79b3e9a47e8f57"
+    },
+    "results.txt": {
+      "bytes": 1526,
+      "sha256": "bc47fb9a6c18f8e2bd9a57b42fd4b5f08902e6e288cbe8df637e070a7072f1dd"
+    }
+  },
+  "dependencies": {
+    "c4_exact_symbolic_locality_spectrum_final/manifest.json": "10477cba8a41580fd72f47dc27d128b98434890859aafa74630ffd8c0f02e148",
+    "c4_fixed_arity_kernel_maximal_oscillation_final/manifest.json": "5bf8d41ddbc6499122e87a287f6cc09c769eaef204d2a108bf0dc28a68a532c5",
+    "c4_sharp_aspect_exponent_critical_capacity_final/manifest.json": "3bed072b25d73f40bfb9d3224b8846f8501a6420f11baab77ef323a8d457edf5"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Uniform positive-weight symbolic lower η^d/(1+K/C) at exact critical aspect C k^(d−1); fixed d nearly maximal activation discontinuity with one C independent of tiny positive coefficients; large fixed C upper envelope near maximum in every kernel norm, lower 0 already d>=3 alpha<d−2. No uniform-in-weight convergence or full coefficient equality."
+}
