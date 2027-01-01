@@ -1,0 +1,3 @@
+# Independent root audit
+
+Checked uniform strongly convex geodesic chart and Hessian/first-variation pair contraction, canonical ambient mean projection and uniform concentration, continuous far-fraction removal with VR derivative and actual Čech witness cost comparison, compactly attained witness, and p∞ local-support direct contraction. Diracs fixed exactly and same fixed chart/trim choices for all sufficiently small scales. Actual compact smooth closed connected Riemannian M, intrinsic geodesic metric, both families all p∈[1,∞], strict/closed and finite/full, strong deformation. Does not imply p1 GH perturbation (refuted T16365) or arbitrary Hadamard target. External Q3 related intrinsic case; no priority claim.
