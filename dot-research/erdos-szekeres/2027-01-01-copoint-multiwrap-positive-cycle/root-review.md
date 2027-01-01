@@ -1,0 +1,3 @@
+# Root independent review
+
+Complete standalone BigInt replay exactly matches frozen JSON: actual 81-point stock, 85,320 GP determinants, h=K=16, 1,763 maximal copoints, and 65 distinct selected valid root masks. All 65 adjacent pair memberships and 431 shared hull orientation tests passed, with start displacements summing to 64 (w=4), giving positive cycle weight 1. Main brush/axes geometry explicitly credited; the new checked statement is its copoint overlap-graph realization. Only the natural directed offset constraints and arbitrary-turn t≤wK generalization fail. The exactly-one-wrap theorem, unconstrained coloring and original ES conjecture are unaffected.

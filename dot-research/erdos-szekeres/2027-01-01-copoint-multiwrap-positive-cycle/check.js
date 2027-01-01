@@ -1,0 +1,36 @@
+'use strict';
+'use strict';
+const A=(b,m)=>{if(!b)throw Error(m||'assert')};
+const O=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),sg=x=>x>0n?1:x<0n?-1:0;
+function join(P,Q){if(!P.length)return Q;if(!Q.length)return P;let span=(P.at(-1)[1]>Q.at(-1)[1]?P.at(-1)[1]:Q.at(-1)[1])+1n,rise=BigInt(P.length+Q.length+1)*span;return P.concat(Q.map(([x,y])=>[x+BigInt(P.length),y+rise]));}
+let memo=new Map;function block(a,b){let k=a+','+b;if(memo.has(k))return memo.get(k);let P=(!a||!b)?[[0n,0n]]:join(block(a-1,b),block(a,b-1));memo.set(k,P);return P;}
+function XES(K){let P=[];for(let i=0;i<K;i++)P=join(P,block(i,K-1-i));return P;}
+function hull(P){let n=P.length,L=Array.from({length:n},(_,i)=>i).sort((i,j)=>sg(P[i][0]-P[j][0])||sg(P[i][1]-P[j][1]));function chain(I){let S=[];for(let i of I){while(S.length>=2&&O(P[S.at(-2)],P[S.at(-1)],P[i])<=0n)S.pop();S.push(i);}return S.slice(0,-1);}return chain(L).concat(chain(L.reverse()));}
+function Kcalc(P){let n=P.length,E=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let a=P[i],b=P[j];A(b[0]>a[0]);E.push([i,j,b[0]-a[0],b[1]-a[1]]);}E.sort((a,b)=>sg(a[3]*b[2]-b[3]*a[2]));function paths(E){let M=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?0:-9999));for(let [i,j]of E)for(let a=0;a<=i;a++)M[a][j]=Math.max(M[a][j],M[a][i]+1);return M;}let U=paths(E),C=paths(E.reverse()),K=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)K=Math.max(K,U[i][j]+C[i][j]);return K;}
+const b=i=>1n<<BigInt(i),has=(s,i)=>Boolean(s&b(i));
+function pc(s){let k=0;while(s){s&=s-1n;k++;}return k;}
+function Cop(P){return P.map((p,i)=>{let S=new Set;for(let j=0;j<P.length;j++)if(j!==i){let L=0n,R=0n;for(let k=0;k<P.length;k++)if(k!==i){let v=O(p,P[j],P[k]);if(v>=0n)L|=b(k);if(v<=0n)R|=b(k);}S.add(L);S.add(R);}let T=[...S];return T.filter(s=>!T.some(t=>t!==s&&(s&t)===s));});}
+function inside(p,a,b,c){let d=sg(O(a,b,c));return d!==0&&sg(O(p,b,c))===d&&sg(O(a,p,c))===d&&sg(O(a,b,p))===d;}
+
+
+function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b){[a,b]=[b,a%b];}return a;}
+function rat(a,b=1n){a=BigInt(a);b=BigInt(b);if(b<0n){a=-a;b=-b;}let g=gcd(a,b);return [a/g,b/g];}
+const add=(a,b)=>rat(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),div=(a,b)=>rat(a[0],a[1]*BigInt(b));
+function ray(t){let [a,b]=t,u=((a%(2n*b))+2n*b)%(2n*b),s=u<b?1n:-1n;u%=b;return [rat(s*(b*b-u*u),b*b+u*u),rat(s*2n*u*b,b*b+u*u)];}
+function direction(t){return ray(t).map(([a,b])=>a*1000000000n/b);}
+function axes(K){let C=[];for(let i=0;i<K;i++)C.push(ray(div(add(rat(2*i),rat(i+1,4*(K+2)**2)),K)));let D=1n;for(let c of C)for(let [a,b]of c)D=D/gcd(D,b)*b;return C.map(c=>c.map(([a,b])=>a*(D/b)));}
+function local(a,M,b,p){A(p===1);let S=Array.from({length:M-2*b},(_,i)=>Array.from({length:M},(_,t)=>Number(b+i<t))),P=S.map(()=>[0n,0n]),power=1n;for(let s=0;s<M;s++){let L=S.map(q=>q[s]);for(let j=Math.min(...L)+1;j<=Math.max(...L);j++){let u=add(a,div(add(rat(s),rat(17+j,47)),M)),[x,y]=direction(u);for(let k=0;k<L.length;k++)if(L[k]>=j){P[k][0]+=power*x;P[k][1]+=power*y;}power*=1000000000n;}}return P;}
+function abs(x){return x<0n?-x:x;}
+function maxAbs(P){let m=0n;for(let p of P)for(let x of p)if(abs(x)>m)m=abs(x);return m;}
+function make(k,r,M,b,p){let m=2*k+1,G=[];for(let t=0;t<r*m+2;t++){let i=Math.floor(t/m),j=t%m,a=div(add(add(rat(2*j),rat(1,31)),rat(i,4*(r+1))),m),[x,y]=direction(a),P=local(a,M,b,p),base=10n**BigInt(8*(t+1))*(1n+maxAbs(P));G.push(P.map(([u,v])=>[base*x+u,base*y+v]));}return G;}
+const k=10,r=3,m=(r*(2*k+1)+2),Ktarget=Math.floor((m-1)/(r+1));
+let G=make(k,r,11,4,1),H0=axes(Ktarget),C0=[[0n,0n],[3271n,1289n],[2467n,-1171n]],R=1n+maxAbs(C0.concat(...G)),H=H0.map(([u,v])=>[u*R*100000000n,v*R*100000000n]),P=G.map(g=>g[0]).concat(H).map((p,i)=>({p,i})).sort((a,b)=>sg(a.p[0]-b.p[0])),labels=Array(P.length);P.forEach((x,i)=>labels[x.i]=i);P=P.map(x=>x.p);
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)for(let k=j+1;k<P.length;k++)A(O(P[i],P[j],P[k])!==0n,'GP');
+let HH=hull(P),K=Kcalc(P);A(HH.length===Ktarget&&K===Ktarget);A(HH.every(i=>labels.indexOf(i)>=G.length));let CP=Cop(P),Hm=HH.reduce((s,i)=>s|b(i),0n),n=P.length,full=(1n<<BigInt(n))-1n;
+let path=Array.from({length:m},(_,i)=>labels[i]),cand=path.map((x,i)=>CP[x].filter(cp=>has(cp,path[(i+1)%m])&&has(cp,path[(i+m-1)%m])).map(cp=>{let mask=(full^cp^b(x))&Hm,hm=HH.map(y=>has(mask,y)),start=hm.findIndex((v,k)=>v&&!hm[(k+HH.length-1)%HH.length]),size=hm.filter(Boolean).length;A(start>=0&&size>0&&size<HH.length);return {x,cp,mask,start,size};}));
+
+const WITNESS=["2122711808442770837503996","1206563482888052731412481","295139830787037267722247","144014875458489823772687","143996419705026434555919","68401644472172435206175","30548889595329472886847","11511777636076066438271","11216485580524803063423","1181168503682179792895","1208925819896104151416831","1820475740162424290803710","1820475740162493010280444","2122711809004002804006908","2273836764331485096067064","2349449995311226893901808","2349449995311231188869088","2387302750179282348937184","2406339862120945716822976","2416670471147787829641600","1208925819614628637835265","1206563482888739657744385","597375900192596325236739","295139832477020730916871","144014879401355432411151","143996428153682103885839","68401661932421110820895","30548925078770603522111","11511849165905328340095","11216629203131938111103","1181456311845866438655","1208926396075381478129663","1820476890832266522918910","1820476890832266590027772","2122712957421942344548348","2273837908245807862923256","2349451112203943323377648","2349451112203943327571936","2387303831043195329581024","2406340870927263587894208","2416671047608540937322880","1208925819614629174181889","1206563483451689745121281","597377054240000905773059","295143293493334398435335","144022954355487324225551","144013730983450469457935","68437420513462436491295","30621595162357855680575","11658342254584436620415","11510768301994760207999","1770887431076116955135","1210106411235346586009599","1822833462387683052355582","1822833462387683052421116","2125064917291340346130428","2276180644743168992985080","2351738508469083316412400","2389517440332040478126048","2389517440332040478128064","2408406906263519058983872","2417851639229258349411712","1208925819614629174705665","1206564636373194352099073","146393360968959001624335"];
+let selected=[];for(let i=0;i<m;i++){let q=cand[i].find(e=>e.cp===BigInt(WITNESS[i]));A(q);selected.push(q);}
+let steps=[],checks=0,orientChecks=0;for(let i=0;i<m;i++){let x=selected[i],y=selected[(i+1)%m];A(x.x!==y.x&&has(x.cp,y.x)&&has(y.cp,x.x));let I=x.mask&y.mask;A(I!==0n);for(let a of HH)if(has(I,a)){A(O(P[x.x],P[y.x],P[a])<0n);orientChecks++;}let d=(y.start-x.start+HH.length)%HH.length;steps.push(d);checks++;}
+let total=steps.reduce((a,b)=>a+b,0);A(total===64&&m===65&&HH.length===16&&K===16);
+console.log(JSON.stringify({n:P.length,h:HH.length,K,m,triDetChecks:P.length*(P.length-1)*(P.length-2)/6,totalCopoints:CP.reduce((s,r)=>s+r.length,0),allCycleGroundDistinct:new Set(selected.map(e=>e.x)).size===m,checks,orientChecks,total,wind:total/HH.length,positiveCycleWeight:m-total,steps,selected:selected.map(e=>({x:e.x,cp:e.cp.toString(),excludedHull:e.mask.toString(),start:e.start,size:e.size}))},null,2));
