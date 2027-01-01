@@ -1,0 +1,3 @@
+# Independent audit
+
+Checked fixed horizontal-template finite hierarchy, recursive vertical footprint and threshold constants, intermediate common expansion and final exact similarity using T17000. All five source hashes matched; independent native PASS 90 vertices, 15390 source powers, 342 direct scaled inversion identities, 171 exact radius and pole checks, physical hash d2159c1b61040e3516bb2784bff77e2ae975c1bfcda8fa87e891fc7a081cb93b. All infinite positive radius sets except possible compact sets with solely upper-side accumulation are covered by T16950/T17000 and this theorem. Fixed radius and remaining upper accumulation case still open.
