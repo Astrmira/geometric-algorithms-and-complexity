@@ -1,0 +1,3 @@
+# Independent finite-evidence audit — GENERAL CONJECTURES UNPROVED
+
+All seven source digests match. Native root independently ran both scripts small/default; all four outputs parsed identically. Complete six-wire dihedral matching enumeration and 5278/5283 seven-wire classes within stated limits, plus full reversal sampled gauge tests and signed terminal controls, provide finite evidence only. Strong even-motion connectivity implies weaker terminal invariance; it does not itself prove straight stretchability or minimum price. No external problem/priority claim. Subsequent exact twin-bundling subcase is separate pending proof packet.
