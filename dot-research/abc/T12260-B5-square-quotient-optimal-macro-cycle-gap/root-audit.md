@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed graph line-star nerve and rectangle-complex π1 quotient, substitution of extra rectangle edges by two-step incident paths, four-cycle normal generation, torsion-free saturation for actual planar W, carrier-compatible physical SCC macro map and induced π1/H1 surjection. The connected contractible-Dowker example uses exact one-bank-per-incompatible-demand lower plus alternating SCC run-multiplicity to rule out b reaching a c_i bank at minimum price. All assembled hashes and both complete native JSON modes matched (786 actual stocks, 35,954 rational hull memberships and 98,215 arc endpoint checks). This is a physical macro-cycle obstruction/price gap, not a proof of unrestricted B5 price.
