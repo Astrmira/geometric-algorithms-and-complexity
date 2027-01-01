@@ -1,0 +1,23 @@
+{
+  "version": "final-v1",
+  "scope": "Real K6 h6 p=q3 gates inner-only period-six obstruction, not ES",
+  "files": {
+    "proof.md": {
+      "bytes": 5147,
+      "sha256": "c2e3a8fd041923f0a2736b1d9359bab7b44661bd4a69b4d15b87e9f6b3ca7408"
+    },
+    "check.py": {
+      "bytes": 3647,
+      "sha256": "2bac390094aa32620c5757ed266009eca5f8a8fe41ac14cac4565b865f18a000"
+    },
+    "results.txt": {
+      "bytes": 771,
+      "sha256": "331d2801c8aaa7d92a3cad31053ff6d71f940e3bd63b60fd824d2bbee60ebd70"
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "main experiments/erdos_szekeres_20261231/gates.md, spiral.md, README.md",
+    "separating_sweep_winding_final manifest SHA256 4f0964d390d7dbf8abe50c5ebbf4b59b7d7f0b685fa8811404137b06bfbc57e3"
+  ]
+}
