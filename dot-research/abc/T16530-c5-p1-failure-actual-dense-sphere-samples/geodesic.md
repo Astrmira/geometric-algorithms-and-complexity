@@ -1,0 +1,23 @@
+# p=1 failure even for actual dense intrinsic-geodesic sphere samples in dimension at least two
+
+This is a supplement to the accompanying chordal sphere theorem and the earlier geodesic-circle metric-perturbation negative theorem.
+
+## Theorem
+
+Let A=S^k with its usual intrinsic geodesic metric (unit round sphere), k≥2. For each fixed 0<r<π/2, each ε>0, and every integer m≥1, there is a finite set X of actual sphere points, with their inherited geodesic metric and Hausdorff distance to A less than ε, for which both actual p=1 VR and intrinsic Čech thickenings at radius r have b1≥m, under strict and closed endpoint conventions. No change of metric is required. Since A is simply connected, this destroys recovery of its homotopy type for arbitrarily dense samples and every fixed sufficiently small positive scale.
+
+## Proof
+
+1. Choose m ordered pairs (a_j,c_j) at intrinsic distance exactly 2r, all endpoints distinct, and with no third selected endpoint on any of the marked pairs' unique minimizing geodesic segments. Such choices exist generically: take each pair as a fixed prototype rotated by an independently chosen rotation; endpoints have continuous uniform marginal laws, and for k≥2 every geodesic segment has zero k-dimensional spherical measure. Conditional on any fixed pair, endpoints of all other independent pairs therefore lie outside its segment almost surely; the finitely many pairwise conditions hold simultaneously almost surely. This also avoids endpoint coincidences.
+
+2. The finitely many marked shorter geodesic segments form a closed measure-zero set with empty interior on S^k. Add a finite fine δ-net of points avoiding that set except for the already selected endpoints; this is possible by density of its complement, perturbing each coarse net representative slightly. For every marked pair a,c and every other sample point b, the strict inequality d(a,b)+d(b,c)>2r holds: equality in the triangle inequality would force b to belong to the unique short minimizing segment from a to c (its length 2r<π ensures uniqueness). At equal endpoint masses, the p1 VR energy is r. Increasing a small third mass at b has derivative d(a,b)+d(b,c)−2r>0, giving explicit strict bad energy witnesses in every marked-edge-containing triangle.
+
+3. Move each c_j a sufficiently small positive amount toward a_j along its minimizing geodesic, keeping all other sample labels fixed. As in the chordal sphere packet, finite strict witness margins persist by continuity, all marked edge lengths fall strictly below2r, and short-net graph connectivity with edges of length much smaller than 2r is retained. The resulting finite actual set X is ε-Hausdorff dense by choosing δ and motions small. Every marked edge is now wholly admitted but no containing triangle is wholly admitted at energy r, in either convention.
+
+4. The intrinsic geodesic metric on a round sphere is conditionally negative definite: for x∈S^k, let H_x(u)=1[⟨x,u⟩>0] for uniformly random u∈S^k. The probability that H_x and H_y differ is θ/π, where θ=d_A(x,y). Indeed their separating signs depend only on the direction of u projected to the 2-plane spanned by x,y, whose angle is uniform by rotational symmetry; the two relevant semicircles differ on angular measure 2θ. The projection vanishes on a measure-zero set, and antipodal/coincident cases follow directly. Thus d_A(x,y)=π||H_x−H_y||²_{L²}, a squared Hilbert distance. Every finite inherited metric is negative type.
+
+5. Use the exact finite negative-type whole-face/ambient Čech model for actual p-VR and the same-scale intrinsic p-Čech equivalence (the prior finite negative-type intrinsic VR–Čech equivalence and its ambient-offset companion). The m marked edges are isolated from all 2-simplices of this exact simplicial model; the connected short-net graph supplies paths between their endpoints avoiding all marked edges. The coefficient of each marked edge in simplicial chains gives independent homology classes, so b1≥m for both actual thickenings and both threshold conventions.
+
+The dimension restriction k≥2 is essential to the dense-sample generic avoidance of marked minimizing arcs; on the geodesic circle dense samples must hit every positive-length shorter arc, and this particular isolated-long-edge construction does not work without metric perturbation. The earlier d_A+ε counterexample still supplies ordinary GH failure for that circle.
+
+This strengthens the p1 negative side of the Latschev-type question Q4 (2024) to genuine arbitrarily dense intrinsic data on closed Riemannian spheres, complementing the all-p>1 positive intrinsic-geodesic theorem. It is not a counterexample for ordinary ∞ VR reconstruction or for actual M itself at p1. No priority claim is made.
