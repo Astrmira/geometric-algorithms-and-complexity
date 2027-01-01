@@ -1,0 +1,29 @@
+{
+  "title": "C4 uniform global positively curved C4 oval palette upper 1/8 via rank-one monotone windows",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 24615,
+      "sha256": "34ae7d20a02a7056eb3af48dcf88a05147ed30bd9e250f7f5d35c6d526f40b88"
+    },
+    "check.py": {
+      "bytes": 3980,
+      "sha256": "2fdbdf7825d88ded7d7688df5d96c870837a86eac67278e82f9fd81962dcd13e"
+    },
+    "stocks.json": {
+      "bytes": 4282,
+      "sha256": "d644576905d649eb753004e16d5a642e529a19b649f3887b081272e2c4bb198e"
+    },
+    "results.txt": {
+      "bytes": 1191,
+      "sha256": "e19fbefac9d93e1b5f9b18376682a247ff2d3210c66ccfdba16f68cb48e29de6"
+    }
+  },
+  "dependencies": {
+    "c4_diagonal_run_square_packing_upper_final/manifest.json": "a6972fcadb2e117fe6bc14c54fd4a650bff98a7f88071d8ced51404a87b3f02b",
+    "c4_microscopic_palette_coefficient_universality_final/manifest.json": "6577929b5dd266eb3355fda58a7b495016a270931daee8782f2163c2fba328c3",
+    "c4_finite_parabolic_genericification_final/manifest.json": "a92fbad91eb09e8766bbf5f374c7885479d79b7d2717228c17d43b672b383841"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "global uniform all finite stocks on fixed positive Euclidean curvature C4 strict convex closed oval, E<=n²/8+OΓ(n^1.5); analytic lower C; no global exact C and no zero Euclidean-curvature claim"
+}

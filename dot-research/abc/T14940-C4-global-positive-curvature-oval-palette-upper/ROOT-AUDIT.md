@@ -1,0 +1,3 @@
+# Independent root audit
+
+Manifest and four source file SHA-256 digests verified. Native Python output byte-identical. Reviewed divided-difference C1 extension at coinciding nodes, local rank-one root monotonicity, four-root Rolle bracket, two-arc weighted variance ratio/remote root, same-arc monotone guards, virtual padded cores, compact safe product patches and monotone square packing. Uniform all finite stocks for a fixed C4 positive-curvature oval, not an all-analytic global equality C; analytic microscopic lower C separately proved. Actual SPD obtained by finite strict identity perturbation. No claim for zero curvature.
