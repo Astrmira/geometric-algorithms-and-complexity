@@ -1,0 +1,23 @@
+{
+  "theorem": "Implicit cubic critical-budget secant imbalance via actual simple and double poles; near-parabola rational first nonaffine variations",
+  "scope": "explicit failure of uniform balanced secant / polynomial deficit method; local algebraic reduction, not actual implicit cubic net order closure",
+  "files": {
+    "check.py": {
+      "bytes": 4620,
+      "sha256": "54788cfc81ba53bfb9c1a58da720d34492c81cc08de6e0244188dcde17e394e0"
+    },
+    "proof.md": {
+      "bytes": 14449,
+      "sha256": "110145919ac75974bf18c5cbf2bc7efcb98ddb57ed57cc81c148811e47bb8135"
+    },
+    "results.txt": {
+      "bytes": 177,
+      "sha256": "82f9790e0efaa46fa0b3662241ded1448f4173921a23dec5598efe29ffd8cd4a"
+    }
+  },
+  "replay": "python check.py > actual.txt; cmp actual.txt results.txt",
+  "dependencies": [
+    "main paper/geometric-transversals/chapters/05-rates.tex",
+    "main paper/geometric-transversals/chapters/05-shape-law.tex"
+  ]
+}
