@@ -1,0 +1,3 @@
+# Root audit
+
+Checked the positive Wronskian factorization, generalized Rolle determinant sign including weak nonnegative Lh, alternating cofactor contradiction, exact cut interpolation and positive radius argument. The zero-open-interval case is handled by an actual alternating internal-run obstruction. Verified Frenet moving-osculating-sphere identity Lh=2κτ C'_osc·B with derivatives held fixed in the correct variable. Independent native replay returned 6,272 checks including 256 strict ≤2-run traces and 32 actual 3-run counter-gadgets. This is an exact criterion for oriented ECT curve stocks, not all unrestricted C3 stocks.
