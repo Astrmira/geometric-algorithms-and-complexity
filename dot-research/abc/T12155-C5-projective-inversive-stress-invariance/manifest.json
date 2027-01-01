@@ -1,0 +1,102 @@
+{
+  "proof": "proof.md",
+  "conjecture": "../T12150-C5-conjecture-elementary-empty-sphere-local-universality/conjecture.md",
+  "generator": "generate.py",
+  "audit": "audit.py",
+  "records": [
+    {
+      "tag": 0,
+      "path": "bank-0.json",
+      "sha256": "09f98b301affaddce04901d5333ca799d22d104024a25274eaf9c6c403a77511",
+      "bytes": 1964,
+      "audit": {
+        "covariance": 304,
+        "d": 2,
+        "incidences": 31,
+        "n": 12,
+        "plane_to_sphere": 0,
+        "rank": 16,
+        "sphere_to_plane": 1,
+        "stress": 19
+      },
+      "counts": {
+        "conformal_rank": 6,
+        "derivative_covariance": 304,
+        "gauge_checks": 512,
+        "incidences": 31,
+        "n": 12,
+        "plane_to_sphere": 0,
+        "quotient": 35,
+        "rank": 16,
+        "sphere_to_plane": 1,
+        "stress": 19
+      }
+    },
+    {
+      "tag": 1,
+      "path": "bank-1.json",
+      "sha256": "c2393385b0c2e283c1dae92157610405ceffd89a96e6654090d15cbb51ed1ec1",
+      "bytes": 2004,
+      "audit": {
+        "covariance": 1116,
+        "d": 3,
+        "incidences": 33,
+        "n": 12,
+        "plane_to_sphere": 2,
+        "rank": 22,
+        "sphere_to_plane": 3,
+        "stress": 38
+      },
+      "counts": {
+        "conformal_rank": 10,
+        "derivative_covariance": 1116,
+        "gauge_checks": 960,
+        "incidences": 33,
+        "n": 12,
+        "plane_to_sphere": 2,
+        "quotient": 60,
+        "rank": 22,
+        "sphere_to_plane": 3,
+        "stress": 38
+      }
+    },
+    {
+      "tag": 2,
+      "path": "bank-2.json",
+      "sha256": "4d7a4bebf573182a9ffb5bb74c57e55e2d4dcf7785052898e3d7d124f6db51c5",
+      "bytes": 1258,
+      "audit": {
+        "covariance": 2304,
+        "d": 4,
+        "incidences": 12,
+        "n": 16,
+        "plane_to_sphere": 7,
+        "rank": 34,
+        "sphere_to_plane": 1,
+        "stress": 24
+      },
+      "counts": {
+        "conformal_rank": 15,
+        "derivative_covariance": 2304,
+        "gauge_checks": 672,
+        "incidences": 12,
+        "n": 16,
+        "plane_to_sphere": 7,
+        "quotient": 58,
+        "rank": 34,
+        "sphere_to_plane": 1,
+        "stress": 24
+      }
+    }
+  ],
+  "totals": {
+    "n": 40,
+    "incidences": 76,
+    "rank": 72,
+    "stress": 81,
+    "covariance": 3724,
+    "sphere_to_plane": 5,
+    "plane_to_sphere": 9
+  },
+  "scope": "projective generalized sphere/plane incidences; actual stock controls include nonempty incidences; only conditional f-vector stress bound for empty balls"
+}
