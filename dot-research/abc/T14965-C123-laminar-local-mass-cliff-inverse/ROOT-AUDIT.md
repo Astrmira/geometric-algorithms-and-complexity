@@ -1,0 +1,3 @@
+# Independent audit
+
+All three original SHA digests verified. Native Node local trace and combinatorial checks parsed MATCH. Reviewed the finite distinct-membership tier skeleton including arbitrarily long dyadic unary chains; conditional uniform subsampling and coupling, two-sample VC patterns, exponential failure bound, repair expectation without independence, and actual residual hard-family mass-cliff geometry. The local guard theorem is unconditional for bounded VC and laminar hierarchies; crowding is conditional on full-log hardness and applies to retained cube locations, not entire stock or uniform small-neighborhood density around every hit. Not a complete C1/C2/C3 result.
