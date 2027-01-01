@@ -1,0 +1,17 @@
+# Canonical natural homotopy model of closed circle Čech filtration
+
+Companion to T15845 (complete closed circle Cech clause). No additional unproved geometric assumptions.
+
+Let circumference 2π, r=twice intrinsic ball radius, 0≤r<2π, and k(r)=floor(2π/(2π−r)). Let B_k(S¹) be the actual space of probability measures with ≤k atoms, and X_r^fin⊂X_r be the finitely supported and completed closed intrinsic Čech metric thickenings.
+
+**Canonical inclusion theorem.** The literal inclusions
+ B_{k(r)}(S¹) ↪ X_r^fin ↪ X_r
+are homotopy equivalences. Indeed every ≤k support fits an allowed arc by pigeonhole, so X_{r,k}=B_k(S¹). The main double-incidence proof §3 gives that every inclusion X_{r,N}↪X_{r,N'} for N'≥N≥k is a homotopy equivalence, and §4 gives the actual inclusion X_{r,M}↪X_r^fin or X_r a homotopy equivalence for some sufficiently large M. Factor the displayed inclusions through X_{r,M}; their actual composites are homotopy equivalences.
+
+As r increases, k(r) is nondecreasing. These canonical inclusions form a STRICTLY commuting natural transformation between the filtered spaces r↦B_{k(r)}(S¹) and r↦X_r^fin (or X_r), because all are actual subspaces of the common probability space. They are pointwise homotopy equivalences. Thus in the homotopy category they are a natural isomorphism, not merely a list of individual homotopy types. For r≥2π the saturated finite and completed spaces are contractible, and one may define B_{∞} as all finitely supported probability measures to extend the same conclusion including saturation.
+
+In particular, if r≤s belong to the same phase k, the actual scale-inclusion X_r→X_s (and finite-support version) is a homotopy equivalence. If k(r)<k(s)<∞, it corresponds in the homotopy category to the actual inclusion B_{k(r)}↪B_{k(s)} between spaces homeomorphic to S^{2k(r)−1} and S^{2k(s)−1}. This inclusion is nullhomotopic, since the larger sphere is (2k(s)−2)-connected, above the smaller sphere's dimension. When the right scale is saturated, the target is contractible. All ordinary persistence module maps therefore have the exact closed-left/open-right phase convention (in positive degree 2k−1 one interval precisely [2π(k−1)/k,2πk/(k+1))), not just the endpoint-forgetting barcode. Degree0 is connected throughout.
+
+**Precise Bush orbitope consequence.** In Johnathan E. Bush 2021 thesis §3.2.3 (PDF P53) the canonical map ι:∂C_{2k}→Cech^m_≤(S¹;r) is the probability measure associated to the unique boundary moment representation. The elementary moment proof in the main packet shows its image is exactly B_k(S¹), and the map to that subspace is a homeomorphism. Hence the canonical inclusion theorem proves directly that this particular ι is a homotopy equivalence, which is the goal of thesis §3.2.4 ("Show ι is a homotopy equivalence"). The prior radial moment map p∘M_{2k} satisfies (p∘M_{2k})∘ι=id on the orbitope boundary (Corollary 3.2.4 proof and Theorems 4.1.1, 4.2.1, as cited there); a left inverse to a homotopy equivalence is a homotopy inverse. Consequently this exact prior prescribed radial moment map is also a homotopy equivalence on the allowed phase. We have **not** proved the stronger pointwise union-of-supports condition in Question 3.2.5, and do not need it.
+
+Primary original conjecture: https://people.clas.ufl.edu/henry-adams/files/JohnBush_PhdThesis2021.pdf, Conj3.2.1 PDF P49 and §§3.2.3–4 P53–54. Prior Moy Rips closed filtration theorem: arXiv:2206.03539; our result concerns Čech, not a new Rips proof.
