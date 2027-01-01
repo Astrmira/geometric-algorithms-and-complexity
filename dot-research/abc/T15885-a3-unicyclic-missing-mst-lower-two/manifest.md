@@ -1,0 +1,4 @@
+# Frozen 2027-01-01
+- proof.md: analytic 8-site modification of T11385 forcing unique U optimum missing one complete MST edge, exact U/C opt and ratio→2.
+- verify.py: independent exact rational and integer outward radical enumeration.
+- replay.json: six actual rational controls δ=1/10..1/100000. Per control 128 unrestricted and128 plane core subsets (44 and3 feasible), exact unique U/C weighted minima; all 112 actual navigation rows per control, actual plane pairs and crossing prohibitions, true unique nearest and complete MST. Total 1,536 subsets and672 true rows. Generic perturbation argument separate. No claim that κ upper equals this lower obstruction.
