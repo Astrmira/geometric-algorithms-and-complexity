@@ -1,0 +1,3 @@
+# Independent root analytic + source audit
+
+Read Li–Zhao–Li arXiv:2612.28383 Theorem 3.2 and its Fejér–Riesz weighted autocorrelation/equality derivation; this paper's numerical inequality is credited, not claimed here. Checked the circle moment boundary unique ≤s-atomic representation, continuous canonical boundary inverse, concavity preserving outward radial deformation, actual regular s-gon moment circle removal and sphere complement retract, and semialgebraic trivialization on a positive interval below the critical value. Initial Jensen Dirac retraction also checked for all chordal p≥2. Gives precise even-p circle terminal/preterminal Q5 phases; p4 full already T16405, s≥3 intermediate scales remain open. No priority claim.
