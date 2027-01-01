@@ -1,0 +1,31 @@
+{
+  "title": "Sharp pinned budget-two mass for ordinal sums of middle antichains",
+  "status": "proved all-size sharp subclass",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "e4e7dd1da031f234824ec08332ca25d78561845fe6e670c33b68c4fc29ac9db6",
+      "bytes": 9550
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "c45bd2dfa37679fb98c0f05e63c7de0efaf5b089ac82afa8295b846aa0813fb2",
+      "bytes": 12239
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "b9758e09a1460203ba607d4f265359c5b3dea366f59ec0bfad91d78cae9fb25d",
+      "bytes": 3729
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "8313482cf345f7de58b0c419a8526454bd15a0be5b0f9c186e87209ba43d73f9",
+      "bytes": 4703
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ],
+  "note": "Manifest paths normalized for this directory; source files unchanged."
+}

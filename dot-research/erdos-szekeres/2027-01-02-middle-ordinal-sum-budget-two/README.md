@@ -1,0 +1,1 @@
+Independent root review checks complete cross-level M comparability, simultaneous retained local cup/cap gain, exact residual inequality, and lattice endpoint-tail doubling (including auxiliary zero endpoint fees). Both hosted replay modes exactly match. Arbitrary height and level masses, but only ordinal sums of middle antichains; general one-sided G2 remains open.
