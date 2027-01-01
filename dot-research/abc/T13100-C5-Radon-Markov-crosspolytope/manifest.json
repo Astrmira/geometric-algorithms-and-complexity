@@ -1,0 +1,81 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "823310e3cf92176dc85587c85a82668661bf1e2f57835100ab46c8e6e49c9ea3",
+      "bytes": 25184
+    },
+    {
+      "path": "input.json",
+      "sha256": "e14857a4db0d94f11da984abc3681a9a830e22938e3f12873b0e8c87c4c846ce",
+      "bytes": 540
+    },
+    {
+      "path": "matching-peeling.py",
+      "sha256": "1388aaa5c24c3388dfe7574623b65221b96818030eda10a35019ef723386ec63",
+      "bytes": 6090
+    },
+    {
+      "path": "matching-peeling.json",
+      "sha256": "da05e5e61b269c350789dc9f40b219d2c97dcf3fb65c73aef8ae94a32a656cc5",
+      "bytes": 2960
+    },
+    {
+      "path": "crosspolytope-volume.py",
+      "sha256": "38cd1e5340521a55571f4d656898f6be0f108ed819fbcf13af33ce8f825ea8b4",
+      "bytes": 816
+    },
+    {
+      "path": "crosspolytope-volume.json",
+      "sha256": "ef8b6b106f5ac87a9d4c927d368afdc3dc78acefe6897e2e341d80c97a6c86db",
+      "bytes": 441
+    },
+    {
+      "path": "diagonal-nerve-input.json",
+      "sha256": "4f5be3afdc00c23e79dd6644d9f5dcf6af90d5dccf21fc4b9e19554a0b1b24f9",
+      "bytes": 221
+    },
+    {
+      "path": "diagonal-nerve.py",
+      "sha256": "3028028c61e1c97fa1536c0c0e0cbbc272b1c939ccd8515fc28083667fb14f5e",
+      "bytes": 1276
+    },
+    {
+      "path": "diagonal-nerve.json",
+      "sha256": "3faccb79747e7f8e3232c069dc7610a658543a9ca5dbbba40645929f8fd517be",
+      "bytes": 267
+    }
+  ],
+  "replay": [
+    "cat input.json | python3 matching-peeling.py",
+    "cat input.json | python3 crosspolytope-volume.py",
+    "cat diagonal-nerve-input.json | python3 diagonal-nerve.py"
+  ],
+  "dependencies": [
+    "T13030 actual cap complex forces nonregular triangulation",
+    "T13085 corrigendum to the original printed integer relation; original raw exact certificate remained correct"
+  ],
+  "results": {
+    "independent_matching_regular_iff_peeling": true,
+    "Markov_stationary_positive_circuit_relation": true,
+    "dimension_4_matching_of_at_most_3_jointly_regular": true,
+    "dimension_4_matching_of_4_blocked_iff_all_nonedge_in_8_induced": true,
+    "arbitrary_crosspolytope_volume_determinant": true,
+    "crosspolytope_all_opposites_never_regular": true,
+    "GP_4_crosspolytope_regular_cap_extension_iff_not_all_opposites_repairable": true,
+    "arbitrary_crosspolytope_diagonal_cooccurrence_contractible": true,
+    "crosspolytope_d4_diagonal_tree": true,
+    "crosspolytope_d4_maximal_cell_count": "6+2k",
+    "generic_4_crosspolytope_max_regular_cells": 12,
+    "actual_8_site_nonregular_cells": 14,
+    "actual_8_site_diagonal_tree": "star",
+    "sample_matching_controls": 764,
+    "sample_regular_nonempty": 762,
+    "sample_blocked": 1,
+    "random_matching_controls": 240,
+    "random_regular": 239,
+    "random_blocked": 1
+  },
+  "scope": "Exact matching coherence criterion under independent pair differences (size≤d), Markov stress, all convex combinatorial crosspolytopes volume/topological diagonal complex, GP 4D regular cap extension classification. Nonregular extension for every cap complex and free H16 remain open; no general overlapping-edge iff."
+}
