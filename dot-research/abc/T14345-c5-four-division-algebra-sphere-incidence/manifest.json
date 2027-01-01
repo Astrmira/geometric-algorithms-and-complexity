@@ -1,0 +1,78 @@
+{
+  "title": "Four normed division algebras and literal ordinary supporting sphere or plane affine-projective incidence",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "1db9177c5258860fd0877ea7ce012e3bf93b902043fb15a7ffacf631a0a66dc9",
+      "bytes": 13478
+    },
+    {
+      "path": "control.py",
+      "sha256": "9cf9d290901162c5f3135c876ac0d4497600492d4a4f3e1cd4d33c32ede3e8c0",
+      "bytes": 7497
+    },
+    {
+      "path": "replay-generation.txt",
+      "sha256": "1d078a1c63ed507998d5da66ee0e4882b7d12a57cf7dc6629234e25bb668d132",
+      "bytes": 913
+    },
+    {
+      "path": "replay-fixed.txt",
+      "sha256": "1d078a1c63ed507998d5da66ee0e4882b7d12a57cf7dc6629234e25bb668d132",
+      "bytes": 913
+    },
+    {
+      "path": "raw-00.part",
+      "sha256": "7d40f78985a750fa450ae63a3946baeabfbf61a6206eb9c43b84e9184daf3932",
+      "bytes": 25000
+    },
+    {
+      "path": "raw-01.part",
+      "sha256": "a427f95038f275834e246ce78ebd1cdecb68f39c6c430ad3079314bba912a0d8",
+      "bytes": 25000
+    },
+    {
+      "path": "raw-02.part",
+      "sha256": "edaa07bff996c75379094344ecdd2c664c8bfd510189bfdb7af148de26201742",
+      "bytes": 25000
+    },
+    {
+      "path": "raw-03.part",
+      "sha256": "f9dfbee1297d3bdace3fd14f1f76a69262fbaf9f61564dedab50f0720a15918f",
+      "bytes": 25000
+    },
+    {
+      "path": "raw-04.part",
+      "sha256": "aa48626a85961340ec34e6d0464fa2af841c7051b6bba44938553a1dda2d399d",
+      "bytes": 8182
+    }
+  ],
+  "raw_concatenation": {
+    "files": [
+      "raw-00.part",
+      "raw-01.part",
+      "raw-02.part",
+      "raw-03.part",
+      "raw-04.part"
+    ],
+    "sha256": "80fc52af6ec2a06ef98791bcb90e552903c219d9cee0a58240a45f96ad94a312",
+    "bytes": 108182
+  },
+  "native": {
+    "banks": 5,
+    "sites": 75,
+    "pairs": 660,
+    "power_checks": 14220,
+    "algebra_checks": 30846,
+    "arbitrary_completion_checks": 400,
+    "round_contact_gram_checks": 24516,
+    "affine_ranks": 58,
+    "lift_ranks": 5,
+    "octonion_sites": 45,
+    "octonion_pairs": 504,
+    "octonion_power_checks": 12231
+  },
+  "scope": "Actual real strict ordinary balls in R4/R7/R13/R25. All pair traces on generic stock. Generalized supporting entire chart full line incidence. Area-AC weak limiting density vanishes for r≥3. Real geometry, not complex Cayley identification or free H16 closure.",
+  "source_manifest_sha256": "73b3de6ca1af607f8a95a88ad6279cfa3c4a4ae0ded5686ec696feae90f9e494",
+  "note": "Proof internal cross-references replaced with published packet numbers; source hashes retained."
+}
