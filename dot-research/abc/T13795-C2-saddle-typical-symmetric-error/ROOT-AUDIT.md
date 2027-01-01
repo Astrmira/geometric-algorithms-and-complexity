@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed the actual word membership, overlap/filler argument, quantitative moment bracket, multiplicity-two counting and binomial concentration. All three supplied file hashes matched; native Node replay exited 0 and complete results.json is byte-identical (SHA-256 `c4509fd4ab3b0960d5dc8c4bafaa122e3429920b130c25ed9e00e2d59cedc984`). The theorem is a typical-query constant symmetric-error lower bound for the raw base-eight saddle stock and fixed affine images at large L, not arbitrary reembeddings or universal C1/C2 closure.
