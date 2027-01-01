@@ -1,0 +1,65 @@
+{
+  "scope": "Actual n21 central K6,h3,augmented δ=2. Necessary screen exact 55160→710→389 categories, not closure. All residuals abstract.",
+  "proof": "proof.md",
+  "small_sources": {
+    "central_h3_deficit2_screen.cpp": {
+      "size": 4136,
+      "sha256": "afc342a45cbed45c1edcb97738514233ba5867f6b5dc184bd10f926be893b51d"
+    },
+    "central-h3-deficit2-strong.out": {
+      "size": 19389,
+      "sha256": "62be00586b68917e8b851ca50cf62e1c4cb40863b28cbbad9becfc71377f3305"
+    },
+    "verify_h3_deficit2_screen.py": {
+      "size": 3314,
+      "sha256": "272c1bebe4008e4d1dd261d04626adf2bb7127b5941d64472edcbb4d9f3319f9"
+    },
+    "central_h3_optional_rank.py": {
+      "size": 7823,
+      "sha256": "cf2d9761cda0ed14d89eeaf11ee6eee34362c1f14da0af41d22190206d6487c4"
+    },
+    "central_h3_deficit_optional.py": {
+      "size": 1824,
+      "sha256": "746f2638ff53bc521c6a850c31072599a0c8df65f9688d37ff801afec13137d6"
+    },
+    "central-h3-deficit2-optional.json": {
+      "size": 28208,
+      "sha256": "460aefcd6ed385672c7b0c468e88bbb90749b079709decb23833572f68d79192"
+    },
+    "rebuild_h3_deficit2_optional.py": {
+      "size": 1517,
+      "sha256": "f1a2414c0dd5ccd8ea5be1756b07aa90bab1ca03f193bb9e0fce6ff1b9a7ec1d"
+    },
+    "rank_rup_monotone_fast.cpp": {
+      "size": 2918,
+      "sha256": "34d8a2abced4cc5aaaf616f6eca1113a574d8a81f8b7c85715f68e84ee4d5dd2"
+    }
+  },
+  "run": "run.sh",
+  "raw": {
+    "cnf": {
+      "size": 9127286,
+      "sha256": "f614e7e6cd1657e1e2db4ee279d3c35312c7dd073520e7169bc0ea499540e137"
+    },
+    "drat": {
+      "size": 852116,
+      "sha256": "e5dc9f3ff34cd0962cad713a7191c04dbeab0b94ff170436c3663a2133016402"
+    },
+    "rup.gz": {
+      "size": 77481,
+      "sha256": "c7a78beaff8943f24f1e03e769cae236b00aaaeb245d90cb2859142a48caedb6"
+    },
+    "rup": {
+      "size": 614640,
+      "sha256": "6de4bc2ef482cd6c6d646c773f1a6e32f376f3ec1552d6e70bfc4c5cb917d9d7",
+      "additions": 1413
+    }
+  },
+  "verification": {
+    "independent_screen": "INDEPENDENT MATCH 55160 {'same_type':39711,'middle_route':14739} 710, all explicit categories match",
+    "deterministic_cnf": "CNF MATCH 31230 332188 f614e7e6cd1657e1e2db4ee279d3c35312c7dd073520e7169bc0ea499540e137 RESIDUAL 389",
+    "proof": "MONOTONE RUP PASS records 17973 additions 1412 ignoredDeletes 16561 baseUnits 6605"
+  },
+  "residual_symmetry": 195,
+  "note": "Global selector checks separate. No real remaining stock asserted."
+}
