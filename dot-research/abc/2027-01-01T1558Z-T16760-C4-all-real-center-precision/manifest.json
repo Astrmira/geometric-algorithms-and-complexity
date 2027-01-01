@@ -1,0 +1,23 @@
+{
+  "theorem": "All fixed real central aspect ratios: sharp integer axis precision via reusable block-local defect pseudodisk colors; irrational-center exact physical rounding",
+  "scope": "axis-only integer semiaxes bound M (all fixed real r0>0), full-coordinate sufficient Mw≥C_r0 R^C, intermediate full-coordinate open; common grid not arbitrary rational encoding",
+  "files": {
+    "check.py": {
+      "bytes": 5387,
+      "sha256": "0d41fd26a02222a467c591c29f491bf8ddf11a7449315b05714905090933b50b"
+    },
+    "proof.md": {
+      "bytes": 11964,
+      "sha256": "ea288a787a12571ab35d51c0381c28faef20a80bb0de292001d3a5380e4e3ab3"
+    },
+    "results.txt": {
+      "bytes": 278,
+      "sha256": "bda2e57667cda6f540c804f66de195d8b387dbe705b705fe64b5be8fbab0f489"
+    }
+  },
+  "replay": "python check.py > actual.txt; cmp actual.txt results.txt",
+  "dependencies": [
+    "T16745 c4_defect_precision_and_quadrant_palette_final",
+    "main 05-bucket.tex and 04-cubic.tex"
+  ]
+}
