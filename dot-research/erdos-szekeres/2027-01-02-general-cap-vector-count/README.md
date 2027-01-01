@@ -1,0 +1,1 @@
+Root reviewed cap-extension type recurrence, vector injection and fixed-e restricted prefix count, and actual recursive separated-slope lower construction. Hosted replay matches 17,994 legal tables, 718,866 vector-pair checks and 120 physical constructions. Upper/lower coincide at B≤2 or D≤1; sharper general B,D formula is a conjecture, not an ES proof.
