@@ -1,0 +1,94 @@
+{
+  "proof": "proof.md",
+  "generator": "generate.py",
+  "audit": "audit.py",
+  "records": [
+    {
+      "tag": 0,
+      "path": "bank-0.json",
+      "sha256": "793df4ee8a026c9a1d584671c39eee0ea35bde7f3f868376af0b49825fe21c73",
+      "bytes": 843,
+      "audit": {
+        "affine": 20,
+        "angle_rank": 8,
+        "artificial": 2,
+        "circuit_derivatives": 2,
+        "collinear": 2,
+        "empty_faces": 2,
+        "h": 6,
+        "local_rank": 2,
+        "n": 6,
+        "nontri": 2,
+        "nonzero_lifts": 12
+      }
+    },
+    {
+      "tag": 1,
+      "path": "bank-1.json",
+      "sha256": "5ee02c1d572a931a68ed58281987a5e67f658554917039225ccd83b07303d247",
+      "bytes": 1181,
+      "audit": {
+        "affine": 84,
+        "angle_rank": 14,
+        "artificial": 4,
+        "circuit_derivatives": 4,
+        "collinear": 8,
+        "empty_faces": 4,
+        "h": 8,
+        "local_rank": 4,
+        "n": 9,
+        "nontri": 4,
+        "nonzero_lifts": 112
+      }
+    },
+    {
+      "tag": 2,
+      "path": "bank-2.json",
+      "sha256": "77fa8369a7a3537c6cac15b8350077c388432f9798b0602f653ba45064964d75",
+      "bytes": 2124,
+      "audit": {
+        "affine": 560,
+        "angle_rank": 28,
+        "artificial": 9,
+        "circuit_derivatives": 9,
+        "collinear": 44,
+        "empty_faces": 9,
+        "h": 12,
+        "local_rank": 9,
+        "n": 16,
+        "nontri": 9,
+        "nonzero_lifts": 1626
+      }
+    },
+    {
+      "tag": 3,
+      "path": "bank-3.json",
+      "sha256": "a8df1993a6c0ff5e4e13ae6890a3f132c80c11693a7cae39dcbdfd4c0406e99d",
+      "bytes": 1992,
+      "audit": {
+        "affine": 455,
+        "angle_rank": 26,
+        "artificial": 8,
+        "circuit_derivatives": 8,
+        "collinear": 43,
+        "empty_faces": 8,
+        "h": 12,
+        "local_rank": 8,
+        "n": 15,
+        "nontri": 8,
+        "nonzero_lifts": 1247
+      }
+    }
+  ],
+  "totals": {
+    "n": 46,
+    "empty_faces": 23,
+    "nontri": 23,
+    "artificial": 23,
+    "circuit_derivatives": 23,
+    "nonzero_lifts": 2997,
+    "affine": 1119,
+    "collinear": 97
+  },
+  "scope": "degenerate ordinary planar stocks; local empty cells independently resolved, additional generic perturbations certified, no prescribed hull chain signs"
+}
