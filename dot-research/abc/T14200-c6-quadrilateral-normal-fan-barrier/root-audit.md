@@ -1,0 +1,1 @@
+Root native replay exit zero; full parsed data and bytes except final LF identical. Four exact rational physical parallel-fiber quad banks, 2/2/2/8 true strict facets and large 6/6 or5/5 products excluding each. Single fixed rank-two macro pattern, ordinary first-order generic offsets; conditional linear count, no multi-face or nongeneric universal result.
