@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 03:17 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 03:27 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 81 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 92 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -124,3 +124,17 @@
 - [固定凸内点锐质量与嵌套预算2](./2027-01-02-pinned-convex-sharp-mass-and-nested-two/)
 - [379交点关系筛选与全局Hall张量；未证全局Hall](./2027-01-02-spectral-intersection-hall-filter/)
 - [379相位零价格复制与严格顺序过滤](./2027-01-02-spectral-phase-zero-copy-order-filter/)
+
+## 03:27 增补
+
+- [奇码凸交叉彩虹分解与379常价过滤](./2027-01-02-copoint-cyclic-thrackle-rainbow/)
+- [固定gate外向rank拼接真实9点反例](./2027-01-02-copoint-nearest-gate-rank-counter/)
+- [各奇级Pfaffian精确支持与有效最高奇级](./2027-01-02-copoint-phase-pfaffian-odd-support/)
+- [D3任意二元shift降阶真实反例](./2027-01-02-d3-arbitrary-shift-counterexample/)
+- [真实无4-cap方向性克隆及短价格扩张](./2027-01-02-directional-short-cost-clones/)
+- [单侧中轨偏序的关联代数与dim≤2几何分类](./2027-01-02-middle-poset-incidence-factorization/)
+- [归一化最小反例唯一Hall微单位缺口与近星张量](./2027-01-02-minimal-violation-critical-hall/)
+- [真实无4-cap任意零/高价格混合（t≥6）](./2027-01-02-no4cap-high-gaps/)
+- [固定真实20点整个保凸射影轨道扩张排除](./2027-01-02-nonrigid20-projective-orbit-exclusion/)
+- [379工具的三条严格方法局限](./2027-01-02-spectral-method-boundaries/)
+- [随价格变化的真实cap profile高价格充分条件](./2027-01-02-variable-cap-high-cost-weighted/)
