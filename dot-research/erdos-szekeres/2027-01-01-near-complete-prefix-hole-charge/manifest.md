@@ -1,0 +1,1 @@
+Replay python3 verify.py. 83 actual stocks, 35 incomplete, 1218 holes/351 shortest prefixes, 209 incomplete double-occupied virtual pairs, 372 omitted intermediate visits, exact rational score and congestion bounds; explicit 6-point natural pairing failure and 8! repair optimum cost4. Complete-code exact result is separate packet.
