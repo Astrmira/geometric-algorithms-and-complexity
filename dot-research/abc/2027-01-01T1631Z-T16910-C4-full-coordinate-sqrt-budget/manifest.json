@@ -1,0 +1,24 @@
+{
+  "version": "c4-full-coordinate-square-root-v1",
+  "scope": "Unrestricted-center full integer coordinate precision lower, sharp for Mw≥R^(1/2+ε); no common quadrant extension or necessity.",
+  "files": {
+    "check.py": {
+      "sha256": "78d4bc0997cffc3764f5f0b1ba5908d82dbf77a152e6d55d777a569c9a37c1df",
+      "size": 3666
+    },
+    "proof.md": {
+      "sha256": "95cd2ba8fd193e2d4a47a017a3d79d578dd1ef71ffeede0017d7979bb60b2a07",
+      "size": 11350
+    },
+    "results.txt": {
+      "sha256": "947c31654026a2b285f8a8e44b7d74fa11b4529a79ba2a06e9d585677feea146",
+      "size": 140
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "T16745 controlled integer rounding",
+    "c4_all_real_center_precision_final fixed real ratio rounding and upper",
+    "Monograph Chapter 4 hard table and half-retention"
+  ]
+}
