@@ -1,0 +1,1 @@
+Frozen exact cyclic radial-method rigidity, all higher r, original m≥7 iff regular. proof.md,verify.py,replay.json,manifest.md; stdlib. No general nonradial infeasibility claim.
