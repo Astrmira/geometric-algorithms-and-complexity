@@ -1,0 +1,1 @@
+Frozen original r2 scoped bounded-winding negative + exact unrestricted positive + sharp minima on literal m15. proof.md, verify.py, certificate.json, replay.json, manifest.md; stdlib Python exact. Min max d=3; min high support mass=2/7. No universal r2 conclusion.
