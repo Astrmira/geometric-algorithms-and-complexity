@@ -1,0 +1,3 @@
+# Independent root audit
+
+Verified Bézout finite translational symmetric-difference bound, adjacency independent-set inequality, physical paired guard product cells with open boundary shared sums, uniform no-tiny bound, d≥3 conditional square and d2 anchor/four-band leading deficit argument. Reviewed multi-residue free-gap triangular start control and actual arithmetic examples with coefficient approaching one. Native Python exact MATCH 540 physical cell stocks/42,835 windows, 199 residue patterns and 12 actual groups/200 endpoints. Qualitative sharp gcd dichotomy for fixed support; exact general gcd-one coefficient and unrestricted finite-C curves remain open.
