@@ -1,0 +1,1 @@
+Root reviewed exact singleton anchors, sign-preserving local positive/cross negative placement, endpoint cup/cap rank identities, pinned score decomposition and middle antichain twins. Both hosted modes exact matched. This is exact uniform-fee reduction preserving the model, not proof of its general G2 cardinality bound.

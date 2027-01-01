@@ -1,0 +1,31 @@
+{
+  "title": "Exact pinned uniform fee and antichain middle-twin clone reduction",
+  "status": "proved structural all-size exact reduction",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "755a1bfd87864b49a6891e771e28d48394574fed2ccca371b89bd55f6499c8db",
+      "bytes": 9708
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "8cd5aac68a79da72867a81fb2c4d389bff8c52e3203234ace4c5af023d6f36fd",
+      "bytes": 5969
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "9b02908c3595cc6c89ee799602d638a3488b83a1192636690ab629ae5db5a0ce",
+      "bytes": 279
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "6e096b2950e69e0460f87b0faf4399e6beeaf27f5e1f93b46faa1822115cbbb0",
+      "bytes": 331
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ],
+  "note": "Manifest paths normalized; original sources unchanged."
+}
