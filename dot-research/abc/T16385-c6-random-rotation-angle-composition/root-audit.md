@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed full-rank limiting direction rank and strict facet correspondence, Haar conditioned stabilizer angle and antipodal factor, nested projection interpretation and coefficientwise profile composition, iterated fixed-depth limits and polynomial h^d−1 complexity versus exponential raw labels, ordinary length/normal-area identity. Both exact Node replays matched (14,950 candidate 2+2 tuples; 43,071 all tuples; 242/336 actual strict facets) at two actual rational scales. Optional MC stored only as numerical sanity check, not independently used as proof. All statements are random refinement architecture; raw labels may be interior, not unconditional actual-vertex independence or inscribed result.

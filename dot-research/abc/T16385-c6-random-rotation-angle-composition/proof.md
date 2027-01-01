@@ -1,0 +1,86 @@
+# C6: Exact exterior-angle composition under independently rotated infinitesimal clusters
+
+Status: a full-dimensional random microcluster theorem in every fixed dimension d≥2, with a four-dimensional budget corollary. This is not an inscribed construction and does not settle unrestricted facet independence. In particular raw cluster labels need not all remain vertices; the repeated-layer theorem quantifies that failure.
+
+The exterior-angle intersection calculation is a special critical-dimension spherical kinematic calculation. The projection interpretation of angle sums and edge mean-width identity below are classical geometric facts, here supplied with elementary proofs. The new use is the macroface-specific cluster replacement formula and its full profile composition.
+
+## 1. Definitions
+
+Let Q be a full-dimensional affine-GP d-polytope. For a nonempty proper face F of dimension r−1, let p_Q(F) be its normalized exterior angle: the spherical measure of the outward normal cone intersected with the unit sphere in the orthogonal complement of the direction space of F, divided by the measure of that whole sphere (including normalized two-point counting measure in dimension zero). Thus p_Q(F)>0, and for a facet p=1/2. Define
+    a_r(Q)=Σ_{dim F=r−1} p_Q(F), 1≤r≤d,
+    A_Q(t)=Σ_{r=1}^d a_r(Q)t^r.
+In particular a_1=1.
+
+Let macro vertices be u_i of a full-dimensional affine-GP P_0⊂R^d, and for each vertex i take a fixed full-dimensional affine-GP local polytope X_i with vertices x_ia. Choose R_i independently Haar-uniform in SO(d). Consider the actual points
+    u_i+ε R_i x_ia, ε>0,
+and their convex hull P_ε. No guarantee is made that every raw point is extreme. In each realization consider ε→0+.
+
+For a proposed facet with d labels coming from s distinct macro vertices I, let r_i be its number of contacts in cluster i, Σ r_i=d. Write F for the selected macro label set, and f_i for the selected local label set in X_i. Assign zero angle to any such subset not forming a proper face of its stated dimension.
+
+## 2. Exact critical intersection and actual facet probability
+
+For almost every independent rotation bank, there is a positive (bank-dependent) ε_0 such that the entire actual facet list is constant for 0<ε<ε_0. In this stable infinitesimal list, the probability of any specified d-contact tuple above is exactly
+    2 p_{P_0}(F) ∏_{i∈I} p_{X_i}(f_i).
+In particular every simplex macrofacet gives exactly one transversal actual facet (the formula has probabilities summing to one across its local vertex choices); the new information is for general repeated-contact tuples.
+
+Proof of actual correspondence: write the d−1 candidate difference directions as follows: s−1 directions between the chosen macro vertices, and r_i−1 independent within-cluster directions for each local tuple, after scaling local differences by 1/ε. Their limiting vectors have rank d−1 almost surely: the macro directions are independent by affine GP, and the other subspaces are independent invariant random rotations of fixed independent subspaces, whose combined dimensions sum to d−1. This general-position assertion follows inductively because a random subspace has minimal possible intersection dimension with any previously fixed subspace (the exceptions satisfy a nontrivial determinant zero). Their common perpendicular is consequently a line, with representatives ±n_0. The actual candidate affinely independent support hyperplane at ε has unit normal tending to one of these two choices. It supports all clusters strictly in the required sense precisely when n_0 exposes exactly the selected macro vertices and, separately, exactly the selected local tuple in each rotated local bank. For macro outsiders the leading comparison involves u_j−u_i; for local outsiders in a selected cluster divide the comparison by ε to obtain the local difference. The limiting comparisons are strict almost surely. Indeed, conditioned on the rotated direction subspaces, the root line lies uniformly in the macro normal subspace by rotational invariance; macro boundaries add another independent macro difference (unless none), so have zero probability. For local outsiders affine GP gives a nonzero transverse component to the local tuple direction space, whose direction under the residual uniform rotation is continuous (the exceptional case of one-dimensional normal space still has nonzero dot with the root). Thus no extra equality holds almost surely. If the chosen subsets are not actual faces, the strict support condition fails. Finiteness gives the same sufficiently small interval for all d-contact tuples. Similarly any d+1 labels are affinely independent for all small ε almost surely, by the identical leading direction rank argument with d directions; therefore the refined hull is simplicial. This proves exact actual, not merely formal, correspondence.
+
+For probability, let the fixed macro normal subspace have dimension d−s+1, and condition on the s rotated local direction spaces. The common perpendicular is almost surely a line. Its random orientation ± chosen equiprobably is isotropic in the fixed macro normal subspace (the joint rotation law is invariant under rotations preserving that subspace; in the one-dimensional case the sign choice gives its two-point counting measure). Inside each local normal subspace, conditioned on its rotated direction space, the remaining stabilizer rotations make the local exterior-angle cone uniformly oriented. More explicitly one may condition on the full rotated oriented basis of each tuple direction space, in which case its stabilizer acts transitively on the normal unit sphere unless that sphere consists of two points. For the one-dimensional exceptional normal space (r_i=d) there is only one selected macro vertex and no other local subspaces, and n_0 chosen with random sign is independent of which of the two rays is outward, giving exactly p=1/2. In every other case the normal sphere has positive dimension and the conditional membership probability is its normalized angle p_{X_i}(f_i), independently across i. The macro membership probability for the random representative is p_{P0}(F). Multiply and add the contributions of the two antipodal orientations. At most one can support a full-dimensional polytope, since a proper normal cone is pointed. The resulting expected count is the event probability, exactly the displayed product times two.
+
+## 3. Full angle-profile composition law
+
+For a uniformly random r-dimensional linear projection of a full-dimensional affine-GP d-polytope Q, each (r−1)-face of Q projects to an actual facet of the projected hull with probability exactly 2p_Q(F). Indeed its normal subspace of dimension d−r+1 intersects the random r-plane in a line almost surely, isotropic in that subspace; one of the two antipodal roots gives a strict exposing normal with the stated probability. Higher-dimensional original faces have normal subspaces with generic zero intersection with the r-plane, and no extra projected boundary labels occur by genericity. This is a bijection between the surviving faces and projected facets. Consequently
+    a_r(Q)=½ E f_{r−1}(π_r Q).
+For nested random projections, if 1≤s≤r≤d, choose an isotropic r-plane L and then isotropic s-plane inside L; the final s-plane is isotropic in R^d and the composed orthogonal projection agrees with the direct one. Thus
+    E a_s(π_r Q)=a_s(Q).
+Face-by-face, if F is an (s−1)-face, its projected exterior angle, counted as zero if it does not survive as a face in the random r-projection, also has expectation p_Q(F), by applying the same nested-projection argument to the individual face survival probability. A surviving face can only come from an original face of the same size/dimension, by genericity.
+
+Now apply the d-contact formula in an independent isotropic r-plane L. The projected macro hull is full-dimensional in L and affine GP almost surely. Some projected macro labels may cease to be vertices; any such label is strictly interior by GP, and its sufficiently small cluster remains interior. A direct justification for the latter is the uniform support-function gap between an interior compact neighborhood and the macro convex hull, preserved by sufficiently small perturbations of its vertex representatives. Thus only surviving macro vertices matter. The projected local banks π_L R_i X_i are independent and isotropically distributed as random r-dimensional projections of X_i; they may themselves lose vertices. One may add independent Haar rotations inside L without changing their law. Conditioning on their projected shapes, apply the dimension-r facet formula of section 2; then average their angle sums by nested projection and independence. Average the projected macro angle face by face in the same way. This gives, for every 1≤r≤d,
+    lim_{ε→0+} E a_r(P_ε)
+      = Σ_{F nonempty proper macro faces, |F|≤r}
+           p_{P0}(F) [t^r] ∏_{i∈F} A_{X_i}(t).
+The limits under both rotation and projection expectations follow from dominated convergence: the finite raw input count bounds all facet counts uniformly, and the strict correspondence in the projected dimension holds almost surely for a sufficiently small scale depending on the realization. In particular, if all local banks are identical X, the complete truncated profile is
+    lim E A_{P_ε}(t) = A_{P0}(A_X(t)) mod t^{d+1}.
+This is an exact formal composition law, not a statement that all angular values are literally constant at nonzero ε. The ordinary full-dimensional facet count does stabilize, and has expectation twice the t^d coefficient.
+
+This proof also handles any fixed finite raw macro bank with strict interior nonvertices, by discarding them before infinitesimal refinement (their children remain interior by the uniform support gap). Affine GP of the actual macro vertices is sufficient.
+
+## 4. Repeated hierarchy: polynomial true complexity despite exponential raw labels
+
+Fix full-dimensional X with k actual vertices, d≥2. At each refinement replace every current raw label by an independently Haar-rotated, much smaller copy of the same X, and take the convex hull. In the iterated small-scale limit (last scale infinitesimal relative to all preceding scales, then the preceding scale, etc.), the expected angle profile after h levels from fixed P_0 is exactly
+    A_{P0}(A_X^{∘h}(t)) mod t^{d+1}.
+Indeed condition on the previous realized hull; strictly interior previous labels' children vanish in the next infinitesimal limit, and the conditional profile law is linear in its macro angle coefficients. All conditional-limit exchanges are dominated by the finite raw label count at each fixed depth.
+
+Write A_X(t)=t+a t²+..., a=a_2(X)>0. The coefficient c_r(h) of t^r in A_X^{∘h} is a polynomial in h of degree at most r−1 with leading term
+    c_r(h)=a^{r−1} h^{r−1}+O(h^{r−2}) for r≥2.
+For proof, compose one additional A_X to the right. The increment of c_r is Σ_{s<r} c_s(h)[t^r] A_X(t)^s; inductively this is polynomial of degree at most r−2, with highest term from s=r−1, coefficient (r−1)a times a^{r−2} h^{r−2}. Summing in h gives the displayed leading term; c_2(h)=ha starts the induction. Composing with A_{P0}, whose linear coefficient is one, preserves that leading term (higher powers only degree≤r−2). Thus the expected number of actual d-simplex facets in the final hull has exact leading law
+    2 a^{d−1} h^{d−1}+O(h^{d−2}).
+Every vertex of a full-dimensional simplicial d-polytope is in at least d facets, so f_0≤f_{d−1}. Hence expected number of actual vertices is O(h^{d−1}), while the raw label count is m k^h. The probability that ALL raw labels remain actual vertices is at most O(h^{d−1}/(m k^h)) by Markov, in this iterated limit. In particular random unstructured full-rank cluster refinement cannot be used as an exponential-size actual-vertex construction merely by counting raw labels.
+
+For any fixed finite depth these statements are approachable with actual sufficiently small positive scale choices by the iterated convergence just proved; no uniform scale bound for increasing depth or bit-complexity claim is made. This is a random architecture theorem, not a lower bound on arbitrary deterministic oriented/anisotropic refinements or on the known thin inscribed construction.
+
+## 5. Four-dimensional budget and length-normal-area identity
+
+For d=4, assume every local bank has k vertices, not necessarily identical. The projection identity gives a_1=1, a_2≤k/2 (projected polygon has at most k edges), a_3≤k−2 (projected simplicial 3-polytope has ≤2k−4 triangles), a_4=f_3/2≤k(k−3)/4 by the usual 4D simplicial upper bound (Euler f3=f1−f0 and all possible edges). Hence, writing a_r^M for macro angles (m vertices), the infinitesimal expected facet numbers satisfy separately
+    pure 4: at most k(k−3)/2,
+    3+1: at most 4(k−2)a_2^M,
+    2+2: at most (k²/2)a_2^M,
+    2+1+1: at most 3k a_3^M,
+    four-distinct: exactly 2a_4^M=f_3(P0).
+The latter is the deterministic unique transversal property. Since a_2^M≤m/2 and a_3^M≤m−2, all nontransversal types other than 2+2 have expected total ≤k²/2+5mk.
+
+There is a second useful bound on a_2^M from ordinary mean width. Let C_i be the spherical outward normal cell of macro vertex u_i on S³, D_ij its interface with neighbor u_j, A_ij the ordinary S² area of that interface (zero for nonedges), ℓ_ij=||u_i−u_j||, h(n)=max_i n·u_i. Then the exact identity is
+    Σ_{i<j} A_ij ℓ_ij = 3∫_{S³} h(n) dσ(n).
+Derivation: on C_i use ell_i(n)=n·u_i, whose spherical Laplacian is −3 ell_i. On D_ij the outward spherical conormal of C_i is (u_j−u_i)/ℓ_ij; it is tangent to S³ there. The divergence theorem gives boundary derivative sum equal to −3∫_{C_i} ell_i. Adding the two contributions at each interface gives u_i·(u_j−u_i)/ℓ + u_j·(u_i−u_j)/ℓ = −ℓ. Summing cells proves the identity. Equivalently this is the standard edge external-angle formula for the first intrinsic volume. The right side is translation invariant. If the macro points lie in the radius-R ball and have minimum separation Δ, then h≤R, |S³|=2π², so Σ A_ij≤6π² R/Δ; normalized a_2^M=Σ A_ij/(4π)≤(3π/2)R/Δ. Thus
+    E F_22 ≤ (3π/4)(R/Δ) k².
+If macro separation Δ≥c R m^(−1/3) and m/k^(3/2)→∞, then E F_22/(mk)=O(k/m^(2/3))→0. In particular with high probability all 2+2 facets can be hit by o(mk) raw label deletions, and all nontransversal facet types total O(mk) in expectation. If a fixed macro independent set has at least ρm labels with ρ>0 constant, restricting to those clusters removes every four-distinct facet; some rotation bank has at most O(mk) remaining facets by this bound, and ordinary random alteration yields a linear-size independent subset of RAW labels. This transfers to actual vertex independence only under the extra condition that those raw labels all are vertices, which is not automatic and usually fails in repeated random full-rank refinement. The result is an architecture obstruction, not a solution or general lower bound for C6.
+
+## 6. Exact and numerical controls
+
+check.js and control.json contain six generic exact-rational R4 macro/local banks (sizes 5–7 macro clusters, local size 5–6), comparing the limiting triple-difference support criterion and two actual small scales for EVERY 2+2 tuple. Totals 14,950 candidate tuples and 242 actual strict facets. all.js and all-control.json additionally generate six rational full-dimensional banks in dimensions 2,3,4, checking every possible d-contact tuple against the first-order criterion and both actual scales, 43,071 candidates and 336 actual facets, all multiplicity types and actual facet labels. The rotations are exact rational orthogonal matrices built from rational plane rotations, with every matrix inner product checked. They illustrate deterministic strict first-order correspondence; finite controls do not prove the continuous Haar probability.
+
+A separate optional numerical sanity check mc.js models independent Haar orthogonal rotations of the regular 4D cross-polytope microbanks around the same macro cross-polytope. It has 24 edges, each normal S² cone a square pyramid of area Ω=4 arctan(1/(2 sqrt(2))). Indeed for the edge e1,e2, use perpendicular coordinates t=(n1+n2)/sqrt(2), x=n3,y=n4; its cone t≥sqrt(2)|x|, t≥sqrt(2)|y| gives the unit spherical patch parameterized by (1,x/t,y/t) normalized. Integrating its area element (1+x²+y²)^(−3/2) over the square [−1/sqrt(2),1/sqrt(2)]² gives the stated formula, by elementary antiderivatives. The exact analytic expected total 2+2 count is 2(24Ω/(4π))³≈34.99659078. The 160 deterministic pseudo-random Gaussian-orthogonalization trials give mean 34.71875, standard error 0.32447, no detected rank degeneracies. This is floating-point illustration ONLY; the theorem and actual finite strict controls above are exact. Using orthogonal rather than special-orthogonal rotations is immaterial for the cross-polytope bank since it has a reflection symmetry.
+
+Replay: node check.js > actual.json ; cmp actual.json control.json
+        node all.js > all-actual.json ; cmp all-actual.json all-control.json
+Optional numerical sanity check: node mc.js (mc-control.json shows recorded results; small floating implementation differences are not mathematical failures).
