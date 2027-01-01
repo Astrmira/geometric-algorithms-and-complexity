@@ -1,0 +1,45 @@
+{
+  "name": "b4-random-incidence-rank-tree-kernel-exact-density",
+  "status": "PROVED both original m=4n target GF2 nullity exact density θ and tight core nullity via tree-kernel quotient. Ordinary random rank / original shape separation, no reduction.",
+  "dependencies": [
+    "main paper/geometric-transversals/chapters/20-transfer.tex rank-target proposition (motivation)",
+    "original fixed-count local finite-round branching law (proved in packet and B3 1.3294 proof)"
+  ],
+  "assembly": [
+    "node certificate.js",
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "files": [
+    {
+      "name": "b4-random-incidence-rank-tree-kernel-exact-density-proof.md",
+      "sha256": "04e6084d63ffae04defb3ac8e9dc6426a34e115b91a8d0497aa9d8dfe9e8239e",
+      "bytes": 20242
+    },
+    {
+      "name": "b4-random-incidence-rank-tree-kernel-exact-density-certificate.js",
+      "sha256": "abac535c53f027688e917e2ff3a1c52b770bdbb326ac58ed197df8b22778c87f",
+      "bytes": 3955
+    },
+    {
+      "name": "b4-random-incidence-rank-tree-kernel-exact-density-certificate-native.json",
+      "sha256": "92d937178681d70da3a4424a17c0d7f93395f1454a06071b24cac8cfe237b28f",
+      "bytes": 1684
+    },
+    {
+      "name": "b4-random-incidence-rank-tree-kernel-exact-density-replay.js",
+      "sha256": "a5e25fd623a829abc90a1d4423a7790550fb2e2c54812a61f0503100e258e2c2",
+      "bytes": 5348
+    },
+    {
+      "name": "b4-random-incidence-rank-tree-kernel-exact-density-native-small.json",
+      "sha256": "cb466d0f10810be71f8d4c4a8d00bea6dd6aa75f94d3ba43ada31643cb8305e9",
+      "bytes": 11420
+    },
+    {
+      "name": "b4-random-incidence-rank-tree-kernel-exact-density-native-default.json",
+      "sha256": "634dd64b4ed74b3d5644f0e42b4308b0572e95dbd39a2f1d79835dddd057fe29",
+      "bytes": 27852
+    }
+  ]
+}
