@@ -1,0 +1,1 @@
+Independent root review: balanced multipartite matching, the distinct-monomial Pfaffian support proof over arbitrary coefficient fields, and exact maximum nonempty grade are valid. Hosted JS replay matches 2,256 banks, 1,285,330 odd subsets and 24,885 monomial checks. This does not show cross-root Hall or independence.
