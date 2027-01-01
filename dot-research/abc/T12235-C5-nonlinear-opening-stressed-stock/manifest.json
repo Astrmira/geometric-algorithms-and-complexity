@@ -1,0 +1,33 @@
+{
+  "proof": "proof.md",
+  "controls": {
+    "path": "one-site-controls.md",
+    "sha256": "68d9ac1383a45d5b3c0806f88b5bc33a874a45747ba22ba81d3b8983a008d271",
+    "bytes": 2137
+  },
+  "artifacts": [
+    {
+      "path": "one-site-audit.py",
+      "sha256": "11898d181925050b08199b2fed8efc166346c2056c636fff5ae1af300a1ca7cf",
+      "bytes": 3092
+    },
+    {
+      "path": "one-site-audit.json",
+      "sha256": "2c69938f3d0dd9576c6c140491c7e9cc0b4c334df2795f60300412c3be05af81",
+      "bytes": 695
+    }
+  ],
+  "input": "../T12175-C5-actual-empty-sphere-stress/manifest.json",
+  "results": {
+    "saddle_positive_at_least": 53,
+    "saddle_negative_at_least": 53,
+    "exact_one_site_lines": 106,
+    "physical_reduced_stocks": 2,
+    "elementary_five_cells_each": 3,
+    "extra_gp_checks": 749840,
+    "rank_derivative": 105,
+    "quotient": 106,
+    "nonlinear_target_inverse_exponent": "1/2"
+  },
+  "scope": "local selected residual map openness and minimal incidence support; not full local Delaunay universality"
+}

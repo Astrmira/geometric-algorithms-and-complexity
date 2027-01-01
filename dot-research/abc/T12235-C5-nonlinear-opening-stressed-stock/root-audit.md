@@ -1,0 +1,3 @@
+# Independent audit
+
+The analytic four-anchor plane gauge, actual one-site kernel lines, full-support stress and diagonal 53+53 Hessian restriction, implicit elimination and quantitative intermediate-value argument were reviewed. The strict radial circuit margin and reduced-quotient incidence-minimality were checked. Native replay matched both moves exactly (749,840 affected nonzero determinant products, each move removes exactly three cap incidences, displacement ≤1/250). All source/control hashes match. This is local nonlinear openness of the selected 53-cell residual map despite first-order deficiency, not a universal theorem about all stressed configurations.
