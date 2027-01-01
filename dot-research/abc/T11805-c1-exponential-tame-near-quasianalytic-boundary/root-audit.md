@@ -1,0 +1,3 @@
+# Root audit
+
+This is a proof-only corollary of verified T11785, not duplicate empirical evidence. The rational circle makes the chart definable in any non-polynomially-bounded real o-minimal field expansion by the established Miller exponential dichotomy. The holomorphic Cauchy radius t^(a+1) gives the double-exponential flat derivative weight m!log(e+m)^((1+1/a)m); choose even a to meet each b>1. Physical radial perturbation is smaller than the prior certified margin error, so existing actual finite tests transfer by monotonicity. The analytic and polynomially bounded necessity questions remain open; no new finite control claim.
