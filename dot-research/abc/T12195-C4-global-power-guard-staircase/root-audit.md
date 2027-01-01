@@ -1,0 +1,3 @@
+# Independent audit
+
+Read the six-label isolated triple factorial estimates, order-reversing matching/path overlap lemma, helper variance split, near-line hyperedge deletion and weighted integer rounding. For the global lower bound the shared-endpoint triad lemma and nine-label negligible count make every retained mesh gate a matching, so the high-load cells vanish on the stated open intervals. All three recorded hashes and native exact output matched. This is the actual integer palette asymptotic only for the normalized positive nonconic germ/tangent at fixed open-interval power exponents; transition exponents, physical circle, and general scale remain separate.

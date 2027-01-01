@@ -1,0 +1,25 @@
+{
+  "scope": "Exact GLOBAL unrestricted physical integer power-small guard staircase H=n^-α polylog, α in open intervals (6k/(5k−1),6(k−1)/(5k−6)), k≥2. E_ann/(n⁶H⁴)→(1−a⁴)d0/k, cumulative d0/k, mean+prob, uniform positive germ/tangent. Local ordered matching factorial k-uniform bank, delete near-line hyperedges, global shared-endpoint triad rigidity makes matching gate after negligible requests. NOT transition endpoints, α≥1.5, physical circle or ordinary θ.",
+  "dependencies": [
+    "c4_physical_log_load_ld_shared_lower_final",
+    "c4_global_uniform_fine_annulus_exact_coefficient_final",
+    "c4_simultaneous_polylog_fine_global_tail_final",
+    "c4_explicit_entropy_budget_rank_cover_final"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "dc532853b4bb11e9f1553c97824fcd0b5506eaeaf597efc53c2d7bf9d0ac9cb5",
+      "bytes": 28820
+    },
+    "check.py": {
+      "sha256": "1da15971d9571827c16b1ef8ea4acfcf4c7ce44f7032cbaa1a66d902e3358e63",
+      "bytes": 9533
+    },
+    "result.txt": {
+      "sha256": "0154bdc4bf276001256c06ef9453580713326627aec42d5204c0e6211c0dec66",
+      "bytes": 55
+    }
+  },
+  "replay": "python check.py",
+  "native": "MATCH 6 60 24 48 54 3 168 6 504 68840 169196 26162 234"
+}
