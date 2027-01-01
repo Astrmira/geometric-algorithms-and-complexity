@@ -1,0 +1,1 @@
+Independent root audit: read entire proof; SHA-256 of all three artifacts matches manifest; `python -B check.py` reproduces literal-result.txt byte-for-byte. Scope: exact finite weighted rank cone intersection and linear sharp ratios; coefficientwise product bound only, not a global ellipse bound.
