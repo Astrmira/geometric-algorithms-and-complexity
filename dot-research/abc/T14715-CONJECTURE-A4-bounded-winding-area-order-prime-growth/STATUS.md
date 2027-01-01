@@ -1,0 +1,1 @@
+Conjecture, not theorem. Only the upper exp(O(m²)) follows from known integer cone bounds. Finite bounded-winding prime examples are T14705; no asymptotic lower evidence is asserted. Distinct from A4 original continuous carving.
