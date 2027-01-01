@@ -1,0 +1,3 @@
+# Independent root audit
+
+All three source SHA digests match; native Node exact controls parsed MATCH. Reviewed global o(N) hit bound from T14985, uniform physical limiting sphere/support-plane power with bounded offset, true empty-global contact and retained-hit weak support, signed strict convex exterior-center exclusion, higher kernel cubic vanishing and fourth-order transverse Schur-complement minimization, explicit principal graph derivatives and ridge interpretation. These classical differential geometric signs are here derived as necessary for actual hard residual query families under T15010 premises, not asserted new as standalone ridge identities. No general C1/C2/C3 proof or hard-family existence claim.
