@@ -1,0 +1,213 @@
+{
+  "counts": {
+    "fieldOrders": 12,
+    "blocks": 360,
+    "centerBlocks": 882240,
+    "longOccurrences": 29660932,
+    "sameColorPairs": 9343342,
+    "distinctColors": 22645176,
+    "moreThanFour": 880961,
+    "fieldChecks": 1440,
+    "kineticBanks": 176,
+    "pairSamples": 4174368,
+    "kineticSigns": 16467622,
+    "observedSwitches": 5953,
+    "switchBounds": 20768
+  },
+  "field": [
+    {
+      "q": 8,
+      "k": 4,
+      "K": 6,
+      "P": 6,
+      "B": 8,
+      "order": 0,
+      "blocks": 8,
+      "minBad": 56,
+      "observedBad": 448
+    },
+    {
+      "q": 8,
+      "k": 4,
+      "K": 6,
+      "P": 6,
+      "B": 8,
+      "order": 1,
+      "blocks": 8,
+      "minBad": 5,
+      "observedBad": 80
+    },
+    {
+      "q": 8,
+      "k": 4,
+      "K": 6,
+      "P": 6,
+      "B": 8,
+      "order": 2,
+      "blocks": 8,
+      "minBad": 7,
+      "observedBad": 88
+    },
+    {
+      "q": 16,
+      "k": 6,
+      "K": 15,
+      "P": 10,
+      "B": 16,
+      "order": 0,
+      "blocks": 16,
+      "minBad": 240,
+      "observedBad": 3840
+    },
+    {
+      "q": 16,
+      "k": 6,
+      "K": 15,
+      "P": 10,
+      "B": 16,
+      "order": 1,
+      "blocks": 16,
+      "minBad": 213,
+      "observedBad": 3563
+    },
+    {
+      "q": 16,
+      "k": 6,
+      "K": 15,
+      "P": 10,
+      "B": 16,
+      "order": 2,
+      "blocks": 16,
+      "minBad": 211,
+      "observedBad": 3566
+    },
+    {
+      "q": 32,
+      "k": 8,
+      "K": 28,
+      "P": 21,
+      "B": 32,
+      "order": 0,
+      "blocks": 32,
+      "minBad": 992,
+      "observedBad": 31744
+    },
+    {
+      "q": 32,
+      "k": 8,
+      "K": 28,
+      "P": 21,
+      "B": 32,
+      "order": 1,
+      "blocks": 32,
+      "minBad": 992,
+      "observedBad": 31744
+    },
+    {
+      "q": 32,
+      "k": 8,
+      "K": 28,
+      "P": 21,
+      "B": 32,
+      "order": 2,
+      "blocks": 32,
+      "minBad": 992,
+      "observedBad": 31744
+    },
+    {
+      "q": 64,
+      "k": 11,
+      "K": 55,
+      "P": 36,
+      "B": 64,
+      "order": 0,
+      "blocks": 64,
+      "minBad": 4032,
+      "observedBad": 258048
+    },
+    {
+      "q": 64,
+      "k": 11,
+      "K": 55,
+      "P": 36,
+      "B": 64,
+      "order": 1,
+      "blocks": 64,
+      "minBad": 4032,
+      "observedBad": 258048
+    },
+    {
+      "q": 64,
+      "k": 11,
+      "K": 55,
+      "P": 36,
+      "B": 64,
+      "order": 2,
+      "blocks": 64,
+      "minBad": 4032,
+      "observedBad": 258048
+    }
+  ],
+  "large": [
+    {
+      "k": "64",
+      "q": "2048",
+      "P": "1176",
+      "M": "4194304",
+      "distinctLowerPerFullBlock": "291484544",
+      "forcedChangesLower": "70325075968",
+      "sweepChangesUpper": "1223260372992",
+      "contradiction": false
+    },
+    {
+      "k": "128",
+      "q": "8192",
+      "P": "4656",
+      "M": "67108864",
+      "distinctLowerPerFullBlock": "4814989184",
+      "forcedChangesLower": "18622684069888",
+      "sweepChangesUpper": "157479270875136",
+      "contradiction": false
+    },
+    {
+      "k": "1024",
+      "q": "524288",
+      "P": "295296",
+      "M": "274877906944",
+      "distinctLowerPerFullBlock": "19812679892864",
+      "forcedChangesLower": "313954866027726635008",
+      "sweepChangesUpper": "331824376119728013312",
+      "contradiction": false
+    },
+    {
+      "k": "10000",
+      "q": "67108864",
+      "P": "28128750",
+      "M": "4503599627370496",
+      "distinctLowerPerFullBlock": "241623573593393280",
+      "forcedChangesLower": "61465222020539972613438439424",
+      "sweepChangesUpper": "5066211675711766391685120000",
+      "contradiction": true
+    },
+    {
+      "k": "100000",
+      "q": "8589934592",
+      "P": "2812537500",
+      "M": "73786976294838206464",
+      "distinctLowerPerFullBlock": "3092417614627048436096",
+      "forcedChangesLower": "12597782821123417564557934813291479040",
+      "sweepChangesUpper": "83009794907234678097000058060800000",
+      "contradiction": true
+    },
+    {
+      "k": "1000000",
+      "q": "549755813888",
+      "P": "281250375000",
+      "M": "302231454903657293676544",
+      "distinctLowerPerFullBlock": "19791235683742651320718208",
+      "forcedChangesLower": "342783114361938135828264970427272961261043712",
+      "sweepChangesUpper": "340010160092116583278430770710970368000000",
+      "contradiction": true
+    }
+  ]
+}
