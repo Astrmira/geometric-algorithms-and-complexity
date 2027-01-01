@@ -1,0 +1,4 @@
+# Arbitrary maximal skeleton and selected-switch presentation
+Dependency original T15365 replay.js (public part1+part2 concatenation, no separator), same as T16770 verifier. Run node verify.js small replay.js; node verify.js large replay.js; compare one-line JSON with LF.
+Pure combinatorial ordered chord inequality 190476 checks. Original old graphs n4..6 all 33856, feasible 4283/classes4798; every inclusion-maximal noncrossing F via all triangulations, 11139 maximal /13708 class-skeleton pairs, all actual odd count matched; 129764 actual linear path replacements, 34450 switch squares parity, 13708 exact unimodular integer bases /61918 lattice rows.
+T12260 pure all-square Dowker quotient is different; precise selected switches plus even F face loops in actual marker punctured disk here. No claim all square loops are punctured-null, no directed old transit.
