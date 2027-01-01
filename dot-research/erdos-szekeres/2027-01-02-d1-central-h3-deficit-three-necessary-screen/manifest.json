@@ -1,0 +1,73 @@
+{
+  "scope": "Actual central n21 K6 a=b3 d1 C-height3 deficit δ=3. Exact necessary filter only, 885390→18070→16630→8044→4024 mirror→1858 abstract residual; not closure.",
+  "proof": "proof.md",
+  "files": {
+    "central_h3_deficit2_screen.cpp": {
+      "size": 4136,
+      "sha256": "afc342a45cbed45c1edcb97738514233ba5867f6b5dc184bd10f926be893b51d"
+    },
+    "central_h3_order_screen.cpp": {
+      "size": 5037,
+      "sha256": "229fdd2c8f7870c5d6b97d43fb265a0a9ae3c987aea777a70c4e3062758d1bb8"
+    },
+    "central_h3_rank_propagation.cpp": {
+      "size": 5238,
+      "sha256": "5103d10119d4d0690fa9651378caaf2bb8bcf935b327a47eb4bd91f7c5b0b358"
+    },
+    "h3_screen_physical_control.py": {
+      "size": 3335,
+      "sha256": "84f99577e7c3d305a756711884c63e1795f8e92475a4c5b0768f129a4429c857"
+    },
+    "central_h3_bridge_optional_rank.py": {
+      "size": 9251,
+      "sha256": "803846dccc814f40ccce3a7d6ffccc92efc03708a40ef825c213c228decb358b"
+    },
+    "central_h3_deficit_bridge_optional.py": {
+      "size": 2209,
+      "sha256": "221767b2a106f15985d2dbac7771788cd66c774850a3e0b7520736486a33c1db"
+    },
+    "rebuild_h3_deficit3_bridge.py": {
+      "size": 1624,
+      "sha256": "418f3bcfcf558cf4285fd560a8e2fae2bacb1dd4d70ed34b2a2b96dbd17ef3ce"
+    },
+    "rank_rup_monotone_fast.cpp": {
+      "size": 2918,
+      "sha256": "34d8a2abced4cc5aaaf616f6eca1113a574d8a81f8b7c85715f68e84ee4d5dd2"
+    },
+    "central-h3-deficit3-strong.out": {
+      "size": 493394,
+      "sha256": "b30804fe50344cbfe2e03fe454499e117541c80f44fdd387a290b87dce965738"
+    },
+    "central-h3-deficit3-order.out": {
+      "size": 454136,
+      "sha256": "be99718fb220f7e3f31c99c9c3feb14487e52168370a01a0b21ea4213bf01adc"
+    },
+    "central-h3-deficit3-prop.out": {
+      "size": 220465,
+      "sha256": "35538caf0d26d4cebd58ff946a446290a03665455467387662e54cf3feedff78"
+    },
+    "central-h3-deficit3-bridge-optional.json": {
+      "size": 154096,
+      "sha256": "8a81ac2cc1e36a14faf37632291421db08903e41174989bd9d0729b51f88dd12"
+    },
+    "central-h3-deficit3-bridge-optional.cnf": {
+      "size": 13581624,
+      "sha256": "4ce11c21612f9c074330b4a50dd589d987c80344319442005db57073d3a7a4ae"
+    },
+    "central-h3-deficit3-bridge-optional.drat": {
+      "size": 47413929,
+      "sha256": "d6ec3f4dd980bfe7f8a5a9ee0b10ddf942e720cc0af2a07ad486bbefa6829de9"
+    },
+    "central-h3-deficit3-bridge-optional.rup.gz": {
+      "size": 4479204,
+      "sha256": "49b2fe006f34a47669863f48fe46ac44834a21ea4403b7a92b409544f242bc06"
+    },
+    "central-h3-deficit3-bridge-optional.rebuild.out": {
+      "size": 243,
+      "sha256": "63144e9730d795bb6db88803241529f5755cdb2d623ce3871a64bcca97cbb6db"
+    }
+  },
+  "run": "run.sh",
+  "record": "Actual native root same computer; 885390 628410 0 238910 18070; ORDER SCREEN 18070 residual16630 noB0 noRoute1440 banks3000 3000 attemptedOrders87686 keptOrders87686 checkedPairs2726645; RANK PROP16630 residual8044 edges1674195 triples4123443 forbidden35744130; exact mirror set 4024; exact deterministic DIMACS match 55637/586765 SHA4ce11c...; independent MONOTONE RUP PASS records 85676 additions 8468 ignoredDeletes 77208 baseUnits 11199. 1000 real GP stocks survived both C++ necessary filters. No assertion any residual physical.",
+  "archive_preference": "Rebuild raw CNF and screen banks from archived source+exact expected hashes; compact additions-only proof stream and residual criteria supplied as parts. Raw original DRAT hash retained for provenance."
+}
