@@ -1,0 +1,3 @@
+# EXT035 — Intrinsic geodesic Hausmann strong retraction, all p
+
+T16445 proves for actual compact connected smooth closed Riemannian manifold M with intrinsic geodesic distance, at every sufficiently small radius both p-VR and intrinsic p-Čech thickenings strongly deform to Dirac M, all p∈[1,∞], strict or closed, finite/full probability. Tail removal followed by jointly continuous nonexpansive radial geodesic contraction preserves exact level; p∞ needs no trimming. Related to Adams–Mémoli–Moy–Wang AGT 2024 §9 Q3, complements extrinsic p>2 prior T16125 and Latschev T16380; actual p1 M positive despite p1 nearby-metric negative result. No arbitrary Hadamard/closed-set or novelty claim.
