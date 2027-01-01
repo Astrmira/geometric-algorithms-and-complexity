@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 04:02 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 04:17 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 119 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 131 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -174,3 +174,18 @@
 - [无4帽行势扩展至选定价格1及尾部0](./2027-01-02-no4cap-row-potentials-low-price-addendum/)
 - [无4帽行势全D异额价格≥2纯解析定理](./2027-01-02-no4cap-row-potentials/)
 - [纯中轨链等式任意插入饱和](./2027-01-02-pure-middle-chain-equality-saturation/)
+
+## 04:17 增补
+
+- [D3任意重优化单位质量删除降阶真实反例](./2027-01-02-d3-deletion-arbitrary-reoptimization-counter/)
+- [多帽真实簇构造及删除半径N−K锐界](./2027-01-02-deletion-radius-multiblock-obstruction/)
+- [中央两孔稳定性完整1,074,556标号情形](./2027-01-02-gates-two-hole-stability/)
+- [独立虚相位补全Hall猜想（未证；复制相位反例）](./2027-01-02-independent-virtual-phase-completion-conjecture/)
+- [任意完整中轨分层旧等式任意插入饱和](./2027-01-02-middle-ordinal-equality-full-insertion/)
+- [无4帽低价格U-only松弛实际反例](./2027-01-02-no4cap-u-only-cost-one-counter/)
+- [无4帽有界价格全部D,r的锐数量公式](./2027-01-02-no4cap-uniform-sharp-count/)
+- [相容/无孤立二层/完整分层按位前缀Kraft及一般系数等价](./2027-01-02-pinned-prefix-profile-strong-kraft/)
+- [锚定等统一价格克隆保中轨twin类](./2027-01-02-pinned-uniform-cost-preserves-middle-twins/)
+- [射影有利chart归约锐有限与无限反例](./2027-01-02-projective-chart-reduction-sharp-obstructions/)
+- [分离斜率杯组任意异额加权全界与等式族](./2027-01-02-slope-separated-cup-groups-weighted/)
+- [热带lex积法则，真实三角凸包m3立方阶下界](./2027-01-02-tropical-lex-product-law/)
