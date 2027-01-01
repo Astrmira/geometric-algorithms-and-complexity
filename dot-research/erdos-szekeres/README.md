@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 04:59 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 05:07 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 172 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 178 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -242,3 +242,12 @@
 - [中央d1实际满源/汇任意K锐20+6(K−6)，原扇区欠满仍开放](./2027-01-02-d1-full-central-boundary-closure/)
 - [真实等号六点否定最大费用兄弟删除](./2027-01-02-equality-binary-pruning-obstruction/)
 - [真实等号六点否定任意最大费用点对线段替换](./2027-01-02-equality-segment-pruning-obstruction/)
+
+## 05:07 增补
+
+- [任意真实热带三类扩张容量精确三链阈值公式O(N³)](./2027-01-02-copoint-arbitrary-tropical-threshold-three-chain/)
+- [中央K6 n21 h2 m≤2全排除，14完整RUP证书](./2027-01-02-d1-central-h2-two-outer-rank-proof/)
+- [实际均匀order-type模块凸性精确合成](./2027-01-02-gate-module-exact-composition/)
+- [极大虚拟及抽象行分数与零费用反例](./2027-01-02-maximal-row-score-reduction/)
+- [真实mass2等号中轨匹配射影分组代价k−1无界](./2027-01-02-middle-component-projective-equality-obstruction/)
+- [任意k个组件射影连续分组代价k−1无界](./2027-01-02-middle-component-projective-obstruction/)
