@@ -1,0 +1,74 @@
+{
+  "forestBanks": 240,
+  "replicas": [
+    {
+      "deterministic": 2,
+      "m": 2,
+      "offline": 1,
+      "permutations": 2,
+      "randomAverage": "3/2"
+    },
+    {
+      "deterministic": 3,
+      "m": 3,
+      "offline": 1,
+      "permutations": 6,
+      "randomAverage": "11/6"
+    },
+    {
+      "deterministic": 4,
+      "m": 4,
+      "offline": 1,
+      "permutations": 24,
+      "randomAverage": "25/12"
+    },
+    {
+      "deterministic": 5,
+      "m": 5,
+      "offline": 1,
+      "permutations": 120,
+      "randomAverage": "137/60"
+    },
+    {
+      "deterministic": 6,
+      "m": 6,
+      "offline": 1,
+      "permutations": 720,
+      "randomAverage": "49/20"
+    },
+    {
+      "deterministic": 7,
+      "m": 7,
+      "offline": 1,
+      "permutations": 5040,
+      "randomAverage": "363/140"
+    }
+  ],
+  "stats": {
+    "adaptiveSuccessors": 432,
+    "cost": "1940",
+    "dynamicCost": "1852",
+    "dynamicExpansions": 280,
+    "dynamicOpt": "1621",
+    "dynamicWitnesses": 278,
+    "exactBanks": 36,
+    "forestCost": "10603",
+    "forestFullNodesControl": 15447,
+    "forestOpt": "8281",
+    "forestPathNodes": 3215,
+    "forestScannedChildren": 1908,
+    "forestTightLeaves": 1443,
+    "forestWitnesses": 1343,
+    "freeClosureItems": 1,
+    "mincuts": 589,
+    "offlineCerts": 8774,
+    "offlineMasks": 39780,
+    "opt": "1756",
+    "polyChecks": 155396,
+    "progressiveBanks": 36,
+    "purchasedItems": 267,
+    "semanticActions": 432,
+    "semanticWitnessHits": 17369,
+    "witnesses": 239
+  }
+}
