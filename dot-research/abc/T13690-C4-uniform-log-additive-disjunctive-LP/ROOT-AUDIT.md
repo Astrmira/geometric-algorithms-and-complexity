@@ -1,0 +1,1 @@
+Root reviewed exact disjunctive log-addition cover, uniform upper/lower approximate residual bounds on unbounded log domain, rational Farkas finite certificate for uniform-gap infeasibility and compact-domain consequence. Independent Python check output byte MATCH with original SHA. Not proof of general unbounded infeasibility termination or new geometric threshold.
