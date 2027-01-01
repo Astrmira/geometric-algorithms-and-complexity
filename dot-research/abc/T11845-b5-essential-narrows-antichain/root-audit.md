@@ -1,0 +1,3 @@
+# Root audit
+
+Checked actual deleted-carrier physical shortcut with at most one new pair, thin-pole compression and distinct productive SCC essential antichain by consistent mate orientation/order, and whole-orbit narrows iff comparable to every corridor SCC in saturated cover normal form. Trimmed run blocks are biconvex and canonical directed cycle copies have exact entry/exit segment mask; do not extend to arbitrary internal SCC. Native matched 534 independently known min stocks, 9,269 essential comparisons, 60,610 orbit-demand tests, 64,213 cycle-copy checks; 2,424 actual singleton-loss repairs incl 2,028 zero-paid, 124,722 retained reach checks. No Hall representative or t≤m proof.

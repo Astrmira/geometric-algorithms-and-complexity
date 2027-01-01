@@ -1,0 +1,456 @@
+{
+  "scope": "exact comparison-minimal saturated narrows essential region; singleton lost-demand geometric shortcut and distinct orbit essential antichain",
+  "st": {
+    "stocks": 534,
+    "paid": 2417,
+    "between": 0,
+    "within": 0,
+    "missing": 0,
+    "singles": 2,
+    "comparisons": 9269,
+    "orbits": 2227,
+    "edges": 60610,
+    "biconvex": 2208,
+    "runBlocks": 5077,
+    "runBlockLines": 19775,
+    "runs": 2417,
+    "copyChecks": 64213,
+    "skippedCopies": 0,
+    "successfulRepairs": 2424,
+    "repairAdded": 396,
+    "zeroPaidRepairs": 2028,
+    "retainedReach": 124722,
+    "subsetChecks": 3565,
+    "minMultiLossChecks": 3062
+  },
+  "chains": [
+    {
+      "t": 2,
+      "subsets": 3
+    },
+    {
+      "t": 3,
+      "subsets": 7
+    },
+    {
+      "t": 4,
+      "subsets": 15
+    },
+    {
+      "t": 5,
+      "subsets": 31
+    },
+    {
+      "t": 6,
+      "subsets": 63
+    },
+    {
+      "t": 7,
+      "subsets": 127
+    },
+    {
+      "t": 8,
+      "subsets": 255
+    },
+    {
+      "t": 9,
+      "subsets": 511
+    },
+    {
+      "t": 10,
+      "subsets": 1023
+    }
+  ],
+  "examples": [
+    {
+      "B": {
+        "old": [
+          "o0",
+          "o1"
+        ],
+        "comp": [
+          [
+            "o0",
+            "p0-"
+          ],
+          [
+            "p0+",
+            "p1-"
+          ],
+          [
+            "p1+",
+            "o1"
+          ]
+        ],
+        "match": [
+          [
+            "p0+",
+            "p0-"
+          ],
+          [
+            "p1+",
+            "p1-"
+          ]
+        ],
+        "rot": {
+          "o0": [
+            "p0-"
+          ],
+          "o1": [
+            "p1+"
+          ],
+          "p0-": [
+            "o0",
+            "p0+"
+          ],
+          "p0+": [
+            "p1-",
+            "p0-"
+          ],
+          "p1-": [
+            "p0+",
+            "p1+"
+          ],
+          "p1+": [
+            "o1",
+            "p1-"
+          ]
+        },
+        "H": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "z": {
+        "W": {
+          "old": [
+            "o0",
+            "o1"
+          ],
+          "comp": [
+            [
+              "p1+",
+              "o1"
+            ],
+            [
+              "o0",
+              "p1-"
+            ]
+          ],
+          "match": [
+            [
+              "p1+",
+              "p1-"
+            ]
+          ],
+          "rot": {
+            "o0": [
+              "p1-"
+            ],
+            "o1": [
+              "p1+"
+            ],
+            "p1-": [
+              "o0",
+              "p1+"
+            ],
+            "p1+": [
+              "o1",
+              "p1-"
+            ]
+          },
+          "H": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "K": [
+          0
+        ],
+        "lost": [
+          [
+            0,
+            1
+          ]
+        ],
+        "path": [
+          "o0",
+          "p0+",
+          "p1+",
+          "z:o1"
+        ],
+        "needsNew": false,
+        "added": 1,
+        "skip": 0,
+        "retainedReach": 12,
+        "oldPaid": 2,
+        "newPaid": 1
+      }
+    },
+    {
+      "B": {
+        "old": [
+          "o0",
+          "o1"
+        ],
+        "comp": [
+          [
+            "o0",
+            "p0-"
+          ],
+          [
+            "p0+",
+            "p1-"
+          ],
+          [
+            "p1+",
+            "o1"
+          ]
+        ],
+        "match": [
+          [
+            "p0+",
+            "p0-"
+          ],
+          [
+            "p1+",
+            "p1-"
+          ]
+        ],
+        "rot": {
+          "o0": [
+            "p0-"
+          ],
+          "o1": [
+            "p1+"
+          ],
+          "p0-": [
+            "o0",
+            "p0+"
+          ],
+          "p0+": [
+            "p1-",
+            "p0-"
+          ],
+          "p1-": [
+            "p0+",
+            "p1+"
+          ],
+          "p1+": [
+            "o1",
+            "p1-"
+          ]
+        },
+        "H": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "z": {
+        "W": {
+          "old": [
+            "o0",
+            "o1"
+          ],
+          "comp": [
+            [
+              "o0",
+              "p0-"
+            ],
+            [
+              "p0+",
+              "o1"
+            ]
+          ],
+          "match": [
+            [
+              "p0+",
+              "p0-"
+            ]
+          ],
+          "rot": {
+            "o0": [
+              "p0-"
+            ],
+            "o1": [
+              "p0+"
+            ],
+            "p0-": [
+              "o0",
+              "p0+"
+            ],
+            "p0+": [
+              "o1",
+              "p0-"
+            ]
+          },
+          "H": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "K": [
+          1
+        ],
+        "lost": [
+          [
+            0,
+            1
+          ]
+        ],
+        "path": [
+          "o0",
+          "p0+",
+          "p1+",
+          "z:o1"
+        ],
+        "needsNew": false,
+        "added": 1,
+        "skip": 0,
+        "retainedReach": 12,
+        "oldPaid": 2,
+        "newPaid": 1
+      }
+    },
+    {
+      "B": {
+        "old": [
+          "o0",
+          "o1"
+        ],
+        "comp": [
+          [
+            "o0",
+            "p0-"
+          ],
+          [
+            "p0+",
+            "p1-"
+          ],
+          [
+            "p1+",
+            "o1"
+          ]
+        ],
+        "match": [
+          [
+            "p0+",
+            "p0-"
+          ],
+          [
+            "p1+",
+            "p1-"
+          ]
+        ],
+        "rot": {
+          "o0": [
+            "p0-"
+          ],
+          "o1": [
+            "p1+"
+          ],
+          "p0-": [
+            "o0",
+            "p0+"
+          ],
+          "p0+": [
+            "p1-",
+            "p0-"
+          ],
+          "p1-": [
+            "p0+",
+            "p1+"
+          ],
+          "p1+": [
+            "o1",
+            "p1-"
+          ]
+        },
+        "H": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "z": {
+        "W": {
+          "old": [
+            "o0",
+            "o1"
+          ],
+          "comp": [
+            [
+              "o0",
+              "repairP2-"
+            ],
+            [
+              "repairP2+",
+              "o1"
+            ]
+          ],
+          "match": [
+            [
+              "repairP2-",
+              "repairP2+"
+            ]
+          ],
+          "rot": {
+            "repairP2-": [
+              "o0",
+              "repairP2+"
+            ],
+            "repairP2+": [
+              "repairP2-",
+              "o1"
+            ],
+            "o0": [
+              "repairP2-"
+            ],
+            "o1": [
+              "repairP2+"
+            ]
+          },
+          "H": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "K": [
+          0,
+          1
+        ],
+        "lost": [
+          [
+            0,
+            1
+          ]
+        ],
+        "path": [
+          "o0",
+          "p0+",
+          "p1+",
+          "z:o1"
+        ],
+        "needsNew": true,
+        "added": 2,
+        "skip": 0,
+        "retainedReach": 6,
+        "oldPaid": 2,
+        "newPaid": 1
+      }
+    }
+  ],
+  "count": 160,
+  "attempt": 409
+}
