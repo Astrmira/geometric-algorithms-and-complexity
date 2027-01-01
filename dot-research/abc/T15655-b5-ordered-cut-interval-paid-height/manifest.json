@@ -1,0 +1,41 @@
+{
+  "title": "Ordered interval cuts exact local orientation 2CNF and paid-height lower",
+  "scope": "ordinary B5; cut certificate iff, not full H feasibility",
+  "commands": [
+    "node cut-interval.js small > small.json",
+    "node cut-interval.js default > default.json",
+    "cat ../T15365-b5-general-branched-cover-feasibility/replay.js.part1 ../T15365-b5-general-branched-cover-feasibility/replay.js.part2 > prior-spine.js",
+    "node actual-cut-audit.js prior-spine.js small > actual-small.json",
+    "node actual-cut-audit.js prior-spine.js default > actual-default.json"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "83c303d670bea4c845da716b94759ddafbd44f96e7e544de08c7d17cd7ced779",
+      "bytes": 19276
+    },
+    "cut-interval.js": {
+      "sha256": "86c8cc272cee14486b117c3b5478ac9edee1cd2843b9b642c0d98c9960d3b4c4",
+      "bytes": 7361
+    },
+    "small.json": {
+      "sha256": "5e9e11f7f3edc7384efe7a7951eb74b9671bb8ec95ab0df983108579e54f149b",
+      "bytes": 558
+    },
+    "default.json": {
+      "sha256": "19c15a9a6dba7e7cbe5e57e45d905ac23314772502523e5ba5f2d64ec3d5defd",
+      "bytes": 566
+    },
+    "actual-cut-audit.js": {
+      "sha256": "2282bb69e0ad38d446ebe03c091be068de4e1b58243df5302e41646a1249bd1d",
+      "bytes": 4343
+    },
+    "actual-small.json": {
+      "sha256": "484e18c8d7d47b8b407f8735ce1ddfaf5694ec050b79af5f910b2f774028a316",
+      "bytes": 1588
+    },
+    "actual-default.json": {
+      "sha256": "60f2006d6eeaa227f17d2fe4e1d611c029c3dc2de4d7dfd5bf11b4767bc7473f",
+      "bytes": 6750
+    }
+  }
+}
