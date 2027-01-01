@@ -1,0 +1,64 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "50cdf6c945a8ae403ff1c078972e8643e8ffd028b7da55afcd8d2ce3233658df",
+      "bytes": 20826
+    },
+    {
+      "path": "input.json",
+      "sha256": "f10aad7fd5a6ad9159f774000530812d188c6df1747e07a98925e513f223b1af",
+      "bytes": 453
+    },
+    {
+      "path": "verify.py",
+      "sha256": "3aed1a33cf5852fd62e3101e07b207dccdbbec880a0e2dfb38a64261e64ddea2",
+      "bytes": 4071
+    },
+    {
+      "path": "verify.json",
+      "sha256": "eaa1ad9e156c4146d6f81aabd861feb01a36820b607968a3cab274cba37e8ddc",
+      "bytes": 7041
+    }
+  ],
+  "replay": "cat input.json | python3 verify.py",
+  "dependencies": [
+    "T13215 hybrid cluster trace equivalence"
+  ],
+  "results": {
+    "general_occupancy_iff_mixed_parent_sphere": true,
+    "uniform_delta_over_cardinality_and_partial_counts": true,
+    "necessary_oriented_sign_stability_without_micro_GP": true,
+    "sufficient_order_statistic_contraction": true,
+    "all_lifted_GP_actual_sign_regions_positive_radius": true,
+    "exact_universal_count": "sum_{J subset [n], |J|<=d+1} prod_{i in J} m_i",
+    "equal_size_count": "sum_{k=0}^{d+1} binom(n,k)m^k",
+    "exact_label_trace_surplus": true,
+    "uniform_distinct_occupancy_threshold_mixture_limit": true,
+    "unequal_cluster_weights_product_lambda": true,
+    "positive_native_exact_palette_banks": 5,
+    "exact_palette_counts": [
+      72,
+      192,
+      316,
+      473,
+      576
+    ],
+    "exact_label_counts": [
+      163,
+      386,
+      562,
+      794,
+      794
+    ],
+    "exact_surplus": [
+      91,
+      194,
+      246,
+      321,
+      218
+    ]
+  },
+  "scope": "Actual strict ordinary ball count occupancies over sufficiently small GP clusters, NOT arbitrary selected label subsets. Uniform parent-dependent smallness. Distinct occupancy threshold law, not actual ball probabilities or uniform label-trace distribution. No H16 closure."
+}
