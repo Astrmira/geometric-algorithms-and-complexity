@@ -1,0 +1,1 @@
+Independent root replay of source CNF and complete certificate matches 13,189 variables, 137,541 clauses; 104,349 records, 41,016 RUP, zero RAT, 63,333 deletions, empty clause. The exact compressed stream is preserved losslessly in numbered parts and original SHA is checked by replay.py. This excludes only the specified 27-label near-middle swap, not all 27 occupations.
