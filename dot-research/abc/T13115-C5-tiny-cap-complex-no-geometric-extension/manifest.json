@@ -1,0 +1,100 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "51ad496be466a01a20dd72e062c902858a448308b1686c54334de4f334ec0b19",
+      "bytes": 10776
+    },
+    {
+      "path": "tiny-input.json",
+      "sha256": "f10aad7fd5a6ad9159f774000530812d188c6df1747e07a98925e513f223b1af",
+      "bytes": 453
+    },
+    {
+      "path": "tiny-exact.py",
+      "sha256": "8bf53f38b8b2b561c0173626f9a9c15aef44cdf8feab57f3f862a496a431b829",
+      "bytes": 5880
+    },
+    {
+      "path": "tiny-exact.json",
+      "sha256": "3ecd2f45456f30c6b8ed0f7f5cc9e918b57d976968ccd1b0f9093c543c2ce905",
+      "bytes": 11935
+    },
+    {
+      "path": "tiny-direct-input.json",
+      "sha256": "b0721adae5f0e06f33d1c0d58a0977eca918e184e7363e75153d9af5c4b7416d",
+      "bytes": 1464
+    },
+    {
+      "path": "tiny-direct.py",
+      "sha256": "ea6c614cfda9cbd66d7d37d89abe83bb2c4f668707a83208dc994d15ba11d812",
+      "bytes": 3444
+    },
+    {
+      "path": "tiny-direct.json",
+      "sha256": "a8a7705edc303f74eb466f31a0037e7113338a75077f4a7278c315d3763fdeef",
+      "bytes": 722
+    },
+    {
+      "path": "replicate-input.json",
+      "sha256": "a71f1d9e3747d154428b8c154950855d036d7e676cf7f64277d615075c2dd781",
+      "bytes": 582
+    },
+    {
+      "path": "replicate-exact.py",
+      "sha256": "2bc92d6fbbfe2b8c9a1613011c27cc35e30fd1c28c2b7ae641220b3973e2a290",
+      "bytes": 5894
+    },
+    {
+      "path": "replicate-exact.json",
+      "sha256": "61e7e9deb0a6d56c0998acf22db93fb3471178cc2638f43f1faefdaca49f86ed",
+      "bytes": 52134
+    }
+  ],
+  "replay": [
+    "cat tiny-direct-input.json | python3 tiny-direct.py (independent direct local proof, complete circuit trace census)",
+    "cat tiny-input.json | python3 tiny-exact.py (exhaustive rational balls and exact geometric triangulation enumeration)",
+    "cat replicate-input.json | python3 replicate-exact.py (optional independent alternative coordinate stock)"
+  ],
+  "dependencies": [
+    "T13100 exact Radon matching and crosspolytope theorem",
+    "T13030 strict cap-triangle extension criterion"
+  ],
+  "results": {
+    "actual_integer_sites": 8,
+    "max_abs_original_coordinate": 4,
+    "all_augmented_five_GP": 126,
+    "exact_ordinary_trace_count": 35,
+    "four_simple_ordinary_ball_witnesses": true,
+    "required_diagonals_disjoint_matching": true,
+    "any_same_vertex_geometric_triangulation_extension": false,
+    "forced_boundary_facet": [
+      0,
+      1,
+      2,
+      7
+    ],
+    "forced_maximal_simplex": [
+      0,
+      1,
+      2,
+      3,
+      7
+    ],
+    "unfillable_interior_ridge": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "five_exact_integer_Radon_rows": true,
+    "all_proper_subsets_of_four_requests_regular": true,
+    "crosspolytope_facets": 16,
+    "eligible_maximal_simplices": 21,
+    "independent_clique_nodes": 6348,
+    "replicate_actual_stock": true,
+    "open_stability": true
+  },
+  "scope": "Actual small counterexample refutes general cap-triangle extension (even nonregular, no Steiner). Does not rule out adding new vertices. Does not change free H(16,3). Proper four-request minimality within this stock."
+}
