@@ -1,0 +1,23 @@
+{
+  "schema": "c4-all-finite-local-weak-greedy-v1",
+  "scope": "Separated bank all finite Lambda local weak Poisson tree limit, L2 spectral extinction criterion exact matching, priority greedy actual ODE lower; no global or supercritical optimum.",
+  "dependencies": [
+    "c4_subcritical_finite_matching_curve_final",
+    "c4_finite_critical_poisson_degree_final"
+  ],
+  "native": "python check.py",
+  "files": {
+    "proof.md": {
+      "sha256": "e67c408b735dff13270cb00b15e5eaf76d2c50e6d8b929aef45bbdf1d1547d33",
+      "bytes": 15346
+    },
+    "check.py": {
+      "sha256": "d4afd1a90d4aab84ac6047f526fc944a2766487fedf64e07061efc2496418704",
+      "bytes": 2539
+    },
+    "result.txt": {
+      "sha256": "14df9176a6963cba6e0840354f008f0a54dba80844089389476c32401868ca0b",
+      "bytes": 20
+    }
+  }
+}
