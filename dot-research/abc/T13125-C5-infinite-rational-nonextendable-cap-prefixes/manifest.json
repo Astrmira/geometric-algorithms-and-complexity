@@ -1,0 +1,65 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "94d7185cab600b45933e7b7de5f798a37ea328d6cb2fe6218538fd83f5fe43c8",
+      "bytes": 11425
+    },
+    {
+      "path": "input.json",
+      "sha256": "b0721adae5f0e06f33d1c0d58a0977eca918e184e7363e75153d9af5c4b7416d",
+      "bytes": 1464
+    },
+    {
+      "path": "uniform-interval.py",
+      "sha256": "6f50266a38d1822a2a2d71bdc2d7ddb69f59ac1e49fd62db63bff70469231127",
+      "bytes": 2799
+    },
+    {
+      "path": "uniform-interval.json",
+      "sha256": "c70d82092c03f1343e504d4dd82bc372dd6d4836ef2f65a50a5bbe9444480f0c",
+      "bytes": 4246
+    },
+    {
+      "path": "physical-16.py",
+      "sha256": "7cc9490d3021c62ff917eebb09f765a35d2f12c4f98bb4db122b18ffb19a6add",
+      "bytes": 1555
+    },
+    {
+      "path": "physical-16.json",
+      "sha256": "b3995d9238a774f1f6d46a2c459ff6e0764c56b54399d62ecf2072b8af9b77cf",
+      "bytes": 1441
+    }
+  ],
+  "replay": [
+    "cat input.json | python3 uniform-interval.py",
+    "cat input.json | python3 physical-16.py"
+  ],
+  "dependencies": [
+    "T13115 tiny actual cap complex nonextendable",
+    "T13100 exact matching peeling and regular crosspolytope"
+  ],
+  "results": {
+    "one_infinite_rational_sequence": true,
+    "all_GP_prefixes_N_min": 8,
+    "four_fixed_strict_ordinary_balls": true,
+    "no_same_vertex_triangulation_every_prefix": true,
+    "all_proper_subsets_regular_every_prefix": true,
+    "explicit_rational_curve": "(2+t,t^2,2+t^3)",
+    "parameter_interval": [
+      "1/2048",
+      "1/1024"
+    ],
+    "new_ball_135_radius_squared": "174081/2048",
+    "uniform_exact_Radon_replacement": true,
+    "surviving_nonmatching_hull_edges": 7,
+    "explicit_actual_N16_control": true,
+    "GP_augmented_dets_N16": 6188,
+    "zero_dets_each_prime": [
+      0,
+      0
+    ]
+  },
+  "scope": "Even arbitrary enlarged actual stock prefixes (including explicit N16) fail any same-vertex geometric triangulation extension of four fixed strict ordinary cap triangles. Minimal four-request obstruction uniform. Does not imply no-safe-five H16 witness or rule out Steiner completion."
+}
