@@ -1,0 +1,172 @@
+{
+  "proof": "proof.md",
+  "generator": "generate.py",
+  "audit": "audit.py",
+  "records": [
+    {
+      "tag": 0,
+      "path": "bank-0.json",
+      "sha256": "79dfeb5039eb725628524a961d94a405601d81e76f88a8b66835c3f44c407caa",
+      "bytes": 561,
+      "counts": {
+        "affine_signs": 4,
+        "delaunay_cells": 1,
+        "diagonals": 1,
+        "full_angle_rank": 4,
+        "h": 4,
+        "halves": 24,
+        "local_rank": 1,
+        "local_signs": 1,
+        "n": 4,
+        "nonsimplicial": 1,
+        "original_nonzero_lifts": 0
+      },
+      "audit": {
+        "affine": 4,
+        "angle_rank": 4,
+        "artificial": 1,
+        "circuit_derivatives": 1,
+        "empty_faces": 1,
+        "h": 4,
+        "local_rank": 1,
+        "n": 4,
+        "nontri": 1,
+        "nonzero_lifts": 0
+      }
+    },
+    {
+      "tag": 1,
+      "path": "bank-1.json",
+      "sha256": "3d7c50a7e0365b60a4670981aa290b6c594525755e3f0c28fa4f44cf05dcefde",
+      "bytes": 820,
+      "counts": {
+        "affine_signs": 20,
+        "delaunay_cells": 3,
+        "diagonals": 2,
+        "full_angle_rank": 8,
+        "h": 5,
+        "halves": 31,
+        "local_rank": 2,
+        "local_signs": 2,
+        "n": 6,
+        "nonsimplicial": 2,
+        "original_nonzero_lifts": 12
+      },
+      "audit": {
+        "affine": 20,
+        "angle_rank": 8,
+        "artificial": 2,
+        "circuit_derivatives": 2,
+        "empty_faces": 3,
+        "h": 5,
+        "local_rank": 2,
+        "n": 6,
+        "nontri": 2,
+        "nonzero_lifts": 12
+      }
+    },
+    {
+      "tag": 2,
+      "path": "bank-2.json",
+      "sha256": "18fa0d6c08bfa7863f0846369cfb4ffadc157afc5438d651cd4863d19076270d",
+      "bytes": 1302,
+      "counts": {
+        "affine_signs": 84,
+        "delaunay_cells": 6,
+        "diagonals": 4,
+        "full_angle_rank": 14,
+        "h": 6,
+        "halves": 31,
+        "local_rank": 4,
+        "local_signs": 4,
+        "n": 9,
+        "nonsimplicial": 4,
+        "original_nonzero_lifts": 112
+      },
+      "audit": {
+        "affine": 84,
+        "angle_rank": 14,
+        "artificial": 4,
+        "circuit_derivatives": 4,
+        "empty_faces": 6,
+        "h": 6,
+        "local_rank": 4,
+        "n": 9,
+        "nontri": 4,
+        "nonzero_lifts": 112
+      }
+    },
+    {
+      "tag": 3,
+      "path": "bank-3.json",
+      "sha256": "52257557247d2086a8aa938d221edbf3d6a0887b1ee6ecf794966bca70c59d94",
+      "bytes": 3065,
+      "counts": {
+        "affine_signs": 560,
+        "delaunay_cells": 11,
+        "diagonals": 11,
+        "full_angle_rank": 28,
+        "h": 8,
+        "halves": 37,
+        "local_rank": 11,
+        "local_signs": 11,
+        "n": 16,
+        "nonsimplicial": 11,
+        "original_nonzero_lifts": 1626
+      },
+      "audit": {
+        "affine": 560,
+        "angle_rank": 28,
+        "artificial": 11,
+        "circuit_derivatives": 11,
+        "empty_faces": 11,
+        "h": 8,
+        "local_rank": 11,
+        "n": 16,
+        "nontri": 11,
+        "nonzero_lifts": 1626
+      }
+    },
+    {
+      "tag": 4,
+      "path": "bank-4.json",
+      "sha256": "6140e9f7959d1eab7a2d199bc02b21f9ef7c624865d42838e9446948cb210f30",
+      "bytes": 1312,
+      "counts": {
+        "affine_signs": 220,
+        "delaunay_cells": 13,
+        "diagonals": 6,
+        "full_angle_rank": 20,
+        "h": 3,
+        "halves": 40,
+        "local_rank": 6,
+        "local_signs": 126,
+        "n": 12,
+        "nonsimplicial": 1,
+        "original_nonzero_lifts": 369
+      },
+      "audit": {
+        "affine": 220,
+        "angle_rank": 20,
+        "artificial": 6,
+        "circuit_derivatives": 126,
+        "empty_faces": 13,
+        "h": 3,
+        "local_rank": 6,
+        "n": 12,
+        "nontri": 1,
+        "nonzero_lifts": 369
+      }
+    }
+  ],
+  "totals": {
+    "n": 47,
+    "empty_faces": 34,
+    "nontri": 19,
+    "artificial": 24,
+    "circuit_derivatives": 144,
+    "nonzero_lifts": 2119,
+    "affine": 888
+  },
+  "scope": "actual affine-GP planar empty cells, not all arbitrary circles; native Fraction determinant replay and modular lower-rank witnesses with proven exact upper bounds"
+}
