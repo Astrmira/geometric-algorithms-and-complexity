@@ -1,0 +1,23 @@
+{
+  "version": "c4-exact-prescribed-palette-tangent-v1",
+  "scope": "Exact prescribed ratios; finite inverse-square mesh lower, full Assouad-dimension-one and geometric-tail sharp, not arbitrary individual list closure.",
+  "files": {
+    "check.py": {
+      "sha256": "6cd7d7c8c0ffc939ce07f7d42215123c7db675a6a7cb287fb4b8d3d3de68c0e7",
+      "size": 3415
+    },
+    "proof.md": {
+      "sha256": "664091b187c8bb895ad2d4e80799356ce105d31114ce78dd06c561dba4d7526e",
+      "size": 19783
+    },
+    "results.txt": {
+      "sha256": "527d78e31883f1840b685d21301d04422bed3c28826bbc74e37628b051dd43e6",
+      "size": 170
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "Monograph Chapter 4 controlled lattice port and primal/dual half-sampling hard tables",
+    "Monograph axis-ratio classification for upper bounds"
+  ]
+}
