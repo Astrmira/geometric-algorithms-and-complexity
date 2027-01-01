@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed triangular 3-defect polygon after common-prefix cancellation, unit odd-marker winding, van Kampen filling kernel projects with double winding, K4 color law, actual retained neighborhood marker identification, pivot-to-marker sign decoding and coarse-seam class uniqueness. Native exact small/large replay rebuilt actual matched-pole witness for 1,940 stocks and 2,455 assignments, matched 13,761 triangle unit windings, 3,364 K4 laws, 2,697 reconstructed flexible seam signs and 82,898 raw darts. Pinned scripts T15895 replay.js and T16025 general.js. Bijection only with realized winding maps; arbitrary coloring sufficiency and global Cat(b) remain open.
