@@ -1,0 +1,24 @@
+{
+  "title": "C4 weighted locality: exact arity exponent phase, endpoint continuity and noncommuting limits",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 15194,
+      "sha256": "a0d821f71378e90a49d8eebae5b0659c4fd80430f52f8dc1b1395e5c544b6c45"
+    },
+    "check.py": {
+      "bytes": 4579,
+      "sha256": "93b51ed3b690fc7a26fb8a33404515ac5a7dc642e6d0b305a4d398282e9697c0"
+    },
+    "results.txt": {
+      "bytes": 1061,
+      "sha256": "ee7cca548776c8dd057d7f04908ba9ea6d0aad0b8a6af0d8b59ccb61840fa563"
+    }
+  },
+  "dependencies": {
+    "c4_higher_arity_sum_window_variational_v2_final/manifest.json": "b78c2c8eeb79d4b939b0f087ad2bae4067c01ade7ff3a59c3008ee1129225a67",
+    "c4_diagonal_run_square_packing_upper_final/manifest.json": "a6972fcadb2e117fe6bc14c54fd4a650bff98a7f88071d8ced51404a87b3f02b"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Gamma_1=1 all lambda; d>=2 fixed interior exponential rate log3 vs endpoints exactly2^-d rate log2; fixed-d endpoint continuity and rigorous noncommuting limits; subexponential and super-d-log-d joint regimes and explicit partial e^-tau d bounds; no exact crossover law claim"
+}
