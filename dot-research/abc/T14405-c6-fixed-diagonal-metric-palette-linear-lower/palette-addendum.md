@@ -1,0 +1,11 @@
+# Exact full metric palette audit for the two GP constructions
+
+This supplement computes the exact optimal metric palette covering every positive elliptic tetra facet, not just the marked obstruction. For each pair p_i,p_j set u=p_j−p_i and D=u·u. At p_k set s=u·(p_k−p_i), l=cross(u,p_k−p_i). For coordinate d∈{x,y} define
+R_d=D(p_{k,d}²−p_{i,d}²)−s(p_{j,d}²−p_{i,d}²).
+After interpolation along u, the remaining affine plane coefficient z satisfies z l≤R_x+tR_y for each outsider. For a lower-bound row l=a<0 and an upper-bound row l=b>0, the compatibility condition is b R_a(t)−a R_b(t)≥0; rows with l=0 require R(t)≥0 directly. The checker clips these exact affine inequalities against t>0 using normalized rational arithmetic and then obtains each pair interval.
+
+Every actual positive elliptic tetra is identified by enumerating all four-subsets and the two determinants A=det(1,x,y,x²), B=det(1,x,y,y²); positivity of both metric coefficients requires A B<0 and then the unique ratio is t=|A|/|B|. The checker confirms strict support against every outsider via three-point affine interpolation of the weighted height |B|x²+|A|y². All six pair intervals are checked to contain this ratio. It then forms each J_I, stabs greedily and independently checks that every chosen witness interval is strictly disjoint from the next.
+
+For the actual full N=16 bank: 120 pair intervals, 4,072 affine clipping constraints, 59 empty pair intervals; 25 actual positive elliptic facets, 150 pair-at-contact interval tests. The optimum metric palette for ALL these facets is exactly one. For the full N=32 GP bank: 496 pair intervals, 88,246 constraints, 296 empty pair intervals; 115 actual positive elliptic facets, 690 pair-at-contact interval tests. The optimum is exactly two. In particular the lower bound from respectively one and two protected contacts is attained in these banks, even though the full family contains many extra facets. The exact rational endpoints, palette times and disjoint witnesses are in palette-control.json.
+
+Run node palette-check.js. This computation is additional evidence for the exact interval characterization; it does not assert that the global worst palette size is only linear.
