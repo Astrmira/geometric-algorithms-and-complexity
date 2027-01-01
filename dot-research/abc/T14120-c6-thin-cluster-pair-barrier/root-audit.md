@@ -1,0 +1,1 @@
+Root native exit zero, full parsed and byte-level output identical except final LF. Four physical N25 controls 212520 bases; three additional physical N19 full general-position marked support witnesses requiring Q or mixed R. Thin common ε,ε² fixed charts/offsets and feature GP only, 2+2 subfamily; no arbitrary high-order or full facet barrier.
