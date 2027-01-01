@@ -1,0 +1,32 @@
+{
+  "title": "Optional independently replayed full outer RUP",
+  "files": {
+    "generate.py": {
+      "bytes": 944,
+      "sha256": "58e1e4de1939009357a1eb512433dbeee693ff0c378c91047716085fbfaea2d6"
+    },
+    "proof.md": {
+      "original_sha256": "93c580f7e6b4c44772f1131637c2a633e2b63b60b88a28d823880bb18e471c6d"
+    },
+    "replay.py": {
+      "bytes": 1570,
+      "sha256": "1f136b0d467b46392397c762e4630709e5b9df0998fb0464e73ef7925b51e588"
+    },
+    "rupcheck.cpp": {
+      "bytes": 3529,
+      "sha256": "8e3e0905ce4c39da6f8708758365051e40f6fa4a42c7e946f16879d6b847c335"
+    }
+  },
+  "stream": {
+    "packed_bytes": 20409088,
+    "packed_sha256": "1bff43b385db4e6508eb4a262c58bc3598e17d9d02525afd6766f094db791862",
+    "raw_bytes": 76090939,
+    "raw_sha256": "447be3eaff36bb4bdf2317fa596674b0cbc6564dab315a9ea30f537bc0de549e",
+    "records": 1459563,
+    "rup": 740878,
+    "rat": 0,
+    "deleted": 718685,
+    "archive": "Optional original stream independently verified; not included in this compact repository addendum. Generate with the reference solver or use the complete compact main packet."
+  },
+  "replay": "python replay.py full-cores.json es_gate40_rup.b64"
+}
