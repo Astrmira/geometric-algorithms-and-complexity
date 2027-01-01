@@ -1,0 +1,5 @@
+# Frozen packet
+- proof.md: aggregate gap excess proof upgrades exact fixed-k planar formula to 5/4≤λ<2; exact general sphere reduction threshold 5/4 (literal radial push fails below), algebraic proof and rational λ=6/5 push counterexample. Lower λ capacity itself remains open.
+- verify.py: Python standard-library exact rational angle bounds and true sharp physical gate/leaf stocks; exact squared comparison for random original interior representatives and moved gates; independent direct-push counterexample.
+- control.json: native exact output. 200 sharp actual configurations, λ=5/4 boundary through 17/10, k=1..20, 117,640 actual ordered navigation comparisons. 2,296 valid varied-ray/radius original stocks, 11,598 exact sphere-push pair comparisons (5,904 smaller/equal-radius endpoint, 5,694 larger; 6,089 D<1 and35 D≥1). λ=6/5 actual four sites with 12 true rows, sphere chord²4/17 < both moved gate distances² for one endpoint.
+- This is an add-only extension, superseding the narrower threshold scope but retaining historical proofs. No claim of capacity formula failure below 5/4 and no external-query greedy latency/recall theorem.

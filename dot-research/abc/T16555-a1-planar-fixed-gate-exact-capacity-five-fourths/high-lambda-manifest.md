@@ -1,0 +1,5 @@
+# Frozen packet
+- proof.md: exact finite-k planar separator capacity for √3≤λ<2, all-dimension λ≥2 from global theorem, radial sphere reduction proof for λ≥√2, concavity/derivative and circular gap budget. Historical narrower proof; separate subsequent extension strengthens the radial threshold and aggregate gap counting.
+- verify.py: Python stdlib rational interval π/acos, complete finite-k threshold candidates, exact rational actual gate/leaf representative realizations, exact algebraic √3 boundary (rational directions and Q(√3) margin), independent random interior radial push controls.
+- control.json: native output; python -B verify.py, JSON exact. 88 rational sharp capacity banks, 8 algebraic λ=√3 boundary constructions; 6,998 ordered physical rows plus 870 boundary ordered row witnesses. 1,360 actual interior-gate radial banks, 6,712 cross-pair sphere implications (2,893 gate-endpoint D<1,702 D≥1).
+- At λ=√3 exact k=1..8 capacity 2,4,5,6,6,7,7,8. No scope over lower λ in this historical packet.
