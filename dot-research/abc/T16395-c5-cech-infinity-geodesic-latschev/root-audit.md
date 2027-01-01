@@ -1,0 +1,3 @@
+# Independent root analytic audit
+
+Checked uniform Riemannian squared-distance Hessian and convex ball radius, big-face midpoint r²/128 gap uniformly for R=r or r', small nested-face cluster diameter r/4, tiny center shift preserving big margins and lowering small costs, actual X representative radius-r' margin. Subdivision maps are contiguous at both scales; genuine inclusion i equivalence. GH correspondence sandwiches M indexed good-cover nerves with h f'≈i and f h≈j, providing both homotopy inverses. T16295 transfers abstract to actual strict Čech∞ for finite/all Radon. This completes the strict classical-style geodesic Q4 range with the prior p>1 and p1 theorems; no closed infinity or priority claim.
