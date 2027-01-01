@@ -1,0 +1,3 @@
+# Root independent proof audit
+
+Source digest 6cc952b26e800852f2d65e4b00b5ae3a16af44dd41ad8d744d111c8d8c569f89 verified. Reviewed positive-denominator projective lower envelope, orientation correction/zero determinants, strict interpolation by smoothed maximum plus globally strictly convex baseline, locally finite patches preserving exact affine order type, finite point diffeomorphism on R^(d−1) for d≥3, and proper 1-neighborly lifted graph curve. Primary Kalai–Wigderson paper Problem 3 checked: broad order-type/face-structure question, not a precise universal-existence assertion. This is a strong finite-order-type answer for the proper line, not complete resolution of broad Problem 3 or Chebyshev convex curves. No literature priority claim.
