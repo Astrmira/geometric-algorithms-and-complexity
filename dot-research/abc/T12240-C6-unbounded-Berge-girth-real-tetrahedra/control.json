@@ -1,0 +1,337 @@
+{
+  "walkBounds": [
+    {
+      "m": 14,
+      "seq": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "r": 2,
+      "prob": [
+        "1",
+        "169"
+      ],
+      "states": 352,
+      "checks": 4394
+    },
+    {
+      "m": 20,
+      "seq": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "r": 2,
+      "prob": [
+        "1",
+        "361"
+      ],
+      "states": 742,
+      "checks": 13718
+    },
+    {
+      "m": 20,
+      "seq": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "r": 2,
+      "prob": [
+        "324",
+        "130321"
+      ],
+      "states": 254164,
+      "checks": 4678560
+    },
+    {
+      "m": 20,
+      "seq": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "r": 3,
+      "prob": [
+        "1",
+        "6859"
+      ],
+      "states": 20958,
+      "checks": 390963
+    },
+    {
+      "m": 20,
+      "seq": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        2
+      ],
+      "r": 3,
+      "prob": [
+        "1",
+        "6859"
+      ],
+      "states": 20958,
+      "checks": 390963
+    },
+    {
+      "m": 20,
+      "seq": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        2
+      ],
+      "r": 3,
+      "prob": [
+        "1",
+        "6859"
+      ],
+      "states": 14460,
+      "checks": 267501
+    },
+    {
+      "m": 20,
+      "seq": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "r": 4,
+      "prob": [
+        "1",
+        "130321"
+      ],
+      "states": 528524,
+      "checks": 9904396
+    },
+    {
+      "m": 20,
+      "seq": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        2,
+        3
+      ],
+      "r": 4,
+      "prob": [
+        "0",
+        "1"
+      ],
+      "states": 742,
+      "checks": 13718
+    }
+  ],
+  "exposureStates": 840900,
+  "returnChecks": 15664213,
+  "leafBanks": [
+    {
+      "k": 3,
+      "m": 2,
+      "G": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "g": 4,
+      "leaves": 4,
+      "edges": 4,
+      "leafCycles": 1,
+      "deleted": 1,
+      "keptEdges": 2,
+      "before": {
+        "total": 2,
+        "cross": 2,
+        "local": 0
+      },
+      "after": {
+        "total": 0,
+        "cross": 0,
+        "local": 0
+      },
+      "alpha": [
+        10,
+        8
+      ]
+    },
+    {
+      "k": 4,
+      "m": 2,
+      "G": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "g": 4,
+      "leaves": 8,
+      "edges": 12,
+      "leafCycles": 6,
+      "deleted": 4,
+      "keptEdges": 3,
+      "before": {
+        "total": 8,
+        "cross": 8,
+        "local": 0
+      },
+      "after": {
+        "total": 0,
+        "cross": 0,
+        "local": 0
+      },
+      "alpha": null
+    },
+    {
+      "k": 5,
+      "m": 2,
+      "G": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "g": 4,
+      "leaves": 32,
+      "edges": 80,
+      "leafCycles": 80,
+      "deleted": 26,
+      "keptEdges": 5,
+      "before": {
+        "total": 80,
+        "cross": 80,
+        "local": 0
+      },
+      "after": {
+        "total": 0,
+        "cross": 0,
+        "local": 0
+      },
+      "alpha": null
+    },
+    {
+      "k": 3,
+      "m": 2,
+      "G": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "g": 4,
+      "leaves": 8,
+      "edges": 12,
+      "leafCycles": 6,
+      "deleted": 4,
+      "keptEdges": 3,
+      "before": {
+        "total": 28,
+        "cross": 12,
+        "local": 16
+      },
+      "after": {
+        "total": 2,
+        "cross": 0,
+        "local": 2
+      },
+      "alpha": null
+    },
+    {
+      "k": 4,
+      "m": 4,
+      "G": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "g": 4,
+      "leaves": 64,
+      "edges": 96,
+      "leafCycles": 5,
+      "deleted": 5,
+      "keptEdges": 81,
+      "before": {
+        "total": 8,
+        "cross": 8,
+        "local": 0
+      },
+      "after": {
+        "total": 0,
+        "cross": 0,
+        "local": 0
+      },
+      "alpha": null
+    }
+  ],
+  "bergeCycles": 128,
+  "projectionChecks": 128,
+  "inducedChecks": 1
+}

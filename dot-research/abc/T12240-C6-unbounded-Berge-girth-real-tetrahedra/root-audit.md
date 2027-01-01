@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed sparse local graph construction including deletion of all short cycles, large-set pair density, original-m geometric facet inheritance, weighted Cauchy/entropy probability of small independence, sequential last-coordinate return constraints, and induced deletion/closed-trail Berge-cycle obstruction. For g=floor sqrt(log k), g^(g+1)=k^o(1), e/m=k^(-1+o(1), so the expected fraction of leaves removed tends to zero. The native full JSON matched 840,900 lazy exposure states, 15,664,213 return checks and 128 exact Berge-cycle projections. This is selected-family high girth with degree-optimal independence; no claim for all actual facets or HJ.
