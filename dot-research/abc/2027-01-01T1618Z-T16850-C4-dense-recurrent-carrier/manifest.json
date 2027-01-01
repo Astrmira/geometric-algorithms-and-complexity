@@ -1,0 +1,24 @@
+{
+  "version": "c4-recurrent-carrier-tuning-v1",
+  "scope": "Universal cubic table transfer for two fixed recurrent-contact carriers; continuous bucket tuning; no arbitrary prescribed-ratio list or complete carrier iff.",
+  "files": {
+    "check.py": {
+      "sha256": "a27e445cb32ba7acd6cbb6a56638febc78bff1a40a94491741f5711d819d088d",
+      "size": 5837
+    },
+    "proof.md": {
+      "sha256": "d68b684f3851a87c390385bbb37ffdfa7a7c9cabe54f2415ce0ca6fde5a202fd",
+      "size": 18277
+    },
+    "results.txt": {
+      "sha256": "992ced4118ea602f88962bea2e51ffb2e0e227b6a8e3cc88c104149837bdb62f",
+      "size": 117
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "Monograph Chapter 4 / 38jn–38jo (only for asymptotic hard-table consequences)",
+    "Monograph axis-ratio classification (for existing bounded-span upper)",
+    "T prior parabolic-escape packet for context, not used in transfer proof"
+  ]
+}
