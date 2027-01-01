@@ -1,0 +1,1 @@
+Root independently reviewed near-critical polygon witness and generic compact/infinity stability. Python complete exact JSON MATCH. Ratio unbounded for any fixed lambda>1 with true minimum, not a counterexample to exact critical ratio or global A4 max pair.
