@@ -1,0 +1,3 @@
+# Root independent review
+
+Replayed the exact BigInt controls in a separate hosted runtime; all JSON fields match. The proof of the lost weight-(m−1) owner is genuine: the last internal cup edge cannot itself change X_j, so the prior scan witness strictly extends that cup and violates the legal D=2 capacity. A pure all-one head can own the weight-m word, so the universal m=3 conclusion is at most seven (at most six if that owner is absent). Six is observed in the listed equality constructions, not an established universal upper or a proof of sharpness. The title is adjusted to reflect this scope.
