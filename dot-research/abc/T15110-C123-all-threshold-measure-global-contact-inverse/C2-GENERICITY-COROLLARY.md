@@ -1,0 +1,3 @@
+# Baire genericity at C2 regularity
+
+The zero-exceptional-mass set is residual even in Emb^2(Sigma,R^3). Indeed its defining sigma(Z_X) is upper semicontinuous in C2 by T15075 (compact normalized q and closed Hessian degeneracy). Smooth maps are dense in C2 on compact smooth domains by ordinary smoothing in a finite atlas; C1 openness of embeddings retains the embedding property. Approximate any C2 embedding in C2 by a smooth embedding and then use the small C3 finite-jet perturbation of T15075 to make sigma(Z_X)=0 while staying arbitrarily close in C2. Consequently each {sigma(Z_X)<1/n} is open dense in Emb^2. Baire gives the result, and the present all-threshold and measure theorem then applies. Generic does not mean every C2 carrier.
