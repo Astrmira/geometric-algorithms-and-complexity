@@ -1,0 +1,56 @@
+# A3 fixed defect deficit and compact affected source sets give linear-rank visibility tax
+
+A structural partial toward general linear visibility tax, using the rank-sized long obstacle kernel. Arbitrary exact ties and n unbounded. No all-stock general linear conclusion yet.
+
+## 1. Same-side lemma for a dangerous very long compulsory blocker
+
+Let f=ab be an actual plane P0 edge of length L_f>2L, s a true source distinct from endpoints with |sa|<L, and t a true target with a NOT strictly improving s toward t while b DOES strictly improve. Then every P0-visible actual helper h strictly improving s toward t of length |sh|≤L lies on the same open halfplane of f's supporting line as s.
+
+Proof use coordinates a=(0,0), b=(0,L_f). Since |bt|<|st|≤|at|, t_y>L_f/2>0. Neither h=a (not improving) nor h=b (distance |sb|≥L_f−|sa|>L) possible; no-three-collinear excludes other line sites. If h opposite side, segment sh intersects supporting line at interior z=(0,z_y) with |az|≤|as|+|sz|<2L<L_f. Because sh is P0-visible, the intersection cannot lie on f; GP excludes passing exactly a, so z_y<0. The convex improving disk contains z strictly because h is strictly inside and s on boundary. But a is strictly closer to upward t than z is, contradiction. No assumption that a is nearest endpoint is needed for this side lemma; the scale/kernel below will ensure a is the near low head and b the high tail.
+
+## 2. The theorem and target scope
+
+As before consider reference strict station-navigation G, full nearest F, plane P0 of original bridges and internal strong-Gabriel-good edges. For a nontrivial original bridge-free block C let β_C cycle rank, B_C internal residual length, q_R actual internal open-lune defects (witness inside C, external witnesses transfer), and Δ_C=2β_C−q_R. Let A_C be all sources of P0-unpaid rows, |A_C|≤4β_C. Define D_C=diam(A_C) (zero if ≤1); R_C max shortest P0-visible internal helper length of unpaid rows (from global visibility theorem R_C≤R_vis+B, B global original residual price). If A_C empty no cost.
+
+Then there exists a genuine plane repair preserving P0 and original bridge cuts with
+C_opt−W0 ≤ B +2352 Σ_{affected C} β_C 3^{Δ_C} (B_C+D_C+R_C).
+Can replace 3^{Δ_C} by 3^{actual long kernel size} and even by actual number of row sign-pattern groups below. This is a true **linear in β_C** tax whenever defect deficit bounded and affected-source diameter comparable to B_C+R_C. In particular if original bad-edge endpoint graph within a block is connected (or affected sources lie in its one connected component), then D_C≤total bad residual length≤B_C; fixed Δ_C gives O_{Δ_C}(β_C(B+R_vis)) globally using Σβ_C≤β. This allows arbitrarily many stations and defects in a compact affected region, exact nearest ties and different source visibility sets. It is NOT the same as the earlier common-helper-pool assumption.
+
+## 3. Classify rows by finitely many dangerous long-halfplane signatures
+
+Fix affected C, set L=B_C+D_C+R_C≥B_C, positive because nonempty unpaid rows. Every source in A_C is endpoint of an original bad residual edge of length≤B_C, hence low at scale L. Because distance between any two such sources≤D_C≤L, all belong to the same low component Z of the original block (radius-proximity theorem). Every chosen shortest internal P0-visible helper of such source (length≤R_C) also belongs to Z. For any guide between such sources and selected helper sites sourced anywhere in A_C, length≤D_C+R_C≤L.
+
+By a3-long-obstacle-rank-kernel, all original internal edges of length>2L that could properly cross such a length≤L guide from A_C belong to the incident long forced-edge set of Z. There are at most r≤2β(T_L)≤Δ_C such actual very long edges among all edges incident Z, not merely actual first contacts. Each has one low head a∈Z, high tail b selecting a nearest, length>2L; orientation fixed. Long edges wholly outside Z cannot be proper blockers of such guides (near-head inequality from that theorem). Original bridge contacts excluded from this private internal kernel and handled separately.
+
+For every unpaid source-target row s,t record for each of these r very long edges f=a b one of three statuses:
+0 if not dangerous;
++ or − if dangerous and s is in corresponding open supporting halfplane.
+Here dangerous means s≠a, |sa|<L, a fails to strictly improve and b strictly improves. Such s not on line (GP, not high b; exclude a). Partition rows by exact signature. At most3^r groups. For one group let X⊆A_C its set of source stations and H the union of one true shortest P0-visible internal improving helper chosen per member row. For dangerous f in its signature, every source in X is on the same prescribed open side and every helper selected for its row is on that same side, by §1. Therefore the entire X∪H lies in that prescribed open halfplane for every dangerous f. No assertion they are mutually visible through all short edges or nondangerous long edges.
+
+Compress H\X by the shared cut-frontier theorem relative to original C with seed set X. It preserves all target-row improvements by that pool, with size≤2β_C−2+2|X|. If a chosen helper lies already in X it remains available directly. Thus core X∪frontier has size≤14β_C−2 and every assigned row has some improving core member. Ordinary DT of the core supplies a strictly improving true neighbor direction from its source (any actual t external to core allowed).
+
+## 4. Canonical short replacement of every core guide
+
+Any directed core guide sy under consideration has length≤D_C+R_C≤L, as its source in X, other endpoint either in X or originally chosen as a helper at distance≤R_C from some source in A_C. If sy visible to P0 use it. Otherwise choose first proper P0 blocker f at contact p. Admissibility local lemma ensures at least one improving endpoint.
+
+(a) If f is an original internal edge of length>2L, its near head a∈Z is in our very long kernel and |sa|<|sy|≤L (nearest-tail strict triangle). If a fails to improve, outward endpoint b must improve, hence this f is dangerous in the assigned row's signature. But both s and y lie in same prescribed open halfplane by group construction; sy cannot cross f! Contradiction. Therefore near head a always improves in this case, and angular sweep in triangle conv(s,p,a) finds a P0-visible improving real helper within original block, length≤L.
+
+(b) If f original bridge incident with C, use its inward endpoint a. It improves toward t: if t on source side of bridge and b improves then mandatory b→t via a makes a even closer; if t exterior, a is unique closest in C and improves s≠a. The bridge unique cross-cut minimum implies |bs|,|by|>|ab|, so same strict triangle bound gives |sa|<|sy|. Sweep toward a inside conv(C), visible helper length≤L. No other nonincident outside-block edge can cross sy (bridge-halfspace separation). This handles bridges of ANY length.
+
+(c) For remaining short internal blocker length≤2L, choose improving endpoint, angular sweep yields length≤|sy|+|f|≤3L. Interior triangle is in conv(C) and all points except source improve.
+
+For each directed guide and group, at most two canonical angular substitutes ever needed: first blocker fixed, choice between its two endpoints, sweep fixed once per endpoint. Every row originally assigned to that guide is inherited by some visible substitute; no extra target count in number of guide records.
+
+DT core has ≤42β_C edges, at most2 directions per edge, and at most2 canonical records per direction. Thus all groups supply ≤168β_C⋅3^r true directed visible candidates. Every candidate length≤3L, source in A_C, hence their entire combined convex hull diameter≤D_C+6L≤7L. Within this single hull include all true sites and impose clipped P0 constraints, artificial high lift and audited local constrained triangulation as before; every candidate direction visible, its fixed initial true wedge of ≤2 edges inherits all its row coverage by convexity along segment. Segment hull direct. Purchase at most336β_C⋅3^r true edges each length≤7L. All other P0 edges/cuts remain, all original rows covered, no crossings. Sum across original disjoint bridge block hulls and use r≤Δ_C to obtain stated bound. Constants sufficient only.
+
+## 5. Actual sharp-side and hidden-long-guide controls
+
+check.js implements exact row signatures, checks every short visible improving candidate in each dangerous row lies on prescribed side, shared frontier, ordinary core Delaunay, canonical blocker replacements, then real local high-lift plane repair. It includes genuine rational GP tied nearest families where long kernel edges exceed twice full scale L, not only random small stocks with no such edges:
+
+- Two-side family, nine sites a,b,d,h,c_L,c_R,k_L,k_R,t. Take b=(0,1), d=(2ε/(1+ε²),2ε²/(1+ε²)), h reflection of d across vertical axis, a=0. c_L,c_R=(±ε,ε²/4); k_L,k_R=(±9ε/5,ε²/5); t=(ε/10,3). Both left/right c sources improve toward top t by original bad cross edges c_L d,c_R h, near central a fails, b improves, but h on left and d on right are short visible substitutes; h,d have compulsory edges to b by exact triple nearest tie. Reference F plus these two cross edges navigates every row (native check); β4, q_R2, Δ6, three very long edges, two actual opposite dangerous side groups, repaired by the actual same-side c_L h,c_R d. This is not a new divergence family (short same-side helpers exist); it specifically tests the dangerous side logic with multiple source signs.
+
+- Near-head family modifies original six-point stock using one more left station c_2=(-3ε/2,2ε²/5) and c_1=(-ε,0), source c_2's old bad direction c_2 d crosses very long ab but near a strict helper (not its immediate nearest neighbor); actual short visible c_2 a repairs. β2, q_R1, two very long edges.
+
+- Hidden-near family eleven sites a,b,d,h,c_L,c_R,k_L,k_R,u_L,u_R,t with same a,b,d,h, c_L,c_R=(±3ε/2,3ε²/10), k_L,k_R=(±ε,ε²/20), u_L,u_R=(±11ε/5,ε²), t=(ε/10,3). Full true F and six additional actual residual edges listed in checker; β6,q_R6, 20 unpaid rows. At ε=1/100 and1/1000, three very long internal constraints and 15 actual hidden core-DT row contacts at them each; every selected near head strictly improves and final plane repair exact. These actual positive long-contact controls avoid relying solely on no-hidden directions.
+
+All special banks use rational integer scales ε=1/K with K=20,100,1000. Full GP/no tie-breaking, all required exact nearest edges and reference strict rows checked. Across all random and special controls: 346 actual GP graphs, 337 nontrivial blocks, 295 blocks with unpaid rows; 21 actual very long kernel memberships, six dangerous row signatures/short-visible side checks, 30 actual very-long internal core-guide contacts with strict improving near head certified. 298 signature groups, 1,591 canonical candidate records, 2,382 unpaid rows repaired, 1,100 actual new edges, 15,286 plane-pair and 1,108 true hull length tests; exact core/local triangulations with 440 strict flips and1,022 tiny exhaustive controls. Exact Cramer/BigInt rational visibility and geometry, integer ceiling budgets for tested L only. Full control.json includes special pattern/repair records. No theorem of uniform bounded Δ or compact affected-source diameter asserted; this is a substantial precisely delimited subfamily.
