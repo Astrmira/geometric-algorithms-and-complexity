@@ -1,0 +1,76 @@
+{
+  "scope": "Complete δ3 central actual n21 K6 a=b3 d1 C-height3 exclusion; no unrestricted h3/h≥4 closure.",
+  "proof": "proof.md",
+  "dependencies": [
+    "../2027-01-02-d1-central-h3-deficit-three-necessary-screen/proof.md",
+    "../2027-01-02-d1-central-h3-deficit-two-complete-exact/proof.md"
+  ],
+  "files": {
+    "central_h3_reduced_rank.py": {
+      "size": 9894,
+      "sha256": "8e9cf77007e5bc2614d71de264b0edf73c36121154a30bb080e3a76110f960e1"
+    },
+    "h3_branch_reduce.cpp": {
+      "size": 2472,
+      "sha256": "8f44b449f3f5567e2403a2326931e257bde38758cfef9f97214bed104fe2730c"
+    },
+    "h3_branch_verify.cpp": {
+      "size": 1798,
+      "sha256": "2f751d1354917acab3135fa4e83b53001c0d11afb6c1b692f20b22122de79e71"
+    },
+    "rank_rup_monotone_fast.cpp": {
+      "size": 2918,
+      "sha256": "34d8a2abced4cc5aaaf616f6eca1113a574d8a81f8b7c85715f68e84ee4d5dd2"
+    },
+    "h3_deficit3_stream.py": {
+      "size": 3866,
+      "sha256": "09e29e45de8b9ded706865278f8f3afd26ff0184c8dd45bf68f697935eff9c20"
+    },
+    "replay_h3_deficit3_branches.py": {
+      "size": 3413,
+      "sha256": "7903328b64e7a8780fc7212b57957395c73b471201ef6e0c4b3a0305451cf396"
+    },
+    "assemble_h3_deficit3_complete.py": {
+      "size": 2018,
+      "sha256": "d3665c0f6dafec0831b750c8fc268ef569d407d927b7f1f0d475c513eec8ff76"
+    },
+    "h3-d3-branches-complete.json": {
+      "size": 2260016,
+      "sha256": "4007914f431a6d0ac494e0c04203a1dbf6e40a13cf78e3f0ac4c65336116ab47"
+    },
+    "h3-d3-all-branch-proofs.tar.gz": {
+      "size": 3524665,
+      "sha256": "d753f4edc8f73bb6561989326278e31de5a59b05e8c6aeb637a29d9ced60044f"
+    },
+    "h3-d3-complete-report.json": {
+      "size": 438,
+      "sha256": "90bf48e4595d31020ba7e78b61403acd5cfcb808a579343dbeac6332943d1c4b"
+    },
+    "central-h3-deficit3-bridge-optional.json": {
+      "size": 154096,
+      "sha256": "8a81ac2cc1e36a14faf37632291421db08903e41174989bd9d0729b51f88dd12"
+    }
+  },
+  "base": {
+    "name": "central-h3-reduced-0-6-light.cnf",
+    "vars": 188461,
+    "clauses": 1042762,
+    "sha256": "3b46cccd2bbccdceba4b3c41e23d27503eb44a5acd628e764004e18f0b2930d9"
+  },
+  "results": {
+    "branches": 1858,
+    "statuses": {
+      "UNSAT": 1857,
+      "BCP": 1
+    },
+    "units": 253412949,
+    "unit_bytes": 3652388512,
+    "rup_additions": 328307,
+    "rup_gzip_sum": 3498369,
+    "raw_drat_gzip_sum": 88039755
+  },
+  "replay": "Run restore.py and run.sh; the original raw metadata hashes are verified by restore.py. Root full fresh independent replay underway separately; worker complete independent reason/RUP proof replay already PASS.",
+  "parallel_replay": "Run disjoint index ranges, not case IDs. Base file should exist before parallel replay to avoid racing generation.",
+  "raw_proof": "h3-d3-case-<case-id>.drat.gz and complete metadata individual SHA retained native. 1857 compressed original raw DRAT streams with deletions total88,039,755 bytes; 1 BCP no DRAT required. Full additions-only proof archive all1857, independently sufficient. No need copy deterministic3.65GB units/CNF, generator+checker reconstruct exact.",
+  "note": "All1858 independent worker original-base reason/RUP passed. Root independently replays all branches; status recorded separately."
+}

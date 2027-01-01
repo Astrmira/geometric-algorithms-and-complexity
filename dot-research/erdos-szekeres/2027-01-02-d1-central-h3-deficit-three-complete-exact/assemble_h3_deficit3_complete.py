@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Assemble immutable all-case metadata and complete additions-only proof archive."""
+import pathlib,json,hashlib,gzip,tarfile,glob,collections,io
+P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()
+m=json.load(open('central-h3-deficit3-bridge-optional.json'));res=m['residualIds'];assert len(res)==1858
+R={}
+for f in glob.glob('h3-d3-stream-*.json'):
+ lo,hi=map(int,P(f).stem.split('-')[-2:]);rows=json.load(open(f))
+ assert [x['id'] for x in rows]==res[lo:hi] and len(rows)==hi-lo
+ for a in rows:
+  i=a['id'];assert i not in R and a['case']==m['cases'][i] and a['status'] in ('UNSAT','BCP')
+  assert a['reason_verifier'].startswith(('REDUCTION VERIFIED','BCP VERIFIED'))
+  R[i]=a
+assert set(R)==set(res)
+A=[R[i] for i in res]
+out=P('h3-d3-branches-complete.json');out.write_text(json.dumps(A,separators=(',',':')))
+name='h3-d3-all-branch-proofs.tar.gz'
+with open(name,'wb') as f,gzip.GzipFile(fileobj=f,mode='wb',mtime=0,filename='',compresslevel=9) as g,tarfile.open(fileobj=g,mode='w') as t:
+ for i in res:
+  a=R[i]
+  if a['status']=='BCP':continue
+  n=f'h3-d3-case-{i}.rup.gz';raw=P(n).read_bytes();assert H(raw)==a['gzip_sha'] and len(raw)==a['gzip_size']
+  z=gzip.decompress(raw);assert H(z)==a['rup_sha'] and len(z.splitlines())==a['rup_additions']
+  assert a['rup_verifier'].startswith(('MONOTONE RUP PASS','BASE UP PASS'))
+  q=tarfile.TarInfo(n);q.size=len(raw);q.mtime=0;t.addfile(q,io.BytesIO(raw))
+report=dict(branches=len(A),statuses=dict(collections.Counter(a['status'] for a in A)),units=sum(a['units_count'] for a in A),unit_bytes=sum(a['unit_bytes'] for a in A),rup_additions=sum(a.get('rup_additions',0) for a in A),rup_gzip_sum=sum(a.get('gzip_size',0) for a in A),raw_drat_gzip_sum=sum(a.get('drat_gzip_size',0) for a in A),metadata_size=out.stat().st_size,metadata_sha=H(out.read_bytes()),archive_size=P(name).stat().st_size,archive_sha=H(P(name).read_bytes()))
+P('h3-d3-complete-report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
