@@ -1,0 +1,1 @@
+Independent root review verifies the canonical matching seam independence, cyclic contiguity argument, rainbow promotion count, and genuine given-theorem comparison construction; the width discount has the stated nonpositive surplus direction. Exact JS replay matches all 634,250 odd codes and 3,137,300 marked singleton choices. No cross-root Hall proof.
