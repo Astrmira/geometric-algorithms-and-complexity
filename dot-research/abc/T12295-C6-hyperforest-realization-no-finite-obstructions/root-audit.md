@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed explicit rational center fan w_j=w_0+j a+j²b, separators, three independent contact directions, choice of small rational attachment scale preserving all strict old and new sphere inequalities, rooted incidence forest recursion and final generic perturbation. The prior entropy theorem supplies arbitrarily high Berge-girth nonrealizable examples, hence no finite forbidden (induced or ordinary) subhypergraph list; auxiliary vertices are allowed only as needed for small full dimensional cases and do not evade the entropy result. Native full JSON matched 84 actual sites, 27 tetrahedra, 776 separating signs, 870 strict sphere checks and 762 attachment checks. This concerns actual strict empty-sphere/facet subfamilies only.
