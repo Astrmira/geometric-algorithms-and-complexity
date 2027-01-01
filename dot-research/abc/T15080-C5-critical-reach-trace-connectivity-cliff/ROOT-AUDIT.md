@@ -1,0 +1,3 @@
+# Independent proof audit
+
+Frozen raw source SHA-256 cf1fbdf0f6c20407d1b85e6b50ea1fcf3861443206f0e6e25107ce59cbefb39a verified. Independently checked critical contacts via the BLW distortion inequality, radial projection equality, and the sole disconnected two-antipodes case. Above reach, exact support functions with strictly positive curvature radius give rolling normal balls by Minkowski decomposition; exact alternating extrema and the smooth flat-oscillation extension reviewed. This is an analytic proof packet, not a numerical replay. Critical k=2 extremum genuinely unresolved; no claim about unrestricted H(16,3).
