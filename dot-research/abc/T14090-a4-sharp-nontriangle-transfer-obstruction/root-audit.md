@@ -1,0 +1,1 @@
+Root replay exited zero; complete parsed JSON exactly equals frozen replay (pretty-print differs). Actual seven-gon, every 9 triangle-incident column sum 0 for 8-cell test, 5 remaining ±1, exact required nontriangular deviation≥1/2 attained by 3 unit mass cells satisfying all 28 cap equations. Restricted repair obstruction, not failure of continuous shaving.

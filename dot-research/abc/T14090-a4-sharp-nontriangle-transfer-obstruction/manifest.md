@@ -1,0 +1,1 @@
+Actual strict convex generic 7-gon sharp necessity Σ_nontriangle-incident angle deviation≥1/2, eight-cell exact incidence obstruction and explicit attained all-cell allocation. Refutes local triangle-incidence-only repair (even signed). Not full shaving negative. Frozen 2027-01-01 UTC.
