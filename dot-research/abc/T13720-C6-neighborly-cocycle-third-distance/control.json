@@ -1,0 +1,242 @@
+{
+  "banks": [
+    {
+      "label": "polygon",
+      "ell": 3,
+      "n": 6,
+      "d": 2,
+      "w": 8
+    },
+    {
+      "label": "polygon",
+      "ell": 6,
+      "n": 9,
+      "d": 2,
+      "w": 14
+    },
+    {
+      "label": "polygon",
+      "ell": 7,
+      "n": 10,
+      "d": 2,
+      "w": 16
+    },
+    {
+      "label": "polygon3move",
+      "ell": 4,
+      "n": 7,
+      "d": 2,
+      "w": 9,
+      "bases": 35,
+      "anchor": 0,
+      "maxDigits": 5
+    },
+    {
+      "label": "polygon3move",
+      "ell": 4,
+      "n": 9,
+      "d": 4,
+      "w": 9,
+      "bases": 126,
+      "anchor": 0,
+      "maxDigits": 10
+    },
+    {
+      "label": "polygon3move",
+      "ell": 4,
+      "n": 11,
+      "d": 6,
+      "w": 9,
+      "bases": 330,
+      "anchor": 0,
+      "maxDigits": 14
+    },
+    {
+      "label": "polygon3move",
+      "ell": 5,
+      "n": 8,
+      "d": 2,
+      "w": 12,
+      "bases": 56,
+      "anchor": 0,
+      "maxDigits": 5
+    },
+    {
+      "label": "polygon3move",
+      "ell": 5,
+      "n": 10,
+      "d": 4,
+      "w": 12,
+      "bases": 252,
+      "anchor": 0,
+      "maxDigits": 20
+    },
+    {
+      "label": "polygon3move",
+      "ell": 5,
+      "n": 12,
+      "d": 6,
+      "w": 12,
+      "bases": 792,
+      "anchor": 0,
+      "maxDigits": 45
+    },
+    {
+      "label": "n8seed",
+      "ell": 3,
+      "n": 8,
+      "d": 4,
+      "w": 8,
+      "bases": 56,
+      "anchor": 7,
+      "maxDigits": 167
+    },
+    {
+      "label": "n8seed",
+      "ell": 3,
+      "n": 10,
+      "d": 6,
+      "w": 8,
+      "bases": 120,
+      "anchor": 7,
+      "maxDigits": 177
+    },
+    {
+      "label": "n8seed",
+      "ell": 3,
+      "n": 12,
+      "d": 8,
+      "w": 8,
+      "bases": 220,
+      "anchor": 7,
+      "maxDigits": 180
+    },
+    {
+      "label": "universalEdgeSew",
+      "ell": 6,
+      "n": 11,
+      "d": 4,
+      "w": 14,
+      "bases": 462,
+      "anchor": 1,
+      "maxDigits": 188
+    },
+    {
+      "label": "universalEdgeSew",
+      "ell": 6,
+      "n": 13,
+      "d": 6,
+      "w": 14,
+      "bases": 1716,
+      "anchor": 1,
+      "maxDigits": 313
+    },
+    {
+      "label": "universalEdgeSew",
+      "ell": 7,
+      "n": 12,
+      "d": 4,
+      "w": 16,
+      "bases": 792,
+      "anchor": 1,
+      "maxDigits": 241
+    }
+  ],
+  "sew": [
+    {
+      "n": 10,
+      "edge": [
+        4,
+        8
+      ],
+      "facet": [
+        4,
+        6,
+        7,
+        8
+      ],
+      "I": [
+        4,
+        8,
+        6,
+        7,
+        0
+      ],
+      "newUniversalEdge": [
+        4,
+        9
+      ]
+    },
+    {
+      "n": 11,
+      "edge": [
+        4,
+        9
+      ],
+      "facet": [
+        4,
+        7,
+        8,
+        9
+      ],
+      "I": [
+        4,
+        9,
+        7,
+        8,
+        0
+      ],
+      "newUniversalEdge": [
+        4,
+        10
+      ]
+    },
+    {
+      "n": 12,
+      "edge": [
+        4,
+        10
+      ],
+      "facet": [
+        4,
+        8,
+        9,
+        10
+      ],
+      "I": [
+        4,
+        10,
+        8,
+        9,
+        0
+      ],
+      "newUniversalEdge": [
+        4,
+        11
+      ]
+    }
+  ],
+  "balanceChecks": 7796,
+  "lexDeterminants": 23580,
+  "physicalBasisChecks": 10138,
+  "parityChecks": 7796,
+  "vertexReconstruction": 54976,
+  "pentagon": 5,
+  "rank2": [
+    {
+      "n": 7,
+      "d": 4,
+      "w": 6
+    },
+    {
+      "n": 9,
+      "d": 6,
+      "w": 6
+    },
+    {
+      "n": 11,
+      "d": 8,
+      "w": 6
+    }
+  ]
+}
