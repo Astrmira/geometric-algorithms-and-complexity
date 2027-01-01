@@ -1,0 +1,45 @@
+{
+  "title": "Independent complete unprojected 2,10 max26 confirmation",
+  "files": {
+    "proof.md": {
+      "bytes": 3103,
+      "sha256": "8a0a22c2174a1acc5162c55bc67428ac4ce1db59b6ffb482e1c338b410a10d10"
+    },
+    "check.py": {
+      "bytes": 1500,
+      "sha256": "effebcb3980e9a00a47c9723c920471f6c07527326bd49f59b91f43a069da364"
+    },
+    "replay.py": {
+      "bytes": 642,
+      "sha256": "a72f96ba96798898e609f9b21db9ba8eefea2984308274b58d1a2870ee9644f8"
+    },
+    "solve-full-refcount.cpp": {
+      "bytes": 9727,
+      "sha256": "eb49a2bfb3139b31ba7235957b3dd486235ef193955581794b8c48e6037dd5fe"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "witness.py": {
+      "bytes": 1308,
+      "sha256": "9ddfc9a5f68aa5713aa8cef76444466584840b2eeb244dc2ac826c450f68dd87"
+    },
+    "es-gate-all-hull-bottom-ref-2-10.txt": {
+      "bytes": 275,
+      "sha256": "7665fa97e7a5cea74dfda8ace484a1052e8a9fa482b3cde1ff4fd596172a4844"
+    },
+    "es-gate-all-hull-bottom-ref-2-10.log": {
+      "bytes": 6778,
+      "sha256": "d7e7927f07589b22ba3b4ed4fa7934e4ffbab8968eabe101a4ad5565b3833546"
+    },
+    "result.json": {
+      "bytes": 14730,
+      "sha256": "4ea190abda60fc9c879d326a1982db6405ae6dc1bd40fe1d48ba6c4d8a6d3a0c"
+    }
+  },
+  "replay": [
+    "python check.py",
+    "python replay.py"
+  ]
+}
