@@ -1,0 +1,3 @@
+# EXT036 — Projective CROSS initial intrinsic Čech phase for every finite p≥2
+
+T16465: all classical projective compact spaces and OP² as primitive Jordan trace-one idempotents, normalized chord metric, strict r≤1/√2 (closed r<1/√2), actual intrinsic p-Čech strongly retracts to its Dirac copy at every finite p≥2, both finite/full. Common witness cost preserved by principal primitive idempotent and Jensen. Partial initial Q6 phase (Adams–Mémoli–Moy–Wang AGT 2024 §9), complements known p2 and terminal harmonic work, not full high-scale classification or critical closed equality. No priority claim.
