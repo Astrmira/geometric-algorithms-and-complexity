@@ -1,0 +1,3 @@
+# Conjectural structural direction (UNPROVED)
+
+The precise acute-root re-realization conjecture is recorded as a bold, falsifiable geometric prediction, not a theorem or an empirical claim. The proved dependency is the [one-site Möbius wedge theorem](../T12325-C6-Mobius-loose-cycle-wedge-realization/). If arbitrary realizable linear rooted hypergraphs satisfy this arbitrarily acute re-realization, arbitrary finite one-site wedge closure follows by re-realizing the accumulated composite at each next attachment, with no need to preserve previous coordinates. A genuine counterexample must force a positive angular spread in every realization of a specified rooted hypergraph. No finite-size examples alone establish the claim.
