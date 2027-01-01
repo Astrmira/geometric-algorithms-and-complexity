@@ -1,0 +1,3 @@
+# Root audit
+
+Checked actual two-sided strict guard strip width in t,u coordinates, common-rate high-load thinning with exact deterministic Poisson quantile, target Palm shift k→k−1 and true ratio →w, uniform continuum strip Riemann sum and variance separating near and far candidates under previous relative two-shape tail theorem. Repair fails only o(M) in mean, total weighted shape cost concentrated. Independent native MATCH 6 192 5824 12. This is a genuine near-round SPD FRACTIONAL local guard-annulus upper using entropy-weighted continuum density, not integral cover or exact global pressure. No rounding theorem inferred.
