@@ -1,0 +1,1 @@
+Root exact replay matches every budget-feasible deletion (21), with independently recomputed minimum rank DP and explicit maximizing score-3 witnesses. Even completely reassigned E/F labels cannot reduce D here. This obstruction concerns deletion-and-reoptimization induction only, not a counterexample to weighted ES.
