@@ -1,0 +1,1 @@
+Frozen generalized prime-degree exact witnesses m6..10 D3/8/34/59/201; proof.md, verify.py, certificate.json, replay.json, manifest.md. Standard Python exact physical triangle checks, rational rank minor, LCM; no optimizer dependency. No maxima/asymptotic lower claimed. Iga JMM2005 semigroup prior credited.
