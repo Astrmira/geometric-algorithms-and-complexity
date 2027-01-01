@@ -1,0 +1,2 @@
+# Independent root review
+Both original source hashes verified. Primary Iliev-Manivel paper arXiv:1102.3618, section 3.1 equation (2), was read directly; substituting w=bar(x), v=y is exactly the Hermitian chart of the actual R25 support. Complex-linear extension of octonion conjugation, real parameter Zariski density, dense complex chart of E6/P1 and nondegeneracy establish the claimed identification. The physical real proof is independent, and the conclusion fills all four equality dimensions in T14320 under its stated assumptions, not a real-Möbius classification.
