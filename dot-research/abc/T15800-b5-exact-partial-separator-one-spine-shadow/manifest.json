@@ -1,0 +1,70 @@
+{
+  "title": "Exact partial separator realization: rigid tied blocks and planar shadow",
+  "scope": "ordinary B5 partial masks+cross required, own-side allowed (not all required)",
+  "dependencies": [
+    {
+      "file": "cut-interval.js",
+      "sha256": "86c8cc272cee14486b117c3b5478ac9edee1cd2843b9b642c0d98c9960d3b4c4"
+    },
+    {
+      "file": "prior-spine.js",
+      "sha256": "19ae7122f19a0f7bd2188b7ff7cb1048f0369803f513c374fde3b3b62fc17496"
+    }
+  ],
+  "commands": [
+    "copy verified cut-interval.js to same directory",
+    "node cut-shadow.js small > shadow-small.json",
+    "node cut-shadow.js default > shadow-default.json",
+    "node partial-cut.js small > partial-small.json",
+    "node partial-cut.js default > partial-default.json",
+    "cat ../T15365-b5-general-branched-cover-feasibility/replay.js.part1 ../T15365-b5-general-branched-cover-feasibility/replay.js.part2 > prior-spine.js",
+    "node actual-partial-audit.js prior-spine.js small > actual-small.json",
+    "node actual-partial-audit.js prior-spine.js default > actual-default.json"
+  ],
+  "files": {
+    "proof.md": {
+      "sha256": "b903c0e52e720a43ea3b14a75517d586140484446085f0a362d91968b9ed5bc1",
+      "bytes": 27137
+    },
+    "cut-shadow.js": {
+      "sha256": "d98365513e38d9c438fd99a3baddd18d3e5f810e9a42398ccf6188c9e1ba67c4",
+      "bytes": 8539
+    },
+    "shadow-small.json": {
+      "sha256": "0fe77a0873871a4274536e4c9f763bfa2b62f813e77f9c3b3eb95e232e7533e1",
+      "bytes": 1559
+    },
+    "shadow-default.json": {
+      "sha256": "b21daa822745223b6df8f7c7e41c04df209c56185cf70fbaf07e0a3ee190e857",
+      "bytes": 2160
+    },
+    "partial-cut.js": {
+      "sha256": "806a9e4165c85889c23e6be451b581c1e7859ff43a173dee4d1bb3ae22b7f735",
+      "bytes": 7165
+    },
+    "partial-small.json": {
+      "sha256": "5885ac93684666a669d5cc20cb33668900fb66beae8192df23ebc5d1ae2e18fa",
+      "bytes": 626
+    },
+    "partial-default.json": {
+      "sha256": "36b7d8a338f1d820461106704f5e190eb1d76372032a5a4803132a5341afe4f5",
+      "bytes": 763
+    },
+    "strong-cut.js": {
+      "sha256": "712124581f29b613ff3a32b64d3aa1c45edef80deb589722942ef0873f7d982a",
+      "bytes": 11706
+    },
+    "actual-partial-audit.js": {
+      "sha256": "277ab79cd69a7bc5fd309b8f24a2c13485b1119a2fa01b6eb2e8c66e43ba547f",
+      "bytes": 5599
+    },
+    "actual-small.json": {
+      "sha256": "eccfad4044779a64e77a73afb5bcc9bc48230220cacf0f1285912c0ff1ed3527",
+      "bytes": 1742
+    },
+    "actual-default.json": {
+      "sha256": "85da60f22efc97fba39475f4ecbdb7e419ca29e1d703044f669655126bc0da4d",
+      "bytes": 6913
+    }
+  }
+}
