@@ -1,0 +1,25 @@
+{
+  "title": "Derivative pressure requires ≥3 marks for d≥4 and unbounded optimal support with arity",
+  "scope": "Pure derivative D_d, exact moderate-spread iid asymptotic pressure. K-positive-mark penalty via Poisson limit. No all-C or unrestricted higher-arity closure.",
+  "dependencies": [
+    "c4_poisson_optimal_intensity_interval_support_final",
+    "c4_three_axis_derivative_quantile_convexity_final"
+  ],
+  "commands": [
+    "python check.py"
+  ],
+  "files": {
+    "proof.md": {
+      "bytes": 14526,
+      "sha256": "9efd2cb45513a88285198bf7506f9a8597aafeb6c64aaa77f5afae55db3775e0"
+    },
+    "check.py": {
+      "bytes": 1484,
+      "sha256": "da1de0ade7a1da97c9fcef63fd7226bf8c38175939bf832eaed2dd175e642372"
+    },
+    "results.json": {
+      "bytes": 121,
+      "sha256": "b2bfd665f0cbe39593f71d9c629cf193733f62e364f263ac25339be66c7584e4"
+    }
+  }
+}
