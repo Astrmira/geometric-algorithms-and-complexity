@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 04:17 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 04:33 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 131 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 142 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -189,3 +189,17 @@
 - [射影有利chart归约锐有限与无限反例](./2027-01-02-projective-chart-reduction-sharp-obstructions/)
 - [分离斜率杯组任意异额加权全界与等式族](./2027-01-02-slope-separated-cup-groups-weighted/)
 - [热带lex积法则，真实三角凸包m3立方阶下界](./2027-01-02-tropical-lex-product-law/)
+
+## 04:33 增补
+
+- [递归前缀森林正逆定理，普适归约被真实九点等号反例推翻](./2027-01-02-cap-budget-prefix-forest/)
+- [固定真21点全平面第二插入完整系数排除](./2027-01-02-d1-fixed21-all-second-insertion/)
+- [d1高K饱和层必要结构与边界真实轨](./2027-01-02-d1-saturated-layer-structure/)
+- [中轨高度2共位tag外代数系数定理](./2027-01-02-g2-common-position-tags/)
+- [任意高度2核心和严格内孤点完整异额系数定理](./2027-01-02-g2-height-two-inner-skew-set-pairs/)
+- [高度2核心多严格内孤点质量与终端保持](./2027-01-02-g2-height-two-many-inner-isolates/)
+- [一般帽预算向量计数上界与真实下界](./2027-01-02-general-cap-vector-count/)
+- [非均匀热带树精确K≤8普查与全K立方downset上界](./2027-01-02-nonuniform-tropical-tree-downset/)
+- [全分层等式严格外插入简化证明](./2027-01-02-ordinal-equality-outer-insertion-saturation/)
+- [任意真实G2 min(A,B)≤2常价锐界及条件ETV归约](./2027-01-02-pinned-constant-profile-baek-etv/)
+- [递归斜率分离任意帽预算异额加权锐包络](./2027-01-02-recursive-separated-weighted-envelope/)
