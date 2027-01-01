@@ -1,0 +1,1 @@
+Replay python3 verify.py. 47 complete actual stocks, 591 actual labels, 677 tight virtual first-bit pair chain checks, 690 physical single-flip/transposition controls. Exact Fraction arithmetic for cap mixtures. No inference to incomplete rank-prefix spectra, lower q, or general ES.
