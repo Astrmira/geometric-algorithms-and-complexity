@@ -1,0 +1,663 @@
+{
+  "small": {
+    "cliBytes": 3666,
+    "cliSha256": "86392eb3d71e2245d77a9c5dcef8ea8c38663fa5e0845a9a624b4c36f41a291c",
+    "exact": {
+      "stats": {
+        "inputs": 340,
+        "feasible": 299,
+        "maxK": 1,
+        "maxPrice": 3,
+        "optNodes": 6757,
+        "choices": 326,
+        "pass": 326,
+        "local": 0,
+        "compat": 0,
+        "rotation": 0,
+        "zeroK": 272,
+        "multiK": 0,
+        "failedAllFull": 0,
+        "coverChoices": 566,
+        "random": 150
+      },
+      "examples": {
+        "0:null:unique": {
+          "n": 2,
+          "H": [],
+          "C": [
+            true,
+            false
+          ],
+          "k": 0,
+          "best": 0,
+          "assignments": [
+            {
+              "assignment": 0,
+              "cost": 0,
+              "reject": null
+            }
+          ],
+          "rectangles": [],
+          "B": {
+            "comp": [],
+            "match": [],
+            "rot": {
+              "o0": [],
+              "o1": []
+            },
+            "old": [
+              "o0",
+              "o1"
+            ],
+            "H": []
+          }
+        },
+        "1:null:multi": {
+          "n": 4,
+          "H": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "C": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "k": 1,
+          "best": 2,
+          "assignments": [
+            {
+              "assignment": 0,
+              "cost": 2,
+              "reject": null
+            },
+            {
+              "assignment": 1,
+              "cost": 2,
+              "reject": null
+            }
+          ],
+          "rectangles": [
+            {
+              "X": 5,
+              "Y": 10,
+              "r": 2,
+              "thick": true
+            }
+          ],
+          "B": {
+            "comp": [
+              [
+                "o0",
+                "z0+"
+              ],
+              [
+                "o1",
+                "z0-"
+              ],
+              [
+                "o1",
+                "z1-"
+              ],
+              [
+                "o2",
+                "z1+"
+              ],
+              [
+                "o3",
+                "z0-"
+              ],
+              [
+                "o3",
+                "z1-"
+              ]
+            ],
+            "match": [
+              [
+                "z0+",
+                "z0-"
+              ],
+              [
+                "z1+",
+                "z1-"
+              ]
+            ],
+            "rot": {
+              "o0": [
+                "z0+"
+              ],
+              "o1": [
+                "z1-",
+                "z0-"
+              ],
+              "o2": [
+                "z1+"
+              ],
+              "o3": [
+                "z0-",
+                "z1-"
+              ],
+              "z0+": [
+                "o0",
+                "z0-"
+              ],
+              "z0-": [
+                "o1",
+                "o3",
+                "z0+"
+              ],
+              "z1+": [
+                "o2",
+                "z1-"
+              ],
+              "z1-": [
+                "o3",
+                "o1",
+                "z1+"
+              ]
+            },
+            "old": [
+              "o0",
+              "o1",
+              "o2",
+              "o3"
+            ],
+            "H": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "large": {
+      "stats": {
+        "stocks": 40,
+        "choices": 54,
+        "pass": 54,
+        "local": 0,
+        "compat": 0,
+        "rotation": 0,
+        "maxK": 2,
+        "fail": 0,
+        "allFullFail": 0,
+        "zero": 30,
+        "skip": 0
+      },
+      "bad": []
+    }
+  },
+  "default": {
+    "cliBytes": 7572,
+    "cliSha256": "a78990e59689d4ff39f3d17134ea12ebeec4aff83e18e8b9a9afcef6f8b054ae",
+    "exact": {
+      "stats": {
+        "inputs": 3126,
+        "feasible": 1884,
+        "maxK": 2,
+        "maxPrice": 4,
+        "optNodes": 958414,
+        "choices": 2226,
+        "pass": 2226,
+        "local": 0,
+        "compat": 0,
+        "rotation": 0,
+        "zeroK": 1570,
+        "multiK": 14,
+        "failedAllFull": 0,
+        "coverChoices": 4405,
+        "random": 600
+      },
+      "examples": {
+        "0:null:unique": {
+          "n": 2,
+          "H": [],
+          "C": [
+            true,
+            false
+          ],
+          "k": 0,
+          "best": 0,
+          "assignments": [
+            {
+              "assignment": 0,
+              "cost": 0,
+              "reject": null
+            }
+          ],
+          "rectangles": [],
+          "B": {
+            "comp": [],
+            "match": [],
+            "rot": {
+              "o0": [],
+              "o1": []
+            },
+            "old": [
+              "o0",
+              "o1"
+            ],
+            "H": []
+          }
+        },
+        "1:null:multi": {
+          "n": 4,
+          "H": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "C": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "k": 1,
+          "best": 2,
+          "assignments": [
+            {
+              "assignment": 0,
+              "cost": 2,
+              "reject": null
+            },
+            {
+              "assignment": 1,
+              "cost": 2,
+              "reject": null
+            }
+          ],
+          "rectangles": [
+            {
+              "X": 5,
+              "Y": 10,
+              "r": 2,
+              "thick": true
+            }
+          ],
+          "B": {
+            "comp": [
+              [
+                "o0",
+                "z0+"
+              ],
+              [
+                "o1",
+                "z0-"
+              ],
+              [
+                "o1",
+                "z1-"
+              ],
+              [
+                "o2",
+                "z1+"
+              ],
+              [
+                "o3",
+                "z0-"
+              ],
+              [
+                "o3",
+                "z1-"
+              ]
+            ],
+            "match": [
+              [
+                "z0+",
+                "z0-"
+              ],
+              [
+                "z1+",
+                "z1-"
+              ]
+            ],
+            "rot": {
+              "o0": [
+                "z0+"
+              ],
+              "o1": [
+                "z1-",
+                "z0-"
+              ],
+              "o2": [
+                "z1+"
+              ],
+              "o3": [
+                "z0-",
+                "z1-"
+              ],
+              "z0+": [
+                "o0",
+                "z0-"
+              ],
+              "z0-": [
+                "o1",
+                "o3",
+                "z0+"
+              ],
+              "z1+": [
+                "o2",
+                "z1-"
+              ],
+              "z1-": [
+                "o3",
+                "o1",
+                "z1+"
+              ]
+            },
+            "old": [
+              "o0",
+              "o1",
+              "o2",
+              "o3"
+            ],
+            "H": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "2:null:multi": {
+          "n": 6,
+          "H": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "C": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "k": 2,
+          "best": 3,
+          "assignments": [
+            {
+              "assignment": 0,
+              "cost": 3,
+              "reject": null
+            },
+            {
+              "assignment": 1,
+              "cost": 4,
+              "reject": null
+            },
+            {
+              "assignment": 2,
+              "cost": 4,
+              "reject": null
+            },
+            {
+              "assignment": 3,
+              "cost": 4,
+              "reject": null
+            }
+          ],
+          "rectangles": [
+            {
+              "X": 17,
+              "Y": 40,
+              "r": 2,
+              "thick": true
+            },
+            {
+              "X": 5,
+              "Y": 10,
+              "r": 2,
+              "thick": true
+            }
+          ],
+          "B": {
+            "comp": [
+              [
+                "o0",
+                "z0+"
+              ],
+              [
+                "o1",
+                "z0-"
+              ],
+              [
+                "o1",
+                "z1-"
+              ],
+              [
+                "o2",
+                "z1+"
+              ],
+              [
+                "o3",
+                "z0-"
+              ],
+              [
+                "o3",
+                "z1-"
+              ],
+              [
+                "o3",
+                "z2-"
+              ],
+              [
+                "o4",
+                "z2+"
+              ],
+              [
+                "o5",
+                "z0-"
+              ],
+              [
+                "o5",
+                "z2-"
+              ]
+            ],
+            "match": [
+              [
+                "z0+",
+                "z0-"
+              ],
+              [
+                "z1+",
+                "z1-"
+              ],
+              [
+                "z2+",
+                "z2-"
+              ]
+            ],
+            "rot": {
+              "o0": [
+                "z0+"
+              ],
+              "o1": [
+                "z1-",
+                "z0-"
+              ],
+              "o2": [
+                "z1+"
+              ],
+              "o3": [
+                "z2-",
+                "z0-",
+                "z1-"
+              ],
+              "o4": [
+                "z2+"
+              ],
+              "o5": [
+                "z0-",
+                "z2-"
+              ],
+              "z0+": [
+                "o0",
+                "z0-"
+              ],
+              "z0-": [
+                "o1",
+                "o3",
+                "o5",
+                "z0+"
+              ],
+              "z1+": [
+                "o2",
+                "z1-"
+              ],
+              "z1-": [
+                "o3",
+                "o1",
+                "z1+"
+              ],
+              "z2+": [
+                "o4",
+                "z2-"
+              ],
+              "z2-": [
+                "o5",
+                "o3",
+                "z2+"
+              ]
+            },
+            "old": [
+              "o0",
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5"
+            ],
+            "H": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                5
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "large": {
+      "stats": {
+        "stocks": 500,
+        "choices": 674,
+        "pass": 674,
+        "local": 0,
+        "compat": 0,
+        "rotation": 0,
+        "maxK": 3,
+        "fail": 0,
+        "allFullFail": 0,
+        "zero": 378,
+        "skip": 0
+      },
+      "bad": []
+    }
+  }
+}
