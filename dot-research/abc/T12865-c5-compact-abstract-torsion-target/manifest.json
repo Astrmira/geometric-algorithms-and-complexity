@@ -1,0 +1,79 @@
+{
+  "proofs": [
+    "abc-c5-compact-abstract-torsion-target/proof.md",
+    "abc-c5-compact-abstract-torsion-target/eight-optional-proof.md"
+  ],
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "66dd697edf932e5e53769e021992bc9815bd51c2aea8fc35c7f72938f1dacde7",
+      "bytes": 2459
+    },
+    {
+      "path": "flag-contraction.py",
+      "sha256": "a410aa34ac393e0ca0f44540ca5e525de603367169f002f15d67fe93b8d6eae6",
+      "bytes": 2111
+    },
+    {
+      "path": "flag-contraction.json",
+      "sha256": "b0c694f9da9755ecc229131c1fd8dee86e9cd7bdf2f3665e3091aef0899a951f",
+      "bytes": 770
+    },
+    {
+      "path": "flag-route.py",
+      "sha256": "148da44115f1df9b8b6c94e224aebf51e1eed3dc1bdfd914b31bec9146d19b5f",
+      "bytes": 3178
+    },
+    {
+      "path": "flag-route.json",
+      "sha256": "a0c9c49de754b6ee0dbbee6fe5f2e917a348b7da905ba8f2776f3f88ee06a0b5",
+      "bytes": 473
+    },
+    {
+      "path": "eight-optional-proof.md",
+      "sha256": "59a9f608232ada49a8d1aba306028df512ed961256f00a8008ed16d97da73bcd",
+      "bytes": 2906
+    },
+    {
+      "path": "nonflag-search.py",
+      "sha256": "845012786d333ff61447f394b1341ff03fdfa1f781e668d44838b7aaf139ab20",
+      "bytes": 3049
+    },
+    {
+      "path": "nonflag-search.json",
+      "sha256": "4789f835079ba6c8e6dc5bd784bf05677aa52b9439e997d4af2d94e2672a5264",
+      "bytes": 561
+    },
+    {
+      "path": "eight-flow-check.py",
+      "sha256": "022f04c1b7069ec839271b872eedab1fc140edadda2425ad49a34be9dbe5910e",
+      "bytes": 2183
+    },
+    {
+      "path": "eight-flow-check.json",
+      "sha256": "e4d58908c0a4078678acafc8563a3e393a7e2005b12da8f1a75251b21d373a36",
+      "bytes": 655
+    }
+  ],
+  "base": "abc-c5-flow-cone-stable-universality/manifest.json",
+  "replay": [
+    "python3 flag-contraction.py (last line)",
+    "cat flag-contraction.json|python3 flag-route.py",
+    "cat flag-contraction.json|python3 nonflag-search.py",
+    "cat nonflag-search.json|python3 eight-flow-check.py"
+  ],
+  "results": {
+    "flag_vertices": 11,
+    "flag_direct_graph_nodes": 22,
+    "flag_routed_nodes": 178,
+    "flag_all_extensions": 2048,
+    "nonflag_optional_vertices": 8,
+    "nonflag_graph_nodes": 16,
+    "nonflag_maxdegree": 5,
+    "nonflag_all_extensions": 256,
+    "nonflag_reachable_triangulations": 1357,
+    "abstract_Z2": true,
+    "real_geometry": false,
+    "global_minimality": false
+  }
+}
