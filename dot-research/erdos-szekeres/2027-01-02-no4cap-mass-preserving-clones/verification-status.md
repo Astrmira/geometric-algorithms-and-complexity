@@ -1,0 +1,1 @@
+Root reviewed the split geometry, all external and clone rank/label inequalities, and no-four-cap preservation. Fresh exact native replay matches all archived results, including repeated legal cost-one normalization. These are mass-preserving transformations, not proof of arbitrary heterogeneous weight inequality.
