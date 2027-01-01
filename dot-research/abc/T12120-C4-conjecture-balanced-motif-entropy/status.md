@@ -1,0 +1,1 @@
+UNPROVED general conjecture. Specific C4 global fine annulus case established T12040. Other motif families, strict-balance incidence and joint integer cover from general hypotheses are not established. Preserve counterexample opportunities; no novelty or universal proof asserted.
