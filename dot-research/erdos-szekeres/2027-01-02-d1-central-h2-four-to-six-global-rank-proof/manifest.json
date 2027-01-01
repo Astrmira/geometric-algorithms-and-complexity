@@ -1,0 +1,174 @@
+{
+  "scope": "Actual 21-point central K6, a=b=3,d=1,C-height<=2, m=4..6 outer isolated types excluded. No claim m3 or higher C-height.",
+  "proof": "proof.md",
+  "small_sources": {
+    "central_h2_global_rank.py": {
+      "size": 8362,
+      "sha256": "e9f4d8ad9fc2f9076abb489f6ba4bb14ab5599f4232a87a8284eafa1148b0377"
+    },
+    "central_h2_optional_rank.py": {
+      "size": 6953,
+      "sha256": "37c66a17d7d34766cbfb4bd5ecf85504a9acfbf1214fb7710aec3890ba9fb486"
+    },
+    "central_h2_optional_residual.py": {
+      "size": 1568,
+      "sha256": "d2b677e3b9676228cc2b456a013aaf8249899c45e8f7c32f8fd2242531e2560d"
+    },
+    "central_h2_global_residual.py": {
+      "size": 2154,
+      "sha256": "7d046ed7767409abfb2d346bf2cda24658cf75a5b865ac66c00be36fed54c002"
+    },
+    "rebuild_central_h2_cnfs.py": {
+      "size": 2268,
+      "sha256": "637b8b0cef0cc4618a963ff08ee579825ac95a48c463db704e56cba559226895"
+    },
+    "rank_rup_monotone_fast.cpp": {
+      "size": 2918,
+      "sha256": "34d8a2abced4cc5aaaf616f6eca1113a574d8a81f8b7c85715f68e84ee4d5dd2"
+    },
+    "central-h2-global-3-3-light.json": {
+      "size": 533,
+      "sha256": "968f8ff540c7ece5bc31bee186a6e9322e1eb1db4671e29040ffd5a4cbb30046"
+    },
+    "central-h2-optional-residual-4-6.json": {
+      "size": 4664,
+      "sha256": "ae0242cc4827336fc926e301884716abbec53eaea11444f05ff556fea9ad9b5e"
+    },
+    "central-h2-global-residual-4-6-light.json": {
+      "size": 1441,
+      "sha256": "67c04473083c0afc31439b5293a2122185868e28488bfbeecda975ee8b3b0bf2"
+    }
+  },
+  "run": "run.sh",
+  "records": [
+    {
+      "stem": "central-h2-optional-residual-4-6",
+      "files": {
+        "cnf": {
+          "path": "central-h2-optional-residual-4-6.cnf",
+          "size": 8282504,
+          "sha256": "be06c383d61021f24cc5fb029a99d953209ab4be07c77f61dc12357b39a5c340"
+        },
+        "drat": {
+          "path": "central-h2-optional-residual-4-6.drat",
+          "size": 19970628,
+          "sha256": "2dc9222489a7d6548c5847e96bbacf3a1100f819e83906a0f57c669b493a956d",
+          "records": 567285,
+          "additions": 216400
+        },
+        "rup.gz": {
+          "path": "central-h2-optional-residual-4-6.rup.gz",
+          "size": 1660221,
+          "sha256": "d8b09341b6b9a12349b0801d3ae57a74c1e1681d9329c5f946b7f7282e6be657",
+          "parts": [
+            {
+              "path": "central-h2-optional-residual-4-6.rup.gz.part-01",
+              "bytes": 262144,
+              "sha256": "60b1cc52811b9ff22ae001bedb934bd59d706e8fc2c9fe00ef300be51d1470fb"
+            },
+            {
+              "path": "central-h2-optional-residual-4-6.rup.gz.part-02",
+              "bytes": 262144,
+              "sha256": "c7d9e4a1f48c13772c7fcf962d287a00a47faf044532fdc53ae4743c2936fc10"
+            },
+            {
+              "path": "central-h2-optional-residual-4-6.rup.gz.part-03",
+              "bytes": 262144,
+              "sha256": "3f7d098f0e685bd535bd615ae6e6da9da3d1efa4eea90426b7a995e92804c704"
+            },
+            {
+              "path": "central-h2-optional-residual-4-6.rup.gz.part-04",
+              "bytes": 262144,
+              "sha256": "32fb47db4b82911d6d859a7428dd4bdec7807f10a9fb6b8db891623fb9866914"
+            },
+            {
+              "path": "central-h2-optional-residual-4-6.rup.gz.part-05",
+              "bytes": 262144,
+              "sha256": "0768fb31ee0279cc0f8d4062989c58e952b18844bdeb18ce1afbbf99d09e4604"
+            },
+            {
+              "path": "central-h2-optional-residual-4-6.rup.gz.part-06",
+              "bytes": 262144,
+              "sha256": "df9f971f8a56de05e546336b539db9bcb63c3922201abe4c3ae208e966f38fb3"
+            },
+            {
+              "path": "central-h2-optional-residual-4-6.rup.gz.part-07",
+              "bytes": 87357,
+              "sha256": "83ba61dc6de4df6ab7d34c3281c6d0af0e89ccf1a7649b5da51245f0aa7145b0"
+            }
+          ]
+        },
+        "rup": {
+          "size": 7414576,
+          "sha256": "8ed9f9460a5f9a3c57fb9a9b965b6f225c0bd6fa0515025c6e6942dfb192b3d3",
+          "additions": 216400
+        }
+      },
+      "native_verified": "MONOTONE RUP PASS records 566661 additions 215776 ignoredDeletes 350885 baseUnits 12819",
+      "root_independent_verified": "MONOTONE RUP PASS records 215776 additions 215776 ignoredDeletes 0 baseUnits 12819"
+    },
+    {
+      "stem": "central-h2-global-residual-4-6-light",
+      "files": {
+        "cnf": {
+          "path": "central-h2-global-residual-4-6-light.cnf",
+          "size": 5934996,
+          "sha256": "288b0c079e3bb8aaf48a0ec9470bdf8a65092d49bca9570c83442aa2364c3d4b"
+        },
+        "drat": {
+          "path": "central-h2-global-residual-4-6-light.drat",
+          "size": 12207764,
+          "sha256": "a790ab93877c0fc5cf21786386d4c3867a7ab2489086cc8554d83f162de6a9d5",
+          "records": 348175,
+          "additions": 140681
+        },
+        "rup.gz": {
+          "path": "central-h2-global-residual-4-6-light.rup.gz",
+          "size": 1083510,
+          "sha256": "8c57a444453fb4338220368438d308911b1706d1ab77fed86af0f727e7ddee33",
+          "parts": [
+            {
+              "path": "central-h2-global-residual-4-6-light.rup.gz.part-01",
+              "bytes": 262144,
+              "sha256": "a0c557b63f5f4e6593f1f5350f87d44bb5837c5b9e02c22725610b2132beaa9b"
+            },
+            {
+              "path": "central-h2-global-residual-4-6-light.rup.gz.part-02",
+              "bytes": 262144,
+              "sha256": "a7326f53e951712e79faa867ddb8f511d951b45da4e393b1e11e2b741de4daef"
+            },
+            {
+              "path": "central-h2-global-residual-4-6-light.rup.gz.part-03",
+              "bytes": 262144,
+              "sha256": "cce59c4018aa97769905d3762083cbcc55d6bb1a050e3ac344f1fecd57715034"
+            },
+            {
+              "path": "central-h2-global-residual-4-6-light.rup.gz.part-04",
+              "bytes": 262144,
+              "sha256": "24774cddde54cd8e33b6726212944e6f6d92416e95c69faba3a1cda827cb5011"
+            },
+            {
+              "path": "central-h2-global-residual-4-6-light.rup.gz.part-05",
+              "bytes": 34934,
+              "sha256": "70d60ce9a8a4f2d2efa6f61d4f11a2568bfbc1fb202e46b8f1b0229f3309f1b0"
+            }
+          ]
+        },
+        "rup": {
+          "size": 5407872,
+          "sha256": "0e3493f6db889753f941b613929a0224766363ef89fb8cb637f0060988a13a2c",
+          "additions": 140681
+        }
+      },
+      "native_verified": "MONOTONE RUP PASS records 346911 additions 139417 ignoredDeletes 207494 baseUnits 22421",
+      "root_independent_verified": "MONOTONE RUP PASS records 139417 additions 139417 ignoredDeletes 0 baseUnits 22421"
+    }
+  ],
+  "residual_masks": 64,
+  "split": {
+    "4": 22,
+    "5": 22,
+    "6": 20
+  },
+  "note": "Two proof gzip streams supplied as binary parts; original DRAT and raw CNF hashes are reference metadata, CNF is deterministically regenerated. Root independent replay passed from compressed additions only. m3 source included for SHA rebuild but not certified here."
+}
