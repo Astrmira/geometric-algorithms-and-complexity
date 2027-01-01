@@ -1,0 +1,1 @@
+Root independently reviewed the tag-threshold order, simultaneous selected-V slice witness, U insertion and V shear cases. Native exact checker in a fresh directory matches the complete archived JSON result. Arbitrary arity in this geometry, not general macro count or general ES.
