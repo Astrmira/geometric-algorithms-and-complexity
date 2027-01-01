@@ -1,0 +1,60 @@
+{
+  "format": "C4 noncompact conic finite-block palette coefficient variational law v2 guard-padded multiplicative upper",
+  "scope": "sharp worst quadratic coefficient exists and effectively approximable by finite rational motif LPs; 11/162<=C<=1/6, no exact value claim",
+  "dependency_sha256": "1cb9c21fe2bfd7629480825d257f63fc6a14b4ab62691f332c5e4705698dd82c",
+  "files": [
+    {
+      "file": "check.py",
+      "bytes": 2980,
+      "sha256": "39f7928db70539c8607877587cff0fd69aa8925b6925ded57bff27235f0a05a4"
+    },
+    {
+      "file": "literal-result.txt",
+      "bytes": 313,
+      "sha256": "dd7393adc6e693b90cecd47b94d98a3db5f54f625954c183b6555c91147a014d"
+    },
+    {
+      "file": "motifs.json",
+      "bytes": 165,
+      "sha256": "a118d0c061fb3116cce72cd93132b36659318ce5dbb8f1b57753f802be4ffd33"
+    },
+    {
+      "file": "proof.md",
+      "bytes": 13968,
+      "sha256": "825c3337dbaebc8f93e165427687ce1fc3581ecc5e392ed0bc5405102e2325ae"
+    }
+  ],
+  "results": {
+    "bAA": 9,
+    "bBB": 9,
+    "bAB": 13,
+    "packing_density": "11/162",
+    "cases": [
+      {
+        "m": 1,
+        "n": 18,
+        "pack": 13,
+        "strict_pair_controls": 13
+      },
+      {
+        "m": 2,
+        "n": 36,
+        "pack": 70,
+        "strict_pair_controls": 70
+      },
+      {
+        "m": 3,
+        "n": 54,
+        "pack": 171,
+        "strict_pair_controls": 171
+      },
+      {
+        "m": 5,
+        "n": 90,
+        "pack": 505,
+        "strict_pair_controls": 505
+      }
+    ],
+    "small_lattice_controls": 126
+  }
+}
