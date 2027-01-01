@@ -1,0 +1,43 @@
+{
+  "status": "PROVED general ordinary fixed-circle B5 feasibility exact finite homotopy class CSP; canonical branch skeleton, equivariant hyperbolic cover rectangle sufficiency, finite ribbon spine reduced-word test, exhaustive n≤6 actual all allowed signs and all one/two layouts. No general polynomial time claim.",
+  "files": {
+    "proof.md": {
+      "bytes": 40277,
+      "sha256": "2df9535af741daf7b7ebcd21f86c3df1687f80a6e732eec167b3dde16e58b02e",
+      "public_parts": [
+        "proof.md"
+      ]
+    },
+    "replay.js": {
+      "bytes": 140844,
+      "sha256": "19ae7122f19a0f7bd2188b7ff7cb1048f0369803f513c374fde3b3b62fc17496",
+      "public_parts": [
+        "replay.js.part1",
+        "replay.js.part2"
+      ]
+    },
+    "small.json": {
+      "bytes": 40505,
+      "sha256": "28cc22ccd1efd2d77017d078d1f96c61af9e4fa99ec7d33f754385b8ebfe34cb",
+      "public_parts": [
+        "small.json"
+      ]
+    },
+    "default.json": {
+      "bytes": 40511,
+      "sha256": "8d61e3dee838f3358e4c0d234954a317c85811df2230fa70a5c323621bbbb131",
+      "public_parts": [
+        "default.json"
+      ]
+    },
+    "exact6.json": {
+      "bytes": 25073,
+      "sha256": "85dc2285a142e0c09f5385214833cfa47d7244b0c3d66cc59577f792c7ad10ed",
+      "public_parts": [
+        "exact6.json"
+      ]
+    }
+  },
+  "reconstruct": "cat replay.js.part1 replay.js.part2 > replay.js; node replay.js small; node replay.js default; node replay.js exact6",
+  "native": "Root all three MATCH, exact raw hashes before publication."
+}
