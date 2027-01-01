@@ -1,0 +1,5 @@
+# EXT-017 — exact sphere p=4 VR subcase of Adams–Mémoli–Moy–Wang Q5
+
+Status: complete exact all-scale answer for the fourth-power VR portion with Euclidean chord distance, not the entire Q5. Internal analytic proof audit passed. Primary: *The persistent topology of optimal transport based metric thickenings*, AGT 24(1) (2024), [arXiv:2109.15061v3 §9 Q5 PDF p48](https://arxiv.org/pdf/2109.15061#page=48), asking p≠2 VR and Čech sphere topology and connectivity.
+
+For unit S^{k−1}, V_R has sphere homotopy type at every strict 0<R≤[4(1+1/k)]^{1/4}, and becomes contractible above. For closed convention equality enters contractible phase. Actual Dirac and normalized mean give low phase equivalences, finite+completed both. The fourth-power pair energy depends only on first/second moments, and a continuous finite Lorentz-isotropic rank-one section of the moment body followed by exact fixed-mean purity optimization gives the theorem. This is not a negative-type consequence; p4 chordal sphere of k≥2 fails conditional negative definiteness. [Proof](../T16095-c5-sphere-p4-vr-all-radii/proof.md). Čech4, other p, and geodesic metric are not asserted here, no priority claim.

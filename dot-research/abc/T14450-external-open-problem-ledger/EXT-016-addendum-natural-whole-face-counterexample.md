@@ -1,0 +1,3 @@
+# EXT-016 boundary: natural whole-face VR model can fail outside negative type
+
+T16090 gives an exact family on 2m labels with within-pair distance √3 and between-pair distance 1 at p=2. The actual VR metric thickening contracts linearly to uniform for 1+1/(2m)<R²<3/2, whereas its maximal wholly-contained simplicial subcomplex is the crosspolytope boundary S^{m−1}. The general negative-type restriction for that natural construction is essential. This does NOT refute the published weaker Q8, which asks for equivalence to some subcomplex; a contractible example can trivially have some contractible subcomplex. [Proof](../T16090-c5-nonnegative-type-whole-face-model-counterexample/proof.md). No claim of complete general Q8 solution or refutation.
