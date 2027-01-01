@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed true guard allowance scaling, two-transverse-line displacement parallelogram, shared-offset Minkowski zonotope for all fixed r, volume formula and full-stock necessity/sufficiency; verified true factorial expectation, L1 measurable-density translation, partial/all-demand shared-center overlap exponents and rare matching loss. Native output and all recorded hashes match (six actual guard banks, 18 interior feasible and 12 exterior infeasible, 11,276 exact partition comparisons, 171 determinant controls). The intensity is for a fixed regular separated r-color physical bank, not the full global critical slope or finite-Λ optimum.

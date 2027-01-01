@@ -1,0 +1,24 @@
+{
+  "schema": "c4-critical-concurrence-zonotope-v1",
+  "scope": "Regular separated-color physical bank; exact local edge intensity at every fixed-r critical scale, first rare matching coefficient; global finite pressure open.",
+  "dependencies": [
+    "c4_critical_power_window_hereditary_pair_reduction_final",
+    "c4_power_staircase_separated_scale_transition_final",
+    "c4_global_power_guard_plateau_staircase_final"
+  ],
+  "native": "python check.py",
+  "files": {
+    "proof.md": {
+      "sha256": "47565f663028d425ce994895a5657e3555e2a99b0122772fd02bd615211c44ff",
+      "bytes": 24684
+    },
+    "check.py": {
+      "sha256": "527a9a81bd8cb1af782ac50b23b14fb115320c4b063b2f36437b7d203c2bc8cc",
+      "bytes": 11643
+    },
+    "result.txt": {
+      "sha256": "f9e7530e64d676116c04c1e72ae6cb700c3726a4c005b39e269786dc7052ee2d",
+      "bytes": 34
+    }
+  }
+}
