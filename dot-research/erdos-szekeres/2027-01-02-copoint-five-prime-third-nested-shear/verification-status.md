@@ -1,0 +1,1 @@
+Root independently reviewed the nested-base maps and the explicit extra-child face cases, then ran the exact checker in a fresh directory. The full JSON matches the archived control. Scope: this actual five-root one-way prime, not all five-root two-way primes.
