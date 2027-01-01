@@ -1,0 +1,3 @@
+# Root independent review
+
+All four frozen payload hashes and original manifest SHA-256 match before repository-path normalization. Both full and small independent native replays matched byte for byte, including 428,400 explicitly constructed augmentations. The bend inequality is immediate from comparing the last cap edge with the first cup edge. Maximum-coverage tie breaking removes every rank-one omission via a zero score extreme insertion; the n−q independent actions then have total integer extras at least n−2q. The general jump and high-range dyadic bounds apply to optional F without the F=C hypothesis, and full-cover C separately. They do not imply the absolute uniform path-dual inequality at the initial high-q scale or the lower range q<n/3. No general ES claim.
