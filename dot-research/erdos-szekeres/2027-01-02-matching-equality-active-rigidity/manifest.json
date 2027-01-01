@@ -1,0 +1,30 @@
+{
+  "title": "Active matching equality dyadic rigidity and exact failure of M-partner sibling collapse",
+  "status": "proved active equal-word pair; exact all-size M-specific collapse counterfamily",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "830ecadae0b24217051ea0aee0b9607d181a3aa6fb4822d126b6aee9b549bbd9",
+      "bytes": 8369
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "db71039d1d5aef81baff937995b0216438d032317cf02bdeb413cc5be9846bb3",
+      "bytes": 7806
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "a9036657fac89aedc3e93efa3df15b297806395b5f01f855c8e3d63239ff0473",
+      "bytes": 264
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "6cc08e31b0c372744a7014122070642b1f8f0762c2b1503057920a40ddf2bf19",
+      "bytes": 276
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ]
+}
