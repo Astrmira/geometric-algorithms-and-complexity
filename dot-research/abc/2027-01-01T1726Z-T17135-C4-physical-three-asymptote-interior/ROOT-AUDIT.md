@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed physical directional quadratic inverse, hyperbola quartic guard identity, disjoint local support-radius splice and per-anchor full-oval outward/far outsider margins, equal atom mass and exact factor-32 raw pressure calibration, full weighted weak LP feasibility and necessary scalar marginals, variance uniqueness and density lower. T10435 actual full-physical weak transport result is essential for the whole-oval leading limit. All three hashes and exact native output match. Genuine physical singular optimum for this constructed oval only; no matching physical density upper or universal oval claim.

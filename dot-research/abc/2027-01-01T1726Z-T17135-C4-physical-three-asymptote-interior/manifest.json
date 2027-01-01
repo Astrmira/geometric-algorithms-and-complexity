@@ -1,0 +1,24 @@
+{
+  "version": "c4-physical-three-asymptote-interior-v1",
+  "scope": "Fixed C∞ real oval with exactly three distinct hyperbola pencils, explicit full-physical leading coefficient via T10435, unique regular interior singular pressure optimizer and density lower. No matching physical near-optimal density exponent claim.",
+  "files": {
+    "check.py": {
+      "sha256": "a2610cdab37ec84ac81fb0997b5cbda8ca71d8e135e236526bbcd1c65a88215c",
+      "size": 3719
+    },
+    "proof.md": {
+      "sha256": "c8c78e66934b77b7437abadc929c218fb766f45c49e76ce3ab65d2239abdbf01",
+      "size": 29337
+    },
+    "results.txt": {
+      "sha256": "66f024cd4500f5d7e7fd6ad61eb1dd935a495a72bac6c09a487ef21f73aa376d",
+      "size": 169
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "2026-12-31-T10435-c4-full-physical-weak-pressure-transport exact all-pair/all-outsider theorem",
+    "2026-12-31-T10120-c4-physical-pressure-lp-gap hyperbola calibration and local radius splice",
+    "c4_nonlinear_interior_singular_transport_final for comparison, not required in proof"
+  ]
+}
