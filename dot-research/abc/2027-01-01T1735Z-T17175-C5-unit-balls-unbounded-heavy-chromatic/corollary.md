@@ -1,0 +1,9 @@
+# Local and dual stabbed unit-ball corollaries
+
+The final proof actually allows both the data points and all witness centres to lie in arbitrarily small prescribed neighbourhoods of two fixed points at distance 1. Indeed as the circular-normal parameter ζ tends to zero, every rational unit vector n tends to (1,0) (all positive a values are fixed and finite). After sufficiently small ζ is chosen, letting the physical scale δ tend to zero sends all data to 0 and witness centres to (0,n_1,n_2), uniformly. Thus choose both scales small enough that all centres are as close as desired to (0,1,0), while data are as close as desired to 0, with all the strict signs retained.
+
+In particular every witness bounded unit ball can be made to contain the common point (0,1/2,0) strictly: at δ=0 its squared distance to (0,n_1,n_2) is 5/4-n_1, which is <1 for n_1>1/4, and the finite strict condition persists. So even the primal hypergraph family of stabbed unit balls in R³ has infinite heavy chromatic number. For the dual, take one unit ball centred at each original data point, and take the original witness centres as query points. By distance symmetry the incidence matrix of the original traces is the incidence matrix of the dual range problem (vertices are now these data-centred balls). Every data-centred unit ball contains the common point 0 for sufficiently small δ, so the dual of stabbed unit balls ALSO has infinite heavy chromatic number. The same strict exact-k hypergraph certifies both. A common similarity extends this statement to any fixed positive radius.
+
+This is not a claim about 2D stabbed disks; the construction genuinely uses all three physical coordinates with rank-one flattening.
+
+The independent 90-point actual stock verifier checks all 171 spheres contain (0,1/2,0) strictly, and all 90 data-centred unit balls contain 0 strictly, in exact integer/radical arithmetic.

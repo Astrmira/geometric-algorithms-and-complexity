@@ -1,0 +1,51 @@
+{
+  "title": "Unit balls R3 unbounded heavy coloring: parabolic recursion / fixed exact radius",
+  "scope": "All c,k analytic proof. Native actual graph3 k2 non3colorable 90-site 171 strict exact unit balls; all raw signs independently checked, both common stabbings. k3 depth companion to follow.",
+  "replay": "Reassemble raw JSON as above (original SHA and bytes in files), run independent-verify.js with those arrays or run node root-replay.js to regenerate and verify all counts, exact physical hashes and independent raw sign check.",
+  "files": [
+    {
+      "name": "proof.md",
+      "sha256": "28bd89e183da66756a0823c94cb5afb1959f022642453d6e051dd64718d2e5f6",
+      "bytes": 17552
+    },
+    {
+      "name": "corollary.md",
+      "sha256": "6cf03f74bc4744ac9cd723feddf575560e61a08859518618fa6738c48c1be883",
+      "bytes": 1905
+    },
+    {
+      "name": "control.js",
+      "sha256": "2e27d2e0b709ee1583c100d61cb63ab380dc6b7fdf9b2e789f6b34c20b839f18",
+      "bytes": 13090
+    },
+    {
+      "name": "parameters.json",
+      "sha256": "0182eb3ee69bd346b381d0fa71ca3e6497655f2dfd38b242ad6fb475057b9c4b",
+      "bytes": 39
+    },
+    {
+      "name": "result.json",
+      "sha256": "9658e32d482c71a9eba5ea05b79f10fa996bdaf5fd04845aa5c27cf695a92ff6",
+      "bytes": 729
+    },
+    {
+      "name": "physical-stock.json",
+      "sha256": "89662d4a8ce384607383f478423c0fcf38527b6bc39c6478e247123159923b1b",
+      "bytes": 98097
+    },
+    {
+      "name": "physical-unit-balls.json",
+      "sha256": "1b51cf5588fbb6ec3ac9022f2818fcdb14bbef7fb6b735426a9408e0f494b6a0",
+      "bytes": 216835
+    },
+    {
+      "name": "independent-verify.js",
+      "sha256": "f7e7fdf4347f461c59418aa3e3f449e86df6f8ee1535ea31f53d02a8ddb18392",
+      "bytes": 2641
+    }
+  ],
+  "rawAssembly": {
+    "physical-stock.json": "Concatenate stock-00.json.part through stock-04.json.part in numeric order without separators",
+    "physical-unit-balls.json": "Concatenate balls-00.json.part through balls-10.json.part in numeric order without separators"
+  }
+}
