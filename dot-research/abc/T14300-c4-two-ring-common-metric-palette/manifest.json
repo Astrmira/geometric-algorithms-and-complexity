@@ -1,0 +1,74 @@
+{
+  "format": "C4 ordinary SPD metric palette two-ring n/4 upper v1",
+  "scope": "m(n)<=ceil(n/4) strict common metrics per layer, arbitrary finite n>=5, GP via perturbation",
+  "source": "Dillencourt, Eppstein, Hirschberg 2000 geometric thickness two-ring straight-line upper (not their metric theorem)",
+  "counts": {
+    "stocks": 9,
+    "vertices": 216,
+    "metrics": 54,
+    "covered_pairs": 2964,
+    "strict_outsider_checks": 87768
+  },
+  "stocks": [
+    {
+      "file": "stock-04.json",
+      "bytes": 2674,
+      "sha256": "f33d24230539824d8c3adfce1a05eb50c3f970c78c63407ff392a406e33022ab"
+    },
+    {
+      "file": "stock-06.json",
+      "bytes": 5902,
+      "sha256": "f02c5bbc2f68ee7fb82d1a7bca8e20c4ea9c7342b0d48f48a8acfc363a71d70c"
+    },
+    {
+      "file": "stock-08.json",
+      "bytes": 7155,
+      "sha256": "7115c8b819258e402aa50d597776f2b7410ffbb6ba09e9927e5bdc0b795ee118"
+    },
+    {
+      "file": "stock-10.json",
+      "bytes": 11669,
+      "sha256": "8ca0f89b3f03344470367d3324b8ad1619690a3a305529133b9c764ba6aeed11"
+    },
+    {
+      "file": "stock-12.json",
+      "bytes": 11680,
+      "sha256": "5e3bdd5d3b359e3df879aa751da555713b6394482711cbeb7f88ca25e93f0ab9"
+    },
+    {
+      "file": "stock-14.json",
+      "bytes": 16793,
+      "sha256": "e0f7586dfe614e840e345b1af20cbd43d70429a82952cd77cb72b279965cb932"
+    },
+    {
+      "file": "stock-16.json",
+      "bytes": 17491,
+      "sha256": "7320f1935c5c9876e6619c06919084044860f8362b5c6bd0012e82497e2619eb"
+    },
+    {
+      "file": "stock-18.json",
+      "bytes": 21265,
+      "sha256": "2ba27037beb455cc2796bbf9f91d10b7855499caaf7431abdf49d2ac12797ef9"
+    },
+    {
+      "file": "stock-20.json",
+      "bytes": 23208,
+      "sha256": "9452c0aa8a3adcc8333179b9219e72db2c53615e46978db9addd93765878f73e"
+    }
+  ],
+  "proof": {
+    "file": "proof.md",
+    "bytes": 10388,
+    "sha256": "ce7b17be4d2466f29b5422795b9db373b828435088f601092564a1a3337f84a7"
+  },
+  "checker": {
+    "file": "check.py",
+    "bytes": 3145,
+    "sha256": "22f568db132c675eff7dd0c58eb32961ec1f557ee208501c21a72c09ee672a9a"
+  },
+  "literal_result": {
+    "file": "literal-result.txt",
+    "bytes": 1194,
+    "sha256": "4c2cf763db381f2a5eef6e33bef8862013fc39f4aa4427e857aa988e4f33a3d4"
+  }
+}

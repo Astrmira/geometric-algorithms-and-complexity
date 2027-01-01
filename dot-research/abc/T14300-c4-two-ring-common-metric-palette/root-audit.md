@@ -1,0 +1,3 @@
+# Independent root review
+
+All 12 source files match the frozen manifest (SHA256 01d41fbb9560a663b585f5a7a0b658becb6449cdd24304ee85ea50623d3c299f). Native Python exact-rational replay exit 0 reproduces every literal result line, with one additional final success sentinel. Replay SHA256 8b79cb6d7ab0be25dae074580984cd096cd7ff0f8847b6d32feb560a99470132. The two-ring construction uses common rank-one projection quadratic plus a common sufficiently small positive transverse coefficient per layer; strict inequalities allow ordinary SPD metrics and generic perturbation. The stated upper bound is not an exact minimum or a priority claim.
