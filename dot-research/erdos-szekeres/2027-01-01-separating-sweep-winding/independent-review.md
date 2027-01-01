@@ -1,0 +1,3 @@
+# Independent review
+
+Checked the affine-dependence sign equivalence, prefix ranges and continuous interpolation, chain-convexity argument, projective three-line obstruction, local degree-one lift and vanishing triangle cocycle (hence every closed walk), and relation to periodic difference constraints. Higher-Bruhat admissible packet-order theorem is previously established and explicitly attributed. Terminal ranks here both end at j, distinct from the notation in path_dual.md where v begins at i. Native `python3 check.py` matched `results.txt` byte-for-byte, and all four manifest SHA-256 digests exactly matched. Counts through 32 points and the 6-point minimal example concern short-terminal-rank/periodic-potential strategies only, not counterexamples to Erdős–Szekeres.

@@ -1,0 +1,25 @@
+{
+  "version": "final-v1",
+  "scope": "Real separating sweeps equivalence, strict projective inclusion, full-sweep winding invariance, minimum terminal-rank obstruction",
+  "files": {
+    "proof.md": {
+      "bytes": 24000,
+      "sha256": "736d0b00ef5a2e598a1e0d0534b987f7d6d0cfdf67d2f0f88414e43ae24c396d"
+    },
+    "check.py": {
+      "bytes": 8242,
+      "sha256": "a41fd2d1146048a541ab7b330e0d0680195d496631772559115d9b4af4906a48"
+    },
+    "results.txt": {
+      "bytes": 1139,
+      "sha256": "7bdbd4a2518c41a38d9fb998b88f7fb000cbb5d53842351632860fe12cb281a6"
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "main experiments/erdos_szekeres_20261231/README.md, periodic.py, verify_shortcuts.py, binary.py, shadow_finite.md",
+    "G.M. Ziegler, Higher Bruhat orders and cyclic hyperplane arrangements, Topology 32 (1993), 259–279",
+    "S. Felsner and H. Weil, Sweeps, arrangements and signotopes, Discrete Applied Mathematics 109 (2001), 67–94",
+    "Felsner's author text Theorem 6.16 and Proposition 6.19 as linked in proof"
+  ]
+}
