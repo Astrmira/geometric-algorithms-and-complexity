@@ -1,0 +1,1 @@
+Independent native verified all 100 actual 22-center GP coordinate profiles, each admissible E/F and exact full Pascal identity. Degree and C-height histograms match. The x-slice discovery search is finite and not an exhaustive second-insertion exclusion; complete physical profiles are included.
