@@ -1,0 +1,153 @@
+{
+  "banks": [
+    {
+      "k": 2,
+      "n": 32,
+      "f": 16,
+      "pairs": 96,
+      "designScale": [
+        "1",
+        "4"
+      ],
+      "eSteps": 2,
+      "dsSteps": 3,
+      "ds": [
+        [
+          "5",
+          "4"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "tau": [
+        "1",
+        "64"
+      ],
+      "tauSteps": 6,
+      "outsiderCount": 448,
+      "poleCount": 16,
+      "delaunay": {
+        "margins": 448,
+        "projectionOrientations": [
+          16,
+          0
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "n": 108,
+      "f": 81,
+      "pairs": 486,
+      "designScale": [
+        "1",
+        "8"
+      ],
+      "eSteps": 3,
+      "dsSteps": 5,
+      "ds": [
+        [
+          "11",
+          "8"
+        ],
+        [
+          "21",
+          "16"
+        ],
+        [
+          "19",
+          "16"
+        ]
+      ],
+      "tau": [
+        "1",
+        "64"
+      ],
+      "tauSteps": 6,
+      "outsiderCount": 8424,
+      "poleCount": 81,
+      "delaunay": {
+        "margins": 8424,
+        "projectionOrientations": [
+          81,
+          0
+        ]
+      }
+    },
+    {
+      "k": 4,
+      "n": 256,
+      "f": 256,
+      "pairs": 1536,
+      "designScale": [
+        "1",
+        "16"
+      ],
+      "eSteps": 4,
+      "dsSteps": 7,
+      "ds": [
+        [
+          "45",
+          "32"
+        ],
+        [
+          "89",
+          "64"
+        ],
+        [
+          "87",
+          "64"
+        ],
+        [
+          "85",
+          "64"
+        ]
+      ],
+      "tau": [
+        "1",
+        "64"
+      ],
+      "tauSteps": 6,
+      "outsiderCount": 64512,
+      "poleCount": 256,
+      "delaunay": {
+        "margins": 64512,
+        "projectionOrientations": [
+          256,
+          0
+        ]
+      }
+    }
+  ],
+  "generic": {
+    "n": 32,
+    "epsilon": [
+      "1",
+      "2147483648"
+    ],
+    "steps": 31,
+    "siteFour": [
+      20826,
+      0,
+      15134
+    ],
+    "liftFive": [
+      127111,
+      0,
+      74265
+    ],
+    "lower": {
+      "margins": 448,
+      "projectionOrientations": [
+        16,
+        0
+      ]
+    },
+    "sphere": {
+      "outsiderCount": 448,
+      "poleCount": 16
+    }
+  }
+}
