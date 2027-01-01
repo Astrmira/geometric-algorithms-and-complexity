@@ -1,0 +1,1 @@
+Explicitly UNPROVED local universality conjecture. Planar empty-cell smoothness proved T12060/T12105; no 3D arbitrary singular realization or actual stress witness established by this conjecture. Distinct from APT global realization-space homotopy universality; no priority claim.
