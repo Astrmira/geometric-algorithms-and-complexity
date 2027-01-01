@@ -1,0 +1,30 @@
+# A3 exact MST-residual topological envelope conjecture (2027-01-01)
+
+**Status: bold, falsifiable conjecture; not an established theorem.** It is an independent structural hypothesis about the original Euclidean-length planarity question. It is not a Delaunay-only repair statement and not a unit-edge bound.
+
+For a finite distinct planar stock P with no three sites collinear (arbitrary nearest/distance ties allowed), let G be any strictly navigating undirected graph on P. Let T be a chosen complete Euclidean MST. Delete the original G bridges to obtain components K, containing G_K=G[K]. Each such original bridge lies in T and no other T edge crosses its cut, so T_K is a complete local MST. Put β_K=|E(G_K)|−|K|+1, R_K=W(G_K)−W(T_K)≥0. Set f(0)=0 and f(b)=max{2,b} for integers b≥1.
+
+**Strong/local conjecture.** There is a single plane strictly navigating graph J on the original sites, preserving EVERY original G bridge cut (retaining each such bridge and no new cross-cut edge), such that simultaneously for all original blocks K,
+                       W(J[K])−W(T_K) ≤ f(β_K) R_K.
+It is intentionally *not* required to contain the whole T or original Gabriel/Delaunay edges: preserving those extra geometric segments could be a stricter problem. The local statement is for every arbitrary originally navigating G, not only one global length optimum, and must satisfy all external true-target rows, not just internal-block targets.
+
+**Weaker/global consequence, separately conjectured.** Let U_opt and C_opt be true unrestricted and plane length optima, W_T the complete MST weight. At any integer β≥1 among unrestricted length-optimal graphs (or take the minimum such β), if U_opt>W_T, the worst possible ratio
+                     (C_opt−W_T)/(U_opt−W_T)
+over stocks with that β is exactly max{2,β} as a supremum. At β=0, C_opt=U_opt=W_T. The strong statement would give this upper by summation and f(β_K)≤f(Σβ_K); but the global consequence might hold even if some arbitrary-G cut-preserving local version is false. Do not conflate the two quantifier sets.
+
+## Why this is a deep structural conjecture rather than a renamed open constant
+
+It predicts an exact universal topological price law on arbitrary geometry, with a special isolated-cycle coefficient 2 and a linear envelope of leading coefficient exactly 1 for all larger independent-cycle counts. It says that length spent to eliminate crossings can be amortized once per cycle degree of freedom, even while the geometry admits arbitrarily many sites, arbitrarily extreme scales, nearest ties, potentially crossing shortcuts, two non-Delaunay edges per cycle, and arbitrarily costly replacement if one imposes the globally Delaunay-only library.
+
+In particular it predicts that useful original shortcuts are not individually independent repair debts: paying all rows for multiple mutually crossing shortcuts must reuse a global geometric mechanism, yielding exactly the local cycle count, not a sum of individually worst repair factors. The bridge-cut formulation asks for compatibility with all external targets simultaneously. The natural baseline is the physical complete MST (rather than the mandatory-nearest set, whose weight under ties can exceed MST and hide divergences). A proof would explain the genuinely observed linear worst-order phenomenon without dimensional packing constants, and give an exact phase at β=1. A real counterexample to the local statement must exhibit an unavoidable geometric/price interaction across endpoints within a block, not merely an expensive Delaunay-restricted repair. A real counterexample to the global consequence must exhibit true unrestricted and true plane optima at one fixed β exceeding the proposed residual ratio.
+
+## Existing rigorous context (not proof of the conjecture)
+
+- T11235-a3-cycle-tax-leading-one-lower, and the F-compatible variant T11730-a3-visible-residual-linear-sharp: actual unique length-optimal stocks and true plane optima approaching ratio β for every β≥2. For the latter, the complete MST is F+ab, so the same old physical family tends to β even after MST subtraction (A3-MST-subtracted-linear-cycle-tax, lower supplement). These are genuine sharp lower *order and coefficient* witnesses for this proposed envelope.
+- A3-MST-contained-cycle-block-sharp-two: exact local factor 2 when each nontrivial block is singly cyclic and the original graph contains the complete MST. The earlier T11385/T11455 nearest-tree sharp family witnesses 2. Singleton cycle blocks can be numerous, separated by bridges; this does not settle interacting cycles within one block.
+- A3-unicyclic-missing-MST-lower-two: actual unique length-optimal eight-site graphs with β=1 and a missing complete MST edge, attaining limiting ratio 2 also in the previously uncontrolled subclass. A3-unicyclic-MST-residual-kappa currently gives its rigorously proved whole-plane upper κ=(10+2√19)/3≈6.239, not 2.
+- A3-MST-subtracted-linear-cycle-tax proves the general tie-safe cut-preserving local upper (1+128β_K) R_K, using old T11070/T11180 simultaneous high-lift repair and new MST weighted charging. A3-MST-forced-plane-length-tax additionally can prescribe the entire T at slightly larger coefficient. Neither supplies the conjectured sharp envelope.
+- T11175's earlier exact topology law and the new all-MST nondecreasing-price charging theorem show selected non-RNG/non-Gab/non-D edges use at most twice the original cycle surplus, in count and (new theorem) their length. This is an original-edge attribution, not a constant-cost plane replacement theorem.
+- A3-fixed-four-Delaunay-residual-unbounded gives actual four-point U=C and unbounded Delaunay-only residual ratio, so replacing by the global Delaunay triangulation is not a valid proof route for this conjecture.
+
+This is not a statistical extrapolation or claim that current data establishes the upper. Even the β=1 missing-MST exact factor two remains an open rigorous question. The proposed complete envelope prioritizes a natural global structural prediction; discovery need not have an existing proof mechanism. 
