@@ -1,0 +1,3 @@
+# Independent mathematical and native audit
+
+Manifest and all source digests matched. Native exact exhaustive Node replay parsed MATCH. Primary Boissonnat–Lieutier–Wintraecken 2019 metric distortion and closed subreach-ball topological ball Proposition 1 independently confirmed (https://link.springer.com/article/10.1007/s41468-019-00029-8). Reviewed Fenchel/arclength span, open shrink, cyclic greedy upper, periodic monotone winding and exact integer ratio minimum, strict equality only closed s=1, balanced special start labels and literal round-circle ordinary balls for all attainable branches. All curves/stocks within stated single connected closed C2 curve subreach restricted family; not unrestricted H(16,3).

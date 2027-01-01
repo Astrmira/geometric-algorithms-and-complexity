@@ -1,0 +1,27 @@
+{
+  "status": "proved exact physical extremal theorem; independent finite combinatorial replay",
+  "scope": "single connected C2 closed curve; true ordinary open or closed radius <= rho reach; exact k-trace hitting",
+  "files": {
+    "proof.md": {
+      "sha256": "fd4c52438c6bb582c1ad8413698f325d67257894afcbc83b4a67589081cd84c9",
+      "bytes": 18916
+    },
+    "verify.js": {
+      "sha256": "3c86a8b71f2bfdd93f7148d5278fb0609b9816a81855206a0f4638b021c146d9",
+      "bytes": 2670
+    },
+    "expected.json": {
+      "sha256": "71a1241148ac77526af11258c35bbbc062399ae66c0c09824d3d4cf2cf85492c",
+      "bytes": 2253
+    }
+  },
+  "control": {
+    "nondivisible_cases": 86,
+    "starting_label_banks": 1389346,
+    "forcing_banks": 467103,
+    "periodic_orbits": 492282,
+    "ratio_equality_orbits": 341116,
+    "balanced_controls": 86
+  },
+  "source": "Established BLW 2019 reach metric and ball-topology facts credited in proof; new exact finite combinatorial/physical threshold."
+}
