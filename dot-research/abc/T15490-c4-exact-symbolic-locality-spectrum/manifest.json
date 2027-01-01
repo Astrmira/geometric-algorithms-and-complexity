@@ -1,0 +1,24 @@
+{
+  "title": "C4 exact symbolic locality spectrum theorem and heterogeneous arity product law",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 16222,
+      "sha256": "84b5042e20554a790081f26483b1fa26b21ab6819c7590a7fe9248f25aaa9443"
+    },
+    "check.py": {
+      "bytes": 8331,
+      "sha256": "d377bfb2b6ac955c5608d2e9cde07eaa43dc99f71e2f6c90a63a02eebc94a542"
+    },
+    "results.txt": {
+      "bytes": 716,
+      "sha256": "a180b9571211b6a996b63aac8a263c412f159d4af02bd83d46cd7bfc30616a70"
+    }
+  },
+  "dependencies": {
+    "c4_locality_support_symbolic_spectrum_final/manifest.json": "6491686fe09e3af15aed0ff390f7f2e91a5874ba2b25aa7ce9374eb3f83db",
+    "c4_higher_arity_sum_window_variational_v2_final/manifest.json": "b78c2c8eeb79d4b939b0f087ad2bae4067c01ade7ff3a59c3008ee1129225a67"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "proof of former SLS support-only high-arity exponent exactly −log eta for all fixed finite support and positive weights, iid and heterogeneous; dominant support max/run Cartesian length bound polynomial factors; heterogeneous supports product rates; Gamma1=1; SYM fixed finite prefactor and SC joint scaling remain open"
+}
