@@ -1,0 +1,51 @@
+{
+  "name": "b3-connected-component-vector-orbit-detection-1309",
+  "status": "PROVED information-theoretic strong detection at c>=1.309 in original B3. Exact four-round marginalization and connected component vector orbits with spanning-tree conditional MI lower bound, not efficient detector.",
+  "dependencies": [
+    {
+      "file": "b3-fixed-count-one-round-peeling-core-orbit-detection-1334-manifest.json",
+      "sha256": "272e9e6d15534ac44a92a62327632afc9583d1f919e478ad8a8084e78ce2f0ca"
+    },
+    {
+      "file": "b3-four-round-greedy-core-orbit-detection-13294-manifest.json",
+      "sha256": "5cc2e947178bebe3a27a49082e80c20c1008c3f5f34119edbfb0b5fbe5989ca4"
+    }
+  ],
+  "assembly": [
+    "node certificate.js",
+    "node simulate.js small",
+    "node simulate.js default"
+  ],
+  "files": [
+    {
+      "name": "b3-connected-component-vector-orbit-detection-1309-proof.md",
+      "sha256": "04206afcc226286a032fda5f347c5c1748b5c5bdfa6037ac86562c8bc07748d2",
+      "bytes": 21958
+    },
+    {
+      "name": "b3-connected-component-vector-orbit-detection-1309-certificate.js",
+      "sha256": "60c01f0a8f56ecb17d80ab51a72aff326a10bc094fb69f08cbd2ccd8cb719cc4",
+      "bytes": 7622
+    },
+    {
+      "name": "b3-connected-component-vector-orbit-detection-1309-certificate-native.json",
+      "sha256": "61ecd9c2c0c8c7baaeecd491c46ee288e4ea0f9d2b75332152a300c62780763d",
+      "bytes": 4551
+    },
+    {
+      "name": "b3-connected-component-vector-orbit-detection-1309-simulate.js",
+      "sha256": "bf1a0a852c04916cc956a423c1ffc9e611f6be9b34db0e36d69cf77755c7fdd0",
+      "bytes": 7143
+    },
+    {
+      "name": "b3-connected-component-vector-orbit-detection-1309-simulate-small.json",
+      "sha256": "66e0ad708c4067acc9bcd0f7a6f77d36dc6f5d4dacdf48b71a0880dfee0ade38",
+      "bytes": 4377
+    },
+    {
+      "name": "b3-connected-component-vector-orbit-detection-1309-simulate-default.json",
+      "sha256": "6386dda3469875090708dae0c1f9806713c907da014f6f4ad7ebefc4147902a6",
+      "bytes": 8855
+    }
+  ]
+}
