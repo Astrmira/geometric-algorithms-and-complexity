@@ -1,0 +1,30 @@
+{
+  "title": "C4 exact finite four-flag guillotine potential C<=17/182",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 11339,
+      "sha256": "b1e01b9f40793cbd1db79286b2f37e5f8d91629447225410309da2977df8f850"
+    },
+    "check.py": {
+      "bytes": 6580,
+      "sha256": "945963f923d8a85b1843a2024466032c3af41b9f9a51e9a1f772a0efa28f02d6"
+    },
+    "potential.json": {
+      "bytes": 5185,
+      "sha256": "aa14b2f5848f13a0931503a030555303abf42586a437e54256ba64a6a1fc9ea7"
+    },
+    "results.txt": {
+      "bytes": 521,
+      "sha256": "f737c9a85bd55f291dd4087e8e39c8bbbcbfc2989c495ef52cd5a7b1cb74d120"
+    }
+  },
+  "dependencies": {
+    "c4_width_debt_separator_upper_final/manifest.json": "e2342c9d9e0f253231b1cd36c0b166ee871398d3848cc151ac5a83e05e57af19",
+    "c4_blocking_leaf_guillotine_upper_final/manifest.json": "66194f0766c2525aff6b4761693405d71622d6d6603d1bf09089b08050de1b02",
+    "c4_higherjet_stationary_tuning_global_gap_final/manifest.json": "83c0349cbf19ae53d905ee878db950f3a08278db55319eead743ca241344dd44",
+    "c4_hierarchical_triple_type_lower_final/manifest.json": "9e1169601b72da6957697fc78b97862017b814449dd12e76518043c7eee4bb40"
+  },
+  "execution": "python3 check.py; compare results.txt (standard library only)",
+  "scope": "all physical consecutive-neighbor interval packs; finite quotient 275 states and exact rational potential; P<=17/91 padded area-73/91; C<=17/182; abstract grammar exact K threshold is not physical lower bound; global analytic strict gap improved"
+}
