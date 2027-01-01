@@ -1,0 +1,41 @@
+{
+  "scope": "Exact height-aware d1 sector high-surplus and no-isolated phase, low-surplus conjecture explicitly open.",
+  "files": {
+    "proof.md": {
+      "sha256": "6af83278f5da235534ac289c62a719df2f7c4b6621865e140f817f1bb3d23c4c",
+      "bytes": 9850
+    },
+    "input.json": {
+      "sha256": "f9a24c5ec7892fa7995d536669128f6c5232acf3796addb228b7bd2f8977c89d",
+      "bytes": 99851
+    },
+    "results.json": {
+      "sha256": "241d18df7e2a706d51a34dd942715b93580db4453cf7b505b1af0f84324c4c04",
+      "bytes": 201
+    },
+    "verify.py": {
+      "sha256": "1d3b34fe67bd57e5a6b19646c4deaac137eb43d4e06e1b609f5651866f1c501c",
+      "bytes": 4699
+    }
+  },
+  "input_reconstruction": {
+    "method": "Concatenate the raw UTF-8 text chunks in order without any added newline, save as input.json before verify.py.",
+    "chunks": [
+      {
+        "file": "input-part-0.txt",
+        "sha256": "79df6b74e33d1c80993f72d10accdb8ad2c8273e7c9b84ef22bbcbe6d9e3dd46",
+        "bytes": 40000
+      },
+      {
+        "file": "input-part-1.txt",
+        "sha256": "e5d2dd01f8c362b35c042ee4a73fafc6542e1a8f87fff31b1540208e3cfc9233",
+        "bytes": 40000
+      },
+      {
+        "file": "input-part-2.txt",
+        "sha256": "24b2bd18b14edcf6c262d1bb705bc405b4e1be5abdb91bad7ca196cf9bf6a588",
+        "bytes": 19851
+      }
+    ]
+  }
+}

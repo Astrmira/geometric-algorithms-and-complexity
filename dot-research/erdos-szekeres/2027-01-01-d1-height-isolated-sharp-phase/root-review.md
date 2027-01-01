@@ -1,0 +1,3 @@
+# Root independent review
+
+All frozen payload and manifest SHA-256 values match; reconstructed input.json has the exact concatenated SHA. Independently ran verify.py, exact PASS for 88 sharp real stocks and 200 arbitrary d1 stocks (1,972 points, 85,063 orientations, 439 duplicate ideal classes, 727 level checks). The upper bounds derive from repeated ideal classes in the smaller rectangle and real C-order source/sink/middle antichains; neither assumes a layered input. The cap-center construction attains the high-surplus regime and earlier z=0 regime; h=1 is separate. Low surplus with general height/isolated constraints is still a conjecture. For replay, concatenate the three input-part-*.txt files in lexical order as input.json and run python3 verify.py.
