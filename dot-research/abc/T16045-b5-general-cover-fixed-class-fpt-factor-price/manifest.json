@@ -1,0 +1,40 @@
+{
+  "name": "b5-general-cover-fixed-class-fpt-factor-price",
+  "status": "PROVED FPT in b exact paid price for specified feasible filled homotopy assignment, all branches; not global class search",
+  "dependencies": [
+    {
+      "file": "replay.js",
+      "sha256": "247cd4829fe48173d4eb198635f5349cf76a033e07c32b732c69849e57d1caed",
+      "folder": "../T15895-b5-two-branch-annular-exact-price/"
+    },
+    {
+      "file": "general.js",
+      "sha256": "926e20aa077895474d4cb37ec77744f3c7deccb1d86139ff06a2cf9097ab46ab",
+      "folder": "../T16025-b5-general-cover-fixed-class-exact-price/"
+    }
+  ],
+  "assembly": "node general-factor.js small replay.js general.js > small.json; node general-factor.js large replay.js general.js > large.json",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 27221,
+      "sha256": "b1b56eb0e33774d841821a5e1e3fdda8eff6d00db53cdcb7d35e1d0d5388af46"
+    },
+    {
+      "name": "general-factor.js",
+      "bytes": 15095,
+      "sha256": "d94da6e168168fb04186bbfe10032b73fc39231091e31c1f90f8a4016acb63df"
+    },
+    {
+      "name": "small.json",
+      "bytes": 1603,
+      "sha256": "416cb35556aada1d0d216b1dcd41d46d4baca0c448f87e910a5456c48fb8d45f"
+    },
+    {
+      "name": "large.json",
+      "bytes": 9142,
+      "sha256": "98b68e344b2f2681d4f234a78cae0fafb66278649091189f4f2fb0f760a1b533"
+    }
+  ],
+  "root_replay": "small and large MATCH"
+}
