@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed exact near-adjacent vertex insertion, complement singleton cap cases, reverse ear removal and weak compactness, generic rational avoidance of triple concurrence and open phase consequences. Preserved large integer JSON as raw text. Complete native standard-library result matched replay.json (21 actual splits, 2,434 equalities, 118,272 signs). All m≥13 integer-gap existence is deductive via reverse limit, not a claim each sampled split's integer nonfeasibility was exhaustively retested. Universal continuous feasibility remains open.
