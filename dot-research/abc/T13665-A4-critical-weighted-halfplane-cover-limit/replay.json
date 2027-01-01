@@ -1,0 +1,139 @@
+{
+  "direct_small": {
+    "critical_vertices": 12,
+    "exact_systems": 787,
+    "m": 5,
+    "maximum": "10/3"
+  },
+  "replication": [
+    {
+      "k": 6,
+      "margin_vertices": 750,
+      "n": 20,
+      "pad": 0,
+      "t": 2,
+      "vertices": 180
+    },
+    {
+      "k": 10,
+      "margin_vertices": 750,
+      "n": 32,
+      "pad": 1,
+      "t": 3,
+      "vertices": 465
+    },
+    {
+      "k": 14,
+      "margin_vertices": 750,
+      "n": 44,
+      "pad": 2,
+      "t": 4,
+      "vertices": 880
+    },
+    {
+      "k": 10,
+      "margin_vertices": 9996,
+      "n": 36,
+      "pad": 0,
+      "t": 2,
+      "vertices": 612
+    },
+    {
+      "k": 16,
+      "margin_vertices": 9996,
+      "n": 56,
+      "pad": 1,
+      "t": 3,
+      "vertices": 1485
+    },
+    {
+      "k": 22,
+      "margin_vertices": 9996,
+      "n": 76,
+      "pad": 2,
+      "t": 4,
+      "vertices": 2736
+    }
+  ],
+  "traces": [
+    {
+      "m": 5,
+      "min_witness_cover": 5,
+      "patterns": 10,
+      "r": 3,
+      "vertices": 45
+    },
+    {
+      "m": 9,
+      "min_witness_cover": 9,
+      "patterns": 18,
+      "r": 5,
+      "vertices": 153
+    },
+    {
+      "m": 13,
+      "min_witness_cover": 13,
+      "patterns": 26,
+      "r": 7,
+      "vertices": 325
+    },
+    {
+      "m": 17,
+      "min_witness_cover": 17,
+      "patterns": 34,
+      "r": 9,
+      "vertices": 561
+    },
+    {
+      "m": 25,
+      "min_witness_cover": 25,
+      "patterns": 50,
+      "r": 13,
+      "vertices": 1225
+    }
+  ],
+  "weighted_nonuniform": {
+    "k": 29,
+    "n": 58,
+    "ratio": "2",
+    "vertices": 840
+  },
+  "weighted_vertices": [
+    {
+      "cases": 28,
+      "critical_vertices": 12,
+      "m": 5,
+      "maximum": "10/3",
+      "odd_support_vertices": 6,
+      "r": 3,
+      "supports": 21
+    },
+    {
+      "cases": 773,
+      "critical_vertices": 77,
+      "m": 9,
+      "maximum": "18/5",
+      "odd_support_vertices": 67,
+      "r": 5,
+      "supports": 439
+    },
+    {
+      "cases": 18142,
+      "critical_vertices": 522,
+      "m": 13,
+      "maximum": "26/7",
+      "odd_support_vertices": 508,
+      "r": 7,
+      "supports": 7775
+    },
+    {
+      "cases": 388068,
+      "critical_vertices": 3572,
+      "m": 17,
+      "maximum": "34/9",
+      "odd_support_vertices": 3554,
+      "r": 9,
+      "supports": 128895
+    }
+  ]
+}
