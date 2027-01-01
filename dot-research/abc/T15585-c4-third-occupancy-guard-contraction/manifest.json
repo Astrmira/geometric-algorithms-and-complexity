@@ -1,0 +1,24 @@
+{
+  "title": "C4 adjacent-two guard contraction and exact third-occupancy spectrum: CEP refuted",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 13595,
+      "sha256": "9f4bf1769e9d29af041f4851cd18d1c38ba9fadd0cb4c508886907e37a9e45c3"
+    },
+    "check.py": {
+      "bytes": 6633,
+      "sha256": "65d4f8e599ecacc7af7bb65ef5e33ee737bed759e341f3318c5c9bd3c99681ae"
+    },
+    "results.txt": {
+      "bytes": 1852,
+      "sha256": "d66c61f7160f8981f8b35f64bfb0f9702a52ebf75b08fe255b3fcc463f5bcba5"
+    }
+  },
+  "dependencies": {
+    "c4_secondary_critical_occupancy_prefactor_v2_final/manifest.json": "95108e0f8119ba9211a714fd127c66fe37b402769be7c83084832ee85ee11fa1",
+    "c4_exact_symbolic_locality_spectrum_final/manifest.json": "10477cba8a41580fd72f47dc27d128b98434890859aafa74630ffd8c0f02e148"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Ordered iid true Minkowski guard palettes; sharper prefactor upper; CEP original formula refuted for S={0,1,2,5} and {0,1,4}; complete 127 support q2..8 census z*=0, exact q9 counterexample z*=1/10; no universal polynomial lower or ellipsoid identity"
+}
