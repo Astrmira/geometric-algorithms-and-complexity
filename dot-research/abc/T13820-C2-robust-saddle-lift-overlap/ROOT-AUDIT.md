@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed full physical quadratic lift including UV−W, strictly positive mixture weights, Vandermonde rank determinant, convex-difference width and explicit perturbation radius. All file hashes matched. Complete native result byte-identical SHA-256 `8eca4d3f517b904e8fd7cb6d827e00256490c7725ddcf9ffc0db2dcedd88011c`. Scope tiny arbitrary independent perturbations of the raw stock/fixed affine image, not arbitrary real geometry. Depends on T13795.
