@@ -1,0 +1,5 @@
+# EXT-010 scope refinement: hereditary weighted linear nets and congruent R4 stars
+
+Status unchanged: **negative answer to the literal Problem 4.1** of Keller–Smorodinsky arXiv:2507.07269v2; not a new external ID or priority claim.
+
+[T15600 exact proof and native replay](../T15600-EXT010-weighted-congruent-R4-star/proof.md). In addition to T15320, the same K_m star hypergraph satisfies arbitrary-weight hereditary strong epsilon-net bounds in BOTH orientations: primal ≤4/(3ε) (sharp triangle by odd-cycle fractional edge-cover rounding), dual ≤2/ε (asymptotically sharp). Nonetheless its strong (2,2) transversal is ceil(m/2), unbounded. True congruent ordinary radius-two balls in R4 with explicit short-bit finite point witnesses realize the star incidence exactly. All balls contain origin, so weak ambient piercing is one for that construction; the earlier line-star example also has unrestricted line piercing lower. No R3 or hereditary duality 4.5 closure claimed. Root independent native MATCH 22,043 assertions.
