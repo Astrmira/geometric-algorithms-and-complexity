@@ -1,0 +1,3 @@
+# Independent audit
+
+Verified strengthened all-row retention lower count by Chernoff, deterministic arbitrary coloring bad-site bound and injective shift invalidation, same-color retained neighbors (true labels), row spacing for chosen color, class-specific five-minor bound, elementary measurable positive-area Remez via Fubini and separated Lagrange points, and application of the previously audited quantitative six-function argument. All three hashes and complete JSON matched (140 color banks,17,970 bad counts,33,134 shift candidates,6,108 actual same-color triplets,41,952 denominator controls). The result applies to arbitrary finite selector among rational formulas; it is not an unrestricted physical map/coordinate-bit lower bound or free C2 closure.
