@@ -1,0 +1,1 @@
+Frozen bounded selected winding2 prime witnesses, m8/9/10/11/12 degrees15/18/19/78/304. proof.md, verify.py, certificate.json, replay.json, manifest.md; exact standard Python. Prime criterion proof in previous large-determinants packet. No universal maxima or asymptotic claim.
