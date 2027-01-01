@@ -1,0 +1,109 @@
+{
+  "scope": "Actual n21 central K≤6,d1,a=b3,C-height exactly3, augmented deficit=2. Complete exclusion after 55160→710→389 masks/195 representatives; prior δ≤1 separately. Not unrestricted h3.",
+  "dependencies": [
+    "../2027-01-02-d1-central-h3-deficit-two-optional-screen/proof.md",
+    "../2027-01-02-d1-central-h3-deficit-one-exact/proof.md",
+    "../2027-01-02-d1-two-track-full-boundary-bridge/proof.md"
+  ],
+  "proof": "proof.md",
+  "small_sources": {
+    "central_h3_reduced_rank.py": {
+      "size": 9894,
+      "sha256": "8e9cf77007e5bc2614d71de264b0edf73c36121154a30bb080e3a76110f960e1"
+    },
+    "h3_branch_reduce.cpp": {
+      "size": 2472,
+      "sha256": "8f44b449f3f5567e2403a2326931e257bde38758cfef9f97214bed104fe2730c"
+    },
+    "h3_branch_verify.cpp": {
+      "size": 1798,
+      "sha256": "2f751d1354917acab3135fa4e83b53001c0d11afb6c1b692f20b22122de79e71"
+    },
+    "h3_deficit2_batch.py": {
+      "size": 2452,
+      "sha256": "8a7638e6d9f7a2eac8dbdcb503067fcc29b2c823f7b14c0fd42f1c1695e49f24"
+    },
+    "replay_h3_deficit2_branches.py": {
+      "size": 3281,
+      "sha256": "621eb9def30b5c5730f9877bdc1beb5efa8bb5bd1ad3a46e70fdd021c5879054"
+    },
+    "rank_rup_monotone_fast.cpp": {
+      "size": 2918,
+      "sha256": "34d8a2abced4cc5aaaf616f6eca1113a574d8a81f8b7c85715f68e84ee4d5dd2"
+    },
+    "h3-d2-all-rup-result.json": {
+      "size": 33738,
+      "sha256": "bb28f0f0d61e6bb9a8af699676441454e0130910aaed4d8abb603a6b73ba7537"
+    },
+    "h3-d2-all-unit-replay.out": {
+      "size": 7105,
+      "sha256": "bfe55ef3a81ed115907e82d553da76ba3b3d94d56e08617f29d933c80c3aa63d"
+    },
+    "central-h3-deficit2-optional.json": {
+      "size": 28208,
+      "sha256": "460aefcd6ed385672c7b0c468e88bbb90749b079709decb23833572f68d79192"
+    }
+  },
+  "expected_table": {
+    "size": 186483,
+    "sha256": "2a0e32c97eb2a2b443fa59ed102bb43abb4995ee8a0154f7e9a95b017a1f2c30",
+    "parts": [
+      {
+        "name": "h3-d2-branches-complete.part00.txt",
+        "size": 40000,
+        "sha256": "9ed351c36f01ea5f42875b936e039e81db176f01897c5bcf2f03508a71be0321"
+      },
+      {
+        "name": "h3-d2-branches-complete.part01.txt",
+        "size": 40000,
+        "sha256": "a98a7a6a880776bc75cbf71b6e6392ae1f88227a140ed9f07012a55eff247a4b"
+      },
+      {
+        "name": "h3-d2-branches-complete.part02.txt",
+        "size": 40000,
+        "sha256": "4a233e3e252df86d9179c31ac6ae393f4491439eec43a1568f5975a903fd28bf"
+      },
+      {
+        "name": "h3-d2-branches-complete.part03.txt",
+        "size": 40000,
+        "sha256": "8afa98338714bd58b1107925932c8bd7395112f9001dcbec97a8f5aff095ac72"
+      },
+      {
+        "name": "h3-d2-branches-complete.part04.txt",
+        "size": 26483,
+        "sha256": "8a2aded974a429be720f89679df8e52a74c2cf20141fd1b160130baf590f49e5"
+      }
+    ],
+    "recovery": "Run restore.py using archived table parts; exact SHA validated."
+  },
+  "proof_archive": {
+    "size": 317973,
+    "sha256": "78bd5aee183375e9510a9afdefef1307fd9ea00299d207e11cd8dd5168bd7c7e",
+    "recovery": "Run restore.py using archived binary parts; exact SHA validated."
+  },
+  "run": "run.sh",
+  "branch_count": 195,
+  "optional_residual_count": 389,
+  "units_verified": 26578827,
+  "rup_complete_additions": 30749,
+  "rup_used_additions": 30554,
+  "rup_max_additions": 549,
+  "rup_gzip_sum": 315692,
+  "original_base": {
+    "vars": 188461,
+    "clauses": 1042762,
+    "sha256": "3b46cccd2bbccdceba4b3c41e23d27503eb44a5acd628e764004e18f0b2930d9"
+  },
+  "native_raw_files": {
+    "units": "h3-d2-case-<id>.units",
+    "cnf": "h3-d2-case-<id>.cnf",
+    "drat": "h3-d2-case-<id>.drat",
+    "rup": "h3-d2-case-<id>.rup.gz",
+    "ids": [
+      0,
+      194
+    ],
+    "note": "Full per-file SHA in table. Do not repeatedly archive giant deterministic units/CNFs; generator+reason checker recreate exactly."
+  },
+  "note": "All195 original SHA + branch reason reduction + native RUP replay independently PASS, complete original proof gzip retained. Parent can directly read compact archive or recover notes. No solver needed."
+}
