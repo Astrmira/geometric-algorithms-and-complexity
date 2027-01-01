@@ -1,0 +1,1 @@
+Frozen fixed-k arbitrary W exact peripheral count, supplementary to core-completion difference network. proof.md, verify.py, certificate.json, replay.json, manifest.md; standard Python. 1239 tests three methods exact match. Ordinary k=1 superseded by full cubic dual count, fixed k≥2 new scope.
