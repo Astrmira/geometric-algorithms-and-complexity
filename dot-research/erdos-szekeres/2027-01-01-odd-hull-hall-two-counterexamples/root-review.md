@@ -1,0 +1,3 @@
+# Root independent review
+
+The complete independent hosted exact replay matches all JSON fields. Strong model: classical 16-point K=h=5 stock, all 65,535 nonempty masks enumerated, five listed interior roots have only four allowed odd balanced hull subsets. Weak model: actual 7-point K=h=4 stock, all 127 nonempty masks enumerated, three roots have only two containing odd hull subsets. Both matching conjectures are explicitly withdrawn, while the earlier true three-copoint injection is unaffected (the weak example contains one m=5 root). The known classical ES stock is credited; these are exact negative controls of new candidate root encodings, not counterexamples to ES.
