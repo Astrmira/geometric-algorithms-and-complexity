@@ -1,0 +1,17 @@
+# Extension: exposed ball arrangements for an independent side plus a linear forest
+
+Let H be linear 4-uniform, maximum label degree two, with simple owner graph G. Suppose there is a partition A∪B of its vertices such that B is independent and G[A] is a linear forest (a disjoint union of finite paths and isolated vertices). Then H admits actual strict Delaunay tetrahedra and corresponding inscribed 4-polytope tetrahedral facets, with all shared-site center-direction angles simultaneously below any prescribed positive aperture.
+
+This includes nonplanar nonbipartite biconnected owner graphs, e.g. K_{3,3} with one added edge on its first side (maximum owner degree four). It is not an arbitrary two-color partition allowing general induced forests.
+
+Use the red-blue exposed-ball construction of c6-bipartite-owner-acute-delaunay, taking A as red and B as blue. Order all red owners so that every path's consecutive vertices occur consecutively among the red shifts a_i. This is possible by listing each entire path in path order, then concatenating paths. All red-blue exposures and private patches are already guaranteed, regardless of which extra adjacency pairs are chosen.
+
+For every desired red-red path edge, its red indices i,i+1 are consecutive in the shift order. Their unit spheres have a nondegenerate intersection circle in the plane x=(a_i+a_(i+1))/2, of radius sqrt(1−(a_(i+1)−a_i)²/4) in its yz-section. Take the point of this circle in the negative z direction, with y=0. Its distance to every other red center is strictly larger than one because the x-coordinate midpoint is strictly closer to the two consecutive shifts than to any other shift. It is also strictly outside all the blue balls, which are concentrated near a small arc in positive z direction. The strict exclusions persist along an exposed arc of this red-red circle. Extra exposed red-red adjacencies are harmless (no label is chosen for them unless they are an edge of G).
+
+At such a shared site the angle between the two red center directions satisfies cos θ=1−(a_i−a_(i+1))²/2, tending to one when the red shifts are chosen small. The existing red-blue acute estimates remain unchanged.
+
+For a fixed red owner, its up to two selected red-red radical planes are distinct parallel planes corresponding to different consecutive midpoint x-values; every red-blue radical plane has a nonzero yz-normal component and thus cannot be either such x-plane. The distinctness among opposite-class radical planes was already proved in the bipartite packet. This is all the affine independence argument needs (planes must be distinct, not nonparallel). Private patches also persist because the underlying red/blue ball arrangement itself has not changed.
+
+Now choose shared and private target labels on the prescribed exposed arcs and patches; the analytic affine-independence argument of the bipartite theorem yields a simultaneous choice of four independent contacts per owner. Recompute circumspheres after an arbitrarily small generic rational perturbation preserving finite strict exclusions and strict acute angles. This produces the genuine tetrahedral geometry and inscribed facets.
+
+The one-owner ball gluing theorem likewise combines blocks of this independently sufficient class with previously sufficient planar, bipartite or K5 blocks, subject to the original maximum label degree two and four contact labels at each owner. We do not assert arbitrary internal graph structure on the red line or arbitrary graphs with two cyclic/path-like color sides.
