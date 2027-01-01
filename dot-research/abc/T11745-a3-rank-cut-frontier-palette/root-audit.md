@@ -1,0 +1,3 @@
+# Root audit
+
+Verified cut-frontier uniqueness by first eligible path and single-frontier witness, and 2β bound from nonnegative degree excess. The actual strict navigation sublevel/gate bridge transfers to every internally eligible helper filter. Preserving P0 and block cuts gives at most 2β per source, at most 2q sources, and local high-lift repaired-edge cost ≤2K²R; necessity is only for preserving class. Independent native replay matched 800 actual graphs, 80,169 pools, 723,699 target checks, 448,928 universal connected-mask checks and 29,430 minimal frontier witnesses. 2β sharp for general metrics/high dimension, planar only β1/2 proven. No unqualified external query or unrestricted plane optimum equivalence claimed.
