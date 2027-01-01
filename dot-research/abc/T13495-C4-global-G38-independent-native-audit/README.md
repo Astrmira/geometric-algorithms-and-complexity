@@ -1,0 +1,3 @@
+# Independent complete G38 audit
+
+Exact local G38 override-only replay verified the 157 new leaves plus all 19 other-order packets, all 365 objectives and tree coverage; older G36/G37 leaves had independently been fully replayed. Replayed coarse classes 0,3,4 at threshold 38. For classes 1,2,5,6 the previous independently verified exact minimum among ALL coarse support objectives exceeds log38, and their prior complete coverage has no adaptive holes. The exact hole lists in classes 0,3,4 are precisely the 18 independently verified new charts. Thus the strict lower bound is global on the full original 1057-case atlas. See sibling T13475 (exact certificate and combined checker), T13400 (previous independent G37 audit), T13430 (actual rational upper witness).
