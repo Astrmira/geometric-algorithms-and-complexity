@@ -1,0 +1,1 @@
+Frozen higher-step shaving nonmonotonicity literal n9: r2 yes, r3 no (27 K cells, complete 27 labels, 5-term Farkas), r4 yes. proof.md, verify.py, certificate.json, replay.json, manifest.md. Python stdlib exact. No r2 universal closure or counterexample claim.
