@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed the strict Farkas circuit theorem, the physical sign-distance relaxation, and the exact conic generation proof. All manifest hashes match. Independent native Python replay exited successfully; parsed output is identical in every field to exact.json (whitespace only differs). 6,720 actual trace membership comparisons, 4,358 conic generation identities, and budget22/23 exhaustive exact controls pass. No physical 23-flip realization or global H16 closure is claimed.
