@@ -1,0 +1,3 @@
+# Independent root analytic audit
+
+Checked conditional negative type for chord/line via projected interval-indicator embedding and geodesic circle via semicircle symmetric differences, additive discrete metric, marked long edge strict max D/2<r and even the tiny third-atom quadratic witness exceeding r. All marked edges have no incident 2-simplex and short mesh paths create independent H1 cycles. The arbitrarily near-1 common scaling avoids all VR face maxima equality; radial face deformation then directly applies. Closed finite Čech uses T16080's strict equivalence plus finite facewise maxima separation. Arbitrary GH closeness and fixed r persist. Scope p=1 interval and actual chord/geodesic circle, no positive-reach p>1 contradiction. No priority claim.
