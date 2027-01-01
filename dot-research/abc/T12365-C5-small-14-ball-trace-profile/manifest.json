@@ -1,0 +1,41 @@
+{
+  "proof": "proof.md",
+  "stock": "../T12335-C5-small-14-exact-Delaunay-cone/manifest.json",
+  "artifacts": [
+    {
+      "path": "audit-integer.py",
+      "sha256": "991e54dec9ed399e6c5471dcd400092cb6ecb70c32760d648139e587d94f33a3",
+      "bytes": 5690
+    },
+    {
+      "path": "audit-interval.py",
+      "sha256": "57a46e7f03ae785c7ae714c1e3c3c9a5bbfde3c4e55253b54202da518790891e",
+      "bytes": 5508
+    },
+    {
+      "path": "profile.json",
+      "sha256": "edbceae4e60a478c6f3089e188e88d083812256f8a9f9c2ffd4db1053fd4e7f9",
+      "bytes": 15363
+    },
+    {
+      "path": "independent-result.json",
+      "sha256": "c8838ed7bec16a6eda78f977b1f1e5ec359f9d9ad9c9e0d05c1245d1e8b1a86f",
+      "bytes": 540
+    }
+  ],
+  "results": {
+    "ordinary_traces": 122,
+    "generalized_cap_traces": 126,
+    "safe_fives": 112,
+    "safe_six": 21,
+    "safe_seven": 2,
+    "maximum_safe_size": 7,
+    "minimal_circuits": 4662,
+    "unrestricted_two_insertions_preserve_at_least_old_safe_fives": 112
+  },
+  "replay": [
+    "python3 audit-integer.py",
+    "cat profile.json | python3 audit-interval.py"
+  ],
+  "scope": "exact whole finite trace classification, not unrestricted H16"
+}

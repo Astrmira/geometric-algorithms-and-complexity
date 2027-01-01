@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed stereographic ordinary bounded-ball caps requiring pole exclusion, strictification of finite traces, exact minimally dependent circuit classification and signed convex hull separation criterion. All four raw hashes and both full native JSON profiles matched; 3,003 five-site signs, 4,662 circuits, 122 ordinary triples, 112 safe fives, 21 safe sixes, two safe sevenths. Adding any points cannot turn an old nontrace triple into a trace on the original stock. Hence this particular 14-site stress stock is not a route to a no-safe-five H16 witness. No unrestricted H16 result is inferred.
