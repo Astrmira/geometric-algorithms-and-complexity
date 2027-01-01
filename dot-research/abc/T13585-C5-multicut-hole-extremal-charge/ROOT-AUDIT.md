@@ -1,0 +1,1 @@
+Root independently reviewed closed histogram intersection, mixed triple extrema, two opposite ABA failure sectors, and common strict upward rational witness. Exact Python control full JSON MATCH; SHA-256 all three artifacts matched manifest. Hole capacity sharp per endpoint; excess-component compensation still unproved.
