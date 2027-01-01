@@ -1,0 +1,250 @@
+{
+  "mode": "default",
+  "classes": [
+    {
+      "n": 3,
+      "classes": 2,
+      "allPartitionsChecked": 12,
+      "optimalPartitionInsertions": 12
+    },
+    {
+      "n": 4,
+      "classes": 8,
+      "allPartitionsChecked": 160,
+      "optimalPartitionInsertions": 128
+    },
+    {
+      "n": 5,
+      "classes": 62,
+      "allPartitionsChecked": 4650,
+      "optimalPartitionInsertions": 2482
+    },
+    {
+      "n": 6,
+      "classes": 908,
+      "allPartitionsChecked": 283296,
+      "optimalPartitionInsertions": 81900
+    },
+    {
+      "n": 7,
+      "classes": 24698,
+      "allPartitionsChecked": 35095858,
+      "optimalPartitionInsertions": 5045242
+    }
+  ],
+  "counterexample": {
+    "points": [
+      [
+        "0",
+        "911706"
+      ],
+      [
+        "1",
+        "834104"
+      ],
+      [
+        "2",
+        "812285"
+      ],
+      [
+        "3",
+        "957965"
+      ],
+      [
+        "4",
+        "472491"
+      ],
+      [
+        "5",
+        "812475"
+      ],
+      [
+        "6",
+        "363300"
+      ],
+      [
+        "7",
+        "234590"
+      ],
+      [
+        "8",
+        "152133"
+      ]
+    ],
+    "modified": [
+      [
+        "0",
+        "911706"
+      ],
+      [
+        "1",
+        "834104"
+      ],
+      [
+        "2",
+        "812285"
+      ],
+      [
+        "3",
+        "957965"
+      ],
+      [
+        "4",
+        "481962"
+      ],
+      [
+        "5",
+        "812475"
+      ],
+      [
+        "6",
+        "363300"
+      ],
+      [
+        "7",
+        "234590"
+      ],
+      [
+        "8",
+        "152133"
+      ]
+    ],
+    "triChecks": 168,
+    "flip": [
+      {
+        "triple": [
+          4,
+          7,
+          8
+        ],
+        "before": "-9470",
+        "after": "1"
+      }
+    ],
+    "omitted": 4,
+    "paths": [
+      [
+        1,
+        2,
+        3,
+        8
+      ],
+      [
+        0,
+        5,
+        6,
+        7
+      ]
+    ],
+    "deletedOptimum": 14,
+    "old": {
+      "old": [
+        7,
+        7
+      ],
+      "augmented": [
+        6,
+        6
+      ]
+    },
+    "modifiedScores": {
+      "old": [
+        7,
+        7
+      ],
+      "augmented": [
+        7,
+        6
+      ]
+    },
+    "optimalTwoPartitions": 36,
+    "extensionHistogram": {
+      "13": 1,
+      "14": 5,
+      "15": 14,
+      "16": 16
+    },
+    "badPartition": {
+      "paths": [
+        [
+          0,
+          5,
+          6,
+          7
+        ],
+        [
+          1,
+          2,
+          3,
+          8
+        ]
+      ],
+      "z": 13
+    },
+    "oneGood": {
+      "paths": [
+        [
+          3,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          5,
+          6,
+          8
+        ]
+      ],
+      "z": 15
+    },
+    "fullFlowA": [
+      0,
+      8,
+      16,
+      21,
+      26,
+      28,
+      30,
+      31,
+      32,
+      33
+    ],
+    "fullCoverA": [
+      0,
+      8,
+      16,
+      21,
+      26,
+      28,
+      30,
+      31,
+      32,
+      33
+    ],
+    "fullFlowB": [
+      0,
+      8,
+      16,
+      21,
+      26,
+      28,
+      30,
+      31,
+      32,
+      33
+    ],
+    "fullCoverB": [
+      0,
+      8,
+      16,
+      21,
+      26,
+      28,
+      30,
+      31,
+      32,
+      33
+    ]
+  }
+}

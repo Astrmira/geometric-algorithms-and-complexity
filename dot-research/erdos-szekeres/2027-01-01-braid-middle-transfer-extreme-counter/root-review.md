@@ -1,0 +1,3 @@
+# Root independent review
+
+All four frozen payload SHA-256 checks match; the original manifest SHA also matched before local paths were normalized for public repository use. Independently ran both small and full default replay in a separate native process; both output files matched byte for byte, including all 35,095,858 partition checks at seven wires. The local transfer uses the common topological order with the three braid events consecutive, and witness insertion uses the allowable-chain upper/lower envelope. The nine-point pair is an exact actual isolated sign flip. It disproves preservation of direct extension of a fixed optimum under extreme braids, not preservation of the optimal value by choosing another cover or the general F=C conjecture.
