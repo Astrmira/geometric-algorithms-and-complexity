@@ -132,11 +132,13 @@ def standard():
         require(tuple(1 + max(C) for C in zip(*place(P, H))) == (4, 3, 3))
         count = assign(P, H, Z)
         print("切口", t, "标准二十六点逐条赋值通过，子句", count)
-    Z = Prism(n=n, exceptions=2)
-    for t, extra in [(0, [2, 17]), (1, [1, 3]), (3, [0, 25]), (4, [9, 20])]:
-        H = S[t:] + S[:t]
-        count = assign(P, H, Z, extra)
-        print("切口", t, "例外点", extra, "逐条赋值通过，子句", count)
+    for e in (2, 3):
+        Z = Prism(n=n, exceptions=e)
+        for t, sample in [(0, [2, 17, 23]), (1, [1, 3, 0]), (3, [0, 25, 7]), (4, [9, 20, 11])]:
+            H = S[t:] + S[:t]
+            extra = sample[:e]
+            count = assign(P, H, Z, extra)
+            print("切口", t, "例外点", extra, "逐条赋值通过，子句", count)
 
 
 if __name__ == "__main__":
