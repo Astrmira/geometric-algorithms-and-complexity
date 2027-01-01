@@ -1,0 +1,23 @@
+{
+  "title": "C4 cyclic carry codes and strict gcd-isolation strategy obstructions",
+  "schema": 1,
+  "files": {
+    "proof.md": {
+      "bytes": 23444,
+      "sha256": "9fac908b8ae490e1adf41704efa163b61a39a900c6674f98a4868b2db80b3880"
+    },
+    "check.py": {
+      "bytes": 5027,
+      "sha256": "e3630a72825e8c02fdd63e2a4ae7abc5e015ee625abea144a0064eb06ad61784"
+    },
+    "results.txt": {
+      "bytes": 2065,
+      "sha256": "8391224ea4c697238ed4676e57c40acec085a2e723c33c089bd5a5d0a1b774a5"
+    }
+  },
+  "dependencies": {
+    "c4_arithmetic_aspect_saturation_thresholds_final/manifest.json": "101ef9aab34a14724a0ddc0d3eb7ad38bd56f5a1ee2d53dbb7e5f134d717fec6"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Exact AP cyclic subgroup lemma + restricted exact code obstruction; new simultaneous primitive near-cyclic tiling m^t−O(m^(t−1)) via carry/Vandermonde; sequential gcd-isolation factor c>=sqrt2 restricted d>=3/r>=d+1, all-index isolation factor d, prime-membership absolute log-mass bound. These are not iid d>=3 saturation or unrestricted geometric lower bounds."
+}
