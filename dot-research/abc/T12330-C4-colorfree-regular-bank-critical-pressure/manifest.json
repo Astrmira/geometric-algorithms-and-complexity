@@ -1,0 +1,23 @@
+{
+  "schema": "c4-colorfree-regular-bank-critical-pressure-v1",
+  "scope": "Single regular compact separated endpoint chart, arbitrary colors and near-parallel lines, exact critical edge intensity and first rare matching coefficient; not entire physical all-SPD bank.",
+  "dependencies": [
+    "c4_critical_concurrence_zonotope_final",
+    "c4_global_power_guard_plateau_staircase_final"
+  ],
+  "native": "python check.py",
+  "files": {
+    "proof.md": {
+      "sha256": "8d258aaa68d8ed512c4bbb32555087ee6bc504cdfe8293d147601a4f2f5d2701",
+      "bytes": 14378
+    },
+    "check.py": {
+      "sha256": "a48cfb49303d5fb00e06bbaf6595cc86209c70dc7608e0106b9494bf4a5ead8d",
+      "bytes": 8454
+    },
+    "result.txt": {
+      "sha256": "e075ff1da31e3cab607e17ae1458fa8ac4a3cee4821c0c99383eda3ef37941a1",
+      "bytes": 23
+    }
+  }
+}
