@@ -1,0 +1,5 @@
+# EXT-015 extension: full-scale classical Grassmannian chordal p=2
+
+T16035 extends the external-question subcase to every classical Grassmannian Gr_m(F^r), F=R,C,H, with chordal projector squared metric m−tr(PQ). The original Adams–Mémoli–Moy–Wang broad question (§9 Question 6, arXiv:2109.15061v3) still not fully solved for all metrics or p.
+
+Common exact moment model is a Fantope good-face skeleton; all actual critical squared distances are jℓ/(j+ℓ) for 1≤j≤m, 1≤ℓ≤r−m. At each distinct threshold the precise flag disk bundles attach by the radial spectral map, giving cofiber wedge of Thom spaces and nontrivial persistent inclusion. A continuous finite-support section with uniformly bounded atoms is constructed by recursive chord descent, so this covers both strict and closed, finite and completed modules, with natural equivalences across scales and VR→Čech. This is an explicit finite homotopy model for each phase, not a claim all intermediate phases are spheres. [Proof](../T16035-c5-p2-grassmannian-fantope-all-scale/proof.md). No priority claim.
