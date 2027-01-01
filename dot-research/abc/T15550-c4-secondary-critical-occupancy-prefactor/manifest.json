@@ -1,0 +1,25 @@
+{
+  "title": "Corrected secondary symbolic occupancy spectrum and iid arity prefactor bounds",
+  "schema": 2,
+  "supersedes": "c4_secondary_critical_occupancy_prefactor_final/manifest.json",
+  "files": {
+    "proof.md": {
+      "bytes": 16269,
+      "sha256": "1824ecb7b6f58cb7992d629e7d793f09d400fe8c368f32a286b70fc679d99d81"
+    },
+    "check.py": {
+      "bytes": 5902,
+      "sha256": "efa617e9b227ff14d4bbabc07bca58a79d189498a58cc299580f63c3e51afef5"
+    },
+    "results.txt": {
+      "bytes": 3548,
+      "sha256": "cba76b368860fdb0883eb71ecb526b4814bd11161c77a7e2344d9caad6a502d9"
+    }
+  },
+  "dependencies": {
+    "c4_exact_symbolic_locality_spectrum_final/manifest.json": "10477cba8a41580fd72f47dc27d128b98434890859aafa74630ffd8c0f02e148",
+    "c4_locality_support_symbolic_spectrum_final/manifest.json": "6491686fe09e3af15aed0ff390f7f2e91a5874ba2b25aa7ce9374eb3f83db"
+  },
+  "execution": "python3 check.py; compare results.txt",
+  "scope": "Corrected L−1 slack coefficient maintains exact constant L+2L²/μ and asymptotic classes; removed backspace from envelope notation. Does not assert polynomial lower exponents."
+}
