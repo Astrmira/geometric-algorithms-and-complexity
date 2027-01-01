@@ -1,0 +1,30 @@
+{
+  "title": "Matching equality source-prefix order iff unique active pair",
+  "status": "proved equivalence, universal geometric assertion open",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "a02fe65dc49e96a42ec54b6c194e68d3187896ab2fb1bb07b8e3b7227c20be52",
+      "bytes": 5551
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "c3853a775f20783bdf9268e1ee01e27ae846138bf73a5760aa3e7705f5192a02",
+      "bytes": 8928
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "2f002cdc391d4af794f73cdd411238ad8c16c369735e77eda9da8c7b41591605",
+      "bytes": 495
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "d46ce04c6f4604a5d33214018342548a3eeb40ff42fbfb14e05e4000bcc87614",
+      "bytes": 506
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ]
+}
