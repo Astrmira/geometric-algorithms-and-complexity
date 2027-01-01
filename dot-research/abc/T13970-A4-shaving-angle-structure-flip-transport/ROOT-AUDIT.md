@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed formal angle prescription, Euler/Gauss–Bonnet additivity, wedge angle recovery and crossing-switch kernel basis, forced ear orthogonality, exact local triple flip transfer and coarse-vs-fine mass distinction. Preserved raw large integers. Full native standard-library result equals replay.json, including all 781 actual cells and 2860 wedge angles. This is a faithful equivalent feasibility problem and sufficient local transport condition, not universal continuous shaving or CAT/hyperbolic metric realization.

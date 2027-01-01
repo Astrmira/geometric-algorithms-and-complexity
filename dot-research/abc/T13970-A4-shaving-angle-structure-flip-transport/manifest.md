@@ -1,0 +1,1 @@
+Exact A4 fractional shaving ↔ nonnegative formal angle-deficit structure (actual range angles, not real metric), crossing-switch basis, forced orthogonal ears, isolated triple-flip exact transport and coarse opposite-sector mass always sufficient but fine localization open. Native full generic m13 graph. Frozen 2027-01-01 UTC.
