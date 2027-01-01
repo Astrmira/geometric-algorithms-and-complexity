@@ -1,0 +1,24 @@
+{
+  "version": "c4-row-shifted-tangent-converse-v1",
+  "scope": "Arbitrary per-row vertical center, arbitrary per-cell horizontal center, shared shape within row; sharp transposed drawing depth under continuous/sparse shape laws. Not unrestricted-planar net order.",
+  "files": {
+    "check.py": {
+      "sha256": "05c6e1722b942afd586a0f8ecfc156144567428bcc6bc26949ebe4964ecec0ca",
+      "size": 6896
+    },
+    "proof.md": {
+      "sha256": "2effebf13023f0896b65a4c3445acb7261e42905a2b60fae7b64c2bbfb05d28b",
+      "size": 20566
+    },
+    "results.txt": {
+      "sha256": "755ba21e3090fa91f0c2b1b6b81c237f51ccde954c9f4f91dc27b3d3a9054005",
+      "size": 292
+    }
+  },
+  "replay": "python check.py",
+  "dependencies": [
+    "c4_row_varying_tangent_converse_final manifest 0d2d88bc577211e5471f14dabdbc0c983602439d2f854fd9ac82f06c84d20a98",
+    "Monograph 05-tangent lower constructions and sparse split profile",
+    "Monograph 05-offsets synchronized profile restriction and fixed-bucket upper"
+  ]
+}
