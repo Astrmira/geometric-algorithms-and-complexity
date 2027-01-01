@@ -1,0 +1,1 @@
+Root independently replayed `node verify.js` and compared the complete JSON result with `verified.json`; exact semantic match. The theorem is scoped to actual GP no-four-cap, with stated legality and integer costs. The full arbitrary-fee weighted conjecture remains open.
