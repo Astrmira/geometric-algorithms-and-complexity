@@ -1,0 +1,4 @@
+# Independent root audit
+
+First reviewed the signed balanced-digit offset encoding and uniform cap error with robust polynomial-threshold transfer, then the high-center endpoint regimes and finite proxy union: fixed assignments sweep interval endpoints with O(m k²) shallow cells, O(log l) VC, and Mustafa's shallow-cell theorem. The high-norm actual pieces are error-free once a constant dictionary of true angle/row carriers is included. Both native replays matched: 146,978 assertions in the moderate piece and 397,215 in the high-center piece, 2,396 actual high-center queries, 148,552 exact sign checks. All survivor subsets, original polynomial thresholds N^a≤r≤M: O_a((M/r) log(2+l)) for this layered PT architecture alone. No free C1/C3 closure, critical small thresholds not covered.
+Commands: node moderate-check.js; node all-centers-check.js; compare JSON with corresponding results.
