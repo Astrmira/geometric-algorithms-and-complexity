@@ -1,0 +1,67 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "e85a51989e13855b7723f5b4b04c088c35033a7daab3d78bd74f212abdf9969a",
+      "bytes": 18498
+    },
+    {
+      "path": "input.json",
+      "sha256": "b0721adae5f0e06f33d1c0d58a0977eca918e184e7363e75153d9af5c4b7416d",
+      "bytes": 1464
+    },
+    {
+      "path": "safe-projective-box.py",
+      "sha256": "aa5f0ec6514ea1916ad0c064b31a25dda8bd573b58fdbc023c1f9dabec39d456",
+      "bytes": 2680
+    },
+    {
+      "path": "safe-projective-box.json",
+      "sha256": "2f4d6ca93b863b0bbcfb79e84e8ad384d361e95b72122424b8c3de0fbf1a82f2",
+      "bytes": 5127
+    },
+    {
+      "path": "physical-two-gadget-input.json",
+      "sha256": "c0ed30d6012bbda359eedac52cfb306a098374d589b313ab9692a173a9726fac",
+      "bytes": 6371
+    },
+    {
+      "path": "physical-two-gadget.py",
+      "sha256": "aba0beda1b571c632e45cc10d6827c7f85f27f6612045356e1e0518feff50f45",
+      "bytes": 3851
+    },
+    {
+      "path": "physical-two-gadget.json",
+      "sha256": "4074ea528707d2843f8033afa58bac78ac50afee64da4407015e62a8f0bdc881",
+      "bytes": 6695
+    }
+  ],
+  "replay": [
+    "cat input.json | python3 safe-projective-box.py",
+    "cat physical-two-gadget-input.json | python3 physical-two-gadget.py"
+  ],
+  "dependencies": [
+    "T13115 tiny cap complex no same-vertex triangulation",
+    "T13125 infinite rational robust nonextendable cap prefixes"
+  ],
+  "results": {
+    "actual_R3_ball_trace_stock_every_N_min8": true,
+    "prescribed_strict_traces": "4 floor(N/8)",
+    "arbitrary_R4_Steiner_inside_original_hull_lower_bound": "floor(N/8)",
+    "triangle_subdivision_allowed": true,
+    "full_affine_R4_safe_box": "1/65536",
+    "projection_region_radius": 2621698,
+    "translation_spacing": 10486792,
+    "positive_projective_convex_hull_preservation": true,
+    "explicit_actual_rational_N16_two_gadgets": true,
+    "N16_strict_ball_traces": 8,
+    "N16_augmented_GP_dets": 6188,
+    "N16_zero_each_prime": [
+      0,
+      0
+    ],
+    "N16_Steiner_lower_bound": 2
+  },
+  "scope": "Arbitrary extra real R4 vertices INSIDE original global convex hull, triangulation respecting triangles even as unions of faces. Linear lower bound, not sharp universal upper or H16 hitting proof. No bound for arbitrary outside nonparabolic enlarged hull."
+}
