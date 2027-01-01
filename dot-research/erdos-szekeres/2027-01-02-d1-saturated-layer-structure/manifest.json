@@ -1,0 +1,32 @@
+{
+  "scope": "every actual d1 stock, structural reduction for hypothetical large-K violations; not sector or ES closure",
+  "files": {
+    "verify.py": {
+      "bytes": 4895,
+      "sha256": "5204e5c984d1513bb993ddb455c025bb0897fd4a58c304b2bb989ed839f5f186"
+    },
+    "proof.md": {
+      "bytes": 7501,
+      "sha256": "4601562b9c173b348536c003c8d6dadd1c8f065a65bf2c8f936c4c86c1bbef93"
+    }
+  },
+  "controls": {
+    "allFullOutTrack": 1312,
+    "fullBoundary": 79,
+    "fullMiddle": 155,
+    "gainFullOut": 2075,
+    "gainIn": 1114,
+    "gainOut": 1131,
+    "gap": 2760,
+    "levels": 915,
+    "missing": 2345,
+    "points": 4404,
+    "sameInTrack": 503,
+    "saturatedCoverEdges": 443,
+    "stocks": 260
+  },
+  "replay": "python3 verify.py",
+  "dependencies": [
+    "Earlier d1 height-phase theorem (see repository prior research packets)"
+  ]
+}

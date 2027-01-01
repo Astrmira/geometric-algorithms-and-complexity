@@ -1,0 +1,1 @@
+Root audited high-K defect bound, strict incoming/outgoing B rank concatenation, ideal area complement and exact full-layer negative tracks. Fresh native 260 stocks and every stated count matched. Structural reduction for hypothetical long-K sector violations only; no global sector bound asserted.
