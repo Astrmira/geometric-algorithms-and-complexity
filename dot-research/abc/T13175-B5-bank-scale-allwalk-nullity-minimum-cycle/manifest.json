@@ -1,0 +1,18 @@
+{
+  "status": "PROVED general all-walk bank-scale exact nullity = hidden-only bipartite comparison components; exact minimum even-cycle blowup with bank-scale rank t-1, full response rank C-t; false universal bank-scale conjecture, not full-rank or optional Hall",
+  "files": {
+    "proof.md": {
+      "bytes": 18535,
+      "sha256": "7eee31b21c08856a72197702a8b45549b9d4b8e1fcc5b8d30443bfabc8e7c8b2"
+    },
+    "replay.js": {
+      "bytes": 245400,
+      "sha256": "734851f691de29814cd09fd30702542ada37288f087132ca0847ea6e3c244815"
+    },
+    "native-summary.json": {
+      "bytes": 75739,
+      "sha256": "30fb40100c965238b24ae44666ba20dfda8fc812bee7dbb453a536eef1084c3e"
+    }
+  },
+  "replay": "node replay.js small; node replay.js default (match native-summary.json respective keys)"
+}
