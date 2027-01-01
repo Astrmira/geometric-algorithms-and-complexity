@@ -1,0 +1,28 @@
+{
+  "theorem": "C4 fixed curved carrier parabolic escape/contact classification; all affine full-axis fixed-carrier linear; one-sided sharp counterexample and fixed smooth monotone asymptotic law",
+  "scope": "fixed compact smooth arc with nonzero curvature; no unrestricted-planar inner affine primal closure; true finite tables",
+  "files": {
+    "check.py": {
+      "bytes": 4605,
+      "sha256": "2bf5b520f2fa385b5d910c793be29ee4ee3ac75b18496a9bb2dd9886038ce4fd"
+    },
+    "proof.md": {
+      "bytes": 24672,
+      "sha256": "12471ccf2ccbabaee59503a0895504e6feb319297511aa63a986c2518403e4af"
+    },
+    "results.txt": {
+      "bytes": 237,
+      "sha256": "58cda5986f8ee5117391c49d2126e145d7390dec10c1c88c3cda3dc56413989c"
+    }
+  },
+  "replay": "python check.py > actual.txt; cmp actual.txt results.txt",
+  "dependencies": [
+    "main notes/38ka_analytic_arcs_and_infinite_order_contact.md",
+    "main notes/38jn_formal_proof_and_second_moment_for_full_2b.md",
+    "main notes/38jo_transposed_tables_and_sharp_dual_nets.md",
+    "main notes/38jz_one_smooth_arc_for_all_thresholds.md",
+    "main paper/geometric-transversals/chapters/05-ratios.tex",
+    "main paper/geometric-transversals/chapters/05-two-moduli.tex",
+    "main paper/geometric-transversals/chapters/05-global.tex"
+  ]
+}
