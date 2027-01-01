@@ -1,0 +1,1 @@
+Root independent review checked the slope phase commuting argument, incidence factorization, full dim≤2 geometric realization, Cartesian product obstruction and budget potential equivalence. Both exact hosted small and default modes matched the entire expected results. Structural result only; general one-sided budget-two mass remains open.

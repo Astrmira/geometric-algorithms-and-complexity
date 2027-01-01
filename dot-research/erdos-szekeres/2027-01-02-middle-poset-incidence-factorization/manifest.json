@@ -1,0 +1,31 @@
+{
+  "title": "One-sided pinned middle poset incidence algebra and exact geometric realization",
+  "status": "proved structural; G2 mass remains open",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "4658f102ca80c2d787383f90b1a3972a957fd35d8ae7f5285300cd7b431f443a",
+      "bytes": 11475
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "51146a74d271def1aaa05b2213cc87b689a8e990ab920e722aa452ba504a35ec",
+      "bytes": 5866
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "ecc91424568b4448c7332ec114d08b86758afe52d3c762e2093112105edfb602",
+      "bytes": 1055
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "89b456bdf67d4c7222e2fac135d3d9c2074d086e892a0b793ff41bd22a3a724b",
+      "bytes": 1156
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ],
+  "note": "Manifest paths normalized for this repository; hashes refer to unchanged source files."
+}
