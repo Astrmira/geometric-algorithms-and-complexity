@@ -1,0 +1,104 @@
+{
+  "version": "final-v1",
+  "scope": "Exact 42-inner-point upper bound for actual K6 h6 p=q3 gates, via forced finite hypergraph; not full ES",
+  "files": {
+    "proof.md": {
+      "bytes": 10870,
+      "sha256": "f5e162f3cf12f16758ddc2631ecb48081e91b1cd9caa84cfeff7eadd6a90d305"
+    },
+    "check.py": {
+      "bytes": 9520,
+      "sha256": "6f559d0edd4666192488fd5a81dce84bd3b7afcc3759be0b61c8852ac8afa358"
+    },
+    "results.txt": {
+      "bytes": 677,
+      "sha256": "89bfbd7a71cb30e2a4732c74a110ad0c0d3dfd0b3eb7d57183956374120e7218"
+    }
+  },
+  "proof_parts": {
+    "proof-00.b64": {
+      "bytes": 48000,
+      "sha256": "671ad55c4476926cb515a211f2116076bdd6de43504c9ade42d1bcd3ec58de04"
+    },
+    "proof-01.b64": {
+      "bytes": 48000,
+      "sha256": "963c4c1660d1ecbbac6f098b336282d5758a85453cc6098a079318753638f49c"
+    },
+    "proof-02.b64": {
+      "bytes": 48000,
+      "sha256": "e50601b673784458747c30cfd0de0e6d5e738b4aa490721d11574f211059d9b3"
+    },
+    "proof-03.b64": {
+      "bytes": 48000,
+      "sha256": "2f12ad5a7f404eaf1f294b33000510103e962e5fd9e6f37a04a1fbce9fe45a11"
+    },
+    "proof-04.b64": {
+      "bytes": 48000,
+      "sha256": "b7078f17fdd6b1e5ecfe58f25c624073d08d00f58a9ca0df01b3d2c0c26fd6dc"
+    },
+    "proof-05.b64": {
+      "bytes": 48000,
+      "sha256": "d7f2ceb4ecc8651d7770fd5477344d813f7177c57323863dfff0d4fdc249bcac"
+    },
+    "proof-06.b64": {
+      "bytes": 48000,
+      "sha256": "b2dd2faa3816522adc5eed8968ebd9aec6f7469e2c68c46332addcd4344ff8cc"
+    },
+    "proof-07.b64": {
+      "bytes": 48000,
+      "sha256": "591e5bfb51c06525d04c63e3438a24d255e7782272a649b5c21634f4c480e094"
+    },
+    "proof-08.b64": {
+      "bytes": 48000,
+      "sha256": "5929d302b86ee2ac46da31a69b3f9d12fd9f4e9256104b71d0b3635d7998429f"
+    },
+    "proof-09.b64": {
+      "bytes": 48000,
+      "sha256": "7685fe71f791ea23eab65263c6c0a86136338c8340fd2bcfbf232b82aeb9a0b6"
+    },
+    "proof-10.b64": {
+      "bytes": 48000,
+      "sha256": "3626ed41d8abe35f6a46fe97d87e03c593fffc266731748d9553c5c2034bb5ce"
+    },
+    "proof-11.b64": {
+      "bytes": 48000,
+      "sha256": "4af805374d9e98d945d0452a36e0a71feb5bb5f7fa055f1a3d75390d08f22e22"
+    },
+    "proof-12.b64": {
+      "bytes": 48000,
+      "sha256": "ea5e10680707219df998502f6df76b3cb377f013a11a5129933e6028e5b19ac2"
+    },
+    "proof-13.b64": {
+      "bytes": 48000,
+      "sha256": "d5ddf425eeddf5018887d55e7ff5b0b22bb0312c4053b415f54c13bccf20c3eb"
+    },
+    "proof-14.b64": {
+      "bytes": 48000,
+      "sha256": "30da8e8c81ca411bb7ac221601d4cbe2681149071d5941f53b459ef60689645e"
+    },
+    "proof-15.b64": {
+      "bytes": 48000,
+      "sha256": "cc991d67c58d041730534f9de13050317d20e2019922aa1c89546ab9f35c67b7"
+    },
+    "proof-16.b64": {
+      "bytes": 48000,
+      "sha256": "cf82467cec61208258b212f7a36e05c848724050ecf4c76b514e38e09ec81f6b"
+    },
+    "proof-17.b64": {
+      "bytes": 48000,
+      "sha256": "f05dc29b67a79bc421d42b9219069ce1b23bc75209f146e29dc6bb0a78a728f0"
+    },
+    "proof-18.b64": {
+      "bytes": 29432,
+      "sha256": "36e0f2f452ae14ed7299c54d3c1defd93c93e465db9710266e15695d28cbc2d0"
+    }
+  },
+  "concat_sha256": "e0a33c5abac3464dc70e3ef08d840371858555bcf3fd60bd1c4ddad1c90e60c6",
+  "replay": "cat proof-*.b64 > proof.b64; python check.py proof.b64",
+  "raw_proof_sha256": "c371762c02387ab7a2314085e3bdbf923802659cb926e283b657ea349f96a9f0",
+  "dependencies": [
+    "main experiments/erdos_szekeres_20261231/gates.md eq (3)",
+    "gapcycle.md convex hull arc lemma",
+    "rankgrid.md forced rank label interpretation"
+  ]
+}
