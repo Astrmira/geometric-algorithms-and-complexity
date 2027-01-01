@@ -1,0 +1,618 @@
+{
+  "cutoff_banks": [
+    {
+      "D_log2": 6,
+      "T": 21,
+      "exception_probability": "21/64",
+      "m": 3,
+      "nu": 1,
+      "q": 1
+    },
+    {
+      "D_log2": 10,
+      "T": 30,
+      "exception_probability": "15/512",
+      "m": 5,
+      "nu": 1,
+      "q": 1
+    },
+    {
+      "D_log2": 16,
+      "T": 41,
+      "exception_probability": "41/65536",
+      "m": 8,
+      "nu": 1,
+      "q": 1
+    },
+    {
+      "D_log2": 8,
+      "T": 7,
+      "exception_probability": "49/256",
+      "m": 2,
+      "nu": 2,
+      "q": 1
+    },
+    {
+      "D_log2": 12,
+      "T": 9,
+      "exception_probability": "81/4096",
+      "m": 3,
+      "nu": 2,
+      "q": 1
+    },
+    {
+      "D_log2": 20,
+      "T": 11,
+      "exception_probability": "121/1048576",
+      "m": 5,
+      "nu": 2,
+      "q": 1
+    },
+    {
+      "D_log2": 32,
+      "T": 13,
+      "exception_probability": "169/4294967296",
+      "m": 8,
+      "nu": 2,
+      "q": 1
+    },
+    {
+      "D_log2": 12,
+      "T": 5,
+      "exception_probability": "125/4096",
+      "m": 2,
+      "nu": 3,
+      "q": 1
+    },
+    {
+      "D_log2": 18,
+      "T": 6,
+      "exception_probability": "27/32768",
+      "m": 3,
+      "nu": 3,
+      "q": 1
+    },
+    {
+      "D_log2": 30,
+      "T": 6,
+      "exception_probability": "27/134217728",
+      "m": 5,
+      "nu": 3,
+      "q": 1
+    },
+    {
+      "D_log2": 48,
+      "T": 7,
+      "exception_probability": "343/281474976710656",
+      "m": 8,
+      "nu": 3,
+      "q": 1
+    },
+    {
+      "D_log2": 8,
+      "T": 3,
+      "exception_probability": "81/256",
+      "m": 1,
+      "nu": 4,
+      "q": 1
+    },
+    {
+      "D_log2": 16,
+      "T": 4,
+      "exception_probability": "1/256",
+      "m": 2,
+      "nu": 4,
+      "q": 1
+    },
+    {
+      "D_log2": 24,
+      "T": 4,
+      "exception_probability": "1/65536",
+      "m": 3,
+      "nu": 4,
+      "q": 1
+    },
+    {
+      "D_log2": 40,
+      "T": 5,
+      "exception_probability": "625/1099511627776",
+      "m": 5,
+      "nu": 4,
+      "q": 1
+    },
+    {
+      "D_log2": 64,
+      "T": 5,
+      "exception_probability": "625/18446744073709551616",
+      "m": 8,
+      "nu": 4,
+      "q": 1
+    },
+    {
+      "D_log2": 4,
+      "T": 8,
+      "exception_probability": "1/2",
+      "m": 1,
+      "nu": 1,
+      "q": 2
+    },
+    {
+      "D_log2": 8,
+      "T": 12,
+      "exception_probability": "3/64",
+      "m": 2,
+      "nu": 1,
+      "q": 2
+    },
+    {
+      "D_log2": 12,
+      "T": 14,
+      "exception_probability": "7/2048",
+      "m": 3,
+      "nu": 1,
+      "q": 2
+    },
+    {
+      "D_log2": 20,
+      "T": 18,
+      "exception_probability": "9/524288",
+      "m": 5,
+      "nu": 1,
+      "q": 2
+    },
+    {
+      "D_log2": 32,
+      "T": 23,
+      "exception_probability": "23/4294967296",
+      "m": 8,
+      "nu": 1,
+      "q": 2
+    },
+    {
+      "D_log2": 8,
+      "T": 6,
+      "exception_probability": "9/64",
+      "m": 1,
+      "nu": 2,
+      "q": 2
+    },
+    {
+      "D_log2": 16,
+      "T": 7,
+      "exception_probability": "49/65536",
+      "m": 2,
+      "nu": 2,
+      "q": 2
+    },
+    {
+      "D_log2": 24,
+      "T": 8,
+      "exception_probability": "1/262144",
+      "m": 3,
+      "nu": 2,
+      "q": 2
+    },
+    {
+      "D_log2": 40,
+      "T": 9,
+      "exception_probability": "81/1099511627776",
+      "m": 5,
+      "nu": 2,
+      "q": 2
+    },
+    {
+      "D_log2": 64,
+      "T": 11,
+      "exception_probability": "121/18446744073709551616",
+      "m": 8,
+      "nu": 2,
+      "q": 2
+    },
+    {
+      "D_log2": 12,
+      "T": 4,
+      "exception_probability": "1/64",
+      "m": 1,
+      "nu": 3,
+      "q": 2
+    },
+    {
+      "D_log2": 24,
+      "T": 5,
+      "exception_probability": "125/16777216",
+      "m": 2,
+      "nu": 3,
+      "q": 2
+    },
+    {
+      "D_log2": 36,
+      "T": 5,
+      "exception_probability": "125/68719476736",
+      "m": 3,
+      "nu": 3,
+      "q": 2
+    },
+    {
+      "D_log2": 60,
+      "T": 6,
+      "exception_probability": "27/144115188075855872",
+      "m": 5,
+      "nu": 3,
+      "q": 2
+    },
+    {
+      "D_log2": 96,
+      "T": 7,
+      "exception_probability": "343/79228162514264337593543950336",
+      "m": 8,
+      "nu": 3,
+      "q": 2
+    },
+    {
+      "D_log2": 16,
+      "T": 4,
+      "exception_probability": "1/256",
+      "m": 1,
+      "nu": 4,
+      "q": 2
+    },
+    {
+      "D_log2": 32,
+      "T": 4,
+      "exception_probability": "1/16777216",
+      "m": 2,
+      "nu": 4,
+      "q": 2
+    },
+    {
+      "D_log2": 48,
+      "T": 4,
+      "exception_probability": "1/1099511627776",
+      "m": 3,
+      "nu": 4,
+      "q": 2
+    },
+    {
+      "D_log2": 80,
+      "T": 5,
+      "exception_probability": "625/1208925819614629174706176",
+      "m": 5,
+      "nu": 4,
+      "q": 2
+    },
+    {
+      "D_log2": 128,
+      "T": 5,
+      "exception_probability": "625/340282366920938463463374607431768211456",
+      "m": 8,
+      "nu": 4,
+      "q": 2
+    },
+    {
+      "D_log2": 6,
+      "T": 7,
+      "exception_probability": "7/64",
+      "m": 1,
+      "nu": 1,
+      "q": 3
+    },
+    {
+      "D_log2": 12,
+      "T": 9,
+      "exception_probability": "9/4096",
+      "m": 2,
+      "nu": 1,
+      "q": 3
+    },
+    {
+      "D_log2": 18,
+      "T": 10,
+      "exception_probability": "5/131072",
+      "m": 3,
+      "nu": 1,
+      "q": 3
+    },
+    {
+      "D_log2": 30,
+      "T": 12,
+      "exception_probability": "3/268435456",
+      "m": 5,
+      "nu": 1,
+      "q": 3
+    },
+    {
+      "D_log2": 48,
+      "T": 15,
+      "exception_probability": "15/281474976710656",
+      "m": 8,
+      "nu": 1,
+      "q": 3
+    },
+    {
+      "D_log2": 12,
+      "T": 5,
+      "exception_probability": "25/4096",
+      "m": 1,
+      "nu": 2,
+      "q": 3
+    },
+    {
+      "D_log2": 24,
+      "T": 6,
+      "exception_probability": "9/4194304",
+      "m": 2,
+      "nu": 2,
+      "q": 3
+    },
+    {
+      "D_log2": 36,
+      "T": 7,
+      "exception_probability": "49/68719476736",
+      "m": 3,
+      "nu": 2,
+      "q": 3
+    },
+    {
+      "D_log2": 60,
+      "T": 8,
+      "exception_probability": "1/18014398509481984",
+      "m": 5,
+      "nu": 2,
+      "q": 3
+    },
+    {
+      "D_log2": 96,
+      "T": 9,
+      "exception_probability": "81/79228162514264337593543950336",
+      "m": 8,
+      "nu": 2,
+      "q": 3
+    },
+    {
+      "D_log2": 18,
+      "T": 4,
+      "exception_probability": "1/4096",
+      "m": 1,
+      "nu": 3,
+      "q": 3
+    },
+    {
+      "D_log2": 36,
+      "T": 5,
+      "exception_probability": "125/68719476736",
+      "m": 2,
+      "nu": 3,
+      "q": 3
+    },
+    {
+      "D_log2": 54,
+      "T": 5,
+      "exception_probability": "125/18014398509481984",
+      "m": 3,
+      "nu": 3,
+      "q": 3
+    },
+    {
+      "D_log2": 90,
+      "T": 6,
+      "exception_probability": "27/154742504910672534362390528",
+      "m": 5,
+      "nu": 3,
+      "q": 3
+    },
+    {
+      "D_log2": 144,
+      "T": 6,
+      "exception_probability": "27/2787593149816327892691964784081045188247552",
+      "m": 8,
+      "nu": 3,
+      "q": 3
+    },
+    {
+      "D_log2": 24,
+      "T": 3,
+      "exception_probability": "81/16777216",
+      "m": 1,
+      "nu": 4,
+      "q": 3
+    },
+    {
+      "D_log2": 48,
+      "T": 4,
+      "exception_probability": "1/1099511627776",
+      "m": 2,
+      "nu": 4,
+      "q": 3
+    },
+    {
+      "D_log2": 72,
+      "T": 4,
+      "exception_probability": "1/18446744073709551616",
+      "m": 3,
+      "nu": 4,
+      "q": 3
+    },
+    {
+      "D_log2": 120,
+      "T": 4,
+      "exception_probability": "1/5192296858534827628530496329220096",
+      "m": 5,
+      "nu": 4,
+      "q": 3
+    },
+    {
+      "D_log2": 192,
+      "T": 5,
+      "exception_probability": "625/6277101735386680763835789423207666416102355444464034512896",
+      "m": 8,
+      "nu": 4,
+      "q": 3
+    },
+    {
+      "D_log2": 10,
+      "T": 5,
+      "exception_probability": "5/1024",
+      "m": 1,
+      "nu": 1,
+      "q": 5
+    },
+    {
+      "D_log2": 20,
+      "T": 6,
+      "exception_probability": "3/524288",
+      "m": 2,
+      "nu": 1,
+      "q": 5
+    },
+    {
+      "D_log2": 30,
+      "T": 6,
+      "exception_probability": "3/536870912",
+      "m": 3,
+      "nu": 1,
+      "q": 5
+    },
+    {
+      "D_log2": 50,
+      "T": 7,
+      "exception_probability": "7/1125899906842624",
+      "m": 5,
+      "nu": 1,
+      "q": 5
+    },
+    {
+      "D_log2": 80,
+      "T": 8,
+      "exception_probability": "1/151115727451828646838272",
+      "m": 8,
+      "nu": 1,
+      "q": 5
+    },
+    {
+      "D_log2": 20,
+      "T": 4,
+      "exception_probability": "1/65536",
+      "m": 1,
+      "nu": 2,
+      "q": 5
+    },
+    {
+      "D_log2": 40,
+      "T": 5,
+      "exception_probability": "25/1099511627776",
+      "m": 2,
+      "nu": 2,
+      "q": 5
+    },
+    {
+      "D_log2": 60,
+      "T": 5,
+      "exception_probability": "25/1152921504606846976",
+      "m": 3,
+      "nu": 2,
+      "q": 5
+    },
+    {
+      "D_log2": 100,
+      "T": 6,
+      "exception_probability": "9/316912650057057350374175801344",
+      "m": 5,
+      "nu": 2,
+      "q": 5
+    },
+    {
+      "D_log2": 160,
+      "T": 6,
+      "exception_probability": "9/365375409332725729550921208179070754913983135744",
+      "m": 8,
+      "nu": 2,
+      "q": 5
+    },
+    {
+      "D_log2": 30,
+      "T": 4,
+      "exception_probability": "1/16777216",
+      "m": 1,
+      "nu": 3,
+      "q": 5
+    },
+    {
+      "D_log2": 60,
+      "T": 4,
+      "exception_probability": "1/18014398509481984",
+      "m": 2,
+      "nu": 3,
+      "q": 5
+    },
+    {
+      "D_log2": 90,
+      "T": 4,
+      "exception_probability": "1/19342813113834066795298816",
+      "m": 3,
+      "nu": 3,
+      "q": 5
+    },
+    {
+      "D_log2": 150,
+      "T": 5,
+      "exception_probability": "125/1427247692705959881058285969449495136382746624",
+      "m": 5,
+      "nu": 3,
+      "q": 5
+    },
+    {
+      "D_log2": 240,
+      "T": 5,
+      "exception_probability": "125/1766847064778384329583297500742918515827483896875618958121606201292619776",
+      "m": 8,
+      "nu": 3,
+      "q": 5
+    },
+    {
+      "D_log2": 40,
+      "T": 3,
+      "exception_probability": "81/1099511627776",
+      "m": 1,
+      "nu": 4,
+      "q": 5
+    },
+    {
+      "D_log2": 80,
+      "T": 4,
+      "exception_probability": "1/4722366482869645213696",
+      "m": 2,
+      "nu": 4,
+      "q": 5
+    },
+    {
+      "D_log2": 120,
+      "T": 4,
+      "exception_probability": "1/5192296858534827628530496329220096",
+      "m": 3,
+      "nu": 4,
+      "q": 5
+    },
+    {
+      "D_log2": 200,
+      "T": 4,
+      "exception_probability": "1/6277101735386680763835789423207666416102355444464034512896",
+      "m": 5,
+      "nu": 4,
+      "q": 5
+    },
+    {
+      "D_log2": 320,
+      "T": 4,
+      "exception_probability": "1/8343699359066055009355553539724812947666814540455674882605631280555545803830627148527195652096",
+      "m": 8,
+      "nu": 4,
+      "q": 5
+    }
+  ],
+  "dominant_fiber_checks": 900,
+  "witness": {
+    "banks": 25,
+    "near_terms": 4089,
+    "site_instances": 8153
+  }
+}
