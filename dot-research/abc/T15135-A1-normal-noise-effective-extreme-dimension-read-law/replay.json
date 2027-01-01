@@ -1,0 +1,216 @@
+{
+  "ball_constants": 90,
+  "beta_integrals": 96,
+  "exact_cdf_checks": 15,
+  "riemann_banks": [
+    {
+      "exact_cdf_checks": 3,
+      "limit_mean": "4/3",
+      "mean": "21/16",
+      "mesh_power": 1,
+      "nu": 1,
+      "pmax": "1/4",
+      "sites": 7,
+      "t": 1
+    },
+    {
+      "limit_mean": "32/3",
+      "mean": "85/8",
+      "mesh_power": 1,
+      "nu": 1,
+      "pmax": "1",
+      "sites": 15,
+      "t": 4
+    },
+    {
+      "exact_cdf_checks": 3,
+      "limit_mean": "4/3",
+      "mean": "341/256",
+      "mesh_power": 2,
+      "nu": 1,
+      "pmax": "1/16",
+      "sites": 31,
+      "t": 1
+    },
+    {
+      "limit_mean": "32/3",
+      "mean": "1365/128",
+      "mesh_power": 2,
+      "nu": 1,
+      "pmax": "1/4",
+      "sites": 63,
+      "t": 4
+    },
+    {
+      "exact_cdf_checks": 3,
+      "limit_mean": "4/3",
+      "mean": "5461/4096",
+      "mesh_power": 3,
+      "nu": 1,
+      "pmax": "1/64",
+      "sites": 127,
+      "t": 1
+    },
+    {
+      "limit_mean": "32/3",
+      "mean": "21845/2048",
+      "mesh_power": 3,
+      "nu": 1,
+      "pmax": "1/16",
+      "sites": 255,
+      "t": 4
+    },
+    {
+      "limit_mean": "4/3",
+      "mean": "87381/65536",
+      "mesh_power": 4,
+      "nu": 1,
+      "pmax": "1/256",
+      "sites": 511,
+      "t": 1
+    },
+    {
+      "limit_mean": "32/3",
+      "mean": "349525/32768",
+      "mesh_power": 4,
+      "nu": 1,
+      "pmax": "1/64",
+      "sites": 1023,
+      "t": 4
+    },
+    {
+      "limit_mean": "4/3",
+      "mean": "1398101/1048576",
+      "mesh_power": 5,
+      "nu": 1,
+      "pmax": "1/1024",
+      "sites": 2047,
+      "t": 1
+    },
+    {
+      "limit_mean": "32/3",
+      "mean": "5592405/524288",
+      "mesh_power": 5,
+      "nu": 1,
+      "pmax": "1/256",
+      "sites": 4095,
+      "t": 4
+    },
+    {
+      "limit_mean": "4/3",
+      "mean": "22369621/16777216",
+      "mesh_power": 6,
+      "nu": 1,
+      "pmax": "1/4096",
+      "sites": 8191,
+      "t": 1
+    },
+    {
+      "limit_mean": "32/3",
+      "mean": "89478485/8388608",
+      "mesh_power": 6,
+      "nu": 1,
+      "pmax": "1/1024",
+      "sites": 16383,
+      "t": 4
+    },
+    {
+      "exact_cdf_checks": 3,
+      "limit_mean": "16/15",
+      "mean": "69905/65536",
+      "mesh_power": 1,
+      "nu": 2,
+      "pmax": "1/16",
+      "sites": 31,
+      "t": 1
+    },
+    {
+      "limit_mean": "512/15",
+      "mean": "1118481/32768",
+      "mesh_power": 1,
+      "nu": 2,
+      "pmax": "1",
+      "sites": 63,
+      "t": 4
+    },
+    {
+      "limit_mean": "16/15",
+      "mean": "4581298449/4294967296",
+      "mesh_power": 2,
+      "nu": 2,
+      "pmax": "1/256",
+      "sites": 511,
+      "t": 1
+    },
+    {
+      "limit_mean": "512/15",
+      "mean": "73300775185/2147483648",
+      "mesh_power": 2,
+      "nu": 2,
+      "pmax": "1/16",
+      "sites": 1023,
+      "t": 4
+    },
+    {
+      "limit_mean": "16/15",
+      "mean": "300239975158033/281474976710656",
+      "mesh_power": 3,
+      "nu": 2,
+      "pmax": "1/4096",
+      "sites": 8191,
+      "t": 1
+    },
+    {
+      "limit_mean": "512/15",
+      "mean": "4803839602528529/140737488355328",
+      "mesh_power": 3,
+      "nu": 2,
+      "pmax": "1/256",
+      "sites": 16383,
+      "t": 4
+    },
+    {
+      "exact_cdf_checks": 3,
+      "limit_mean": "32/35",
+      "mean": "62829236419/68719476736",
+      "mesh_power": 1,
+      "nu": 3,
+      "pmax": "1/64",
+      "sites": 127,
+      "t": 1
+    },
+    {
+      "limit_mean": "4096/35",
+      "mean": "4021071098051/34359738368",
+      "mesh_power": 1,
+      "nu": 3,
+      "pmax": "1",
+      "sites": 255,
+      "t": 4
+    },
+    {
+      "limit_mean": "32/35",
+      "mean": "4317592212909392146627/4722366482869645213696",
+      "mesh_power": 2,
+      "nu": 3,
+      "pmax": "1/4096",
+      "sites": 8191,
+      "t": 1
+    },
+    {
+      "limit_mean": "4096/35",
+      "mean": "276325901626200963166403/2361183241434822606848",
+      "mesh_power": 2,
+      "nu": 3,
+      "pmax": "1/64",
+      "sites": 16383,
+      "t": 4
+    }
+  ],
+  "scalar_bounds": 261,
+  "scan": {
+    "banks": 96,
+    "outcomes": 480,
+    "reads": 10923
+  }
+}
