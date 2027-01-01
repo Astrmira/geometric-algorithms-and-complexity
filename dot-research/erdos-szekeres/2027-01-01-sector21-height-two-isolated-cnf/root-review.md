@@ -1,0 +1,3 @@
+# Root independent review
+
+Two frozen file hashes and original manifest SHA verified. Regenerated the exact base-plus-rank-plus-height-two branch independently: 45,510 variables, 491,298 clauses, matching DIMACS SHA e94de110bdb67d9886a8b4d75a42fcb10da0e6f731ca96d20f872901dcdc80e7, including 1,330 height clauses, 441 isolated-label equivalence clauses and one must-isolated condition. The prior proven no-isolated height-two upper is 20 in this fixed central sector; therefore the must-isolated disjunction is a necessary consequence for n=21, not an added conjecture. This branch only addresses height≤2 and contains no verified UNSAT conclusion. Included base and rank-cut generation dependencies unchanged for reproduction.
