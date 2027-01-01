@@ -1,0 +1,3 @@
+# Exact relationship to earlier results
+
+The arbitrary-tower classical four-dimensional sewing weak-three obstruction already follows from T12990, separate ordinary 4D sewing criterion. T5145 already treats the full 4D Gale-sewn family with a stronger independent set bound. The genuinely new ingredients in T15995 are dimension-general horizon-transversal density, sorted-sum and hereditary high-gate core laws, and classical arbitrary-tower result generalized to even dimensions. This is not a new 4D classical theorem claimed in isolation. The separate generalized/extended singleton-first flag-sewing theorem is under development.
