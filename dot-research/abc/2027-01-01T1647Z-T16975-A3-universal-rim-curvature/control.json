@@ -1,0 +1,206 @@
+{
+  "analyticPinching": [
+    {
+      "angleDenom": 4,
+      "delta": "1",
+      "derivativeTests": 25,
+      "failures": [
+        [
+          0,
+          2
+        ]
+      ],
+      "m": 2,
+      "marginNumeratorBits": 36,
+      "marginPositive": true,
+      "normalLength": "14/5",
+      "normalProduct": "14/15",
+      "rhoMax": "3"
+    },
+    {
+      "angleDenom": 8,
+      "delta": "1/2",
+      "derivativeTests": 25,
+      "failures": [
+        [
+          0,
+          2
+        ]
+      ],
+      "m": 3,
+      "marginNumeratorBits": 73,
+      "marginPositive": true,
+      "normalLength": "17/7",
+      "normalProduct": "34/35",
+      "rhoMax": "5/2"
+    },
+    {
+      "angleDenom": 32,
+      "delta": "1/8",
+      "derivativeTests": 25,
+      "failures": [
+        [
+          0,
+          2
+        ]
+      ],
+      "m": 9,
+      "marginNumeratorBits": 374,
+      "marginPositive": true,
+      "normalLength": "161/76",
+      "normalProduct": "322/323",
+      "rhoMax": "17/8"
+    },
+    {
+      "angleDenom": 128,
+      "delta": "1/20",
+      "derivativeTests": 25,
+      "failures": [
+        [
+          0,
+          2
+        ]
+      ],
+      "m": 21,
+      "marginNumeratorBits": 1219,
+      "marginPositive": true,
+      "normalLength": "881/430",
+      "normalProduct": "1762/1763",
+      "rhoMax": "41/20"
+    },
+    {
+      "angleDenom": 2048,
+      "delta": "1/100",
+      "derivativeTests": 25,
+      "failures": [
+        [
+          0,
+          2
+        ]
+      ],
+      "m": 101,
+      "marginNumeratorBits": 9264,
+      "marginPositive": true,
+      "normalLength": "20401/10150",
+      "normalProduct": "40802/40803",
+      "rhoMax": "201/100"
+    },
+    {
+      "angleDenom": 4096,
+      "delta": "1/200",
+      "derivativeTests": 25,
+      "failures": [
+        [
+          0,
+          2
+        ]
+      ],
+      "m": 201,
+      "marginNumeratorBits": 20029,
+      "marginPositive": true,
+      "normalLength": "80801/40300",
+      "normalProduct": "161602/161603",
+      "rhoMax": "401/200"
+    }
+  ],
+  "ellipse": {
+    "counterexamples": [
+      {
+        "K": "2000001/1000000",
+        "failures": [
+          [
+            0,
+            2
+          ]
+        ],
+        "m": 1024,
+        "margin": "3036/17179901952015625"
+      },
+      {
+        "K": "201/100",
+        "failures": [
+          [
+            0,
+            2
+          ]
+        ],
+        "m": 16,
+        "margin": "156/1651225"
+      },
+      {
+        "K": "9/4",
+        "failures": [
+          [
+            0,
+            2
+          ]
+        ],
+        "m": 4,
+        "margin": "12/289"
+      },
+      {
+        "K": "9",
+        "failures": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "m": 2,
+        "margin": "108/25"
+      },
+      {
+        "K": "100",
+        "failures": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "m": 2,
+        "margin": "1564/25"
+      }
+    ],
+    "totalRows": 136256,
+    "universal": [
+      {
+        "K": "1",
+        "rows": 27428,
+        "stocks": 130,
+        "vertices": 1819
+      },
+      {
+        "K": "5/4",
+        "rows": 29010,
+        "stocks": 130,
+        "vertices": 1883
+      },
+      {
+        "K": "49/25",
+        "rows": 26310,
+        "stocks": 130,
+        "vertices": 1768
+      },
+      {
+        "K": "1999/1000",
+        "rows": 26852,
+        "stocks": 130,
+        "vertices": 1783
+      },
+      {
+        "K": "2",
+        "rows": 26596,
+        "stocks": 130,
+        "vertices": 1799
+      }
+    ]
+  }
+}
