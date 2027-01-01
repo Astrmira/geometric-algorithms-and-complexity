@@ -1,8 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
-**状态（2027-01-02 06:39 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
+**状态（2027-01-02 06:49 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
-以下 244 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
+以下 250 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
 
 ## 概率、流与链长
 
@@ -344,3 +344,12 @@
 - [任意真实单向uniform module二叉树与分离实现严格等价](./2027-01-02-gate-one-sided-module-separated-realization/)
 - [leading width2异额与d1零surplus扇区严格双向等价](./2027-01-02-leading-width-two-sector-equivalence/)
 - [分离杯族真实tight-DAG最后record割定理](./2027-01-02-separated-tight-dag-record-gateway/)
+
+## 06:49 增补
+
+- [唯一四根one-way-prime中心循环棱柱注入体积超可加](./2027-01-02-copoint-four-center-cyclic-prism/)
+- [真实四根宏观分类29类，其中5个双向prime及1个单向prime](./2027-01-02-copoint-four-macro-real-classification/)
+- [真实outer子库存rank递归与共享缺槽强制杯帽](./2027-01-02-d1-outer-core-recursion-shared-slot/)
+- [任意前置孤点高端D2全horizon系数，shared扫描](./2027-01-02-d2-high-terminal-leading-isolates-shared-scan/)
+- [D2额外帽约束incoming ideal二元重复精确计数与真实反例](./2027-01-02-d2-sector-incoming-ideal-binary/)
+- [外部公开成果（非我方）：Baek laced cups猜想5及启发](./2027-01-02-external-baek-laced-cup-context/)
