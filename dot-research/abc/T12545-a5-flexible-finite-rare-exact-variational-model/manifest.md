@@ -1,0 +1,3 @@
+# Frozen flexible finite-rare exact short-row variational theorem
+
+Proof proof.md; native check.py; expected replay.json. Exact model PSD, normalization/density, literal rational multi-pattern physical row and column assembly, deliberate actual own-tail collision repair, full exact fairness with independent split choices, true physical full covariance. Larger independent exact sparse/block physical bank proves positive finite gap. The small literal bank has positive fair gain above a0² but may not yet exceed E at finite k; never claimed otherwise. This is scoped finite-rare flexible-primary architecture, not the unrestricted coefficient theorem.
