@@ -1,0 +1,1 @@
+Unproved conjecture. Fixed diagonal product-parabola sharp independence exponent 2/3 would transfer to all nonumbilic sphere patches via T14060. T14155 anti-amplification is restricted to balanced fixed generic two-scale clusters and is not a universal counterexample. No claim of exact C6 global closure.
