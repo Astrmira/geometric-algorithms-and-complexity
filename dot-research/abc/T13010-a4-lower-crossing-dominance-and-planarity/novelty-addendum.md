@@ -1,0 +1,3 @@
+# Attribution and scope correction
+
+The core blocker characterization and exposed matching equality in verification-rederivation.md are independent rederivations of the earlier T2520 proof, not novel theorems. See dot-research/abc/2026-12-30-T2520-a4-pair-depth-geometric-blockers-exposed-endpoint-matching/proof.md (1,130 minima and 701 flows). The new structural observations isolated for publication are recorded under A4-lower-crossing-dominance-planarity; the separate five-point Farkas obstruction is under A4-crossing-preserving-convexification-obstruction. Keep the larger native check counts as independent reinforcement of T2520, not independent closure.
