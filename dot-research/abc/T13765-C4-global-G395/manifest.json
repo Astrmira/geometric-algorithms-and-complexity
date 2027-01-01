@@ -1,0 +1,369 @@
+{
+  "format": "C4 G39.5 compact weighted-rank global upgrade v1",
+  "threshold": "79/2",
+  "old_global_manifest_sha256": "fa76e5a0999dd405f9532cfdb704b20eaa774898d1ff340fca09d20b88c1995d",
+  "order117_manifest_sha256": "c499500594e18dea109c660a13ac6a400c45d670a34dbd6ef6d09554e7f4190a",
+  "upper_manifest_sha256": "444dd72f01242e8556a90a2b8944b3cb8d4431ad9dcf9a6ab67c3cbeed75b5c5",
+  "coarse_filter": {
+    "0": 40,
+    "1": "79/2",
+    "2": 40,
+    "3": 40,
+    "4": 40,
+    "5": "79/2",
+    "6": "79/2"
+  },
+  "coarse_holes": {
+    "0": [
+      33,
+      43,
+      63,
+      64,
+      65,
+      66,
+      73,
+      83
+    ],
+    "2": [
+      114
+    ],
+    "3": [
+      35,
+      40,
+      41,
+      59,
+      64,
+      65,
+      66,
+      67,
+      69,
+      71,
+      72,
+      73,
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "4": [
+      79,
+      87,
+      94,
+      102,
+      108,
+      109,
+      112,
+      117,
+      118,
+      120,
+      121,
+      123,
+      124,
+      125,
+      129,
+      130,
+      132,
+      133,
+      138,
+      139,
+      140,
+      147,
+      153
+    ]
+  },
+  "counts": {
+    "orientation_classes": 7,
+    "order_charts": 1057,
+    "adaptive_charts": 49,
+    "direct_charts": 46,
+    "ordinary_rank_rectangles": 69,
+    "weighted_trees": 5,
+    "weighted_leaves": 16,
+    "weighted_branches": 11,
+    "weighted_weights": 4244,
+    "ordinary_weights": 18931,
+    "order117_leaves": 79
+  },
+  "charts": [
+    {
+      "class": 0,
+      "origin": 63,
+      "flag_packet": {
+        "file": "class0-flag.json",
+        "bytes": 3383,
+        "sha256": "66cf1186003d7cd6fd56bc9a2647bc6b657e7ff05f505182ac8bb07565777d37"
+      },
+      "ordinary": [
+        {
+          "file": "class0-ordinary-00.json",
+          "bytes": 17272,
+          "sha256": "ea20d4894a4228fb5f230a81529e8889dedc983dc7352d2f42bb0c1a7c56d7a6",
+          "count": 7
+        },
+        {
+          "file": "class0-ordinary-01.json",
+          "bytes": 21211,
+          "sha256": "87765880e47baab68eaff53699dd68bebc5559b049a6ba20dd05b162b1a168c9",
+          "count": 6
+        },
+        {
+          "file": "class0-ordinary-02.json",
+          "bytes": 17639,
+          "sha256": "c8f6f7d5252a078d6ca25e8123ac4acfaf7aac21532436bfe4a4a4763d8b80dc",
+          "count": 5
+        },
+        {
+          "file": "class0-ordinary-03.json",
+          "bytes": 21531,
+          "sha256": "062023fb67e0e29fc72e1500b5ed7e2eb8f417be416d5652947815e2eb7d883b",
+          "count": 6
+        },
+        {
+          "file": "class0-ordinary-04.json",
+          "bytes": 19138,
+          "sha256": "5c360003a5d15c9a4ba0a2fbbfbc75c753f8c65a7cd6da9649030cf5c5e0d5cd",
+          "count": 5
+        },
+        {
+          "file": "class0-ordinary-05.json",
+          "bytes": 18381,
+          "sha256": "efc600a00c5ac1b6a77b5364a7778f3e2a404666f1fbff689cb106ce98b173e1",
+          "count": 5
+        },
+        {
+          "file": "class0-ordinary-06.json",
+          "bytes": 20331,
+          "sha256": "934d0c2d61af38f39e98b2594c5d7cdb6e103e6f8ff984d84822fa4c66b38a58",
+          "count": 6
+        }
+      ],
+      "weighted": [
+        {
+          "head": {
+            "file": "class0-weighted-0-head.json",
+            "bytes": 48,
+            "sha256": "82ef97f43d64a308ff004cb64daa1011740041ef48a92795ac456fee95cfc737"
+          },
+          "leaves": [
+            {
+              "file": "class0-weighted-0-leaf-00.json",
+              "bytes": 10880,
+              "sha256": "baa59adea13c803f5e7b04022f3e17f131f1f4a8c8eff5c2d77536d578ba9427",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "head": {
+            "file": "class0-weighted-1-head.json",
+            "bytes": 77,
+            "sha256": "83ce180865fc986ad911ad6eb90c88c28475b937411c246729b8ed68ddf12d0d"
+          },
+          "leaves": [
+            {
+              "file": "class0-weighted-1-leaf-00.json",
+              "bytes": 15970,
+              "sha256": "15fca70f3936a0ffdf0af10d8bd5bb7c9e9b9825437e1514167bad5c7586ee78",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "head": {
+            "file": "class0-weighted-2-head.json",
+            "bytes": 83,
+            "sha256": "f6671cb94808848c1e0ecec13279e20007cd8cbc1315510ac027295be0377baf"
+          },
+          "leaves": [
+            {
+              "file": "class0-weighted-2-leaf-00.json",
+              "bytes": 17173,
+              "sha256": "14688fa36c60d7348f3d0b159e72da09c676e00a1d67a570755590d6703c614a",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "head": {
+            "file": "class0-weighted-3-head.json",
+            "bytes": 83,
+            "sha256": "fc6090d19ff9658a8c9844e1ae49c515ff7206e3eeaa377573d1d1a01ddffa95"
+          },
+          "leaves": [
+            {
+              "file": "class0-weighted-3-leaf-00.json",
+              "bytes": 17125,
+              "sha256": "7d5d87a8a8aac7e61194243a0d29f543ea97218a889719cfad1c1ca6055bc460",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "min_log_lower": "2661329314088454776848566854876945646040588478067419710006994089333007707341183886519886181688622742524613782257601849244138795513585971696114876882794753213962504114355999790611000649261130906340696935170182710594463645074539590117788414605853309631738459684872390445273519230555225591/723683058933499691572774730565257329559230753002090714684270447491768521515706557640149652146124801817284639352893087934020788769563213869304204269691168870905493062125711868137683375421178214145967448920349089289872726863913974952171505419471591412701993750943684406982982867353600000",
+      "min_exp_display": "39.546574791728844",
+      "counts": {
+        "ordinary_rectangles": 40,
+        "ordinary_weights": 10464,
+        "weighted_trees": 4,
+        "weighted_leaves": 11,
+        "weighted_branches": 7,
+        "weighted_weights": 2898,
+        "rank_pairs": 25401600,
+        "unknown": 0
+      }
+    },
+    {
+      "class": 4,
+      "origin": 123,
+      "flag_packet": {
+        "file": "class4-flag.json",
+        "bytes": 2261,
+        "sha256": "983aadc81345c29503b14e979d8feb5eafa86c564d0e5b838a83323488a8a024"
+      },
+      "ordinary": [
+        {
+          "file": "class4-ordinary-00.json",
+          "bytes": 21532,
+          "sha256": "f271944edb6d5cdb96e177eaa8c280b14dade4a8d833dfb12670519c93c6969b",
+          "count": 4
+        },
+        {
+          "file": "class4-ordinary-01.json",
+          "bytes": 21739,
+          "sha256": "29cc9dfc4e4b7ad8a332dbe803dd2a0fbc8e37e7dbd43b577e6132472c5b74d5",
+          "count": 4
+        },
+        {
+          "file": "class4-ordinary-02.json",
+          "bytes": 16902,
+          "sha256": "4ea1661d5a89ca3626a109be14e117e3e148874e5877f7393b9e38d63d526e2c",
+          "count": 3
+        },
+        {
+          "file": "class4-ordinary-03.json",
+          "bytes": 18294,
+          "sha256": "9cb5d22392a39199365ff77ec7e2e61ae4e1d8e4b33c62465d60ba2c9de9cec5",
+          "count": 3
+        },
+        {
+          "file": "class4-ordinary-04.json",
+          "bytes": 19505,
+          "sha256": "66914bd80db5f24ff117208b4d45a5608b5aefe7a158e15cf689c51483cd4d5e",
+          "count": 3
+        },
+        {
+          "file": "class4-ordinary-05.json",
+          "bytes": 19809,
+          "sha256": "24813bcfecafaf6a13bbe6f15c377657c64cff73787d3be4d51bfc35f654c5e7",
+          "count": 3
+        },
+        {
+          "file": "class4-ordinary-06.json",
+          "bytes": 18786,
+          "sha256": "272d687f2d4a614f369ae8674f8b36ee7150f119a74e230fb36827b3f3fa78cd",
+          "count": 3
+        },
+        {
+          "file": "class4-ordinary-07.json",
+          "bytes": 18114,
+          "sha256": "9fea148129fdb8c6c07d15273b313c41e2a50d2f8e891a6b4b85fe6e948ed991",
+          "count": 3
+        },
+        {
+          "file": "class4-ordinary-08.json",
+          "bytes": 20097,
+          "sha256": "b4638d6874038c1b53e8d00d046b50f9344f7f1d24ecad6314cad2bc5777b35d",
+          "count": 3
+        }
+      ],
+      "weighted": [
+        {
+          "head": {
+            "file": "class4-weighted-0-head.json",
+            "bytes": 197,
+            "sha256": "77148ebea59101d9aac7c2cb09123f56a192bc54bc49d6ddc174354d7af757d5"
+          },
+          "leaves": [
+            {
+              "file": "class4-weighted-0-leaf-00.json",
+              "bytes": 20902,
+              "sha256": "69afe11697a0a61e11ff6873eb9b6dce9fce5764285b41f6794a459ee1ff704a",
+              "count": 3
+            },
+            {
+              "file": "class4-weighted-0-leaf-01.json",
+              "bytes": 13375,
+              "sha256": "77b44ae5b3106ce46205165fdf0c719888a2b8492b3c88777911b514a1cb519f",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "min_log_lower": "722574573675285572550987513990042103237756436439873416351750371548614718234705447221854783859392477423078219618209406411161704854862313262830330983138184280410126155213437658920104164276049292160338846598897413985369069656592227651216258676934872561092491391618401466123099219553162695436475075835288958944960759283580802501159861949216217168679347644749707838200924941929849959870103292145026755962056235243030843368823435617795361827741798832034731056976917320603205639319464092267452696867883186457869471586398304922246916095012278087052849029592318673334362666683461795269774765189077686134798653058396758155743/196545541590024683092227243082297005769105035892700512083576502285251076961781149062246549445318542181317010118505178921658555543737849618305420507599493653661111333156185128466222649139772274503815528514804617050244462323371766972160257185618763320246176772434703756218253526269781175151135925706118895023156743543633718001140591857979349660383494387715176094440198947739916467690332648649031186695148255248704938179521318017021179637900328351935648095086472984226090877218286887147983607731864704557572373154994289131769481535874536532664621716333365209694514037335355285845719388268666353103534198322663424000000",
+      "min_exp_display": "39.50282717709112",
+      "counts": {
+        "ordinary_rectangles": 29,
+        "ordinary_weights": 8467,
+        "weighted_trees": 1,
+        "weighted_leaves": 5,
+        "weighted_branches": 4,
+        "weighted_weights": 1346,
+        "rank_pairs": 25401600,
+        "unknown": 0
+      }
+    }
+  ],
+  "direct": [
+    {
+      "file": "direct-00.json",
+      "bytes": 21836,
+      "sha256": "07379a00390236808d4d53d4bcceecf3a8a05247fe8793a15df089509208ba8b",
+      "count": 13
+    },
+    {
+      "file": "direct-01.json",
+      "bytes": 21018,
+      "sha256": "1b77f208076a1b78d66810e9bfcbc4da6abaf84ec6758e25b0c5a61095b36226",
+      "count": 13
+    },
+    {
+      "file": "direct-02.json",
+      "bytes": 16685,
+      "sha256": "ac5e489d96ea4d6d3173ec4d190baa4246de61fe4e857b9e89956cdde397d508",
+      "count": 9
+    },
+    {
+      "file": "direct-03.json",
+      "bytes": 21536,
+      "sha256": "df6be48973ab2904de35e2c4e9a5daaaf40e5ebeb19371eb367cfa926cb1e437",
+      "count": 7
+    },
+    {
+      "file": "direct-04.json",
+      "bytes": 7241,
+      "sha256": "95f6a4fcbb9b2442c5334c1dc5d029208e597a345df8c8724ca95261550569e8",
+      "count": 4
+    }
+  ],
+  "checker": {
+    "file": "check.py",
+    "bytes": 41534,
+    "sha256": "516f7f37785244222b6be6e7418e96dc6319ad2032db9643133b00fef8093015"
+  },
+  "global_checker": {
+    "file": "check-global.py",
+    "bytes": 2855,
+    "sha256": "0a8cecc90b28ba96f5312cfe3ac79368ddbd8db4c3a52f42922c3cea7e255429"
+  },
+  "proof": {
+    "file": "proof.md",
+    "bytes": 8218,
+    "sha256": "ade87bca286e5e7556817ceb65fb9839ebf3ecdfb3e7e6193b917dd1f1ebeab8"
+  },
+  "literal_adaptive_result": {
+    "file": "literal-adaptive-result.txt",
+    "bytes": 44366,
+    "sha256": "9efc0c0964c8ccffd9d13871953299a99f0e8ade11f251214f93577d4745e19f"
+  }
+}
