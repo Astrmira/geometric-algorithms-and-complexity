@@ -1,0 +1,4 @@
+# Intrinsic triangular markers
+Same original T15365 concatenated replay.js dependency as T16770. This verifier scopes forceF replacement to spineCSP and defines an independent greedy reference solver without maximum-odd test.
+Run node verify.js small replay.js; large; local; random. Output one-line JSON including LF.
+Exact greedy-vs-canonical all n3..6 33864 graphs, 4287 feasible/4802 actual classes, 16576 triangle checks, 30732 anchor incidences, 8691 infeasible inputs differ greedy vs canonical odd count. 17 residual pentagon patterns all central-maximal smaller odd count by two, zero actual CSP classes. 1500 actual signed attempts/657 physical true supports/243 long-face stocks/629 old triangles, no long marker winding. Analytic proof separate, with local pentagon contradictions via arbitrary maximal theorem.
