@@ -1,0 +1,3 @@
+# EXT028 — p2 Latschev-type theorem for positive-reach chord metric targets
+
+Adams–Mémoli–Moy–Wang AGT 2024 arXiv:2109.15061 §9 Q4 asks Latschev-type theorems for p-metric thickenings. T16340 proves for any compact Euclidean positive-reach A with reach≥τ, chord metric, fixed 0<r≤τ/20, all sufficiently GH-near totally bounded metric X have actual p2 VR and intrinsic Čech at scale r homotopy equivalent to A, strict or closed, finite or all Radon. X need not be Euclidean or negative type. Uses approximate coordinates, normal projection and small-cross-energy homotopies. Partial Q4, not general geodesic target or arbitrary p. No priority claim.
