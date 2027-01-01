@@ -1,0 +1,3 @@
+# Supplemental exact Hessian controls
+
+This earlier proof computes the full physical Hessian rank 106, signature (53,53), nullity 107 independently by direct algebraic cancellation. Its Section 4 historical open higher-order germ is now resolved by [T12280 exact angle-cone proof](../T12280-C5-full-Delaunay-realization-exact-cone/): the selected incidence zero-layer has no higher-order remainder. The exact angle identity is stronger, and the earlier text is preserved only to reproduce the independent full Hessian argument and two modular audits. Both native results matched exactly (derivative rank105, kernel213, Hessian rank106, 11 explicitly tested family tangents, 2,343 mixed null checks each).

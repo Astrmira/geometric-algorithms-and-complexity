@@ -1,0 +1,43 @@
+{
+  "proof": "proof.md",
+  "artifacts": [
+    {
+      "path": "hessian-full-audit.py",
+      "sha256": "be83d834d6080f5b574421ae828f1371dd6afae7181dfc96f983cbf620fea725",
+      "bytes": 5027
+    },
+    {
+      "path": "hessian-prime1.json",
+      "sha256": "b746b6b4a30aa7edec2390928468c302aa52ef2202e440975e4c65d90466419e",
+      "bytes": 389
+    },
+    {
+      "path": "hessian-prime2.json",
+      "sha256": "4af78c585a9d67152f0d9ac2fb990da951a80d8a11adcdc22db151d664e66f57",
+      "bytes": 396
+    }
+  ],
+  "results": {
+    "full_derivative_kernel": 213,
+    "exact_hessian_rank": 106,
+    "signature": [
+      53,
+      53
+    ],
+    "nullity": 107,
+    "selected_incidence_germ": "h(z in R^107)+sum positive xi^2 - sum negative xi^2 = 0; h vanishes to at least third order",
+    "native_two_prime_rank": [
+      106,
+      106
+    ],
+    "exact_family_tangent_rank_checks": [
+      11,
+      11
+    ]
+  },
+  "replay": [
+    "python3 hessian-full-audit.py 1",
+    "python3 hessian-full-audit.py 2"
+  ],
+  "scope": "exact full Hessian rank; historical higher-order suspension is superseded by T12280 exact angle-cone zero-layer"
+}
