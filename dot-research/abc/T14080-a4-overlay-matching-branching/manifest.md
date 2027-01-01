@@ -1,0 +1,1 @@
+Exact overlay rooted forest matching equivalence, Farkas weighted quota criterion simplified alternating curvature L1; local no-adjacent triangular cells condition; all-size paired path covers from direction but necessary Ω(m) net expected branching for any shave. Full actual m13 native 150 directions. Universal quota existence open. Frozen 2027-01-01 UTC.
