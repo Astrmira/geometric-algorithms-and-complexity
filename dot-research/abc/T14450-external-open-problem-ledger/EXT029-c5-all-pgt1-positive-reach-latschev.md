@@ -1,0 +1,3 @@
+# EXT029 — Q4 positive-reach Latschev extension to all finite p>1
+
+Extends EXT028/T16340: T16350 proves for compact Euclidean positive-reach A with chord metric and every fixed finite p>1, all sufficiently small scales r and sufficiently GH-near totally bounded metric X have actual p-VR and intrinsic p-Čech homotopy equivalent to A, strict and closed, all/finite measures. X arbitrary metric, no negative type or Euclidean embedding. Quantitative p-power Bregman gaps replace quadratic variance cross-cost and reach supplies projection. This is a broad Q4 subcase of Adams–Mémoli–Moy–Wang AGT 2024 §9, arXiv:2109.15061. p=1 and intrinsic-geodesic extension remain distinct, no full Q4 or priority claim.
