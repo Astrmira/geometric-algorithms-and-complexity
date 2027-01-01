@@ -1,0 +1,3 @@
+# EXT033 — Full p4 Euclidean chordal sphere Q5 subcase, both VR and Čech
+
+T16405 gives the entire strict intrinsic p4 Čech phase diagram for S^{k−1}, h=r^4: S^{k−1} for 0<h≤4, S^{k(k+3)/2−2} for 4<h≤4(1+1/k), then contractible; closed phase boundaries shift to lower endpoint included. Common finite/all deformation targets; null transition and nondecreasing connectivity. T16095 already gave full chordal p4 VR (original sphere until uniform threshold then contraction). Thus exact all-scale homotopy types and connectivity for both families at p=4 in the chordal round sphere case of Adams–Mémoli–Moy–Wang 2024 Q5. Other p and general geodesic sphere phases remain distinct. No priority claim.
