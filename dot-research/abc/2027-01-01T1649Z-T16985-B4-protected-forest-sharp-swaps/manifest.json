@@ -1,0 +1,34 @@
+{
+  "name": "b4-protected-forest-sharp-swap-paths",
+  "status": "PROVED one-loss protected forest deterministic reconfiguration, full-protected buffer lemma, uniform sharp original random target forest-preserving swap regime. No reduction.",
+  "dependency": {
+    "file": "b4-incidence-cycle-rank-sharp-swap-information-tradeoff-manifest.json",
+    "sha256": "0759effd8b432f41d498635a9a2443cdfbd843acef7e1763b3e503b2ea5ad9aa"
+  },
+  "assembly": [
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "files": [
+    {
+      "name": "b4-protected-forest-sharp-swap-paths-proof.md",
+      "sha256": "888ce52076e96498b355ecaa6c9fd72271aab010f2f78dd0c575cc79a43393d6",
+      "bytes": 18075
+    },
+    {
+      "name": "b4-protected-forest-sharp-swap-paths-replay.js",
+      "sha256": "b9df7877740becc69dacae9dc55c120421442b31123fe8971f6f76766f68373a",
+      "bytes": 14399
+    },
+    {
+      "name": "b4-protected-forest-sharp-swap-paths-native-small.json",
+      "sha256": "347677708e8dfaa5a7f9262fd8f5aa6dc72010362314905b732eb7ae342f7792",
+      "bytes": 3443
+    },
+    {
+      "name": "b4-protected-forest-sharp-swap-paths-native-default.json",
+      "sha256": "4c99e4dcdc93e050323381ff2496bf3da6fafdc3187adfab5ffb52ee2235a991",
+      "bytes": 11498
+    }
+  ]
+}
