@@ -1,0 +1,2 @@
+# Independent audit
+Root reviewed the universal ear-corner cap incidence, clipped complementary capacities and generic atomic smoothing, exhaustive sparse dual cell inequalities, and exact common peel t≤1/4 with rational attainment. Raw large integers preserved without JS parse/reserialize. Complete independent native result exactly equals replay.json. The actual nine-point parabola stock has feasible ordinary fractional shaving but no z=2 shaving; common first-corner mass max1/4, obstructing the regular 1/3 peel recursion only. No general fractional disproof.

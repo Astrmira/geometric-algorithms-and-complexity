@@ -1,0 +1,1 @@
+A4 true 9-point simplex-crossing parabola: z=2 full fractional shaving impossible; primary z=1 feasible, sharp common K₂ corner cell mass t=1/4 vs regular recursion 1/3. Complete actual cell signs, exact integer homogeneous geometry, exact rational residual. General shaving remains open. Frozen 2027-01-01 UTC.
