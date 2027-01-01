@@ -1,0 +1,31 @@
+{
+  "title": "Pure middle-chain pinned budget-two equality insertion saturation",
+  "status": "proved all-size old-paid exact rise to 3",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "e973edfcb2274c0ef5ffd130f65cbc6a760441f7ee68e98767b6b90191dde147",
+      "bytes": 9273
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "59d76771b5abc7e2b56ef23daa435d84a281f9c19e2cde300576aaf17b04071e",
+      "bytes": 18749
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "4877f7dd1f71bd3b85f26e09f91c16668ab1e6659ee8710ca387ef0d8e1e126a",
+      "bytes": 351
+    },
+    "default.json": {
+      "path": "default.json",
+      "sha256": "f4858f533b59563bf90b522922909e6a4c73c81228eaa11b69f6ef472c76e974",
+      "bytes": 367
+    }
+  },
+  "reproduction": [
+    "node replay.js small > small.json",
+    "node replay.js default > default.json"
+  ],
+  "note": "Manifest paths normalized; source files unchanged."
+}

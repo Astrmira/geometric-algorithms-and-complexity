@@ -1,0 +1,1 @@
+Independent root audit verifies the half-integer equality cut, tight endpoint potentials and complete R/M/L insertion case split. Hosted exact small/default modes match all controls. This is arbitrary insertion saturation for a pure old M-chain equality; nonsingleton ordinal layers are not asserted here.
