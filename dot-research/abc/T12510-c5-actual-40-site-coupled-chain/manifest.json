@@ -1,0 +1,108 @@
+{
+  "proof": "proof.md",
+  "base": "../T12470-c5-actual-coupled-Delaunay-cones/",
+  "artifacts": [
+    {
+      "path": "proof.md",
+      "sha256": "54c7dfbe807611566c285d430393679c89f05d3cc5dc539558ffae5d73ec9580",
+      "bytes": 14191
+    },
+    {
+      "path": "mod-spherical.py",
+      "sha256": "56bd7500b81e078b219411abdb28a74072eb15ca13039f52edbe34e803f8a61f",
+      "bytes": 6139
+    },
+    {
+      "path": "mod-affine.py",
+      "sha256": "f0c72f3613f5869aa63b4b16a3033ee2075c8cb874c0f7698c8df99202e3dbc9",
+      "bytes": 6316
+    },
+    {
+      "path": "mod-spherical.json",
+      "sha256": "9f43aaf1884ed54cac75d917c8d537bb6e00a54917db157365338d5dcf412356",
+      "bytes": 443
+    },
+    {
+      "path": "mod-affine.json",
+      "sha256": "eeddaa77df61f37bccfe4baba56fc4f769f988aac748c50b3c80704acd21dfe9",
+      "bytes": 444
+    },
+    {
+      "path": "hull-numeric-discovery.py",
+      "sha256": "abed8e37954310b2f5286ecf558c790a6865e4cb37597509048b76055e89947c",
+      "bytes": 2875
+    },
+    {
+      "path": "candidate-facets.json",
+      "sha256": "de83c680cca5d38f0fb114d54717bf2651da13ba7d9775e3e42779e2f09a053c",
+      "bytes": 2089
+    },
+    {
+      "path": "hull-interval.py",
+      "sha256": "4b703b59a492ba7c945bcf854e81c09a81113c9e75277bb11bbc1245bbf733dd",
+      "bytes": 9282
+    },
+    {
+      "path": "hull-independent.py",
+      "sha256": "926c9f74cafa87987cd4ca2b00bf3c251a4802b6045b6f95028fecfc45f518ad",
+      "bytes": 8907
+    },
+    {
+      "path": "hull-interval.json",
+      "sha256": "e0a2f9117b108d35d35e6f83c7c5b423f8b559c673af7c616d6f9245213a3fb4",
+      "bytes": 812
+    },
+    {
+      "path": "hull-independent.json",
+      "sha256": "8d13cbcb0c3125c4a526585f139009487fca2d6fb1b28006d2020d78127e0be3",
+      "bytes": 1194
+    }
+  ],
+  "results": {
+    "actual_sites": 40,
+    "chosen_cells": {
+      "eleven": 6,
+      "six": 9
+    },
+    "contacts": 120,
+    "strict_noncontacts_including_pole": 495,
+    "full_hull_f_vector": [
+      41,
+      210,
+      278,
+      109
+    ],
+    "finite_tetra": 84,
+    "full_finite_Delaunay_cells": 99,
+    "quotient": 60,
+    "physical_derivative_rank": 57,
+    "stress_dimension": 3,
+    "angle_rank": 37,
+    "plane_parameter_dim": 60,
+    "tangency_free_dim": 23,
+    "local_germ": "R^23 times three coupled split quadratic equations, central shares one positive and one negative variable with separate leaves",
+    "link_reduced_betti": {
+      "18": 4,
+      "19": 4,
+      "24": 10,
+      "25": 2,
+      "30": 6,
+      "36": 1
+    },
+    "physical_local_homology": {
+      "42": 4,
+      "43": 4,
+      "48": 10,
+      "49": 2,
+      "54": 6,
+      "60": 1
+    }
+  },
+  "replay": [
+    "python3 mod-spherical.py",
+    "python3 mod-affine.py",
+    "cat candidate-facets.json | python3 hull-interval.py",
+    "cat candidate-facets.json | python3 hull-independent.py"
+  ],
+  "scope": "actual complete Delaunay local zero-layer, coupled chain length3; not general arbitrary chain, elementary-five-only, H16, or universality theorem"
+}
