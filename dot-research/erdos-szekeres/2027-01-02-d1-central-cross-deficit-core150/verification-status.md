@@ -1,0 +1,3 @@
+Independent root forward replay completed: all 150 compact original-base cores, 10,728 unit reasons, 23,352 original reduced rows and 3,689 RUP additions pass. Exact coverage reproduces 819 δ3 residual cases and both δ4 counts. No claim that δ4 is closed.
+
+Reproduce: `python restore.py`; obtain `central-h3-deficit3-bridge-optional.json` from sibling `2027-01-02-d1-central-h3-deficit-three-complete-exact` using its restore script. Copy it into this packet. Install `python-sat` in an isolated Python environment, compile `g++ -O2 -std=c++17 rank_rup_monotone_fast.cpp -o rank_rup_monotone_fast`, then `python verify_h3_cross_deficit_cores.py`. The original base is generated and its exact SHA256 checked if absent. Residual banks are outputs, not needed as inputs.
