@@ -1,0 +1,37 @@
+const S=1000000000000000000000000n;
+function fl(a,b){let z=a/b;if(a<0n&&a%b)z--;return z}function ce(a,b){return-fl(-a,b)}
+function rat(a,b=1){a=BigInt(a);b=BigInt(b);if(b<0n){a=-a;b=-b}return[fl(a*S,b),ce(a*S,b)]}
+const I=x=>[x,x],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],neg=a=>[-a[1],-a[0]],sub=(a,b)=>add(a,neg(b));
+function mul(a,b){let P=[a[0]*b[0],a[0]*b[1],a[1]*b[0],a[1]*b[1]].sort((a,b)=>a<b?-1:a>b?1:0);return[fl(P[0],S),ce(P[3],S)]}
+function div(a,b){if(b[0]<=0n)throw Error("division nonpositive");let P=[fl(a[0]*S,b[0]),fl(a[0]*S,b[1]),fl(a[1]*S,b[0]),fl(a[1]*S,b[1])],Q=[ce(a[0]*S,b[0]),ce(a[0]*S,b[1]),ce(a[1]*S,b[0]),ce(a[1]*S,b[1])];return[P.reduce((x,y)=>x<y?x:y),Q.reduce((x,y)=>x>y?x:y)]}
+function pow(a,n){let r=rat(1);for(let j=0;j<n;j++)r=mul(r,a);return r}
+function sum(L){return L.reduce(add,rat(0))}
+function scale(a,k){return mul(a,rat(k))}
+function logUnit(X,N=36){let z=div(sub(X,rat(1)),add(X,rat(1))),z2=mul(z,z),term=z,Y=rat(0);if(z[0]<-1n||z[1]>S/3n+3n)throw Error("unit log");
+ for(let i=0;i<N;i++){Y=add(Y,div(term,rat(2*i+1)));term=mul(term,z2)}
+ let lo=scale(Y,2),err=div(scale(term,2),mul(rat(2*N+1),sub(rat(1),z2)));return[lo[0],lo[1]+(err[1]>0n?err[1]:0n)]}
+const LOG2=logUnit(rat(2));
+function logPoint(x){if(x<=0n)throw Error("log nonpositive");let X=I(x),k=0;while(X[0]<S){X=scale(X,2);k--}while(X[1]>2n*S){X=div(X,rat(2));k++}
+ if(X[0]<S||X[1]>2n*S+1n)throw Error("scaling");return add(logUnit(X),scale(LOG2,k))}
+function logI(X){return[logPoint(X[0])[0],logPoint(X[1])[1]]}
+function expPos(X,N=46){if(X[0]<0n)throw Error("exp neg");let T=rat(1),Y=T;for(let i=1;i<=N;i++){T=div(mul(T,X),rat(i));Y=add(Y,T)}let next=div(mul(T,X),rat(N+1)),ratio=div(X,rat(N+2));if(ratio[1]>=S)throw Error("exp tail");let tail=div(next,sub(rat(1),ratio));return[Y[0],Y[1]+tail[1]]}
+const expNeg=X=>div(rat(1),expPos(X));const p=rat(13,25),q=rat(12,25),a=mul(p,q),B=pow(div(q,p),3),c=rat(4,3),P=[rat(0),rat(432,625),rat(36,625),rat(157,625)],f=[rat(0),rat(25,13),rat(25,169),rat(3925,2197)],s0=expNeg(scale(c,3));
+const U0=[mul(q,q),a,a,mul(p,p)];
+function uvec(r){let z=mul(a,r);return[add(U0[0],z),sub(a,z),sub(a,z),add(U0[3],z)].map(x=>[x[0]<0n?0n:x[0],x[1]<0n?0n:x[1]])}
+function info(r){let U=uvec(r);return sum(U.map((x,i)=>x[1]===0n?rat(0):mul(x,logI(div(x,U0[i])))))}
+
+function g(t){return add(rat(1),pow(div(sub(t,p),p),3))}
+function kl(t){let v=sub(rat(1),t);return sum([t[1]===0n?rat(0):mul(t,logI(div(t,p))),v[1]===0n?rat(0):mul(v,logI(div(v,q)))])}
+function rawA(t,z){let v=sub(rat(1),t);return sum([mul(mul(scale(mul(t,pow(v,2)),3),f[1]),z),mul(mul(scale(mul(pow(t,2),v),3),f[2]),pow(z,2)),mul(mul(pow(t,3),f[3]),pow(z,3))])}
+
+function upper(row,K,method){
+ let D=row.den,xl=rat(row.xl,D),xh=rat(row.xh,D),yl=rat(row.yl,D),yh=rat(row.yh,D),pi=rat(1,K-3),theta=x=>add(mul(sub(rat(1),pi),x[0]),mul(pi,x[1])),tw=(x,y)=>add(mul(rat(3,4),x),mul(rat(1,4),y)),a0=theta([xl,yl]),a1=theta([xh,yh]),tl=tw(a0,yl),th=tw(a1,yh),h=rat(18,100),l=rat(1,3);
+ if(a1[1]<h[0]||th[1]<l[0])return{skip:true};
+ a0=[a0[0]>h[0]?a0[0]:h[0],a0[1]>h[1]?a0[1]:h[1]];tl=[tl[0]>l[0]?tl[0]:l[0],tl[1]>l[1]?tl[1]:l[1]];
+ let ent=(l,h)=>l[0]>p[1]?kl(l):h[1]<p[0]?kl(h):rat(0),J=add(mul(sub(rat(1),pi),ent(xl,xh)),mul(pi,ent(yl,yh))),psi;
+ if(method==='raw')psi=logI(g(th));
+ else {let z=rat(row.z,1e8),d=div(sub(th,tl),rat(3)),V=[rawA(tl,z),rawA(add(tl,d),z),rawA(add(tl,scale(d,2)),z),rawA(th,z)],w1=sub(sub(scale(V[1],27),scale(V[0],8)),V[3]),w2=sub(sub(scale(V[2],27),V[0]),scale(V[3],8)),b1=div(sub(scale(w1,2),w2),rat(18)),b2=div(sub(scale(w2,2),w1),rat(18)),A=[V[0],V[3],b1,b2].reduce((a,b)=>a>b[1]?a:b[1],0n),LZ=logI(z),B1=neg(scale(mul(tl,LZ),3))[1],B2=neg(scale(mul(th,LZ),3))[1];psi=add(logI(I(A)),I(B1>B2?B1:B2))}
+ return{F:sub(mul(c,sub(psi,logI(g(a0)))),J)[1]}
+}
+
+const CASES=[
