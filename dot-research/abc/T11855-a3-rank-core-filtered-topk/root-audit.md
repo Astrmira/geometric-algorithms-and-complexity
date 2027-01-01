@@ -1,0 +1,3 @@
+# Root audit
+
+Verified inward-gate strict local progress forbids hidden internal interval minimum except gate, so filtered path extrema are exact even with ties; rank-core count of marks and degree-two paths gives O(β+k) true station-anchor distance evaluations with sorted filter representation. External query triangle bounds give additive 2δ rank errors and strict anchor-gap set certificate, adaptive recheck stop a_next−δ>τ proves exact top-k with stated band-size bound (could be all H). Independent native 665 actual graphs, 42,114 station streams, 239,895 exact top-k ranks, 4,520 ties; 23,000 external query cases, all adaptive full-sort comparisons and band bounds passed. No production speed or arbitrary global graph claim, gate/filter preprocessing costs separate.

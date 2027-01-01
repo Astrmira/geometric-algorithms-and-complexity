@@ -1,0 +1,60 @@
+{
+  "stocks": 225,
+  "graphs": 665,
+  "blocks": 621,
+  "bridges": 910,
+  "maxRank": 10,
+  "maxChain": 127,
+  "pureCycles": 138,
+  "coreMarks": 2267,
+  "chains": 1449,
+  "chainVertices": 2614,
+  "gateRows": 59554,
+  "noMinChecks": 39657,
+  "tripleChecks": 56965,
+  "filterPools": 4402,
+  "stationQueries": 42114,
+  "stationTopK": 239895,
+  "stationDistanceEvals": 327145,
+  "stationTieOrders": 4520,
+  "externalQueries": 23000,
+  "externalTopK": 84522,
+  "externalDistanceEvals": 115122,
+  "externalAnchorEvals": 127864,
+  "externalStops": 5956,
+  "externalGapCertificates": 1567,
+  "externalAdditiveChecks": 84522,
+  "externalBandChecks": 23000,
+  "longCycle": [
+    {
+      "n": 8,
+      "beta": 1,
+      "initialCap": 6,
+      "chain": 7
+    },
+    {
+      "n": 17,
+      "beta": 1,
+      "initialCap": 6,
+      "chain": 16
+    },
+    {
+      "n": 32,
+      "beta": 1,
+      "initialCap": 6,
+      "chain": 31
+    },
+    {
+      "n": 64,
+      "beta": 1,
+      "initialCap": 6,
+      "chain": 63
+    },
+    {
+      "n": 128,
+      "beta": 1,
+      "initialCap": 6,
+      "chain": 127
+    }
+  ]
+}
