@@ -1,0 +1,744 @@
+{
+  "format": "C4 noncompact conic exact shared metric palette v1",
+  "scope": "parabola or one hyperbola branch, exact intervals, sharp best n-2, worst Theta(n²), genuine near-conformal collinear parabola compression",
+  "files": [
+    {
+      "file": "check.py",
+      "bytes": 4638,
+      "sha256": "c06959094515ed626bb442e643dcf123c36a432842cc78527250ac528a65e2ad"
+    },
+    {
+      "file": "generator.py",
+      "bytes": 5304,
+      "sha256": "cac2e426f6a22a6bfe53791f44694ac4876901c477cd67e2e3eba97506354531"
+    },
+    {
+      "file": "hyperbola-geom-10.json",
+      "bytes": 133,
+      "sha256": "68b620e70549acbdfa4c7eeaad057de4fdbf487bf1943dfce283182a099db18b"
+    },
+    {
+      "file": "hyperbola-geom-14.json",
+      "bytes": 161,
+      "sha256": "98e3dbc43591ce6e958e2d931442813f2d1a0682f4478dd2d609b0e28d15f3e5"
+    },
+    {
+      "file": "hyperbola-geom-20.json",
+      "bytes": 212,
+      "sha256": "a7cbfb13b86f76a6be0af05ec0de51ab27e204ac7db02a98befd40d40a103546"
+    },
+    {
+      "file": "hyperbola-geom-4.json",
+      "bytes": 99,
+      "sha256": "6fefd958a609f4bfd70377fe8adbf7b01aa4a7f97e920db3a4fc671dcf4af9c0"
+    },
+    {
+      "file": "hyperbola-geom-5.json",
+      "bytes": 104,
+      "sha256": "bd02046a9ba073d12b4a77ec6f5b1464ce693e11b6fcf48bdec8628b97af91c9"
+    },
+    {
+      "file": "hyperbola-geom-6.json",
+      "bytes": 109,
+      "sha256": "aa060ac4c683dcccd2604bd697c0ca03eafeb11a3c8620eadf8a4be977931bf9"
+    },
+    {
+      "file": "hyperbola-geom-8.json",
+      "bytes": 120,
+      "sha256": "52f1a487690dc06276f61662dd06457a0e880dd0467bdd9f3d4c06c60080d3ea"
+    },
+    {
+      "file": "hyperbola-irreg-13.json",
+      "bytes": 201,
+      "sha256": "42154c3806c313e3c66476242e25a7951499ea36270db6829bb2a6c4731268aa"
+    },
+    {
+      "file": "hyperbola-irreg-19.json",
+      "bytes": 263,
+      "sha256": "f90178758d5189527ba0478991ef98eb08605b26124aa52a6462f14a27378142"
+    },
+    {
+      "file": "hyperbola-irreg-9.json",
+      "bytes": 171,
+      "sha256": "a0da480428ed6c839aa6cae57292253927bc06fd8f74d3e93823ee6cad20f620"
+    },
+    {
+      "file": "hyperbola-sidon-15.json",
+      "bytes": 229,
+      "sha256": "52291616c5b85e44782559ecebe99737d734755e63a73cd0d009f6c2755c3a54"
+    },
+    {
+      "file": "hyperbola-sidon-9.json",
+      "bytes": 143,
+      "sha256": "026be540f9d0b1cd9a84b80e56e1132f3644b9188bb1b08c40f5b26b9f1b1f19"
+    },
+    {
+      "file": "literal-result.txt",
+      "bytes": 1914,
+      "sha256": "a313e5ad7af8595c18d1fe88f2b010878c541ae830d7031cf0a6b235d78f5e59"
+    },
+    {
+      "file": "parabola-grid-10.json",
+      "bytes": 121,
+      "sha256": "1ed4a7fe88e162478d4a7d422e468fe6368a27d1a2f19e29bda8524741a839ba"
+    },
+    {
+      "file": "parabola-grid-14.json",
+      "bytes": 142,
+      "sha256": "4885a87ed889252346d34fa54b4fe2beab6f5295d5e0d7f1bea85e1df08aeed6"
+    },
+    {
+      "file": "parabola-grid-20.json",
+      "bytes": 172,
+      "sha256": "965e1396e421b28e21aabdfd45fd20caf5a10eb5a108d4c236e531e7365b7c84"
+    },
+    {
+      "file": "parabola-grid-4.json",
+      "bytes": 96,
+      "sha256": "6b06a01ceaf78f8766d64b11ec10d685e74a2f20d5ebe8462ea4dce4064d6ec5"
+    },
+    {
+      "file": "parabola-grid-5.json",
+      "bytes": 100,
+      "sha256": "e971a65a91e960f6c24803150e4b9ad55f9e027e674c5795678b7e81a8ae089c"
+    },
+    {
+      "file": "parabola-grid-6.json",
+      "bytes": 104,
+      "sha256": "0573114ed2a89768a8aff828cef899d047fc1255fe2cd2712014238a30cc4554"
+    },
+    {
+      "file": "parabola-grid-8.json",
+      "bytes": 112,
+      "sha256": "f45c76c7f438c4602eb9fb3abbe38ecadf7534c33756e7c620f6a02df255f927"
+    },
+    {
+      "file": "parabola-irreg-13.json",
+      "bytes": 168,
+      "sha256": "9acdfe906c0aacde697a28f4e310032a7b16e914a2a0329554546eed9805fe18"
+    },
+    {
+      "file": "parabola-irreg-19.json",
+      "bytes": 207,
+      "sha256": "6988a900aafeca861405b9e594a65396cb7555780fc9049fcaf30c155d55f166"
+    },
+    {
+      "file": "parabola-irreg-9.json",
+      "bytes": 143,
+      "sha256": "c2adbf93c4f399c44897d6d6ad6909717358e7ffadcc8d35d855895344e2c8a2"
+    },
+    {
+      "file": "parabola-sidon-12.json",
+      "bytes": 165,
+      "sha256": "31efa7ae30e74393c2837ca38c9b89f18050246474b7a9e6fbc9b4650256271e"
+    },
+    {
+      "file": "parabola-sidon-18.json",
+      "bytes": 219,
+      "sha256": "420013686cf290b0d48fc943402620286de6dbb47ad5af5da426fcdbcbe97dc0"
+    },
+    {
+      "file": "parabola-sidon-24.json",
+      "bytes": 279,
+      "sha256": "622d1274f808fdf09e9ad3096852eb2210223121af723993750a2dfd4c0fab20"
+    },
+    {
+      "file": "proof.md",
+      "bytes": 13968,
+      "sha256": "1fc8333907573f320e1c5ff7e603808cd3b9225e17581a4c3cb8934cfba2697c"
+    }
+  ],
+  "stocks": [
+    "parabola-grid-4.json",
+    "hyperbola-geom-4.json",
+    "parabola-grid-5.json",
+    "hyperbola-geom-5.json",
+    "parabola-grid-6.json",
+    "hyperbola-geom-6.json",
+    "parabola-grid-8.json",
+    "hyperbola-geom-8.json",
+    "parabola-grid-10.json",
+    "hyperbola-geom-10.json",
+    "parabola-grid-14.json",
+    "hyperbola-geom-14.json",
+    "parabola-grid-20.json",
+    "hyperbola-geom-20.json",
+    "parabola-irreg-9.json",
+    "hyperbola-irreg-9.json",
+    "parabola-irreg-13.json",
+    "hyperbola-irreg-13.json",
+    "parabola-irreg-19.json",
+    "hyperbola-irreg-19.json",
+    "parabola-sidon-12.json",
+    "parabola-sidon-18.json",
+    "parabola-sidon-24.json",
+    "hyperbola-sidon-9.json",
+    "hyperbola-sidon-15.json"
+  ],
+  "results": [
+    {
+      "name": "parabola-grid-4",
+      "n": 4,
+      "palette": 2,
+      "pack": 2,
+      "window_checks": 24,
+      "collapse_checks": 36,
+      "covered_pairs": 6,
+      "metrics": [
+        "11/2",
+        "7"
+      ]
+    },
+    {
+      "name": "hyperbola-geom-4",
+      "n": 4,
+      "palette": 2,
+      "pack": 2,
+      "window_checks": 18,
+      "collapse_checks": 0,
+      "covered_pairs": 6,
+      "metrics": [
+        "32",
+        "65"
+      ]
+    },
+    {
+      "name": "parabola-grid-5",
+      "n": 5,
+      "palette": 3,
+      "pack": 3,
+      "window_checks": 80,
+      "collapse_checks": 90,
+      "covered_pairs": 10,
+      "metrics": [
+        "11/2",
+        "9",
+        "11"
+      ]
+    },
+    {
+      "name": "hyperbola-geom-5",
+      "n": 5,
+      "palette": 3,
+      "pack": 3,
+      "window_checks": 70,
+      "collapse_checks": 0,
+      "covered_pairs": 10,
+      "metrics": [
+        "32",
+        "640",
+        "1025"
+      ]
+    },
+    {
+      "name": "parabola-grid-6",
+      "n": 6,
+      "palette": 4,
+      "pack": 4,
+      "window_checks": 180,
+      "collapse_checks": 180,
+      "covered_pairs": 15,
+      "metrics": [
+        "11/2",
+        "9",
+        "13",
+        "15"
+      ]
+    },
+    {
+      "name": "hyperbola-geom-6",
+      "n": 6,
+      "palette": 4,
+      "pack": 4,
+      "window_checks": 165,
+      "collapse_checks": 0,
+      "covered_pairs": 15,
+      "metrics": [
+        "32",
+        "640",
+        "10240",
+        "16385"
+      ]
+    },
+    {
+      "name": "parabola-grid-8",
+      "n": 8,
+      "palette": 6,
+      "pack": 6,
+      "window_checks": 560,
+      "collapse_checks": 504,
+      "covered_pairs": 28,
+      "metrics": [
+        "11/2",
+        "9",
+        "13",
+        "17",
+        "21",
+        "23"
+      ]
+    },
+    {
+      "name": "hyperbola-geom-8",
+      "n": 8,
+      "palette": 6,
+      "pack": 6,
+      "window_checks": 532,
+      "collapse_checks": 0,
+      "covered_pairs": 28,
+      "metrics": [
+        "32",
+        "640",
+        "10240",
+        "163840",
+        "2621440",
+        "4194305"
+      ]
+    },
+    {
+      "name": "parabola-grid-10",
+      "n": 10,
+      "palette": 8,
+      "pack": 8,
+      "window_checks": 1260,
+      "collapse_checks": 1080,
+      "covered_pairs": 45,
+      "metrics": [
+        "11/2",
+        "9",
+        "13",
+        "17",
+        "21",
+        "25",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "name": "hyperbola-geom-10",
+      "n": 10,
+      "palette": 8,
+      "pack": 8,
+      "window_checks": 1215,
+      "collapse_checks": 0,
+      "covered_pairs": 45,
+      "metrics": [
+        "32",
+        "640",
+        "10240",
+        "163840",
+        "2621440",
+        "41943040",
+        "671088640",
+        "1073741825"
+      ]
+    },
+    {
+      "name": "parabola-grid-14",
+      "n": 14,
+      "palette": 12,
+      "pack": 12,
+      "window_checks": 4004,
+      "collapse_checks": 0,
+      "covered_pairs": 91,
+      "metrics": [
+        "11/2",
+        "9",
+        "13",
+        "17",
+        "21",
+        "25",
+        "29",
+        "33",
+        "37",
+        "41",
+        "45",
+        "47"
+      ]
+    },
+    {
+      "name": "hyperbola-geom-14",
+      "n": 14,
+      "palette": 12,
+      "pack": 12,
+      "window_checks": 3913,
+      "collapse_checks": 0,
+      "covered_pairs": 91,
+      "metrics": [
+        "32",
+        "640",
+        "10240",
+        "163840",
+        "2621440",
+        "41943040",
+        "671088640",
+        "10737418240",
+        "171798691840",
+        "2748779069440",
+        "43980465111040",
+        "70368744177665"
+      ]
+    },
+    {
+      "name": "parabola-grid-20",
+      "n": 20,
+      "palette": 18,
+      "pack": 18,
+      "window_checks": 11970,
+      "collapse_checks": 0,
+      "covered_pairs": 190,
+      "metrics": [
+        "11/2",
+        "9",
+        "13",
+        "17",
+        "21",
+        "25",
+        "29",
+        "33",
+        "37",
+        "41",
+        "45",
+        "49",
+        "53",
+        "57",
+        "61",
+        "65",
+        "69",
+        "71"
+      ]
+    },
+    {
+      "name": "hyperbola-geom-20",
+      "n": 20,
+      "palette": 18,
+      "pack": 18,
+      "window_checks": 11780,
+      "collapse_checks": 0,
+      "covered_pairs": 190,
+      "metrics": [
+        "32",
+        "640",
+        "10240",
+        "163840",
+        "2621440",
+        "41943040",
+        "671088640",
+        "10737418240",
+        "171798691840",
+        "2748779069440",
+        "43980465111040",
+        "703687441776640",
+        "11258999068426240",
+        "180143985094819840",
+        "2882303761517117440",
+        "46116860184273879040",
+        "737869762948382064640",
+        "1180591620717411303425"
+      ]
+    },
+    {
+      "name": "parabola-irreg-9",
+      "n": 9,
+      "palette": 7,
+      "pack": 7,
+      "window_checks": 1584,
+      "collapse_checks": 756,
+      "covered_pairs": 36,
+      "metrics": [
+        "7883/2",
+        "9969/2",
+        "11213/2",
+        "12435/2",
+        "13315/2",
+        "13981/2",
+        "7044"
+      ]
+    },
+    {
+      "name": "hyperbola-irreg-9",
+      "n": 9,
+      "palette": 7,
+      "pack": 7,
+      "window_checks": 1548,
+      "collapse_checks": 0,
+      "covered_pairs": 36,
+      "metrics": [
+        "3711406017/1000000",
+        "126788143581/6250000",
+        "37982671243/1000000",
+        "5532663249817/100000000",
+        "7527386218319/100000000",
+        "4613178394711/50000000",
+        "2379629532213/25000000"
+      ]
+    },
+    {
+      "name": "parabola-irreg-13",
+      "n": 13,
+      "palette": 11,
+      "pack": 11,
+      "window_checks": 4992,
+      "collapse_checks": 0,
+      "covered_pairs": 78,
+      "metrics": [
+        "2503/2",
+        "1958",
+        "5401/2",
+        "3204",
+        "3876",
+        "4369",
+        "9503/2",
+        "10685/2",
+        "11739/2",
+        "12841/2",
+        "6830"
+      ]
+    },
+    {
+      "name": "hyperbola-irreg-13",
+      "n": 13,
+      "palette": 11,
+      "pack": 11,
+      "window_checks": 4914,
+      "collapse_checks": 0,
+      "covered_pairs": 78,
+      "metrics": [
+        "291479/62500",
+        "6790308907/25000000",
+        "6375371397/4000000",
+        "14699410583/4000000",
+        "6145130087/800000",
+        "806618166787/50000000",
+        "13114104003/500000",
+        "485027602059/12500000",
+        "367312768251/6250000",
+        "76607546301/1000000",
+        "4204276169/50000"
+      ]
+    },
+    {
+      "name": "parabola-irreg-19",
+      "n": 19,
+      "palette": 20,
+      "pack": 20,
+      "window_checks": 12996,
+      "collapse_checks": 0,
+      "covered_pairs": 171,
+      "metrics": [
+        "2083/2",
+        "2761/2",
+        "1610",
+        "1944",
+        "4893/2",
+        "2705",
+        "3008",
+        "3448",
+        "3916",
+        "8307/2",
+        "4429",
+        "4693",
+        "10255/2",
+        "10753/2",
+        "11289/2",
+        "6043",
+        "6525",
+        "6853",
+        "7128",
+        "7266"
+      ]
+    },
+    {
+      "name": "hyperbola-irreg-19",
+      "n": 19,
+      "palette": 20,
+      "pack": 20,
+      "window_checks": 13167,
+      "collapse_checks": 0,
+      "covered_pairs": 171,
+      "metrics": [
+        "164928423/10000000",
+        "11501501381/100000000",
+        "13341657993/50000000",
+        "40330259/80000",
+        "12389978937/12500000",
+        "40938655503/25000000",
+        "178659/64",
+        "7401051099/1562500",
+        "296413601437/40000000",
+        "1614954691/160000",
+        "40621581/2500",
+        "926895879/40000",
+        "13387491/500",
+        "392771559609/12500000",
+        "133635121081/3125000",
+        "99074647287/1562500",
+        "7858678715979/100000000",
+        "9529093611981/100000000",
+        "266008993767/2500000",
+        "67782865009/625000"
+      ]
+    },
+    {
+      "name": "parabola-sidon-12",
+      "n": 12,
+      "palette": 12,
+      "pack": 12,
+      "window_checks": 4026,
+      "collapse_checks": 0,
+      "covered_pairs": 66,
+      "metrics": [
+        "949/100",
+        "1199/100",
+        "2603/200",
+        "3997/200",
+        "22",
+        "2401/100",
+        "3599/100",
+        "38",
+        "4001/100",
+        "4799/100",
+        "10403/200",
+        "5701/100"
+      ]
+    },
+    {
+      "name": "parabola-sidon-18",
+      "n": 18,
+      "palette": 25,
+      "pack": 25,
+      "window_checks": 11628,
+      "collapse_checks": 0,
+      "covered_pairs": 153,
+      "metrics": [
+        "949/100",
+        "1199/100",
+        "2603/200",
+        "3997/200",
+        "22",
+        "2401/100",
+        "3599/100",
+        "38",
+        "4001/100",
+        "4799/100",
+        "56",
+        "6801/100",
+        "7199/100",
+        "76",
+        "8001/100",
+        "9599/100",
+        "112",
+        "13201/100",
+        "13599/100",
+        "140",
+        "14401/100",
+        "31999/200",
+        "176",
+        "19201/100",
+        "22501/100"
+      ]
+    },
+    {
+      "name": "parabola-sidon-24",
+      "n": 24,
+      "palette": 45,
+      "pack": 45,
+      "window_checks": 27600,
+      "collapse_checks": 0,
+      "covered_pairs": 276,
+      "metrics": [
+        "949/100",
+        "1199/100",
+        "2603/200",
+        "3997/200",
+        "22",
+        "2401/100",
+        "3599/100",
+        "38",
+        "4001/100",
+        "4799/100",
+        "56",
+        "6801/100",
+        "7199/100",
+        "76",
+        "8001/100",
+        "9599/100",
+        "112",
+        "13201/100",
+        "13599/100",
+        "140",
+        "14401/100",
+        "31999/200",
+        "176",
+        "19201/100",
+        "25999/100",
+        "262",
+        "26401/100",
+        "27199/100",
+        "280",
+        "28801/100",
+        "63999/200",
+        "352",
+        "38401/100",
+        "51599/100",
+        "518",
+        "52001/100",
+        "52799/100",
+        "536",
+        "54401/100",
+        "57599/100",
+        "608",
+        "64001/100",
+        "76799/100",
+        "166403/200",
+        "89701/100"
+      ]
+    },
+    {
+      "name": "hyperbola-sidon-9",
+      "n": 9,
+      "palette": 7,
+      "pack": 7,
+      "window_checks": 1332,
+      "collapse_checks": 0,
+      "covered_pairs": 36,
+      "metrics": [
+        "51200/101",
+        "41371648/10201",
+        "6476928/625",
+        "10538188800/10201",
+        "10591141888/2525",
+        "10591141888/625",
+        "6777995289/25"
+      ]
+    },
+    {
+      "name": "hyperbola-sidon-15",
+      "n": 15,
+      "palette": 18,
+      "pack": 18,
+      "window_checks": 7035,
+      "collapse_checks": 0,
+      "covered_pairs": 105,
+      "metrics": [
+        "51200/101",
+        "41371648/10201",
+        "6476928/625",
+        "10538188800/10201",
+        "10591141888/2525",
+        "10591141888/625",
+        "694101074771968/10201",
+        "694101074771968/2525",
+        "694101074771968/625",
+        "2843038002265980928/10201",
+        "181954432145022779392/2525",
+        "186321338516503326097408/625",
+        "47698262660224851480936448/10201",
+        "190793050640899405923745792/2525",
+        "763172202563597623694983168/625",
+        "800244055475326941863590670368768/10201",
+        "1638843952427736470583306395842510848/625",
+        "131105495678004397620395032312807449/25"
+      ]
+    }
+  ]
+}
