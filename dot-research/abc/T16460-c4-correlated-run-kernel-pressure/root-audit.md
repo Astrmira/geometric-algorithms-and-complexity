@@ -1,0 +1,3 @@
+# Independent root audit
+
+Checked periodic required tap residues and free gaps, triangular real run-start control (only one control per run), exact diagonal local window multiplicity ℓ with unequal positive widths and touching open endpoints, factor ℓ in modulus/spacing and original aspect budget, inherited CRT counts and limiting physical pressure. Native Python MATCH 12 actual stocks, 4,310 full windows, 570 endpoints and 1,400 original gaps. This is a lower construction and upper bound on second-order deficit; periodic support-only homogenization equality explicitly conjectural, not implied by any replay.
