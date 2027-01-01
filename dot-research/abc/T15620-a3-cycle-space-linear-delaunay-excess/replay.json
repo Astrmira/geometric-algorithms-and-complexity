@@ -1,0 +1,96 @@
+{
+  "dimensions": {
+    "2": {
+      "bad_edges": 707,
+      "beta": 761,
+      "graphs": 66,
+      "labels": 663,
+      "max_quotient_cycle": 3
+    },
+    "3": {
+      "bad_edges": 589,
+      "beta": 709,
+      "graphs": 60,
+      "labels": 598,
+      "max_quotient_cycle": 3
+    },
+    "4": {
+      "bad_edges": 552,
+      "beta": 753,
+      "graphs": 60,
+      "labels": 593,
+      "max_quotient_cycle": 3
+    }
+  },
+  "samples": [
+    {
+      "E": 6,
+      "beta": 1,
+      "d": 2,
+      "max_quotient_cycle": 1,
+      "n": 6,
+      "nonGab": 1,
+      "tag": "six-sharp"
+    },
+    {
+      "E": 6,
+      "beta": 1,
+      "d": 2,
+      "max_quotient_cycle": 2,
+      "n": 6,
+      "nonGab": 2,
+      "tag": "crossing-two-nonD"
+    },
+    {
+      "E": 11,
+      "beta": 2,
+      "d": 2,
+      "max_quotient_cycle": 1,
+      "n": 10,
+      "nonGab": 2,
+      "tag": "ten-discovery"
+    },
+    {
+      "E": 11,
+      "beta": 0,
+      "d": 2,
+      "max_quotient_cycle": 0,
+      "n": 12,
+      "nonGab": 0,
+      "tag": "collinear-tree"
+    },
+    {
+      "E": 66,
+      "beta": 55,
+      "d": 2,
+      "max_quotient_cycle": 1,
+      "n": 12,
+      "nonGab": 55,
+      "tag": "collinear-complete"
+    },
+    {
+      "E": 31,
+      "beta": 12,
+      "d": 2,
+      "max_quotient_cycle": 0,
+      "n": 20,
+      "nonGab": 0,
+      "tag": "integer-grid-local"
+    }
+  ],
+  "stats": {
+    "actual_bad_edges": 1848,
+    "actual_path_steps": 5080,
+    "basis_cycles": 1819,
+    "filtration_windows": 2762,
+    "nonD_original_edges": 537,
+    "planar_D_candidate_decisions": 3398,
+    "quotient_cycle_edges": 2399,
+    "quotient_loops": 1319,
+    "quotient_parallel_2cycles": 507,
+    "repaired_nav_rows": 6796,
+    "replacement_endpoint_sets": 1074,
+    "replacement_query_tests": 25764,
+    "short_component_pair_checks": 95954
+  }
+}

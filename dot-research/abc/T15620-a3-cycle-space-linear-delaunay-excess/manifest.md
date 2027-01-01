@@ -1,0 +1,6 @@
+# Frozen packet, 2027-01-01
+- proof.md: complete analytic scale quotient and inversion conversion arguments, exact constants and scope.
+- verify.py: Python 3 standard library independent native controls.
+- replay.json: exact native output.
+Run python verify.py; compare JSON. 186 real navigating graphs in d=2,3,4 (including 6 explicit controls), 1,854 labels; 1,848 actual non-Gabriel edges, 5,080 actual path steps, 2,762 filtration windows, 95,954 cross-component separation checks, 1,819 basis cycles; 1,319 loops and 507 parallel 2-cycles among actual quotient witnesses. 537 original planar non-Delaunay edges, 1,074 endpoint replacement sets, 25,764 ambient/label query tests, 6,796 repaired true navigation rows, 3,398 planar Delaunay candidate decisions. All exact.
+Source dependency for planar sharp growth lower only: A3-cycle-rank-conjecture-refutation/ (six-point repeated 6m family). Upper proof self-contained. The historical conjecture coefficient 1 remains refuted. No assertion corrected best coefficient 2.
