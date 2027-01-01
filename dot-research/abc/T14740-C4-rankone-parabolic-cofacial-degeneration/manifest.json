@@ -1,0 +1,270 @@
+{
+  "format": "C4 rank-one parabolic cofacial rigidity and map graph attribution v2 corrected journal page range",
+  "scope": "known abstract cofacial clique structure attribution; actual rank-one weak support with injective t; parabolic annulus and near-conformal collinear K6",
+  "dependency_sha256": "6135361373c5578d5110d40adf6236ebd61a1d6a6b7d62d8490ea34a6f9abe3f",
+  "files": [
+    {
+      "file": "check.py",
+      "bytes": 2551,
+      "sha256": "15ea40a164a189206e7c5524eb2613aab69cb420660897a718dfb91081700ed8"
+    },
+    {
+      "file": "generator.py",
+      "bytes": 2742,
+      "sha256": "1d9ae3ec4e9e86e91e8bffd904a06c76efb0ba9d1e7c0e6d4aecf4a3d3f2b2c8"
+    },
+    {
+      "file": "literal-result.txt",
+      "bytes": 1543,
+      "sha256": "aa1ace39c5a50fa788796cb4903377bd9dea84c76e6eec00dea008cd8e839cdc"
+    },
+    {
+      "file": "one-parabola-13.json",
+      "bytes": 206,
+      "sha256": "c121067b90fff642963c09567b9bea2bb4946f5c9631b4fce7a9b831525f0f3c"
+    },
+    {
+      "file": "one-parabola-17.json",
+      "bytes": 258,
+      "sha256": "ecaf3748610e508d5f1258ae37a154afd2ac78fa116d82161fcb1b09b6ac06f5"
+    },
+    {
+      "file": "one-parabola-5.json",
+      "bytes": 110,
+      "sha256": "3c4223f88f8ae26464c9e634a4764e39fd5a49df271cf06ddca4789ed57f043c"
+    },
+    {
+      "file": "one-parabola-7.json",
+      "bytes": 132,
+      "sha256": "e49cb6a5864b0708178a2529059964b9d37475f848c30fb29f62a4d5ce9fb90d"
+    },
+    {
+      "file": "one-parabola-9.json",
+      "bytes": 154,
+      "sha256": "ef8220876eb58f97a88ada27a4481676d6da501dff62244266f8faeb9f7b88f5"
+    },
+    {
+      "file": "parabola-apex-13.json",
+      "bytes": 215,
+      "sha256": "cbba08e86a1422cdb1a13dc55821ccd23153fcdde1601b4e242a257ffcb3a93a"
+    },
+    {
+      "file": "parabola-apex-17.json",
+      "bytes": 267,
+      "sha256": "fc417260204d9d25a935e4d718e56be09a37499468089367a124701f916139fc"
+    },
+    {
+      "file": "parabola-apex-5.json",
+      "bytes": 120,
+      "sha256": "c5acfd1061835d1d9201d072cab498919d2e2620e557c65abc41144f35eda04a"
+    },
+    {
+      "file": "parabola-apex-7.json",
+      "bytes": 142,
+      "sha256": "a9787e3d15a2767ba271b4e31a90e8fc5c4aa4649759ca60e1dd6c0a931adcf7"
+    },
+    {
+      "file": "parabola-apex-9.json",
+      "bytes": 164,
+      "sha256": "f83261ad0d97abc7c4d79463928d528ea578d1687bae8c546c0f872007da9b7f"
+    },
+    {
+      "file": "proof.md",
+      "bytes": 10833,
+      "sha256": "075b3a3f4b3bd5e0c4b3e2f5e86ba860083b67d46a91dc83e2e417c35ed10201"
+    },
+    {
+      "file": "rank-one-parabolic-annulus.json",
+      "bytes": 171,
+      "sha256": "c2a83f7a21c3ef97e13451a0035efe13b5ff22270f1637f9e371d3a98bd61b42"
+    }
+  ],
+  "stocks": [
+    "rank-one-parabolic-annulus.json",
+    "parabola-apex-5.json",
+    "one-parabola-5.json",
+    "parabola-apex-7.json",
+    "one-parabola-7.json",
+    "parabola-apex-9.json",
+    "one-parabola-9.json",
+    "parabola-apex-13.json",
+    "one-parabola-13.json",
+    "parabola-apex-17.json",
+    "one-parabola-17.json"
+  ],
+  "results": [
+    {
+      "name": "rank-one-parabolic-annulus",
+      "n": 6,
+      "cells": [
+        4,
+        4,
+        3,
+        4
+      ],
+      "weak_edges": 15,
+      "circle_tests": 120,
+      "near_conformal_collinear_covers": [
+        [
+          "1/10",
+          12,
+          12,
+          15
+        ],
+        [
+          "1/100",
+          12,
+          12,
+          15
+        ],
+        [
+          "1/10000",
+          12,
+          12,
+          15
+        ]
+      ]
+    },
+    {
+      "name": "parabola-apex-5",
+      "n": 5,
+      "cells": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 10,
+      "circle_tests": 50,
+      "near_conformal_collinear_covers": []
+    },
+    {
+      "name": "one-parabola-5",
+      "n": 5,
+      "cells": [
+        5
+      ],
+      "weak_edges": 10,
+      "circle_tests": 50,
+      "near_conformal_collinear_covers": []
+    },
+    {
+      "name": "parabola-apex-7",
+      "n": 7,
+      "cells": [
+        6,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 21,
+      "circle_tests": 245,
+      "near_conformal_collinear_covers": []
+    },
+    {
+      "name": "one-parabola-7",
+      "n": 7,
+      "cells": [
+        7
+      ],
+      "weak_edges": 21,
+      "circle_tests": 245,
+      "near_conformal_collinear_covers": []
+    },
+    {
+      "name": "parabola-apex-9",
+      "n": 9,
+      "cells": [
+        8,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 36,
+      "circle_tests": 756,
+      "near_conformal_collinear_covers": []
+    },
+    {
+      "name": "one-parabola-9",
+      "n": 9,
+      "cells": [
+        9
+      ],
+      "weak_edges": 36,
+      "circle_tests": 756,
+      "near_conformal_collinear_covers": []
+    },
+    {
+      "name": "parabola-apex-13",
+      "n": 13,
+      "cells": [
+        12,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 78,
+      "circle_tests": 3718,
+      "near_conformal_collinear_covers": []
+    },
+    {
+      "name": "one-parabola-13",
+      "n": 13,
+      "cells": [
+        13
+      ],
+      "weak_edges": 78,
+      "circle_tests": 3718,
+      "near_conformal_collinear_covers": []
+    },
+    {
+      "name": "parabola-apex-17",
+      "n": 17,
+      "cells": [
+        16,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weak_edges": 136,
+      "circle_tests": 11560,
+      "near_conformal_collinear_covers": []
+    },
+    {
+      "name": "one-parabola-17",
+      "n": 17,
+      "cells": [
+        17
+      ],
+      "weak_edges": 136,
+      "circle_tests": 11560,
+      "near_conformal_collinear_covers": []
+    }
+  ]
+}
