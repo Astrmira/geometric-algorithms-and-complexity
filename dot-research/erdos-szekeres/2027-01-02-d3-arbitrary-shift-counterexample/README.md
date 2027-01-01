@@ -1,0 +1,1 @@
+Independent root replay matched all 21 budget-feasible deletion witnesses, exact GP/rank legality and coordinatewise minimal E. The explicit real point set refutes arbitrary binary shift descent at D=3, not weighted ES. The reported discovery enumeration is not needed for the counterexample proof.
