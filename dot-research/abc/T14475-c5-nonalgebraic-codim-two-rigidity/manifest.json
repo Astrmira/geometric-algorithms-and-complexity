@@ -1,0 +1,36 @@
+{
+  "title": "Complete codimension ≤2 real analytic conformal secant dimension and Möbius rigidity (no assumed algebraic closure)",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "f888d67baaa3c78858b023b6b72fe9e5e06a287adac63bae9b463f8c2ebb63bd",
+      "bytes": 14170
+    },
+    {
+      "path": "control.py",
+      "sha256": "e1c294c1aeb01170dd85140dbbda3e4c0d40aa85bf69770ff58ffe43f85cff06",
+      "bytes": 2642
+    },
+    {
+      "path": "replay.txt",
+      "sha256": "7a501fcdeebfd50682f5b5a9a86f665be995889f71f8078d359d194b979639b1",
+      "bytes": 103
+    }
+  ],
+  "native": {
+    "exact_checks": 2600,
+    "explicit_cylinder_nonzero_witness": [
+      "11/2",
+      "9/4",
+      "2",
+      "1",
+      "-1/2",
+      "15/8",
+      "-3/2"
+    ]
+  },
+  "primary_singular_surface_classification": "Chiantini–Ciliberto–Russo Math.Z. 311:51 (2025), introduction (irreducible/projective/reduced definition), DOI https://doi.org/10.1007/s00209-025-03836-1",
+  "scope": "Codim 0,1 impossible nondegenerate; codim2 k≤2, equality k2,d4 local real Veronese Möbius under only analytic tangent hypothesis. Higher codimension remains conjectural.",
+  "source_manifest_sha256": "78bc3a6c332454dee9e8ed11e6b583607d73accc0e0a2c88b3c136c80a0dbbd6",
+  "note": "Internal references replaced with published packet identifiers. Original proof and its controls unaffected by later codim-3 counterexamples; wording of scope applies ONLY to c≤2."
+}
