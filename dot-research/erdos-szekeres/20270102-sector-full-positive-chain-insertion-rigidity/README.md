@@ -1,0 +1,1 @@
+[Proof](proof.md), root independent exact replay MATCH 55 full banks, 4790 physical insert attempts, 635 direction-feasible, 5491 invariant rank labels. A full positive Pascal chain is insertion-saturated in the sector at K=a+b. No extra C-cup or X-cap restriction. Not all unconstrained stocks.

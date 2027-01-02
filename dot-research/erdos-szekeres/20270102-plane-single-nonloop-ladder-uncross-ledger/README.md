@@ -1,0 +1,1 @@
+[Proof](proof.md), root independent replay MATCH 1429 actual single-nonloop eligible roles and 1904 inversions, exact Δ windows and physical counterexample Δ alone insufficient. A local boundary payment and precise global residual path reduction, not a solution of the one-nonloop general count.

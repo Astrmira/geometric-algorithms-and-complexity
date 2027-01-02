@@ -1,0 +1,1 @@
+[Elementary analytic proof](proof.md). Root checked the universal minimum-y cap transversal, injection of integer ranks, rational sharp construction, and true convexity/relative-order classification. Sharp for the common-small core one-column rank types. Full arbitrary-parameter sector including exceptional types remains separate.
