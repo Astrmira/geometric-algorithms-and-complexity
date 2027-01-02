@@ -1,0 +1,1 @@
+In each bypass ending R0, R0 follows all relevant low N labels: if R0 preceded a later low label, a positive edge would contradict its B-height zero, while a negative edge would universally append the maximal incoming cap at R0 and force the later label above low cap rank. This supplies the required strict x-order.
