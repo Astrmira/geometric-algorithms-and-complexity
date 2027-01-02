@@ -1,0 +1,20 @@
+function fastkit(){
+function norm(P){let all=[0,1,2].map(r=>P.map(p=>p[r]).sort((a,b)=>a-b));return P.map(p=>p.map((x,r)=>all[r].indexOf(x))).sort((a,b)=>a[0]-b[0])}
+function B(P,r){let n=P.length,a=new Int32Array(n);for(let p of P)a[p[(r+1)%3]]=p[r];let old=new Int32Array(n+1),f=[];for(let u=n-1;u>=0;u--){let fen=new Int32Array(n+1),prev=0,cur=new Int32Array(n+1);for(let v=0;v<n;v++){let x=a[v];if(x>=u){let t=0;for(let i=x;i;i-=i&-i)t=Math.max(t,fen[i]);for(let i=x+1;i<=n;i+=i&-i)fen[i]=Math.max(fen[i],t+1);prev=Math.max(prev,t+1)}cur[v+1]=prev;let z=cur[v+1]-cur[v]-old[v+1]+old[v];if(z===1)f.push([u,v]);else if(z!==0)throw Error("bad mixed")}old=cur;}return f}
+function K(P){let F=[0,1,2].map(r=>B(P,r)),K=0;for(let x of F[0])for(let y of F[1])if(x[1]<=y[0])for(let z of F[2])if(y[1]<=z[0]&&z[1]<=x[0])K++;return K}
+function join(A,B,h,r){let k=A.length,m=B.length;A=norm(A.map(p=>[p[r],p[(r+1)%3],p[(r+2)%3]]));B=norm(B.map(p=>[p[r],p[(r+1)%3],p[(r+2)%3]]));return norm(A.map(([a,c,d])=>[a,c+m,d+(d>=h?m:0)]).concat(B.map(([a,c,d])=>[a+k,c,d+h])).map(p=>[p[(3-r)%3],p[(4-r)%3],p[(5-r)%3]]))}
+function key(P){return P.map(p=>p.slice(1).join(",")).join(";")}
+function ok(P){for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){if(P[i][1]<P[j][1]&&P[i][2]<P[j][2])return false;for(let k=j+1;k<P.length;k++)if(P[j][1]<P[k][1]&&P[k][1]<P[i][1]&&P[k][1]<P[i][1]&&P[k][2]<P[i][2]&&P[i][2]<P[j][2])return false}return true}
+return {norm,B,K,join,key,ok}}
+
+
+function main(){let f=fastkit();let cases=0,roots=0,checks=0,codeGroups=0,seed=0x124579;function rnd(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n}function gen(n){if(n===1)return [[0,0,0]];let k=1+rnd(n-1);return f.join(gen(k),gen(n-k),rnd(k+1),rnd(3))}
+function control(A){let n=A.length,G=f.B(A,1).sort((a,b)=>b[0]-a[0]),H=f.B(A,2).sort((a,b)=>a[1]-b[1]);if(G.some(g=>H.some(h=>g[1]>h[0])))return;cases++;roots+=n;let order=Array.from({length:n},(_,i)=>i).sort((i,j)=>A[i][2]-A[j][2]),s=[],t=[];for(let k=0;k<n;k++){let i=order[k],v=1;for(let l=0;l<k;l++){let j=order[l];if(A[j][0]<A[i][0])v=Math.max(v,t[j]+1)}t[i]=v}
+for(let k=n-1;k>=0;k--){let i=order[k],v=1;for(let l=k+1;l<n;l++){let j=order[l];if(A[i][1]<A[j][1])v=Math.max(v,s[j]+1)}s[i]=v}
+let codes=A.map((x,i)=>[s[i],t[i]].join());codeGroups+=new Set(codes).size;for(let i=0;i<n;i++){if(G[s[i]-1][0]<A[i][1]||H[t[i]-1][1]>A[i][0]||G[s[i]-1][1]>H[t[i]-1][0])throw Error("eligibility");checks++;for(let j=i+1;j<n;j++){if(codes[i]===codes[j]&&(A[i][0]-A[j][0])*(A[i][1]-A[j][1])<=0)throw Error("chain");checks++}}}
+for(let k=0;k<20000;k++)control(gen(1+rnd(22)));
+return {cases,roots,checks,codeGroups}}
+function counter(){let f=fastkit(),A=[[0,6,10],[1,9,8],[2,8,9],[3,10,7],[4,7,6],[5,2,5],[6,3,4],[7,1,2],[8,0,3],[9,5,0],[10,4,1]],n=A.length,h=9,L=A.filter(p=>p[2]<h),R=A.filter(p=>p[2]>=h),G=f.B(A,1),H=f.B(A,2);if(!f.ok(A)||G.length!==4||H.length!==2||G.some(g=>H.some(y=>g[1]>y[0])))throw Error("counter palette");function Ht(P,r,u=-Infinity,v=Infinity){P=P.filter(p=>p[r]>=u&&p[(r+1)%3]<=v).sort((a,b)=>a[r]-b[r]);let z=[],m=0;for(let i=0;i<P.length;i++){let t=1;for(let j=0;j<i;j++)if(P[j][(r+1)%3]<P[i][(r+1)%3])t=Math.max(t,z[j]+1);z.push(t);m=Math.max(m,t)}return m}
+let Q=[];for(let u=1;u<=4;u++){Q.push([]);for(let v=1;v<=2;v++){let D=0,prev=0;for(let t=0;t<=n;t++){if(t===h){let g=Math.max(Ht(L,1),u),h0=Math.max(Ht(R,2),v);D+=(g-prev)*h0;prev=g}if(t===n)break;let g=t<h?Ht(L,1,-Infinity,t):Math.max(Ht(A,1,-Infinity,t),u+Ht(R,1,-Infinity,t)),h0=t<h?Math.max(Ht(A,2,t),v+Ht(L,2,t)):Ht(R,2,t);D+=(g-prev)*h0;prev=g}Q.at(-1).push(D-u*v)}}
+let od=Array.from({length:n},(_,i)=>i).sort((i,j)=>A[i][2]-A[j][2]),s=[],t=[];for(let k=0;k<n;k++){let i=od[k];t[i]=1;for(let l=0;l<k;l++){let j=od[l];if(A[j][0]<A[i][0])t[i]=Math.max(t[i],t[j]+1)}}for(let k=n-1;k>=0;k--){let i=od[k];s[i]=1;for(let l=k+1;l<n;l++){let j=od[l];if(A[i][1]<A[j][1])s[i]=Math.max(s[i],s[j]+1)}}let codeCount=new Set(A.map((x,i)=>[s[i],t[i]].join())).size;if(codeCount!==7||JSON.stringify(Q)!=="[[8,11],[7,9],[6,7],[6,6]]")throw Error("counter");return {Q,codeCount,s,t}}
+console.log(JSON.stringify({control:main(),counter:counter()}));
