@@ -1,0 +1,1 @@
+Root exact regenerated palette SHA cba30f1976d4ba7c8cab2c7c9303e75fb87131a5af9c297ccefdba4e405656e6 matched manifest; supplied note copy differed only by final newline and JSON matched. Exact 13,860 induced and 13,860 reclassified physical subsets PASS. Only necessary local pattern bank, not original ES closure.
