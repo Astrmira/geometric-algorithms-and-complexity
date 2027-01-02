@@ -1,0 +1,72 @@
+{
+  "stocks": 5000,
+  "deletions": 35050,
+  "acyclic": 34720,
+  "cycles": 330,
+  "cycleSingle": 0,
+  "cycleMulti": 330,
+  "dagRoleDrops": 23327,
+  "cycleBucketChecks": 660,
+  "totalHeightLoss": 23987,
+  "totalJLoss": 115403,
+  "minExtra": 0,
+  "cycleSingleFixture": null,
+  "cycleMultiFixture": {
+    "P": null,
+    "R": {
+      "O": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "I": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ]
+    },
+    "x": 0,
+    "r": 2,
+    "H": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "loss": [
+      0,
+      1,
+      1
+    ],
+    "J": 6,
+    "J1": 2
+  }
+}
