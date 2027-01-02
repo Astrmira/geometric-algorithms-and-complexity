@@ -1,0 +1,17 @@
+# Positive diagonal interior N hole a=k>=2: no shift and adjacent-height closure
+
+This is an independent complete high-W delta=3 subfamily argument, separate from the positive off-diagonal detour. It uses the exact one-vacancy transport normal form.
+
+Use the actual one-positive-hole N stock with B=b-1 and unique absent ordinary outgoing ideal H=(a,a), where 2<=a<B. All T_d and Q_d=(d,1) exist (the missing cell is diagonal height at least two), so the entire T_B,...,T0 ladder is a true Bcap. Every good T_d with d!=a attains maximal ordinary incoming cap B and original c=b by the localization lemma.
+
+If T_a attains maximal incoming rank too, every one-column D_N map is fixed by saturation. Otherwise D_N(T_a) must be positive, while for good d the only possible one-unit shifts below a form a suffix ending a-1. Suppose one occurred. Then the unique strict O_N->D_N chain contains the actual arrow T_(a-1)=(a-1,0) -> T_a=(a,0). Its next target must be (a,1), since the chain is saturated by one-cell cover steps, D_N(T_a) is positive, and the chain is bounded above in inclusion by the missing H=(a,a). This is a horizontal-then-vertical turn with starting firstheight a-1>0 and secondheight zero, contrary to the exact off-diagonal H->V prohibition of one-vacancy-dual-transport-saturated-chain-normal-form.md.
+
+Therefore all good one-column labels are fixed here too: I_N(T_d)=(B,B-d), hence original second incoming height >=B-d and actual positive height <=d+1. In the nonmaximal T_a case its D image is necessarily (a,1), but no stronger statement about its original rank follows automatically.
+
+The actual append argument of one-hole-four-cell-actual-detour-and-delta3-interior-closure.md §2 applies directly for every matched complete h outside {a,a+1}. There is no horizontal-hole short source at any other h, since the only blocked canonical N path is d=a, and a<B means the original N source row is full. At h=0 the actual horizontal A0 path has source rank B and its final equal-original-c T1->T0 edge supports incomingcup2. For h>=1 use either a preceding good T_(h-1) with actual positive height <=h and source rank >=B-h, or the actual T_h interval placement, its fully ranked canonical source, and the fixed incoming secondheight >=B-h to exclude a failed append by the genuine h-edge Btail ending N. Every successful prefix qualifies for W after appending the actual complete high column.
+
+The adjacent-height conflict of one-hole-full-ladder-insertion-and-adjacent-height-pair.md §3 applies unchanged to a and a+1. Its proof uses good T_(a-1)'s height bound (to exclude p_a after it), good T_(a+1)'s canonical source, and the actual two-label insertion replacing T_a in the full ladder. It needs neither a non-diagonal original hole nor a maximal-cap statement at T_a. Thus at most one matched complete ordinary R height can remain.
+
+In the original high-W delta=3 overage, the full-ordinary-R and d2=0 cases were already independently excluded. In the remaining case with d2=1 there is exactly one missing ordinary R height, and overage requires at least three complete high columns, so at least two matched complete heights. This contradicts the preceding result.
+
+This excludes the entire high-W delta=3 subfamily with interior diagonal N hole 2<=a=k<B for arbitrary b,K, arbitrary high vacancy positions and arbitrary completeness of the first high row. It invokes no external interweaving theorem. The diagonal a=1, one-column holes, and top-source-row a=B are not part of this proof.
