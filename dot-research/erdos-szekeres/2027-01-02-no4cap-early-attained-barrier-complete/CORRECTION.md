@@ -1,0 +1,3 @@
+# IMPORTANT: scope correction, 2027-01-02
+
+The previously archived automatic long-zero-chain geometric surcharge is invalid in general. See the independently replayed [actual counterexample and dependency audit](../20270102-no4cap-type-definition-correction-audit/proof.md). The original packet is retained for historical provenance; its potential/segmentation arithmetic is a conditional certificate only when the required actual geometric surcharge bounds, cup witnesses, and terminal/local inequalities are separately verified. Do not cite the former automatic geometric eligibility as a proved theorem. The counterexamples do not refute unrestricted W or Erdős–Szekeres.
