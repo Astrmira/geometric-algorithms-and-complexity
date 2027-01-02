@@ -1,0 +1,1 @@
+Root proof review: every tight maximum cup between two positive-offset endpoints must use an actual zero pivot; both subpath cup ranks are exactly tight, with precise saturated-source weak-separator cap restrictions. Companion live-permutation root checker independently checks absence of zero-free tight positive-endpoint cup. This is not the general weight bound.
