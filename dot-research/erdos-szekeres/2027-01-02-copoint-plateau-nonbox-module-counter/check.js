@@ -1,0 +1,29 @@
+
+let seed=0x165892;function rand(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n;}
+function maxima(P){let M=new Map;for(let p of P)M.set(p.join(),p);let V=[...M.values()];return V.filter(p=>!V.some(q=>q.every((x,i)=>x>=p[i])&&q.some((x,i)=>x>p[i])));}
+function count(P){let X=Math.max(0,...P.map(p=>p[0])),Y=Math.max(0,...P.map(p=>p[1])),N=0;for(let x=1;x<=X;x++)for(let y=1;y<=Y;y++)N+=Math.max(0,...P.filter(q=>q[0]>=x&&q[1]>=y).map(q=>q[2]));return N;}
+function matrix(P){let n=P.length,C=Array.from({length:n},()=>Array(n));for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let d=P[j].map((x,k)=>x-P[i][k]),Q=[0,1,2].sort((a,b)=>d[a]-d[b]);if(d[Q[0]]===d[Q[1]]||d[Q[1]]===d[Q[2]])return null;C[i][j]=Q[2];C[j][i]=Q[0];}return C;}
+function compose(C,L){let n=C.length,P=[];for(let M=1;M<1<<n;M++){let Q=[[0,0,0]];for(let i=0;i<n;i++)if(M>>i&1){let E=0;for(let j=0;j<n;j++)if(i!==j&&(M>>j&1))E|=1<<C[i][j];let V=maxima(L[i].map(p=>p.map((x,r)=>E>>r&1?0:x)));Q=maxima(Q.flatMap(a=>V.map(b=>a.map((x,r)=>x+b[r]))));}P=maxima(P.concat(Q));}return P;}
+
+
+const A=(x,m)=>{if(!x)throw Error(m||'assert')};const MOD=1000003;function pow(a,k){let r=1;while(k){if(k&1)r=r*a%MOD;a=a*a%MOD;k>>=1;}return r;}
+function stage(P){let n=P.length,O=[0,1,2].map(r=>Array.from({length:n},(_,i)=>i).sort((a,b)=>{let f=p=>r===0?p[0]:r===1?p[1]-p[0]:-p[1];return f(P[a])-f(P[b]);})),I=O.map(p=>{let q=Array(n);p.forEach((x,i)=>q[x]=i);return q;});return {O,I};}
+function powers(O,I,r,W,bit,Q){let n=O[0].length,next=(r+1)%3,F=Array.from({length:n+1},()=>Array.from({length:n},()=>new Int32Array(n))),M=Array.from({length:n+1},()=>Array.from({length:n},()=>Array(n).fill(-1n))),max=0;
+ for(let i=0;i<n;i++){let d=Array(n).fill(0),v=Array(n).fill(-1n),x=O[r][i];d[i]=W[3*x+r];v[i]=bit[3*x+r];
+ for(let l=1;l<=n;l++){let any=false;for(let j=i;j<n;j++)if(v[j]>=0n){let k=I[next][O[r][j]];F[l][i][k]=d[j];M[l][i][k]=v[j];any=true;}if(!any)break;max=Math.max(max,l);
+ for(let j=1;j<n;j++){F[l][i][j]=(F[l][i][j]+F[l][i][j-1])%MOD;if(M[l][i][j-1]>M[l][i][j])M[l][i][j]=M[l][i][j-1];}
+ let D=new Int32Array(n+1),T=Array(n+1).fill(-1n),e=Array(n).fill(0),z=Array(n).fill(-1n);
+ for(let j=i;j<n;j++){let y=O[r][j],k=I[next][y]+1,s=0,m=-1n;for(let u=k-1;u;u-=u&-u){s=(s+D[u])%MOD;if(T[u]>m)m=T[u];}if(m>=0n){e[j]=s*W[3*y+r]%MOD;z[j]=m|bit[3*y+r];}if(v[j]>=0n)for(let u=k;u<=n;u+=u&-u){D[u]=(D[u]+d[j])%MOD;if(v[j]>T[u])T[u]=v[j];}Q.pathUpdates++;}
+ d=e;v=z;}}return {F,M,max};}
+function trace(P,W,order,Q){let n=P.length,{O,I}=stage(P),bit=Array(3*n);order.forEach((v,i)=>bit[v]=1n<<BigInt(3*n-1-i));let D=[0,1,2].map(r=>powers(O,I,r,W,bit,Q)),R=new Map;for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let c=0;c<n;c++){for(let i=1;i<=D[0].max&&D[0].M[i][a][b]>=0n;i++)for(let j=1;j<=D[1].max&&D[1].M[j][b][c]>=0n;j++)for(let k=1;k<=D[2].max&&D[2].M[k][c][a]>=0n;k++){let x=i+','+j+','+k,v=D[0].F[i][a][b]*D[1].F[j][b][c]%MOD*D[2].F[k][c][a]%MOD,m=D[0].M[i][a][b]|D[1].M[j][b][c]|D[2].M[k][c][a],p=R.get(x);if(!p){p=[0,-1n];R.set(x,p);}p[0]=(p[0]+v)%MOD;if(m>p[1])p[1]=m;Q.traceTerms++;}}return {R,bit};}
+function subset(C,W,bit){let n=C.length,R=new Map;for(let S=1;S<1<<n;S++){let V=[];for(let i=0;i<n;i++)if(S>>i&1){let E=0;for(let j=0;j<n;j++)if(i!==j&&(S>>j&1))E|=1<<C[i][j];let L=[];for(let k=1;k<8;k++)if(!(k&E))L.push(k);if(!L.length){V=null;break;}V.push([i,L]);}if(!V)continue;let ac=[0,0,0];function rec(j,v,m){if(j===V.length){if(ac.every(x=>x>0)){let k=ac.join(),p=R.get(k);if(!p){p=[0,-1n];R.set(k,p);}p[0]=(p[0]+v)%MOD;if(m>p[1])p[1]=m;}return;}let [x,L]=V[j];for(let k of L){let q=v,z=m;for(let r=0;r<3;r++)if(k>>r&1){ac[r]++;q=q*W[3*x+r]%MOD;z|=bit[3*x+r];}rec(j+1,q,z);for(let r=0;r<3;r++)if(k>>r&1)ac[r]--;}}rec(0,1,0n);}return R;}
+function rank(M,bit){let V=[...M.values()].map(p=>bit.map(q=>p[1]&q?1:0)),n=bit.length,r=0;for(let i=0;i<n&&r<V.length;i++){let j=r;while(j<V.length&&!V[j][i])j++;if(j===V.length)continue;[V[r],V[j]]=[V[j],V[r]];let a=pow(V[r][i],MOD-2);for(let k=i;k<n;k++)V[r][k]=V[r][k]*a%MOD;for(let j=r+1;j<V.length;j++){let m=V[j][i];for(let k=i;k<n;k++)V[j][k]=(V[j][k]-m*V[r][k]%MOD+MOD)%MOD;}r++;}return r;}
+function stock(n){let p;do{p=Array.from({length:n},()=>[rand(100001),rand(100001),0]);}while(!matrix(p));return p;}
+
+let child=[[64118,98626,0],[18787,22365,0],[11074,32275,0],[16574,94697,0],[80760,91946,0],[53272,35023,0]],macro=[[6265,36424,0],[79157,53713,0],[96632,37524,0]],K0=1000000,C=matrix(child),M=matrix(macro),U=child.map(()=>[[1,1,1]]);function canon(V){return V.map(p=>p.join()).sort().join(';');}
+let D=compose(C,U);A(canon(D)==='2,2,2');for(let i=0;i<child.length;i++)A(canon(compose(matrix(child.filter((_,j)=>j!==i)),U.filter((_,j)=>j!==i)))===canon(D));
+
+let MD=compose(M,macro.map(()=>[[1,1,1]]));A(canon(MD)==='1,1,2;1,2,1');let P=macro.flatMap(p=>child.map(q=>[K0*p[0]+q[0],K0*p[1]+q[1],0])),N=matrix(P),m=child.length,check=0;A(N);for(let i=0;i<P.length;i++)for(let j=0;j<P.length;j++)if(i!==j){let a=i/m|0,b=j/m|0;A(N[i][j]===(a===b?C[i%m][j%m]:M[a][b]));check++;}
+let Q={pathUpdates:0,traceTerms:0};function body(P){let n=P.length,{O}=stage(P),X=trace(P,Array(3*n).fill(1),O.flatMap((a,r)=>a.map(x=>3*x+r)),Q);return [...X.R.keys()].sort();}
+let R=body(P),expected=[];for(let i=1;i<=2;i++)for(let j=1;j<=4;j++)for(let k=1;k<=4;k++)if(j<=2||k<=2)expected.push([i,j,k].join());expected.sort();A(R.join(';')===expected.join(';'));let del=[];for(let i=0;i<P.length;i++){let S=body(P.filter((_,j)=>j!==i));A(S.join(';')===R.join(';'));del.push(S.length);}
+console.log(JSON.stringify({child,macro,P,childBox:D,macroMaxima:MD,D:R,deleteCounts:del,classChecks:check,...Q},null,2));
