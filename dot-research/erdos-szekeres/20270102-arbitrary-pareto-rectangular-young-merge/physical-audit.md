@@ -1,0 +1,1 @@
+Independent hosted supplementary physical-coordinate replay MATCH: 817 rectangle suppliers, 213 real parents, 1272 supplier subsets, 380914 scalar and 254952 actual interval-height comparisons. Earlier independent root random checks are separate.
