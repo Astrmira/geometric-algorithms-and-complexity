@@ -1,0 +1,1 @@
+Root independent exact JSON replay matched. General formulas are analytic; finite optimal stock calculations and matching observations only hold on the stated restricted families, not unrestricted ES.

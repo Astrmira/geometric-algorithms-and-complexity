@@ -1,0 +1,1 @@
+Concatenate all 5 evidence.tar.gz.part-NN in numeric order; verify aggregate and original file checksums, extract and run `python check.py`. This rules out every 33rd point extension of the explicit 32 abstract order type, with retained hull and opposite gates, not the entire ES(7) problem. Root independent full checker passed.
