@@ -1,0 +1,1 @@
+Root independent Node exact replay MATCH. Analytic clean-boundary half-unit slack and late crossing group charge audited; terminal-tail case uses dyadic exact inequality and no finite max fee. The remaining high charge groups and original weighted general case are open.

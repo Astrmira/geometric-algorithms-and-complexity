@@ -1,0 +1,1 @@
+Root independently ran full check.js and matched control.json exactly. The covering duality is an exact equivalence for true weighted-box count, not a proof of universal feasibility. 69,004 checked rational covers; no unresolved finite control, but arbitrary n/weights open.
