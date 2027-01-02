@@ -1,0 +1,29 @@
+{
+  "scope": "actual all-size equality, full-Hasse vs actual critical path cut; no general cut counterexample",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "8a395f4324cd0da3df15dc84efa9cc88e2fa7d5f0dcdfd71981a5ba0e047dd4f",
+      "bytes": 14541
+    },
+    {
+      "path": "replay.js",
+      "sha256": "f4508188f9b98c6360637e2d46a8b98b5da8e922a82f747335958a783dfd367f",
+      "bytes": 27654
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "d9cbfa5e082ca2071a4e3f34e1d66ad293235222cb7ec8cb86acca89250bfaee",
+      "bytes": 713
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "6c0a2c8ddad44728b19b1764556276aa919976178ebb84307689264ceccbe9a3",
+      "bytes": 2000
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}
