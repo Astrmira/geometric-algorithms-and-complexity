@@ -1,0 +1,1 @@
+[Elementary proof](proof.md). Root reviewed saturated incoming rank grid, unique min(T) and sharp cap row, swapped cap witness and original Bcap contradiction. Exact sharp a=2,b arbitrary sector when global initial wide min is removable so no other B two-edge cup remains, including its outgoing Bcap≤1. General multiple-wide initial case open.

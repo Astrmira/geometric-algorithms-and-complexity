@@ -1,0 +1,1 @@
+[Proof](proof.md). Exact individual-label rank-word subsequence decoder for recursively high/low separated actual stock. Root replay MATCH 650 trees, 11769 labels, 71154 exact edge-rank identities. General Hall remains open.

@@ -1,0 +1,30 @@
+{
+  "status": "proved exact decoder for recursive high/low separated stocks and partial recursion with arbitrary d<=1 leaves",
+  "files": {
+    "proof.md": {
+      "bytes": 6130,
+      "sha256": "4d13c827c1adad71b7477db82afbfc825fb1265562dfe034cf64b845f8bbd0a6"
+    },
+    "results.json": {
+      "bytes": 235,
+      "sha256": "a968c645bbc5ee1542315dd27055fa30e5f33c1c7ba71856dfe9dd70d2f9096d"
+    },
+    "verify.py": {
+      "bytes": 5887,
+      "sha256": "13455e329cef211321f2b8b9e8418d49dde018ef24ee8f5adaabd41f5d3503e7"
+    }
+  },
+  "controls": {
+    "decoded_labels": 11769,
+    "edge_identities": 71154,
+    "grade_checks": 24523,
+    "high_splits": 900,
+    "low_splits": 838,
+    "mixed_trees": 607,
+    "terminal_full_words": 5466,
+    "terminal_one_deleted": 6263,
+    "terminal_singletons": 40,
+    "tree_points": 11769,
+    "trees": 650
+  }
+}

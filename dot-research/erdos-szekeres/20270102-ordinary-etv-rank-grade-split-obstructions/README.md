@@ -1,0 +1,1 @@
+[Proof](proof.md). Root independently replayed both actual small geometric obstructions: no contiguous rank-admissible split, and no arbitrary rank partition with whole child-word embedding. Both satisfy the stronger general Hall on their own actual labels. Not a counterexample to general ETV.
