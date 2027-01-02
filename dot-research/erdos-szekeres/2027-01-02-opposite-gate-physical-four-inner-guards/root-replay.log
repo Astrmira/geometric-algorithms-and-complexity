@@ -1,0 +1,14 @@
+MATCH all 21 frozen file hashes
+MATCH 13 public nine-point exclusion codes: {3: 4, 4: 7, 5: 2}
+MATCH 652 distinct nonstretchable normalized four-inside AOTs and checked base SAT models, 1751924 clause evaluations
+MATCH deterministic chord-only base regeneration
+MATCH 400 rational signed final-poly guards 652 covered local forbidden signatures 8672 GP rows 17728 positive determinant multiplicities
+short guard 9 reason clauses 24 Counter({'pair types': 20, 'triangle and signotope': 4})
+short guard 22 reason clauses 24 Counter({'pair types': 20, 'triangle and signotope': 4})
+short guard 16 reason clauses 25 Counter({'pair types': 21, 'triangle and signotope': 4})
+short guard 30 reason clauses 24 Counter({'pair types': 20, 'triangle and signotope': 4})
+MATCH all direct base UP implications 192 all 652 physical signatures covered, reason clause counts {24: 8, 25: 4, 28: 7, 12: 9, 15: 2, 30: 8, 44: 1, 33: 6, 19: 5, 16: 6, 31: 8, 17: 3, 22: 9, 18: 5, 35: 5, 29: 3, 11: 7, 36: 3, 13: 4, 26: 8, 23: 5, 56: 1, 21: 6, 50: 1, 54: 2, 38: 6, 34: 6, 37: 12, 14: 6, 59: 3, 32: 4, 40: 1, 52: 2, 27: 4, 60: 1, 39: 3, 20: 1, 7: 4, 45: 1, 10: 1, 47: 4, 48: 1, 41: 2, 46: 1, 9: 1, 8: 2}
+MATCH frozen propagation traces
+stats Counter({'arrangements': 11099, 'length7': 10012, 'descendants': 1087, 'gate_labeled_variants': 776, 'hull6': 142, 'hull6_no7': 129, 'gate_arrangements': 121, 'hull6_has7': 13}) hull Counter({4: 5691, 3: 3248, 5: 2018, 6: 142}) signatures 652 seconds 5.0903843700070865
+MATCH full public exclusion-file census
+MATCH exact local physical guard theorem

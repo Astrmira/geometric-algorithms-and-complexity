@@ -1,0 +1,109 @@
+{
+  "scope": "complete published census for normalized opposite-gate six hull + four inner avoiding convex seven; standalone exact nonstretchability and guard proofs; no free27 result",
+  "primary_source": "https://arxiv.org/html/2503.02336v2",
+  "external_census": {
+    "url": "https://github.com/guenterrote/NumPSLA/blob/main/exclude-files/exclude10.txt",
+    "bytes": 175276,
+    "git_blob_sha1": "bcc01960fb5612c48cf7fc077b2fd2ea44c9e60d"
+  },
+  "dependencies": {
+    "abstract-block": "8d70a450b959a02ead829d34dffdd2086a05e725e71955b7ac66b17ae749fd9f",
+    "compact": "ab0dff29535ec0197e0933943f7ac38b4f613697cf7a66003a72334319163f52",
+    "chord-only": "9fc36573fe86f2859bf17a38d6801dcbd44ae3740b46f92a9b79228bd6a555a2"
+  },
+  "totals": {
+    "normalized_nonrealizable": 652,
+    "direct_exact_guards": 400,
+    "reduced_exact_guards": 192,
+    "base_models": 652,
+    "GP_integer_rows": 8672,
+    "determinant_multiplicities_per_side": 17728
+  },
+  "replay": "python verify.py [--source /path/to/pinned/exclude10.txt]",
+  "files": {
+    "census-replay.txt": {
+      "bytes": 289,
+      "sha256": "4707804d7ac8b4b508e4ab030779004d0089b360835abd8303ad66f6c0e00883"
+    },
+    "check4-result.json": {
+      "bytes": 133261,
+      "sha256": "48c67eb423d956563554b3062d8d657d2ca93c78a4ce7df3fbd29f1751763274"
+    },
+    "check4.py": {
+      "bytes": 1522,
+      "sha256": "a10b795be0cda08d4ccdda63fe66599e2bc1809407559122535c728f2f846ad4"
+    },
+    "decode.py": {
+      "bytes": 2167,
+      "sha256": "b068947af45c30cb9b6c136ccdd4e2c0618c9b9c5eb500495024691dd58b6a76"
+    },
+    "decode9-result.json": {
+      "bytes": 4529,
+      "sha256": "2785ae92aaa7d554c13907b2d051ebec668dc5cd24a2efb95244d2736d2d27c0"
+    },
+    "finalpoly-result.json": {
+      "bytes": 313002,
+      "sha256": "0fcd90c142b3204927a75e1d086f6df628a4710fff73a88fa6ccae308baa3add"
+    },
+    "finalpoly.py": {
+      "bytes": 5250,
+      "sha256": "2544e80be4ba5ff9d64d4e8698b29e332ed61add804302d48554cc51778e268d"
+    },
+    "guardcheck.py": {
+      "bytes": 2186,
+      "sha256": "7295a048d0f945210e988c7e571efa3f823ba1aaa532dd9f7727e220c8ec758c"
+    },
+    "minimize.py": {
+      "bytes": 1908,
+      "sha256": "31fa410cf31ced929b9ffeaaa8423db9bb3384afde452357e4b61e63b56ee3a7"
+    },
+    "minimized-result.json": {
+      "bytes": 31297,
+      "sha256": "4afa0f27dbb99d1f52a3b18babffca658d4ece4b12de08d99eba462cfca07e34"
+    },
+    "proof.md": {
+      "bytes": 15679,
+      "sha256": "e302eaf39328b1e9cc1e3d033c4e5c0d8dd65b7e5e21c71cc1176dc69b043b50"
+    },
+    "replay.txt": {
+      "bytes": 1334,
+      "sha256": "8b28d9d23c98de936bd86b79c07f0dc166d266b3bbf14c97d89b19f47f512944"
+    },
+    "scan10-result.json": {
+      "bytes": 292470,
+      "sha256": "b52a3a717321fb968760a513df93f4a0af5901b516f617e5a678eabe2bd2c3b5"
+    },
+    "scan10.py": {
+      "bytes": 3982,
+      "sha256": "f4fdfd58a3affbc3be2dda938f179e6fa0c9bb774ffa8924fabdfae6fb3a4ce8"
+    },
+    "small-base/build.py": {
+      "bytes": 10650,
+      "sha256": "7a18ffda8509940218afc5ef3b4076de88eac37b0110193104ffe3649ff2019c"
+    },
+    "small-base/free4.cnf": {
+      "bytes": 32006,
+      "sha256": "a60b6c4bc8abc46611970b641b568b952ea142fb8a2f50026ceb86119e7398dd"
+    },
+    "small-base/free4.vars.json": {
+      "bytes": 14512,
+      "sha256": "b54263218ef5fbdefc4ba9e590f3563e79ccc6c76f83c16cb9410481dbe0f256"
+    },
+    "small-base/geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "upcheck-result.json": {
+      "bytes": 1576,
+      "sha256": "184ecf3d2a642216af34d8e19212299f7059c629b691af4777cca2ea8f5ea485"
+    },
+    "upcheck.py": {
+      "bytes": 2274,
+      "sha256": "f3b5d3b6613f9616ad78d728a1e7f2b776dc3f5361e380ba89deaa44e267133c"
+    },
+    "verify.py": {
+      "bytes": 4497,
+      "sha256": "55665dcee26467d3bf4924d06a4a202f9945df51ec83c18358228612a380ad14"
+    }
+  }
+}
