@@ -1,0 +1,1 @@
+Pure analytic continuation. Source: Baek, On the Erdős–Tuza–Valtr Conjecture, arXiv:2206.04260v2 (https://arxiv.org/abs/2206.04260v2), independently checked. The B-laced zero-slack base remains the stronger open premise; no general sector or ES closure is asserted. No additional numerical bank is claimed.
