@@ -1,0 +1,1 @@
+Root proof review: unique missing highest one-column low type (b,0), genuine full-height nonwide anchor in low or high row, or actual max b−1 anchor in top row in absence of height b. These are precise subfamilies; no general equality construction for the prescribed hole or full arbitrary-b proof is asserted. Other no-b patterns remain open.
