@@ -1,0 +1,1 @@
+Five analytical continuations of the previously archived physical two-direction cup-3 sector. The proofs use the earlier exact joint low-deficiency transport, lower-hull anchor and source spectrum, exact rank separation and cap census. No new computational bank is asserted in this packet. In particular, the unrestricted single-chord case remains open.
