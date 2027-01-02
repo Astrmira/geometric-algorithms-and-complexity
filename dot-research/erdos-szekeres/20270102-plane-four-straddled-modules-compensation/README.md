@@ -1,0 +1,1 @@
+Both previously open opposite-median-sign rank-block cases are closed for arbitrary compact downsets: [split A](split-A.md), [split B](split-B.md). Exact replay and controls included. The complete four-macro theorem cites these separately.
