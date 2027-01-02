@@ -1,0 +1,56 @@
+{
+  "scope": "Central h3, δ6,m2, exactly five actual M types; complete necessary geometric frontier. No sufficiency, no whole branch closure until independent RUP proof.",
+  "classification": {
+    "initial": 4259520,
+    "F2_rejected": 1127706,
+    "F3_rejected": 2715088,
+    "initial_residual": 416726,
+    "proof_core_excluded": 244601,
+    "core_residual": 172125,
+    "rank_endpoint_residual": 71111,
+    "v8_residual": 42948,
+    "partial_M_residual": 42948
+  },
+  "files": {
+    "h3_d6_partial_bdd_discover.py": "c105faf554fa276cc2798b82d8d0d39001ec8996a7d2c56279e80ba5039eb0a5",
+    "h3-d6m2-bdd-coverage.json": "c40627e1a9226e31a4294be3a8493927c467d243e6a23d48613dbaf6c7b5ebe5",
+    "central_h3_outer_count_screen.cpp": "6b3f3f0fd85ab7c95f3a562f5d98c44d95892dfe70e5050edfcb3463774b712d",
+    "central_h3_rank_prop_endpoint.cpp": "3bcacd72bdd8969b709cc25c61f57a2983b39fb6a7c7f2cc69929cef0518eb98",
+    "central_h3_order_crossing_screen_v8.cpp": "f183ee15331a001c63534c344b74838da75af4b2ae62d99aab6f7976e9779628",
+    "central_h3_partial_middle_pattern_prop.cpp": "11026d12449ed51abde7006781e34793fd79fe7f7da7ce3aabb1ba7c24a048be"
+  },
+  "stages": [
+    {
+      "stem": "screen",
+      "compressed_sha": "6be2dd355253bef5f68d2297dc27082e68c80c2919bedf71532fdebaa1f4106c",
+      "raw_sha": "881c14f01589285c04d5024bc36ef91ddfd8326359c43bdfbfe923def1930a4b",
+      "cmd": "./central_h3_outer_count_screen 6 2"
+    },
+    {
+      "stem": "core",
+      "compressed_sha": "04ce8997f610f8290b752a8c09270637c04f7e2a45a3d86a8bc2f17ad3811713",
+      "raw_sha": "ba6a2899177bdab367b6b1a2f53c5f0b65448be65f1f0bdf2fd003c850737ecd",
+      "cmd": "./h3_projected_core_mask_screen h3-cross-deficit-compiled-7812.in"
+    },
+    {
+      "stem": "prop",
+      "compressed_sha": "64e5e64635ae009f8d4c0e1235cdf480943473386018cc3fb696baef011fd357",
+      "raw_sha": "df656250f61235693767bbc326946b24a4b7beb789b780866fe1cef23709c6ed",
+      "cmd": "./central_h3_rank_prop_endpoint"
+    },
+    {
+      "stem": "v8",
+      "compressed_sha": "6c3af93eb8490aad3bb38897ca92e3d27504f62ac9e095e99e4bf2fa0fb17d70",
+      "raw_sha": "4b08170552326fd5831a9688317b76946968f6c150cfbf5a053022c65c540036",
+      "cmd": "./central_h3_order_crossing_screen_v8"
+    },
+    {
+      "stem": "partial",
+      "compressed_sha": "a586f06c06ddaa4c2c88b9ea040de2309260508cd6c95678a83f6b67952f202e",
+      "raw_sha": "63740dca650a8ac8ec57298dfa9f309e900c580b3ec8a7880d680d44a249127a",
+      "cmd": "./central_h3_partial_middle_pattern_prop"
+    }
+  ],
+  "frontier_file": "central-h3-deficit6-m2-partial.out.gz",
+  "replay": "Raw stdout of each stage is stdin of next one, compressed files named central-h3-deficit6-m2-{stem}.out.gz; verify raw SHA independently. StdErr logs diagnostic only. Exact branch coverage file asserts mirror-closure and five M, two O, δ6 before discovery."
+}
