@@ -1,0 +1,1 @@
+Use proof-clarified.md for the notation: W1/W2 total length is h_i, not their separate lengths equaling the two anchored ranks. Also h_r=1 follows from H_ar=3 and H_rb=2 (adjacent terminal low r and anchor b); the pure sink word follows from prior role structure. The geometric proof, theorem, independent replay and scope are unchanged.
