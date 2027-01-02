@@ -1,0 +1,202 @@
+# Two-sided rank trimming and arbitrary d-order rectangular inside merges
+
+Companion to the established four interval-profile trim moves,
+mixed one-complex-child tree theorem, and ordered-strip merges.
+The conventions are identical: unit actual role1/2 pair bodies
+and interval-profile dominated virtual sequences.
+
+## 1. Two-sided trimming of a tight new virtual profile
+
+Let the old virtual sequence π lie in a stock whose d range is
+strictly separated from that of a new stock Q. All cross pairs
+are F0-incomparable. Let W,H be π's global decreasing/increasing
+heights. Let σ be a tight interval-profile dominated virtual
+sequence of actual roots of Q: its pair body Dσ has exactly
+|σ| cells. Thus its reverse rank pairs (p_i,q_i), where p_i is
+the longest decreasing subsequence starting at i and q_i the
+longest increasing subsequence starting there, biject to Dσ.
+
+**Theorem.** One can interleave π with a retained subsequence
+of σ, preserving both F-orders and all true interval chain
+profile bounds, and keep at least
+
+        |Dσ \ ([W]×[H])|                                   (1)
+
+new roots from σ. The result includes every old π root.
+Its global width/height are at most the respective maxima
+of the two original virtual sequences.
+
+For σ d above π, put a selected σ prefix before π, and a
+selected σ suffix after π. In the prefix retain only p_i>W
+(LDS-starting trim); in the suffix retain only f_i>H, where
+f_i is LIS-ending rank in the complete σ. For ANY cut between
+prefix and suffix these two trims together preserve the
+interval profile. An increasing mixed chain can cross only
+from π into the σ suffix: apply the previous increasing trim
+argument to its first suffix root and prepend H earlier,
+lower-d σ chain elements. The same decreasing argument from
+the prior prefix into π uses the last prefix root and appends
+W lower-d σ successors. A monotone chain using both σ pieces
+but not π is a subsequence of σ in its original order; no
+monotone chain can use π and both pieces because d separation
+forces one of its transitions to reverse direction. All
+interval restrictions are preserved exactly as in the single
+trim proofs. In particular global chain heights cannot exceed
+the max of the two original virtual heights (as seen directly
+from these replacements; distinct children cannot mix in
+actual role1/2 chains).
+
+It remains to choose the cut. Within a fixed p_i=p level the
+σ roots are strictly increasing along the sequence: otherwise
+an earlier larger d could prepend itself to the later's
+decreasing sequence, giving strictly larger p_i. By tightness,
+a row of Dσ with width index p and height h_p has exactly h_p
+such roots, their q_i values being precisely 1,…,h_p.
+The forward LIS-ending ranks of these same row roots are
+at least their successive occurrence positions 1,…,h_p,
+because the row itself is increasing. Thus among rows p≤W
+there are at least
+
+         B = sum_{p≤W} max(0,h_p-H)
+
+roots with f_i>H. Let A be the number of p_i>W roots.
+Then A+B is exactly the cell count in (1).
+
+If no low-p forward-high root exists, B=0 and choose the cut
+at the end (retain every p_i>W). Otherwise choose the cut
+immediately BEFORE the earliest root i with p_i≤W and f_i>H.
+For every later j with p_j>W, one has d_j>d_i: if d_j<d_i,
+root i prepends to j's longest decreasing successor chain,
+forcing p_i≥p_j+1>W. Hence f_j≥f_i+1>H by appending j to
+i's increasing predecessor chain. All later high-p roots
+are therefore retained by the suffix rule; all earlier high-p
+roots by the prefix rule. All low-p forward-high roots occur
+in the suffix, by the choice of the earliest one. At least
+A+B are retained.
+
+For σ d below π exchange increasing and decreasing
+through negation of d: retain a prefix with LIS-start>H,
+and a suffix with LDS-ending>W; the same proof uses fixed
+q rows (which decrease), and the earliest q_i≤H root
+whose forward decreasing rank exceeds W. This is rigorous
+duality on the scalar sequences and the respective actual
+role profile bounds, not a reflection of the physical stock.
+The resulting virtual order retains true F0 order by the
+same cross-incomparability argument. ∎
+
+This handles a tight child's additions outside both old axes
+at once, not merely one outside strip. To turn this into
+a color-composition step, one must still account for any new
+used colors lying INSIDE [W]×[H] but outside the accumulated
+used/profile union. Those interior differences are not
+claimed free.
+
+## 2. Every ordering of tight rectangular mixed child profiles
+
+Suppose a reverse F0-tree node x has child subtrees B_i,
+each equipped with a legal restricted-list coloring using
+colors U_i and an interval-profile dominated virtual sequence
+of length W_i H_i with full rectangular pair body
+R_i=[W_i]×[H_i], where U_i⊆R_i. It is not required that
+these profiles occur monotonically in the actual child d order.
+
+**Theorem.** The full subtree at x admits a legal restricted
+pair coloring for ANY ordering of these rectangular suppliers.
+If the full subtree is mandatory-full, it admits a full
+interval-profile virtual growth certificate. In particular
+adding any further dominating ancestor strictly grows its
+pair body, even for an inside d value.
+
+Proof. Let M be the union of the rectangles. Delete from the
+list of virtual suppliers any duplicates and rectangles
+strictly contained in other rectangles; their used colors
+are still included in M. The remaining distinct Pareto
+rectangles have distinct widths and heights. In increasing
+width order their heights strictly decrease. Each supplier's
+whole actual d interval is disjoint from each other supplier.
+
+Consider the Pareto widths in increasing d interval order.
+An inversion consists of a lower-d supplier of width W_b
+larger than the width W_c of a higher-d supplier. Then its
+height H_b is smaller than H_c. A true role1 chain of length
+W_b in the lower-d stock and a true role2 chain of length
+H_c in the higher-d stock are compatible at the common d
+gap (these maxima follow from virtual profile dominance).
+Thus c=(W_b,H_c) is a true pair cell of the child union,
+and of the full parent stock. It does not belong to M:
+any covering rectangle would have width≥W_b,height≥H_c
+and hence dominate both Pareto suppliers. Distinct inversions
+give distinct cells since all Pareto widths and heights are
+distinct.
+
+If there is any inversion, the parent can take one such
+cell outside M, with the original child colorings unchanged.
+This proves the parent coloring without any virtual
+sequence construction. If there are at least two inversions
+this legal coloring leaves another cross cell outside M
+unused. Hence the full parent subtree cannot be mandatory-full.
+
+It remains to construct a virtual certificate when there
+are zero or one inversions. For zero inversion the width
+order is increasing in d, so the earlier right-strip
+rectangular merge theorem gives a combined virtual sequence
+of length |M|. For exactly one inversion, the distinct
+width ranks in d order must be increasing except for one
+adjacent swap of successive ranks. Indeed an intermediate
+position between the inverted pair would give another
+inversion with one endpoint, and an intermediate width
+rank anywhere else would also give another inversion.
+Start with one member of this swapped pair, next add the
+other, then extend toward the left and right ends of the
+supplier list. At each addition the next child d interval
+lies wholly outside the already accumulated d range, and
+its width is either greater than all previously accumulated
+widths or smaller than all of them.
+
+In the former case it adds only a right strip (its height
+is less than all previous heights); in the latter case
+only an upper strip (its width is narrower than all previous
+widths). Use the appropriate single-direction interval trim
+move to retain exactly this new strip's area. This works
+regardless of whether that move uses an ending or starting
+rank, because both rank-pair encodings for a tight
+rectangular sequence are bijections onto its rectangle.
+The accumulated virtual width/height are respectively the
+maximum widths/heights of the processed profiles: the
+crossing trimmed sequence increases its chosen height
+exactly to the new maximum, and the opposite height stays
+at the old larger one. Thus the added area each time
+is exact and the actual interval profile is dominated.
+At the end virtual length equals |M|.
+
+Append x to the resulting virtual sequence, preserving
+its interval profile by the earlier ancestor argument.
+The virtual pair body has at least |M|+1 cells. If the full
+tree is mandatory-full, the legal coloring already obtained
+uses every true pair cell and uses at most |M|+1 distinct
+colors (all child colors in M and the one parent color).
+Interval dominance gives |D12(full)|≥|M|+1, so equality
+holds. This virtual sequence of length |D12(full)| is the
+required growth certificate. ∎
+
+The theorem is for arbitrary *rectangular tight suppliers*,
+not arbitrary nonrectangular child profiles. It applies to
+one level whenever these child certificates are available,
+and combines with the other proved tree classes. No claim
+that every child has a rectangular tight profile.
+
+## 3. Exact finite controls
+
+The checker enumerates all distinct permutations of n≤8
+to find tight pair profiles, verifies the full two-sided
+retained-count law for every positive width/height threshold
+within each, and tests both d-side cases against actual
+disjoint stocks with independent interval checks.
+
+The arbitrary-order rectangle control uses actual layered
+F-chain child rectangles, each exact and tight, with all
+supplier permutations through four children and additional
+random variable widths/heights. It checks distinct inversion
+corners, legal parent colors, and the exact virtual length
+and interval profile whenever there are zero or one inversions.
+The analytic proofs do not depend on the finite controls.
