@@ -715,3 +715,17 @@
 - [任意长有列支撑的加权单元](20270102-no4cap-arbitrary-length-column-supported-units/proof.md)
 
 - [单/双/任意长可接纳单元统一分段](20270102-no4cap-unified-admissible-unit-segmentation/proof.md)
+
+- [射影角度合并精确数及交比退化亏额](20270102-angular-projective-chamber-count-exact/README.md)
+
+- [任意正parent前缀码精确G及凸约束反例](20270102-universal-prefix-G-and-low-trie-obstruction/proof.md)
+
+- [固定经典20parent六外型完整克隆普查与66真极值](20270102-full-outer-classical-negative-clone-census/README.md)
+
+- [含入秩Z的F解析ETV积分式](20270102-integrated-etv-incoming-F-pure-cap-slack/proof.md)
+
+- [四阶双源型两个符号任意下闭体补偿](20270102-plane-four-double-source-downset-compensation/proof.md)
+
+- [四阶返源型两个符号任意下闭体补偿](20270102-plane-four-return-source-downset-compensation/proof.md)
+
+- [真实双侧三元方向障碍及细簇精确卷积](20270102-twin-line-bilateral-physical-thin-cluster/README.md)
