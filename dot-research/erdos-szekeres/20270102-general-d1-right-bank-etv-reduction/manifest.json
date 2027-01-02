@@ -1,0 +1,131 @@
+{
+  "scope": "Full actual d<=1 sector right positive bank conditional ETV reduction; sharp unconditionally min(a,b)<=2 without extra ordinary cap, a=b3 with original extra cap. General d transfer optional. Not unrestricted ES.",
+  "files": {
+    "proof.md": {
+      "bytes": 13339,
+      "sha256": "812ae7388fde39397c841940b8c04563c3477f7e3b153ff93858b8eb366c423b"
+    },
+    "results.json": {
+      "bytes": 610,
+      "sha256": "bc20fe3d5993f748dbf1ad3fb1003ffd97e433c6dea99fb06e1d62a0e25d52e4"
+    },
+    "verify.py": {
+      "bytes": 5119,
+      "sha256": "5737706677a03ed74610575a4ea810cd3eb631959e8661190c557e4957a21446"
+    }
+  },
+  "native": {
+    "noncluster_examples": [
+      {
+        "K": 4,
+        "P": [
+          [
+            216,
+            961
+          ],
+          [
+            433,
+            597
+          ],
+          [
+            439,
+            152
+          ],
+          [
+            880,
+            758
+          ]
+        ],
+        "a": 2,
+        "b": 2,
+        "bank": 1
+      },
+      {
+        "K": 5,
+        "P": [
+          [
+            2,
+            354
+          ],
+          [
+            216,
+            603
+          ],
+          [
+            226,
+            697
+          ],
+          [
+            315,
+            122
+          ],
+          [
+            919,
+            956
+          ]
+        ],
+        "a": 2,
+        "b": 3,
+        "bank": 1
+      },
+      {
+        "K": 3,
+        "P": [
+          [
+            110,
+            910
+          ],
+          [
+            270,
+            237
+          ],
+          [
+            694,
+            417
+          ]
+        ],
+        "a": 2,
+        "b": 1,
+        "bank": 1
+      },
+      {
+        "K": 5,
+        "P": [
+          [
+            316,
+            746
+          ],
+          [
+            317,
+            36
+          ],
+          [
+            688,
+            263
+          ],
+          [
+            956,
+            783
+          ]
+        ],
+        "a": 3,
+        "b": 2,
+        "bank": 5
+      }
+    ],
+    "stats": {
+      "arbitrary_old_stocks": 100,
+      "bank_count_checks": 105,
+      "bank_points": 13531,
+      "capped_embeddings": 52,
+      "crossing_endpoint_checks": 1662,
+      "extra_cap_rows": 35,
+      "general_d_embeddings": 30,
+      "new_points": 286,
+      "noncluster_C_stocks": 66,
+      "old_points": 618,
+      "rotated_checks": 130,
+      "uncapped_embeddings": 48
+    }
+  }
+}
