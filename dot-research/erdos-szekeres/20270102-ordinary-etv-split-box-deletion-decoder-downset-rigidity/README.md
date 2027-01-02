@@ -1,0 +1,1 @@
+Independent root proof review and exact Python replay 2027-01-02: all 204 rectangles, 46,315 ideals/output words, 510 actual stock hook witnesses and 3,526 retained type/decoder controls match. Count of split-bounded words attributed to Baek–Balko; new results are explicit decoder and actual downset rigidity. Not universal Hall closure.

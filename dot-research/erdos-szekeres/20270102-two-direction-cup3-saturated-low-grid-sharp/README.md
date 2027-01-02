@@ -1,0 +1,1 @@
+Independent root proof review and exact BigInt replay matched all 20 deterministic coordinate controls. The sharp bound is unconditional within its actual saturated-low-grid subclass, not general arbitrary-b or Erdős–Szekeres closure.
