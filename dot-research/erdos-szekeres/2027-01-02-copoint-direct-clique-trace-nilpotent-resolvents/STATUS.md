@@ -1,0 +1,1 @@
+The exact trace/resolvent formula, determinant identity and coefficient/leader computation remain valid. The contemplated general original coefficient rank bridge is refuted by ../2027-01-02-copoint-generic-jacobian-height-module-collapse-counter/proof.md; no unconditional recovery of n independent root weights from the trace coefficients is possible.
