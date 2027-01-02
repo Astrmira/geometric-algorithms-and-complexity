@@ -1,0 +1,204 @@
+{
+  "raw": 444023,
+  "eligible": 232372,
+  "unique": 44049,
+  "exactUnique": 145014,
+  "categories": {
+    "one-tail-one-regular-guarded": 4827,
+    "two-tail": 8224,
+    "one-row-two": 4258,
+    "one-tail-one-regular-missing-p": 16778,
+    "one-tail": 659,
+    "one-regular-guarded": 58,
+    "saturated": 91,
+    "one-tail-one-regular-missing-zero": 587,
+    "one-regular-missing-p": 414,
+    "adjacent-missing-p-missing-p-no-prior": 3533,
+    "adjacent-missing-p-guarded": 1518,
+    "separated-missing-p-missing-p": 915,
+    "adjacent-guarded-missing-p": 1016,
+    "separated-guarded-missing-p": 66,
+    "adjacent-guarded-guarded": 137,
+    "separated-missing-p-missing-zero": 258,
+    "adjacent-missing-zero-missing-p": 118,
+    "adjacent-missing-zero-missing-zero": 15,
+    "adjacent-missing-p-missing-zero": 171,
+    "adjacent-guarded-missing-zero": 200,
+    "separated-missing-p-guarded": 117,
+    "separated-missing-zero-missing-p": 4,
+    "separated-guarded-missing-zero": 64,
+    "one-regular-missing-zero": 18,
+    "adjacent-missing-zero-guarded": 2,
+    "adjacent-missing-p-missing-p-unresolved": 1
+  },
+  "covered": 44048,
+  "uncovered": 1,
+  "maxD": 40,
+  "equalities": 363,
+  "sources": {
+    "es-no4cap-full-run-half-debt/verify.js": {
+      "raw": 10309,
+      "eligible": 2548,
+      "uniqueNew": 2120
+    },
+    "es-no4cap-full-run-half-debt/sharp.js": {
+      "raw": 480,
+      "eligible": 0,
+      "uniqueNew": 0
+    },
+    "es-no4cap-two-defects-one-tail/verify.js": {
+      "raw": 80144,
+      "eligible": 80144,
+      "uniqueNew": 16794
+    },
+    "es-no4cap-two-separated-regular-defects-partial/verify.js": {
+      "raw": 48037,
+      "eligible": 48037,
+      "uniqueNew": 6533
+    },
+    "es-no4cap-concentrated-nofee1-block/verify.js": {
+      "raw": 111097,
+      "eligible": 15282,
+      "uniqueNew": 5966
+    },
+    "es-no4cap-multiple-defect-block-carry-certificate/verify.js": {
+      "raw": 66272,
+      "eligible": 8889,
+      "uniqueNew": 1778
+    },
+    "es-no4cap-type-definition-correction-audit/verify.js": {
+      "raw": 3,
+      "eligible": 0,
+      "uniqueNew": 0
+    },
+    "es-no4cap-fee1-saturation-runs/verify.js": {
+      "raw": 6269,
+      "eligible": 1547,
+      "uniqueNew": 40
+    },
+    "es-no4cap-double-defect-one-row/verify.js": {
+      "raw": 63308,
+      "eligible": 63308,
+      "uniqueNew": 7121
+    },
+    "es-no4cap-clean-interior-delete-counterfamily/verify.js": {
+      "raw": 39,
+      "eligible": 39,
+      "uniqueNew": 38
+    },
+    "es-no4cap-full-extra-delete-counterfamily/verify.js": {
+      "raw": 39,
+      "eligible": 0,
+      "uniqueNew": 0
+    },
+    "es-no4cap-weak-clean-pair-cut/verify.js": {
+      "raw": 10465,
+      "eligible": 2586,
+      "uniqueNew": 0
+    },
+    "es-no4cap-budget-separation/verify.js": {
+      "raw": 11534,
+      "eligible": 1755,
+      "uniqueNew": 181
+    },
+    "es-no4cap-anchored-residue-ledger/verify.js": {
+      "raw": 8646,
+      "eligible": 1972,
+      "uniqueNew": 1420
+    },
+    "es-no4cap-column-interval-hall/verify.js": {
+      "raw": 8647,
+      "eligible": 1972,
+      "uniqueNew": 0
+    },
+    "es-no4cap-tight-anchor-gap-sharp/verify.js": {
+      "raw": 7108,
+      "eligible": 1589,
+      "uniqueNew": 1099
+    },
+    "es-no4cap-native-row-penultimate-barrier/verify.js": {
+      "raw": 5797,
+      "eligible": 1352,
+      "uniqueNew": 959
+    },
+    "es-no4cap-early-attained-barrier-complete/verify.js": {
+      "raw": 5829,
+      "eligible": 1352,
+      "uniqueNew": 0
+    }
+  },
+  "uncoveredExamples": [
+    {
+      "P": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "4"
+        ],
+        [
+          "3",
+          "-8"
+        ],
+        [
+          "4",
+          "-5"
+        ],
+        [
+          "5",
+          "1250"
+        ],
+        [
+          "6",
+          "750000"
+        ]
+      ],
+      "E": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "t": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": 3,
+      "lambda": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "e": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        3,
+        4
+      ],
+      "a": 1,
+      "b": 2,
+      "source": "es-no4cap-fee1-saturation-runs/verify.js"
+    }
+  ]
+}
