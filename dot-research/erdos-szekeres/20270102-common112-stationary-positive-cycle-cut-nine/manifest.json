@@ -1,0 +1,29 @@
+{
+  "scope": "explicit all-m true stationary critical positive cycle and exact eligible cut9 at W−9; no overweight/global minimal claim",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "8f2cae93436f063540e59dfd39ed79b9a80c57ac4c5427ccaf4fb38e8e5cf8e2",
+      "bytes": 19941
+    },
+    {
+      "path": "replay.js",
+      "sha256": "9ff0841815ca6d722d13fb6ee3426e35608cf8639df099323d9ca197fa817848",
+      "bytes": 41048
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "d905d2e6b836a4c3ee11c25c03b60b08aa8c6486a0af8429fa40abfb1b72e7bd",
+      "bytes": 792
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "42fc4f984994410e6afddeaff73b9bbf9e6215a373afa61a9b3723a38cfa05d6",
+      "bytes": 1500
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}
