@@ -1,0 +1,1 @@
+Root exact actual signed controls MATCH 9795 GP sector stocks,4106 fullheight roots,1525 ports,1541 pair checks,all dual-record max cap and pure Bcap deletions verified. Threshold and interval statements analytic; unresolved remaining cap-only mixed roots/cardinality.

@@ -1,0 +1,115 @@
+{
+  "roles": 1502,
+  "events": 20489,
+  "retained": 4409,
+  "terms": [
+    10680,
+    6741
+  ],
+  "removed": 18137,
+  "gain": 716,
+  "pointwiseBad": 117,
+  "boxes": [
+    {
+      "k": 3,
+      "n": 27,
+      "crown": 15,
+      "V": 27,
+      "VB": 12,
+      "Vmix": 12,
+      "shellLoss": 9
+    },
+    {
+      "k": 4,
+      "n": 64,
+      "crown": 28,
+      "V": 64,
+      "VB": 36,
+      "Vmix": 36,
+      "shellLoss": 13
+    },
+    {
+      "k": 5,
+      "n": 125,
+      "crown": 45,
+      "V": 125,
+      "VB": 80,
+      "Vmix": 80,
+      "shellLoss": 17
+    },
+    {
+      "k": 6,
+      "n": 216,
+      "crown": 66,
+      "V": 216,
+      "VB": 150,
+      "Vmix": 150,
+      "shellLoss": 21
+    }
+  ],
+  "controls": [
+    {
+      "C": {
+        "r": 2,
+        "A": [
+          0,
+          1,
+          2,
+          7
+        ],
+        "Z1": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "size": 7,
+        "vs": 9,
+        "vm": 3,
+        "vb": 1,
+        "mix": -1,
+        "full": 1
+      },
+      "events": 10,
+      "retained": 1,
+      "removed": 8,
+      "gain": 2,
+      "terms": [
+        4,
+        2
+      ],
+      "pointwiseBad": 0
+    },
+    {
+      "C": {
+        "r": 1,
+        "A": [
+          0,
+          3,
+          5,
+          9
+        ],
+        "Z1": [
+          0,
+          3,
+          10
+        ],
+        "size": 5,
+        "vs": 36,
+        "vm": 18,
+        "vb": 14,
+        "mix": 13,
+        "full": 17
+      },
+      "events": 23,
+      "retained": 9,
+      "removed": 21,
+      "gain": 3,
+      "terms": [
+        13,
+        5
+      ],
+      "pointwiseBad": 2
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Independent exact replay MATCH all eight dense actual controls, incl 6 consecutive lower-mixed origin rows and highest mixed 3/4/6-row fixtures. Tail weak anchor h_(D+1) included. All selected bonus/paid equal in tested stocks, NO general dense mixed theorem inferred.

@@ -1,0 +1,1 @@
+Root reviewed direction of matched arc expansion, fixed-third-arc optimal sum-zero cut, inclusive finite discrete integration by parts and nonnegative flux; independent hosted replay MATCH 1502 roles,20489 events,4409 retained pairs,17421 exact loss equals R18137−G716; 117 pointwise failed compensation events. Full crown universal still unproved; no mixed/pointwise overstatement.
