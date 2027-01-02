@@ -1,0 +1,45 @@
+# Completion of all 25 second-deletion choices at fixed deleted original label 28
+
+Let S be the previously verified first prime32 planar stock, labeled 0,...,31, six hull vertices 0,...,5 and opposite gates 0,3. The preceding single-parametric binary-color certificate proved that for 22 choices of second removed inner label p, after removing original labels 28 and p the surviving old30 order type admits at most two new GP no7 points under the same six-hull/gate constraints. This packet covers precisely the remaining three choices p=23,26,31. Together the two results prove the same cap for all 25 possible second removals, including arbitrary re-embeddings of the old order type and arbitrary simultaneous new-point positions.
+
+The lower bound of two in every case is the original actual stock restoring the removed points. Thus maximum new count is exactly two for every one of the 25 old30 order types in this fixed-deletion family. This is a strong *fixed-stock two-deletion saturation* result, not an unrestricted statement for arbitrary 30-point configurations, and it does not solve global ES(7).
+
+## 1. Logical inherited-row exclusion
+
+Use the independently verified all26 single-deletion result from the joint-two packet and its complete compact proofs: for each old31 obtained from S by one inner deletion d, arbitrary two-new GP acyclic abstract extension obeying the hull/gates and no7 is impossible.
+
+For a retained old30 after two deletions, suppose any candidate new label x has exactly the old-pair row of one of the removed original points (relative to the active 30 old labels). The restriction to old30 plus x then has old31 chirotope precisely one of those singly-deleted originals, with the same six hull and opposite gates. Adding the other two proposed new labels would be the forbidden two-new extension of that old31. Hence a valid three-new candidate must avoid both direct restoration rows.
+
+The certificates stored here additionally contain explicit embedding maps to the corresponding singly-deleted original order type: all 4,060 old triple signs and all 435 new-row entries of each embedding are checked, with correct hull/gate relabeling and orientation. For the three cases here the two certified rows are exactly the direct restoration rows, as independently checked.
+
+## 2. Exact full abstract extension formula
+
+For each fixed retained 30-label order type, reconstruct the earlier verified joint-three compiler: all one-new old ray-row constraints, mixed reference GP constraints implying all GP, acyclicity, exact hull/gate constraints, exact four-point bad-set truth tables and every required no7 clause. Add for each of three new labels the two clauses excluding the inherited restoration rows. The resulting six clauses are necessary by Section 1. The compiler therefore encodes every possible valid three-new abstract extension, with no fixed-coordinate assumptions. Proving UNSAT is sufficient for both abstract and real exclusion. Any more-than-three-new valid extension would restrict to three, so it is also excluded.
+
+Full formula SHA-256 and counts are stored in each case metadata. Formula clauses: 266,940 for p=23; 264,807 for p=26; 264,462 for p=31. The root verifier re-derives every formula from the original stock, validates every inherited row and its embedding, and checks exact hashes.
+
+## 3. Exact ordered-unit justification certificates
+
+We provide compact pure-RUP monotone proofs, independently verifiable without a SAT solver or a search for unit-propagation explanations. Each certificate contains:
+- compressed bitset selecting a subset of the exact deterministic original clauses by their zero-based indices;
+- compressed proof addition stream, in original learned order, ending in the empty clause;
+- compressed explicit ordered dependency hints, one sequence of earlier clause IDs per addition.
+
+For each addition C, the checker temporarily assumes all negated literals of C. Then sequentially reads its supplied earlier clause IDs (one-based indexing into the reduced original clauses followed by earlier additions). Each cited clause must either have exactly one unassigned literal with all other literals false, in which case assign that literal, or be entirely false, in which case the expected contradiction has been reached. No clause ID may refer to a future addition. No satisfied clause or clause with two unassigned literals is accepted; hints must end in contradiction. A tautological addition can cause an initial assumption contradiction and needs no further hints. The original formula plus earlier validated additions logically entails C whenever its negation unit-propagates to contradiction. Therefore every accepted RUP addition is sound. The final empty addition proves UNSAT of that subset of original clauses and hence of the complete formula. Full SAT solving, numerical assumptions and proof-search logs are not relied on.
+
+The hint dependencies were generated by recording exact unit-propagation reasons and then retaining only those clauses transitively required for the final conflict; the independent checker does not trust the extractor. For p=23 we retain a compact subset of a verified 789,403-addition original RUP stream with deletions. For p=26,31 we retain subsets from independent Glucose4 proof streams, treating all deletions as omitted and independently validating every retained addition by explicit RUP hints. Omitting deletions is sound because the proof verifier maintains all earlier accepted clauses; no reliance on an invalid deleted-clause replay arises. An earlier short proof attempt for p=23 with original deletions was rejected by the pure-RUP extractor; it is not part of this certificate, and no correctness claim is made for it. Original long proof streams for all three cases and short discovery streams are preserved in the discovery directory separately.
+
+Exact final independent replay:
+| Deleted p | Original clauses used | RUP additions | RAT | Explicit cited clauses | Literal checks |
+|---|---:|---:|---:|---:|---:|
+| 23 | 47,869 | 43,100 | 0 | 419,606 | 1,392,895 |
+| 26 | 34,737 | 3,273 | 0 | 232,627 | 862,424 |
+| 31 | 29,831 | 2,651 | 0 | 158,481 | 594,379 |
+
+The explicit hint checker is intentionally tiny and independent of the watched-literal extractor. It is useful as a general native exact certificate verification method. Every formula, compressed bitset, proof and hint stream is SHA-256 checked in the final verifier. It can run without the original large DRAT streams, which are retained only for reproducibility provenance.
+
+## 4. Reproduction and combination
+
+Run `python verify.py` with standard Python plus C++17 g++. Environment variables ES_JOINT_DEP (stock and canonical compiler), ES_COMPACT_DEP (previous all26 compact single-deletion certificates), and ES_PARAM_DEP (preceding 22-case binary-color theorem) can override their original dependency locations. Exact dependency manifest hashes are checked, and the previous 22 covered deletions plus these three are checked to equal all inner labels other than 28. No claim to independently re-prove the already verified all26 or previous 22 in this local checker is made: their exact immutable proofs are its explicit dependencies.
+
+Together this proves complete cap2 for every pair of removed old labels {28,p}, p in {6,...,31}\{28}. For the remaining old two-deletion choices not containing 28, there is no theorem here.
