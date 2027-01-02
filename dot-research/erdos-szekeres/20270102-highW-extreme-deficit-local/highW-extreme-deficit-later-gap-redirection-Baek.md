@@ -1,0 +1,19 @@
+# High W, delta=b-1, sole highest-column gap not first row: transfer via the later Baek-laced cap
+
+Keep the original actual signed sector a=2,b>=2,d<=1,K>=b+2, true convex maximum<=K, and high nonwide fullheight W. Suppose delta=b-1 and a hypothesized overage. The structural theorem highW-missing-column-gap-localization.md then gives all lower ordinary columns 0,...,b-2 complete, and exactly one missing ordinary high-cell, of height b-1 at some actual high rank r>=c(W). Here suppose r>b+2; the first high row therefore has every ordinary height 0,...,b-1 occupied. This is a separate application of Baek's published interweaving theorem, not an independent proof of it.
+
+Let S be the original low stock. Its size is
+
+    binom(b+2,2)-(b-1)=binom(b+1,2)+2.
+
+It avoids four-cups and ordinary caps of b+2 vertices. Apply Jineon Baek, *On the Erdős–Tuza–Valtr Conjecture*, arXiv:2206.04260v2, 9 Oct 2022, Theorem 5.10 with Definitions 4.4–4.5, https://arxiv.org/html/2206.04260v2, after ordinary cup/cap reflection and n=b+2. This yields two interweaved actual b-edge caps in S with ordinary incoming/source plus outgoing/terminal edge lengths >=b-1. Their sources are s1<s2 and terminals p1<p2. Both sources have actual maximum outgoing cap length b in S, hence their connecting edge cannot L (prepending would exceed capmax b), and is R. Their actual incoming cap lengths in S thus strictly increase, r1<r2. In particular r2>=1.
+
+Both terminals are original R labels, distinct ordinary heights in decreasing order. The second terminal p=p2 therefore has actual h<=b-2, and its high column is complete. Write s=s2, r_s=r2 for the actual incoming edge length in S, t for the ordinary outgoing cap length at p within S. Its lacing gives r_s+t>=b-1.
+
+If r_s+h>=b-1, append the true high column of p, giving the fullheight anchor contradiction. Otherwise let u=b-1-r_s. By r_s>=1 and insufficiency h<u, we have 1<=u<=b-2, and t>=u. The height-u high column is complete. Denote by z_j the actual first-row label of ordinary height j (even the ultimately incomplete height b-1 is present in that first row by hypothesis).
+
+If p precedes z_u, its actual edge is C since a positive edge from nonwide p would prepend the height-u Bcap and exceed its own smaller height. Append p->z_u and the remaining complete height-u column. It gives a genuine W-avoiding Kcap with actual source incoming rank plus height >=r_s+u=b-1. The W anchor lowercup applies to the true endpoint, whose complete column has a lower-height node following W in W's own high row.
+
+If instead z_u precedes p, prepend the real same-first-row chain z_(b-1),...,z_u, followed by the positive reverse-caprank L edge z_u->p, to a true t-edge ordinary outgoing cap from p inside S. (Within the high first row, all ordinary labels are actual nonwide and same c, hence L.) This adds b-u edges; the actual resulting cap ending low has length b-u+t>=b, so exactly b. Its terminal p' is original R and follows p strictly (t>=u>=1), hence has even lower actual height h'<h<=b-2 and a complete ordinary column. Append that true negative column. The resulting genuine Kcap avoids W (ordinary first-row prepended labels have height below b). Its source is high z_(b-1), with actual incoming rank b+1, more than enough for mixed lacing at h'. The same actual W fullheight anchor lowercup yields a contradiction.
+
+Thus a sole missing highest-column slot strictly later than the first high row cannot support this extreme-deficit overage, for any b, arbitrary K, and arbitrary low row/N occupancy. No assertion is made about a sole gap in the first high row; that case requires different geometry. The only external input used is Baek's published actual two-interweaved laced caps theorem, whose returned source order is used to ensure r_s>=1 at the selected completed terminal. The redirection and true anchor contradictions are separate proved implications, not an external ETV conclusion substituted for them.
