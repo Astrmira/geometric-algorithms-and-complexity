@@ -1,0 +1,12 @@
+let seed=0xa54813c;function rand(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n;}
+function lex(C,less){let rem=C.slice(),out=[];while(rem.length){let available=rem.filter(a=>!rem.some(b=>a!==b&&less(b,a)));let a=available[rand(available.length)];out.push(a);rem=rem.filter(x=>x!==a);}return out;}
+function rect(w,h,i){let C=[];for(let p=1;p<=w;p++)for(let q=1;q<=h;q++)C.push({p,q,i});
+let A=lex(C,(a,b)=>a.p>=b.p&&a.q>=b.q),D=lex(C,(a,b)=>a.p<=b.p&&a.q>=b.q);D.forEach((x,j)=>x.d=1000*i+j);return{w,h,i,A};}
+function lis(x,sgn){let q=[];for(let u of x){u*=sgn;let l=0,r=q.length;while(l<r){let m=(l+r)>>1;if(q[m]<u)l=m+1;else r=m;}q[l]=u;}return q.length;}
+function rsk(a){let rows=[];for(let u of a){for(let k=0;;k++){if(!rows[k])rows[k]=[];let i=rows[k].findIndex(v=>v>u);if(i<0){rows[k].push(u);break;}[rows[k][i],u]=[u,rows[k][i]];}}return rows.map(x=>x.length);}
+let Q={trials:0,intervals:0,subsets:0,roots:0,slots:0};for(let t=0;t<120;t++){let k=2+rand(5),W=[],H=[],w=0,h=0;for(let j=0;j<k;j++){w+=1+rand(2);h+=1+rand(2);W.push(w);H.unshift(h);}let perm=Array.from({length:k},(_,i)=>i);for(let i=0;i<k;i++){let j=i+rand(k-i);[perm[i],perm[j]]=[perm[j],perm[i]];}
+let R=perm.map((j,i)=>rect(W[j],H[j],i));for(let i=0;i<k;i++){let r=R[i],w=Math.max(0,...R.slice(0,i).filter(x=>x.w<r.w).map(x=>x.w)),h=Math.max(0,...R.slice(0,i).filter(x=>x.w>r.w).map(x=>x.h));r.sel=r.A.filter(x=>x.p>w&&x.q<=r.h-h);if(r.sel.length!==(r.w-w)*(r.h-h))throw Error('selection');}let block=R.slice().sort((a,b)=>b.w-a.w),word=block.flatMap(r=>r.sel),D=R.flatMap(r=>r.A.map(x=>x.d)).sort((a,b)=>a-b),target=Array.from({length:Math.max(...W)},(_,i)=>Math.max(...R.filter(r=>r.w>i).map(r=>r.h)));
+if(JSON.stringify(rsk(word.map(x=>x.d)))!==JSON.stringify(target))throw Error('shape');Q.roots+=R.reduce((a,r)=>a+r.A.length,0);Q.slots+=word.length;
+for(let m=1;m<(1<<k);m++){let sub=R.filter(r=>m>>r.i&1),ww=word.filter(x=>m>>x.i&1).map(x=>x.d),dd=sub.flatMap(r=>r.A.map(x=>x.d)).sort((a,b)=>a-b);let cut=[];if(t<16)for(let a=0;a<dd.length;a++)for(let b=a;b<dd.length;b++)cut.push([dd[a],dd[b]]);else for(let j=0;j<40;j++){let a=rand(dd.length),b=a+rand(dd.length-a);cut.push([dd[a],dd[b]]);}
+for(let [a,b] of cut){let L=ww.filter(d=>d>=a&&d<=b);for(let sgn of [1,-1]){let bound=Math.max(...sub.map(r=>lis(r.A.map(x=>x.d).filter(d=>d>=a&&d<=b),sgn)));if(lis(L,sgn)>bound)throw Error(JSON.stringify({t,k,m,a,b,sgn,bound,L}));Q.intervals++;}}Q.subsets++;}Q.trials++;}
+console.log(JSON.stringify(Q));
