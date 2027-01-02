@@ -1,0 +1,1 @@
+Analytic reduction only, with the surviving mixed rotated cup obstruction stated explicitly. It does not establish the simultaneous transverse deletion nor the original central bound. No new computational bank asserted.
