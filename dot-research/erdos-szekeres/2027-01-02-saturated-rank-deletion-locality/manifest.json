@@ -1,0 +1,56 @@
+{
+  "scope": "Fully saturated positive rank-lattice deletion locality, partial-cone locality, straight vacancy strips, and coupled one-deletion bound min(ab,a+b−1), with separate exploratory stronger conjecture max(a,b).",
+  "proofs": [
+    "proof.md",
+    "partial-cones.md",
+    "straight-strip.md",
+    "combined-strip-bound.md"
+  ],
+  "files": {
+    "saturation_downset_control.py": {
+      "size": 2282,
+      "sha256": "76e7c816335e4b9b998c81669ff04b4c75876960a7cd0f88d4ed5852d8921291"
+    },
+    "saturation_deletion_recursive.py": {
+      "size": 1378,
+      "sha256": "791d95e588ef19e10ce551ce09288937fca53fbb5f1eef412bd1ac00b50f7278"
+    },
+    "partial_saturation_cone_control.py": {
+      "size": 2024,
+      "sha256": "49326bbea6ef72771a5d76722b2ee453372ad269db8daa8286c91309847e6d57"
+    },
+    "saturation_deletion_walk.cpp": {
+      "size": 3371,
+      "sha256": "f320aa8654a8a0072a5ea948c5b6e569d54fb410442a8f0c32e60115d2d3d4b2"
+    },
+    "saturation-deletion-walk-23.out": {
+      "size": 416,
+      "sha256": "1035f4b5d14d23115e1e62dfb535ddb895ff053f5167d91c0c1221ae642b224c"
+    },
+    "saturation-deletion-walk-33.out": {
+      "size": 827,
+      "sha256": "9d129faa646354d12e7cf4c893abe4a8605855a0ce56c7ded509863b71f17718"
+    }
+  },
+  "controls": {
+    "all20_signatures_all64_subsets": 1280,
+    "downsets": 160,
+    "antichains": 160,
+    "partial_real_pool_subsets": 14839,
+    "closed_lower_cones": 14684,
+    "closed_upper_cones": 13402,
+    "recursive_integer_params_a_b": "1..4",
+    "discovery_float_only": {
+      "a2_b3": {
+        "steps": 20000,
+        "distinct": 1890,
+        "maxloss": 3
+      },
+      "a3_b3": {
+        "steps": 20000,
+        "distinct": 11355,
+        "maxloss": 3
+      }
+    }
+  }
+}
