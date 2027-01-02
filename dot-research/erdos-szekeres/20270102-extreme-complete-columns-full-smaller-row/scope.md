@@ -1,0 +1,1 @@
+Pure analytic continuation using the previously verified rank and complete-column tools; no additional physical computational bank is claimed. The remaining smaller-top-row deficient branch stays open.
