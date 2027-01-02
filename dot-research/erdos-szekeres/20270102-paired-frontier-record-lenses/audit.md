@@ -1,0 +1,1 @@
+Root reviewed real F2 frontier identification, actual shared sum-zero cut construction and distinct right-loop assignment; independent hosted exact replay 400 stocks,1200 roles,1309 gaps,40 both nonempty,122 true rank columns,106 loop cells MATCH. No addition of overlapping full columns, no unrestricted adaptive peeling closure.
