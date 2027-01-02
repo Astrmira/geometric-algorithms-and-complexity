@@ -479,3 +479,11 @@
 - [12标签真全部单删实现的不可实化极小签名](./2027-01-02-opposite-gate-six-inner-minor-minimal/)
 - [单源孔异常平台的强制B边与全cap连接](./2027-01-02-sector-exceptional-source-cap-connector/)
 - [单孔普通重复双型排除（后续完整闭合依赖）](./2027-01-02-sector-one-hole-bottom-chain-closure/)
+
+
+## 09:17 增补
+
+- [原计数体代数Jacobian/64字典序rank猜想与精确非消零桥](./2027-01-02-copoint-direct-count-coefficient-jacobian/)
+- [饱和M池真内部双秩等式与20必要阶型](./2027-01-02-d1-saturated-middle-rank-catalogue/)
+- [行列式比值流的组合证书提升，29→31单位行](./2027-01-02-opposite-gate-compositional-circuit-lift/)
+- [任意upset至多一边界缺位完整解析闭合](./2027-01-02-sector-single-vacancy-complete-closure/)
