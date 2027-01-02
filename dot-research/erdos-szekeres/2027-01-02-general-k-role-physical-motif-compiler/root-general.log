@@ -1,0 +1,49 @@
+pair types 156 851
+triangle and signotope 166 1091
+block boundary schedules 806 3681
+outer arc walks 1010 4333
+inner chains 1050 4365
+{'added_clauses': 2975, 'variables': 2395, 'ranges': 117, 'guards': 192, 'mode': 'full', 'base_clauses': 4365}
+{'k': 5, 'guards': 12, 'added_clauses': 191, 'base_clauses': 7340, 'base_variables': 2395, 'variables': 2515}
+pair types 220 1258
+triangle and signotope 240 1778
+block boundary schedules 1008 5510
+outer arc walks 1332 6606
+inner chains 1392 6678
+{'added_clauses': 5677, 'variables': 3610, 'ranges': 117, 'guards': 192, 'mode': 'full', 'base_clauses': 6678}
+{'k': 5, 'guards': 12, 'added_clauses': 396, 'base_clauses': 12355, 'base_variables': 3610, 'variables': 3826}
+arbitrary semantic controls {'n': 6, 'stats': {'bad': 36, 'clauses': 39600, 'guard_occurrences': 45, 'failed_terminal_cuts': 44, 'good': 64}}
+pair types 295 1744
+triangle and signotope 330 2724
+block boundary schedules 1226 7918
+outer arc walks 1698 9626
+inner chains 1782 9780
+{'added_clauses': 9723, 'variables': 5177, 'ranges': 117, 'guards': 192, 'mode': 'full', 'base_clauses': 9780}
+{'k': 5, 'guards': 12, 'added_clauses': 753, 'base_clauses': 19503, 'base_variables': 5177, 'variables': 5534}
+arbitrary semantic controls {'n': 7, 'stats': {'bad': 41, 'clauses': 75300, 'guard_occurrences': 74, 'failed_terminal_cuts': 67, 'good': 59}}
+pair types 478 2953
+triangle and signotope 562 5641
+block boundary schedules 1714 14965
+outer arc walks 2566 18513
+inner chains 2710 19089
+{'added_clauses': 23041, 'variables': 9547, 'ranges': 117, 'guards': 192, 'mode': 'full', 'base_clauses': 19089}
+{'k': 5, 'guards': 12, 'added_clauses': 2213, 'base_clauses': 42130, 'base_variables': 9547, 'variables': 10366}
+arbitrary semantic controls {'n': 9, 'stats': {'bad': 64, 'clauses': 221300, 'guard_occurrences': 198, 'failed_terminal_cuts': 171, 'good': 36}}
+pair types 3810 25988
+triangle and signotope 6410 197588
+block boundary schedules 9738 407070
+outer arc walks 18342 489566
+inner chains 19642 651676
+fixed actual geometry positive control 19642 654835
+{'added_clauses': 795487, 'variables': 161680, 'ranges': 117, 'guards': 192, 'mode': 'full', 'base_clauses': 654835}
+{'k': 5, 'guards': 12, 'added_clauses': 211976, 'base_clauses': 1450322, 'base_variables': 161680, 'variables': 193881}
+actual32 full clause check {'all_clauses': 1662298, 'variables': 193881, 'motif_flags': {2: 13000, 1: 3900, 0: 351, 3: 14950}, 'true_new_flags': 9072, 'sha256': '517f9b92d197720925610067ab353c3c5fd1d16dd49a5fdcd557f5ed9798a420'}
+pair types 4105 28054
+triangle and signotope 7030 226954
+block boundary schedules 10486 464878
+outer arc walks 19798 557226
+inner chains 21202 754488
+{'added_clauses': 901873, 'variables': 179737, 'ranges': 117, 'guards': 192, 'mode': 'full', 'base_clauses': 754488}
+{'k': 5, 'guards': 12, 'added_clauses': 248483, 'base_clauses': 1656361, 'base_variables': 179737, 'variables': 216619}
+free27 exact {'k': 5, 'guards': 12, 'added_clauses': 248483, 'base_clauses': 1656361, 'base_variables': 179737, 'variables': 216619, 'used': [{'index': 0, 'mode': 'range', 'role': 0, 'neighbors': [2, 4], 'prefix': True}, {'index': 1, 'mode': 'range', 'role': 3, 'neighbors': [4], 'prefix': False}, {'index': 2, 'mode': 'range', 'role': 0, 'neighbors': [4], 'prefix': True}, {'index': 3, 'mode': 'range', 'role': 1, 'neighbors': [], 'prefix': None}, {'index': 4, 'mode': 'range', 'role': 0, 'neighbors': [2, 3], 'prefix': True}, {'index': 5, 'mode': 'range', 'role': 3, 'neighbors': [0, 1, 2], 'prefix': True}, {'index': 6, 'mode': 'range', 'role': 2, 'neighbors': [0, 1], 'prefix': True}, {'index': 7, 'mode': 'range', 'role': 1, 'neighbors': [2, 4], 'prefix': False}, {'index': 8, 'mode': 'range', 'role': 0, 'neighbors': [3], 'prefix': True}, {'index': 9, 'mode': 'range', 'role': 0, 'neighbors': [3, 4], 'prefix': True}, {'index': 10, 'mode': 'range', 'role': 4, 'neighbors': [1], 'prefix': False}, {'index': 11, 'mode': 'range', 'role': 3, 'neighbors': [1], 'prefix': None}], 'range_families': 11, 'sha256': 'fe607eaa96e3eaa3dad4b331eb184fef2cbc934ad9fdabb5445fb8187c1b35a2'}
+MATCH general ordered motif range compiler
