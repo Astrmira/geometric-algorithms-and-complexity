@@ -1,0 +1,27 @@
+# Safe within-event rank mixing by a closure constraint
+
+Use the earlier fixed-gate rank-group Hall construction. An old third-degree q, old role1 exit c event gives one actual role0 eligible poset rectangle with height m. Its m slots represent the positive first degrees p=1,...,m. (Events of m=0 have no slots.) For each actual eligible root x define E_x=end-chain rank and F_x=start-chain rank, both including x. Set J_x=m+1-F_x, so E_x<=J_x: ending and starting chains concatenate through x to a chain of length E_x+F_x-1<=m. Both E and J strictly increase along every ordinary0 increasing chain. The roots of any single E or J rank are pairwise ordinary0 incomparable, hence form a genuine F0-chain.
+
+For each slot p choose either its E-rank root group or its J-rank root group, with choice variable b_p=0 for E, b_p=1 for J. The following sufficient condition permits true independent within-event mixing:
+
+    for every eligible root x, b_{E_x} <= b_{J_x}.
+
+Equivalently if slot E_x selects J, slot J_x must select J. This is the family of implications E_x -> J_x; nontrivial indices strictly increase. The condition is also exactly the property that every root lies in at least one selected group. If E_x=J_x this is automatic. If E_x<J_x, the two possible groups containing x are its E group at E_x and its J group at J_x; at least one is selected precisely by the displayed implication.
+
+For any ordinary chain of length b in the rectangle, assign each of its roots one selected slot containing it. These slots are necessarily distinct: roots assigned to E groups have strictly distinct E ranks, roots assigned to J groups strictly distinct J ranks, and a mixed E/J collision would require the same slot to have selected both conventions. This does not require the chosen labels to occur in chain order. Thus the number of selected groups hit by any actual B subset is at least U_q^B(c), since its chain lies inside the old rectangle. Summing over events and using the exact nonnegative full-deletion flux gives a selected group hit count at least V(B), just as in the whole-event theorem. The implications may be enforced independently in every old event. This is a strict generalization of the previous all-E or all-J convention; for example every threshold assignment all-E for p<=k, all-J for p>k is admissible. Arbitrary unconstrained slot mixing is NOT asserted; the previous counterexamples remain.
+
+In a hypothetical least-cardinality unit counterexample V(S)=n-1 under the original inequality, every proper root subset B therefore hits at least |B| selected groups. As already proved, any such assignment admits a spanning tree selecting exactly one pair of distinct actual roots from each chosen group. Every edge is genuinely F0-comparable. The reflected construction uses the other role and event system independently, without asserting unrestricted cross-role mixing from this theorem.
+
+## Exact min-cut formulation
+
+Given arbitrary nonnegative objective costs e_p for selecting the E group at slot p and f_p for selecting the J group, the cheapest admissible orientation minimizes sum_p [(1-b_p)e_p+b_p f_p]. This can be computed by a directed minimum s-t cut: put p on the source side for b_p=1, add arc source->p capacity e_p and p->sink capacity f_p, and implication arc E_x->J_x capacity M for each nontrivial implication. Choose M larger than sum_p(e_p+f_p). Any cut crossing an implication arc is strictly more expensive than the feasible all-E solution; cuts avoiding them are exactly admissible choices. Their capacities equal the objective, with source-to-vertex crossing contributing e_p for b=0, and vertex-to-sink crossing f_p for b=1. The finite graph has m+2 vertices and at most m plus the actual root-implication occurrences up to constants (parallel implications may be merged). This is ordinary min-cut, not a generic semantic reduction.
+
+For a partition of the roots into k nonempty blocks, take e_p or f_p to be one if that rank group meets at least two blocks, zero otherwise. A minimal counterexample must satisfy
+
+    sum_{old events} minimum closure cut cost >= k-1.
+
+Indeed choose all eventwise minimizing assignments; their actual spanning tree crosses the partition at least k-1 times. Similarly for any real linear functional ell on the score plane, take costs to be the projection range max ell - min ell within the rank group. The sum of minimum closure cut costs is >= max_S ell - min_S ell: an actual tree path from a root of least ell to one of greatest ell has total absolute edge projections at least that range, and each selected edge length in projection is bounded by its group range. This remains a necessary condition; it does not prove an extremal gap or violate any width bound automatically. Integration over directions gives the corresponding directional-average width inequality, without identifying that geometric quantity with any tensor-spectrum price.
+
+## Replay
+
+check.js builds both rank partitions and exact root I->J implications from actual canonical rectangles, enumerates all admissible masks per event, and checks every mask against every actual small root subset at the fixed c and against full V(B) in aggregate. It independently solves synthetic random integral objective instances by an augmenting-path min-cut implementation and compares exact minimum costs and assignments to all masks. All controls use finite real integer stocks and no large data. Unconstrained role/rank mixing counterexamples in the preceding fixed-gate packet are unaffected.
