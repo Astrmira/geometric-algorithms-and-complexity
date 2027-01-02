@@ -1,0 +1,792 @@
+{
+  "cases": [
+    {
+      "case": "n4-o0",
+      "n": 4,
+      "orient": 0,
+      "pair": null,
+      "end": null,
+      "vars": 668,
+      "clauses": 2867,
+      "cnf_sha": "e9277b120d5cb5dcdd6ae648f95ea19d3f8fb5d2e12cf4ff604ec6e118397303",
+      "cnf_bytes": 38181,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 1,
+          "conflicts": 6,
+          "decisions": 195,
+          "propagations": 545
+        },
+        "log_bytes": 1631,
+        "log_sha": "e52ec16f0b41f92fe98d722cb265064006980545ff33eda53436a61070b2fb34",
+        "gz_bytes": 388,
+        "gz_sha": "51898670a81919eb0809e8278e69cdc5f606711de366d176882b120efec8efa8",
+        "proof_lines": 115
+      },
+      "check": "0 PASS 5 0 109 275 3 572 ",
+      "core": {
+        "core_bytes": 1366,
+        "core_sha": "ebad96d29ae74c38c35f0b4611ab97a0b2e692dd78e5ab09cefddde19dd4cb4c",
+        "core_gz_bytes": 573,
+        "core_cnf": 275,
+        "core_proof": 3
+      },
+      "core_recheck": "0 PASS 2 0 0 275 3 272 ",
+      "python_recheck": {
+        "ok": true,
+        "adds": 2,
+        "input_derived": 0,
+        "deletions": 0,
+        "root": 272,
+        "terminal": "root contradiction"
+      },
+      "core_file": {
+        "name": "n4-o0.core.gz",
+        "bytes": 573,
+        "sha256": "e467b4efdb7b6c4c9dd96a9df33230a62d5eb82b3576f4dc0c8f438dfe9ab57c"
+      }
+    },
+    {
+      "case": "n4-o1",
+      "n": 4,
+      "orient": 1,
+      "pair": null,
+      "end": null,
+      "vars": 668,
+      "clauses": 2867,
+      "cnf_sha": "17395920afe2070571b733811e4666b40766b957e443039f10e96d30b0c68857",
+      "cnf_bytes": 38181,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 1,
+          "conflicts": 3,
+          "decisions": 190,
+          "propagations": 797
+        },
+        "log_bytes": 2066,
+        "log_sha": "833933c310a2fe4767e1c43a275644bc181ddcc66e368c9dbb67a79a42e54c5d",
+        "gz_bytes": 411,
+        "gz_sha": "6c01abe4a5c6c3c5bc28587efefa6043727da1ca24eb82f0b5a26fc881df06a7",
+        "proof_lines": 156
+      },
+      "check": "0 PASS 2 0 153 288 2 589 ",
+      "core": {
+        "core_bytes": 1415,
+        "core_sha": "75b98db66ab6d483c43323e262743c270d4b3800cd6beac7ed45abac2b104719",
+        "core_gz_bytes": 589,
+        "core_cnf": 288,
+        "core_proof": 2
+      },
+      "core_recheck": "0 PASS 1 0 0 288 2 284 ",
+      "python_recheck": {
+        "ok": true,
+        "adds": 1,
+        "input_derived": 0,
+        "deletions": 0,
+        "root": 284,
+        "terminal": "root contradiction"
+      },
+      "core_file": {
+        "name": "n4-o1.core.gz",
+        "bytes": 589,
+        "sha256": "854296bcdb1227509f85597860c639bb3cad27af9a4fe891dccfec75717f7e9a"
+      }
+    },
+    {
+      "case": "n5-o0",
+      "n": 5,
+      "orient": 0,
+      "pair": null,
+      "end": null,
+      "vars": 1031,
+      "clauses": 4508,
+      "cnf_sha": "371e957398ee3a0e625ad5589e04887e6f6bcc68fc087cc170a7f3c30e9a991e",
+      "cnf_bytes": 60195,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 1,
+          "conflicts": 16,
+          "decisions": 264,
+          "propagations": 2872
+        },
+        "log_bytes": 2886,
+        "log_sha": "d255cf25afad525fe370a17ad88469f673e0aa55bd7f4ab49f2a96e1f847780b",
+        "gz_bytes": 720,
+        "gz_sha": "d29dcd4ca9e4f13fd504ea87aedbc4588b4bb5afecca8e251927bfa49a2900a3",
+        "proof_lines": 171
+      },
+      "check": "0 PASS 15 0 155 531 13 760 ",
+      "core": {
+        "core_bytes": 3227,
+        "core_sha": "31c910c163e6cad0f8621bebabe006ec090214c2326c3a2216869c7ec35ee979",
+        "core_gz_bytes": 1260,
+        "core_cnf": 531,
+        "core_proof": 13
+      },
+      "core_recheck": "0 PASS 12 0 0 519 13 292 ",
+      "python_recheck": {
+        "ok": true,
+        "adds": 12,
+        "input_derived": 0,
+        "deletions": 0,
+        "root": 292,
+        "terminal": "root contradiction"
+      },
+      "core_file": {
+        "name": "n5-o0.core.gz",
+        "bytes": 1260,
+        "sha256": "233a35e81721bd8a97adab15c033c25f65805b28092685cfa5061fcb809d5d3a"
+      }
+    },
+    {
+      "case": "n5-o1",
+      "n": 5,
+      "orient": 1,
+      "pair": null,
+      "end": null,
+      "vars": 1031,
+      "clauses": 4508,
+      "cnf_sha": "48b238053b36316b1fd9a0cf8bceb564c1141dbfc28360e82f44c489e0919391",
+      "cnf_bytes": 60195,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 1,
+          "conflicts": 19,
+          "decisions": 265,
+          "propagations": 2939
+        },
+        "log_bytes": 3311,
+        "log_sha": "925e4317fa5ac25f7aa99f8212ccf5b418c41df45f39a910313c97d697f2aa7e",
+        "gz_bytes": 907,
+        "gz_sha": "c4dd9e5198d81aaa5f9d2c6377423a7844445e565675e5101ad1aa40c52560e7",
+        "proof_lines": 211
+      },
+      "check": "0 PASS 18 0 192 496 17 873 ",
+      "core": {
+        "core_bytes": 3138,
+        "core_sha": "6033219f48e7b62777cb4d34103c10630d001b06de2858a6794c3527308ccdee",
+        "core_gz_bytes": 1375,
+        "core_cnf": 496,
+        "core_proof": 17
+      },
+      "core_recheck": "0 PASS 16 0 0 496 17 312 ",
+      "python_recheck": {
+        "ok": true,
+        "adds": 16,
+        "input_derived": 0,
+        "deletions": 0,
+        "root": 312,
+        "terminal": "root contradiction"
+      },
+      "core_file": {
+        "name": "n5-o1.core.gz",
+        "bytes": 1375,
+        "sha256": "f05c336d192b81f7ab43aa0b4f8ace6197b555aaf93faaff95d12f254e1345a3"
+      }
+    },
+    {
+      "case": "n6-o0",
+      "n": 6,
+      "orient": 0,
+      "pair": null,
+      "end": null,
+      "vars": 1564,
+      "clauses": 7036,
+      "cnf_sha": "90403badc0657e81bbb099fc6a54436cb7006fb37d07f953965e6ff8e7a3f3a8",
+      "cnf_bytes": 96884,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 1,
+          "conflicts": 111,
+          "decisions": 688,
+          "propagations": 24042
+        },
+        "log_bytes": 22608,
+        "log_sha": "746e9b95c096a7ff96a8d640b468974f87d5006d2e34f05831f1725c8f869b6c",
+        "gz_bytes": 3989,
+        "gz_sha": "f84fe14cc8585ce5bc9d792fa7447bc18d3ee07f5169b587bfbdda974eb5fb3a",
+        "proof_lines": 671
+      },
+      "check": "0 PASS 110 0 560 980 90 1196 ",
+      "core": {
+        "core_bytes": 14909,
+        "core_sha": "8989abf9b30829315c25b2750a227d169946985eaff5398718f8fcc51e3fd4f3",
+        "core_gz_bytes": 3287,
+        "core_cnf": 980,
+        "core_proof": 90
+      },
+      "core_recheck": "0 PASS 89 0 0 974 89 357 ",
+      "python_recheck": {
+        "ok": true,
+        "adds": 89,
+        "input_derived": 0,
+        "deletions": 0,
+        "root": 357,
+        "terminal": "root contradiction"
+      },
+      "core_file": {
+        "name": "n6-o0.core.gz",
+        "bytes": 3287,
+        "sha256": "63704ba0788a377f8d6738e53a3c4f8fa84e441311e1d2feb7991e589552e11e"
+      }
+    },
+    {
+      "case": "n6-o1",
+      "n": 6,
+      "orient": 1,
+      "pair": null,
+      "end": null,
+      "vars": 1564,
+      "clauses": 7036,
+      "cnf_sha": "a049a016192c2111132a2c6f734c960f285b7524641d17682225260efbad377d",
+      "cnf_bytes": 96884,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 1,
+          "conflicts": 121,
+          "decisions": 491,
+          "propagations": 27191
+        },
+        "log_bytes": 25026,
+        "log_sha": "1ac759b1ebda718fa8269d24bbc723d4ecb5f7212d3a8e079e00633e029a1918",
+        "gz_bytes": 4983,
+        "gz_sha": "1a9e7128acb8e2480214b08371c180fe4e0fefa5af2181f91f205ce55bb3a02d",
+        "proof_lines": 952
+      },
+      "check": "0 PASS 120 0 831 1293 112 1543 ",
+      "core": {
+        "core_bytes": 16740,
+        "core_sha": "8a68a8cfd2331b05e01a66cc0ab086079646c714e491f1fc98313ef1d212d9d0",
+        "core_gz_bytes": 4143,
+        "core_cnf": 1293,
+        "core_proof": 112
+      },
+      "core_recheck": "0 PASS 111 0 0 1270 111 540 ",
+      "python_recheck": {
+        "ok": true,
+        "adds": 111,
+        "input_derived": 0,
+        "deletions": 0,
+        "root": 540,
+        "terminal": "root contradiction"
+      },
+      "core_file": {
+        "name": "n6-o1.core.gz",
+        "bytes": 4143,
+        "sha256": "22e31d0c1dc5c29e0e4b0cb863b6c8e2db847e3ef2b484b6150617bd8c476048"
+      }
+    },
+    {
+      "case": "n7-o0",
+      "n": 7,
+      "orient": 0,
+      "pair": null,
+      "end": null,
+      "vars": 2313,
+      "clauses": 10736,
+      "cnf_sha": "a0b1c9a8f3d726030ed91b1051b56f9d1ffb2596603f7b67a4e5ec778fd82e7c",
+      "cnf_bytes": 159473,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 4,
+          "conflicts": 544,
+          "decisions": 1374,
+          "propagations": 153418
+        },
+        "log_bytes": 122544,
+        "log_sha": "59da1bf0c445a5c7e9ec3afe67f9da638fd481e7e4508c56bd8ad4f3e8755ec7",
+        "gz_bytes": 21393,
+        "gz_sha": "9072261eba7466387e8bb81bd24518697aecee046cd043fe1801d617e4da2ba0",
+        "proof_lines": 2433
+      },
+      "check": "0 PASS 543 0 1889 2315 503 2003 ",
+      "core": {
+        "core_bytes": 72004,
+        "core_sha": "1346e07ccc8899f21084d47493241eaed9148c5f16fcc3e5d0c76205252bfdf4",
+        "core_gz_bytes": 11988,
+        "core_cnf": 2315,
+        "core_proof": 503
+      },
+      "core_recheck": "0 PASS 502 0 0 2285 498 688 ",
+      "python_recheck": {
+        "ok": true,
+        "adds": 502,
+        "input_derived": 0,
+        "deletions": 0,
+        "root": 688,
+        "terminal": "root contradiction"
+      },
+      "core_file": {
+        "name": "n7-o0.core.gz",
+        "bytes": 11988,
+        "sha256": "864bd7013d14e3aaed78e240f2b82b1fedd1b95c13fddf6b15237fe4776fa213"
+      }
+    },
+    {
+      "case": "n7-o1",
+      "n": 7,
+      "orient": 1,
+      "pair": null,
+      "end": null,
+      "vars": 2313,
+      "clauses": 10736,
+      "cnf_sha": "9fe6249a998a18026790a29c921dc01cfb43dec1d51eaee5a37a5e03f03fdde4",
+      "cnf_bytes": 159473,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 2,
+          "conflicts": 464,
+          "decisions": 1470,
+          "propagations": 118118
+        },
+        "log_bytes": 148133,
+        "log_sha": "e562216b9408d0a14c6ecc817bdba60b9bbbe3c68529f05d335f43949fde07d9",
+        "gz_bytes": 21971,
+        "gz_sha": "d0bf5409851aaad8c9806dc7a9a57b76ef5cc0b7b5268549fe4deaaa3ffead3f",
+        "proof_lines": 2889
+      },
+      "check": "0 PASS 463 0 2425 2107 413 1813 ",
+      "core": {
+        "core_bytes": 73487,
+        "core_sha": "31bbb30edb447c65ef63c37d74f8349e71f1609b71272dc9d1cc273483f3174b",
+        "core_gz_bytes": 10310,
+        "core_cnf": 2107,
+        "core_proof": 413
+      },
+      "core_recheck": "0 PASS 412 0 0 2076 411 576 ",
+      "python_recheck": {
+        "ok": true,
+        "adds": 412,
+        "input_derived": 0,
+        "deletions": 0,
+        "root": 576,
+        "terminal": "root contradiction"
+      },
+      "core_file": {
+        "name": "n7-o1.core.gz",
+        "bytes": 10310,
+        "sha256": "74e7db6a7792bf8d7129ce40ee2187af22fa0b9ea6bc6a5269b746ccf38cf323"
+      }
+    },
+    {
+      "case": "n8-o0",
+      "n": 8,
+      "orient": 0,
+      "pair": null,
+      "end": null,
+      "vars": 3330,
+      "clauses": 15930,
+      "cnf_sha": "7890bc4f9e5227eab92ae9820e8406a98125e22b3da1d060ba1ace200801ca06",
+      "cnf_bytes": 242518,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 7,
+          "conflicts": 2358,
+          "decisions": 4096,
+          "propagations": 791229
+        },
+        "log_bytes": 755437,
+        "log_sha": "719c795c1f57fe8479bcdbdd2ad1d72efd39c3aa60556b68b7d58eeae42bacd1",
+        "gz_bytes": 137437,
+        "gz_sha": "f296cc0c27302a91c52d4bb03dc5955f94695f35180f9a1a95c8923630d6c15d",
+        "proof_lines": 8179
+      },
+      "check": "0 PASS 2357 0 5821 3969 2153 2373 ",
+      "core": {
+        "core_bytes": 336812,
+        "core_sha": "40a4bef3fc06f077d53bbe9163fa417f62c2e5d2e3821cdfb330a374ff1fa180",
+        "core_gz_bytes": 42043,
+        "core_cnf": 3969,
+        "core_proof": 2153
+      },
+      "core_recheck": "0 PASS 2152 0 0 3905 2149 796 ",
+      "core_file": {
+        "name": "n8-o0.core.gz",
+        "bytes": 42043,
+        "sha256": "ecb4baa878219fe1bb17ee6f1a8f0e929fe5f8d2747840541f5cfe7a4c1e179c"
+      }
+    },
+    {
+      "case": "n8-o1",
+      "n": 8,
+      "orient": 1,
+      "pair": null,
+      "end": null,
+      "vars": 3330,
+      "clauses": 15930,
+      "cnf_sha": "5dbedec0abeb91c37001c36542388d037345d279a8d6ecdef07aef2025cb99fb",
+      "cnf_bytes": 242518,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 3,
+          "conflicts": 1392,
+          "decisions": 2543,
+          "propagations": 433282
+        },
+        "log_bytes": 337550,
+        "log_sha": "741384107cbb5b0f23b190255595483233194835053ae29bf99925f088f51981",
+        "gz_bytes": 61222,
+        "gz_sha": "fc9adaec8801961ad34230ce401e8c18757bb5b5d81ac4d075c59bb7c843c1e7",
+        "proof_lines": 4564
+      },
+      "check": "0 PASS 1391 0 3172 3586 1268 1494 ",
+      "core": {
+        "core_bytes": 194013,
+        "core_sha": "9b7a43fb56b5e3d95938e68b9b5cf9253f2cc9863beba61bb5262c3fbac70ae4",
+        "core_gz_bytes": 26955,
+        "core_cnf": 3586,
+        "core_proof": 1268
+      },
+      "core_recheck": "0 PASS 1267 0 0 3541 1265 562 ",
+      "core_file": {
+        "name": "n8-o1.core.gz",
+        "bytes": 26955,
+        "sha256": "a82ad4a466da5f71c616c3e081e22200fceb8e363db4ef358b0b842e15dba8e4"
+      }
+    },
+    {
+      "case": "n9-o0",
+      "n": 9,
+      "orient": 0,
+      "pair": null,
+      "end": null,
+      "vars": 4669,
+      "clauses": 22973,
+      "cnf_sha": "ef632dd657410d417e39ee514759e50d37e46ddcf95702da15ed44833e85e1df",
+      "cnf_bytes": 357438,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 12,
+          "conflicts": 5366,
+          "decisions": 7936,
+          "propagations": 2613412
+        },
+        "log_bytes": 1059472,
+        "log_sha": "a86e16b4ede3f95b233cdd32040285c84dedb0a9a0d804d292eee836fe863f22",
+        "gz_bytes": 222039,
+        "gz_sha": "9b7d36104805c219328459de15fa1139cb0966076032ce3468e9e2226b81971a",
+        "proof_lines": 10861
+      },
+      "check": "0 PASS 5365 0 5495 5697 4992 3398 ",
+      "core": {
+        "core_bytes": 572939,
+        "core_sha": "6cc600dcb19f903d3ff82c5415700c5b2725c2363101fdf51911056db33b6c7f",
+        "core_gz_bytes": 84932,
+        "core_cnf": 5697,
+        "core_proof": 4992
+      },
+      "core_recheck": "0 PASS 4991 0 0 5637 4973 1183 ",
+      "core_file": {
+        "name": "n9-o0.core.gz",
+        "bytes": 84932,
+        "sha256": "87b939bf611238abd0d8339bc53760f4e84fd12e1839989c5300ffe428ee3b62"
+      }
+    },
+    {
+      "case": "n9-o1",
+      "n": 9,
+      "orient": 1,
+      "pair": null,
+      "end": null,
+      "vars": 4669,
+      "clauses": 22973,
+      "cnf_sha": "649745d9929431eda8d662543c1b327ee489a5a1e478f1057c62d0a20b7fa103",
+      "cnf_bytes": 357438,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 4,
+          "conflicts": 2812,
+          "decisions": 4557,
+          "propagations": 1118984
+        },
+        "log_bytes": 921808,
+        "log_sha": "29338fbf30a62d533cc3940f5c4de18f38735c4c057373fc6087c8654b822810",
+        "gz_bytes": 150754,
+        "gz_sha": "502a8916d5a72ccda759fd7db8e09417f32cb219cbb761bf071320105e6b0443",
+        "proof_lines": 8227
+      },
+      "check": "0 PASS 2811 0 5415 4998 2579 2343 ",
+      "core": {
+        "core_bytes": 456841,
+        "core_sha": "6b6f5a06691de45c328d635d58b9717e9e192f9edaedd3661a3f7b4e16b43123",
+        "core_gz_bytes": 50944,
+        "core_cnf": 4998,
+        "core_proof": 2579
+      },
+      "core_recheck": "0 PASS 2578 0 0 4899 2572 788 ",
+      "core_file": {
+        "name": "n9-o1.core.gz",
+        "bytes": 50944,
+        "sha256": "ac0d2518ab6c520cd4a146d1c4ca22f4721b2aeacde32003500b8aa4bb79673d"
+      }
+    },
+    {
+      "case": "n10-o0",
+      "n": 10,
+      "orient": 0,
+      "pair": null,
+      "end": null,
+      "vars": 6389,
+      "clauses": 32261,
+      "cnf_sha": "c633e28948239849544ba3efea3bc36b38de32b436561b3eb8b87ca3e9afc440",
+      "cnf_bytes": 512063,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 34,
+          "conflicts": 11699,
+          "decisions": 16315,
+          "propagations": 6995711
+        },
+        "log_bytes": 3148613,
+        "log_sha": "12b54f8e1d4ad6787dfcdda0276eadf053a075e99af98827b940dcac4adfdc73",
+        "gz_bytes": 659913,
+        "gz_sha": "b3be9b80b121523f7d51de7cade3344fb4480bee7aa6c2b63ccc0eda45447875",
+        "proof_lines": 24113
+      },
+      "check": "0 PASS 11698 0 12414 8113 10833 2044 ",
+      "core": {
+        "core_bytes": 1577848,
+        "core_sha": "bf38f4347f70c5ec0935d70e509defb5d7070c52e8dd3532e3981e4ba55c2bc3",
+        "core_gz_bytes": 200385,
+        "core_cnf": 8113,
+        "core_proof": 10833
+      },
+      "core_recheck": "0 PASS 10832 0 0 7968 10797 481 ",
+      "core_file": {
+        "name": "n10-o0.core.gz",
+        "bytes": 200385,
+        "sha256": "bb567a0755c25d7ec580657abe5f882032378f943ec1ec79b23c28bc2e76f417"
+      }
+    },
+    {
+      "case": "n10-o1",
+      "n": 10,
+      "orient": 1,
+      "pair": null,
+      "end": null,
+      "vars": 6389,
+      "clauses": 32261,
+      "cnf_sha": "97f8f7412924b3a32384e281420e165384336233d246f743dcbfdddd572f3061",
+      "cnf_bytes": 512063,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 3,
+          "conflicts": 5779,
+          "decisions": 8473,
+          "propagations": 3160348
+        },
+        "log_bytes": 1071014,
+        "log_sha": "ab01b84b52a2130386a83ce91366cdccd16eed18fad1831b6953beaacc93ad25",
+        "gz_bytes": 233884,
+        "gz_sha": "bec9450291698d58477b7dd8e7975f8bf70e9c16f72ae1c29acfa0b7e637bf4e",
+        "proof_lines": 10708
+      },
+      "check": "0 PASS 5778 0 4929 6687 5354 2193 ",
+      "core": {
+        "core_bytes": 615719,
+        "core_sha": "83aa23374d7054b0ca1c9b548ed049703a4ea8bf0be1feec150ec0e5e028b949",
+        "core_gz_bytes": 92419,
+        "core_cnf": 6687,
+        "core_proof": 5354
+      },
+      "core_recheck": "0 PASS 5353 0 0 6540 5330 646 ",
+      "core_file": {
+        "name": "n10-o1.core.gz",
+        "bytes": 92419,
+        "sha256": "62a58a93fd34a2dd9bf4a2f4bde3d62f827c109f45eff1691937e40ae8b7ef16"
+      }
+    },
+    {
+      "case": "n11-o0",
+      "n": 11,
+      "orient": 0,
+      "pair": null,
+      "end": null,
+      "vars": 8573,
+      "clauses": 44331,
+      "cnf_sha": "f96f92519ca25607efd203f4928774fa73ee7bf05a8fdfba144ede4405c1ad81",
+      "cnf_bytes": 718395,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 21,
+          "conflicts": 10672,
+          "decisions": 15354,
+          "propagations": 7630088
+        },
+        "log_bytes": 2026681,
+        "log_sha": "fd86552b7196c1eb1ca9aded565498cf81ee224de57b45326c674467188ed6da",
+        "gz_bytes": 464765,
+        "gz_sha": "b90a72ac4ea8ea1c300d831b86671859454c848dec43080370daa61fa9eb18f3",
+        "proof_lines": 22579
+      },
+      "check": "0 PASS 10671 0 11907 9690 9641 3932 ",
+      "core": {
+        "core_bytes": 1032904,
+        "core_sha": "86925b33f2bb33bef05f4630ac0b234c650e5b64e471162202a8124c383da3f4",
+        "core_gz_bytes": 166175,
+        "core_cnf": 9690,
+        "core_proof": 9641
+      },
+      "core_recheck": "0 PASS 9640 0 0 9531 9610 853 ",
+      "core_file": {
+        "name": "n11-o0.core.gz",
+        "bytes": 166175,
+        "sha256": "809500d3171927ab6c611ab29e3abf8619492f01be00820078f6236642accddc"
+      }
+    },
+    {
+      "case": "n11-o1",
+      "n": 11,
+      "orient": 1,
+      "pair": null,
+      "end": null,
+      "vars": 8573,
+      "clauses": 44331,
+      "cnf_sha": "5b304d41d490d0f4b38b033c3c3a2801158ec9da70ca184c6277bbb06d16822c",
+      "cnf_bytes": 718395,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 7,
+          "conflicts": 6002,
+          "decisions": 9756,
+          "propagations": 4205702
+        },
+        "log_bytes": 1153883,
+        "log_sha": "af5957aef5f69c26291350276d998d9d47eb95d3d907bd0977f185ee33966e22",
+        "gz_bytes": 237750,
+        "gz_sha": "fe3c96775f8ea0f34bcc088d61677449cd5400fbfadae855dcf2bf5f55f0d8c2",
+        "proof_lines": 11588
+      },
+      "check": "0 PASS 6001 0 5586 7758 5425 2350 ",
+      "core": {
+        "core_bytes": 662840,
+        "core_sha": "19aed533d86beb18fec6f2cc52f8d303a9731f5014d5d6cf7dcb6d7f1a083fdf",
+        "core_gz_bytes": 96352,
+        "core_cnf": 7758,
+        "core_proof": 5425
+      },
+      "core_recheck": "0 PASS 5424 0 0 7590 5398 427 ",
+      "core_file": {
+        "name": "n11-o1.core.gz",
+        "bytes": 96352,
+        "sha256": "fc68c5773eade480ce1feeb2ea22775742498828c32ada1842d247b0cb8e1ee4"
+      }
+    },
+    {
+      "case": "n12-o0",
+      "n": 12,
+      "orient": 0,
+      "pair": null,
+      "end": null,
+      "vars": 11308,
+      "clauses": 59763,
+      "cnf_sha": "47eee53da11e960fc4e995e97891e9c039e5b66d7444fd070ede2abdc8f239ab",
+      "cnf_bytes": 993048,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 9,
+          "conflicts": 8122,
+          "decisions": 11846,
+          "propagations": 7264828
+        },
+        "log_bytes": 1389365,
+        "log_sha": "a1dd007deb58e2c15cb548c0bbf1de23004df3bd91cfcedc818029e571b54df7",
+        "gz_bytes": 338871,
+        "gz_sha": "6e1823468b0a3ba25743667a81ca207882068be607018547cd22f4673ee94b9a",
+        "proof_lines": 23633
+      },
+      "check": "0 PASS 8121 0 15511 9157 7387 3130 ",
+      "core": {
+        "core_bytes": 624091,
+        "core_sha": "526e988e999bf029d9c6cc66d736112f42b548eddf1b65c72b0ef1e353cb0697",
+        "core_gz_bytes": 117258,
+        "core_cnf": 9157,
+        "core_proof": 7387
+      },
+      "core_recheck": "0 PASS 7386 0 0 8932 7365 449 ",
+      "core_file": {
+        "name": "n12-o0.core.gz",
+        "bytes": 117258,
+        "sha256": "c1723d474af563d55fe60b1606d12bf8951aa3ea21db1ad527b8b50969311a3d"
+      }
+    },
+    {
+      "case": "n12-o1",
+      "n": 12,
+      "orient": 1,
+      "pair": null,
+      "end": null,
+      "vars": 11308,
+      "clauses": 59763,
+      "cnf_sha": "c103f5c91e78dd2973717e85c2187c61ee80fe0b9b50311c35bce43efc1d51c3",
+      "cnf_bytes": 993048,
+      "solver": "glucose4",
+      "solver_result": {
+        "res": "unsat",
+        "stats": {
+          "restarts": 6,
+          "conflicts": 6310,
+          "decisions": 10288,
+          "propagations": 6036155
+        },
+        "log_bytes": 868995,
+        "log_sha": "b49a8e6ecdf46428db79e6005ae0b57d3020bde8373dfab7080eca5232734416",
+        "gz_bytes": 206613,
+        "gz_sha": "c7cf47cfeaab8e613ca833eb3061449c2f5da7b64c0753c2e124b227ddece903",
+        "proof_lines": 14194
+      },
+      "check": "0 PASS 6309 0 7884 9166 5566 3686 ",
+      "core": {
+        "core_bytes": 479537,
+        "core_sha": "cb177cd4ce0c566cda2016be4fa769f8f9c379022536c9752ae60c4504da5aba",
+        "core_gz_bytes": 93062,
+        "core_cnf": 9166,
+        "core_proof": 5566
+      },
+      "core_recheck": "0 PASS 5565 0 0 8945 5535 530 ",
+      "core_file": {
+        "name": "n12-o1.core.gz",
+        "bytes": 93062,
+        "sha256": "69f3e9191aafc897c194fed59c659a61033dcd7913f3b1346f5e79865c648e4e"
+      }
+    }
+  ],
+  "total": 18,
+  "cnf_clauses": 400810,
+  "learned_core_steps": 56351,
+  "compressed_bytes": 1004050
+}

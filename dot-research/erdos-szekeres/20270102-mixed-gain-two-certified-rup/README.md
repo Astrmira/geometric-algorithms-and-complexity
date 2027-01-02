@@ -1,0 +1,3 @@
+# Mixed true rank/polygon two-pair gain bound
+
+The analytic finite short-boundary reduction (proof.md) and the exact 18-case RUP certificate (certificate.md) together prove the mixed case under the stated ordered source/terminal antichain hypotheses. All 18 deterministic CNFs and compact proofs were independently replayed from the frozen artifacts after a fresh compilation of checker.cpp; see root-independent-replay.txt. The entire gzip corepack was reassembled and its per-file and combined hashes verified. Run `python3 reassemble.py .`, `g++ -O3 -std=c++17 checker.cpp -o checker`, and `python3 verify.py .` from this directory. No SAT solver is required for checking. The separate polygon/polygon proof certificates and a universal six-point cut are not claimed here.
