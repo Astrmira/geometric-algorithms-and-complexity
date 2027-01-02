@@ -1,0 +1,1 @@
+Reassemble 3 binary parts, verify the archive SHA, extract then `python check.py`. Root independently checked all strict integer determinants, all 325 module intervals, no7 and 11750 RUP. Convex-six counts differ from previous actual full-prime32, certifying labeled and unlabeled nonisomorphism even under global sign reversal. Not a global ES(7) proof.
