@@ -1,0 +1,3 @@
+# Actual failure of simple all-port deletion
+
+The direct deletion of the first point, every actual eligible K/B port, and every mixed root cannot always fit the target b+1. The deterministic scan enumerates 500,000 candidates, filters to genuine strict general position, sector and true convex constraints, and obtains 6,333 applicable stocks. 47 exceed the budget, maximum excess one. A six-point exact integer witness is in results.json (b=2,K=4, cost 4 instead of 3). This does not refute minimum-cover, alternative deletion, the signed-sector inequality, or any original Erdős–Szekeres claim. It isolates the need for selecting alternative sources rather than indiscriminately deleting all ports.
