@@ -1,0 +1,21 @@
+{
+  "kind": "exact abstract raw Hall theorem, at most one excess",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "b48519afbcda81176f10aab073c42a8bfb659bf2d2324e0350dcd84bcb7bff30",
+      "bytes": 6906
+    },
+    {
+      "path": "verify.py",
+      "sha256": "e9ed80bb27e44e3a87be6ba73d159dd704708da251fb9933b0e574a9aef0b893",
+      "bytes": 2585
+    },
+    {
+      "path": "results.json",
+      "sha256": "fa8507578a8bb4b1a006042f6237bbf9d94a399c3113d68b39b9b9ae9b8931d1",
+      "bytes": 192
+    }
+  ],
+  "replay": "python verify.py"
+}
