@@ -1,0 +1,1 @@
+Root proof review and independent exact actual rank replay: k=5 has 875 real roots, 15/15/10 critical arcs, macro aggregation exactly5, 60 marked, 345 selected unmarked vs only250 own-cut slots, full body V1375>875. The arbitrary k≥5 family refutes a local own-cut Hall mechanism even after removing marked endpoints, not the conjectured root count.

@@ -1,0 +1,13 @@
+console.log(JSON.stringify((function(){
+const P=[[98136,70087],[62386,29988],[76470,54011],[40923,56475],[96034,56644],[69751,90881],[22714,12531]],k=5,B=32,scale=1000000,dirs=[[1,1,-2],[-2,1,1],[1,-2,1]],S=P.map(p=>[p[0],p[1]-p[0],-p[1]]);
+function rankStock(S){let n=S.length,O=[0,1,2].map(r=>Array.from({length:n},(_,x)=>x).sort((x,y)=>S[x][r]-S[y][r])),I=O.map(p=>{let a=Array(n);p.forEach((x,i)=>a[x]=i);return a;}),E=[];
+if([0,1,2].some(r=>O[r].some((x,i)=>i&&S[x][r]===S[O[r][i-1]][r])))throw Error("strict stage");
+for(let r=0;r<3;r++){let u=(r+1)%3,T=Array.from({length:n},()=>new Int32Array(n));for(let a=0;a<n;a++){let F=new Int32Array(n+1),D=T[a];for(let i=a;i<n;i++){let x=O[r][i],j=I[u][x],v=0;for(let h=j;h;h-=h&-h)v=Math.max(v,F[h]);v++;D[j]=Math.max(D[j],v);for(let h=j+1;h<=n;h+=h&-h)F[h]=Math.max(F[h],v);}for(let j=1;j<n;j++)D[j]=Math.max(D[j],D[j-1]);}let H=[];let L=(a,b)=>a>=n||b<0?0:T[a][b];for(let i=0;i<n;i++)for(let j=0;j<n;j++){let m=L(i,j)-L(i+1,j)-L(i,j-1)+L(i+1,j-1);if(m<0||m>1)throw Error("critical unit");if(m)H.push([O[r][i],O[u][j]]);}E.push(H);}
+return {O,I,E};}
+let R=rankStock(S),Q={k,macro:R.E,macroOwn:[]},X=[2,3,6],A=[];for(let x=0;x<S.length;x++)for(let i=0;i<k;i++)for(let j=0;j<k;j++)for(let h=0;h<k;h++){let d=[i,j,h];A.push({x,d,s:S[x].map((v,r)=>scale*v+d.reduce((w,z,p)=>w+z*B**(2-p)*dirs[p][r],0))});}
+let Z=A.map(a=>a.s),N=rankStock(Z);Q.microRoots=A.length;Q.arcCounts=N.E.map(x=>x.length);Q.aggregate=[];for(let r=0;r<3;r++){let map=new Map;for(let [u,v] of N.E[r]){let q=[A[u].x,A[v].x].join();map.set(q,(map.get(q)||0)+1);}if(map.size!==R.E[r].length||R.E[r].some(([u,v])=>map.get([u,v].join())!==k))throw Error("aggregation");Q.aggregate.push([...map.entries()]);}
+function active(S,E,x){return E.map((R,r)=>R.map(([u,v],i)=>S[u][r]>=S[x][r]&&S[v][(r+1)%3]<=S[x][(r+1)%3]?i:-1).filter(i=>i>=0));}
+let M=new Set;for(let x of X){let a=active(S,R.E,x);Q.macroOwn.push([x,a]);for(let i of a[0])for(let j of a[1])for(let h of a[2])M.add([i,j,h].join());}Q.macroOwnSlots=M.size;if(M.size!==2)throw Error("macro deficient");
+let mark=new Set(N.E.flat(1).flat()),H=new Set,unmarked=0;for(let i=0;i<A.length;i++)if(X.includes(A[i].x)&&!mark.has(i)){unmarked++;let a=active(Z,N.E,i);for(let x of a[0])for(let y of a[1])for(let z of a[2])H.add([x,y,z].join());}
+Q.marked=mark.size;Q.unmarkedX=unmarked;Q.unmarkedOwnSlots=H.size;if(!(unmarked>H.size&&H.size<=2*k**3))throw Error("unmarked Hall negative");
+let V=0;for(let e0 of N.E[0])for(let e1 of N.E[1])for(let e2 of N.E[2]){let A=[e0,e1,e2],lo=A.map((_,r)=>Z[A[(r+2)%3][1]][r]),hi=A.map((_,r)=>Z[A[r][0]][r]);if(lo.every((v,r)=>v<=hi[r])&&lo.reduce((x,y)=>x+y)<=0&&hi.reduce((x,y)=>x+y)>=0)V++;}Q.microV=V;return Q;})(),null,2));
