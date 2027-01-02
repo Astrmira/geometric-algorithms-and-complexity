@@ -1,0 +1,34 @@
+{
+  "kind": "arbitrary branching distinct-cut tree, strict adjacency inversion condition, stable outward merges and internal threshold trims",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "4b1eb2dcddc3f3b107e1e821138398b0e9e59f48118c779c796431ea52c9d8ac",
+      "bytes": 24017
+    },
+    {
+      "path": "verify.js",
+      "sha256": "a12a567834cc40da8bf8f9431f1932022e256ac0a386371144dd7e3851b79c75",
+      "bytes": 19405
+    },
+    {
+      "path": "results.json",
+      "sha256": "d4b9ce91c777064ae015a99865fca6998a30e484c622a938e05f32dfd6c45be2",
+      "bytes": 1547
+    },
+    {
+      "path": "verify-broad.js",
+      "sha256": "b677b5394eeaedabbced809c13daf5843cd13b802e1e0c34b45891e9cb62eaa2",
+      "bytes": 19401
+    },
+    {
+      "path": "results-broad.json",
+      "sha256": "d0f9278621caa1ab2c63384eb20bf677a545b8c5f62f9cbfe88df5c0d526558b",
+      "bytes": 1537
+    }
+  ],
+  "replay": [
+    "node verify.js",
+    "node verify-broad.js"
+  ]
+}
