@@ -1,0 +1,21 @@
+{
+  "kind": "arbitrary cut order, distinct value-separated runs; safe gap or no gap path SDR",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "d94c9e32c12954b6d65c986ac5778d2d998b9d7dbec2060cb7d9717e4eda7547",
+      "bytes": 15820
+    },
+    {
+      "path": "verify.js",
+      "sha256": "9cf920e83f4c2796eadff0ff6a9ac67408b8754a96adfb1110bf371350f9cf3c",
+      "bytes": 12540
+    },
+    {
+      "path": "results.json",
+      "sha256": "1dd6f97adc3618b383792a8409d0e05c92651bf3987079ee98483f96f2e0c6a1",
+      "bytes": 714
+    }
+  ],
+  "replay": "node verify.js"
+}
