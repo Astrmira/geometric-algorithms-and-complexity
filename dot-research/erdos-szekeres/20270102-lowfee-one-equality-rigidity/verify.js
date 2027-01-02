@@ -1,0 +1,12 @@
+let seed=123;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n}function ori(a,b,c){return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)}function actual(P){let n=P.length,H=Array.from({length:n},()=>Array(n).fill(0)),UU=Array.from({length:n},()=>Array(n).fill(0)),CC=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++){let U=Array.from({length:n},()=>Array(n).fill(0)),C=Array.from({length:n},()=>Array(n).fill(0));for(let j=i+1;j<n;j++){U[i][j]=C[i][j]=1;let u=1,c=1;for(let k=i+1;k<j;k++)for(let a=i;a<k;a++){let s=ori(P[a],P[k],P[j]);if(s>0n&&U[a][k])U[k][j]=Math.max(U[k][j],U[a][k]+1);if(s<0n&&C[a][k])C[k][j]=Math.max(C[k][j],C[a][k]+1);u=Math.max(u,U[k][j]);c=Math.max(c,C[k][j])}H[i][j]=u+c;UU[i][j]=u;CC[i][j]=c}}return {H,u:Array.from({length:n},(_,j)=>Math.max(...UU.map(r=>r[j]))),v:CC.map(r=>Math.max(...r))}}
+function floorRat(n,d){let q=n/d,r=n%d;return q-(r<0n?1n:0n)}
+function cmp(a,b){return a[0]*b[1]<b[0]*a[1]?-1:a[0]*b[1]>b[0]*a[1]?1:0}
+
+function stock(n){
+let P=[];for(let i=0;i<n;i++){for(let tries=0;tries<100000;tries++){let p={x:BigInt(i),y:BigInt(rnd(201)-100),inner:true},bad=false;for(let j=0;j<P.length;j++)for(let k=j+1;k<P.length;k++)if(ori(P[j],P[k],p)===0n)bad=true;if(!bad){P.push(p);break}}}if(P.length!==n)throw Error('stock');return P
+}
+
+function calc(z,t,idx=null){if(!idx)idx=Array.from({length:t.length},(_,i)=>i);let E=[],D=0;for(let j=0;j<idx.length;j++){let e=z.u[idx[j]];for(let i=0;i<j;i++)e=Math.max(e,E[i]-t[i]+z.H[idx[i]][idx[j]]-1);E[j]=e;D=Math.max(D,e-t[j]+z.v[idx[j]])}return D}
+let stocks=0,tables=0,tight=0,tightMixed=0,forced=0,seed0=seed;
+for(let n=2;n<=9;n++)for(let rep=0;rep<12;rep++){let P=stock(n),full=actual(P);stocks++;for(let mask=1;mask<(1<<n)-1;mask++){let ids=Array.from({length:n},(_,i)=>i).filter(i=>mask>>i&1),z=actual(ids.map(i=>P[i])),q=ids.length;for(let tm=0;tm<1<<q;tm++){let t=Array.from({length:q},(_,i)=>tm>>i&1),W2=t.reduce((a,b)=>a+(b?1:2),0),D=calc(z,t),DF=calc(full,t,ids);if(W2>2*(D+1)||W2>2*DF+1)throw Error('rigidity');if(W2===2*(D+1)){tight++;if(tm!==0)tightMixed++;if(DF<D+1)throw Error('tight extensible');forced++}tables++}}}
+console.log(JSON.stringify({stocks,tables,tight,tightMixed,forced,seed0,seed}));
