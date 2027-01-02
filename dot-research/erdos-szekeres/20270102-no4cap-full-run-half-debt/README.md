@@ -1,0 +1,1 @@
+[Proof](proof.md) and exact controls `node verify.js`, `node sharp.js`. Root MATCH both controls; sharp family 480 actual stocks of varying run and bank length. The new unconditional half-unit external debt bound applies under the stated genuine guarded-run/prefix hypotheses. Not unrestricted W closure.

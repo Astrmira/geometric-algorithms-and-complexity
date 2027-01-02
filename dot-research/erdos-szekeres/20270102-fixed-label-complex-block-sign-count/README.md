@@ -1,0 +1,1 @@
+[Proof](proof.md). Root reviewed the counting argument and confirmed the BPR block-sign theorem from the authors' book text. Worst-case old-point lower bound improves to 2^{m-O(log m)} for any hypothetical individual-label universal realization. No disproof for unrestricted old-number universality.
