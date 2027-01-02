@@ -1,0 +1,15 @@
+# One-short lacing near a fullheight anchor forces the opposite lower triangle
+
+A genuine geometric constraint on the remaining deficit-one anchor cases; not a completed cardinality proof.
+
+Let W be the unique nonwide fullheight b anchor of the original signed sector, K>=b+2 and true convex bound<=K. Suppose actual Kcaps C1,C2 avoid W, start at s1<s2, end at q1<q2, and their original endpoint heights are h1,h2<b. Suppose both q endpoints are above and after W (for example final endpoints of complete high columns, as verified previously). If C2 starts before W, its source nevertheless cannot be above W (else s2,W,q2 is an immediate lower C-B cup); if it starts after W then W's positive L edge prepends it. Thus both sources must lie before and below W in every convex-valid stock. They are wide: their positive edges to W cannot prepend its full b-edge Bcap, hence each supports a real outgoing two-edge cup. In particular their incoming ordinary caps are B-only (a negative last edge before the outgoing first positive edge would form a four-cup; a negative earlier in a cap cannot be followed by positive). Suppose C1 is at most one short of mixed lacing, i.e.
+
+    c(s1)-1+h1 >= b-2.
+
+Then the real triangle s2,W,q1 must be a strict **cup**.
+
+Indeed s1->s2 is B because s2 is wide (no C predecessor). It must universally append (R), because if it were L it would prepend to the actual Kcap C2. Also s1,s2,W is cap: otherwise concatenate its cup with the actual outgoing two-edge cup beginning s2->W, giving four-cup. If s2,W,q1 were cap, concatenate a true maximal incoming Bcap of length c(s1)-1 ending s1, the R edge s1->s2, the edge to W, then W->q1, and the actual Bcap of length h1 at q1. All edges are positive; the joining turns are cap by the R edge, the just-proved triangle, the hypothetical cap triangle, and nonwide W's universal L edge into q1. This gives an actual Bcap of length c(s1)-1+3+h1>=b+1, impossible. Thus s2,W,q1 is cup.
+
+In particular if the missing higher-height gap is one and two actual one-short laced caps are already interweaved, the later source s2 **cannot itself start any actual Kcap to the earlier end q1**, because W would be a real lower vertex between those endpoints. This is an exact forbidden recombination property; it does not order all sources or assert such a recombination is possible. Its strictness survives arbitrary slack because the Kcaps and Bcap heights are measured in the original stock.
+
+For a convex-valid one-short cap from s to q around W, if the source has exactly r=c(s)-1=b-h(q)-2 then its prescribed Bcap beginning s->W attains exactly h(q)+2: the cap triangle s,W,q must hold and supplies that lower bound; its earlier incoming Bcap concatenates by the outgoing cup2 witness, giving the reverse bound b-r. Therefore the topological/metric constraints in this deficit are genuine saturated Bcap equalities, not only inequalities. These statements complement the filtered ordinary tail bound but do not dispose of the remaining missing-R cases.
