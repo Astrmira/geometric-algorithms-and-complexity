@@ -1,0 +1,567 @@
+{
+  "stocks": 1879,
+  "tables": 5797,
+  "nativeEligible": 1309,
+  "composite": 160,
+  "rows": 2865,
+  "barriers": 409,
+  "surchargeChecks": 435,
+  "penultimateChecks": 409,
+  "maxFee": 30,
+  "maxD": 32,
+  "maxB": 30,
+  "controls": [
+    {
+      "n": 4,
+      "D": 2,
+      "highestFee": 1,
+      "unit": "16",
+      "regularMass": "24",
+      "tail": "8",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 1,
+          "bp": 0,
+          "mass": "16",
+          "potentialDelta": "0"
+        },
+        {
+          "y": 1,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "8",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "D": 2,
+      "highestFee": 9,
+      "unit": "4096",
+      "regularMass": "328",
+      "tail": "2048",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 1,
+          "bp": 0,
+          "mass": "72",
+          "potentialDelta": "0"
+        },
+        {
+          "y": 1,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "256",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "D": 3,
+      "highestFee": 2,
+      "unit": "32",
+      "regularMass": "72",
+      "tail": "16",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 2,
+          "bp": 1,
+          "mass": "40",
+          "potentialDelta": "8"
+        },
+        {
+          "y": 1,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "16",
+          "potentialDelta": "-8"
+        },
+        {
+          "y": 2,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "16",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "D": 3,
+      "highestFee": 8,
+      "unit": "2048",
+      "regularMass": "1448",
+      "tail": "1024",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 2,
+          "bp": 1,
+          "mass": "1312",
+          "potentialDelta": "512"
+        },
+        {
+          "y": 1,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "8",
+          "potentialDelta": "-512"
+        },
+        {
+          "y": 2,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "128",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "D": 4,
+      "highestFee": 3,
+      "unit": "64",
+      "regularMass": "184",
+      "tail": "32",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 3,
+          "bp": 2,
+          "mass": "88",
+          "potentialDelta": "24"
+        },
+        {
+          "y": 1,
+          "b": 2,
+          "M": 2,
+          "bp": 1,
+          "mass": "32",
+          "potentialDelta": "-8"
+        },
+        {
+          "y": 2,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "32",
+          "potentialDelta": "-16"
+        },
+        {
+          "y": 3,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "32",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "D": 4,
+      "highestFee": 8,
+      "unit": "2048",
+      "regularMass": "1760",
+      "tail": "1024",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 3,
+          "bp": 2,
+          "mass": "656",
+          "potentialDelta": "768"
+        },
+        {
+          "y": 1,
+          "b": 2,
+          "M": 2,
+          "bp": 1,
+          "mass": "64",
+          "potentialDelta": "-256"
+        },
+        {
+          "y": 2,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "16",
+          "potentialDelta": "-512"
+        },
+        {
+          "y": 3,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "1024",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "D": 5,
+      "highestFee": 4,
+      "unit": "128",
+      "regularMass": "440",
+      "tail": "64",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 4,
+          "bp": 3,
+          "mass": "184",
+          "potentialDelta": "56"
+        },
+        {
+          "y": 1,
+          "b": 3,
+          "M": 3,
+          "bp": 2,
+          "mass": "64",
+          "potentialDelta": "-8"
+        },
+        {
+          "y": 2,
+          "b": 2,
+          "M": 2,
+          "bp": 1,
+          "mass": "64",
+          "potentialDelta": "-16"
+        },
+        {
+          "y": 3,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "64",
+          "potentialDelta": "-32"
+        },
+        {
+          "y": 4,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "64",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "D": 5,
+      "highestFee": 10,
+      "unit": "8192",
+      "regularMass": "12200",
+      "tail": "4096",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 4,
+          "bp": 3,
+          "mass": "9256",
+          "potentialDelta": "3584"
+        },
+        {
+          "y": 1,
+          "b": 3,
+          "M": 3,
+          "bp": 2,
+          "mass": "256",
+          "potentialDelta": "-512"
+        },
+        {
+          "y": 2,
+          "b": 2,
+          "M": 2,
+          "bp": 1,
+          "mass": "128",
+          "potentialDelta": "-1024"
+        },
+        {
+          "y": 3,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "512",
+          "potentialDelta": "-2048"
+        },
+        {
+          "y": 4,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "2048",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "D": 6,
+      "highestFee": 5,
+      "unit": "256",
+      "regularMass": "1016",
+      "tail": "128",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 5,
+          "bp": 4,
+          "mass": "376",
+          "potentialDelta": "120"
+        },
+        {
+          "y": 1,
+          "b": 4,
+          "M": 4,
+          "bp": 3,
+          "mass": "128",
+          "potentialDelta": "-8"
+        },
+        {
+          "y": 2,
+          "b": 3,
+          "M": 3,
+          "bp": 2,
+          "mass": "128",
+          "potentialDelta": "-16"
+        },
+        {
+          "y": 3,
+          "b": 2,
+          "M": 2,
+          "bp": 1,
+          "mass": "128",
+          "potentialDelta": "-32"
+        },
+        {
+          "y": 4,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "128",
+          "potentialDelta": "-64"
+        },
+        {
+          "y": 5,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "128",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "D": 6,
+      "highestFee": 10,
+      "unit": "8192",
+      "regularMass": "5384",
+      "tail": "4096",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 5,
+          "bp": 4,
+          "mass": "2776",
+          "potentialDelta": "3840"
+        },
+        {
+          "y": 1,
+          "b": 4,
+          "M": 4,
+          "bp": 3,
+          "mass": "512",
+          "potentialDelta": "-256"
+        },
+        {
+          "y": 2,
+          "b": 3,
+          "M": 3,
+          "bp": 2,
+          "mass": "1024",
+          "potentialDelta": "-512"
+        },
+        {
+          "y": 3,
+          "b": 2,
+          "M": 2,
+          "bp": 1,
+          "mass": "32",
+          "potentialDelta": "-1024"
+        },
+        {
+          "y": 4,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "1024",
+          "potentialDelta": "-2048"
+        },
+        {
+          "y": 5,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "16",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "D": 7,
+      "highestFee": 6,
+      "unit": "512",
+      "regularMass": "2296",
+      "tail": "256",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 6,
+          "bp": 5,
+          "mass": "760",
+          "potentialDelta": "248"
+        },
+        {
+          "y": 1,
+          "b": 5,
+          "M": 5,
+          "bp": 4,
+          "mass": "256",
+          "potentialDelta": "-8"
+        },
+        {
+          "y": 2,
+          "b": 4,
+          "M": 4,
+          "bp": 3,
+          "mass": "256",
+          "potentialDelta": "-16"
+        },
+        {
+          "y": 3,
+          "b": 3,
+          "M": 3,
+          "bp": 2,
+          "mass": "256",
+          "potentialDelta": "-32"
+        },
+        {
+          "y": 4,
+          "b": 2,
+          "M": 2,
+          "bp": 1,
+          "mass": "256",
+          "potentialDelta": "-64"
+        },
+        {
+          "y": 5,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "256",
+          "potentialDelta": "-128"
+        },
+        {
+          "y": 6,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "256",
+          "potentialDelta": "0"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "D": 7,
+      "highestFee": 13,
+      "unit": "65536",
+      "regularMass": "49864",
+      "tail": "32768",
+      "local": [
+        {
+          "y": 0,
+          "b": 0,
+          "M": 6,
+          "bp": 5,
+          "mass": "44296",
+          "potentialDelta": "31744"
+        },
+        {
+          "y": 1,
+          "b": 5,
+          "M": 5,
+          "bp": 4,
+          "mass": "512",
+          "potentialDelta": "-1024"
+        },
+        {
+          "y": 2,
+          "b": 4,
+          "M": 4,
+          "bp": 3,
+          "mass": "4096",
+          "potentialDelta": "-2048"
+        },
+        {
+          "y": 3,
+          "b": 3,
+          "M": 3,
+          "bp": 2,
+          "mass": "256",
+          "potentialDelta": "-4096"
+        },
+        {
+          "y": 4,
+          "b": 2,
+          "M": 2,
+          "bp": 1,
+          "mass": "128",
+          "potentialDelta": "-8192"
+        },
+        {
+          "y": 5,
+          "b": 1,
+          "M": 1,
+          "bp": 0,
+          "mass": "512",
+          "potentialDelta": "-16384"
+        },
+        {
+          "y": 6,
+          "b": 0,
+          "M": 0,
+          "bp": 0,
+          "mass": "64",
+          "potentialDelta": "0"
+        }
+      ]
+    }
+  ]
+}

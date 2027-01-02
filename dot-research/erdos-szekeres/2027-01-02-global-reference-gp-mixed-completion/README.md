@@ -1,0 +1,1 @@
+Single gzip archive part, verify hash and extract. Run command in manifest; for exact real-prime32 saturation, pass prior geometric packet directory. Root independently verified all controls and proof. Global GP mixed completion is exact with stated baseline semantics, not a global free27 UNSAT result.
