@@ -487,3 +487,26 @@
 - [饱和M池真内部双秩等式与20必要阶型](./2027-01-02-d1-saturated-middle-rank-catalogue/)
 - [行列式比值流的组合证书提升，29→31单位行](./2027-01-02-opposite-gate-compositional-circuit-lift/)
 - [任意upset至多一边界缺位完整解析闭合](./2027-01-02-sector-single-vacancy-complete-closure/)
+
+
+## 09:40 增补
+
+- [真实正系数多项式的三nilpotent resolvent迹恒等式](./2027-01-02-copoint-direct-clique-trace-nilpotent-resolvents/)
+- [模组同度混合严格否定一般Jacobian rank与height（真实tight盒反例）](./2027-01-02-copoint-generic-jacobian-height-module-collapse-counter/)
+- [18根非box全单删plateau反例](./2027-01-02-copoint-plateau-nonbox-module-counter/)
+- [全部二角色单根权泛Jacobian满秩定理](./2027-01-02-copoint-two-role-single-root-jacobian-theorem/)
+- [中央h3 δ4双外层全部116组2454代表根独立复验](./2027-01-02-d1-central-h3-deficit4-m2-complete/)
+- [饱和中层20签名全部整数真实实现](./2027-01-02-d1-saturated-middle-realization20/)
+- [一般k-role非完全依赖图稀疏编译及十二五内点guard](./2027-01-02-general-k-role-physical-motif-compiler/)
+- [任意D、所有费用{1,2,3}完整加权无四帽定理](./2027-01-02-no4cap-full-max3/)
+- [最高费二染归约真实9/13点反例](./2027-01-02-no4cap-maxfee-coloring-counter/)
+- [最高费删除backward状态稳定性锐界](./2027-01-02-no4cap-maxfee-deletion-stability/)
+- [任意T≥3双cusp同时否定两个merge方向](./2027-01-02-no4cap-maxfee-merge-counter-family/)
+- [固定证书分裂pivot-free整数循环流算法](./2027-01-02-opposite-gate-exact-integral-circuit-flow/)
+- [对置两门投影坐标单调链完整正常形](./2027-01-02-opposite-gate-projective-normal-form/)
+- [13标签全单删真实且31→33单位证书组合提升](./2027-01-02-opposite-gate-seven-inner-minor-minimal/)
+- [异类边界孔对角侵蚀分离任意多孔定理](./2027-01-02-sector-diagonally-separated-mixed-vacancies/)
+- [源孔饱和类多孔detour及不相邻双孔部分闭环](./2027-01-02-sector-saturated-source-multi-hole/)
+- [同侧分离反链任意多边界孔UA定理](./2027-01-02-sector-separated-single-side-vacancy-antichain/)
+- [二缺位Boolean corner cylinder与Johnson邻接归约](./2027-01-02-sector-two-vacancy-corner-cylinders/)
+- [秩≤2的任意半圆三方向局部cube界，任意K](./2027-01-02-three-directions-rank-two-all-K/)
