@@ -1,0 +1,27 @@
+{
+  "title": "Complete cross-height-three partition and broad-span payment criterion",
+  "files": {
+    "proof.md": {
+      "bytes": 15901,
+      "sha256": "bd656eaeb65656a6d0644893bd7cc0b7853e81126531857c91567ebe71d23630"
+    },
+    "native.js": {
+      "bytes": 8411,
+      "sha256": "65bc9dd398655b66573a367247d6eae6a2d5af8454e988c4623fe1ad1bc9f42f"
+    },
+    "native-results.txt": {
+      "bytes": 245,
+      "sha256": "9935023631f70515c7f4aee902a2644257fd074da007a81f53e5ab8a29326879"
+    },
+    "six-root-check.js": {
+      "bytes": 8296,
+      "sha256": "a57d2e3dfa6e1ee0b9d444d68aeb72b1d0ebc3398b1d709db02291421e766300"
+    },
+    "six-root-results.txt": {
+      "bytes": 477,
+      "sha256": "d33c3535fc7e401901dc4d217cdcc399359b67912112fe2658b9265179bf92f2"
+    }
+  },
+  "scope": "General compatible-chain lemma; full cross height3 edge partition; conditional broad-span sufficient criteria; actual counterexample to universal monotonicity. No unconditional broad-span claim.",
+  "replay": "node native.js and node six-root-check.js; exact JSON lines equal respective results files"
+}
