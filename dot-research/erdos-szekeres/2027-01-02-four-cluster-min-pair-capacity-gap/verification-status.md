@@ -1,0 +1,1 @@
+Root reviewed actual visible chain cases, construction of scalable min-pair sum gap with feasible simultaneous T-join centers, and conditional local deficit transfer. Fresh small/default native controls fully match. These are obstructions to independent pair capacities, not ES counterexamples.

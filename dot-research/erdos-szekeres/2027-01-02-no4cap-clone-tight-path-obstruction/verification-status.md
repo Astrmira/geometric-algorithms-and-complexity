@@ -1,0 +1,1 @@
+Root independently verified both exact native safe-gap and directional threshold controls, including regular no-v blocker and actual blocked second-head counterexample. This is a full canonical minimal-budget obstruction criterion, not a universal normalization argument.

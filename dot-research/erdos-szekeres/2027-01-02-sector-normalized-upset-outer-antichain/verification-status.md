@@ -1,0 +1,1 @@
+Root independently reproduced exact uniform deletion, proper-upset slack and actual outer-antichain Hall controls. The latter allows arbitrary incomparable outer inner types without extra ordinary cap. General UA remains open.
