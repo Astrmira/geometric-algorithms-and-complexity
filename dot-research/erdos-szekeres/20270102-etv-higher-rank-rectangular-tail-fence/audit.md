@@ -1,0 +1,1 @@
+Root reviewed exact path/rank ranges and slope transfer; independent hosted verifier MATCH 323 grids,2907 fences,55233 edges. Actual necessary endpoint conditions only; no p>=3 universal occupancy closure or physical realization of contradictory p2 scope.

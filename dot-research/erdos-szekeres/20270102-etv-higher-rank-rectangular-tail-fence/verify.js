@@ -1,0 +1,8 @@
+const R={grids:0,fences:0,edges:0,terminal_differences:0}
+function asrt(x){if(!x)throw Error("assert")}
+function diff(A,B){let a=[];for(let r=0;r<A.length;r++)for(let u=B[r]+1;u<=A[r];u++)a.push([u,r+1]);return a}
+function pad(a,q){return a.concat(Array(q-a.length).fill(0))}
+function path(P,lo=1){let prev=lo;for(let i=0;i+1<P.length;i++){let A=P[i],B=P[i+1],x=diff(A,B).map(d=>d[0]);asrt(A.every((v,j)=>v>=B[j])&&x.length&&Math.min(...x)>=prev);prev=Math.max(...x);R.edges++}return prev}
+for(let p=2;p<=20;p++)for(let q=4;q<=20;q++){R.grids++;for(let a=2;a<=q-2;a++){let F=pad(Array(a-1).fill(p-1),q),T=[...Array(a).fill(p),...Array(q-a).fill(1)],P0=pad([...Array(a).fill(p),2],q),Q=pad(Array(a).fill(p),q),B=pad([...Array(a).fill(p),2,...Array(q-a-2).fill(1)],q),A=pad([...Array(a).fill(p),...Array(q-a-1).fill(1)],q);asrt(diff(T,B).map(x=>x.join()).join()==='1,'+q);let V=[B];for(let r=q-2;r>=a+1;r--)V.push(pad([...Array(a).fill(p),2,...Array(r-a-1).fill(1)],q));asrt(V.at(-1).join()===P0.join());path(V,1);asrt(V.length-1+1===q-a-1);asrt(diff(P0,Q).map(x=>x.join()).join()===`1,${a+1},2,${a+1}`);let L=[Q,pad(Array(a-1).fill(p),q)];for(let r=a-2;r>=0;r--){let X=L.at(-1).slice();X[r]=p-1;L.push(X)}asrt(L.length===a+1&&L.at(-1).join()===F.join());path(L,1);let H=[Q],X=Q.slice();X[a-1]=1;H.push(X);for(let r=a-2;r>=1;r--){X=X.slice();X[r]=p-1;H.push(X)}let end=H.at(-1);asrt(H.length===a&&path(H,2)<=p&&H.length-1+1+q-a-1===q-1);asrt(diff(end,F).map(x=>x.join()).join()===`${p},1,1,${a}`);asrt(end[0]===p&&end.slice(1).every(x=>x<p));for(let P of [V,L.slice(0,-1),H])for(let D of P)asrt(D[0]===p&&D.at(-1)===0&&D.join()!==A.join()&&D.every((v,j)=>!j||D[j-1]>=v));R.fences++;R.terminal_differences++}}
+console.log(JSON.stringify(R))
+

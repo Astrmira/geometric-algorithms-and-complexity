@@ -1,0 +1,1 @@
+Root reviewed macro cup exhaustion, strict radial determinant and cross slopes. Independent integer-scaled barycentric sample with exact BigInt, small microcluster controls on 180 actual triangle parents,1438 directions,316360 triples; actual maximum cup exactly3 with extremal witnesses in each. Uniform a=3, no per-view C-only bound, not arbitrary larger a.
