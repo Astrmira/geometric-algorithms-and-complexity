@@ -1,0 +1,1 @@
+Independent root replay of both actual integer geometry/matching control banks gives complete JSON equality. Primitive completion and identical directional-word class and alternating orbit structure are proved within stated scope; the endpoint saturation hypothesis is false, as is unrotated Hall. Both cyclic Hall conjectures remain open and the finite successes are not proofs.
