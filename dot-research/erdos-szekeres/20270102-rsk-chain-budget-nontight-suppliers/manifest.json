@@ -1,0 +1,27 @@
+{
+  "dependencies": [
+    "617779ffd0b4348f5093ab5030b27a50aa1b5c5a4702f8d33055c8e0ec2bff9b",
+    "29e36d7a1e6886b3dd8f35e58ea00408d4f478ad26310f1e1661d3eeb7536992",
+    "2d492460088f0b759f500389c3e5f157df3be65788550872d67e32f39c9141d8",
+    "183f0701b54142af15523fb36691ba348db57c2eb065e8a922ca9f9ae74637d6",
+    "f8df1017c0ce4bec07a9ac4f683228b2e21f54814e665748d9ac13406cc19944"
+  ],
+  "files": {
+    "native_v2.py": {
+      "bytes": 9509,
+      "sha256": "192390f6ec8fd2326852b25637ed5e2c6bcb21a28b85d320313c7dcc651a1e73"
+    },
+    "native_v2_result.txt": {
+      "bytes": 459,
+      "sha256": "61c62f8f501d00d153658d4d3012c7e982d1cb9c49d60d524818758936957041"
+    },
+    "proof.md": {
+      "bytes": 18041,
+      "sha256": "89921e62fae9892b52b4c5160875ff8b4761761761ec8d8df991404870758802"
+    }
+  },
+  "note": "Only listed version-2 regression is final; first exploratory regression had an incorrectly overstrong equality assertion for global trim heights, not used in proof (which asserts only upper bound). The v2 exact controls passed.",
+  "replay": "python -B native_v2.py | diff -u native_v2_result.txt -",
+  "scope": "unit real reverse-F0 tree local parent; U_j subset RSK lambda_j; arbitrary parent coloring and full mandatory growth; no general recursive transfer for nonmandatory parent",
+  "title": "Robinson\u2013Schensted budget and arbitrary non-tight virtual suppliers"
+}
