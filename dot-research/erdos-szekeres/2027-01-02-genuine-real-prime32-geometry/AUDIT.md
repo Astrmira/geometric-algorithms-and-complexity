@@ -1,0 +1,1 @@
+Root independently verified actual integer 32 coordinates, all 4,960 strict determinants, 6 hull supports, 325 opposite gate pairs and 325 nontrivial module-interval exclusion witnesses including entire inner26, and no convex7. This is real geometric module-prime stock; an individual arbitrary33 extension proof is a separate packet. No claim global ES(7).
