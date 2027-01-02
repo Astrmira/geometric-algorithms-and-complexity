@@ -1,0 +1,19 @@
+# Addendum: the entire Q<=4 fractional gap budget, without an F0-height restriction
+
+Use the four-cell structural alternative already proved: for a pair-consistent strict order stock and Q=4, either its original compatible-pair palette has size <=4 or there is an optimizing marker with a supplying ordinary height <=2. The previous proof's first fractional consequence used an integer cover only known for F0-height <=3. That height hypothesis is unnecessary.
+
+For any nonempty stock A, its compatible role1-role2 ordinal pair body is a downset that contains both full axes: the first G output is the global minimum d and the first H input is global maximum d, so each is compatible with all opposite arcs. Thus
+     |D_A| >= g1(A)+g2(A)-1.                               (1)
+If |D_A|<=4, at least one supplying ordinary height is <=2. This is true regardless of the missing-role ordinary height and F0 height.
+
+Consider an arbitrary no-coherent A and arbitrary positive ordinary0 integer microchain expansion A'. Under the previous exact clone equivalence, all supplying banks and heights are unchanged (a supplying ordinary chain contains at most one root from each microchain), the no-coherent property is preserved, and the gap profile Q is unaltered. In the first branch of the Q=4 structural alternative apply the genuine ordinary-height-two co-point inequality to A' itself, rather than to a marker join. It is applicable after cyclic rotation of a role if necessary. The prior no-coherent shifted-cut realization theorem guarantees actual zero-sum GP realizations; the no-coherent equality K=V is the established bridge. Thus
+     |A'| <= K(A') = sum_{b in D_A} H_b(A')
+            <= m |D_A| + sum_b (H_b(A')-m)_+
+            <= 4m + C_m(A')
+for every positive integer m. Here H_b is the longest ordinary0 chain of the true eligibility rectangle for actual compatible pair bucket b; the equality K=sum H_b is the earlier canonical pair-rectangle theorem, and each inequality merely uses H<=m+(H-m)_+. There is no step assuming a full integer cover by these buckets. The second structural branch already gives the same inequality by the tight optimizing marker whose supplying height is <=2, arbitrary marker multiplicity m, and the prior ordinary-height-two theorem on that joined stock. This proves the clipped inequality on every clone and all m, hence the actual fractional Q-budget on the original stock by the earlier positive rational scaling and zero-weight continuity argument.
+
+For Q<=3, the exact boundary argument in the preceding proof is even simpler. If one side of the gap is empty, the original compatible palette has area <=Q, and (1) gives a supplying ordinary height <=2, so the previous paragraph applies with 4 replaced by Q. Otherwise select minimizing u<=p,v<=q. If both joined supplying heights were >=3, then p+s>=3 and q+r>=3. Boundary inequality
+     Q >= p+q+r+s-2-1_{u<p,v<q}
+would force exactly Q=3, sum six, and u<p,v<q. Therefore p=q=2,r=s=1,u=v=1. The outside union of boundary arms then has exactly three cells outside singleton tile; the assumed two joined heights >=3 require both extra axis cells (3,1),(1,3), giving at least five outside, contradiction. Thus some optimizing marker has a supplying height <=2. The full tight marker argument applies for all m as above.
+
+**Unconditional theorem in the no-coherent class:** every gap of Q<=4 satisfies the entire fractional Q-budget, for arbitrary F0 height and arbitrary nonnegative weights. The no-coherent hypothesis supplies the actual transfer K=V and real realization, but the four-cell dimension reduction itself needed only pair consistency. This replaces the F0-height limitation of the fractional consequence in §5 of the preceding packet; its structural theorem is unchanged. No assertion for Q>=5 is made here.
