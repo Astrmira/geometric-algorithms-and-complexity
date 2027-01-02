@@ -857,3 +857,9 @@
 ## 2027-01-02 — necessary structures of smallest plane-count counterexamples
 
 - [20270102-copoint-minimal-counterexample-alternative-graphs](./20270102-copoint-minimal-counterexample-alternative-graphs/)
+
+## 2027-01-02 — canonical two-bit blocker reduction and complete one-column deficiency cases
+
+- [20270102-no4cap-canonical-two-bit-blockers](./20270102-no4cap-canonical-two-bit-blockers/)
+- [20270102-two-direction-cup3-any-single-low-column-hole](./20270102-two-direction-cup3-any-single-low-column-hole/)
+- [20270102-two-direction-cup3-paired-complete-column-conflict](./20270102-two-direction-cup3-paired-complete-column-conflict/)
