@@ -1,0 +1,1 @@
+[Proof](proof.md). Root independently reviewed the minimum-y transversal, forbidden maximal B cap after deletion, ordinary saturated grid lemma, and row count. Exact full a=2,b arbitrary,d≤1 bound when the minimum-y label has no starting two-edge B-cup, including any stock where it is not x-leftmost. Sharp actual common-small construction; initial-wide case remains open.
