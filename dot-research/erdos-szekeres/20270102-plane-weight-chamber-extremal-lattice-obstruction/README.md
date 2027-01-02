@@ -1,0 +1,1 @@
+[Proof](proof.md). Root independently reviewed finite rational cone extreme-ray minimization, relative-face trilinear Hessian argument and lattice gcd obstruction. Any strictly positive subunit weighted minimum needs at least two tied roles and at least one tie-face codimension ≥2 (n≥3). Not a proof no such simultaneous ties exist; general plane inequality remains open.
