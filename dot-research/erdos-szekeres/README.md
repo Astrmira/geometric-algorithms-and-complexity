@@ -563,3 +563,21 @@
 - [饱和秩局部性与单点删除线性双向损失](./2027-01-02-saturated-rank-deletion-locality/)
 - [混合普通候选alternate-choice精简](./2027-01-02-sector-mixed-ordinary-pair-alternate-choice/)
 - [任意大库存外孔双孔局部分量闭合](./2027-01-02-sector-two-hole-outer-component-localization/)
+
+
+## 10:43 增补
+
+- [common(1,1,2)任意参数加性界及边界反例](./2027-01-02-canonical-triple-common-112-additive-gap/)
+- [完整秩锥必要约束及BDD整个分支架构](./2027-01-02-central-h3-complete-cone-witness-bdd-base/)
+- [O20480整外层点对1812类严格排除](./2027-01-02-central-h3-d7m2-cone-bdd-O20480/)
+- [near-full首17组独立复算和1078类依赖重用](./2027-01-02-central-h3-d7m2-nine-source-first17/)
+- [EX379直接链格供给张量操作等价](./2027-01-02-copoint-EX379-direct-cell-wire-operational-equivalence/)
+- [嵌套调色板整数覆盖与EX379实际路线](./2027-01-02-copoint-nested-palette-integer-cover-and-EX-route/)
+- [最小预算反例全窗口15/8债界](./2027-01-02-no4cap-min-budget-window-debt/)
+- [明确32抽象点任意第33点扩张排除](./2027-01-02-opposite-gate-32-arbitrary-extension-saturation/)
+- [统一二次rank2行前缀必要式及16.36倍压缩](./2027-01-02-opposite-gate-compact-row-prefix-extension/)
+- [七个具体模板的锐独立家族容量](./2027-01-02-opposite-gate-seven-template-independent-caps/)
+- [任意多源孔饱和最大宽度和相邻刚性](./2027-01-02-sector-many-source-saturation-maxwidth-rigidity/)
+- [真实负cap克隆模型及精确匹配诊断](./2027-01-02-sector-negative-clone-exact-physical-model/)
+- [低斜率二叉克隆架构有限参数精确DP](./2027-01-02-sector-negative-clone-low-binary-exact-dp/)
+- [最大宽源孔饱和初始连段闭合](./2027-01-02-sector-saturated-source-initial-run/)
