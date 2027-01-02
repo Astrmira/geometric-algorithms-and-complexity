@@ -1,0 +1,2698 @@
+{
+  "deficit": 5,
+  "outer_count": 2,
+  "raw_cover": 20064,
+  "outer_reps": 11,
+  "certified_branches": 11,
+  "full_rup_raw": 139960,
+  "compact_rows": 204471,
+  "compact_rup_raw": 104106,
+  "coverage_sha": "1ea7968acb26f069350088519df572e46fdd4b136c3a96904d608e69c83c88fe",
+  "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+  "archive_size": 4798967,
+  "archive_sha": "4d02a76896c2a2927566735ed840b7845c0c939bf7250d3827b02c20860eff3a",
+  "branches": [
+    {
+      "O": 163840,
+      "mirror": 163840,
+      "accepted": 548,
+      "raw_cover": 548,
+      "M_counts": {
+        "180": 96,
+        "178": 31,
+        "166": 31,
+        "165": 33,
+        "163": 54,
+        "135": 39,
+        "39": 45,
+        "147": 39,
+        "150": 38,
+        "23": 24,
+        "177": 33,
+        "51": 45,
+        "149": 4,
+        "53": 36
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 548,
+          "full": {
+            "O": 163840,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 548,
+            "symbolic_count": 548,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              8,
+              18,
+              7,
+              16,
+              9,
+              19,
+              27,
+              28,
+              29,
+              26,
+              4,
+              15,
+              3,
+              12,
+              31,
+              30,
+              6,
+              13,
+              1,
+              11,
+              2,
+              14,
+              5,
+              17,
+              0,
+              10,
+              21,
+              24,
+              20,
+              22,
+              23,
+              25
+            ],
+            "nodes": 1269,
+            "clauses": 4222,
+            "cnf_size": 21064666,
+            "cnf_sha": "12da8c6ced857a038049bd4a257fa2723cf275e939352b58dd12f85073dbb333",
+            "discovery": false,
+            "stats": {
+              "restarts": 31,
+              "conflicts": 6845,
+              "decisions": 146577,
+              "propagations": 69912606
+            },
+            "drat_sha": "29af0483dc5e3ad8d92acfa8bc981cc834db2e16412b334f50b211939647338e",
+            "drat_gzip_sha": "930a9b409672e98bca0c4031879b7c02b54dc67aad855050211a8d3b8793d2b0",
+            "rup_sha": "4d98501a16318c2caa83169e414133dc58358739a64bafdb6455a9bab0dadd3a",
+            "rup_gzip_sha": "16c50b9f50b33ac03e858b38026f6fef8f642aed3b2be8afd54eb4535c8586e9",
+            "rup_additions": 6845,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 6844 additions 6844 ignoredDeletes 0 baseUnits 124933"
+          },
+          "compact": {
+            "O": 163840,
+            "M": null,
+            "rows": 12177,
+            "adds": 4728,
+            "independent": "MONOTONE RUP PASS records 4728 additions 4728 ignoredDeletes 0 baseUnits 1821",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O163840-bdd.forward-coreids": {
+                "size": 83251,
+                "sha": "541e43a75c9495c0b7258a8f8d55c3c1427154fc38f69d84908e74d2b827e8ae"
+              },
+              "central-h3-middle4-outer2-partial-cones-O163840-bdd.forward-core.rup": {
+                "size": 288075,
+                "sha": "6bd8fcd09561a18dac2d6b54ef78d63984f91df3d29e089c84bf77298ec8f64c"
+              },
+              "central-h3-middle4-outer2-partial-cones-O163840-bdd.forward-core.cnf": {
+                "size": 241341,
+                "sha": "0e9776dc2c920bde5f1720e82adf80fcebf7828cf9db0b56e2dff15182c7cdc8"
+              },
+              "central-h3-middle4-outer2-partial-cones-O163840-bdd-forward-core.tar.gz": {
+                "size": 88939,
+                "sha": "c37c89ac76386bced7326443fb3550b2cc9bdaaa4acdac60d2771fe5dc3e9aae"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 278528,
+      "mirror": 278528,
+      "accepted": 562,
+      "raw_cover": 562,
+      "M_counts": {
+        "180": 98,
+        "39": 39,
+        "178": 35,
+        "166": 35,
+        "150": 46,
+        "51": 39,
+        "53": 46,
+        "135": 32,
+        "165": 33,
+        "149": 12,
+        "163": 40,
+        "147": 32,
+        "177": 33,
+        "54": 2,
+        "23": 40
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 562,
+          "full": {
+            "O": 278528,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 562,
+            "symbolic_count": 562,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              8,
+              18,
+              27,
+              7,
+              16,
+              4,
+              15,
+              26,
+              28,
+              29,
+              3,
+              12,
+              31,
+              30,
+              9,
+              19,
+              1,
+              11,
+              6,
+              13,
+              5,
+              17,
+              2,
+              14,
+              0,
+              10,
+              21,
+              20,
+              22,
+              23,
+              24,
+              25
+            ],
+            "nodes": 1343,
+            "clauses": 4463,
+            "cnf_size": 21069235,
+            "cnf_sha": "908d2c1ae554e60e746d8f1427067ddda337d8843f5010d7f2ada0ed151dde73",
+            "discovery": false,
+            "stats": {
+              "restarts": 26,
+              "conflicts": 8006,
+              "decisions": 193172,
+              "propagations": 81854330
+            },
+            "drat_sha": "7cc4c5a7e3b9dc709a59c4cd0798f05768cd306e82d7efd5b2853f745d7c0c98",
+            "drat_gzip_sha": "fc90b990f9a94084b46fcb518996d1e170be397912bb54ff43c8aa651530e1d0",
+            "rup_sha": "5f7b43ad0e32b8a824dd47e7698599791110eb11471872ee75a8fa9a5ba8c1f4",
+            "rup_gzip_sha": "b90fb16329cd1146858044b96061c3d06391330eb9d9de041ee010ac4666d7c1",
+            "rup_additions": 8006,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 8005 additions 8005 ignoredDeletes 0 baseUnits 116392"
+          },
+          "compact": {
+            "O": 278528,
+            "M": null,
+            "rows": 12850,
+            "adds": 5352,
+            "independent": "MONOTONE RUP PASS records 5352 additions 5352 ignoredDeletes 0 baseUnits 1708",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O278528-bdd.forward-coreids": {
+                "size": 87748,
+                "sha": "89370425ebf9e1d877140caf6f1f37bdd7e66d6d6bb4e2df1d4f520827d22f0e"
+              },
+              "central-h3-middle4-outer2-partial-cones-O278528-bdd.forward-core.rup": {
+                "size": 336705,
+                "sha": "9e6f6fba306e5a9e6589d2e89a33179944ca03fd6bbe072eb1e1c6b744da2dfd"
+              },
+              "central-h3-middle4-outer2-partial-cones-O278528-bdd.forward-core.cnf": {
+                "size": 253267,
+                "sha": "2730de1a491de5cb41d681a2162631935dbd4806990891834d5963f927d7d48c"
+              },
+              "central-h3-middle4-outer2-partial-cones-O278528-bdd-forward-core.tar.gz": {
+                "size": 100474,
+                "sha": "7bccec6e2d90f7333638e2ba0df744025b5143122b869a1d89325458fe12abe9"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 49152,
+      "mirror": 147456,
+      "accepted": 714,
+      "raw_cover": 1428,
+      "M_counts": {
+        "165": 71,
+        "163": 54,
+        "147": 52,
+        "180": 133,
+        "178": 54,
+        "53": 38,
+        "54": 19,
+        "23": 16,
+        "51": 36,
+        "166": 43,
+        "135": 31,
+        "150": 47,
+        "177": 64,
+        "149": 21,
+        "39": 35
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 714,
+          "full": {
+            "O": 49152,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 714,
+            "symbolic_count": 714,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              27,
+              4,
+              7,
+              3,
+              26,
+              18,
+              28,
+              12,
+              29,
+              6,
+              13,
+              15,
+              1,
+              30,
+              31,
+              16,
+              19,
+              11,
+              8,
+              2,
+              14,
+              5,
+              17,
+              21,
+              22,
+              0,
+              9,
+              10,
+              24,
+              23,
+              25,
+              20
+            ],
+            "nodes": 1759,
+            "clauses": 5883,
+            "cnf_size": 21102633,
+            "cnf_sha": "84e8e759266446ba77eae52e6bf6ec352203929863be4bfdc789bbe9d15ba3ca",
+            "discovery": false,
+            "stats": {
+              "restarts": 42,
+              "conflicts": 8575,
+              "decisions": 138490,
+              "propagations": 92027558
+            },
+            "drat_sha": "b68f38a76b1edcfff10e66eedd0fcd00a8d3b684d339b429527c6d53df4daafe",
+            "drat_gzip_sha": "8d99883185f54c1682db053c507eee2f0a97222575189034fbcd217694bc6e41",
+            "rup_sha": "3b12fbe2b979edcf722c0191d56c9475f468a96677ea0855863dce3525362138",
+            "rup_gzip_sha": "8ee027d3f6488636dfb1fc3018ebf5bc9a717db3b0f6667ca0ffef7350c2d01a",
+            "rup_additions": 8575,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 8574 additions 8574 ignoredDeletes 0 baseUnits 125415"
+          },
+          "compact": {
+            "O": 49152,
+            "M": null,
+            "rows": 15120,
+            "adds": 6711,
+            "independent": "MONOTONE RUP PASS records 6711 additions 6711 ignoredDeletes 0 baseUnits 3385",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O49152-bdd.forward-coreids": {
+                "size": 103832,
+                "sha": "2f69bf5bca9b7ac937c09716105715543772a85d385b2e61655cacca82bb5a1b"
+              },
+              "central-h3-middle4-outer2-partial-cones-O49152-bdd.forward-core.rup": {
+                "size": 480837,
+                "sha": "cdd26aaaf865970841c3e5c0519022974daacc7cdbbe2b092ecf75e9cef3becc"
+              },
+              "central-h3-middle4-outer2-partial-cones-O49152-bdd.forward-core.cnf": {
+                "size": 302492,
+                "sha": "e61f2af1390a45ccaad30601eb736efd126df979dcfdc4016eddde37c2c14fbb"
+              },
+              "central-h3-middle4-outer2-partial-cones-O49152-bdd-forward-core.tar.gz": {
+                "size": 130873,
+                "sha": "185b4852f2650575e9d5fbf1b8397baf60e3530e65149fb8b9ed7dc7c9e25a4b"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 266240,
+      "mirror": 266240,
+      "accepted": 762,
+      "raw_cover": 762,
+      "M_counts": {
+        "180": 220,
+        "178": 43,
+        "150": 38,
+        "166": 43,
+        "54": 84,
+        "135": 16,
+        "39": 62,
+        "53": 84,
+        "23": 56,
+        "165": 7,
+        "51": 62,
+        "177": 7,
+        "147": 16,
+        "163": 16,
+        "149": 8
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 762,
+          "full": {
+            "O": 266240,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 762,
+            "symbolic_count": 762,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              31,
+              26,
+              27,
+              7,
+              16,
+              3,
+              12,
+              6,
+              13,
+              9,
+              19,
+              5,
+              17,
+              4,
+              15,
+              8,
+              18,
+              28,
+              29,
+              30,
+              1,
+              11,
+              2,
+              14,
+              25,
+              0,
+              10,
+              24,
+              20,
+              21,
+              22,
+              23
+            ],
+            "nodes": 1575,
+            "clauses": 5286,
+            "cnf_size": 21093801,
+            "cnf_sha": "844270e93326a8b2118c572a1b6e1eb2fb9e975abf04a4f7b303e51829720d0e",
+            "discovery": false,
+            "stats": {
+              "restarts": 43,
+              "conflicts": 10264,
+              "decisions": 171592,
+              "propagations": 106431578
+            },
+            "drat_sha": "e787dab057bd9824404b8fa14a0c44c5be276cc39a7816fdd8c861f2485288dd",
+            "drat_gzip_sha": "90ee2c6ff85a29addcaf97c6e8e94ed8cddb3f724ef76c963608a5bba541642e",
+            "rup_sha": "7a60b724e07d4fe736732632217ad2632bfd3f14a0b33ac14fab11c2e244f213",
+            "rup_gzip_sha": "28497c5abcf8d77564da8dec8f56528f24f095a237d4bdbfe4066ed2211f52e3",
+            "rup_additions": 10264,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 10263 additions 10263 ignoredDeletes 0 baseUnits 99623"
+          },
+          "compact": {
+            "O": 266240,
+            "M": null,
+            "rows": 16071,
+            "adds": 7646,
+            "independent": "MONOTONE RUP PASS records 7646 additions 7646 ignoredDeletes 0 baseUnits 1874",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O266240-bdd.forward-coreids": {
+                "size": 109828,
+                "sha": "bd8959ad8c6eb44c24cfd551531c347d8d3371c8cdf6ba0db1dccfa58b4ae2be"
+              },
+              "central-h3-middle4-outer2-partial-cones-O266240-bdd.forward-core.rup": {
+                "size": 530869,
+                "sha": "3e820738f784f22d43e52056b96b3fa62c95bc7463e292fe15aaa7bf4b4db7f4"
+              },
+              "central-h3-middle4-outer2-partial-cones-O266240-bdd.forward-core.cnf": {
+                "size": 329134,
+                "sha": "4b1c666afdd6fdb23f70dd8100054370bdee00205e98811f213d01cb9ad2fc09"
+              },
+              "central-h3-middle4-outer2-partial-cones-O266240-bdd-forward-core.tar.gz": {
+                "size": 146319,
+                "sha": "383414112477eeb3c8546a7e4cc151cab89d8fd3e7d0081c8edd4a080d104852"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 294912,
+      "mirror": 393216,
+      "accepted": 1007,
+      "raw_cover": 2014,
+      "M_counts": {
+        "180": 115,
+        "178": 66,
+        "166": 43,
+        "150": 59,
+        "54": 24,
+        "165": 49,
+        "163": 77,
+        "39": 88,
+        "147": 102,
+        "177": 55,
+        "149": 23,
+        "53": 85,
+        "23": 52,
+        "51": 113,
+        "135": 56
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 1007,
+          "full": {
+            "O": 294912,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 1007,
+            "symbolic_count": 1007,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              7,
+              4,
+              8,
+              28,
+              12,
+              16,
+              31,
+              15,
+              27,
+              19,
+              29,
+              26,
+              30,
+              18,
+              17,
+              5,
+              3,
+              13,
+              9,
+              11,
+              1,
+              6,
+              2,
+              14,
+              25,
+              22,
+              24,
+              21,
+              0,
+              10,
+              23,
+              20
+            ],
+            "nodes": 2185,
+            "clauses": 7315,
+            "cnf_size": 21131590,
+            "cnf_sha": "0540118c8a3fb45a46affd6552ee62f1ca5a92f3d2a52112d890d986d357fc82",
+            "discovery": false,
+            "stats": {
+              "restarts": 38,
+              "conflicts": 9096,
+              "decisions": 217056,
+              "propagations": 92163775
+            },
+            "drat_sha": "600cf8b169c0c3e7c35b32b4096530d64718e3e1d7ac826d69afa22539677df9",
+            "drat_gzip_sha": "d8ebfda0322d8649e5e4f5662ca666d3ba609eccdfa8306c1aea253503734769",
+            "rup_sha": "f10eb9712eba488bb385b96a4791db8882c1ed1034e9170de91f04d5cc28a2c4",
+            "rup_gzip_sha": "bbd7d2804887089f776b2795edf713c22762ef75962d102c0c2ea87b4b45b36e",
+            "rup_additions": 9096,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 9095 additions 9095 ignoredDeletes 0 baseUnits 129758"
+          },
+          "compact": {
+            "O": 294912,
+            "M": null,
+            "rows": 18754,
+            "adds": 6585,
+            "independent": "MONOTONE RUP PASS records 6585 additions 6585 ignoredDeletes 0 baseUnits 3466",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O294912-bdd.forward-coreids": {
+                "size": 129744,
+                "sha": "b0796bb36f9296522a45218967c659012323fc96aa183bc48a3c9c79e602a47f"
+              },
+              "central-h3-middle4-outer2-partial-cones-O294912-bdd.forward-core.rup": {
+                "size": 403860,
+                "sha": "6827907c56612ea693aa85f73fd1c7125a61c3086e610bf5c287617f0c159028"
+              },
+              "central-h3-middle4-outer2-partial-cones-O294912-bdd.forward-core.cnf": {
+                "size": 375910,
+                "sha": "e54f274f50baea081c3f25289945d55521b6c090aff4a495e667f1284c59dcee"
+              },
+              "central-h3-middle4-outer2-partial-cones-O294912-bdd-forward-core.tar.gz": {
+                "size": 130736,
+                "sha": "53287c2a38665079aa450cd6607ccf26dd2dd1b254a8ceb6c863040a3df218fc"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 20480,
+      "mirror": 20480,
+      "accepted": 1008,
+      "raw_cover": 1008,
+      "M_counts": {
+        "180": 364,
+        "178": 123,
+        "166": 123,
+        "165": 47,
+        "163": 60,
+        "150": 102,
+        "54": 32,
+        "147": 32,
+        "177": 47,
+        "135": 32,
+        "39": 12,
+        "51": 12,
+        "149": 10,
+        "53": 12
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 1008,
+          "full": {
+            "O": 20480,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 1008,
+            "symbolic_count": 1008,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              7,
+              8,
+              16,
+              18,
+              27,
+              3,
+              12,
+              6,
+              13,
+              28,
+              29,
+              26,
+              1,
+              11,
+              4,
+              15,
+              30,
+              2,
+              14,
+              31,
+              0,
+              10,
+              9,
+              19,
+              5,
+              17,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "nodes": 1216,
+            "clauses": 4208,
+            "cnf_size": 21065546,
+            "cnf_sha": "a1b5795faf9314ab4f74f7a32d2d1462f857519a225e4279239577668b985916",
+            "discovery": false,
+            "stats": {
+              "restarts": 48,
+              "conflicts": 11016,
+              "decisions": 117903,
+              "propagations": 112322449
+            },
+            "drat_sha": "fbf51b8ba7376e4dcf56de7309f919bd98e4f5266ef2e166c7117711d4efe6de",
+            "drat_gzip_sha": "e8ab9a80a67d4f57bc1a579c1f350153f3ef75605d739e51e5e29c91795dd0c0",
+            "rup_sha": "d63ed9580884c1c10079bc1913a78dbd30ba6000c13ad7d7b085339b9bef3945",
+            "rup_gzip_sha": "ebd6656310bcb3c0322fa8150ef5da848eb7576b57728948dadcf2988f4e41cc",
+            "rup_additions": 11016,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 11015 additions 11015 ignoredDeletes 0 baseUnits 111135"
+          },
+          "compact": {
+            "O": 20480,
+            "M": null,
+            "rows": 15402,
+            "adds": 8402,
+            "independent": "MONOTONE RUP PASS records 8402 additions 8402 ignoredDeletes 0 baseUnits 2774",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O20480-bdd.forward-coreids": {
+                "size": 104045,
+                "sha": "676a9b4cb57418c7fcac3ad0e471651a63d15fe9dd5b8379d3b47f0e9225fc8e"
+              },
+              "central-h3-middle4-outer2-partial-cones-O20480-bdd.forward-core.rup": {
+                "size": 614857,
+                "sha": "da0af208c987c1ff7a456991aac042e09b84fb2ed7b4fd1d87adcea923999dc4"
+              },
+              "central-h3-middle4-outer2-partial-cones-O20480-bdd.forward-core.cnf": {
+                "size": 310033,
+                "sha": "8b22de9b3771e5b6912a73a26579ebe1de63ec593b42c348052dec434ce32e35"
+              },
+              "central-h3-middle4-outer2-partial-cones-O20480-bdd-forward-core.tar.gz": {
+                "size": 156498,
+                "sha": "3bf4f37f4846e92af98f00a57b3649aa5ba8917716074d63cf9a3ce008b08802"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 36864,
+      "mirror": 135168,
+      "accepted": 1815,
+      "raw_cover": 3630,
+      "M_counts": {
+        "180": 425,
+        "178": 140,
+        "150": 146,
+        "166": 125,
+        "53": 99,
+        "177": 117,
+        "51": 115,
+        "163": 108,
+        "147": 120,
+        "165": 59,
+        "149": 60,
+        "54": 114,
+        "135": 63,
+        "39": 64,
+        "23": 60
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 1815,
+          "full": {
+            "O": 36864,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 1815,
+            "symbolic_count": 1815,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              16,
+              26,
+              27,
+              12,
+              13,
+              8,
+              6,
+              15,
+              28,
+              3,
+              7,
+              4,
+              31,
+              30,
+              29,
+              11,
+              19,
+              1,
+              5,
+              17,
+              18,
+              2,
+              14,
+              9,
+              10,
+              0,
+              21,
+              22,
+              20,
+              24,
+              25,
+              23
+            ],
+            "nodes": 2787,
+            "clauses": 9454,
+            "cnf_size": 21180426,
+            "cnf_sha": "dbcdcfc61931ed6c555c01a3d45a608f36c1e068e2140c63b40fedb9f3af16ef",
+            "discovery": false,
+            "stats": {
+              "restarts": 54,
+              "conflicts": 14772,
+              "decisions": 191001,
+              "propagations": 142941025
+            },
+            "drat_sha": "20fa2cee03c02cf583983978a4bbf30f86ed8e1b27f23276c21eca97faa989a2",
+            "drat_gzip_sha": "4cfa2c121fb67c973126df1b49f43fddda8952b06d6563cb248518bfb235c664",
+            "rup_sha": "71e23ee4eac64030f7ae781ce26f053f05e45b9d21dfe8d4e6ad0f34fa3d2a83",
+            "rup_gzip_sha": "32d615b6ffa0eed7290399cccc8ee8b9dd777ccdbb3472dcad0306221a4a32ea",
+            "rup_additions": 14772,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 14771 additions 14771 ignoredDeletes 0 baseUnits 116894"
+          },
+          "compact": {
+            "O": 36864,
+            "M": null,
+            "rows": 23081,
+            "adds": 11258,
+            "independent": "MONOTONE RUP PASS records 11258 additions 11258 ignoredDeletes 0 baseUnits 3777",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O36864-bdd.forward-coreids": {
+                "size": 160142,
+                "sha": "daf24bea3e1337e3a7f91c13a0881cf84dbea4f404dfa0f286ba1a542c7ed3cc"
+              },
+              "central-h3-middle4-outer2-partial-cones-O36864-bdd.forward-core.rup": {
+                "size": 850224,
+                "sha": "520fc814a86c3e9e212ec6ecdadfaa51ee43a28954469c8fa39585700c674e47"
+              },
+              "central-h3-middle4-outer2-partial-cones-O36864-bdd.forward-core.cnf": {
+                "size": 468883,
+                "sha": "f2fcceada9a0dfb992d6d70c8c371fc87c97487fc3f7e4a12cacc7f7c6d9b30c"
+              },
+              "central-h3-middle4-outer2-partial-cones-O36864-bdd-forward-core.tar.gz": {
+                "size": 225830,
+                "sha": "a5812c79d655a6c2f40ab1bf868d241c88b8637ff09947fcff964df76cbe6e67"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 528384,
+      "mirror": 528384,
+      "accepted": 1842,
+      "raw_cover": 1842,
+      "M_counts": {
+        "180": 524,
+        "178": 100,
+        "166": 100,
+        "54": 374,
+        "150": 52,
+        "165": 14,
+        "163": 32,
+        "135": 27,
+        "39": 156,
+        "53": 170,
+        "23": 84,
+        "51": 156,
+        "177": 14,
+        "147": 27,
+        "149": 12
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 1842,
+          "full": {
+            "O": 528384,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 1842,
+            "symbolic_count": 1842,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              31,
+              7,
+              16,
+              27,
+              6,
+              13,
+              26,
+              3,
+              12,
+              5,
+              17,
+              8,
+              18,
+              4,
+              15,
+              9,
+              19,
+              28,
+              29,
+              1,
+              11,
+              30,
+              2,
+              14,
+              25,
+              0,
+              10,
+              20,
+              21,
+              24,
+              22,
+              23
+            ],
+            "nodes": 2153,
+            "clauses": 7434,
+            "cnf_size": 21144160,
+            "cnf_sha": "79e14044eccee98a3124f8de9648f6a41fadcf78b67c572272995928eeb1d38f",
+            "discovery": false,
+            "stats": {
+              "restarts": 96,
+              "conflicts": 22123,
+              "decisions": 265454,
+              "propagations": 242903995
+            },
+            "drat_sha": "f47880d539f66cb48995c46c1e6aa873f294edc817f7838c41528ce43557f2a4",
+            "drat_gzip_sha": "18c863ec3da3c8b032d7ba8a61922b8b3ac4fbe2f7a3b8d06aa272e43eaf5aa4",
+            "rup_sha": "cff6bc6c969197eaa25fe81b4fd25c63c23c1ee03fdebdd73d125add190702b3",
+            "rup_gzip_sha": "328ed39fab23b9533b57dfa0db07d5e598fcebe97dfa0ea5c690d11f2b8d9514",
+            "rup_additions": 22123,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 22122 additions 22122 ignoredDeletes 0 baseUnits 144253"
+          },
+          "compact": {
+            "O": 528384,
+            "M": null,
+            "rows": 23294,
+            "adds": 17323,
+            "independent": "MONOTONE RUP PASS records 17323 additions 17323 ignoredDeletes 0 baseUnits 4404",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O528384-bdd.forward-coreids": {
+                "size": 160040,
+                "sha": "6c275497813984943cc52f1d981e80bccacaf3a6c1ca66ca4689a73026a9ac6f"
+              },
+              "central-h3-middle4-outer2-partial-cones-O528384-bdd.forward-core.rup": {
+                "size": 1493867,
+                "sha": "bcdc7add5be945a125c750cd9705b920f824c2fac5a805d61003b53cd4692073"
+              },
+              "central-h3-middle4-outer2-partial-cones-O528384-bdd.forward-core.cnf": {
+                "size": 480977,
+                "sha": "878084229d411f8927da45436e6fd024d8aceeaa6e6441fa477ea096502bd3c1"
+              },
+              "central-h3-middle4-outer2-partial-cones-O528384-bdd-forward-core.tar.gz": {
+                "size": 337918,
+                "sha": "a58dcfecca567ce66c02d4c973b1a30c578e2de3cfeceefaa5bdd2e634f798f5"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 540672,
+      "mirror": 540672,
+      "accepted": 1860,
+      "raw_cover": 1860,
+      "M_counts": {
+        "180": 404,
+        "39": 124,
+        "178": 134,
+        "166": 134,
+        "150": 140,
+        "53": 106,
+        "135": 70,
+        "165": 89,
+        "149": 42,
+        "163": 82,
+        "147": 70,
+        "177": 89,
+        "51": 124,
+        "54": 178,
+        "23": 74
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 1860,
+          "full": {
+            "O": 540672,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 1860,
+            "symbolic_count": 1860,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              26,
+              27,
+              8,
+              18,
+              3,
+              12,
+              31,
+              4,
+              15,
+              6,
+              13,
+              7,
+              16,
+              28,
+              29,
+              30,
+              5,
+              17,
+              1,
+              11,
+              2,
+              14,
+              9,
+              19,
+              0,
+              10,
+              21,
+              20,
+              25,
+              22,
+              23,
+              24
+            ],
+            "nodes": 2516,
+            "clauses": 8601,
+            "cnf_size": 21165099,
+            "cnf_sha": "2aa9d91b4ca792245b4b25ed8d689bb92185084c37e7179126820d4967825e73",
+            "discovery": false,
+            "stats": {
+              "restarts": 56,
+              "conflicts": 13524,
+              "decisions": 168314,
+              "propagations": 141711479
+            },
+            "drat_sha": "38724aa271a596a2f3f45d1c0fb89549fb49eff4cdb55462723495636c8de102",
+            "drat_gzip_sha": "76f6f06cfe59df974081283bad59f104b866ad06498af9a24be38cd2ecc2ccad",
+            "rup_sha": "95f838492ab98ab46592efa7f45e9558f86403749c6137e17166023430be8db9",
+            "rup_gzip_sha": "ac198b931f115a02347024fec18ac313bfca823fb841e5ce8c001badfa040bf8",
+            "rup_additions": 13524,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 13523 additions 13523 ignoredDeletes 0 baseUnits 107145"
+          },
+          "compact": {
+            "O": 540672,
+            "M": null,
+            "rows": 19583,
+            "adds": 10344,
+            "independent": "MONOTONE RUP PASS records 10344 additions 10344 ignoredDeletes 0 baseUnits 3552",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O540672-bdd.forward-coreids": {
+                "size": 136781,
+                "sha": "a522c3fe75b8da18d1a768efc4b94d0f80711c561572fe2d6c3d4f78c71dfab2"
+              },
+              "central-h3-middle4-outer2-partial-cones-O540672-bdd.forward-core.rup": {
+                "size": 819599,
+                "sha": "3618912bb3e15af400b5d8e2f1facfe560b1ab16aff943804b9215baabb16348"
+              },
+              "central-h3-middle4-outer2-partial-cones-O540672-bdd.forward-core.cnf": {
+                "size": 395974,
+                "sha": "86c57f6b8e11fd3b372bebc0b6203ac6211b17e6687a4f62c1afb73746952ebc"
+              },
+              "central-h3-middle4-outer2-partial-cones-O540672-bdd-forward-core.tar.gz": {
+                "size": 198458,
+                "sha": "8b161249e117e242e8cf68ce01cc154af21a18b923d89551a3d700a2b203f650"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 557056,
+      "mirror": 655360,
+      "accepted": 1993,
+      "raw_cover": 3986,
+      "M_counts": {
+        "180": 330,
+        "178": 129,
+        "166": 116,
+        "150": 129,
+        "54": 132,
+        "165": 72,
+        "163": 128,
+        "39": 164,
+        "147": 141,
+        "177": 81,
+        "149": 41,
+        "53": 123,
+        "23": 115,
+        "51": 198,
+        "135": 94
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 1993,
+          "full": {
+            "O": 557056,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 1993,
+            "symbolic_count": 1993,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              26,
+              7,
+              12,
+              31,
+              4,
+              15,
+              28,
+              3,
+              27,
+              16,
+              29,
+              13,
+              18,
+              5,
+              8,
+              30,
+              17,
+              6,
+              19,
+              1,
+              11,
+              2,
+              14,
+              9,
+              25,
+              0,
+              10,
+              22,
+              21,
+              23,
+              24,
+              20
+            ],
+            "nodes": 2960,
+            "clauses": 10145,
+            "cnf_size": 21200191,
+            "cnf_sha": "f0d3a94354eb6e8cf11f2937f4d5aa8e95432a6b531867d7b62a1773e4bb1aea",
+            "discovery": false,
+            "stats": {
+              "restarts": 69,
+              "conflicts": 15749,
+              "decisions": 258869,
+              "propagations": 176989268
+            },
+            "drat_sha": "c4632d3d2aa4360aa9d9dc0da30a7be52fee3900fed353ea00b184d10b3ace9a",
+            "drat_gzip_sha": "aee6ca644cb1e9c04dc216ee82fd4ccc4e475f28238a70fd3a121abee18b82d7",
+            "rup_sha": "02e7946d9fdf739777151ab4a54aa0c7d49da20e4cf4812d90916b26b0d8c7b8",
+            "rup_gzip_sha": "0f5c79a051dbd97c9b0ded2fe8109e2c4fcb930eceed6380657439d171b097b4",
+            "rup_additions": 15749,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 15748 additions 15748 ignoredDeletes 0 baseUnits 154466"
+          },
+          "compact": {
+            "O": 557056,
+            "M": null,
+            "rows": 22258,
+            "adds": 11737,
+            "independent": "MONOTONE RUP PASS records 11737 additions 11737 ignoredDeletes 0 baseUnits 6274",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O557056-bdd.forward-coreids": {
+                "size": 154897,
+                "sha": "5569661f26b7461f97c8da980b936ee0ca953ce929f9e575bde30f8418704bd7"
+              },
+              "central-h3-middle4-outer2-partial-cones-O557056-bdd.forward-core.rup": {
+                "size": 860924,
+                "sha": "82efd15a270303f3052d2874db7f34c7a1c9a59511e439321f201c1dca632903"
+              },
+              "central-h3-middle4-outer2-partial-cones-O557056-bdd.forward-core.cnf": {
+                "size": 454163,
+                "sha": "fd7e1aada66efe148e9af6b2dd589d22aeb9205e927f37d261812763d4185e32"
+              },
+              "central-h3-middle4-outer2-partial-cones-O557056-bdd-forward-core.tar.gz": {
+                "size": 218861,
+                "sha": "f22d2d0764bc87afd71e5c876a5f6e3be82c4db37c3c48948973866285b7d28f"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "O": 786432,
+      "mirror": 786432,
+      "accepted": 2424,
+      "raw_cover": 2424,
+      "M_counts": {
+        "180": 322,
+        "178": 134,
+        "166": 134,
+        "150": 138,
+        "54": 134,
+        "135": 149,
+        "165": 101,
+        "39": 212,
+        "163": 112,
+        "53": 232,
+        "147": 149,
+        "177": 101,
+        "149": 58,
+        "23": 236,
+        "51": 212
+      },
+      "certificates": [
+        {
+          "M": null,
+          "accepted": 2424,
+          "full": {
+            "O": 786432,
+            "M": null,
+            "frontier": "central-h3-deficit5-m2-partial.out.gz",
+            "frontier_sha": "98000eb77e92c1e9ee09377db8cf08d37066a956e3938d13fcaa55c8bfdc602d",
+            "accepted_count": 2424,
+            "symbolic_count": 2424,
+            "slots": [
+              [
+                "S",
+                0
+              ],
+              [
+                "S",
+                1
+              ],
+              [
+                "S",
+                2
+              ],
+              [
+                "S",
+                4
+              ],
+              [
+                "S",
+                5
+              ],
+              [
+                "S",
+                7
+              ],
+              [
+                "S",
+                10
+              ],
+              [
+                "S",
+                11
+              ],
+              [
+                "S",
+                13
+              ],
+              [
+                "S",
+                16
+              ],
+              [
+                "V",
+                0
+              ],
+              [
+                "V",
+                1
+              ],
+              [
+                "V",
+                2
+              ],
+              [
+                "V",
+                3
+              ],
+              [
+                "V",
+                4
+              ],
+              [
+                "V",
+                5
+              ],
+              [
+                "V",
+                6
+              ],
+              [
+                "V",
+                7
+              ],
+              [
+                "V",
+                8
+              ],
+              [
+                "V",
+                9
+              ],
+              [
+                "Z",
+                0
+              ],
+              [
+                "Z",
+                1
+              ],
+              [
+                "Z",
+                2
+              ],
+              [
+                "Z",
+                4
+              ],
+              [
+                "Z",
+                5
+              ],
+              [
+                "Z",
+                7
+              ],
+              [
+                "M",
+                0
+              ],
+              [
+                "M",
+                1
+              ],
+              [
+                "M",
+                2
+              ],
+              [
+                "M",
+                4
+              ],
+              [
+                "M",
+                5
+              ],
+              [
+                "M",
+                7
+              ]
+            ],
+            "order": [
+              7,
+              16,
+              31,
+              4,
+              15,
+              8,
+              18,
+              26,
+              27,
+              30,
+              5,
+              17,
+              28,
+              29,
+              3,
+              12,
+              9,
+              19,
+              6,
+              13,
+              1,
+              11,
+              2,
+              14,
+              25,
+              24,
+              21,
+              22,
+              23,
+              0,
+              10,
+              20
+            ],
+            "nodes": 3446,
+            "clauses": 11759,
+            "cnf_size": 21230748,
+            "cnf_sha": "742ef4fb86329c473d91d7781be5c8ec27f9a7e471c8aef2ee474ea42516a31d",
+            "discovery": false,
+            "stats": {
+              "restarts": 84,
+              "conflicts": 19990,
+              "decisions": 344156,
+              "propagations": 206930338
+            },
+            "drat_sha": "a04964d60c6294d9105738d7421d1ec92adaacf75cb560e199e736fcd0a9e05b",
+            "drat_gzip_sha": "827f14cf7a0309401dc3dea1a01b02c640e09779c78278f4ca735619353988b7",
+            "rup_sha": "172e0625de6975c938adfe59804c1a1ce606acef3c2e42de448804e8c63490b6",
+            "rup_gzip_sha": "82fe7ca39376142c495179b3eb52de465fdef4f9b98b9f85a6af359955a7f7eb",
+            "rup_additions": 19990,
+            "verified": true,
+            "verifier": "BINARY RUP PASS records 19989 additions 19989 ignoredDeletes 0 baseUnits 121812"
+          },
+          "compact": {
+            "O": 786432,
+            "M": null,
+            "rows": 25881,
+            "adds": 14020,
+            "independent": "MONOTONE RUP PASS records 14020 additions 14020 ignoredDeletes 0 baseUnits 4454",
+            "files": {
+              "central-h3-middle4-outer2-partial-cones-O786432-bdd.forward-coreids": {
+                "size": 180181,
+                "sha": "3161be39741452e40d90c39920f0bb57fa561e11c8b873d9a26a5f38d2573455"
+              },
+              "central-h3-middle4-outer2-partial-cones-O786432-bdd.forward-core.rup": {
+                "size": 1022781,
+                "sha": "8ddf8cf24d5e7f3ee3e65095d242597c99708b6527b290a404bae888a7559f26"
+              },
+              "central-h3-middle4-outer2-partial-cones-O786432-bdd.forward-core.cnf": {
+                "size": 530800,
+                "sha": "d4860fbf99c7a58effd832c885b41e5a431fc6fd5140a90546faa61f72c3a679"
+              },
+              "central-h3-middle4-outer2-partial-cones-O786432-bdd-forward-core.tar.gz": {
+                "size": 264479,
+                "sha": "7959b259507785ce3feb0189ab9196ecc2ecdf40167f851a6a76bb65dc126e61"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
