@@ -823,3 +823,13 @@
 - [20270102-two-carrier-antichain-tour-resource-upper](./20270102-two-carrier-antichain-tour-resource-upper/)
 - [20270102-two-carrier-run-compressed-link-resource](./20270102-two-carrier-run-compressed-link-resource/)
 - [20270102-two-direction-cup3-saturated-low-grid-sharp](./20270102-two-direction-cup3-saturated-low-grid-sharp/)
+
+## 2027-01-02 — exact Hall staircase and endpoint reduction, internal vacancy compensation
+
+- [20270102-common112-exceptional-order-phase-path-debt](./20270102-common112-exceptional-order-phase-path-debt/)
+- [20270102-copoint-endpoint-restricted-Hall-equivalence](./20270102-copoint-endpoint-restricted-Hall-equivalence/)
+- [20270102-no4cap-weak-gap-saturation-reset](./20270102-no4cap-weak-gap-saturation-reset/)
+- [20270102-one-carrier-two-face-cover-link](./20270102-one-carrier-two-face-cover-link/)
+- [20270102-ordinary-etv-downward-canonical-deck-combination-refutation](./20270102-ordinary-etv-downward-canonical-deck-combination-refutation/)
+- [20270102-plane-replacement-Hall-staircase-separation](./20270102-plane-replacement-Hall-staircase-separation/)
+- [20270102-two-direction-cup3-internal-low-hole-bound](./20270102-two-direction-cup3-internal-low-hole-bound/)
