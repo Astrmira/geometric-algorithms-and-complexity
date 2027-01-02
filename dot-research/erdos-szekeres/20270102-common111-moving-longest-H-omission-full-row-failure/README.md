@@ -1,0 +1,1 @@
+[Proof](proof.md), root exact replay MATCH 32 actual stocks, 1248 points, 560 full-row deletions, 5373 hull subsets. All-tight equality family refutes universal bounded omission patterns and raw full-row cut, not original W.

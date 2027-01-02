@@ -1,0 +1,31 @@
+{
+  "title": "Unbounded omission patterns for one true maximal H-prefix; no full central row cut at equality",
+  "scope": "ordinary A=a=2,d=1,b arbitrary exact actual tables, not cardinality counterexample",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "f8ceab14114507ab0426d5f38e418dc7fbc3f03c4809e6cd1c590270d3d12bd5",
+      "bytes": 10942
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "cf371f1d0c26e9acebc4a6c9c289d4af129345b4a4c17457b5a66a7bb7a8f76a",
+      "bytes": 4603
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "074d24c17fc72895ab01fd9b86dfb56a30ba248db703f698807444032593bcff",
+      "bytes": 842
+    },
+    "native.json": {
+      "path": "native.json",
+      "sha256": "ba3a9b9e63b615b87e2e3704aa986560f137c571f46e924a7a40003d3eee8a43",
+      "bytes": 2592
+    }
+  },
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "native": "32 true stocks,1248 points,560 actual full central row deletions,5373 independent hull subset checks"
+}

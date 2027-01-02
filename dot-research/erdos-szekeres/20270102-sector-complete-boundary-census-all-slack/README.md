@@ -1,0 +1,1 @@
+[Proof](proof.md). Root exact native replay MATCH 3005 actual stocks, 31870 points, 4432 repeated types, 1598 actual canonical witnesses incl both final-negative rare branches. Complete boundary census, not full chain, suffices for exact all-slack formula; explicit canonical hole debt for general missing boundary, not general unit compensation. Sharp nonchain construction.
