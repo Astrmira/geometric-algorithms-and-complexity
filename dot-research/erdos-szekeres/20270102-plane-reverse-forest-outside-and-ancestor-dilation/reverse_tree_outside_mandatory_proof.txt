@@ -1,0 +1,157 @@
+# Arbitrary-depth reverse-order forest: exact mandatory colors and outside-d merge
+
+## Scope
+
+Use the actual strict zero-sum plane stock and role0 opposite order
+F, pair degree body D12, and canonical pair-cell coloring criterion
+from the preceding single-junction theorem. This note proves a
+multilevel structural class and isolates the exact remaining inside
+case. It does not establish unrestricted tree coloring.
+
+Say the F-poset is a reverse rooted forest if each comparability
+component is the ancestor order of a rooted tree with top at its root:
+each descendant is F-below all ancestors, and different child subtrees
+of any vertex have all cross pairs F-incomparable. Every vertex x has
+its induced subtree T_x (all its descendants including x). Define its
+restricted list L(x)=D12(T_x). Every color in this list is valid in
+N_P(x), because a true compatible pair of nonempty chains in T_x
+extends to some role0 singleton of T_x and x dominates that singleton
+in F. The lists are finite downsets and nested along F comparability.
+
+**Theorem.** Every such reverse rooted forest admits a valid pair
+coloring if at each vertex x, its d score lies outside the closed d
+range of every child subtree. There is no bound on tree depth,
+branch counts, or the number of actual roots; each strict stage score
+is arbitrary subject to this condition. Thus the true unit plane
+volume is at least the root count.
+
+More generally the same induction succeeds at a node whenever the
+unique possible child Y whose d range contains d_x has a feasible
+local restricted-list coloring that does not use every color of
+D12(Y). A simple checkable sufficient condition is
+
+  |D12(Y)| > |Y| - (# leaves of Y) + 1.                         (1)
+
+If (1) holds at every exceptional node, the complete arbitrary-depth
+forest is again proved. The condition is sufficient, not necessary.
+
+## 1. Separation for arbitrary connected child subtrees
+
+Let B,C be finite F-comparability-connected subsets with all cross
+pairs F-incomparable. The union of closed a-coordinate intervals
+covered by F-comparability edges of B, together with the singleton
+vertices, is its full closed a range. Indeed along a graph path
+successive intervals share their endpoint, so a path between the
+vertices of minimum and maximum a covers the entire interval.
+
+No point u of C can have a strictly between the a endpoints of
+an F-comparable pair v<_F w of B. Cross incomparability would give
+c_v<c_u<c_w, contrary to c_v>c_w. Consequently each a of C lies
+outside B's entire range (including no equality by strict scores).
+C cannot have vertices on both sides: a comparable-edge path in C
+would cross the a range of B and yield the same impossible
+configuration for at least one root of B. Hence the sets are totally
+separated in a. Every cross pair has the same strict c order as
+its a order, by F-incomparability. Since d=-a-c, their full closed
+d ranges are strictly separated in the opposite order. In particular
+at most one child interval can contain the parent's d.
+
+## 2. Mandatory downsets
+
+For any finite currently colorable instance with downset color lists,
+let M be the set of mandatory colors, those used somewhere in every
+legal coloring. Then M is itself a downset. If p∈M and q≤p were not
+mandatory, choose a legal coloring avoiding q. Recolor all occurrences
+of p to q. Downset availability preserves every list; the q color was
+unused, so there are no new conflicts among distinct original color
+classes or within the former p class. This coloring avoids p, a
+contradiction. Thus every coordinatewise lower positive color q is
+mandatory. This proof allows arbitrary conflict graphs and arbitrary
+legal finite downset lists, not only trees.
+
+For a colorable subtree Y, its M(Y) is a downset contained in D12(Y).
+If Y admits a coloring using fewer colors than |D12(Y)|, the mandatory
+set is proper. In particular in our restricted lists each leaf
+has exactly the base color (1,1); any legal coloring uses at most
+|Y|-(#leaves)+1 different colors. This proves sufficiency of (1).
+
+## 3. Outside shift for a whole stock below a parent
+
+Let x dominate every root of a nonempty stock B in F. If d_x is
+strictly below all d in B, then x precedes every B root in role1
+(c,d), so one can prepend x to every role1 chain of B. The shared
+d output bound of that chain is unchanged. Consequently
+
+  (y,z)∈D12(B) => (y+1,z)∈D12(B+x).
+
+If d_x is strictly above all d in B, then x succeeds every root in
+role2 (d,a), and appending it leaves that chain's shared d input
+bound unchanged, giving (y,z+1)∈D12(B+x). This does not require B
+to be one F-chain or to have a tight pair body. All statements use
+positive integer cells and nonempty chains. Pair projections can
+be computed from ordinary shared-d eligibility because of the
+previously proved actual pair-extension lemma.
+
+## 4. Exact merge induction
+
+Assume all child subtrees B_j of x already admit restricted-list
+colorings. Put M_j=M(B_j), M=union_j M_j. If M is empty, choose
+p=(1,1) from x's actual pair list. For nonempty M, consider its
+maximal cells.
+
+If any maximal cell v belongs to a child whose d range excludes
+d_x, the shift in Section 3 sends v to v+e_1 or v+e_2 in D12 of
+that child plus x. The latter is a subset of D12(T_x) by adding
+the other roots. The shifted cell is outside M by maximality.
+Choose it as p.
+
+If there is no such maximal supplier, every maximal cell of M
+must belong to the unique possible child Y containing d_x. As M_Y
+is a downset, this implies M=M_Y. If M_Y is a proper subset of
+D12(Y), choose any p in D12(Y)\M_Y, which is again a true cell of
+D12(T_x). This is the stated additional sufficient condition.
+
+In any successful case p lies outside every M_j. Each child
+therefore has some legal coloring avoiding p. Choose those
+independently: cross-child roots have no F-edges. Color x itself
+with p, resolving every edge from x to a descendant. For a leaf
+the base color suffices. Bottom-up induction proves the theorem
+and its conditional extension, then the canonical pair-coloring
+criterion gives the true plane-volume lower bound.
+
+## 5. The sole remaining inside obstruction; exact tree reduction
+
+The merge rule fails only if one child Y containing d_x is
+mandatory-full M_Y=D12(Y), with D12(T_x)=D12(Y) and M=M_Y.
+Indeed if D12(T_x) has any further color, simply give it to x.
+These conditions are also sufficient for failure of the restricted
+list tree coloring at this node, since x conflicts with all
+descendants, including all roots of Y. Thus this is an exact
+remaining obstruction in the chosen restricted-list model.
+
+If any reverse F-tree fails restricted-list coloring, take a
+smallest one. All proper child subtrees color. The preceding
+argument shows the root obstruction must be from such a child Y.
+Removing all other children preserves every list of Y (each list
+depends only on its own subtree) and preserves the root's list,
+by D12(Y)⊆D12(Y+x)⊆D12(T_x)=D12(Y). Hence Y+x is still
+uncolorable. Minimality implies the root has exactly one child.
+This is a useful restriction; it does NOT exclude a later branching
+below a chain of unary ancestors.
+
+The resulting unproved growth target is precise:
+ If a reverse F-tree Y is colorable under its own restricted
+ lists and every color of D12(Y) is mandatory, then adding any
+ actual F-dominating new root x strictly expands D12(Y).
+A proof would close the unrestricted reverse-tree case by the
+merge argument. It is not assumed in this theorem.
+
+## 6. Exact replay
+
+The checker generates actual integer-coordinate rooted F-trees of
+arbitrary depth by separating child stocks in both a,c and assigning
+a new F-dominating parent. Its exact restricted-list solver computes
+mandatory colors by full exhaustive color choices with memoized
+states on bounded stocks. It verifies the theorem's sufficient
+condition and outside shifting. The measured broader growth test
+is explicitly finite evidence only.

@@ -1,0 +1,104 @@
+# Exact pair-body dilation by an arbitrary two-sided exterior ancestor chain
+
+Let B be any nonempty actual finite strict-stage stock of unit roots,
+S_0(B)=D12(B) its positive integer role1/2 pair degree body. Let
+A=(x_1,…,x_k) be an F0-chain, ordered by increasing a and decreasing c,
+every member F0-dominating every B root. Suppose each d_x in A lies
+strictly outside the closed interval of B's d scores. Both exterior
+sides may occur, in arbitrary interleaving order along A.
+
+**Theorem.** For every prefix A_t, including the full chain,
+
+ |D12(B+A_t) \ D12(B)| ≥ t.                                  (1)
+
+If B had a valid pair coloring in its actual pair lists, this gives
+a valid coloring after adding the whole ancestor chain: each x_t can
+receive a distinct new color from D12(B+A_t)\D12(B). Thus the true unit
+plane count follows for the enlarged stock whenever the starting
+stock is pair-colorable. No assumption is made that each new
+ancestor's d is outside all *previous ancestors'* d range, nor that
+B is a tree or a single F-chain.
+
+## Proof of (1)
+
+Fix a nonempty prefix and write simply A. Let A_- be its roots with
+d below all B scores, A_+ its roots with d above all B scores.
+Let p be the maximum length of a decreasing-d subsequence of A_-
+in the given F-order, q the maximum length of an increasing-d
+subsequence of A_+ in that order. When either set is empty its
+maximum is zero. Reversing the first sequence gives a role1 chain
+with c,d increasing; the second is a role2 chain with d,a increasing.
+
+Take any positive pair cell (y,z) of B. Choose two ordinary
+nonempty chains meeting their pair levels at some shared d cut.
+Prepend the chosen p-chain from A_- to the role1 chain in B:
+both its coordinates c,d are lower than those of every B member.
+This changes neither the last chain d nor the shared cut constraint.
+Append the chosen q-chain from A_+ to the role2 chain in B:
+its d,a are both higher than B's. This changes neither the first
+chain d nor the shared cut constraint. These two extensions are
+simultaneously legal, including p or q zero, so the enlarged pair
+projection contains (y+p,z+q), and by down-closedness all the
+integer offsets in [0,p]×[0,q]. Actual plane pair extension is
+valid because both chains remain nonempty.
+
+Put D=D12(B) and let W,H be its positive integer width and height.
+Write D^+=D+[0,p]×[0,q] for integer Minkowski addition, retaining
+the positive cells (the offset sets include zero). First extending
+horizontally adds exactly p cells on each of H nonempty rows.
+The new width is W+p; extending vertically then adds exactly q
+cells in each of W+p nonempty columns. Both steps preserve the
+downset, including all edge rows/columns. Thus
+
+ |D^+\D| = pH+qW+pq.                                        (2)
+
+Also D12(A) is contained in the enlarged body, since one can keep
+its own pair cut. Its area is at least |A| by the reverse two-role
+rank injection for a single F-chain. More importantly it is contained
+in the strip union
+
+   { y≤p } ∪ { z≤q }.                                        (3)
+
+Indeed choose any d cut supporting its positive pair cell.
+For a cut at or below a fixed value strictly between B's minimum
+and maximum d (or that single value if B singleton), the eligible
+role1 chain uses only A_- and has weight at most p. For a cut above
+that value the eligible role2 chain uses only A_+ and has weight at
+most q. Strict exterior A scores ensure all equality cases fit.
+This remains valid if one of the strips is empty.
+
+The entire D^+ is contained in the W+p by H+q bounding rectangle.
+The integer-cell count of the intersection of this rectangle with
+(3) is
+
+ p(H+q)+q(W+p)−pq = pH+qW+pq.                                (4)
+
+Here p≤W+p, q≤H+q, and their strip intersection has exactly pq cells,
+including when p or q is zero. Hence D12(A)∩D^+ has at most the
+value in (2). The enlarged projection contains D^+∪D12(A).
+Its number of cells outside D is at least
+
+ |D^+\D|+|D12(A)\D^+|
+ ≥ |D12(A)∩D^+|+|D12(A)\D^+|
+ = |D12(A)| ≥ |A|,
+
+proving the theorem. The argument applies unchanged to every prefix.
+
+For colorability, retain B's legal colors in its original lists:
+the same cuts remain eligible on addition. Every pair cell of
+B+A_t is individually available to x_t as a role0 singleton
+by pair extension and x_t dominating all roots of that prefix
+stock. At step t choose any of the ≥t extra colors outside D12(B)
+not among the t-1 already assigned ancestor colors. The all-B
+colors are inside D12(B); ancestry conflicts are all resolved.
+No changes to B's assignment are necessary. The canonical-pair
+height argument gives the unit plane count.
+
+## Boundaries
+
+The theorem concerns unit integer degree cells; no continuum
+weighted ancestor assertion is deduced here. B may have arbitrary
+geometry. A must dominate all of B in the fixed F-role and every
+A d value must lie strictly outside the original B interval.
+Allowing arbitrary inside values is the separate open full-tree
+mandatory-growth target.

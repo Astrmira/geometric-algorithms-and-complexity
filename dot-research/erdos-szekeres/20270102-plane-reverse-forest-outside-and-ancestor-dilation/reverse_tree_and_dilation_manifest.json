@@ -1,0 +1,33 @@
+{
+  "files": {
+    "outside_ancestor_chain_dilation_native.py": {
+      "bytes": 8341,
+      "sha256": "0b9b7d0e469e185f82ea4fc91b5255fdfc61f2891f80dca04e66487bada699e3"
+    },
+    "outside_ancestor_chain_dilation_native_result.txt": {
+      "bytes": 226,
+      "sha256": "48201e4b87dafe3eed52835f1688ddef39f0230bd26baef0717fb787eef81d58"
+    },
+    "outside_ancestor_chain_dilation_proof.txt": {
+      "bytes": 5012,
+      "sha256": "a07767a44c6304062352c50a6c9563af3447c2d51d9a4ba345b3d611970325c5"
+    },
+    "reverse_tree_outside_mandatory_native.py": {
+      "bytes": 8876,
+      "sha256": "a7c95b365ade7a54b0932fa6b881af7d680c1e530bff5265af6457f0e7fc7391"
+    },
+    "reverse_tree_outside_mandatory_native_result.txt": {
+      "bytes": 289,
+      "sha256": "73ee5184f77f642768fe9a162577811c4154bf6df9b2d8d743757c026f64c7fc"
+    },
+    "reverse_tree_outside_mandatory_proof.txt": {
+      "bytes": 7928,
+      "sha256": "32a8ead8b7083941b4fe36508c7bc82168ff0c08e828ff7aa67b629d0e336de1"
+    }
+  },
+  "replay": [
+    "python reverse_tree_outside_mandatory_native.py",
+    "python outside_ancestor_chain_dilation_native.py"
+  ],
+  "scope": "unit outside-range reverse F forests with conditional inside-child slack; arbitrary two-sided exterior F ancestor batch dilation; unrestricted tree growth conjecture remains open"
+}
