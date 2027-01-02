@@ -1,0 +1,1 @@
+[Proof](run_resource_theorem.md) and root exact replay. Genuine thin source slab and one guard per disallowed run; all 43680 virtual and 3×41664 fixed-old facet orientations and complete gap exclusions independently MATCH. Universal two-carrier link resource exponential rate is exactly one, using prior block-sign lower bound. Not ES or unrestricted zero-carrier universality.

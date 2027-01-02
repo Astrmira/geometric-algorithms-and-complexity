@@ -1,0 +1,1 @@
+[Proof](antichain_tour.md). Root reviewed Johnson radius-one packing, tree tour and Sperner bound. Gives universal two-carrier old-label upper O(2^m/sqrt(m)), within O(m²) of the prior polynomial-factor lower bound.

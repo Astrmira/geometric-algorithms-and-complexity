@@ -1,0 +1,39 @@
+{
+  "schema": "two-carrier-link-run-resource-v1",
+  "scope": "arbitrary K link of two shared carriers; reduced old bound 21+12m+2 sum zero-runs; universal <=2^m+14m+20; exact exponential rate; not one/zero auxiliary universality or ES closure",
+  "dependencies": {
+    "two_carrier_manifest_sha256": "f088196650296d6bbc46776b6fe2ce5d584a89d5a390190eb773231392d0925b",
+    "block_sign_count_manifest_sha256": "0501587a67d2aa5657eaa9b7d3eeec7c45b795f7a8d368c983490a03fe11d5c0"
+  },
+  "replay": "python verify_run.py",
+  "files": {
+    "run_resource_theorem.md": {
+      "bytes": 18186,
+      "sha256": "1a34fdff280f2af9199f3d2c6cc3f9ca8e5516dd4781c8aad66183d77f495dc7"
+    },
+    "search.py": {
+      "bytes": 6581,
+      "sha256": "4fa42c35bbbfac909b078f55284279fbcff37d3367f4d8bc482c47976d5a7fba"
+    },
+    "stock.json": {
+      "bytes": 13073,
+      "sha256": "cc53c30238ac149e7fcd24057e375ccb631d591b8879877e3160a0bee78435af"
+    },
+    "search.log": {
+      "bytes": 225,
+      "sha256": "4e2ab924e995b0ce6cde305b42620bafc40948f231e200a318684527d898981e"
+    },
+    "verify_run.py": {
+      "bytes": 7069,
+      "sha256": "baba9a35837b6de8038d916244d56a52d85cfc2e3be9379c1fb5773c811ff376"
+    },
+    "results.json": {
+      "bytes": 1632,
+      "sha256": "eff3e129aa3c94f60dc19d9f096f570b2739e3edca8e64d34af05e917791e740"
+    },
+    "replay_run.txt": {
+      "bytes": 1710,
+      "sha256": "e8800cbd0a0bbe592e3c25cf1c0ad9fc13f3f040b6686db006b084494f5ab446"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+[Proof](proof.md). Root exact symbolic grouped census MATCH. New actual convex side-debt constraints reduce the finite role/deficit relaxation from 73,677,746,739 to 9,117,657,334 signatures; these are nongeometric necessary-signature counts, not proved actual stock exclusions or geometric counterexamples.

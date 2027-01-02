@@ -1,0 +1,31 @@
+{
+  "title": "Actual weighted H-chain frame and completely finite large-b necessary model",
+  "scope": "ordinary A=a3,d2; b>=40 finite necessary frame exclusion problem. No reconstruction/full W claim. General H macro expansion applies arbitrary parameters.",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "38c2d098efd0140d014680515cb1d22d5aa2828b8f222709296231bf1cce3d34",
+      "bytes": 22716
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "a3373738e3f655d442e65281612d012fd04dae029091bab2bced467eba649c41",
+      "bytes": 22484
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "dc21cd032ae88e48a289905007034da3fd9385b5d5ec4c1f969118fedc9ad332",
+      "bytes": 1898
+    },
+    "native.json": {
+      "path": "native.json",
+      "sha256": "37afe54f6f94dd8bce307166d17ba880e85f3d83f8e0af549eae7766b6cf134e",
+      "bytes": 1912
+    }
+  },
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "native": "36 canonical+22 ladders+2376 random+40 near-equality; 19,323 original points, 17,061 frame points, 964 macros; all observed summed bounds <=W"
+}

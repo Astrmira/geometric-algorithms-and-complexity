@@ -1,0 +1,92 @@
+{
+  "base": {
+    "Y0": [
+      "7",
+      "-14"
+    ],
+    "Y_u": [
+      "-15",
+      "46"
+    ],
+    "Y_v": [
+      "-10",
+      "28"
+    ],
+    "Y_uu": [
+      "85",
+      "-262"
+    ],
+    "jacobian": 40,
+    "signed_curvature_numerator": 20
+  },
+  "old": 60,
+  "new": 5,
+  "virtual_full_triples": 43680,
+  "facet_triples": [
+    41664,
+    41664,
+    41664
+  ],
+  "slab_width": "1/1000000000000000000000000000000",
+  "run_guards": 3,
+  "proofs": [
+    {
+      "label": 0,
+      "disallowed_run": 2,
+      "uniform_y_error_x": 2.5217705019783628e-20,
+      "uniform_y_error_y": 6.304054117043117e-20,
+      "source_u_interval": [
+        "1/20000",
+        "10000000000000000000000000000001/100000000000000000000000000000000000"
+      ],
+      "bernstein_max_display": -8.155922364825377e-17
+    },
+    {
+      "label": 1,
+      "disallowed_run": 1,
+      "uniform_y_error_x": 2.460112958668189e-20,
+      "uniform_y_error_y": 6.260397033006529e-20,
+      "source_u_interval": [
+        "-1/20000",
+        "1/20000"
+      ],
+      "bernstein_max_display": -3.635639589764712e-16
+    },
+    {
+      "label": 2,
+      "disallowed_run": 0,
+      "uniform_y_error_x": 2.6048582455299565e-20,
+      "uniform_y_error_y": 6.328495407726517e-20,
+      "source_u_interval": [
+        "-10000000000000000000000000000001/100000000000000000000000000000000000",
+        "-1/20000"
+      ],
+      "bernstein_max_display": -4.276296985890054e-16
+    }
+  ],
+  "link_faces": [
+    [],
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}
+MATCH exact thin-slab run-guard link full target, facets, entire source cover

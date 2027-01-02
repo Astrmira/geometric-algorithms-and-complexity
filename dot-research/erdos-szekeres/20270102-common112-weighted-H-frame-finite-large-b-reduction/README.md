@@ -1,0 +1,1 @@
+[Proof](proof.md). Root exact replay MATCH 36 canonical,22 ladders,2376 random valid,40 near-equality actual stocks,19323 source points. Any large-b original A=a=3,d=2 overweight stock yields the finite necessary weighted frame with b eliminated (b≥40). Not a full exclusion, not an original physical reconstruction from a valid frame.
