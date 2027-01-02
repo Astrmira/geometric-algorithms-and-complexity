@@ -1,0 +1,1 @@
+Root replay PASS: 12 abstract signatures with exact strict product contradictions and 16 integer deletion realizations (1920 determinant evaluations); one eleven-label example has all eleven single deletions directly realized. Existing quartet guards do not suffice. No original ES resolution.
