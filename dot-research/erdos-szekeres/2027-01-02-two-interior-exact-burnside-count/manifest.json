@@ -1,0 +1,22 @@
+{
+  "title": "Exact Burnside enumeration of order types with exactly two interior points, both orientations",
+  "files": {
+    "proof.md": {
+      "bytes": 15024,
+      "sha256": "1f6bb5139fac7bc025e7f06c45154f564720bf70f8fa6681f55e96289986e3c2"
+    },
+    "check.py": {
+      "bytes": 2415,
+      "sha256": "82bad1147779d487000965068df71d845fadb78c0e25bc9604d129fc9b3e9cd3"
+    },
+    "result.json": {
+      "bytes": 31574,
+      "sha256": "f6777a64f9431401cc6c4473a462f89f021b6f746ff12b700f1144984567087c"
+    }
+  },
+  "depends": [
+    "6f15cce65fc35873ef5382dbf822ae5979185fff6c403e9f9086fb0369866441"
+  ],
+  "scope": "Exact all-h two-inner type counts; attribution Dobbins-Lee Theorem3.3 / Cor3.4 /4.4; no three-inner or ES7 conclusion",
+  "replay": "python check.py"
+}
