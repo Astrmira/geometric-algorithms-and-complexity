@@ -1,0 +1,1 @@
+Independent native exact JSON replay matched, structural proof inspected. Existing circle-graph coloring and permutation-splitting results explicitly attributed. No coefficient-one general direct inequality concluded.

@@ -1,0 +1,27 @@
+# A genuine integer 32-point opposite-gate no-seven stock with no proper nontrivial interior module
+
+**Theorem.** There exists an explicit actual integer-coordinate Euclidean stock of 32 points in general position, with a strict convex six-point hull, opposite hull gates H0,H3 separating all 26 interior point pairs, and no convex seven, in which **no nontrivial proper subset of the 26 interior points is a one-local module**. The sole nontrivial one-local interior module is the entire set of 26 interior points. Thus the interior stock is indecomposable by a first proper one-local module collapse, even in the actual geometric extremal-size class. This is stronger in physical scope than the preceding nonstretchable abstract module-prime examples, although the full inner set is still a module here.
+
+A one-local interior module B means that each pair of old exterior labels a,b outside B has χ(a,b,p) constant over p∈B. This requires neither identical geometric positions nor a specific metric hierarchy. It is necessary for replacing a single group by its representative while keeping all other points singleton and retaining their one-local triple signs. In this actual example the full inner set is a module because all 26 interiors share the same strict orientation sign vector against all pairs of six hull vertices (one hull-chord cell).
+
+The same true integer 32-point stock also has no arbitrary 33rd abstract extension preserving its complete old sign table, the six-hull and opposite gates, and no convex seven. This second statement is independently proved by the compact rank-two row-prefix necessary relaxation. No universal statement about general 32-point stocks follows.
+
+## 1. Actual geometry and module absence
+
+The complete integer coordinate list and full sign table are frozen in stock.json. The discovery used actual rational one-point relocations and repeated multipoint removal/reinsertion into earlier real no-seven 32-point configurations. At every retained step all geometry remained genuinely exact; the search objective was the exact one-local module count, not a geometric clustering surrogate. The final proof uses only the frozen coordinates and independent verification, not the discovery path.
+
+The verifier first checks all 4,960 strictly signed integer determinants of the 32 points against the recorded signs; every determinant is nonzero. It verifies the six directed supporting edges H0→H1→...→H5→H0 and the opposite gate signs for every interior pair. Ordering by the H0 sign yields a strict total forward inner order; all 325 corresponding pair signs at H3 are opposite. The exact independent convex-four recursion gives convex-subset counts for sizes 0,...,7 equal to
+
+    (1,32,496,4960,17721,25241,12090,0).
+
+In particular no convex seven exists. As always in a GP planar stock, convexity of a subset is equivalent to the absence of a four-subset containing one point strictly in the triangle of the other three.
+
+Any one-local interior module must be a contiguous interval in the strict H0 inner order. If it contains p and q but misses an intermediate label r, then the exterior pair H0,r has opposite signs against p,q. For each of the 324 intervals of size at least two that are proper subsets of the 26-point inner set, the verifier finds an exterior pair and two interval members of opposite orientation signs. Thus every such interval fails the module property, and hence so does every nontrivial proper subset. The full interval of length 26 is the sole remaining module; directly comparing all six-hull pair signs confirms that every inner lies in the same hull-chord cell.
+
+This theorem rules out a universal geometric structural argument requiring a **proper** inner one-local module in every actual six-hull opposite-gate no-seven 32-point stock. It does not rule out all simultaneous coarser partitions with weaker cross-family conditions, nor does it claim that this example has no module when the entire inner set is included in the definition.
+
+## 2. Unrestricted abstract extension saturation
+
+Apply the compact rank-two row-prefix necessary single-point extension formula proved previously (manifest 88b4c35bc881d085746bad7a10fc4605a0b547282be866171e99e811e0a01673). It uses all arbitrary new pair signs, no family/clone constraint, the exact old rank-two angular row-prefix clauses, the genuine outer hull and opposite-gate signs, and the exact convex-four auxiliary definitions with one clause for every old convex six. No other extension GP or acyclic clause is needed in this refutation. The compact formula has 53,684 clauses and 5,456 variables. It is independently unsatisfiable: 14,769 proof records, 8,579 RUP additions, 0 RAT-only additions, 6,190 deletions. Thus even a purely abstract rank-three no-seven extension of this exact actual 32 stock by a 33rd point is impossible; in particular no larger gate/no-seven abstract stock can contain this complete labeled restriction.
+
+Run `python check.py` with standard-library Python and a C++17 compiler. It independently rechecks the actual integer geometry, all module candidates and no-seven property, regenerates the complete compact formula and its SHA256, and verifies the frozen gzip proof against it without any SAT solver. This is a genuine actual 32-point lower example with an exact individual saturation theorem, not a proof of the universal Erdős–Szekeres conjecture.

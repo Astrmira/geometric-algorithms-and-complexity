@@ -1,0 +1,1 @@
+Verify archive SHA, extract the evidence.tar.gz.part-00 file (a single gzip archive), run the command in manifest.json. Independent root replay reproduced all exact controls. Scope as in proof; neither a universal ES(7) upper bound nor general physical realizability is claimed.
