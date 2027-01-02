@@ -833,3 +833,11 @@
 - [20270102-ordinary-etv-downward-canonical-deck-combination-refutation](./20270102-ordinary-etv-downward-canonical-deck-combination-refutation/)
 - [20270102-plane-replacement-Hall-staircase-separation](./20270102-plane-replacement-Hall-staircase-separation/)
 - [20270102-two-direction-cup3-internal-low-hole-bound](./20270102-two-direction-cup3-internal-low-hole-bound/)
+
+## 2027-01-02 — shared deficiency budget and exact refined frame
+
+- [20270102-common112-exact-witness-refined-frame-bounded-integer-cone](./20270102-common112-exact-witness-refined-frame-bounded-integer-cone/)
+- [20270102-copoint-fractional-joint-singleton-coupling-obstruction](./20270102-copoint-fractional-joint-singleton-coupling-obstruction/)
+- [20270102-no4cap-separated-mixed-defects](./20270102-no4cap-separated-mixed-defects/)
+- [20270102-two-direction-cup3-deficient-low-transport](./20270102-two-direction-cup3-deficient-low-transport/)
+- [20270102-two-direction-cup3-joint-low-deficiency-transport](./20270102-two-direction-cup3-joint-low-deficiency-transport/)
