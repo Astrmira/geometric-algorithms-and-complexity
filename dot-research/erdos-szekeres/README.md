@@ -598,3 +598,18 @@
 - [三个抽象32全prime、任意扩张饱和](./2027-01-02-opposite-gate-three-abstract-prime32/)
 - [真实整数32无proper内部模块](./2027-01-02-real-proper-prime32-saturated/)
 - [任意最大宽源孔饱和全互补分支闭合](./2027-01-02-sector-saturated-source-all-complementary/)
+
+
+## 11:12 增补
+
+- [任意d的中轨秩区间、d列标签、统一加性界](./2027-01-02-arbitrary-middle-d-rank-interval-additive/)
+- [中央K6 h3 亏额7 m2 全闭11整分支严格证书](./2027-01-02-central-h3-d7m2-complete-all11-bdd/)
+- [真实全prime32个例任意33扩张饱和证书](./2027-01-02-genuine-real-prime32-arbitrary-extension-saturation/)
+- [真实整数全prime32无内部模块几何证据](./2027-01-02-genuine-real-prime32-geometry/)
+- [全局单参考GP及三次混合完备层](./2027-01-02-global-reference-gp-mixed-completion/)
+- [实际最优列区间Hall账本反例](./2027-01-02-no4cap-column-interval-hall/)
+- [任意费用native-row紧末前驱指数势定理](./2027-01-02-no4cap-native-row-penultimate-barrier/)
+- [尖锐邻紧锚间隙1−2^-n定理](./2027-01-02-no4cap-tight-anchor-gap-sharp/)
+- [两不可比纯源孔互补型普通对手排除](./2027-01-02-sector-incomparable-source-complement-ordinary/)
+- [两邻源孔饱和最后残余归约](./2027-01-02-sector-saturated-source-adjacent-last-residue/)
+- [满小型最大普通竞争者闭合](./2027-01-02-sector-saturated-source-full-small-maxordinary/)
