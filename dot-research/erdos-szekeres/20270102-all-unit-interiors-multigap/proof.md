@@ -1,0 +1,84 @@
+# All actual interior points unit cost, arbitrary outer x-gaps: weighted sequence inequality
+
+## Theorem
+
+For any finite actual GP planar point stock, assign arbitrary nonnegative integer costs to every true full hull vertex and cost EXACTLY ONE to every true strict interior point. With original main path_dual actual U,C,H,u,v,L(J), D(t)=max_J[L(J)-sum t], we prove sum_i 2^(-t_i)<=D(t)+1. No restrictions on count, placement, gaps or geometry of actual interior points. This is the heterogeneous unit-interior cost subfamily, not unrestricted integer fees on multiple interiors and not full dual with arbitrary costs.
+
+Dependencies: exact alternating actual gain lemma `../20270102-actual-alternating-segment-gain/proof.md` (actual triangle/quad/support+run argument; not symbolic orientation). Convex hull supporting-chain rank bounds and one-gap real repeat endpoint argument from `../20270102-one-outer-gap-unit-interior/proof.md`. Main legal integer table from original path_dual. If no interior use convex-position theorem. n0 actual hull count, k>0 actual interior count, n=n0+k. Leftmost hull endpoint colored L, rightmost U, true upper/lower remaining U/L. We give a precise global half-unit matching/actual outer loss ledger; all costs assigned to actual distinct vertices or integer level jump budgets.
+
+## 1. Ordered compressed actual levels
+
+For every actual point i let p_i=i-X_before(i) (compressed index, X counts true interior). Outer i has p_i its integer hull index; an inner point in gap after k0 outer vertices has p_i=k0+1. Set delta_i=1 for actual inner, else0. Legal actual integer E_i,S_i=E_i-t_i,D. Define
+    a_i=E_i-p_i,
+    b_i=S_i-p_i+delta_i.
+For inner t_i=1, a_i=b_i=K_i actual integer level. For outer width a_i-b_i=t_i.
+
+For any actual endpoints i<j, discard every strictly intermediate interior vertex. Remaining original outer points genuine extremes, actual endpoints genuine x-extremes, so their actual convex hull contains all remaining points. Put
+    N(i,j)=# actual original hull vertices in interval [i,j]+delta_i+delta_j.
+By actual convex subset H_ij>=N(i,j). Compressed relation N(i,j)-1=p_j-p_i+delta_i (all four endpoint types). Legal margin E_j-S_i = a_j-b_i + p_j-p_i+delta_i therefore implies b_i<=a_j. If actual H_ij>N(i,j) (gain interval), strict b_i<=a_j-1. We only use strict edge where actual geometry proved gain.
+
+Consequently actual inner K nondecreasing across all positions. Within a single outer gap p constant, any actual triple of consecutive interior points gives H>=3 while its two endpoint allowance N=2; hence K_(i+2)>=K_i+1. Thus at each integer K in a fixed gap at most two actual inner points, consecutive if both. Define **microblock** exactly maximal consecutive interior points in same outer gap at same level K. Each microblock has size1 or2. Adjacent microblocks in SAME gap must have positive level jump (distinct integer K). Adjacent microblocks in DIFFERENT gaps may same level, with one or more actual outer vertices between. Let global span M=K_last-K_first=sum J over all adjacent microblock jumps J>=0.
+
+## 2. Basic outer charges and jump budget
+
+Individual actual rank bounds from supporting hull chains:
+    a_i>=alpha_i=-1-U_before(i), b_i<=gamma_i=D-n0+L_after(i)
+(exact for bounds of modified interiors too: p after counting only outer). Define A=-1-K_first, B=K_last+n0-D. Actual first inner K>=alpha implies A<=U_before(first inner); last inner K<=gamma implies B<=L_after(last inner). A+B=n0-D-1+M.
+
+All actual outer points left of first interior satisfy b_i<=K_first, so t_i>=(A-U_before)_+. All actual outer right of last interior satisfy a_i>=K_last, so t_i>=(B-L_after)_+. Let charged left set = global first L + first A upper if A>=0 (empty if A<0), all physically before first inner. Their one-sided basic weight total1/loss A. Charged right = global last U + last B lower if B>=0, similarly after last inner, weight1/loss B. Disjoint, and every inter-block middle outer point uncharged. Base actual losses >=A_++B_+ = n0-D-1+M+eta with eta=(-A)_++(-B)_+ nonnegative integer. We can devote eta surplus to a half-charge at each global negative-threshold side, consuming <=eta (at most .5 per negative integer side).
+
+We must pay k/2 inner weight by extra outer losses plus M+eta already in basic bound. Give each **microblock of size2** two required half-charges, one toward each side; each **microblock of size1** one required half-charge choosing either side. Total charge amount C=k/2. An adjacent positive level jump J>=1 can pay the charges directed into it by its two endpoint blocks, maximum 2 half-charges=1<=J. Do not spend this jump again. Same-gap adjacent microblocks always positive jump, so a singleton touching such jump can choose it without needing actual outer slack. A pair microblock's side touching positive jump automatically paid there. Total such paid jump charges <=M. All remaining charges require actual extra outer loss or global negative surplus. We make those allocations below.
+
+## 3. Real directional margins toward outer separators
+
+If a microblock has an actual outer neighbor r after it (so this is last block in its gap):
+- Size2 actual last two h1,h2 same K: true three-point interval [h1,r] contains h2, gain H>=3>N=2. Thus a_r>=K+1. This provides genuine rightward half-charge condition.
+- Similarly size2 left end adjacent outer l gives b_l<=K-1 from true [l,h2] triangle.
+- Singleton with no positive jump available on either side must be the sole inner in its gap, actual immediate outer l,r. True interval [l,r] has three actual GP vertices, gain, b_l<=a_r-1. Incident pair ordering gives b_l<=K<=a_r. Hence at least one of actual b_l<=K-1 (left allowed) or a_r>=K+1 (right allowed). Directions can use positive jump even without slack; to choose towards a zero-jump separator require its indicated actual slack.
+
+Between two adjacent microblocks across DIFFERENT gaps with same K (zero jump), every actual outer vertex i between them has a_i>=K,b_i<=K by actual ordering. None of these outer vertices were charged in global boundary basic sets. If directed charge enters this separator from left, actual first outer neighbor has a>=K+1, t>=1, its actual loss>=.5; from right last outer b<=K-1 similarly. If separator at least two outer vertices, they are different, both charges paid at distinct vertices. If separator exactly ONE outer vertex v (call such edge VULNERABLE), one charge pays .5; two charges would force actual a_v>=K+1 and b_v<=K-1, t_v>=2, actual loss>=.75. We will avoid double charges on these edges except with a specifically independent extra .25 boundary payment. Do NOT pretend .75 covers 1 by itself.
+
+## 4. Global first/last boundary half-charge / partial
+
+Leftmost edge before all interiors, adjacent actual outer l before first microblock, K=K_first. If A<0, pay potential left half-charge from independent eta negative-threshold surplus; singleton can choose that boundary; pair its required outward charge. Analogous B<0 right. Otherwise left basic exponent f_l=(A-U_before)_+ either0 or1 because A<=U_left.
+
+If actual b_l<=K-1 and f_l=0, actual earlier b_i>=K (actually =K) gives a_l>=K and t_l>=1, extra actual loss .5; else all left b_i<=K-1, every charged-left point alpha_i>=K incurs extra unit, their total basic weight1 halves, extra .5. If f_l=1 and some left lower besides global first occurs before last upper l, that outer vertex uncharged has basic loss >=.5; we may dedicate it to boundary charge. If f_l=1 and all charged-left b_i<=K-1, their actual extra unit fees give .5 in same way. All these are independently actual extra half relative to basic left loss A. Choose full outward when needed, no other expenditure of those boundary extras.
+
+Remaining hard f_l=1 implies left prefix geometrically all upper (except colored first endpoint), whole basic left weight1; A=U_left,K=-1-A. For a repeated first size2 microblock, genuine [l,h_2] gives b_l<=K-1. If h1 below chord l,h2, true cup l,h1,h2 forces u_h2>=2 vs basic left lower count1, hence actual K_h2>=K+1 impossible repeated level. Therefore h1 above lr-type chord; all left upper slopes toward h1 are >=s(l,h1); by same actual separating line as one-gap proof every interval [i,h2] fully convex, requiring all left b_i<=K-1. So required FIRST pair outward half always fully paid. If ordinary size2 side touches jump instead no need this argument. Right repeated-last symmetric.
+
+If global FIRST is singleton, may choose outward if any full half above certified. If not and it touches positive jump inward, choose jump. Remaining case singleton sole gap, actual l,h,r. If b_l=K, strict gain edge forces a_r>=K+1, singleton hard forced right. If b_l<=K-1 and no full boundary half certified, necessarily f_l=1 hard all-upper and actual t_l>=2 vs base1: independent extra loss >=.25 at charged actual l. This is PARTIAL boundary, not full half. Show inward allowed: if h below chord lr, real cup l,h,r gives u_r>=2 vs baseline left lower count1; p_r=k0+1, K=-k0 so a_r>=K+1. If h above chord, every interval [i,r] full via same separating line from upper left; if a_r=K then all left b_i<=K-1, would certify full half contrary to partial. Hence a_r>=K+1. Mark singleton forced inward, reserve its actual extra .25 for at most one later vulnerable collision. Do not use that .25 in any full boundary/other payment. Right global singleton symmetric.
+
+If a global boundary singleton is the only block (no other interior), earlier single-interior theorem suffices; if there are two global partial sides, they are distinct actual outer vertex loss sources because cluster nonempty and first/last outer sides separated. In every case a singleton has some permitted direction. No uncharged middle separator loss claimed for global boundary. The base charged sets lie only before first inner/after last inner; thus actual extra boundary loss is independent of every middle-separator actual loss.
+
+## 5. No hard inversion in a vulnerable component
+
+Consider maximal connected chain of microblocks whose intervening edges are VULNERABLE (zero jump, exactly one outer separator). All blocks therein same actual level K. Pair block fixed both directions; singleton chooses one of permitted L/R. At boundaries outside component, a positive jump allows paying that direction, a longer zero-jump separator allows that direction iff actual outer slack as above (charges at distinct outer endpoints); global boundary as Section4. A singleton forced inward because ordinary exterior slack absent is HARD directional if its exterior actual neighbor satisfies b_l=K for forced-R or a_r=K for forced-L. A global PARTIAL boundary singleton may be forced inward despite exterior slack (not HARD), with independent extra .25 recorded. A pair's R obligation and L obligation each HARD. A singleton interior of component has actual nearest l,r and at least one slack; if forced R then b_l=K, if forced L then a_r=K. A singleton of a single component block adjacent to jump may orient freely into jump. No singleton forced direction without an actual reason above.
+
+Claim: no HARD R-direction block can precede a distinct HARD L-direction block in same component. If so take minimal inverted pair, with all blocks between flexible size1 (any intermediate pair or hard direction would shorten). Each intermediate singleton occupies entire actual outer gap (both adjacent vulnerable edges) and exactly one separating actual outer between blocks. 
+- Left endpoint block pair: because right vulnerable edge, it is the last two actual inner vertices in its gap, both K. Take those two as a,x1 of alternating lemma (a actual interior endpoint).
+- Left endpoint HARD R singleton: actual outer neighbor a to its left has b_a=K, take it as boundary a and singleton as x1.
+- Right endpoint pair similarly take first two actual inner x_m,b both K.
+- Right endpoint HARD L singleton: actual outer b on its right has a_b=K.
+All alternating x's interior, true separating v's original outer, no other actual points in this segment. All modified levels of actual interior endpoints in T of lemma equal K. Any outer boundary a if used has b_a=K and only appears as LEFT endpoint; outer b if used has a_b=K and only RIGHT. Thus for every T endpoint pair i<j, actual a_j-b_i=0; original legal H<=N(i,j) by Section1. This contradicts independently proved ACTUAL alternating gain lemma. Therefore claimed hard inversion impossible, including pair-pair conflicts. No symbolic geometry used in matching.
+
+## 6. Assign all directions, at most one collision per independent partial boundary
+
+In each vulnerable component, without partial boundary endpoints, hard singleton directions are monotone L...R (forbidden R before later L). At most one pair (two would hard-invert). If pair exists, all hard singles left of it L, all hard to its right R; choose every flexible singleton left of pair L, right R. Pair uses both. This creates no inward RL collision on any vulnerable edge. If no pair, choose a monotone L...R orientation satisfying hard singles (flexible can choose either). No collision. Allowed outward boundary directions are respected: if singleton forced because outward unavailable follows hard rule; flexible genuinely allowed both.
+
+A global partial boundary singleton is temporarily ignored when orienting the rest of its component as above (at most two partials in entire stock, at global ends and size1). If its actual inward direction absent? Section4 proved it is available. Put it back forced inward. At most one vulnerable edge incident to it; this creates at most one collision per partial. If both partials incident to same vulnerable edge (two-block component), exactly one collision and two available independent partial quarter losses; use at most one. If component single block no vulnerable edge, its inward direction handled by positive jump or longer real separator, so no collision. If stock consists only one inner singleton, earlier one-interior theorem covers, or Section4 geometry direct; no two-sided conflicting force. For longer stock global boundary partial loss on left actual outer l and/or right actual outer r is independent (physically outside all inter-block separator vertices and relative own disjoint charged basic sets). Thus every remaining collision can be matched injectively to a recorded actual independent extra .25 (the partial endpoint that caused it). At collision actual sole v already verified t_v>=2 gives .75, plus its own assigned independent boundary quarter supplies actual 1. No claiming both full .5 from same outer point. Do not use a partial boundary's quarter in any other charge. If a partial causes no collision, ignore its extra loss.
+
+Each block's assigned direction obeys its actually available side or actual positive jump/negative-threshold boundary budget. Every jump covers <=2 half-charges, <=1<=J. Every zero-jump nonvulnerable separator has distinct outer endpoints for incoming two directions, actual additional loss .5 each. Every vulnerable single charge actual .5, double charge .75+.25 from independent partial. Each global full boundary pays .5 from actual excess beyond own disjoint basic charge; each negative threshold used <=.5 of its integer η, never again. Thus each actual outer extra loss assigned at most once, and repeated per-vertex costs either used as single actual >=.5 or collision >=.75, not both ordinary full charges. All k half-charges paid.
+
+## 7. Conservation
+
+Outer actual loss >= (A+B+eta) plus actual extra losses accounted. Let C=k/2 total inner charges, J_paid<=M from level jumps, negative_paid<=eta, the rest paid by independently justified actual outer extra loss (collisions use exact combined .75+.25). Hence
+
+    n0-W_out >= A+B+eta + C-J_paid-negative_paid
+              >= n0-D-1+M + C-M
+              = n0-D-1 + k/2.
+
+Therefore W_out+k/2<=D+1. No loss of actual inner point count and no fake ordinal geometry in matching. The proof assumes every actual strict interior fee is precisely1; mixed zero/positive or >1 interiors need further modified interval width/degree argument. Outer costs arbitrary nonnegative integers.
+
+## Independent exact controls
+
+`verify.js` generates actual GP parabola convex outer hull, 0..3 genuinely internal points sampled in each actual outer x-gap, exact internal vertical ranges and all collinear/duplicate-x cases rejected. All actual inner fees1, outer costs 0..3 exhaustive for n0<=4 or 512 seeded 0..7 vectors otherwise. Actual H by exact integer cup/cap pair-state dynamic program, actual u/v and original D scan; compare BigInt dyadic W exactly. 1,016 actual multi-gap stocks (outer n0=3..9, max inner17) and 512,512 heterogeneous tables, all pass. Alternating lemma has separate exact 20,320-stock/757,440-pair geometric control. Finite controls not the matching proof.
