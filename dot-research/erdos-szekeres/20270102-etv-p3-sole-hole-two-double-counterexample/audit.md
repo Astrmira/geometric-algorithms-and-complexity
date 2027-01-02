@@ -1,0 +1,1 @@
+Both original and separately written root exact BigInt replays match all 286 strict orientations, min determinant88701371, p=q3, chi5, 8191 nonempty subsets and exact boundary inventory (sole row hole320, complete columns, doubles100 and220, two missing middles). Refutes p=2 strong d<=1 extension to p=3 only, not d−m<=1/ordinary ETV or ES.

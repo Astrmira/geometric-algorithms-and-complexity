@@ -1,0 +1,21 @@
+{
+  "kind": "Actual geometric counterexample to d<=1 for sole row hole, p=q=3",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "647657ed1c00f46ba567ecd91b5d676a629493a291aab59123381ffa502dc0b6",
+      "bytes": 3173
+    },
+    {
+      "path": "verify.js",
+      "sha256": "007425b5b05ab476168f86a5374aa43540742053acefe07b31cada0a41e90b46",
+      "bytes": 2758
+    },
+    {
+      "path": "results.json",
+      "sha256": "aa6e6e6d50e5b020449312e89cd4747b6c4b65745c5327b58f3c52a9438257ae",
+      "bytes": 967
+    }
+  ],
+  "replay": "node verify.js"
+}
