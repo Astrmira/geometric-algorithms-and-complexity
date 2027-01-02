@@ -1,6 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
 > **2027-01-02 审计更正：** [no4cap 类型定义及依赖审计](./20270102-no4cap-type-definition-correction-audit/) 提供真实几何反例。五份较早的长零锚链／信用势资料已加 CORRECTION.md：撤回其自动几何充分性，只保留逐项实际核验时的条件性结论。最新半单位界、单缺位和混合双缺位定理的实际转折证明仍保留。完整 ES 与 W 未被这些反例否定。
+> **后续进展：** [完整更正版两缺位定理](./20270102-no4cap-complete-corrected-two-vacancy-theorem/) 已独立复查并证明全部 n1≥2D 的情形；444,023 次实际聚合复算完全一致。该结论不依赖被撤回的长零锚杯链推断。
+
 
 
 **状态（2027-01-02 07:15 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
@@ -793,3 +795,19 @@
 - [20270102-sector-inversion-matching-virtual-sweep-obstruction](./20270102-sector-inversion-matching-virtual-sweep-obstruction/)
 - [20270102-sector-terminal-negative-pair-arbitrary-recoloring-obstruction](./20270102-sector-terminal-negative-pair-arbitrary-recoloring-obstruction/)
 - [20270102-six-orientation-endpoint-choice-refuted](./20270102-six-orientation-endpoint-choice-refuted/)
+
+## 2027-01-02 — equivalences, corrected full finite-fee class, and further exact structural work
+
+- [20270102-common11d-global-H-words-critical-diagonal-cut](./20270102-common11d-global-H-words-critical-diagonal-cut/)
+- [20270102-no4cap-complete-corrected-two-vacancy-theorem](./20270102-no4cap-complete-corrected-two-vacancy-theorem/)
+- [20270102-ordinary-etv-arbitrary-rank-partition-refuted](./20270102-ordinary-etv-arbitrary-rank-partition-refuted/)
+- [20270102-ordinary-etv-rank-grade-split-obstructions](./20270102-ordinary-etv-rank-grade-split-obstructions/)
+- [20270102-ordinary-etv-rank-word-deletion-decomposable-theorem](./20270102-ordinary-etv-rank-word-deletion-decomposable-theorem/)
+- [20270102-ordinary-etv-rank-word-deletion-hall-conjecture](./20270102-ordinary-etv-rank-word-deletion-hall-conjecture/)
+- [20270102-plane-single-deletion-volume-rigidity-counterexample](./20270102-plane-single-deletion-volume-rigidity-counterexample/)
+- [20270102-plane-unit-replacement-Hall-equivalence](./20270102-plane-unit-replacement-Hall-equivalence/)
+- [20270102-plane-unit-weighted-equivalence-safe-clone-contraction](./20270102-plane-unit-weighted-equivalence-safe-clone-contraction/)
+- [20270102-plane-weight-chamber-extremal-lattice-obstruction](./20270102-plane-weight-chamber-extremal-lattice-obstruction/)
+- [20270102-relative-realization-link-universality-two-shared-labels](./20270102-relative-realization-link-universality-two-shared-labels/)
+- [20270102-sector-arbitrary-b-single-wide-min-sharp](./20270102-sector-arbitrary-b-single-wide-min-sharp/)
+- [20270102-sector-initial-bank-full-first-column-sharp](./20270102-sector-initial-bank-full-first-column-sharp/)
