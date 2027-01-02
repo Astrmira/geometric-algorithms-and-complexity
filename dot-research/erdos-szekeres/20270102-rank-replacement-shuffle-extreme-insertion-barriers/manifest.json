@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    "fddb42e94e86446739418a10e3c61f27f916382a2b0fb26658f0f04325f2e909",
+    "091ea78aeef405077f62965a7b331b30abc59cffc765c356378ef59c502f0d7d"
+  ],
+  "files": {
+    "native_v2.py": {
+      "bytes": 6155,
+      "sha256": "0c39ad2f2ed20603c91008bfdcadf78390f5a1a7d6d721aadc30edc21a01354f"
+    },
+    "native_v2_result.txt": {
+      "bytes": 272,
+      "sha256": "108ea2459a5de28d9c6cc5723afc284aaa72b80af4108c04dfb4b769bbfa0216"
+    },
+    "proof_v2.md": {
+      "bytes": 12991,
+      "sha256": "f4457cf0008a4ebaa90d08c8088b0cf36773f4554eb14fae11b3f25ca67c3bc2"
+    }
+  },
+  "note": "Only v2 matching pairs with A index,B index are frozen; earlier exploratory files accidentally transposed two indices. All v2 exact controls passed.",
+  "replay": "python -B native_v2.py | diff -u native_v2_result.txt -",
+  "scope": "exact sufficient rank replacement submodel; full physical valid witness and counterexamples to preserving a whole side and rank replacement; no global shape-union counterexample",
+  "title": "Four-rank exact replacement shuffle, extreme-insertion interval bridge and two barriers"
+}
