@@ -1,0 +1,1 @@
+Root reviewed exact arrangement and boundary monotonicity of fixed partner fibers. Independent complete replay MATCH: 12 legal samples, minimum H increment 1, versus separate earlier cost2 contrast with H unchanged. No count counterexample and no conditional low-H neutrality result.
