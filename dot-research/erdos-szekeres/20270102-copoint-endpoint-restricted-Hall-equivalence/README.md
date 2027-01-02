@@ -1,0 +1,1 @@
+Independent root proof review and exact checker replay 2027-01-02 matched all 600 actual integer stocks, 2,907 restricted matrices, and 161,456 endpoint-neighborhood inequalities. The terminal upset formulation is equivalent to the direct unit count; universal bound on capacities remains open.

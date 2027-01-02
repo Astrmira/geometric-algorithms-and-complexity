@@ -1,0 +1,1 @@
+Root proof review and independent replay matched the exact grouped finite-role counts. The 1,625,780,724 residual deficit signatures are necessary nongeometric configurations, not physical point sets. The complete W case is open.

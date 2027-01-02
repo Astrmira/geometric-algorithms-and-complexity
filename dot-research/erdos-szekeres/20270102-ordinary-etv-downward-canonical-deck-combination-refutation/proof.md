@@ -1,0 +1,13 @@
+# A physical 64-point obstruction to combining downward type transport with the fixed split decoder
+
+The earlier split-box decoder is a bijection f from all allowed small-box ideals (width+height≤L+1, L=n−2) to the length-L output words of the ordinary rank deletion Hall conjecture. One tempting stronger proof principle is to match each actual input type D to a distinct such small-box ideal E⊆D, while insisting that the particular canonical output f(E) is a subsequence of D's original boundary word. This would combine monotone Young-lattice transport with raw-word assignment. We now show that this combined requirement is false on a genuine sharp physical stock even though each component requirement is separately feasible.
+
+Use the m=6,x=1,k=8 instance of the exact physical Baek–Balko M-blowup controls in the preceding packet `ordinary-etv-baek-balko-M-blowup-deletion-hall-controls`. It is an actual strict GP stock of 64 labels with p=q=6 and exact maximum convex size7, independently regenerated and checked there. Its coordinate SHA-256 and exact original outgoing rank words are frozen in input.json, drawn literally from that replay; the physical source generator and full raw Hall permutation remain in that earlier packet. This is not an abstract family search.
+
+Let L=6, and let T be the full 64-element allowed small-box family in [6]×[6] (bounding sum≤7). Compute its bijective f by the earlier split decoder. Form the constrained bipartite graph with an edge from original D_i to E∈T exactly when E⊆D_i and f(E) is a subsequence of its particular rank word. Then the following 49 original labels have only 48 distinct candidate outputs (zero-based original x indices):
+
+7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,28,31,33,34,35,36,37,38,39,40,42,43,44,45,46,47,48,49,50,51,53,54,55,56,59,60,61,62,63.
+
+The exact 48-element neighbor list is saved by the independent verifier. This is a Hall deficiency certificate in the stated constrained graph. Its maximum matching is 63.
+
+For strict separation, the checker also verifies that (i) the ordinary raw deletion graph has a complete matching of all 64, using the saved physical packet's explicit decoded words, and (ii) the pure downward relation E⊆D_i, without demanding that f(E) be a subsequence, also admits a complete matching of all 64. The obstruction comes specifically from coupling the monotone transport to this fixed decoder. It does not refute raw deletion Hall, does not refute pure downward transport, and does not rule out a different bijection f or a nonmonotone repair. It demonstrates why a proof must keep geometric and coding constraints coordinated rather than prove two individually feasible matchings and assume compatibility.

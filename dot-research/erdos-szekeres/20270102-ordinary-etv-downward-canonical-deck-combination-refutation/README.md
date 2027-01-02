@@ -1,0 +1,1 @@
+Independent root verifier reproduced maximum combined matching 63 (49 labels, 48 neighbors), raw and downward-only matchings 64. Physical M64 source was separately verified previously; this refutes only the coupled graph with fixed decoder, not raw Hall.

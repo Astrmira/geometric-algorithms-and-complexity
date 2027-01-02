@@ -1,0 +1,1 @@
+Root proof review: exact conditional weak-gap reset with a real saturated predecessor and native-gap fallback, based on earlier corrected double-record framework. No arbitrary long zero-anchor cup or full consecutive weak-defect closure is claimed.
