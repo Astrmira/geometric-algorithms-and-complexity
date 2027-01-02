@@ -1,0 +1,49 @@
+# Saturation of a full B-only census and of a complete extra-cap outgoing census
+
+Two exact scoped cardinality theorems for the d1 sector. Let F=binom(a+b,a). The first holds without the extra ordinary cap bound; the second uses that bound. They do not solve the general sector cardinality inequality when outgoing types are missing.
+
+The stock consists of finite distinct X,Y GP points, with maximum ordinary X-cup length ≤a edges, maximum Y-cup (Y order, X as height) ≤b edges, and largest convex subset ≤a+b vertices. B means positive X-slope, C negative. In the d1 case all C-chains are strict caps (since any two consecutive C slopes cannot increase). A C-source in the statements below means a label with at least one outgoing C edge, not necessarily a pure source; C-target likewise means at least one incoming C edge.
+
+A label's outgoing B ideal O_p is the downclosure of the exact pair of longest B-only cup/cap lengths starting with each particular outgoing B edge. It lies in [a]×[b]. For any B edge p→q, its pair belongs to O_p\\O_q, by comparing its slope to the slope witnessing hypothetical membership at q. Thus B-related labels have distinct types. If p has a C incoming edge, a B cup of length a from p could prepend that negative edge, impossible; hence O_p has width≤a−1. If p has a C outgoing edge, a B cap of length b from p could prepend its reverse C edge in Y-order to get a Y-cup length b+1, impossible; hence O_p height≤b−1. In particular any two equal-type labels are C-related and their common type is small in [a−1]×[b−1].
+
+The trivial a≤1 or b≤1 cases follow by the stock being a full cap in one view (or at most one point if one bound is zero). Below a,b≥2.
+
+## 1. A strengthened canonical ladder statement
+
+Consider a small ideal D, encoded by nonincreasing row widths d_1,...,d_(b−1), and padded with top row zero in the full grid. Define its corresponding outer type W by row widths
+    (h_1,...,h_b)=(a,d_1+1,...,d_(b−1)+1).
+The usual own-inner canonical cap ladder from W down to D removes rows in top-to-bottom order, setting each to its final D width. Every step is strict. Its cup-coordinate differences are nondecreasing in the sense max(previous)≤min(next), because h_(c+1)=d_c+1. The transposed canonical cup ladder uses column-height changes and the analogous cap-coordinate condition. These ladder formulas are the already established C5 full-rank-boundary-dual and our nested-path normal form.
+
+All vertices on the cap ladder other than its final D endpoint have full width a. They cannot have any C incoming, so are pairwise B and their X order is forced by strict decreasing inclusion (a reversed B pair would have its rank in the empty difference). The rank-coordinate intervals force the consecutive turns of their chain to be strict cap turns: a cup turn would extend the preceding outgoing cup rank beyond the next.
+
+**New extension of the endpoint argument:** Let p be any label of type D, not necessarily a pure C-source. If every type on that canonical cap ladder is occupied, choose actual labels for all the other types. Its penultimate label P has width a and O_P strictly contains D. Necessarily P precedes p in X: if p precedes P and the pair is B, its separating rank would lie in D\\O_P=empty; if it is C, P has a C incoming edge, also impossible. The last edge P→p may be B or C. If B, the same interval condition applies and proves the final cap turn. If C, its negative slope is automatically smaller than the preceding B edge's positive slope, also a strict cap turn. Thus there is a genuine **whole ordinary X-cap of b edges from the actual outer W to p**, regardless of incoming C at p. Its last edge need not be B. This permits actual mixed endpoint labels unavailable in the prior S+W-only ladder theorem.
+
+For the transposed cup ladder, every label except its final D endpoint has full height b, so no C outgoing; they are pairwise B in the forced order. Suppose the final label q of type D has **no C outgoing edge**. The penultimate P has height b; if q precedes P, their pair cannot be C (q has no C outgoing), nor B by reversed inclusion. So P precedes q, and P→q cannot be C because P has no C outgoing. The ordinary interval condition then gives a genuine B-only cup of a edges from the same actual outer W to q. We do not assert this endpoint conclusion for arbitrary mixed q.
+
+## 2. Full ordinary B-only census is saturated even against C additions
+
+**Theorem A.** Any sector stock containing a B-only substock P_0 with F labels has no further labels. In particular a sector whose C inversion graph has vertex-cover number at most one satisfies n≤F. This also applies without an additional whole-cap bound; d1 on the extracted substock with one added label is automatic.
+
+Suppose z is an extra label and consider P_0∪{z}. The B-only ordinary cup-cap theorem implies that P_0's outgoing ideals exhaust every ideal in [a]×[b] exactly once. After insertion, the enlarged outgoing B ideals of the old labels are still distinct, by B separation, and in the same rectangular grid of F ideals. Therefore they still exhaust it. Every old ideal only grows under adding a point. The sums of their sizes before and after are both the sum of sizes of all grid ideals. Termwise monotonicity forces exact pointwise equality (not merely equality of the multiset).
+
+The new O_z must coincide with some old O_p, so z,p are C-related. Their common type D is small. Because all old pairs are B, z cannot have both an incoming C edge from an old label and an outgoing C edge to another old label: their Y values would strictly decrease across the two old endpoints in X order, contradicting B. All its possible inversions therefore have the same orientation, and the extracted stock has no two-edge C-chain at all.
+
+Let s,t denote the earlier and later of z,p. They are C-related, and t has no C outgoing (if t=z, all inversions are incoming to it; if t=p, its only possible C neighbor is z earlier). Every canonical cap/cup ladder type for D is occupied among the old labels. The actual outer W label is the same in both paths. By Section 1, there is an ordinary cap of b edges W→s and B-cup of a edges W→t. The cap's last edge in fact cannot be C here because s has no C incoming and all its predecessors form B edges, but even the weaker Section 1 conclusion would suffice. Append the C edge s→t to the cap. The resulting cap has b+1 edges; the cup has a edges with the same endpoints. A strict cap has every internal point strictly above its endpoint chord and a strict cup below, so they share no internal labels and their union is strictly convex. Its number of vertices is a+b+1, contradiction. Thus no added z is possible.
+
+If a C vertex cover of size at most one exists, deleting it leaves a B-only stock of size at most F, by ordinary cup-cap counting. If n>F this deleted stock has size at least F, giving the forbidden insertion situation. The bound is sharp already with empty inversion graph by the usual ordinary cup-cap extremals; no separate exact maximum with at least one inversion is claimed.
+
+## 3. No duplicate in a complete outgoing census under the extra-cap bound
+
+**Theorem B.** Suppose the full stock is d1 and additionally has whole ordinary X-cap length ≤b+1. If every one of the F outgoing B ideal types in [a]×[b] is occupied, then each is occupied exactly once. In particular such a stock has n=F.
+
+If distinct labels p<q share type D, their pair is C and D is small. Choose canonical ladders with their common actual outer W using the fully occupied census. Section 1 gives the ordinary cap of b edges from W to p, potentially with a final negative edge. If q has any C successor r, append p→q→r. The slopes strictly decrease at both negative transitions because d1 forbids a C-cup of length two; a positive-to-negative junction is automatically decreasing. This gives a strict ordinary cap of b+2 edges, violating the extra bound. Thus q has no C outgoing. Section 1 also supplies a true B-cup of a edges W→q. The cap W→p followed by the negative p→q is strict for the same reason, and has b+1 edges. Its union with the cup is again a convex (a+b+1)-subset, contradiction.
+
+The conclusion is stronger than the earlier full S/V saturation theorem in one particular direction: arbitrary mixed interior labels are allowed, no source/sink census is required separately, and occupancy of every full outgoing type is enough. It uses the extra-cap hypothesis, unlike the original C5 full pure S/V+outer theorem. No claim about stocks with some outgoing vacancies is made.
+
+## 4. Local missing-spine consequences
+
+The same argument gives exact necessary conditions in arbitrary d1 extra-cap stocks with vacancies. For any small D label p having a C-chain of length at least two beginning at p, some canonical cap-ladder type (including the outer W) must be absent: otherwise Section 1's b-cap followed by two C edges violates the cap bound. For any duplicate class p<q of small D, if its canonical cap ladder is fully occupied then q has no C outgoing, and some canonical cup type must be missing; else the convex bound fails.
+
+Thus every duplicated outgoing type forces a genuine vacancy among its own-inner canonical spines. This is not a Hall charging proof: different types may share missing spine slots. The earlier interval-vacancy obstruction packets show precisely why careless independent charging is invalid. The theorem reduces the full-census extreme and creates a more precise target for sparse-vacancy cases.
+
+The exact native replay tests actual rank-ideal labels, canonical endpoint directions, actual cap turns and convex contradiction conditions on GP coordinate stocks, not synthetic type occupancy. It also exercises B-only full-census examples and actual candidate additions; the proof is independent of those finite controls.
