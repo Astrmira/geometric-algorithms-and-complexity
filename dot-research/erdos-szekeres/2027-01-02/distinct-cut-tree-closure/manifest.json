@@ -1,0 +1,31 @@
+{
+  "scope": "General noqualifying safe distinct-cut degree-two-hole actual tree ordinary-selector; macro normalization with endpoint-core requests and acyclic adaptive ports. In conjunction with prior qualifying reduction, distinct-cut SDR under actual exterior/preimage/full-column conditions; not unrestricted ETV/ES.",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "1ac720164df03f4edb903b0ead4dc2035fa3d1b09a88efcc891f2f17c9c31c64",
+      "bytes": 34290
+    },
+    {
+      "path": "verify-structure.js",
+      "sha256": "c5b040950a087ef01851d58d3dbab1a7e01fb4fe5c0cd27599b93ac7ef0dfa24",
+      "bytes": 9329
+    },
+    {
+      "path": "structure-results.json",
+      "sha256": "ea50a0b4bc9efaf1dce6cc4db768cdb32017dac83715a0ad6225863f678bbf32",
+      "bytes": 598
+    },
+    {
+      "path": "verify-physical.js",
+      "sha256": "cc4aa74ac3ea85499ae16b6c412144a645d5ccbc64e310d89191a9122ae22c2a",
+      "bytes": 15815
+    },
+    {
+      "path": "physical-results.json",
+      "sha256": "50fe61ea8d1a7957f6610f96e61a1177993e747be3b41ad1417215d119dea53b",
+      "bytes": 459
+    }
+  ],
+  "replay": "node verify-structure.js; node verify-physical.js"
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "Hostile audit supplement to noqual closure: noncandidate proof incl zero bridges, actual exterior shift path-state audit, arbitrary-rank nested-pair DP control; no scope expansion.",
+  "files": [
+    {
+      "path": "audit.md",
+      "sha256": "c7db4bbea49e77986f1d54249236431bad5aa6bd7851ab46a099ad6dacc92907",
+      "bytes": 10314
+    },
+    {
+      "path": "verify-shift-ports.js",
+      "sha256": "16fb8ed7437625c7253b4106860198255983a597e1b52383625a7d15a6d29a1a",
+      "bytes": 17261
+    },
+    {
+      "path": "shift-ports-results.json",
+      "sha256": "183ca9224d97637648c543ea3194e3db21b21d2ee9cfb61983bd4f882b38511d",
+      "bytes": 913
+    },
+    {
+      "path": "verify-rank-dp.js",
+      "sha256": "bf185de163dff6da06fb0ccf8c46c17c926bd965a1d5fdc153c4a303270d88c6",
+      "bytes": 14905
+    },
+    {
+      "path": "rank-dp-results.json",
+      "sha256": "2d78cb5d9bf1bfbe666f1f79d797bb6c391c2dea4f8f834874ae51b1d166d20c",
+      "bytes": 526
+    }
+  ],
+  "replay": "node verify-shift-ports.js; node verify-rank-dp.js"
+}
