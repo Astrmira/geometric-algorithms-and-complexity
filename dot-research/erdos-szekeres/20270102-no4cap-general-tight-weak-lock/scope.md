@@ -1,0 +1,1 @@
+The Full mixed extension supersedes the earlier provisional sentence requiring a vacant next native slot. The zero-tail property is on the fixed terminal debt table. Both physical short-lock controls independently matched. General availability of tight weak locks and E-gap-neutral sink handling remain open.

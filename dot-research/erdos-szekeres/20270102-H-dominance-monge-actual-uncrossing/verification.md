@@ -1,0 +1,1 @@
+Independent root replay of small and default exact geometry JSON both matched. The separate 100,000-stock polygon-only negative-cycle search is an exploratory agent-recorded bank, not independently replayed in this packet and not a theorem.
