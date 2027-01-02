@@ -1,0 +1,1 @@
+Root proof review: genuine internal low-grid hole compensation theorem. The target sharp general formula is attained in the saturated subclass; no separate equality assertion is made for every prescribed hole pattern. Remaining adjacent missing-column obstruction is explicit.

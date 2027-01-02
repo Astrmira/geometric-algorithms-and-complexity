@@ -1,0 +1,1 @@
+Root proof review and exact Python replay succeeded 2027-01-02: 113,564 virtual full strict signs and 4×109,736 actual facet signs, explicit rational whole-cap exclusion. Scoped relative-order-type result, not arbitrary one-carrier universality or ES. Research has now returned to the ES global co-point/Hall framework.

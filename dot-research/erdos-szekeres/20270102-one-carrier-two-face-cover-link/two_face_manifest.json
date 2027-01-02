@@ -1,0 +1,40 @@
+{
+  "schema": "one-carrier-two-face-cover-link-v1",
+  "scope": "arbitrary complexes covered by two faces, one shared moving carrier; not general one-label link universality or ES",
+  "old_bound": "11+12m+|A||B|+2 sum_i a_i",
+  "dependencies": {
+    "two_carrier_manifest_sha256": "f088196650296d6bbc46776b6fe2ce5d584a89d5a390190eb773231392d0925b",
+    "slab_manifest_sha256": "99f8f821f6deb5a58f1646515991d82dcf85efbef5e53be098cbac80ba075ed3"
+  },
+  "replay": "python verify_comparison_v3.py",
+  "files": {
+    "one_carrier_two_face_theorem.md": {
+      "bytes": 27266,
+      "sha256": "eeb71f0e8f0b0b00d941c3f0b91085a72bc966c527a08612cb918b5dc10a8128"
+    },
+    "search_comparison.py": {
+      "bytes": 7267,
+      "sha256": "c0979f1ec972e123f094d7721165b3973b94925e73d63b04ad6c011c603ef5bf"
+    },
+    "comparison_stock.json": {
+      "bytes": 22959,
+      "sha256": "86b8217fa350a8e0017097c97cc5bca8e92206ba01c4e1fc2633cba72ff52a44"
+    },
+    "search_comparison.log": {
+      "bytes": 242,
+      "sha256": "4fc1e8570c4dcf94b99da392fb70dbdbadb250c74536a52c14cc22d32e81e7dd"
+    },
+    "verify_comparison_v3.py": {
+      "bytes": 6488,
+      "sha256": "e75e1388390011285eaa6c7f1d68759395fd9fefc23279140427a6b5c81867e4"
+    },
+    "comparison_results.json": {
+      "bytes": 2168,
+      "sha256": "a3b9d3f882e6bde1ab27db7cc01a4e014d860c3447bd3cdeccc3273769aff0eb"
+    },
+    "comparison_replay_v3.txt": {
+      "bytes": 2264,
+      "sha256": "7ca1c01a8c5b29421ef35e201502ef952dc12696ebbe0d0734ccc47729714e19"
+    }
+  }
+}
