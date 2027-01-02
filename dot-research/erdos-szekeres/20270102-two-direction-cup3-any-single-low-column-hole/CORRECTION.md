@@ -1,0 +1,9 @@
+# Clarification: paired complete-column conflict does not require the smaller source to be absent from the larger cap
+
+While auditing the extension to arbitrary hybrid deficiency, we noticed that a canonical prefix from the maximum-index source A_b to L_b runs down the entire full-first-column source chain. Accordingly, an earlier description that every such prefix contains no other full-first-column source is not valid when its terminal ordinary height is b. The corresponding issue also occurs in the smaller saturated grid at terminal index B=b−1.
+
+The existing paired geometric contradiction remains valid with no cap-avoidance assumption at this point. Its earlier steps obtain genuine ordered distinct roots a<s<q_j and force the triangle (a,s,q_j) to be a strict **cup** using the actual source-chain rank budget and the actual Bcap first-edge bound. If s is absent from the K-vertex upper cap with extrema a,q_j, it is a strict additional lower vertex and produces K+1 convex vertices, as originally written. If s IS present in that upper cap, then the three ordered vertices a,s,q_j lie on the same strict upper cap and must make a **cap** turn, contradicting the forced cup immediately. Thus either alternative gives a contradiction. No new point is inserted twice. This removes the premise that the upper cap avoid s, without modifying the actual source-chain turn or fee assumptions.
+
+This clarification applies in particular to the already-proved unique one-column vacancy and column-1 deficient-row proofs when their higher target is L_b. There is no change to the zero-or-one low-deficiency theorem's conclusion. For any subsequent extension using the smaller saturated grid, the same two alternatives apply. Other required hypotheses and proof steps remain unchanged.
+
+This is an add-only proof clarification; older language about avoidance should be interpreted with this corrected two-case final contradiction.
