@@ -529,3 +529,12 @@
 - [源孔+外孔B所有尺寸解析排除](./2027-01-02-sector-source-outer-residual-b-complete/)
 - [源孔+外孔结构归约与饱和消除](./2027-01-02-sector-source-outer-two-hole-reduction/)
 - [源或汇+外孔A全解析排除；整类两孔UA闭合](./2027-01-02-sector-source-sink-outer-residual-a-complete/)
+
+
+## 10:05 增补
+
+- [真实加权盒计数体的分数链覆盖LP严格等价，69004有限精确cover](./2027-01-02-copoint-direct-weighted-box-fractional-chain-cover/)
+- [正pair-cell圆图精确表示与真实诱导C5否定perfect捷径](./2027-01-02-copoint-pair-cell-circle-graph/)
+- [低费中性行跨锚与指数携带组部分机制](./2027-01-02-no4cap-neutral-dense-row-crossings/)
+- [late高收费组完整分段不重叠半单位偿还](./2027-01-02-no4cap-tight-segment-high-charge/)
+- [实际同侧五方向反例，全部31缩球子集条件仍不足，混合定理无损](./2027-01-02-same-side-five-joint-unbounded-counter/)
