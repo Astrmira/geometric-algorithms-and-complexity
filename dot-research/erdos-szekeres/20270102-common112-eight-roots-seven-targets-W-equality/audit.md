@@ -1,0 +1,1 @@
+Root proof read; independent hosted exact JavaScript replay of both modes matched the producer outputs (small 2 stocks, default 6 stocks, 408 vertices, 546 critical pairs). All-b analytic construction, not a counterexample to the original W inequality. Both endpoint-cardinality criteria fail; the six-cut is exact.

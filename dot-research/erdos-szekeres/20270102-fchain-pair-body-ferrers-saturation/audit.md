@@ -1,0 +1,1 @@
+Independent exact replay matched all permutation counts through n=8, 5913 completions, 13874 holes, and 2856807 order checks. The completion preserves abstract order only; not the actual coordinates or arbitrary B-stock.

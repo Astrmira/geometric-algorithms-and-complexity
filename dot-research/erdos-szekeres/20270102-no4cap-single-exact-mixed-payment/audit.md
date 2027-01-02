@@ -1,0 +1,1 @@
+Independent hosted integer replay matched the 15-vertex genuine shared-hole example. The proof requires the single-exact-per-row/no-positive-neutral and stated adjacent-source ordering hypotheses. It does not prove unrestricted W.
