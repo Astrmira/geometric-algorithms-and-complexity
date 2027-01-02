@@ -1,0 +1,29 @@
+{
+  "scope": "true stationary central cut9 at W−5 after four valid boundary points; no overweight/global deletion failure",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "067b84158d1b366b196b50f13140727ac154b5aff27497522534b8f5cc65b77f",
+      "bytes": 11866
+    },
+    {
+      "path": "replay.js",
+      "sha256": "bfb8c285d3cbf76b66e2c6f7832c1cea57835f1351e943d2dcae8a510820d9fa",
+      "bytes": 41335
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "0ca6655ffa2d8f53543759f8ef59ee576a7f76dbf19bbf13af891eaf06aecc62",
+      "bytes": 792
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "b5b6fa785c469e5e45b6e82682d6dfde847b99f6ddaf639a38e0272908cba286",
+      "bytes": 1500
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}
