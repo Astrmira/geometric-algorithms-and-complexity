@@ -1,0 +1,1 @@
+Root independently checked the proof and ran node check.js, matching control.json structurally: PASS. Exact reduction, not general count-body superadditivity or ES closure.

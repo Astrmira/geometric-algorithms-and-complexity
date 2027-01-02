@@ -1,0 +1,1 @@
+Root independently ran both default replay programs and compared parsed output to supplied controls: PASS. The unconditional three-ball upper applies to an extreme anchor with rank at most two; general middle-anchor remains open.
