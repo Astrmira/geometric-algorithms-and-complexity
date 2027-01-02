@@ -1,0 +1,1 @@
+[Proof and exact finite control](proof.md). Independent actual geometric counterexample to the hoped-for single-deletion strictly positive volume decrement; main unit plane-count conjecture remains open.
