@@ -1,0 +1,1 @@
+Root reviewed exact one-forest leaf interval formula and duplicate charge (only consecutive equal global labels, left endpoint cut). Independent native JSON matched 20,960 stocks and all detailed controls. This closes the entire unit-model subfamily with one local-one opposing role, not weighted/general local capacities.
