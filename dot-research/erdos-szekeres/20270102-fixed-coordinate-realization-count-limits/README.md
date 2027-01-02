@@ -1,0 +1,1 @@
+[Proof](proof.md). Quantitative real-algebraic counting limits: weighted path mechanism cannot be universal; unrestricted single-label universality, if true, needs exponentially many old labels in the worst case. Not a disproof of unrestricted universality, and not a solution of ES.
