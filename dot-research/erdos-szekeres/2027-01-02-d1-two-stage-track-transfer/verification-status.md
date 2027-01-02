@@ -1,0 +1,1 @@
+Root independently reviewed all three exhaustive geometric alternatives; rank-domain computations of the six relevant exact differences rederived by independent enumeration. The 11-label central obstruction is valid for arbitrary additional labels under stated actual h3 premises, not a full central sector bound.
