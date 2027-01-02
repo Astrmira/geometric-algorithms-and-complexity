@@ -747,3 +747,11 @@
 - [20270102-plane-positive-motif-arbitrary-one-block](./20270102-plane-positive-motif-arbitrary-one-block/)
 - [20270102-sector-general-d-graded-bank-exact-etv-law](./20270102-sector-general-d-graded-bank-exact-etv-law/)
 - [20270102-sector-general-graded-bank-linear-slack-etv](./20270102-sector-general-graded-bank-linear-slack-etv/)
+
+## 2027-01-02 — canonical transport and finite sector proofs
+
+- [2027-01-02-central-h3-deficit4-m3-complete](./2027-01-02-central-h3-deficit4-m3-complete/)
+- [20270102-fixed-coordinate-realization-count-limits](./20270102-fixed-coordinate-realization-count-limits/)
+- [20270102-plane-all-loop-critical-active-transport](./20270102-plane-all-loop-critical-active-transport/)
+- [20270102-plane-critical-arc-rainbow-formula](./20270102-plane-critical-arc-rainbow-formula/)
+- [20270102-plane-discrete-canonical-flux-pivots](./20270102-plane-discrete-canonical-flux-pivots/)
