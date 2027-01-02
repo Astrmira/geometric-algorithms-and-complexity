@@ -1,0 +1,1 @@
+[Proof](proof.md). Root independent replay MATCH: 15000 weighted endpoint-role tests, 281828 occupied layers; 4562 single-unit nonloop roles / 94516 upsets. Exact global nonloop defect bound, unique minimal upset and full one-sided rank transport. The actual one-nonloop plane inequality is still not proved by this reduction alone. Four-root negative Möbius coefficient retained.
