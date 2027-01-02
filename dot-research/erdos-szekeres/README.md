@@ -637,3 +637,9 @@
 - [可比类型B完整锥局部秩保持](./2027-01-02-sector-comparable-only-complete-cones/)
 - [满小源孔剩余上锥精确入秩结构](./2027-01-02-sector-saturated-source-full-small-upper-cone/)
 - [一般秩理想最小见证锐ab+1](./2027-01-02-sharp-minimum-rank-witness-size/)
+
+- [射影凸性的 GF(2) 精确六局部性；33点真实图覆盖及两类32点刚性](20270102-projective-six-local-chart-cover/proof.md)
+
+- [真实九点射影图覆盖整数/分数/打包间隙](20270102-projective-chart-lp-gap/proof.md)
+
+- [任意内理想 ribbon-rook 支撑债务与局部最短路](20270102-arbitrary-inner-ribbon-rook-debt/proof.md)
