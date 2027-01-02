@@ -848,3 +848,8 @@
 - [20270102-no4cap-weak-prefix-retiming-potential](./20270102-no4cap-weak-prefix-retiming-potential/)
 - [20270102-ordinary-etv-geometric-boundary-spine-exchange](./20270102-ordinary-etv-geometric-boundary-spine-exchange/)
 - [20270102-plane-unit-loop-frontier-pairbox-bound](./20270102-plane-unit-loop-frontier-pairbox-bound/)
+
+## 2027-01-02 — 06:41 UTC six-lane checkpoint
+
+- [Frontier summary: established subfamilies, exact controls, unresolved global steps](./20270102-0641-frontier-checkpoint.md)
+- [20270102-two-direction-cup3-one-low-Pb-hole-anchor-bound](./20270102-two-direction-cup3-one-low-Pb-hole-anchor-bound/)
