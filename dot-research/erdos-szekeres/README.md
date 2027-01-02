@@ -452,3 +452,18 @@
 - [唯一缺失外钩真实几何排除](./2027-01-02-sector-one-vacancy-outer-hook-closure/)
 - [混合类缺槽债、记录点分层与保持cap的删点](./2027-01-02-sector-terminal-record-vacancy-debt/)
 - [恰两个内点的保向/合并镜像精确Burnside计数](./2027-01-02-two-interior-exact-burnside-count/)
+
+
+## 09:00 增补
+
+- [真加性三块上界反例（T 上界被严格推翻，真实计数体未反驳）](./2027-01-02-copoint-critical-triangle-actual-cyclic-block-counter/)
+- [临界三角秩截断直方图（辅助上界现已反驳）](./2027-01-02-copoint-critical-triangle-rank-truncation-histogram/)
+- [双向 Hall 真实反例](./2027-01-02-d1-bidirectional-hall-refutation/)
+- [中央 h3 δ5 一外层全85组复验](./2027-01-02-d1-central-h3-deficit5-m1-complete/)
+- [中央 h3 δ6 一外层全66组复验；至多一外层完整闭合](./2027-01-02-d1-central-h3-deficit6-m1-complete/)
+- [真实不可约切分反例](./2027-01-02-no4cap-irreducible-cut-counter/)
+- [任意高费混合下完整低质量行摊还](./2027-01-02-no4cap-low-mass-full-rows/)
+- [至多两个费用3点加权锐界，任意D](./2027-01-02-no4cap-single-cost-three/)
+- [真实五内点全单删可实现的11标签最小非实化签名](./2027-01-02-opposite-gate-five-inner-minor-minimal/)
+- [652个四内点禁配及192严禁模式，公开分类独立复算](./2027-01-02-opposite-gate-physical-four-inner-guards/)
+- [192禁配投影等价稀疏编译（全局未决）](./2027-01-02-opposite-gate-physical-guard-compiler/)
