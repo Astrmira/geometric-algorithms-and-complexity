@@ -1,0 +1,51 @@
+# Exact strongly connected component criterion for zero-sum plane feasibility
+
+## Statement
+
+Use the actual strict stage scores s_0,s_1,s_2, with s_0+s_1+s_2=0 on every root. Role-r chains increase their two cyclic scores and have arbitrary nonnegative real weights. For a strictly positive degree triple m, build the threshold digraph on rank ports (r,a), with same-stage upward edges (r,a)->(r,a+1), and transition edge (r,a)->(r+1,b) iff the weighted suffix/prefix chain capacity L_r(a,b)>=m_r. This was proved in the missing-degree cut duality to have a directed cycle exactly when m is in the unrestricted body.
+
+For any strongly connected component S containing a directed cycle, define its per-stage min/max ranks lo_r(S), hi_r(S). Let l(S),u(S) denote the sums of the actual scores at the three min ranks and the three max ranks. These quantities are well-defined because any cyclic component meets all three stages.
+
+**Theorem.** A degree m is realizable at an actual zero-sum cut (belongs to D_plane) iff at least one cyclic strongly connected component S satisfies l(S)<=0<=u(S). In fact the set of possible coordinate sums of ALL compatible cuts is exactly the union over cyclic S of the closed intervals [l(S),u(S)]. Different cyclic components' intervals are strictly disjoint and have the same order as their per-stage rank intervals. In particular at most one centered cyclic component can certify plane feasibility.
+
+This holds for arbitrary real widths and positive threshold degrees, with boundary inclusivity. It is an exact algorithmic and structural bridge, not a volume inequality.
+
+## Necessity: compatible chains form one cyclic port walk
+
+For any compatible nonempty positive-degree witness, use the transition from the rank port of the first root of each role-r chain to the port in the next stage of its last root. The chosen chain proves this edge exists. Use same-stage increasing rank edges from that last port to the first port of the following chain, omitting the path if the endpoints coincide. Compatibility ensures each path exists, and the cycle closes. Hence all six endpoint ports lie in one cyclic strongly connected component S. Each component meets all three stages since no directed cycle can use same-stage edges only: such edges strictly increase ranks, and the number of interstage edges in a cycle is a positive multiple of three.
+
+Each cut coordinate is between the corresponding last-of-previous and first-of-next scores, both in S. It lies within S's min/max scores, so its sum lies in [l(S),u(S)]. In particular zero-sum feasibility requires one interval containing zero.
+
+## Every port of a cyclic SCC lies in a feasible 3-cycle
+
+Use the monotone transition functions f_r(a)=least b with L_r(a,b)>=m_r, sentinel n if none, extended by f_r(n)=n. Each is nondecreasing. Every port of a cyclic SCC lies on a directed closed walk with positive interstage count: strong connectivity joins it to a cyclic walk and back. Starting at that port in its stage r, a closed walk with 3t transitions implies F_r^t(a)<=a, where F_r is the composition of the next three f-functions starting at stage r; same-stage edges can only increase ranks. Monotonicity then implies F_r(a)<=a, since F_r(a)>a would force all positive iterates >a. The successive least rank choices yield a feasible triple of 3-cycle ports with that given coordinate exactly a. All three chosen ports belong to the same SCC S, as those three transition edges mutually connect them. This also shows any cyclic SCC contains feasible triple ports.
+
+The feasible rank-triple set is closed under coordinatewise min and max. To see this directly for each role r, for min choose the witness tuple attaining the min next-stage coordinate; the current coordinate at the min is less or equal to that tuple's start, so the role capacity does not decrease. For max choose the witness tuple attaining the max current coordinate; the next-stage coordinate is then greater or equal, so the role capacity does not decrease. This argument applies independently for all three role inequalities. Restricting all coordinates to a fixed SCC preserves closure because min/max takes existing rank values in each stage. The preceding port-specific existence then yields simultaneous feasible triples lo=(lo_0,lo_1,lo_2) and hi=(hi_0,hi_1,hi_2) by taking finite minima and maxima.
+
+Within each stage, the ranks belonging to S form an interval of integers: if a<c are in S, the upward same-stage path from a to c passes through every intermediate rank, and the return path c->a within S makes each intermediate rank mutually reachable. Thus all integer ranks between the extrema belong to S.
+
+## Monotone staircase within the feasible SCC
+
+Starting at feasible triple t=lo, repeatedly increase a single coordinate by one, not exceeding hi, keeping feasibility. We show this is always possible until hi. If t_r<hi_r, increasing its rank by one improves the preceding role's end bound; it can only lose feasibility through the outgoing role-r bound. Such a step is forbidden exactly when
+
+  f_r(t_r+1)>t_(r+1).
+
+Suppose every unfinished coordinate is forbidden. Partition S's ports into the processed initial segments with rank <=t_r in their stage and the unprocessed ranks >t_r. The processed part is nonempty (all minima are there). Since we have not reached hi, the unprocessed part is nonempty. There is no same-stage edge from unprocessed to processed, by increasing direction. There is no interstage edge from any unprocessed port to a processed port in the next stage: at an unfinished stage its minimal such tail rank is t_r+1, and monotonicity plus the displayed inequality puts every successor strictly beyond the processed next-stage prefix. A finished stage has no unprocessed S ports. Consequently no edge within S goes from unprocessed to processed, contradicting strong connectivity (a path connecting them must stay in S; if it left and returned, all intervening nodes would be in S). So a feasible step exists. Termination is certain because the sum of ranks increases each step and is bounded by the sum of maxima.
+
+Interpret each feasible integer rank tuple as the corresponding actual score cut. Between two consecutive feasible tuple steps, continuously increase the one changed score through its closed interval from the old to the new adjacent actual rank value. For the outgoing role, the inclusive lower bound at any intermediate point excludes at most the roots excluded by the new tuple; that tuple already meets its threshold. For the preceding role, the upper bound is at least the old cut and that tuple also meets its threshold. All other coordinates stay unchanged. Thus every intermediate actual cut is feasible. Concatenate the interpolations to obtain a continuous monotone path of feasible cuts from the simultaneous minimum scores to simultaneous maximum scores. Its sum runs through the full closed interval [l(S),u(S)] by continuity. This proves sufficiency and the entire sum-set equality, including exact boundary cuts.
+
+## Order of distinct components and localization
+
+Take distinct cyclic components S,T. Their same-stage rank intervals are disjoint; whichever comes first in one stage has a directed path to the other using that stage's upward edges. If their order were reversed in any other stage, there would also be a path back, contradicting distinct SCCs. Thus they have a consistent strict order in every stage. Every actual max score of the earlier S is strictly less than the corresponding min score of T. Summing proves u(S)<l(T).
+
+Therefore for an off-plane-only feasible degree all cyclic SCCs have their entire score-sum intervals strictly negative or strictly positive. No such component may contain the three stage ports of any single original root (their actual score sum is zero). This is an exact structural localization of the degree's geometric loss; it does not prove the compensation inequality for aggregate volume.
+
+At the lowest unit degree m=(1,1,1), every root's own three ports form a 3-cycle. Since actual roots have zero score sum, any SCC containing any root's own cycle must be centered; the strict order of components permits at most one centered component. Thus the entire threshold digraph (all ports belong to roots) is one cyclic SCC. As degrees increase and edges disappear, components can split and only one may remain centered. This is a natural component-filtration perspective for further work, not an asserted matching/count theorem.
+
+## Controls
+
+Run `node check.js`. On 1,500 actual stocks n<=9 (half unit and half arbitrary nonnegative integer widths), it computes SCCs at every positive integer threshold tuple up to one beyond each coordinate maximum. It independently computes the unrestricted compatible cut test and the exact plane degree membership from all open-gap and exact-score cut types. It checks cyclic SCCs meet all stages in contiguous rank intervals, both extrema feasible, reconstructs feasible rank staircases, checks strict ordering of distinct cyclic SCCs, and independently compares the score-sum criterion to the actual plane body. It also verifies that if all three ports of an original root belong to a cyclic SCC then the degree has a centered component. All tests are exact integer data; the theorem is not inferred from the tests.
+
+### Separate positive-weight two-component control
+
+The random control happened to see at most one cyclic component per degree. To exercise the strict separation statement, the separate checker `check-separated.js` uses six actual roots (a,b)=(-10,-22),(23,12),(-12,11),(10,21),(-23,-11),(9,-13). Each root has width 10 in its designated role (labels 0,3 in role0; 1,4 in role1; 2,5 in role2) and width 1 in both others. At m=(10,10,10) it has exactly two cyclic components, with per-stage rank intervals respectively [1,2] and [3,4] (zero-based). Their actual sum intervals are [-36,-32] and [31,35]; neither is centered. The plane degree is absent though the full degree is present, all weights strictly positive. `control-separated.json` records the exact certificate. This explicitly shows the general theorem genuinely needs to accommodate multiple disjoint cyclic components.
