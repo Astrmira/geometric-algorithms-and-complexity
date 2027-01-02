@@ -1,0 +1,1 @@
+Full all-size explicit-coordinate proof inspected. Independent deterministic exact JSON replay matched all 14 banks. This refutes an RSK height proxy for each role simultaneously, not the summed direct body conjecture.
