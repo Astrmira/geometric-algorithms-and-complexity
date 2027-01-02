@@ -1,0 +1,1 @@
+All-size five-label complementary-dual proof reviewed; independent finite replay confirmed 15,360 dual-term identities, all 1,024 five-label sign assignments (384 satisfy four old pivots, none violates new), and 100,480 masks on seven actual old stocks. Exact abstract extension formula, not Euclidean realizability or global ES.
