@@ -1,0 +1,1 @@
+Root reviewed all exact positions, h=0 escape, hybrid deletion count, actual penultimate point and strict slope sandwich. Under stated endpoint-exposed internal lower hull hypothesis, any remaining violation is the exact F+1 configuration described; several subfamilies fully closed. This is not an unconditional result for every single-chord lower hull.
