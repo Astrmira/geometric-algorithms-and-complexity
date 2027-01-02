@@ -1,0 +1,21 @@
+{
+  "kind": "arbitrary increasing-cut increasing-width path exact local SDR",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "d3eadab3a0fc2e5a82757e4d55fcfa00436b4a677f5808425196e61ece9a40cb",
+      "bytes": 15648
+    },
+    {
+      "path": "verify.js",
+      "sha256": "89410a424df8d3e5534c1c514f26aa20d6826c8f6c3d66caedcd3c99a07c3d69",
+      "bytes": 8717
+    },
+    {
+      "path": "results.json",
+      "sha256": "9aa1db84fc1615bfedc7fa9099148edc708a29340c0567d47ddb4aba96e167dc",
+      "bytes": 845
+    }
+  ],
+  "replay": "node verify.js"
+}
