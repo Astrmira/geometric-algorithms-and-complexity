@@ -1,0 +1,1 @@
+[Proof](proof.md), [exact controls](control.json). Root replay MATCH 4000 arbitrary actual stocks, 25821 roots, 92714 plane-compatible arc triples, 733625 weighted cells; own-cut Hall counterexample reproduced. This is an exact global identity, not the unproved global inequality.
