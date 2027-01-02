@@ -1,0 +1,1 @@
+Only the necessary finite short-boundary reduction is archived here. The original model's observations and later optimized UNSAT checks are not yet independently certified; no universal gain bound is claimed by this packet.
