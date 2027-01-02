@@ -1,0 +1,837 @@
+{
+  "whole_branch_reps": 11,
+  "raw_cover": 49384,
+  "full_rup_raw": 164026,
+  "compact_rows": 213203,
+  "compact_rup_raw": 121295,
+  "archive_size": 5481729,
+  "archive_sha": "b4ae328dc7a5917806b5184f83010888e4c7ca5cf1e7634e9496a8ae01875b24",
+  "branches": [
+    {
+      "O": 20480,
+      "mirror": 20480,
+      "accepted": 1812,
+      "raw_cover": 1812,
+      "cnf_sha": "f6a198d4efb1a2d4a10df2f04fbbd39c6e0a2b564f7f6d4c28f691cb66b0e5f9",
+      "full": {
+        "verified": true,
+        "verifier": "MONOTONE RUP PASS records 10426 additions 10426 ignoredDeletes 0 baseUnits 142976",
+        "rup_sha": "6d7f9c91e2362031feee9eadcafa3fd333c604cfd3b885b687f31b8e6e1991a2",
+        "rup_gzip_sha": "90e428dbd435cb0ecb82d9d041bf1962ec91adfc1433f1d633a9475a57fc6dad",
+        "rup_additions": 10427
+      },
+      "compact": {
+        "rows": 13490,
+        "adds": 7734,
+        "files": {
+          "h3-d7m2-O20480-cone-bdd.forward-coreids": {
+            "size": 91783,
+            "sha": "5165ffde3199eb7938f6a2ac54b2310d2cf094549e7c97d1f40f87865d43972a"
+          },
+          "h3-d7m2-O20480-cone-bdd.forward-core.rup": {
+            "size": 540104,
+            "sha": "5b3fe1a087d0cd5eda4e4b5b894eb49923bcdb8a42ec376804e10c19e00a8cad"
+          },
+          "h3-d7m2-O20480-cone-bdd.forward-core.cnf": {
+            "size": 280358,
+            "sha": "1fdec6016a4df4bf7394df8fc491b201bf5b8a2ad59ca11a3ca394ac669376f0"
+          }
+        },
+        "archive": {
+          "size": 139634,
+          "sha": "e1fa5a9836e1fc6889750e3470cfb2902e93f23da507bc0860e9ec2a2756243f"
+        }
+      }
+    },
+    {
+      "O": 36864,
+      "mirror": 135168,
+      "accepted": 3389,
+      "raw_cover": 6778,
+      "cnf_sha": "c87d1cecbe7c63a7d064bc73396210c68cb94fab9bbc57574275960e73a4ad71",
+      "full": {
+        "O": 36864,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 3389,
+        "order": [
+          13,
+          12,
+          6,
+          8,
+          15,
+          16,
+          3,
+          4,
+          19,
+          1,
+          11,
+          18,
+          7,
+          5,
+          17,
+          2,
+          14,
+          9,
+          10,
+          0
+        ],
+        "nodes": 2002,
+        "clauses": 7367,
+        "cnf_size": 21149705,
+        "cnf_sha": "c87d1cecbe7c63a7d064bc73396210c68cb94fab9bbc57574275960e73a4ad71",
+        "discovery": false,
+        "stats": {
+          "restarts": 48,
+          "conflicts": 14202,
+          "decisions": 185972,
+          "propagations": 137724591
+        },
+        "seconds": 57.5782238929969,
+        "drat_sha": "20baedbd7d58f1bf65d2d5e9bd00f8c6db96f0b85f53a759ff5317d62d972fc5",
+        "drat_gzip_sha": "f23b6bce5422df3441c83313a64eaa3c3481c8c94daab1690198f9ae9141df70",
+        "drat_gzip_size": 3188642,
+        "rup_sha": "1e1d29f475c0872526381f18a78f7830dc6ea447eddfd72a0bbc036d06dc373b",
+        "rup_gzip_sha": "638d57d234b71d481576f24b562d87c607c4dfbbeab8959e754cb626b6382c0d",
+        "rup_gzip_size": 282249,
+        "rup_additions": 14202,
+        "verified": true,
+        "verifier": "MONOTONE RUP PASS records 14201 additions 14201 ignoredDeletes 0 baseUnits 142224"
+      },
+      "compact": {
+        "O": 36864,
+        "rows": 21048,
+        "adds": 10703,
+        "independent": "MONOTONE RUP PASS records 10703 additions 10703 ignoredDeletes 0 baseUnits 5977",
+        "files": {
+          "h3-d7m2-O36864-cone-bdd.forward-coreids": {
+            "size": 144697,
+            "sha": "14e74f6e62fcbf4015583966180c8b66672090873fbb499b17d8eb6d9d63465b"
+          },
+          "h3-d7m2-O36864-cone-bdd.forward-core.rup": {
+            "size": 823148,
+            "sha": "93ec66c118b934268c2b39e0f9951d7f6305f50351b40e527d2712f9660d8c96"
+          },
+          "h3-d7m2-O36864-cone-bdd.forward-core.cnf": {
+            "size": 436905,
+            "sha": "3cead96a35baf365ed71dc5ab4d2ca2fc5a6d9b7188d3edd98f6a4e484d3a174"
+          }
+        },
+        "archive": {
+          "size": 213923,
+          "sha": "baa0b1fe7f010bce1bee1aa3c88ff5100c53ce9d01b8cb2fbd850298de99c13a"
+        }
+      }
+    },
+    {
+      "O": 49152,
+      "mirror": 147456,
+      "accepted": 2093,
+      "raw_cover": 4186,
+      "cnf_sha": "3259b5fd7a0f76ed28c0c65692b918346d96068f9ffd75cfe95ffedac1dcebf3",
+      "full": {
+        "O": 49152,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 2093,
+        "order": [
+          3,
+          6,
+          12,
+          13,
+          4,
+          7,
+          18,
+          16,
+          15,
+          19,
+          1,
+          11,
+          17,
+          5,
+          8,
+          2,
+          14,
+          9,
+          0,
+          10
+        ],
+        "nodes": 1485,
+        "clauses": 5463,
+        "cnf_size": 21104208,
+        "cnf_sha": "3259b5fd7a0f76ed28c0c65692b918346d96068f9ffd75cfe95ffedac1dcebf3",
+        "discovery": false,
+        "stats": {
+          "restarts": 58,
+          "conflicts": 11646,
+          "decisions": 158556,
+          "propagations": 113095728
+        },
+        "seconds": 27.809248550998745,
+        "drat_sha": "e60aff7735cd79c4e572a2e846a0d44c2e51a10ab2f524c5b4ffca0bfff9efc8",
+        "drat_gzip_sha": "6ee6027cfd8d866d0632aa0968e2d6c26c95675c01fffb6eca0be3b1d1144c43",
+        "drat_gzip_size": 3044027,
+        "rup_sha": "1184d15e686f516963d37b8d7692b6ead5b7284fa9447c8f3d6c9fb688edaef0",
+        "rup_gzip_sha": "1ee4ceb434afc226b4438327aaeb38dea2ac4918fe19e2be382a9395063e1acf",
+        "rup_gzip_size": 221793,
+        "rup_additions": 11646,
+        "verified": true,
+        "verifier": "MONOTONE RUP PASS records 11645 additions 11645 ignoredDeletes 0 baseUnits 146286"
+      },
+      "compact": {
+        "O": 49152,
+        "rows": 16476,
+        "adds": 8632,
+        "independent": "MONOTONE RUP PASS records 8632 additions 8632 ignoredDeletes 0 baseUnits 3752",
+        "files": {
+          "h3-d7m2-O49152-cone-bdd.forward-coreids": {
+            "size": 112858,
+            "sha": "26c1862c69d006f333a09dfac588ebcba8e9d06466ed9a8d4a012230eab3a15d"
+          },
+          "h3-d7m2-O49152-cone-bdd.forward-core.rup": {
+            "size": 626531,
+            "sha": "51027efe37dc3b6173b2e725adc134b565a61e7ae80b07e8ca775985afa406d3"
+          },
+          "h3-d7m2-O49152-cone-bdd.forward-core.cnf": {
+            "size": 341456,
+            "sha": "f473ca0fa332fba143c6a79094f43bf32764decadd10ef776cb557bdae017532"
+          }
+        },
+        "archive": {
+          "size": 164197,
+          "sha": "a7fc7d80430b2f67868a564c583bc5f40e391b9c272847cfefbd70ad977e2379"
+        }
+      }
+    },
+    {
+      "O": 163840,
+      "mirror": 163840,
+      "accepted": 2132,
+      "raw_cover": 2132,
+      "cnf_sha": "2662dfb37c4c0f7369948cf18a6e0842b2e7d95c2d56577b64a426600c9a910b",
+      "full": {
+        "O": 163840,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 2132,
+        "order": [
+          9,
+          19,
+          8,
+          18,
+          7,
+          16,
+          3,
+          4,
+          12,
+          15,
+          6,
+          13,
+          5,
+          17,
+          1,
+          11,
+          2,
+          14,
+          0,
+          10
+        ],
+        "nodes": 1470,
+        "clauses": 5397,
+        "cnf_size": 21102525,
+        "cnf_sha": "2662dfb37c4c0f7369948cf18a6e0842b2e7d95c2d56577b64a426600c9a910b",
+        "discovery": false,
+        "stats": {
+          "restarts": 47,
+          "conflicts": 11979,
+          "decisions": 157733,
+          "propagations": 108155310
+        },
+        "seconds": 81.74909069399291,
+        "drat_sha": "5b132cbab68b01e40190988989121842d5464174f15917ea5f01ac8b458513bf",
+        "drat_gzip_sha": "fc499d8b1ad656387ce3e227cc46b1e77d9c179453158e6de9b5d25e69a636b0",
+        "drat_gzip_size": 3544561,
+        "rup_sha": "d31a7eb93313d2521ad32719ee2487f55e911fd485a8a561da80794fa2bd0e57",
+        "rup_gzip_sha": "af88c48ebb6c68dadd76f16fdfd1b4824b558ebb8c577a7ddcb6038808a05bce",
+        "rup_gzip_size": 224057,
+        "rup_additions": 11979,
+        "verified": true,
+        "verifier": "MONOTONE RUP PASS records 11978 additions 11978 ignoredDeletes 0 baseUnits 142539"
+      },
+      "compact": {
+        "O": 163840,
+        "rows": 18125,
+        "adds": 8628,
+        "independent": "MONOTONE RUP PASS records 8628 additions 8628 ignoredDeletes 0 baseUnits 3867",
+        "files": {
+          "h3-d7m2-O163840-cone-bdd.forward-coreids": {
+            "size": 124188,
+            "sha": "299431c919932d5e4686f90268ff44e0d44b590db39ff8c809a9b8ff1da36cfe"
+          },
+          "h3-d7m2-O163840-cone-bdd.forward-core.rup": {
+            "size": 622837,
+            "sha": "3505dc9a81d7345d637db5f96747a72206205362c64d93f114bd0876c8c2c1ce"
+          },
+          "h3-d7m2-O163840-cone-bdd.forward-core.cnf": {
+            "size": 374676,
+            "sha": "416fb63bccc104ddeee1da4c996b6e7daa46813e0b58d4f74184bcf5d86250d6"
+          }
+        },
+        "archive": {
+          "size": 170459,
+          "sha": "257c94667058007aa3d5fe953b6b9bd57a37a11dd4a200275d7bdcc41ce3988d"
+        }
+      }
+    },
+    {
+      "O": 266240,
+      "mirror": 266240,
+      "accepted": 2922,
+      "raw_cover": 2922,
+      "cnf_sha": "b0cc3430648fea9ac0f55b2e67981c60820c2c6769b35381d62901b8daa3f355",
+      "full": {
+        "O": 266240,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 2922,
+        "order": [
+          6,
+          13,
+          8,
+          18,
+          5,
+          17,
+          4,
+          15,
+          9,
+          19,
+          7,
+          16,
+          3,
+          12,
+          1,
+          11,
+          2,
+          14,
+          0,
+          10
+        ],
+        "nodes": 1479,
+        "clauses": 5456,
+        "cnf_size": 21104050,
+        "cnf_sha": "b0cc3430648fea9ac0f55b2e67981c60820c2c6769b35381d62901b8daa3f355",
+        "discovery": false,
+        "stats": {
+          "restarts": 52,
+          "conflicts": 14860,
+          "decisions": 180972,
+          "propagations": 139604076
+        },
+        "seconds": 52.62146646498877,
+        "drat_sha": "1460332c9a63b8f2db90dc8244a17fb6a6b6ca41078cbf0dd177fe8684d7ba81",
+        "drat_gzip_sha": "8bdce542d280bc3dced87a7b7141cb248878a92103ba6629c9cd623cdd19c523",
+        "drat_gzip_size": 3195242,
+        "rup_sha": "4db8f0367135c700a331e1e0fecf51349aabcdbbd0b8a092712dd8e3f49c1c97",
+        "rup_gzip_sha": "7685a83d57e347ba3db8a1efc3b4b143c59aaf9c9c092e96a6859b4b642c2dc1",
+        "rup_gzip_size": 290088,
+        "rup_additions": 14860,
+        "verified": true,
+        "verifier": "MONOTONE RUP PASS records 14859 additions 14859 ignoredDeletes 0 baseUnits 146966"
+      },
+      "compact": {
+        "O": 266240,
+        "rows": 18788,
+        "adds": 11236,
+        "independent": "MONOTONE RUP PASS records 11236 additions 11236 ignoredDeletes 0 baseUnits 4056",
+        "files": {
+          "h3-d7m2-O266240-cone-bdd.forward-coreids": {
+            "size": 127016,
+            "sha": "81834cabff8ab244ca050660e472f6cd4ed1bb090b980d78ac724a76e531cbdc"
+          },
+          "h3-d7m2-O266240-cone-bdd.forward-core.rup": {
+            "size": 817938,
+            "sha": "666128c8f30eda6a0a1692ebed343bb0a13502cb8b78184bfa0da03216581cb4"
+          },
+          "h3-d7m2-O266240-cone-bdd.forward-core.cnf": {
+            "size": 388309,
+            "sha": "005d660bdfce0daa513abe72de4bc558a6a7761e54131a919e9e19cfdd3888fb"
+          }
+        },
+        "archive": {
+          "size": 213498,
+          "sha": "f034001927253ffceb9bffb655662c0d941bd00f63dd7d4f8c722f1b940819f9"
+        }
+      }
+    },
+    {
+      "O": 278528,
+      "mirror": 278528,
+      "accepted": 2096,
+      "raw_cover": 2096,
+      "cnf_sha": "f39830426a6eba2935daf2be7f01a8dee8a2d8587f916caa1b655756844f3453",
+      "full": {
+        "O": 278528,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 2096,
+        "order": [
+          7,
+          16,
+          4,
+          15,
+          6,
+          13,
+          3,
+          12,
+          9,
+          19,
+          8,
+          18,
+          5,
+          17,
+          1,
+          11,
+          2,
+          14,
+          0,
+          10
+        ],
+        "nodes": 1297,
+        "clauses": 4752,
+        "cnf_size": 21086995,
+        "cnf_sha": "f39830426a6eba2935daf2be7f01a8dee8a2d8587f916caa1b655756844f3453",
+        "discovery": false,
+        "stats": {
+          "restarts": 25,
+          "conflicts": 10673,
+          "decisions": 178193,
+          "propagations": 96502060
+        },
+        "seconds": 31.979151933002868,
+        "drat_sha": "b98fa506444a68dcd0b9054af006fa67e98a46a0caf3eccbfa719d5685077846",
+        "drat_gzip_sha": "6d5d25e200d4fdbf375f63e857a2783e12f74dd1ea7f79be748446b24eb15cc8",
+        "drat_gzip_size": 4454650,
+        "rup_sha": "cf734bcb10a15a316d27c1130a979ed00572fe3dffdbbe8c385b1a1c61e872af",
+        "rup_gzip_sha": "2410dc35618fd526616a120f84067accdcf36423ec806c75dca04c05230c34d0",
+        "rup_gzip_size": 187329,
+        "rup_additions": 10673,
+        "verified": true,
+        "verifier": "MONOTONE RUP PASS records 10672 additions 10672 ignoredDeletes 0 baseUnits 152492"
+      },
+      "compact": {
+        "O": 278528,
+        "rows": 14483,
+        "adds": 7431,
+        "independent": "MONOTONE RUP PASS records 7431 additions 7431 ignoredDeletes 0 baseUnits 3350",
+        "files": {
+          "h3-d7m2-O278528-cone-bdd.forward-coreids": {
+            "size": 98692,
+            "sha": "6b6342dbb1473dd0e9f7c9d7286827808a365d7ee59cb4c418d088a6d8e68482"
+          },
+          "h3-d7m2-O278528-cone-bdd.forward-core.rup": {
+            "size": 465330,
+            "sha": "9719589f3ac0cb2f7904dcb6bbf6d453313f35d857914cb60cf78b56606f19c7"
+          },
+          "h3-d7m2-O278528-cone-bdd.forward-core.cnf": {
+            "size": 300029,
+            "sha": "9cb12b92ce8d719cadbdee2bb2e6b488a29ed2b4697f7bdd07863d32cfb8d16e"
+          }
+        },
+        "archive": {
+          "size": 132616,
+          "sha": "d2612d3b4d11e1c4977e2268bc349a8607efed0378ce368d9a6a0cc9e8fd0e09"
+        }
+      }
+    },
+    {
+      "O": 294912,
+      "mirror": 393216,
+      "accepted": 3186,
+      "raw_cover": 6372,
+      "cnf_sha": "d8c37788bac96965a424b3b31f0a34869eb520066d7202e50d0da54a56c75390",
+      "full": {
+        "O": 294912,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 3186,
+        "order": [
+          4,
+          19,
+          15,
+          12,
+          16,
+          7,
+          13,
+          18,
+          8,
+          5,
+          17,
+          3,
+          9,
+          6,
+          1,
+          11,
+          2,
+          14,
+          10,
+          0
+        ],
+        "nodes": 1606,
+        "clauses": 5984,
+        "cnf_size": 21117178,
+        "cnf_sha": "d8c37788bac96965a424b3b31f0a34869eb520066d7202e50d0da54a56c75390",
+        "discovery": false,
+        "stats": {
+          "restarts": 55,
+          "conflicts": 13116,
+          "decisions": 236588,
+          "propagations": 118331214
+        },
+        "seconds": 36.620254424997256,
+        "drat_sha": "2e6cfd3b6cb95b6efd0e83c4c97ed20f05d8f022f19dcf5ab865674b6b383de5",
+        "drat_gzip_sha": "6173760344ee284544a177a1a4c47f56c0d1dc5c2dc61caf3c21f0aa4cca9b14",
+        "drat_gzip_size": 3474243,
+        "rup_sha": "f0af95df77caaca53397f38d02c30f95ead4d410ef3def52b9c784998e50b165",
+        "rup_gzip_sha": "184f818277da027623477155f178b96132702db80fd0c7f663e53d494a02d105",
+        "rup_gzip_size": 249927,
+        "rup_additions": 13116,
+        "verified": true,
+        "verifier": "MONOTONE RUP PASS records 13115 additions 13115 ignoredDeletes 0 baseUnits 138030"
+      },
+      "compact": {
+        "O": 294912,
+        "rows": 19763,
+        "adds": 9908,
+        "independent": "MONOTONE RUP PASS records 9908 additions 9908 ignoredDeletes 0 baseUnits 4562",
+        "files": {
+          "h3-d7m2-O294912-cone-bdd.forward-coreids": {
+            "size": 134967,
+            "sha": "f5040433358aec3e0a58d0a19ae574c90a0cf8945508901b8a817955917fe970"
+          },
+          "h3-d7m2-O294912-cone-bdd.forward-core.rup": {
+            "size": 743340,
+            "sha": "0d0dc170de1d1b3325d27314c1edb842531c292abe0ddefa468670c7267dd37b"
+          },
+          "h3-d7m2-O294912-cone-bdd.forward-core.cnf": {
+            "size": 409114,
+            "sha": "813fd705452c97b3e51e430d018d95e76759b1b380d2c44a8aeac5f10993af61"
+          }
+        },
+        "archive": {
+          "size": 194852,
+          "sha": "25b519bef1133bb77a46a0aedf47e0d2b7ef171662309ff202b3379dad2add2d"
+        }
+      }
+    },
+    {
+      "O": 528384,
+      "mirror": 528384,
+      "accepted": 4348,
+      "raw_cover": 4348,
+      "cnf_sha": "4a96de2e83f26f96e8faf97ae5bd0a7eb6d0f76b39b8f073f281452e4fe03921",
+      "full": {
+        "O": 528384,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 4348,
+        "order": [
+          6,
+          13,
+          8,
+          18,
+          5,
+          17,
+          7,
+          16,
+          3,
+          12,
+          4,
+          15,
+          9,
+          19,
+          1,
+          11,
+          2,
+          14,
+          0,
+          10
+        ],
+        "nodes": 1644,
+        "clauses": 6142,
+        "cnf_size": 21121114,
+        "cnf_sha": "4a96de2e83f26f96e8faf97ae5bd0a7eb6d0f76b39b8f073f281452e4fe03921",
+        "discovery": false,
+        "stats": {
+          "restarts": 72,
+          "conflicts": 19223,
+          "decisions": 221712,
+          "propagations": 180371504
+        },
+        "seconds": 119.26081015600357,
+        "drat_sha": "8faed7ed8b22b617bcf1e28eeaa3f75dae18cfc574ee03206898d72087fcd5a7",
+        "drat_gzip_sha": "86b48441681518ce21aa3bf54af5a113ad19e2bb52d24a4597cacfc31bb158ec",
+        "drat_gzip_size": 3851928,
+        "rup_sha": "226c219356909006a42a25c687498b604de3792cb808e66aa8428664c5040086",
+        "rup_gzip_sha": "ba49b2f083ec66506457326af50d8d9f22947709e47c11fa91dd7177b5f16a93",
+        "rup_gzip_size": 401153,
+        "rup_additions": 19223,
+        "verified": true,
+        "verifier": "BINARY RUP PASS records 19222 additions 19222 ignoredDeletes 0 baseUnits 157195"
+      },
+      "compact": {
+        "O": 528384,
+        "rows": 22211,
+        "adds": 14466,
+        "independent": "MONOTONE RUP PASS records 14466 additions 14466 ignoredDeletes 0 baseUnits 6078",
+        "files": {
+          "h3-d7m2-O528384-cone-bdd.forward-coreids": {
+            "size": 151110,
+            "sha": "c3800cf02192eeb4263f37ff5077fbe736a54b7e3001ce9009d390e45853e12f"
+          },
+          "h3-d7m2-O528384-cone-bdd.forward-core.rup": {
+            "size": 1147512,
+            "sha": "b7fbd4e44936ee8583c23aac2211bcda00d921fe37ec7cfc11783fdab3012e37"
+          },
+          "h3-d7m2-O528384-cone-bdd.forward-core.cnf": {
+            "size": 461050,
+            "sha": "16d04774e1132736c657a333418cb11f3fe49b61b3f57611b3dd5eb5469d39d6"
+          }
+        },
+        "archive": {
+          "size": 288259,
+          "sha": "3b43e9b35645f3453e158571c6a81f7122bb51158fc5a726507b8e6827941eed"
+        }
+      }
+    },
+    {
+      "O": 540672,
+      "mirror": 540672,
+      "accepted": 3744,
+      "raw_cover": 3744,
+      "cnf_sha": "3584699e99e66b72464bc04d1bf1dfc7be9db16641a1f9c81df8c13421182290",
+      "full": {
+        "O": 540672,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 3744,
+        "order": [
+          7,
+          16,
+          3,
+          12,
+          6,
+          13,
+          4,
+          15,
+          5,
+          17,
+          8,
+          18,
+          1,
+          11,
+          9,
+          19,
+          2,
+          14,
+          0,
+          10
+        ],
+        "nodes": 1598,
+        "clauses": 5875,
+        "cnf_size": 21113940,
+        "cnf_sha": "3584699e99e66b72464bc04d1bf1dfc7be9db16641a1f9c81df8c13421182290",
+        "discovery": false,
+        "stats": {
+          "restarts": 50,
+          "conflicts": 15431,
+          "decisions": 187330,
+          "propagations": 137622118
+        },
+        "seconds": 39.12630269500369,
+        "drat_sha": "2b9b6b47329cd1c71c4728d421c6b6f37ed89dd3705f91b0727dab8fea1d1daa",
+        "drat_gzip_sha": "0d54641fede75f42d212ff4b0ac45fa0c34aa03355ae90c5fe216b41dfd87382",
+        "drat_gzip_size": 3186497,
+        "rup_sha": "1905717514638ab76c112d3d511402ac26a76534484ba8d0f30815e959d3bd14",
+        "rup_gzip_sha": "1dd9fac6e1352babbb4f7c6b038217eed5035032d7cf3d011c77ce371dd3853b",
+        "rup_gzip_size": 294436,
+        "rup_additions": 15431,
+        "verified": true,
+        "verifier": "MONOTONE RUP PASS records 15429 additions 15429 ignoredDeletes 0 baseUnits 135989"
+      },
+      "compact": {
+        "O": 540672,
+        "rows": 18457,
+        "adds": 11487,
+        "independent": "MONOTONE RUP PASS records 11487 additions 11487 ignoredDeletes 0 baseUnits 3836",
+        "files": {
+          "h3-d7m2-O540672-cone-bdd.forward-coreids": {
+            "size": 125596,
+            "sha": "71102f6f8943f1a9a905dc1ca5432e08a4d936b81b954146242752b6a85c5127"
+          },
+          "h3-d7m2-O540672-cone-bdd.forward-core.rup": {
+            "size": 872344,
+            "sha": "8cd8ec5b5b7e88984da03da87ccd08b1ab38f1c1b145d65414e134e1936c954c"
+          },
+          "h3-d7m2-O540672-cone-bdd.forward-core.cnf": {
+            "size": 379024,
+            "sha": "6ac32736cc25ecefa9cffe6d7125fdc48577bd77f430a3ca9d273c062774e3e5"
+          }
+        },
+        "archive": {
+          "size": 208711,
+          "sha": "57b9023ff96d432f437905881efc59deb221fdec715f27a78b3b725662edeffe"
+        }
+      }
+    },
+    {
+      "O": 557056,
+      "mirror": 655360,
+      "accepted": 4624,
+      "raw_cover": 9248,
+      "cnf_sha": "ccca3f9ff8ec2011a970e0cabbf8f8fb2e6f4a1697218d90b40b4fc642a756b9",
+      "full": {
+        "O": 557056,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 4624,
+        "order": [
+          7,
+          12,
+          19,
+          4,
+          18,
+          15,
+          13,
+          16,
+          5,
+          3,
+          17,
+          6,
+          8,
+          1,
+          9,
+          11,
+          2,
+          14,
+          10,
+          0
+        ],
+        "nodes": 1893,
+        "clauses": 7092,
+        "cnf_size": 21144016,
+        "cnf_sha": "ccca3f9ff8ec2011a970e0cabbf8f8fb2e6f4a1697218d90b40b4fc642a756b9",
+        "discovery": false,
+        "stats": {
+          "restarts": 61,
+          "conflicts": 18711,
+          "decisions": 203162,
+          "propagations": 177960057
+        },
+        "seconds": 123.23741451000387,
+        "drat_sha": "efab24fa283bfbabb39e51971b109e7940578f12a8d683b3d06407e3c183a12b",
+        "drat_gzip_sha": "20f4ff6115e9ab089f4f4e5bc08bc5db5d8f49e81bb87da92e3db18d183cc2ae",
+        "drat_gzip_size": 4238180,
+        "rup_sha": "cb2c866945d112e473b52b6ad07e8f90e54e7734d9ee0b5615b5f772a5c1bda0",
+        "rup_gzip_sha": "958df79ca115d3a72e067aac5b67b90e72614d34ac7bd6e26b8ff8675a8e9e19",
+        "rup_gzip_size": 362754,
+        "rup_additions": 18711,
+        "verified": true,
+        "verifier": "BINARY RUP PASS records 18710 additions 18710 ignoredDeletes 0 baseUnits 126648"
+      },
+      "compact": {
+        "O": 557056,
+        "rows": 23494,
+        "adds": 13880,
+        "independent": "MONOTONE RUP PASS records 13880 additions 13880 ignoredDeletes 0 baseUnits 3979",
+        "files": {
+          "h3-d7m2-O557056-cone-bdd.forward-coreids": {
+            "size": 160902,
+            "sha": "20bfd69ac84cd694936c490e99461828b05bde2614b1d1db0a1ca7e3cae40fa5"
+          },
+          "h3-d7m2-O557056-cone-bdd.forward-core.rup": {
+            "size": 998438,
+            "sha": "b8311bd29a8b253a3aaaf36b2561193ae2315aee9139ab1c877f165775b10e4b"
+          },
+          "h3-d7m2-O557056-cone-bdd.forward-core.cnf": {
+            "size": 493708,
+            "sha": "613d1bfb1590ee9fe7b225c650598a9ef8cb0416730c88993c09eb4f37d9eafc"
+          }
+        },
+        "archive": {
+          "size": 258856,
+          "sha": "4b2fb01cba3f255a223c8aa100ae1adaf6880d7027888bb3178fbcceb080b074"
+        }
+      }
+    },
+    {
+      "O": 786432,
+      "mirror": 786432,
+      "accepted": 5746,
+      "raw_cover": 5746,
+      "cnf_sha": "9a973958bbfc622e21ceb956bbff2dfb27126fc86d52fb56568464e3054d4ec9",
+      "full": {
+        "O": 786432,
+        "frontier": "central-h3-deficit7-m2-ninesource-first17-projected-residual.out",
+        "accepted_count": 5746,
+        "order": [
+          4,
+          15,
+          7,
+          16,
+          8,
+          18,
+          5,
+          17,
+          9,
+          19,
+          3,
+          12,
+          6,
+          13,
+          1,
+          11,
+          2,
+          14,
+          0,
+          10
+        ],
+        "nodes": 1831,
+        "clauses": 6902,
+        "cnf_size": 21139760,
+        "cnf_sha": "9a973958bbfc622e21ceb956bbff2dfb27126fc86d52fb56568464e3054d4ec9",
+        "discovery": false,
+        "stats": {
+          "restarts": 81,
+          "conflicts": 23758,
+          "decisions": 298615,
+          "propagations": 211838231
+        },
+        "seconds": 139.7902509849955,
+        "drat_sha": "1dc829c4aa582ec015232e0657a7fd60bf2969576345ea1d409c020fef959c00",
+        "drat_gzip_sha": "04c9fc3ebf8a060e59cc69dea516b65ab64a46b87f5147c189f65cbb0719fa11",
+        "drat_gzip_size": 3977888,
+        "rup_sha": "e9f0878a71c931d9b4b9c21e1835fa3b4ca7325070601fff14c251e92de50814",
+        "rup_gzip_sha": "fcf2b5f8b19542e7f7345715fff6e1eff06dce7da366ca3c881a81d1df8165f7",
+        "rup_gzip_size": 450424,
+        "rup_additions": 23758,
+        "verified": true,
+        "verifier": "BINARY RUP PASS records 23757 additions 23757 ignoredDeletes 0 baseUnits 118409"
+      },
+      "compact": {
+        "O": 786432,
+        "rows": 26868,
+        "adds": 17190,
+        "independent": "MONOTONE RUP PASS records 17190 additions 17190 ignoredDeletes 0 baseUnits 5121",
+        "files": {
+          "h3-d7m2-O786432-cone-bdd.forward-coreids": {
+            "size": 181946,
+            "sha": "a4078282975976680f1f62dde02e52f434de7abd015991cd1940c4d122b93f4b"
+          },
+          "h3-d7m2-O786432-cone-bdd.forward-core.rup": {
+            "size": 1224260,
+            "sha": "f693ba94b6814ed4db5c7746c87ddcd38a5684c96dbc27337eebbae9da531713"
+          },
+          "h3-d7m2-O786432-cone-bdd.forward-core.cnf": {
+            "size": 559894,
+            "sha": "ad87879d6fdb2767a159b583f7dddcad5bd03bc4742ea401b9ffd4e982e908a4"
+          }
+        },
+        "archive": {
+          "size": 306592,
+          "sha": "21de4864ea8e3af724ed5a06b8487853ffd9467748eb95998269014c1ff6bcd6"
+        }
+      }
+    }
+  ]
+}
