@@ -1,0 +1,34 @@
+{
+  "kind": "minimal Y no qualifying inward pair arbitrary width compression, exhaustive shared-U rank selector certificates",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "0967e2373615912ea7e8d48d472c509b43cd411d2c4fafc72ae8fa3f898d1f84",
+      "bytes": 17066
+    },
+    {
+      "path": "verify.js",
+      "sha256": "822a478e232fa7cb383a510ebe7b6c93322f30ad45d2ac664de6788f0ecc8134",
+      "bytes": 4894
+    },
+    {
+      "path": "results.json",
+      "sha256": "533904257cad3e4fe74b8a30dbc3f1bf54a7b7c70b458c204fb5517378bc6219",
+      "bytes": 355
+    },
+    {
+      "path": "verify-backward.js",
+      "sha256": "4204d633af1104888a506e1e8cedecaa919ab220bdda02266cc8580524ed09cb",
+      "bytes": 4944
+    },
+    {
+      "path": "results-backward.json",
+      "sha256": "297eff42eac64cfd324bd01f1c9347512bc903a057dee712e139b579af793ef6",
+      "bytes": 355
+    }
+  ],
+  "replay": [
+    "node verify.js",
+    "node verify-backward.js"
+  ]
+}
