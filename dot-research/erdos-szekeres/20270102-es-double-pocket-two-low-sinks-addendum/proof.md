@@ -1,0 +1,13 @@
+# Removing the outer-placement hypothesis and admitting selected high isolates
+
+This is a short addendum to es-double-pocket-outer-isolate-two-low-sinks. It uses the same actual same-side internal G2 pin with first interior fee-one low p and later fee-one q,r, H_pq≤3, and the same two-phase rank words/sink-head instruments.
+
+## Theorem
+
+Assume p is a middle isolate (compatible with every other label), q and r are the only middle sinks, every other nonisolated label is a high middle source, and any additional isolated high label has an actual W1 word starting V. The middle poset has height two and both q,r have incoming M edges. Then total high mass≤1/2. In particular if p is the sole isolate and all high labels are sources, no separate coordinatewise outer placement hypothesis is needed.
+
+Proof. p is first interior, so each compatible pair p→i is R or L. If any L pair exists, all phase1 updates incident at p are Y (it is the original earlier endpoint of L; no M incident), and at least one occurs. Hence W1_p starts V. All sources have mandatory W1 head V, and by premise all other high isolates also have this head. The set consisting of all high labels plus p is compatible (sources antichain and isolated labels). Strip the common initial V in phase1; compatible-prefix separation survives exactly as in the previous theorem. The resulting rectangles are disjoint, with individual area 2^{−(h_i−1)}≥2^{−t_i} from G2 singleton bound. Their total area≤1 and p has weight1/2, giving high mass≤1/2 immediately.
+
+If p has no L pair, every p→i is R, hence p is outer to all other labels. Use the proof of the previous theorem, extending the source rectangle group U to include the high isolates with W1 head V. The enlarged group is still internally compatible, and source-strip area/measure arguments are unchanged. Every U label with HV virtual second prefix must have M→q by Section 3 of the previous proof, which uses only compatibility and the actual sink words; therefore such a label cannot be an isolate, so l remains a genuine source and the M edge exists. The other label s in the swapped VH/HV obstruction may be an isolate, but the argument uses only compatibility of s,l, the actual p→s R pair and the phase2 event ordering; it never needs an M witness incident to s. The same four-point cup contradicts H_pq≤3. Thus the quarter exchange still bounds area(U)≤1/2, giving the result.
+
+These extra cases are proved by the stated scan facts, not an empirical extension. The previous actual fixtures all happened to have p outer and no additional isolated highs. A high isolate whose phase1 word does not begin V is not silently included; such labels occur in real same-side pins and remain outside this extension.
