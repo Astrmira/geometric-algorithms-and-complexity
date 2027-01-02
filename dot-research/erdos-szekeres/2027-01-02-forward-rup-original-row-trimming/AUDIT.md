@@ -1,0 +1,1 @@
+Root independently verified regenerated original-index subsets and all compact proofs for the first seven whole BDD branches using the separate monotone checker and exact SHA comparisons. The trimming/extraction tools are retained for reproducibility; the selected rows and independent RUP replay, not the extractor alone, certify inconsistency.

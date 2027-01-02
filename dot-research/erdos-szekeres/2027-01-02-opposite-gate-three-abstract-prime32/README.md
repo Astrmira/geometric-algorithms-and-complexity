@@ -1,0 +1,1 @@
+Reassemble 3 archive parts, verify SHA, extract, run `python check.py`. Root independent replays of all three full signs, 325 intervals each, and all three compact upper proofs passed. These are nonrealizable abstract stocks, not general ES or real prime stock claims.

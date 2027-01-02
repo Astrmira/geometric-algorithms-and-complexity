@@ -1,0 +1,1 @@
+Root reviewed all-size three-forest leaf argument (opposite comparisons, disjoint rooted downsets, deletion contradiction) and exact body axes. Independent deterministic JSON controls matched exhaustive 7934 consistent local-one triples through n=9. General local capacity greater than one remains open.

@@ -1,0 +1,49 @@
+{
+  "scope": "Independent exact RUP checking and original-row dependency trim for established finite geometric necessary certificates. No new geometric exclusion by tool itself.",
+  "files": {
+    "rank_rup_binary_compact.cpp": {
+      "size": 3633,
+      "sha256": "53c90659f353c47cefef8de038beebe2f0d4b8612c96c6e3892490326c9ae6c3"
+    },
+    "rank_rup_forward_trace.cpp": {
+      "size": 5416,
+      "sha256": "f25c19e3f6a1d6e6df4fcfd459cd45aa215d3b2952cbd0c73119c7c054f91b95"
+    },
+    "h3_d7_bdd_compact_all.py": {
+      "size": 3162,
+      "sha256": "629c8b35dcab4465b3246688e29b5c4b750b8e0b6b5e567438b94dc0202ed00a"
+    },
+    "assemble_h3_d7_cone_bdd_complete.py": {
+      "size": 3073,
+      "sha256": "03bb54edc6d35fd9994c203ff2bfa90b5c059e1d5c1d1bbef84d142c70136481"
+    },
+    "h3-d7m2-O163840-cone-bdd-forward-core.json": {
+      "size": 762,
+      "sha256": "3f4ef4eab5beee5fde7ff620c949ead2535028651629a611f6161c185911fd08"
+    },
+    "h3-d7m2-O163840-forward-trace.log": {
+      "size": 80,
+      "sha256": "8ad2d0c7f5fc7f8395a2ed98af099954dab93260feefd63bf3f1055a766881bb"
+    },
+    "h3-d7m2-O20480-cone-bdd-forward-core.json": {
+      "size": 645,
+      "sha256": "a09944fff9bd43f922a3a1c010a45a465bb007ffa1101d2bd2ac090d96211f53"
+    }
+  },
+  "controls": {
+    "small_7_full": {
+      "original_rows": 18275,
+      "trim_rows": 238,
+      "effective_rup": 7
+    },
+    "O20480_compact": {
+      "trim_rows": 13490,
+      "effective_rup": 7734
+    },
+    "O163840_full": {
+      "trim_rows": 18125,
+      "effective_rup": 8628,
+      "wall_seconds": 109
+    }
+  }
+}
