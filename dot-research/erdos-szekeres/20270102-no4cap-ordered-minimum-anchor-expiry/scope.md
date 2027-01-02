@@ -1,0 +1,1 @@
+Pure analytic sufficient extension. An ordered positive minimum anchor with nontrivial expiry has not yet been independently realized by an actual stock beyond the earlier zero-anchor subfamily. No new numerical control or universal existence claim is made.
