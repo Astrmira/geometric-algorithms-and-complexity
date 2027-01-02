@@ -1,0 +1,1 @@
+Root independent default native replay exact MATCH: 15230 low support cases, 4760 high, 424 full weak extensions, 1000 low actual axes tests, 876 structural banks and 732144 cross-pair tests. All analytic mixed-side rank-two correction and uncorrected subregions audited. Same-side-only many constraints and global center existence remain open.

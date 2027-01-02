@@ -1,0 +1,1 @@
+Root independent Python replay PASS for seven concrete labeled 15-point H6+9 no-seven nonrealizable AOTs, every inner single-deletion actually real, 63 exact coordinate stocks and 22932 determinant checks. No assertion of pairwise unlabeled nonisomorphism, arbitrary hull-deletion minimality or global ES closure.
