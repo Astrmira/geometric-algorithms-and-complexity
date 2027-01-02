@@ -1,0 +1,1 @@
+Root reviewed exact rank0 band and three nonnegative cost terms. Independent hosted replay MATCH 31752 rank tests over 72 placements; all role0-neutral, cost distribution (0,2,0)/(0,2,2)/(0,2,4). Old pair atom transport is actual obstruction, not only new pair count.

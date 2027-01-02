@@ -1,0 +1,1 @@
+Exact root BigInt replay of the given integer stock and all four explicit exponential-height patterns: no collinear triples, no four-point cup/cap, both endpoint cups, single lower chord, shear all B. Saturated small case refutes automatic anchor existence, not sharp upper bound. Four patterns exhaust ordinal endpoint comparison types under the stated conditions.

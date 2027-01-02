@@ -1,0 +1,1 @@
+Root reviewed fixed-tail and across-terminal SCC gate arguments, including real boolean reachability, not fictitious projected path. Independent hosted both modes MATCH: 14 physical stocks, 627 vertices, 2502 actual L transfers, 21 critical reassignment checks, three real stationary SCCs. The <=4 exposed root theorem does not bound all rank roots or guarantee global cut.
