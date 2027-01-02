@@ -755,3 +755,21 @@
 - [20270102-plane-all-loop-critical-active-transport](./20270102-plane-all-loop-critical-active-transport/)
 - [20270102-plane-critical-arc-rainbow-formula](./20270102-plane-critical-arc-rainbow-formula/)
 - [20270102-plane-discrete-canonical-flux-pivots](./20270102-plane-discrete-canonical-flux-pivots/)
+
+## 2027-01-02 — continued exact geometric and transport research
+
+- [2027-01-02-central-h3-deficit4-m4-complete](./2027-01-02-central-h3-deficit4-m4-complete/)
+- [20270102-elementary-two-direction-cup3-sharp](./20270102-elementary-two-direction-cup3-sharp/)
+- [20270102-extreme-old-anchor-compression-pair-topology](./20270102-extreme-old-anchor-compression-pair-topology/)
+- [20270102-fixed-label-complex-block-sign-count](./20270102-fixed-label-complex-block-sign-count/)
+- [20270102-no4cap-double-record-kraft](./20270102-no4cap-double-record-kraft/)
+- [20270102-no4cap-full-run-half-debt](./20270102-no4cap-full-run-half-debt/)
+- [20270102-no4cap-two-defects-one-tail](./20270102-no4cap-two-defects-one-tail/)
+- [20270102-ordinary-etv-comparable-path-census-obstruction](./20270102-ordinary-etv-comparable-path-census-obstruction/)
+- [20270102-plane-critical-endpoint-rank-single-nonloop](./20270102-plane-critical-endpoint-rank-single-nonloop/)
+- [20270102-plane-single-nonloop-ladder-uncross-ledger](./20270102-plane-single-nonloop-ladder-uncross-ledger/)
+- [20270102-prime32-fixed28-all25-second-deletions](./20270102-prime32-fixed28-all25-second-deletions/)
+- [20270102-relative-realization-exponential-components](./20270102-relative-realization-exponential-components/)
+- [20270102-sector-arbitrary-b-common-small-core-sharp](./20270102-sector-arbitrary-b-common-small-core-sharp/)
+- [20270102-sector-arbitrary-b-nonwide-lowest-y-sharp](./20270102-sector-arbitrary-b-nonwide-lowest-y-sharp/)
+- [20270102-sector-full-positive-chain-insertion-rigidity](./20270102-sector-full-positive-chain-insertion-rigidity/)
