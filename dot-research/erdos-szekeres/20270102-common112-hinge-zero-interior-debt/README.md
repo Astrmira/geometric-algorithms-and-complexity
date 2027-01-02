@@ -1,0 +1,1 @@
+Root proof review and independent native Node exact count replay matched. The post-new-hinge pre-debt baseline is 9,843,021,048 deficit vectors; remaining combined necessary vectors 446,479,901, not physical point sets. This is not a direct comparison with the previous post-debt baseline. No W closure.

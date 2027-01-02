@@ -1,0 +1,1 @@
+Root proof review: at δ=1, |R|=b, P0 in R, deleting R leaves saturated smaller actual grid and all retained incoming ranks unchanged. A full actual B ladder plus exact prescribed-last-edge cup rank2 gives the b-edge cap to P0 starting at A0 or A1. These assumptions are essential; not every deficient low stock is covered.
