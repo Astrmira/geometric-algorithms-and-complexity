@@ -1,0 +1,14 @@
+
+let seed=0x165892;function rand(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n;}
+function maxima(P){let M=new Map;for(let p of P)M.set(p.join(),p);let V=[...M.values()];return V.filter(p=>!V.some(q=>q.every((x,i)=>x>=p[i])&&q.some((x,i)=>x>p[i])));}
+function count(P){let X=Math.max(0,...P.map(p=>p[0])),Y=Math.max(0,...P.map(p=>p[1])),N=0;for(let x=1;x<=X;x++)for(let y=1;y<=Y;y++)N+=Math.max(0,...P.filter(q=>q[0]>=x&&q[1]>=y).map(q=>q[2]));return N;}
+function matrix(P){let n=P.length,C=Array.from({length:n},()=>Array(n));for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let d=P[j].map((x,k)=>x-P[i][k]),Q=[0,1,2].sort((a,b)=>d[a]-d[b]);if(d[Q[0]]===d[Q[1]]||d[Q[1]]===d[Q[2]])return null;C[i][j]=Q[2];C[j][i]=Q[0];}return C;}
+function compose(C,L){let n=C.length,P=[];for(let M=1;M<1<<n;M++){let Q=[[0,0,0]];for(let i=0;i<n;i++)if(M>>i&1){let E=0;for(let j=0;j<n;j++)if(i!==j&&(M>>j&1))E|=1<<C[i][j];let V=maxima(L[i].map(p=>p.map((x,r)=>E>>r&1?0:x)));Q=maxima(Q.flatMap(a=>V.map(b=>a.map((x,r)=>x+b[r]))));}P=maxima(P.concat(Q));}return P;}
+
+
+const MOD=1000003;function norm(x){return ((x%MOD)+MOD)%MOD;}function pow(a,n){let r=1;while(n){if(n&1)r=r*a%MOD;a=a*a%MOD;n>>=1;}return r;}
+function jac(C,weights,all){let n=C.length,M=new Map,K=all?3*n:n,iv=weights.map(w=>pow(w,MOD-2));for(let S=1;S<1<<n;S++){let V=[];for(let i=0;i<n;i++)if(S>>i&1){let E=0;for(let j=0;j<n;j++)if(i!==j&&(S>>j&1))E|=1<<C[i][j];let L=[];for(let k=1;k<8;k++)if((k&E)===0)L.push(k);if(!L.length){V=null;break;}V.push([i,L]);}if(!V)continue;
+let acc=[0,0,0],ex=new Int16Array(K);function rec(j,prod){if(j===V.length){if(acc[0]>0&&acc[1]>0&&acc[2]>0){let key=acc.join(),p=M.get(key);if(!p){p=new Float64Array(K);M.set(key,p);}for(let i=0;i<K;i++)if(ex[i])p[i]=(p[i]+prod*ex[i]%MOD*iv[i]%MOD)%MOD;}return;}
+let [x,L]=V[j];for(let k of L){let q=prod,ids=[];for(let r=0;r<3;r++)if(k>>r&1){acc[r]++;let id=all?3*x+r:x;ids.push(id);ex[id]++;q=q*weights[id]%MOD;}rec(j+1,q);for(let r=0;r<3;r++)if(k>>r&1)acc[r]--;for(let id of ids)ex[id]--;}}rec(0,1);}
+let V=[...M.values()].map(a=>Array.from(a)),r=0;for(let i=0;i<K&&r<V.length;i++){let j=r;while(j<V.length&&!V[j][i])j++;if(j===V.length)continue;[V[r],V[j]]=[V[j],V[r]];let w=pow(V[r][i],MOD-2);for(let k=i;k<K;k++)V[r][k]=V[r][k]*w%MOD;for(let j=r+1;j<V.length;j++)if(V[j][i]){let m=V[j][i];for(let k=i;k<K;k++)V[j][k]=norm(V[j][k]-m*V[r][k]%MOD);}r++;}return {rank:r,d:M.size};}
+let Q={cases:0,badSingle:null,badAll:null};for(let n=2;n<=9;n++)for(let t=0;t<200;t++){let P=Array.from({length:n},()=>[rand(100001),rand(100001),0]),C=matrix(P);if(!C)continue;let W=Array.from({length:n},()=>1+rand(MOD-1)),V=Array.from({length:3*n},()=>1+rand(MOD-1)),A=jac(C,W,false),B=jac(C,V,true);Q.cases++;if(A.rank<n&&!Q.badSingle)Q.badSingle={P,C,W,A};if(B.rank<n&&!Q.badAll){Q.badAll={P,C,V,B};console.log(JSON.stringify(Q,null,2));}}console.log(JSON.stringify(Q,null,2));
