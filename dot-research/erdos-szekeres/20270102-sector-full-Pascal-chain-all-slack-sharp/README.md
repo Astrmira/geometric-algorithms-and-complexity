@@ -1,0 +1,1 @@
+[Proof](proof.md). Root independent replay MATCH 348 actual stocks, 216 perturbed, 594 repeated classes and 3960 actual polygon-witness vertices. Exact arbitrary slack for the saturated positive-chain class, including the optional Xcap budget. No general ETV assumption. Full type census without the positive chain will be treated separately.
