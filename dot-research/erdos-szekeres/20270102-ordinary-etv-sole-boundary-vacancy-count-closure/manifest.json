@@ -1,0 +1,34 @@
+{
+  "kind": "proved exact count (not raw Hall)",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "9f72e6b145065c991b7ed1420d27fe140d23089d00398b3cb32182b5257a796a",
+      "bytes": 16170
+    },
+    {
+      "path": "verify.py",
+      "sha256": "6ef2e51b048e7a1f9b3924cbb6a7f8541bf1d27d0cb4f28a44d86e5ca951e5a1",
+      "bytes": 7960
+    },
+    {
+      "path": "results.json",
+      "sha256": "e5328e9ad017548dfac665532493614f9fddae6e7d31bf1646897b5aadfb9708",
+      "bytes": 296
+    },
+    {
+      "path": "boundary-verify.py",
+      "sha256": "ec5586325fbc43ff6218760d4cd547c4fbf017b8f0f23098c929b39ec3b2bcac",
+      "bytes": 9465
+    },
+    {
+      "path": "boundary-results.json",
+      "sha256": "922962631b2de2ecf5b207ef96e74a1a0627ebd5d7ee0d9a5b0060f275ab74a7",
+      "bytes": 241
+    }
+  ],
+  "replay": [
+    "python verify.py",
+    "python boundary-verify.py"
+  ]
+}
