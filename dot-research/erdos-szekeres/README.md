@@ -841,3 +841,10 @@
 - [20270102-no4cap-separated-mixed-defects](./20270102-no4cap-separated-mixed-defects/)
 - [20270102-two-direction-cup3-deficient-low-transport](./20270102-two-direction-cup3-deficient-low-transport/)
 - [20270102-two-direction-cup3-joint-low-deficiency-transport](./20270102-two-direction-cup3-joint-low-deficiency-transport/)
+
+## 2027-01-02 — actual spine exchange, loop-frontier bounds, terminal three-vacancy and prefix potential
+
+- [20270102-no4cap-three-terminal-weak-missing-p](./20270102-no4cap-three-terminal-weak-missing-p/)
+- [20270102-no4cap-weak-prefix-retiming-potential](./20270102-no4cap-weak-prefix-retiming-potential/)
+- [20270102-ordinary-etv-geometric-boundary-spine-exchange](./20270102-ordinary-etv-geometric-boundary-spine-exchange/)
+- [20270102-plane-unit-loop-frontier-pairbox-bound](./20270102-plane-unit-loop-frontier-pairbox-bound/)
