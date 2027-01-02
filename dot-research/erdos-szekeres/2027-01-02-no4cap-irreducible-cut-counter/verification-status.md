@@ -1,0 +1,1 @@
+Root independently replayed all three strict actual-realizable split steps, exhaustive safe-gap blockers, exact canonical budget and weighted mincut 72/32. Genuine counterexample to the universal split-or-cut reduction; every regular prefix remains paid, so the weaker hypothesis for minimal positive-debt counterexamples is not refuted.
