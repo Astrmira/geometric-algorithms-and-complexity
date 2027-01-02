@@ -1,0 +1,1 @@
+Root proof review and independently reproduced native small/default output, actual strict integer base 7-root plus explicit two-cluster lift through b=67. All-size sparse true counterfamily refutes unrestricted common-source feasibility, not near-surplus feasibility, actual six-cut conjecture, or ES.

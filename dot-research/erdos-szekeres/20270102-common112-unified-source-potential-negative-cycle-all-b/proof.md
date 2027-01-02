@@ -1,0 +1,51 @@
+
+# True all-b counterfamily to a common critical-source rank potential
+
+**Theorem.** For every integer b>=3, there is a true GP integer-coordinate common-(1,1,2) stock with A=a=3, all six actual direction ranks exactly (3,3,b,1,1,2), and convex maximum K=b+2, for which the exact unified source-weight difference constraints of the companion Q-terminal theorem are infeasible. Two actual positive-length critical endpoint pairs already give a strict negative cycle. The family has n=7+2(b-3), far below W=6b-5 for large b. Thus it refutes the unrestricted all-b potential conjecture, not the near-surplus version, not the existence of arbitrary 6-point critical separators, and not ES. Fixed actual polygon-terminal potentials remain valid.
+
+## 1. Seven true points and the critical endpoint matrix
+
+Use the x-ordered seven points p_i=(i,y_i), with
+ y=(-6373,-9996,5900,2481,6025,-5933,8013),
+and slope boundaries l=-32330/4, h=72610/24. All point triples are strictly GP and no secant is on a boundary; exact determinant replay verifies this. The sectors in ascending slope order are
+ L: (4,5);
+ M: (3,5),(2,5),(0,1),(2,3),(2,4),(0,5),(2,6),(4,6),(1,5),(3,6),(0,6),(0,3);
+ H: (0,4),(3,4),(1,6),(1,4),(0,2),(1,3),(5,6),(1,2).
+The actual alpha and beta values are
+ alpha=(0,1,0,1,1,2,2), beta=(3,3,2,2,1,1,0).
+The Mout cap ranks are (2,1,2,1,1,0,0). All these values follow by the direct ordered-edge dynamic program: scan secants in increasing slope for cups, decreasing slope for incoming caps, and opposite order for outgoing caps; use only permitted sectors for each rank. The sole L edge and the H-edge precedence verify the original six exact directional ranks (3,3,3,1,1,2), using a=max(alpha+Hin), b=max(beta+Lout).
+
+For reproducibility, the complete triangular ordinary cup U and ordinary cap C_all matrices, with each row starting at its own diagonal, are:
+ U: [0,1,2,2,2,2,3]; [0,1,1,1,1,2]; [0,1,2,1,2]; [0,1,1,2]; [0,1,2]; [0,1]; [0].
+ C_all: [0,1,1,2,2,3,2]; [0,1,2,2,3,3]; [0,1,1,2,1]; [0,1,2,2]; [0,1,1]; [0,1]; [0].
+Their largest sum for distinct endpoints is five. Thus the literal convex maximum is K=5. The LM-only cap and H matrices similarly yield, for roots 0,1 and terminals 2,4,
+ H=[[1,1],[1,2]], Q=[[4,4],[3,3]].
+These are also independently computed by the replay. The H matrix itself is easy from the displayed H edges: all three direct paths and 1→3→4 give these maxima.
+
+In particular (root1,terminal2) is a rank-b critical pair: root1→2 is H, then 2→3→5 a decreasing M tail of length two. Pair(root0,terminal4) is a convex critical pair: H upper prefix 0→4, LM cap 4→6, and lower cup 0→1→5→6 give the actual five-vertex polygon. Both have positive H length. Their aggregate H length is 1+1=2, while reassignment to (root0,terminal2),(root1,terminal4) gives length 1+2=3. Therefore the corresponding two source inequalities are inconsistent. In normalized costs they are t(0)-t(1)<=0 and t(1)-t(0)<=-1. This uses actual distinct endpoints and two positive-length critical paths; the separate additional zero-edge polygon prefix in this small stock is not needed.
+
+## 2. A geometric lift preserving the negative cycle for every b
+
+Fix t=b-3>=0. Replace each of the two first root points p_0,p_1 by a cluster of t+1 actual points, leaving the other five points as singleton clusters. Let m=100000t+11t^2+10, C=10^8(m+1). Multiply the original coordinates by C. For root cluster i=0,1 and j=0,...,t use
+ (C*i+j, C*y_i+j(100000+10t)-j^2).
+Each singleton i>=2 is (C*i,C*y_i). Use the same rational l,h. All coordinates are integers, and the two clusters are still the first two disjoint x-blocks.
+
+Within either root cluster, each actual local secant slope is 100000+10t-j-k for j<k. It is greater than 100000 and hence greater than every original external H slope (all original absolute slopes <20000). All within-cluster comparisons are H and their consecutive triple turns are strictly cap. This is also why the first two original roots are chosen: neither has an incoming exterior H edge, and the comparison between root clusters remains M, so no H chain can visit both root clusters.
+
+Every local perturbation coordinate has magnitude <=m. Since the original x gaps are >=1, C is vastly larger than those perturbations; every cross-cluster x comparison is preserved, and each cross secant slope differs from its original by at most (2m+40000m)/(C-2m)<1/1000. Original rational boundary gaps are larger than this (checked directly from the finite secants), so every cross-group L/M/H classification is preserved. Every determinant of three distinct original points has nonzero integer value (absolute value >=1), scaled determinant magnitude >=C^2; perturbation error is at most 16 C (10000) m + 8m^2 < C^2. Thus all triple turn signs across distinct groups are preserved. Two points within a root cluster and one outside cannot be collinear because internal slopes exceed 100000 and cross absolute slopes are below 20001. The local parabolic clusters themselves are strictly GP. This also proves H-cup bound one: a consecutive two-edge H path within a cluster turns cap; internal→external H decreases by slope separation; external→internal H cannot occur because no H enters either of these first root groups; and three distinct groups retain the original turns. No boundary parallelism or infinite limiting argument is used.
+
+Every LM-only path uses at most one point from each cluster and projects to an old path of the same length, with its actual slope turns preserved. Its rank maxima therefore do not change, including M caps and L cups. For ordinary cups ending outside the root clusters, a within-cluster H comparison cannot occur, since H could only be the final edge and the endpoint would then be within that cluster; two H edges in a cup are forbidden. Such a cup projects to an old cup of the same length. A cup ending within a root cluster has length at most two: within its own cluster at most one H edge, possibly preceded by the old cross-root M edge (there are no earlier old groups). Thus ordinary cup rank remains three. The original alpha ranks of root clone vertices remain 0 or1 respectively, while they may gain one Hin marker from their own prior clone; this does not exceed the permitted rotated a rank. The singleton ranks/markers remain as before, and an existing attaining-a witness is retained. No Lout is introduced from either root group. For a root clone j the outgoing HM cap can first traverse all its remaining within-group H edges and then any old maximizing HM path, giving beta=3+t-j. It cannot gain more because no H path can visit both groups and all LM/M tails project to old tails. Singletons retain original beta. Therefore actual rotated b becomes 3+t and all six exact direction ranks are (3,3,b,1,1,2).
+
+## 3. Convexity and the exact endpoint matrix after lifting
+
+For a convex polygon whose rightmost endpoint is outside the two cloned groups, its lower cup projects to an old cup with the same length. Its upper cap may traverse some within-group H chain at its beginning in just one root group; it cannot later traverse a within-group H chain in the other group after the old M comparison. Removing all repetitions of a group from the upper path gives an old cap (strict turns across distinct groups preserved) and loses at most t edges. The projected upper and lower paths are genuine convex paths with common endpoints in the old stock. Their lengths therefore sum at most five. Hence this new polygon has size <=5+t. If a polygon ends within the root groups, it lies in one or both of them. In one group its size is <=t+1. Across the two groups it has upper cap at most t+1 edges (internal H chain then one M comparison) and cup at most two edges (M comparison then possibly H inside the terminal group), giving <=t+3. These also respect 5+t. Thus the full new stock has chi<=5+t.
+
+The original 0→4→6 upper and 0→1→5→6 lower paths expand to a true polygon of size 5+t: root0 is replaced by the first clone, use all t within-root H edges and then its old H comparison to4 (all strictly decreasing), while the lower cup uses the first root0 clone and any one root1 clone, then old singleton5,6. All cross-group strict signs survive. Their internal vertex sets are disjoint. Thus chi=5+t=K.
+
+Take the first point u_0,u_1 of the two respective root groups, and old singleton terminals p_2,p_4. For any of these H endpoint pairs, the projected H path is old and cannot visit the other root cluster. It can traverse all t H edges of its own cluster followed by any old H path. Hence the new H matrix is exactly old H plus t in every one of the four entries. For either root source, any cup to an old suffix endpoint z has exactly the old maximum (project or lift one representative), and the LM cap tail from either singleton terminal remains entirely in the singleton part and unchanged. Therefore Q is exactly the original 2x2 matrix. The lifted pair(u_1,p_2) remains rank-b tight and (u_0,p_4) remains polygon tight, both with H length 1+t, while exchanged aggregate H increases by one as before. Their normalized difference constraints are unchanged: both roots have beta=3+t, and the singleton beta ranks are unchanged. Thus the unified source-weight potential is infeasible for every integer t, even with all original directional ranks tight and true K tight.
+
+The point count is 2(t+1)+5=7+2t, not 6b-5. Its two expanding chains do not fill all six types. This cannot be used to refute the feasible-potential conjecture in a hypothetical overweight six-chain stock. Nor does a failure of the potential imply failure of all simultaneous cuts, since that mechanism was only sufficient.
+
+## 4. Exact native controls and discovery scope
+
+The deterministic independent source reconstructs the scaled integer positions, verifies original strict ranks, chi, complete H/Q submatrix values and the two actual maximizing endpoint pairs, and extracts an explicit negative cycle by difference constraints. Small t=0,1,3,8,12; default t=0,1,2,3,4,5,8,12,20,32,48,64, through n=135,b=67. All measured six ranks exactly as claimed, chi=t+5, the exact two source constraints inconsistent with costs zero and -one. The proof is all-size; these finite tests are only controls.

@@ -1,0 +1,38 @@
+{
+  "files": {
+    "interval_profile_growth_certificate.txt": {
+      "bytes": 5915,
+      "sha256": "a3bfe7434234b9588af08924b5d8edfa05d974b3ddb501f0afd7cb5acda8ae26"
+    },
+    "reverse_tree_exhaustive_order_profiles.py": {
+      "bytes": 2899,
+      "sha256": "410edf875584b9fc316d00da20b303390f17a8505f002e75b814933d4216995d"
+    },
+    "reverse_tree_exhaustive_order_profiles_result.txt": {
+      "bytes": 507,
+      "sha256": "a7b57d4d311a7e6e96d6be5f14ea64e65e0dc443528c4cff7741f364b2c2445e"
+    },
+    "virtual_chain_interval_profile_explore.py": {
+      "bytes": 8531,
+      "sha256": "207107e0747a0e5d8f0e21d9b1e2eb539499d9358b670eb62c9f0bb87cb751dc"
+    },
+    "virtual_chain_interval_profile_result.txt": {
+      "bytes": 153,
+      "sha256": "57491b426e549c7c2b6957263f8662949d8096f2b8261de02386010d38e4dbfc"
+    },
+    "virtual_chain_minimum_color_profile_explore.py": {
+      "bytes": 8826,
+      "sha256": "b25d8fab8b5598ed1cfb49d12edf3866eb4bc4002a7b91dc06922f29828a524f"
+    },
+    "virtual_chain_minimum_color_profile_result.txt": {
+      "bytes": 423,
+      "sha256": "dc0b54a402000a9f9f8f7cedc8fe8ae9d26ea9876a7d8d7bfc8298bba51b8f95"
+    }
+  },
+  "replay": [
+    "python reverse_tree_exhaustive_order_profiles.py",
+    "python virtual_chain_interval_profile_explore.py",
+    "python virtual_chain_minimum_color_profile_explore.py"
+  ],
+  "scope": "interval-profile sufficient growth certificate; finite exhaustive restricted reverse trees through seven roots; virtual-sequence existence remains conjectural"
+}

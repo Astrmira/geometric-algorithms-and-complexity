@@ -1,0 +1,123 @@
+# A decisive interval-profile virtual-chain certificate for the inside-growth target
+
+## Statement
+
+Use the actual strict-stage stock Y, F0 opposite order, and unit
+role1/2 pair degree body D12(Y) as before. A virtual sequence is
+a list (v_1,…,v_m) of distinct actual roots of Y, preserving F0
+order on every pair comparable in F0. It need not itself be an
+F0-chain; incomparable roots can be interleaved. Its scalar d
+values form an ordinary permutation sequence (distinct scores).
+
+For every real interval I of d values, including open or closed
+endpoints and half-lines, compare the virtual strictly decreasing
+subsequence height dec_v(I) and increasing height inc_v(I) of
+the subsequence of roots lying in I. Suppose
+
+ dec_v(I) ≤ actual max role1 chain length in Y with d∈I,
+ inc_v(I) ≤ actual max role2 chain length in Y with d∈I.        (1)
+
+These are interval-profile dominance conditions, not merely whole
+stock rank maxima or a prefix-suffix pair body containment. There
+are only finitely many different d-restrictions.
+
+**Certificate theorem.** If such a virtual sequence has
+
+ m=|D12(Y)|,
+
+then adding ANY new actual root x strictly F0-dominating every
+member of Y, with any distinct d_x (inside the Y range or outside),
+gives
+
+ |D12(Y+x)| ≥ |D12(Y)|+1.
+
+This directly proves the previously isolated inside-growth
+assertion for every subtree admitting the certificate. It does
+not require the subtree to have a particular branching structure,
+but it does require (1) and the full length equality.
+
+## Proof
+
+Append x at the end of the virtual sequence. It is legitimately
+above every original retained root in F0. Consider any interval I.
+
+A strictly decreasing virtual subsequence in I either omits x,
+in which case its length is dominated by a true role1 chain by
+(1), or includes x as its last element. In the latter case its
+preceding roots have d in I∩(d_x,+infinity). This is again an
+interval, so (1) gives a true role1 chain of at least the
+preceding length entirely in that interval. F0 dominance of x
+means c_x is strictly lower than the c of every Y root, and
+all selected d values are strictly above d_x. Prepend x to this
+ordinary role1 chain, preserving the role order and interval.
+The empty-prefix case uses just x.
+
+Similarly an increasing virtual subsequence using x at the end
+has all preceding d in I∩(-infinity,d_x). A true role2 chain
+of sufficient length exists there by (1); append x because
+its a and d exceed all the chain members. The virtual extended
+interval profile is therefore dominated by the actual one.
+
+For the extended virtual sequence define its two-role pair body
+using the ordinary decreasing subsequence height on d≤t and
+increasing subsequence height on d≥t at a common scalar t.
+For every such t the two capacities are bounded by the actual
+role1/2 shared-cut maxima of Y+x, by the just proved dominance.
+The actual pair-extension theorem preserves that whole pair
+projection. Thus the virtual pair body is contained in D12(Y+x).
+
+For any distinct-scalar permutation sequence of length m+1,
+reverse ranks p_i (longest decreasing subsequence beginning at i)
+and q_i (longest increasing subsequence beginning at i) give
+m+1 distinct pairs: for i<j, prepend i to the appropriate sequence
+at j, depending on their unique d comparison. Both ranks are
+jointly feasible at t=d_i (decreasing sequence reversed for the
+role1 output-bound direction, increasing forward for role2).
+Consequently its pair body has at least m+1 positive cells.
+Taking m=|D12(Y)| yields the asserted strict growth. ∎
+
+Notice why interval dominance cannot be weakened to prefix/suffix
+dominance: the new ancestor uses exactly a truncated side of
+the original sequence within a prescribed interval, and the proof
+must produce a replacement chain on that side.
+
+## Discovery status
+
+For a colorable reverse F-tree, let κ(Y) be the least number of
+distinct pair colors used by any legal restricted-list coloring
+(L(v)=D12(T_v)). If all colors of D12(Y) are mandatory, then
+κ(Y)=|D12(Y)|. A general interval-profile virtual sequence of
+length at least κ(Y) would therefore settle the mandatory-full
+inside growth target. This is an unproved mathematical hypothesis;
+the certificate theorem above is rigorous and conditional.
+
+Finite controls include exact searches finding such virtual
+sequences on 324 randomly generated actual mandatory-full
+trees with 3..9 roots (961 retained representative roots), and
+on 1,000 actual trees (3,744 selected representatives) for the
+stronger minimum distinct color target κ. These tests do not
+prove universal existence.
+
+A separate exhaustive small-order census covers every possible
+abstract sibling-interval d-order pattern of reverse F-trees
+through seven roots. Its root construction concatenates the
+child patterns in d order and inserts the parent's d at any
+gap. Every actual reverse F-tree is included: distinct child
+subtrees are F-connected and mutually F-incomparable, so their
+d ranges are strictly separated by the proven geometric
+separation lemma. This suffices for coverage even without
+asserting that every abstract pattern is geometrically realizable.
+Role1/2 chain relations inside any subtree depend only on F
+ancestry and the scalar d ordering. Each common d cut can be
+checked at a root score: in any open gap the lower endpoint
+retains its role1 prefix and can only increase its role2 suffix.
+Adding one dominating new root is precisely insertion at one
+of the n+1 d gaps with all old top roots attached below it.
+
+The census verifies restricted-list colorability without
+heuristics, and full mandatory by testing every single color
+ban. For each full-mandatory pattern it checks strict pair-body
+growth at all n+1 new root d positions. Observed total 40,871
+patterns, 5,505 mandatory-full patterns, 42,906 exact extension
+positions, no failure. This is a finite scoped result and
+does not settle arbitrary n.

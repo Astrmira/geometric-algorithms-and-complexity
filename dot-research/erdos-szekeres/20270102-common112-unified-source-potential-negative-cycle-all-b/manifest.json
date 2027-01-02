@@ -1,0 +1,29 @@
+{
+  "scope": "actual all-b sparse common-source potential counterfamily; no overweight or cut conjecture refutation",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "4a6625183d0cf530b046ca773f890f405286b6d130c9c48129daee00eaaa8dc9",
+      "bytes": 10276
+    },
+    {
+      "path": "replay.js",
+      "sha256": "2426aca362cedf54e29e7aaa82df570d71e98aca15a23a2fa2f805c3c8e35d7a",
+      "bytes": 34621
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "aff7e9eaa5f76fa014829888e5887ae97f9cb9aa11fc5f2e0bd438eed164b443",
+      "bytes": 1152
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "d0a5df711d2e2157ae98723491f1eb6c31250124676fdce4244c9a96df3606df",
+      "bytes": 2757
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "fixed actual terminal layer theorem and exact conditional global source-potential criterion; unrestricted criterion false",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "b86933d68f49a82d47187507197b782dbff12e10bba0c1579551ee58f0f598b9",
+      "bytes": 11386
+    },
+    {
+      "path": "replay.js",
+      "sha256": "c99c53840650e64a8e858ce7c426cee840bc79c9c8a81cdb633a5cb6eedf9eda",
+      "bytes": 33421
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "fbac29dd3b97056ebeaa1d0a6c004a8ad93bbdffac5f633bfc04e817af266bc1",
+      "bytes": 198
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "98b5f17f85ed6e3a6cb0e002e0448c169670363879a9059dc809488a44314f53",
+      "bytes": 208
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}
