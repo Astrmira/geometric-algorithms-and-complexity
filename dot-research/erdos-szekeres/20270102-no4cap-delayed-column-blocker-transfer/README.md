@@ -1,0 +1,1 @@
+Root proof reviewed explicit actual same-column type1 and weak-axis stopping rule; local vacancy or tight blocker candidate may occur at arbitrary distance. No counting of shared vacancies or proof of a global flow is claimed.
