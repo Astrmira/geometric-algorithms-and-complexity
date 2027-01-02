@@ -1,0 +1,1 @@
+Root independent native replay PASS: all 20 necessary signatures in the previous catalogue are physically realized as explicit eight-point central h3 stocks. 1120 exact determinant signs, 10 cases per domino order. Does not settle 21-point/full m2 stock.

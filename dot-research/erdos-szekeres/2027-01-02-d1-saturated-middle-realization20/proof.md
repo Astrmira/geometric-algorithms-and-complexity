@@ -1,0 +1,9 @@
+# All twenty central saturated-middle orientation patterns are genuinely realizable
+
+The previous exact necessary catalogue ../2027-01-02-d1-saturated-middle-rank-catalogue/ contains20 possible internal x-order/signotope patterns for actual six mutually B, full common-small 2×2 downsets. This new packet proves sharp realization of all20, not merely an abstract rank/signotope catalogue.
+
+For each pattern, fix x_i=i, i=0..5. Each desired orientation sign is a strict linear inequality in y_0,…,y_5:
+orient(i,j,k)=(k−j)y_i−(k−i)y_j+(j−i)y_k.
+Require increasing y and all signed determinants positive. LP used only for coordinate discovery, then integer rounding after scaling; every exact integer coordinate is preserved. Independent pure integer verification rebuilds all proper orientation signs and checks complete actual local outgoing B rank DP against the exact six ideal sequence in catalogue. All20 pass, 10 for each incomparable domino order.
+
+For actual embedding as genuine M pool in d1 h3 sector, set H=max parent y+1, add S=(-100,2H) and V=(100,-4H). S has smallest x and largest y, V largest x and smallest y; all B parent pairs positive. Every C pair is S→parent, parent→V or S→V, so all parent labels genuine middle and height exactly3. Independent integer determinant verification confirms all relevant C triples are strict caps and all stock triples GP. Since S,V have no outgoing B edge and all B parent paths internal, actual global outgoing ranks of middle labels equal their local parent ideals. Check exact xcup and ycap bounds both3 edges and maximum convex size≤6. Thus each of20 orientation patterns occurs in actual ordinary 8-point central sector, with S/V both empty-type, m=0. This is full sharp internal pattern classification, but does not realize any n21 or two-outer counterexample. LP solver correctness irrelevant to returned coordinates; standard-library Python verifier directly checks all20 and1120 exact GP determinants.
