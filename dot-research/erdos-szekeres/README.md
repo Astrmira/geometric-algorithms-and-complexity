@@ -863,3 +863,17 @@
 - [20270102-no4cap-canonical-two-bit-blockers](./20270102-no4cap-canonical-two-bit-blockers/)
 - [20270102-two-direction-cup3-any-single-low-column-hole](./20270102-two-direction-cup3-any-single-low-column-hole/)
 - [20270102-two-direction-cup3-paired-complete-column-conflict](./20270102-two-direction-cup3-paired-complete-column-conflict/)
+
+## 2027-01-02 — complete one-hole class, exact H-window automata, and single-junction plane count
+
+- [20270102-common112-arbitrary-full-row-orders-at-equality](./20270102-common112-arbitrary-full-row-orders-at-equality/)
+- [20270102-common112-bounded-slack-H-spine-automaton](./20270102-common112-bounded-slack-H-spine-automaton/)
+- [20270102-common112-full-row-interval-transfer](./20270102-common112-full-row-interval-transfer/)
+- [20270102-common112-hinge-zero-interior-debt](./20270102-common112-hinge-zero-interior-debt/)
+- [20270102-copoint-endpoint-cover-trees-reciprocal-triangular-graph](./20270102-copoint-endpoint-cover-trees-reciprocal-triangular-graph/)
+- [20270102-copoint-minimal-unit-strict-boxes-stage-gap-transversals](./20270102-copoint-minimal-unit-strict-boxes-stage-gap-transversals/)
+- [20270102-no4cap-cup-only-backward-formula](./20270102-no4cap-cup-only-backward-formula/)
+- [20270102-plane-single-junction-branch-pair-coloring](./20270102-plane-single-junction-branch-pair-coloring/)
+- [20270102-two-direction-cup3-punctured-low-grid-P0-prefix](./20270102-two-direction-cup3-punctured-low-grid-P0-prefix/)
+- [20270102-two-direction-cup3-single-fullheight-source-hole](./20270102-two-direction-cup3-single-fullheight-source-hole/)
+- [20270102-two-direction-cup3-zero-one-low-deficiency-complete](./20270102-two-direction-cup3-zero-one-low-deficiency-complete/)
