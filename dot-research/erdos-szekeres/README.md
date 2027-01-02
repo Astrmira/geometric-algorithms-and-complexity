@@ -673,3 +673,27 @@
 - [共享角色的真实扇区横向 Ferrers 定律](20270102-sector-shared-chain-uniform-role/proof.md)
 
 - [未证猜想：真实平面切点体积与共同原点配对体打包](20270102-plane-body-and-sector-packing-conjectures/conjectures.md)
+
+- [三个真实旧30删对的二元签名容量二](20270102-old30-three-exact-pair-color-capacities/proof.md)
+
+- [中央 h3 且亏额6恰双外型全部42948候选闭合](2027-01-02-central-h3-deficit6-m2-complete/README.md)
+
+- [无正循环三点序型时真实平面体完全相等](20270102-plane-exactness-cyclic-motif/proof.md)
+
+- [实际平面可行性精确SCC区间判据](20270102-plane-feasibility-scc-dual/proof.md)
+
+- [任意参数低二叉负克隆构造显式锐界](20270102-low-binary-negative-clones-exact-arbitrary-parameters/proof.md)
+
+- [任意下闭体循环三宏簇平面体积补偿](20270102-plane-cyclic-motif-downset-compensation/README.md)
+
+- [真实平面成对投影与精确通用宏簇组合](20270102-plane-pair-projection-generic-macro-composition/proof.md)
+
+- [任意混合符号低斜率物理簇的精确端点秩](20270102-arbitrary-mixed-low-slope-cluster/proof.md)
+
+- [混合二叉全负克隆的ETV积分锐界](20270102-all-clone-integrated-etv-mixed-parents/proof.md)
+
+- [真实行列Hall充电模型被7点反例证伪](20270102-no4cap-global-grid-hall-counterfamily/proof.md)
+
+- [真实三轴Hall模型的任意尺度反例族](20270102-no4cap-three-axis-grid-counterfamily/proof.md)
+
+- [真实33点逐对充分性反例及局部9符号禁配](20270102-physical33-three-insertion-higher-arity/README.md)
