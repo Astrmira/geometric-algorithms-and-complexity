@@ -1,0 +1,1 @@
+Complete original sharp bound for the no-C-B-cup (unimodal y) sector, including all b and slack; second theorem is an exact source-bank reduction for the remaining general geometry, with compensation deficit unresolved. Pure analytic continuation, no new empirical bank asserted.
