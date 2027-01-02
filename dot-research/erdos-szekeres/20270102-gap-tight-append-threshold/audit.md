@@ -1,0 +1,1 @@
+Root's independent whole-column necessity/sufficiency and exact native scalar-threshold extension checked. Both independent exhaustive n<=8 controls MATCH 3895 tight words,33950 appends,12131 no-shift and3003 last-column shifts,18816 non-tight. Native additional exact threshold range positive in 863 old words. One-root append only.

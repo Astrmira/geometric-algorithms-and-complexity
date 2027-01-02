@@ -1,0 +1,1 @@
+UNPROVED CONJECTURE, no claimed complete ES proof. Root reviewed conditional endpoint-cover plus shifted-level argument, and 12 actual comparison scenarios exactly matched native output; two positive SCC controls have six types, matching5. Nonpositive equality has matching7. Data do not prove positivity bound.

@@ -1,0 +1,1 @@
+Analytic subcase and three levels of sufficient certificates reviewed, no general feasible LP/Hall claim. Slot capacities and real credit unique; relaxing them only enlarges sufficient transportation certificate. Rectangular Hall enlarged true-neighborhood version remains open; old rigid grid Hall is false. Positive-neutral sharing excluded in current exact cut elimination.
