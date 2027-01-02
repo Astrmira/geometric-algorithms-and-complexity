@@ -1,0 +1,18 @@
+const R={grids:0,equal_pairs:0,difference_cells:0,pure_strip_cells:0,external_endpoint_pairs:0,physical_stocks:0,actual_low:0,actual_high:0,actual_cap_turns:0}
+function asrt(x){if(!x)throw Error("assert")}
+function ideals(p,q){let out=[];function r(a,m){if(a.length===q){out.push(a);return}for(let v=0;v<=m;v++)r(a.concat(v),v)}r([],p);return out}
+function W(E,p){return [p,...E.slice(0,-1).map(x=>x+1)]}
+function A(E,p,j){return W(E,p).slice(0,j).concat(E.slice(j))}
+function mod(D,v,s){let a=D.slice();a[v-1]=s;return a}
+function valid(X,p,q){return X.length===q&&X.every((x,i)=>x>=0&&x<=p&&(!i||X[i-1]>=x))}
+function diff(X,Y){let a=[];for(let j=0;j<X.length;j++)for(let u=Y[j]+1;u<=X[j];u++)a.push([u,j+1]);return a}
+function strictBig(X,Y){return X.every((v,j)=>v>=Y[j])&&X.some((v,j)=>v>Y[j])}
+function inI(u,E,p,j){return u>=E[j-1]+1&&u<=W(E,p)[j-1]}
+function check(D,p,v,e,f){let q=D.length,E=mod(D,v,e),F=mod(D,v+1,f),P=A(D,p,v+2),Q=A(D,p,v-1),BF=A(F,p,v+2),PE=A(E,p,v+2),QF=A(F,p,v-1),QE=A(E,p,v-1);asrt(f===e+1&&A(E,p,v+1).join()===A(F,p,v).join());asrt(strictBig(PE,QF));let strip=diff(PE,QF);for(let [u,c]of strip){asrt(c===v+2&&inI(u,E,p,v+2)||c===v&&inI(u,F,p,v));R.difference_cells++}
+for(let [X,Y,K,j] of [[BF,P,F,v+2],[P,PE,F,v+1],[QF,Q,E,v+1],[Q,QE,E,v]]){asrt(strictBig(X,Y));for(let [u,c]of diff(X,Y)){asrt(c===j&&inI(u,K,p,j));R.pure_strip_cells++}}R.equal_pairs++;if(v===1||v+2===q)R.external_endpoint_pairs++}
+function pairs(D,p,v,fn){let s=D[v-1],t=D[v];for(let e=t;e<s;e++){let f=e+1;if(f<=t||f>s)continue;let E=mod(D,v,e),F=mod(D,v+1,f);if(valid(E,p-1,D.length)&&valid(F,p-1,D.length))fn(e,f)}}
+for(let p=2;p<=8;p++)for(let q=2;q<=8;q++){R.grids++;for(let D of ideals(p-1,q-1).map(x=>x.concat(0)))for(let v=1;v<q-1;v++)pairs(D,p,v,(e,f)=>check(D,p,v,e,f))}
+function physical(p,q){if(!p||!q)return [[0n,0n]];let L=physical(p,q-1),K=physical(p-1,q),X=L.at(-1)[0]+1n,minY=L.reduce((a,b)=>a<b[1]?a:b[1],L[0][1]),maxY=K.reduce((a,b)=>a>b[1]?a:b[1],K[0][1]);let P=L.concat(K.map(([x,y])=>[x+X,y+minY-maxY-1n]));let M=1n;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)if(P[j][1]-P[i][1]<0n){let a=(P[i][1]-P[j][1])/(P[j][0]-P[i][0])+1n;if(a>M)M=a}return P.map(([x,y])=>[x,y+M*x])}
+for(let p=2;p<=4;p++)for(let q=2;q<=4;q++)for(let mirror of [false,true]){let P=mirror?physical(q,p).map(([x,y])=>[x,-y]):physical(p,q),n=P.length,Z=(i,j,k)=>(P[j][0]-P[i][0])*(P[k][1]-P[j][1])-(P[k][0]-P[j][0])*(P[j][1]-P[i][1]),U=Array.from({length:n},()=>Array(n).fill(0)),C=U.map(x=>x.slice());for(let j=n-1;j>=0;j--)for(let i=0;i<j;i++){U[i][j]=C[i][j]=1;for(let k=j+1;k<n;k++){let d=Z(i,j,k);asrt(d!==0n);if(d>0n)U[i][j]=Math.max(U[i][j],U[j][k]+1);else C[i][j]=Math.max(C[i][j],C[j][k]+1)}}let O=U.map((u,i)=>Array.from({length:q},(_,c)=>Math.max(0,...u.filter((x,j)=>C[i][j]>c)))),idx=new Map(O.map((a,i)=>[a.join(),i]));asrt(idx.size===n&&ideals(p,q).length===n);let get=a=>{let i=idx.get(a.join());asrt(i!==undefined);return i};for(let D of ideals(p-1,q-1).map(x=>x.concat(0)))for(let v=1;v<q-1;v++)pairs(D,p,v,(e,f)=>{let E=mod(D,v,e),F=mod(D,v+1,f),PE=get(A(E,p,v+2)),QF=get(A(F,p,v-1)),mp=new Map(),K;asrt(PE<QF);if(C[PE][QF]===v+2){K=E;mp.set(v+1,QF);mp.set(v,get(A(D,p,v-1)));R.actual_low++}else{asrt(C[PE][QF]===v);K=F;mp.set(v+1,get(A(D,p,v+2)));mp.set(v,PE);R.actual_high++}let path=[];for(let j=q;j>=0;j--)path.push(mp.has(j)?mp.get(j):get(A(K,p,j)));for(let i=0;i<q;i++)asrt(path[i]<path[i+1]&&inI(U[path[i]][path[i+1]],K,p,q-i));for(let i=0;i+2<path.length;i++){asrt(Z(path[i],path[i+1],path[i+2])<0n);R.actual_cap_turns++}});R.physical_stocks++}
+console.log(JSON.stringify(R))
+
