@@ -1,0 +1,29 @@
+{
+  "scope": "actual W equality full six-row omission and exact phase-shifted mincritical cut6; no overweight counterexample",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "020fbef796017b256c59b58f98ee759ea87defd820af7d4516b79bc3ad46116c",
+      "bytes": 18102
+    },
+    {
+      "path": "replay.js",
+      "sha256": "3b28d938a1745c8c5fc496b3c5444c2a10e3cda61a7d50e991791f666958f5fe",
+      "bytes": 29880
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "98951e16e605bd33ee0801b3902c7d140e5dea7057f77a6d360e1946791f15ad",
+      "bytes": 412
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "39b6d9c8fc2d91f7b4fa11207d1f124d254b52430429a9c85ac300d6841b112f",
+      "bytes": 1116
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}
