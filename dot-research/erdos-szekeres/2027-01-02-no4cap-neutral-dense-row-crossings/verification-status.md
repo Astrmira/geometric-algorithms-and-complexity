@@ -1,0 +1,1 @@
+Root analytic audit of the full-stock rank and dyadic carried-anchor statements. This is a scoped intermediate proof; the later tight-segment high-charge packet completes disjoint late-group payment. Subsequent stronger exclusions/early-tail results are separate additions; no full weighted bound is asserted here.
