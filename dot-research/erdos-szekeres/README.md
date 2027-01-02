@@ -729,3 +729,21 @@
 - [四阶返源型两个符号任意下闭体补偿](20270102-plane-four-return-source-downset-compensation/proof.md)
 
 - [真实双侧三元方向障碍及细簇精确卷积](20270102-twin-line-bilateral-physical-thin-cluster/README.md)
+
+## 2027-01-02 — further independently reviewed packets
+
+- [2027-01-02-central-h3-deficit5-m2-complete](./2027-01-02-central-h3-deficit5-m2-complete/)
+- [20270102-common112-A3-exact13-complete-rup](./20270102-common112-A3-exact13-complete-rup/)
+- [20270102-fixed-coordinate-realization-complexes](./20270102-fixed-coordinate-realization-complexes/)
+- [20270102-fixed-coordinate-unbounded-obstruction-arity](./20270102-fixed-coordinate-unbounded-obstruction-arity/)
+- [20270102-fixed-coordinate-weighted-path-capacity](./20270102-fixed-coordinate-weighted-path-capacity/)
+- [20270102-general-d1-right-bank-etv-reduction](./20270102-general-d1-right-bank-etv-reduction/)
+- [20270102-general-plane-positive-boundary-flux](./20270102-general-plane-positive-boundary-flux/)
+- [20270102-no4cap-fee1-saturation-runs](./20270102-no4cap-fee1-saturation-runs/)
+- [20270102-no4cap-single-fee1-defect](./20270102-no4cap-single-fee1-defect/)
+- [20270102-plane-all-four-macro-downset-closure](./20270102-plane-all-four-macro-downset-closure/)
+- [20270102-plane-arbitrary-cyclic-three-block-flux](./20270102-plane-arbitrary-cyclic-three-block-flux/)
+- [20270102-plane-four-straddled-modules-compensation](./20270102-plane-four-straddled-modules-compensation/)
+- [20270102-plane-positive-motif-arbitrary-one-block](./20270102-plane-positive-motif-arbitrary-one-block/)
+- [20270102-sector-general-d-graded-bank-exact-etv-law](./20270102-sector-general-d-graded-bank-exact-etv-law/)
+- [20270102-sector-general-graded-bank-linear-slack-etv](./20270102-sector-general-graded-bank-linear-slack-etv/)
