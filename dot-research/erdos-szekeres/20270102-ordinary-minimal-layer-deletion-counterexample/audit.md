@@ -1,0 +1,1 @@
+Root derived the example by exact canonical measure search and shrank it by exact compatible-triple volume. Full original independent cut-box and critical-arc replays, explicit GP and stage generic checks just reran on both. Another agent independently confirmed role indices, pure A tightness, lost cells, H and G. No claim of minimum size seven.
