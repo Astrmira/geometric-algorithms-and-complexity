@@ -552,3 +552,14 @@
 - [32标签抽象避七、任8内点实化](./2027-01-02-opposite-gate-32-abstract-no-seven-local-eight/)
 - [同侧角序区间局部球交修复](./2027-01-02-same-side-angular-interval-rank-two/)
 - [混合非外双孔饱和重复类闭合](./2027-01-02-sector-mixed-nonouter-saturated-two-hole/)
+
+
+## 10:28 增补
+
+- [已知三方向necklace精确界的独立真实几何证明](./2027-01-02-canonical-triple-common-one-independent-geometric-proof/)
+- [三角色Greene/RSK顶层代理同时无界反例](./2027-01-02-copoint-all-role-greene-top-slice-unbounded-gap/)
+- [真实六根单投影互换压缩的精确能垒8](./2027-01-02-copoint-local-swap-energy-barrier/)
+- [15模板任意同时扩张九家族锐容量32完整证书](./2027-01-02-opposite-gate-15-template-sharp-32-blowup/)
+- [饱和秩局部性与单点删除线性双向损失](./2027-01-02-saturated-rank-deletion-locality/)
+- [混合普通候选alternate-choice精简](./2027-01-02-sector-mixed-ordinary-pair-alternate-choice/)
+- [任意大库存外孔双孔局部分量闭合](./2027-01-02-sector-two-hole-outer-component-localization/)
