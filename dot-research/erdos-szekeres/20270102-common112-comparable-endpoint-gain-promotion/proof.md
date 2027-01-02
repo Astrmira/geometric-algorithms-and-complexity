@@ -1,0 +1,62 @@
+# Comparable critical endpoints: a human one-unit reassignment bound and endpoint-promotion theorem
+
+## 1. Real scope
+
+Use a true general-position common-(1,1,2) stock, with H dominance in (x,t=y-hx), pure H and L cup bounds one edge, M-cap bound two, ordinary increasing-slope cup and H-forward/LM-reversed directional bounds three, rank maximum b and convex maximum K=b+2. Denote c_u,m_w the actual L-cup-out and M-cap-out credits, Q(u,w) the true maximum common-endpoint ordinary lower cup plus LM descending tail credit. Every actual H-comparable pair obeys
+
+     H(u,w)+c_u+m_w <= b,
+     H(u,w)+Q(u,w) <= K.
+
+A rank-critical or polygon-critical pair attains the corresponding bound. H-chain length is in edges. A chosen polygon-critical witness has longest H-prefix length h, ordinary lower cup length a<=3, LM tail length d<=3, common right endpoint e, with h+a+d=K. All upper H slopes decrease because an H-only two-edge cup is prohibited, and any LM descending tail follows them with slopes below h-threshold. A strict upper cap and strict lower cup with common endpoints lie on opposite sides of their chord, so their interiors cannot meet. We use this repeatedly to construct actual polygons. The original polygon pair is assumed to have positive H prefix when using antichain sorting (automatic for b>=5 because h>=b-4). The comparable-endpoint proofs themselves require only the exact scores and comparable nontrivial extension edges described below.
+
+We prove an unconditional bound of one on H two-pair reassignment gain whenever either original source pair or original terminal pair is H-comparable. Both original pairs may be designated rank or polygon critical. The swapped H comparisons must also exist. This part is completely independent of the finite abstract-boundary proofs.
+
+## 2. Comparable sources
+
+Let u<_H v with d0=H(u,v)>=1. Suppose the original assignment has pairs u->z, v->w, and both swapped u->w,v->z are H-comparable as well. (The labels w,z need not have any x or H order.) For each target t define D_t=H(u,t)-H(v,t). H concatenation gives D_t>=d0 for both targets.
+
+Bound D_w using the original true pair v->w.
+
+* If it is rank-critical, comparison with the actual rank score bound for u->w gives D_w+c_u<=c_v, hence D_w<=1.
+* If it is polygon-critical, choose an actual witness with lower cup length a and LM tail of length d to e. The longest H cap u->w followed by the SAME LM tail is a strict upper cap to e; use the direct lower side u->e, of length one. This is a real polygon of cardinality H(u,w)+d+1. Its size is <=K=H(v,w)+d+a, so D_w<=a-1<=2.
+
+The swapped H-sum gain is exactly D_w-D_z<=2-d0<=1. If the comparable source ordering is reversed relabel the sources and their original target assignments. If one source equals the other there is no H-sum change. This proof does not require original terminal incomparability, equal tail lengths, or a common auxiliary cone.
+
+## 3. Comparable terminals
+
+Let w<_H z with d0=H(w,z)>=1. Assume original pairs u->w and v->z, and both swapped u->z,v->w are H-comparable. Put D_s=H(s,z)-H(s,w), so D_u,D_v>=d0. The gain is D_u-D_v. We bound D_u using the actual chosen critical pair u->w.
+
+If rank-critical, the rank scores give D_u<=m_w-m_z<=2.
+
+If polygon-critical, choose its actual upper H prefix length h, lower ordinary cup length a, LM tail length d, common right endpoint e. Every point of the lower cup BEFORE the final endpoint has t<=t_u. Reason: its consecutive slopes strictly increase, and at most one H-edge is permitted in an ordinary cup (two consecutive H edges would give a forbidden H-only cup; an H edge anywhere would force every following cup edge H as well). Thus any H edge is the last one, and all before it are L/M with decreasing t. Every LM-tail vertex after w has t<t_w. Since z is an H successor of w, t_z>t_w>=t_u. The endpoint e cannot equal z: if d=0 it is w, else its t is strictly below t_w.
+
+There are two x-order cases.
+
+1. x(z)<x(e). Necessarily d>=1; z->e is a genuine forward LM edge since t_z>t_w>=t_e. Retain the original ordinary lower cup to e, extend the upper H prefix to z (take a longest actual H chain from u to z), and use the single LM tail z->e. This is a real polygon of size H(u,z)+1+a, so D_u<=d-1<=2.
+2. x(z)>x(e). Retain all lower cup vertices except e and attach z as its new last point. Every preceding retained lower vertex has t<=t_u<t_z, so its final edge to z is H; all earlier retained edges are L/M. The modified path remains a strict ordinary cup of length a, matching the H upper cap ending at z. Thus D_u<=d, which suffices when d<=2.
+
+   If d=3, the original endpoint e has NO H predecessor anywhere in the actual stock. Otherwise a forward H edge r->e followed by the reversed three-edge LM cap from e back to w is a four-edge path in the second directional window, forbidden by its bound three. Such r cannot coincide with a vertex of the LM tail: every earlier point of that tail is non-H comparable forward to e because its t strictly decreases. This is a genuine distinct-vertex directional chain. The absence of an H predecessor at e means the original lower cup's final edge is L/M; since all its slopes strictly increase, every lower edge is L/M. Furthermore e->z is H (x increases and t_z>t_w>t_e). Consequently append e->z to the ENTIRE original lower cup. The result is still a strict ordinary cup, length a+1; if a=3 this would itself violate the global cup bound, so in an actual stock a<=2 here. Join this longer lower cup to the longest H cap u->z. This gives real polygon size H(u,z)+a+1, and D_u<=d-1=2.
+
+In all cases D_u<=2. The two-swap gain is D_u-D_v<=2-d0<=1. As before a reverse comparable-terminal ordering just relabels the appropriate original assignments; equal terminals give gain zero.
+
+Combining these two human proofs with the elementary rank/rank additive bound (gain<=0), the H-Monge noncrossed bound for anti-source and anti-terminal endpoint pairs, and the independently certified fourteen- and twelve-boundary theorems for the remaining crossed polygon/mixed antichain cases, would establish a one-unit two-swap bound for **any** two actual critical pairs with actual swapped H reachability. Only the finite-boundary portions rely on finite certificates, not the comparable-endpoint proofs here. The global multi-pair source-offset gain argument using Monge rectangle sorting still applies only to antichain families; there is no claimed global six-cut from the arbitrary two-pair inequality.
+
+## 4. Endpoint-depth bound and genuine promotion
+
+Let Hin(u), Hout(w) be the longest actual H-chain lengths into u and out of w, with minimum zero. Every rank-critical source has Hin(u)<=c_u<=1: prepend such a chain to the actual H prefix, drop its original L credit if necessary, and retain its M tail. Rank bound b then gives the inequality. Every rank-critical terminal has Hout(w)<=m_w<=2 by appending and dropping its M tail. For a polygon-critical source, the argument of Section 2 (take any actual H predecessor chain, replace lower by direct side, retain LM tail) gives Hin(u)<=a-1<=2. For a polygon-critical terminal, the polygon arguments of Section 3 apply to EVERY H successor z: they prove H(u,z)-H(u,w)<=2, while concatenation gives H(w,z) at most that difference. Hence Hout(w)<=2. These are actual global H-in/H-out bounds on every truly critical endpoint, not on arbitrary near-long intervals.
+
+Moreover a polygon-critical source of Hin=2 is genuinely promotable while preserving all original maximum H-prefix variants. Then a=3 exactly. Take a longest predecessor chain of length two, r..u; its first vertex is H-minimal (otherwise prepend another H edge, contradicting Hin=2). Prepend this same chain to any original longest H prefix, retain the LM tail, and use the direct lower side r->e. The resultant size remains K. If H(r,w) were larger than the extended prefix length, the same tail and direct lower side would give a polygon larger than K, impossible. Thus every such extended prefix is a longest prefix of the genuine polygon-critical pair r->w. The same proof for Hin=1,a=2 works; rank-critical sources with positive H-in necessarily have c=1 and are promoted by one H edge and dropping the L credit. A polygon source with Hin=1,a=3 need not be promotable by this direct argument.
+
+A polygon-critical terminal of Hout=2 is genuinely promotable to an H-maximal terminal z. Choose a longest H successor chain of length two (its last point is H-maximal). If x(z)<x(e), Section 3 forces d-1>=2 and hence d=3. Append the fixed H chain and use z->e as sole LM tail, retaining lower cup length a: size is K. If x(z)>x(e) and d<=2, the bound D_u<=d forces d=2; append H chain, replace the final lower endpoint by z, no LM tail, size K. Finally if x(z)>x(e),d=3, append the H chain and append e->z to the original all-LM lower cup, increasing lower length by one while dropping all three tail edges: size again K. Each case yields a genuine polygon-critical pair u->z; any strictly longer H prefix for the promoted pair would contradict K with that same lower/tail choice. So every original longest prefix extended by the fixed successor chain is a longest prefix of the promoted pair. For a rank-critical terminal with Hout=2 necessarily m=2; append H chain length two and discard its M tail, obtaining exact rank b and the same preservation of longest prefixes. Hout=1 with larger tail credit does not automatically promote, and is kept as a residual case.
+
+One can promote BOTH endpoints when both have depth two, by first doing the source promotion, then applying the terminal theorem to the newly genuine rank/polygon-critical pair. The construction is legitimate even if it changes lower or tail path shape; the promoted kind remains a true critical kind. It preserves every original longest prefix with fixed extra predecessor/successor chains as described.
+
+## 5. Finite endpoint count and central reduction
+
+For b>=5 all genuine critical prefixes have positive H length, so every source has an H successor and every terminal an H predecessor. In each fixed H-in-depth layer the vertices form an H-antichain (H comparison strictly increases Hin), and similarly for fixed H-out depth.
+
+In an H-antichain of sources of Hin=0, their comparisons are L/M. Any ordinary three-edge LM cup followed by the rightmost source's H successor would be a forbidden four-edge cup. Their LM caps have length at most three, so the cup-cap theorem bounds the layer by binomial(5,2)=10. A source with Hin>0 also has an H predecessor; on an H-antichain of such sources, prepend a forward H edge ending at the rightmost vertex to the reversed LM cap, so a three-edge LM cap is forbidden as well; their layer width is at most binomial(4,2)=6. For terminals the roles are dual: Hout=0 layers have H predecessor (LM cap at most two), ordinary cup at most three, hence ten; positive Hout layers have both extensions and width six. With depth bound two, each original source set and each terminal set has at most 10+6+6=22 points.
+
+For the FULL family of genuine critical pairs, replace every depth-two endpoint with one promoted endpoint as in Section 4, leaving depth-zero and depth-one endpoints unchanged unless a further proved short-credit promotion is chosen. Each produced pair is itself genuine, and each original longest prefix extends to a longest prefix of it. The resulting family has sources of Hin at most one and terminals of Hout at most one, each family of cardinality at most 10+6=16. This is an exact relevant-endpoint reduction for central prefix hitting sets whose allowed vertices have Hin>=3 and Hout>=3: any such separator hitting all promoted longest prefixes hits every old longest prefix, since every newly added predecessor has Hin<2 and every newly added successor has Hout<2. Conversely, because promoted pairs are genuine, a separator hitting the full original family automatically hits the promoted family. For an arbitrary original subfamily the latter converse may fail (a promoted pair can have additional longest prefixes not extensions of its old ones), but covering the promoted family is still sufficient. This is a reduction in the number/depth of relevant endpoints, not a general existence/size proof of a central separator.
+
+The exact finite endpoint count does not by itself imply a six-cut, and no antichain or order-convex separator is asserted to exist for the reduced family. Remaining depth-one comparable endpoints and marker-aware noncentral cuts are separate geometric issues.
