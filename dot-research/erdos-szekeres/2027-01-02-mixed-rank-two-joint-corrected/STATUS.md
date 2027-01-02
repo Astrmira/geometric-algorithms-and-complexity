@@ -1,0 +1,1 @@
+The proven theorem requires active directions on both angular sides; do not generalize to all observations on the same side. The stronger all-subset shrunken-inner-ball condition is not sufficient for unrestricted arbitrary-many local cube upper: see ../2027-01-02-same-side-five-joint-unbounded-counter/proof.md. No contradiction to the mixed-side proof.

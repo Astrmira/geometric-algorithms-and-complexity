@@ -1,0 +1,1 @@
+Root independently reviewed all-m rational clone geometry and every subset shrink witness, ran default Node replay: exact MATCH. n=2m+8, K=m+5, intersection m+11, all 31 nonempty subset joint shrink conditions valid. Unbounded gap m−3, all observations on one side; previous mixed-side corrected theorem remains valid, not ES refutation.
