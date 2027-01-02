@@ -853,3 +853,7 @@
 
 - [Frontier summary: established subfamilies, exact controls, unresolved global steps](./20270102-0641-frontier-checkpoint.md)
 - [20270102-two-direction-cup3-one-low-Pb-hole-anchor-bound](./20270102-two-direction-cup3-one-low-Pb-hole-anchor-bound/)
+
+## 2027-01-02 — necessary structures of smallest plane-count counterexamples
+
+- [20270102-copoint-minimal-counterexample-alternative-graphs](./20270102-copoint-minimal-counterexample-alternative-graphs/)
