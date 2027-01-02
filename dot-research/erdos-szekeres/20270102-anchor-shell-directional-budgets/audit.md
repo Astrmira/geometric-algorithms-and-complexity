@@ -1,0 +1,1 @@
+Independent exact root dynamic chain and convex-subset checks on 11341 admissible actual stocks, 15850 valid anchors (7419 left,3506 interior,4925 right), 63400 formula comparisons. Directional budgets and internal chronology injection proved analytically; no uniform charge for zero-growth shell.

@@ -1,0 +1,1 @@
+Root reviewed explicit conservation and unique effective origins. Independent inactive-reserve 16-point replay MATCH (initial redirected 8/256; no newly activated debt; terminal 64/256 credit). Scope includes at most one exact per row, disjoint exact/positive-neutral rows, valid first-neutral weak expiry, all weak anchors; not general W.

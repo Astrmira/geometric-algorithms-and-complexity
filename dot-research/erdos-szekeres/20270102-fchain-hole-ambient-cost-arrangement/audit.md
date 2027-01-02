@@ -1,0 +1,1 @@
+Independent all-cell exact replay MATCH: 3882 vertices, 72 admissible sample points, minimum V increment exactly 2. The integer sector sampling covers bounded open cells and closed feasibility prevents a lower boundary minimum. Refutes ambient unit-cost completion, not pure Ferrers completion or original V lower bound.

@@ -1,0 +1,34 @@
+{
+  "kind": "proved full real p2 arbitrary q sole-row-hole d<=1; finite CSP supplementary",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "32ff7efd6746cedd591af1a72e6e8069b921014d1603f1efe41203a0231f8458",
+      "bytes": 13163
+    },
+    {
+      "path": "verify.js",
+      "sha256": "121b90e009b40d0e409dacd727bf9b280e662b37525e3b984afe7a1be4130f68",
+      "bytes": 3133
+    },
+    {
+      "path": "results.json",
+      "sha256": "49e42d11cbf99e621fdbbbbbfd2716dac7d1b156bda6464745fe41d6988a748a",
+      "bytes": 193
+    },
+    {
+      "path": "finite-csp.js",
+      "sha256": "3f70b0cb78a1048e204ac2251c7009dde1f48271724dc73e4ad4afceb7407349",
+      "bytes": 6905
+    },
+    {
+      "path": "finite-csp-results.json",
+      "sha256": "55b5f41fe2286060702f71fa701d518167c9a5f4d9de8cdc9525bd18303d7f4e",
+      "bytes": 1315
+    }
+  ],
+  "replay": [
+    "node verify.js",
+    "node finite-csp.js"
+  ]
+}
