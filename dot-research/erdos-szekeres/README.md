@@ -613,3 +613,27 @@
 - [两不可比纯源孔互补型普通对手排除](./2027-01-02-sector-incomparable-source-complement-ordinary/)
 - [两邻源孔饱和最后残余归约](./2027-01-02-sector-saturated-source-adjacent-last-residue/)
 - [满小型最大普通竞争者闭合](./2027-01-02-sector-saturated-source-full-small-maxordinary/)
+
+
+## 11:45 增补
+
+- [任意d改进角壳误差系数3](./2027-01-02-arbitrary-middle-d-refined-corner-shell/)
+- [亏额6首四整分支7872类证书](./2027-01-02-central-h3-deficit6-m2-first-four-bdd/)
+- [亏额6精确426万→42948必要前沿](./2027-01-02-central-h3-deficit6-m2-frontier/)
+- [经典极值真实点集二次秩联合见证](./2027-01-02-classical-extremal-rank-witness-quadratic/)
+- [两种单条偿债猜想真实反例](./2027-01-02-common112-one-strip-compensation-counterexamples/)
+- [protected微簇伸展和权宽度](./2027-01-02-common11d-protected-angular-stretch-width/)
+- [局部容量one-tail精确计数体结构](./2027-01-02-copoint-local-capacity-one-tail-direct-body/)
+- [仅一个局部容量1森林完整单位体积界](./2027-01-02-copoint-one-forest-direct-exact/)
+- [单森林单调权阈值层运输定理](./2027-01-02-copoint-one-forest-monotone-layer-transport/)
+- [加权叶盒精确词典替换](./2027-01-02-copoint-one-forest-weighted-leaf-box/)
+- [两个局部容量1森林完整单位体积界](./2027-01-02-copoint-two-forest-direct-exact/)
+- [重复类型cover-surjective局部秩定理](./2027-01-02-cover-surjective-rank-locality/)
+- [固定旧坐标两点任意联合插入精确几何](./2027-01-02-exact-fixed-coordinate-two-point-insertion/)
+- [非同构第二真实全prime32及饱和](./2027-01-02-genuine-real-prime32-second-nonisomorphic/)
+- [通用入出秩联合锐见证及小维修复](./2027-01-02-joint-incoming-outgoing-sharp-rank-witness/)
+- [任意费用早障跨gap实际全尺寸子类](./2027-01-02-no4cap-early-attained-barrier-complete/)
+- [真实prime32整个平面固定点插入最小凸七1](./2027-01-02-real-prime32-full-plane-fixed-insertion-sweep/)
+- [可比类型B完整锥局部秩保持](./2027-01-02-sector-comparable-only-complete-cones/)
+- [满小源孔剩余上锥精确入秩结构](./2027-01-02-sector-saturated-source-full-small-upper-cone/)
+- [一般秩理想最小见证锐ab+1](./2027-01-02-sharp-minimum-rank-witness-size/)
