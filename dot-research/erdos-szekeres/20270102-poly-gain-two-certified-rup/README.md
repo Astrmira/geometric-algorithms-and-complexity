@@ -1,0 +1,3 @@
+# Polygon-polygon gain at most one — completed RUP certificate
+
+The analytic finite reduction in proof.md and the final strengthened necessary model in certificate.md/generator.py together prove the two-polygon crossed reassignment bound, with strict ordered source and terminal antichains and all four H comparisons. Earlier exploratory necessary models are superseded by this final one. All 17 canonical cases were checked independently with the supplied monotone RUP verifier from a fresh build; see root-independent-replay.txt. This is not a general six-cut theorem or the full Erdős–Szekeres conjecture. Run `python3 verify.py .` after compiling checker.cpp as documented in certificate.md.
