@@ -1,0 +1,21 @@
+{
+  "kind": "exact arbitrary-r equal staircase obstruction",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "97bf2eff66c73f05a41dc4ef70489aa78ea9dca3d2a425dde93088b471bb34bb",
+      "bytes": 8559
+    },
+    {
+      "path": "verify.js",
+      "sha256": "2719cfa1b66b9fdf6805cdd366e1aa7006477b1f749055d3bd709127cbfaf087",
+      "bytes": 5192
+    },
+    {
+      "path": "results.json",
+      "sha256": "d1376899e75935bfd15ff18004e1a3b36aa7dc63db0f40cda6a5543a834981b0",
+      "bytes": 584
+    }
+  ],
+  "replay": "node verify.js"
+}
