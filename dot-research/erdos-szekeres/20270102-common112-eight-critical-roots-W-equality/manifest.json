@@ -1,0 +1,29 @@
+{
+  "scope": "explicit all-b W equality with 8 true rank-critical roots, exact global H-prefix cut6; sparse and W−4 controls",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "f4305d8d45dbfcee48c09ba06f4c2cfa3dd7d202d4f4f160219db33066b53f3a",
+      "bytes": 13849
+    },
+    {
+      "path": "replay.js",
+      "sha256": "918c5161ebb7ec2659105e0402728e829129e19369d2c04d1a8ab95ad2c8f9a7",
+      "bytes": 5635
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "12da9c249615590a07e7db60ebdc353ae05f9ec196e2a2eb27b552279bf2d41c",
+      "bytes": 1358
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "288f1cadf7a1a430e46b4cdb3b329dcef02ffe8c95960f6041f158e2998d902b",
+      "bytes": 4180
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}
