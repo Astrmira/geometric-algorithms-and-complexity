@@ -1,0 +1,19 @@
+{
+  "title": "Full unit co-point count when an ordinary role has height two",
+  "files": {
+    "proof.md": {
+      "bytes": 19002,
+      "sha256": "23b912d87e7dc8af29053baa2d4438f6814051b414f09cd2bc1e3c3b96328549"
+    },
+    "native.js": {
+      "bytes": 9189,
+      "sha256": "35d08d753241f0b8d104d562b3fb76018182d04237d0b023e3fe3160fbf8f3f8"
+    },
+    "native-results.txt": {
+      "bytes": 361,
+      "sha256": "ceca30caad7fdddd4c5830f769f6dddbb945dcafe5972147d7764a2e20e74926"
+    }
+  },
+  "scope": "All arbitrary mixed-d real unit height<=2 in any role, using established canonical theorem for two-max all-loop; not unrestricted weighted or height>=3.",
+  "replay": "node native.js; exact JSON line equals native-results.txt"
+}

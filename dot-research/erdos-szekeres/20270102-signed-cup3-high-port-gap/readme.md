@@ -1,0 +1,1 @@
+Exact independent integer-stock replay. The 400,000 generated candidates are filtered to strict general position, no four-point cup and prescribed sector bounds, true convex maximum and zero slack. Counts are empirical, not the proof; high K-only ports were not observed and their general absence is not asserted.
