@@ -1,0 +1,19 @@
+{
+  "title": "Plane meet formula and rank-adjacent payment for arbitrary critical rank",
+  "files": {
+    "proof.md": {
+      "bytes": 12931,
+      "sha256": "34386b5e8cad00558d7086029b804f51d9114ca027f8885d65fbb246510a3b42"
+    },
+    "native.js": {
+      "bytes": 5788,
+      "sha256": "62f9210c6127b9d909f623e0756b72b7c3d16103666fd2b5533b8fa4a1664e3d"
+    },
+    "native-results.txt": {
+      "bytes": 778,
+      "sha256": "1b2e41dff5401b7f566ba265480c136ae7723b46a64b033a34f4e4c9a0f230d4"
+    }
+  },
+  "scope": "General exact plane meet per-arc V formula; universal per-arc rank-adjacent payment; complete g3 cross rank-adjacent subclass, not all cross/nested or general height.",
+  "replay": "node native.js; exact JSON line equals native-results.txt"
+}
