@@ -1,0 +1,1 @@
+Independent root exact Python replay MATCH and analytic rank-detour review. Together with the earlier B proof, the class of one source/sink nonouter boundary hole plus one outer hole has full localized upward Hall closure, arbitrary dimensions and arbitrary small-type holes; the two-nonouter and general vacancy cases remain open.
