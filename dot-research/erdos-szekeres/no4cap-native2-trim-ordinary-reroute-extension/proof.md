@@ -1,0 +1,27 @@
+# Extend vacant-run native2 trimming through any ordinary Efree reflection reroute chain
+
+In the prior vacant-run native2 trimming theorem (old neutral w=(r,c), consecutive Efree old-row p_j=(r,c+j)), let old native2 endpoint x=(y,c) be selected independently unlocked exact, with original genuine base anchor q0 in origin row y and current old terminal anchor q_m at row r. The old job may have undergone any finite chain of actual genuine advancing reroutes
+
+    q0,q1,...,q_m.
+
+Require that every chosen anchor expiry in this chain is its ordinary genuine admissible expiry (through e_anchor+1), and every **reroute target** q_i for i>=1 is an actual selected Efree/Sfree genuine locked exact in the inspected real low prefix (the ordinary reflection rule). Original q0 may itself be a genuine potential neutral lock anchor, provided it is S-free and its reserved interval ended at the actual selected exact x. This is exactly the ordinary reroute type; a potential-neutral terminal normally stops with nominal payments rather than falsely treating an Egap neutral as an Efree reroute exclusion anchor.
+
+Under these conditions each actual missing origin vacancy (y,c+j) of the old Efree run cannot receive an ordinary or truncated-unlocked direct group. Thus the previous actual available-vacancy trim can be applied after verifying physical availability even when the original old native2 arrived at r by such reroutes.
+
+## Proof by following the same actual reroute exclusion chain
+
+Suppose some direct path attempts real missing slot (y,e), e=c+j. For y=0 there is no earlier source row; otherwise its actual predecessor z=(y-1,e). If z<q0, true consecutive-row nonincrease-e edge z→q0, appended to original actual direct path and q0's genuine tight lock, gives an actual forbidden original-source expiry R0<=e_q0+1<=c<e. This is the same real path splice as in the direct-no-lock theorem. Thus z>q0. Since lambda_z=y-1<lambda_q0, actual q0→z true2 and A_q0z>=e_q0+1>=R0, its original genuine ordinary expiry.
+
+Suppose inductively z follows q_i and A_qiz>=R_i for the ordinary genuine expiry R_i of q_i. Along the actual reroute of x, q_(i+1) belongs row R_i and is an actual selected Efree genuine lock in the inspected contiguous prefix, with e_q(i+1)<=e_x=c, because the old x deadline is c. The actual tight cup q_i→h_(R_i) followed by that complete real prefix ending at q_(i+1) is a real cup of length e_q(i+1)-lambda_q_i; all prefix edges true2 give actual preceding cup turns.
+
+If z<q_(i+1), then actual z→q_(i+1) has nonincreasing e, since e_z=c+j>c>=e_q(i+1). It is true1 with A=R_i. A_qiz>=R_i forbids cup q_i,z,q_(i+1), hence gives actual cap. Together with the tight cup above this creates true active blocker from S_q_i=lambda_q_i into Efree q_(i+1), contradiction. Equality z=q_(i+1) impossible by absolute e. So z>q_(i+1). Its lambda_z=y-1 is lower than the new anchor's row, hence actual q_(i+1)→z true2 with A>=e_q(i+1)+1>=R_(i+1), that genuine ordinary expiry. This proves induction, without pretending that z is actually assigned a new witnessed job.
+
+At final q=q_m with terminal r, z>q and A_qz>=r. Equal column e_z=e_pj and lower lambda give z<p_j, z→p_j true1 A=r. Thus q,z,p_j real cap and actual q→h_r followed by full old prefix through p_j real tight cup. Active blocker contradicts Efree p_j. This excludes the direct arrival entirely.
+
+## Mass and unique physical allocation
+
+Actual origin slot x is still the selected native2 endpoint of q0's original disjoint base interval, and no earlier original base interval crosses it. Its old witnessed debt may be fractional (e.g. from a genuinely locked neutral reserve q0), coefficient at most2. x is independently unlocked and creates no genuine own base. Later original selected anchors beyond the real vacant run cannot reserve these earlier slots. The previous ordinary direct/first-gap/buffer physical availability argument applies with q0 original genuine selected/potential base: any first-gap ordinary competing witness reroutes through an earlier genuine Efree base in the prefix if present; if the original q0 is a potential neutral, suffix nominal mapping is not physical by the potential-row policy and true direct groups were just excluded. No ordinary bend originates into potential row; ordinary x Efree is not a last Egap buffer. Other old auxiliary physical allocations still must be separately deducted; use only truly unspent independently available residual.
+
+Pay a disjoint portion of the original old native2 obligation from these actual verified vacancies and reduce the remaining actual endpoint debt by exactly the same amount, at most its former assigned debt. No crossing witnessed suffix is introduced, no duplicate future converted job is invented (direct arrivals excluded), and same actual endpoint geometry persists. All original base mass conserved; x's own original direct bonus unchanged, and independent future assignments cannot reclaim this paid real capacity.
+
+This extension covers arbitrary chains of ordinary Efree reroutes, including a true Sfree neutral as the original base anchor. It does not claim exclusion for a reroute through a non-Efree target, or a witness-specific extended expiry beyond e_anchor+1 unless the actual A_qiz>=chosen R_i inequalities are separately verified at every step. Those cases stay conditional. It is still a real-credit trimming lemma, not yet an unrestricted proof of full Y-discard.

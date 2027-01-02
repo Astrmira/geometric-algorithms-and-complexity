@@ -1,0 +1,33 @@
+# Projection-tight double-sided boxes form a block tree with universal outer loops
+
+## Theorem and scope
+
+For a nonempty pair-consistent three-order stock S, let J be its set of double-sided counted critical-arc triples and g_r the three arc counts. Assume the elementary projection lower bound is tight:
+    |J| = g0+g1+g2−2.
+Then its Hamming graph (vertices the triples, edges differing in one arc) is a block graph whose nontrivial maximal cliques are full coordinate-line subsets and whose clique incidence graph is a tree. There is a coordinate line meeting every root's own-cut raw active cube. Its two fixed outer arcs are active at every root, hence are the universal loop at the respective role's global maximum input/minimum output root. The central line contains all g_r arc values in its varying role r. If the common center is itself a box, it has all three universal loops; a line through it can then be used if a nontrivial line exists. This is a necessary structural characterization under projection equality, not a proof of the desired full n bound.
+
+## 1. Exact block tree
+
+The earlier arc-extension and Hamming-connectivity theorem gives a connected subfamily of J surjecting onto all three arc banks. Such a family needs at least g0+g1+g2−2 vertices; equality therefore makes it the entire J. Traverse any Hamming spanning tree starting from its first vertex, placing each parent before each child. The initial vertex gives three arc values, and every subsequent vertex introduces at most one new value beyond all previously seen values. Equality forces every step to introduce exactly one previously unseen arc value. An added vertex can have old neighbors only along the role of its new value, because any old neighbor differing in another role would have to contain that unseen value. All its old neighbors therefore have the same other two coordinates and are pairwise adjacent. This adds a vertex to one existing line clique, or creates an edge clique attached at a single old vertex. Inductively every maximal nontrivial clique is a line, and the bipartite incidence graph of box vertices and maximal line-clique centers is a tree: enlarging a clique adds a leaf box to its center; forming a new clique attaches the new center and new box to the old vertex. For a one-vertex graph use the one-node tree. In particular there is no induced 4-cycle. Two independent varying coordinates in any Cartesian subset would give such a cycle.
+
+## 2. Own-cut raw cubes and tree Helly
+
+For each root x, its own-cut active arcs in any role are nonempty by the singleton chain rank. Their Cartesian product C_x is precisely the raw boxes containing the root's own cut, all of which are double-sided counted boxes. By Section 1 each such product varies in at most one coordinate: otherwise it would contain an induced Hamming 4-cycle. Thus C_x is either a vertex or a subset of one line clique.
+
+Any distinct roots p,x are ordinarily comparable in some role r; orient p→x. Every preceding-role active arc at p is active at x (the shared input coordinate increases and the remaining coordinate decreases), and every following-role active arc at x is active at p. Choose one of each of these common outer arcs. Together with a role-r active arc at p or at x they give vertices in C_p,C_x differing at most in role r. Therefore any two raw sets meet, or have two Hamming-adjacent vertices.
+
+In the incidence tree T of Section 1 define T_x to consist of all the box nodes in C_x and all clique centers adjacent to one of those node(s). It is connected, because C_x is a clique subset or singleton. The preceding pairwise relation shows any two T_x meet: at a common box or the clique center containing an edge between the two raw boxes. Finite connected subtrees of a tree have the Helly property. For completeness, root the tree arbitrarily; for each subtree choose its closest node to the tree root. Pick a subtree whose closest node v has largest depth. Any other subtree meets it at w. The two closest nodes are ancestors of w, with the chosen v deeper (or equal); the other's path to w therefore contains v. Thus all subtrees contain v.
+
+If the common node is a clique center, that line clique meets every C_x. Its two fixed arc values occur in active raw triples of every x, so these arcs are active at every root. If the common node is a box, it belongs to every C_x: all three of its arcs are universal active arcs. Any clique containing this box then also meets every C_x, or take the single box if no nontrivial clique exists.
+
+## 3. Universal active arcs and full line
+
+For a role with an arc e=(u,v) active at every root, u must be the maximum input value and v the minimum output value, since its endpoints are root values. The ordinary endpoint property forces its input and output labels equal: a distinct output root would have strictly larger input than the globally maximal input root. Thus the universal arc is precisely a loop at a root with those two extremal coordinates. In two distinct roles the corresponding universal loop roots are necessarily distinct, because adjacent roles would demand the same shared coordinate both globally maximum and minimum (for n>1). For every genuine arc in the varying role r, choose the two fixed universal outer loops as the outer active arcs in the earlier endpoint extension theorem. This yields its counted box in the same line. Consequently the line contains all g_r possible varying arc values, exactly once.
+
+This conclusion does not mean the bank of either fixed role is all loops; those roles may have other nonloop arcs. Nor does the theorem alone bound n by J. It gives a concrete restrictive structure for the exact projection-equality case. The further question of paying every root through the remaining line branches stays open here.
+
+## Exact controls
+
+Run node check.js. It recomputes all critical arcs and double-sided counted boxes, and for every projection-tight stock constructs the coordinate-line incidence graph, checks it is a tree, explicitly constructs the raw subtrees, tests every pair intersection and the global common node, and verifies the central line includes all arcs and the universal outer loops have the required extremal labels.
+
+The actual integer four-root fixture P=(a,y)=[[0,2],[2,5],[4,9],[7,7]] (c=y−a,d=−y) has |J|=5=g0+g1+g2−2 with all three roles having nonloop arcs. Thus one must not strengthen the theorem to exclusion of all-nonloop projection equality. The replay includes both actual and pair-consistent abstract order stocks; bounded test counts are supplementary, not used as proof.
