@@ -1,0 +1,27 @@
+{
+  "kind": "finite exact necessary-rank local SDR p=q=3 full column",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "08c8e2480c049f19bb5781eb12e74fba3f9e9e6faf58f1d2da4e9ea5e1e185cc",
+      "bytes": 15456
+    },
+    {
+      "path": "verify.js",
+      "sha256": "becbae8d46065d4effb8b1380fba6126e9e1d300d074256083d5825a541a28d1",
+      "bytes": 16520
+    },
+    {
+      "path": "results.json",
+      "sha256": "8b44c27fcd09121c69333e0e411c28dcdddc0d957caf5ebef3c6ff8142f80186",
+      "bytes": 3767
+    }
+  ],
+  "replay": "node verify.js",
+  "modes": [
+    "all",
+    "low",
+    "high",
+    "inventory"
+  ]
+}

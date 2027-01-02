@@ -1,0 +1,3 @@
+# Scope and independent replay
+
+The ordinary bound N(6,5,5)=14 (maximum avoiding stock size) follows from the known ES(6)=17 result of Szekeres–Peters (https://doi.org/10.1017/S144618110000300X) and the monotone ETV reduction of Baek (https://doi.org/10.1016/j.ejc.2024.104085). The extra result in this packet is the stronger local-vacancy SDR for full columns. Independent reruns of the inventory, low and high modes matched the frozen results exactly; all 850,977 indicated necessary orders were covered, with zero full SAT or unknown. Nothing here extends the ordinary bound or the SDR to arbitrary parameters without proof.

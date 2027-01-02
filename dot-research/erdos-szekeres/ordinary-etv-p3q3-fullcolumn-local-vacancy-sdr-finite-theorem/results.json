@@ -1,0 +1,219 @@
+{
+  "raw": {
+    "tested": 32768,
+    "bad": 2109,
+    "byN": {
+      "10": 1,
+      "11": 18,
+      "12": 105,
+      "13": 333,
+      "14": 622,
+      "15": 841,
+      "16": 174,
+      "17": 15
+    },
+    "minimalHall": {
+      "2": {
+        "inventories": 1488,
+        "minimalSubsets": 1632
+      },
+      "3": {
+        "inventories": 476,
+        "minimalSubsets": 506
+      },
+      "4": {
+        "inventories": 116,
+        "minimalSubsets": 120
+      },
+      "5": {
+        "inventories": 29,
+        "minimalSubsets": 34
+      }
+    }
+  },
+  "pre": {
+    "stats": {
+      "end": 764
+    },
+    "byN": {
+      "11": 6,
+      "12": 46,
+      "13": 173,
+      "14": 375,
+      "15": 588,
+      "16": 143,
+      "17": 14
+    },
+    "remain": 1345,
+    "orders": 850977,
+    "counts": {
+      "11": 531,
+      "12": 8005,
+      "13": 51379,
+      "14": 180125,
+      "15": 411388,
+      "16": 174012,
+      "17": 25537
+    },
+    "minimalHall": {
+      "2": {
+        "inventories": 878,
+        "minimalSubsets": 988
+      },
+      "3": {
+        "inventories": 359,
+        "minimalSubsets": 387
+      },
+      "4": {
+        "inventories": 84,
+        "minimalSubsets": 88
+      },
+      "5": {
+        "inventories": 24,
+        "minimalSubsets": 29
+      }
+    }
+  },
+  "physical": {
+    "n": 14,
+    "maxU": 3,
+    "maxC": 3,
+    "convex": 5,
+    "minAbsDet": "2423053",
+    "checks": 364,
+    "O": [
+      "333",
+      "322",
+      "222",
+      "331",
+      "221",
+      "330",
+      "220",
+      "310",
+      "300",
+      "211",
+      "111",
+      "110",
+      "100",
+      "000"
+    ],
+    "holes": [
+      "320"
+    ],
+    "doubles": [
+      "110",
+      "220"
+    ],
+    "missingMiddle": [
+      "210"
+    ],
+    "matching": [
+      [
+        "110",
+        "320"
+      ],
+      [
+        "220",
+        "210"
+      ]
+    ]
+  },
+  "low": {
+    "inv": 600,
+    "orders": 240040,
+    "covered": 240040,
+    "unknown": 0,
+    "sat": 0,
+    "remaining": 0,
+    "tests": 50498,
+    "hits": 121775,
+    "unsatSuffix": 65733,
+    "byN": {
+      "11": {
+        "inv": 6,
+        "orders": 531,
+        "covered": 531,
+        "unknown": 0,
+        "sat": 0,
+        "tests": 109,
+        "hits": 36,
+        "unsatSuffix": 58
+      },
+      "12": {
+        "inv": 46,
+        "orders": 8005,
+        "covered": 8005,
+        "unknown": 0,
+        "sat": 0,
+        "tests": 2500,
+        "hits": 1043,
+        "unsatSuffix": 1352
+      },
+      "13": {
+        "inv": 173,
+        "orders": 51379,
+        "covered": 51379,
+        "unknown": 0,
+        "sat": 0,
+        "tests": 13559,
+        "hits": 17824,
+        "unsatSuffix": 11962
+      },
+      "14": {
+        "inv": 375,
+        "orders": 180125,
+        "covered": 180125,
+        "unknown": 0,
+        "sat": 0,
+        "tests": 34330,
+        "hits": 102872,
+        "unsatSuffix": 52361
+      }
+    },
+    "cache": 50498
+  },
+  "high": {
+    "inv": 745,
+    "orders": 610937,
+    "covered": 610937,
+    "unknown": 0,
+    "sat": 0,
+    "remaining": 0,
+    "tests": 80009,
+    "hits": 385047,
+    "unsatSuffix": 182068,
+    "byN": {
+      "15": {
+        "inv": 588,
+        "orders": 411388,
+        "covered": 411388,
+        "unknown": 0,
+        "sat": 0,
+        "tests": 80009,
+        "hits": 263863,
+        "unsatSuffix": 132548
+      },
+      "16": {
+        "inv": 143,
+        "orders": 174012,
+        "covered": 174012,
+        "unknown": 0,
+        "sat": 0,
+        "tests": 0,
+        "hits": 109044,
+        "unsatSuffix": 44393
+      },
+      "17": {
+        "inv": 14,
+        "orders": 25537,
+        "covered": 25537,
+        "unknown": 0,
+        "sat": 0,
+        "tests": 0,
+        "hits": 12140,
+        "unsatSuffix": 5127
+      }
+    },
+    "cache": 80009
+  }
+}
