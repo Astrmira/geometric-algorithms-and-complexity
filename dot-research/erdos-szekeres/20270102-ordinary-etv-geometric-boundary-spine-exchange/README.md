@@ -1,0 +1,1 @@
+Root proof review and exact Python replay matched all 36 rectangles, 14,594 same-cut and 30,879 different-cut symbolic controls, 20,888 rook-strip and 967 actual convex witnesses in 36 full stocks. The same-cut and aligned-order exchanges are actual geometric arguments. Crossed orders remain open (121 physical controls occur); full matching remains open.

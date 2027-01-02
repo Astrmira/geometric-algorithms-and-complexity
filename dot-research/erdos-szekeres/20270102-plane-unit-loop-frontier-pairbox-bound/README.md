@@ -1,0 +1,1 @@
+Root reviewed the actual pair-box proof and reproduced 20,000 stocks, 106,209 loop roots, 520,537 body cells, 2,070 own-cut matching deficits and zero sampled nonlocal deficits. The proved theorem is the direct frontier lower bound and V≥n_loop, including stocks with every root in some frontier; matching and general nonloop compensation are open.

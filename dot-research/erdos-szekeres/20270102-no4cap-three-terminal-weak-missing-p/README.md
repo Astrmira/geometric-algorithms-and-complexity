@@ -1,0 +1,1 @@
+Root proof review verifies all actual type1/type2 prefix/suffix paths, including no early high, saturated/unsaturated last early high, and a=0 cases. The conclusion covers exactly the terminal three consecutive weak missing-peak family after any full run. No arbitrary continuous run or full no4cap closure is claimed.

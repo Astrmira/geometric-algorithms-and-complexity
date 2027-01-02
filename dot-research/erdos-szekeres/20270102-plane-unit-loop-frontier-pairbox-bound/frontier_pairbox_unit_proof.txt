@@ -1,0 +1,113 @@
+# Unit plane-body bound from the maximal reverse-order frontiers
+
+## Definitions and scope
+
+Let P be n nonempty roots with three real scores s_0,s_1,s_2, each stage
+distinct, summing to zero at each root. All indices below are cyclic modulo
+three. The role-r order has x<y iff both s_r(x)<s_r(y) and
+s_{r+1}(x)<s_{r+1}(y). For cuts z∈R³, sum z_r=0, a role-r chain is eligible
+iff s_r(x)≥z_r and s_{r+1}(x)≤z_{r+1} for all its points. Let L_r be the
+maximum eligible chain length and g_r the unrestricted role-r chain height.
+The plane degree body D_P is the union over real plane cuts of boxes
+[0,L_0]×[0,L_1]×[0,L_2]. Its volume V(P) is the number of positive integer
+triples belonging to at least one cut box, since every maximum is integral.
+
+The unit critical-arc matrices M_r are the mixed finite differences of the
+chain-length functions, over the sorted first-coordinate cut increasing
+and the sorted second-coordinate cut increasing. A loop is the positive
+arc (x,x). Define reverse-order F_r by x≤_F y iff s_r(x)≤s_r(y) and
+s_{r+1}(x)≥s_{r+1}(y). Let Lset_r be its set of maximal roots, m_r=|Lset_r|,
+and n_circle=|union_r Lset_r|.
+
+**Theorem.** For all such stocks,
+
+ V(P) ≥ g_0+g_1+g_2−2 + sum_{r<s}(m_r−1)(m_s−1).               (1)
+
+In particular V(P)≥n_circle. If every root belongs to some Lset_r, this
+proves V(P)≥n for unit stocks. More generally, for all g_r≥2, it proves the
+unit target whenever
+
+ n−n_circle ≤ (sum_r m_r−n_circle)+sum_r(g_r−m_r)
+              +sum_{r<s}(m_r−1)(m_s−1)−2.                      (2)
+
+The case some g_r=1 has V(P)≥n by the previously proved all-loop-critical
+transport theorem. This is a direct count for a subset of the unit target;
+it does not prove the unrestricted unit or weighted plane inequality.
+
+## Proof
+
+1. Loop characterization. The cardinality drop at the first-coordinate
+cut through x, with second-coordinate cut at x, is L(↑_F x)−L(↑_F x minus x).
+Every other root in ↑_F x is incomparable to x in the increasing role
+order, so this drop is precisely 1 iff ↑_F x contains only x. At the
+immediately preceding second-coordinate cut, x is already excluded, so
+the drop there is zero. (If this is below the least second score, the
+prefix is empty.) Taking the mixed difference proves M_r(x,x)=1 iff
+x is F_r-maximal. Distinct maximal roots cannot be reversed in one of
+their two role coordinates: otherwise one dominates the other in F_r.
+Thus Lset_r is a role-r chain of length m_r≥1.
+
+2. Adjacent frontier chains are pair-compatible: for x∈Lset_0,
+y∈Lset_1, s_1(x)≤s_1(y). Indeed suppose s_1(x)>s_1(y).
+F_0-maximality of x forces s_0(x)>s_0(y); F_1-maximality of y forces
+s_2(x)>s_2(y). All three strict inequalities contradict the common
+zero sum. Rotate the argument. Thus every last shared score of one
+frontier chain is at most every first shared score of the next.
+This *pairwise* statement is not simultaneous-three compatibility.
+
+3. Any two nonempty role-adjacent chains with this compatibility can
+be simultaneously eligible at a true plane cut with a positive third
+role. It suffices to use roles 0,1. Let a=min s_0 on the first chain,
+c=max s_1 on it, C=min s_1 on the second chain, d=max s_2 on it;
+c≤C. Let u attain a in the first chain and t attain d in the second.
+If d≤−a−c, cut (a,c,−a−c) admits the two chains and third-role
+singleton u, since s_2(u)=−a−s_1(u)≥−a−c and s_0(u)=a.
+Otherwise cut (−C−d,C,d) admits the two chains and third-role
+singleton t, since s_0(t)=−s_1(t)−d≤−C−d. This includes equality.
+Consequently D_P contains the three positive-integer pair boxes
+[m_0]×[m_1]×{1}, cyclically.
+
+4. For any maximum role-0 chain with first root u and last v, cut
+(s_0(u),s_1(v),−s_0(u)−s_1(v)) admits the chain, role-1 singleton v
+and role-2 singleton u. Rotate. Thus D_P contains all axis extensions
+from m_r through g_r. The three pair-box arms intersect along their
+appropriate axes, and the triple intersection is the single root cell
+(1,1,1). Their union therefore has size
+sum_{r<s} m_r m_s−sum_r m_r+1, with exactly sum_r(g_r−m_r) additional
+distinct axis cells from the extensions. This gives (1).
+
+5. If all g_r≥2, put a_r=m_r−1≥0 and h_r=g_r−m_r≥0.
+Then sum a_r a_s+sum h_r≥2: if at least two a_r vanish there are at
+least two positive h_r; if exactly one vanishes the other product and
+one h contribute at least two; if none vanish all three products
+are positive. Hence the right side of (1) is at least sum m_r≥n_circle.
+Rearranging gives (2).
+
+If some g_r=1, F_r is a total order and its sole maximal root p
+determines the entire length function:
+L_r(z_r,z_{r+1})=1 iff z_r≤s_r(p) and s_{r+1}(p)≤z_{r+1}.
+Thus its sole positive critical arc is (p,p); the earlier all-loop-
+critical-active-transport theorem applies and proves V(P)≥n.
+This last step invokes that separately established theorem, not
+a new proof of all-loop transport.
+
+## Limits and exact finite controls
+
+The checker computes every M by integral array differences and every
+compatible rainbow triple by the already established critical-arc
+rainbow identity. It tests the bound, loop characterization, adjacent
+frontier comparisons, and two bipartite matching experiments (one
+using only own-cut triples; one any triple containing that root's loop).
+These matching experiments are not premises for the theorem.
+
+Three genuine limitations are checked explicitly:
+(i) there can be 3 loop roots but only 1 rainbow triple consisting
+entirely of loops; (ii) the three entire loop chains need not be eligible
+at a common true plane cut; (iii) removing all loop roots can reduce V
+by less than the number removed, even at V=n. Thus a naïve loop
+matching restricted to all-loop triples, three-way simultaneous box
+bound, or additive onion peeling does not follow.
+
+The finite nonlocal matching experiment is only evidence, not a proof
+of the Hall matching statement. It uses random integer scores with
+all three stages strict and records exact counts without floating point.
