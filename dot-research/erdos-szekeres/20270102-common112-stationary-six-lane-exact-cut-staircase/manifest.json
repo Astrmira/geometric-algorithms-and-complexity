@@ -1,0 +1,29 @@
+{
+  "scope": "exact one-per-type central critical cut iff actual prohibited edge on complete active stationary slab; conditional, no general W closure",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "bfbe82b84eaf563087b4bd6936d2c8519bfe9ac16e9bb834994424674caff821",
+      "bytes": 14119
+    },
+    {
+      "path": "replay.js",
+      "sha256": "61c8466e82fbf88a5212e5d588294aad735f4c6bacc5d25c7818fc5a5dd09d7a",
+      "bytes": 39194
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "1ebd68e7ee039ea3048fe8af3c82735d2c5965f6a49a9a63fef656c19dc6cb80",
+      "bytes": 497
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "38e9712a497ebdcdbfde6589683b7c5af439f205f79a3881f0ec2926b26d911f",
+      "bytes": 1095
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}
