@@ -1,0 +1,1 @@
+Root independently checked the integer construction, the LCS decomposition, clamping, cyclic transition count, difference-constraint sufficiency and counting formula, and ran node check.js; all 15 exact test records and explicit coordinates match control.json structurally. This refutes only the auxiliary critical-triangle upper conjecture, not ES.
