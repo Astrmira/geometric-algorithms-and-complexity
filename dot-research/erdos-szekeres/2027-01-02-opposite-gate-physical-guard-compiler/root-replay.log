@@ -1,0 +1,18 @@
+652 model check {'excluded': 146, 'total': 652, 'clause_evaluations': 354036, 'literal_guard_placements': 178, 'mode': 'factor'}
+652 model check {'excluded': 567, 'total': 652, 'clause_evaluations': 620052, 'literal_guard_placements': 789, 'mode': 'leaf'}
+652 model check {'excluded': 652, 'total': 652, 'clause_evaluations': 867812, 'literal_guard_placements': 929, 'mode': 'full'}
+652 model check {'excluded': 652, 'total': 652, 'clause_evaluations': 125184, 'literal_guard_placements': 929, 'mode': 'explicit'}
+arbitrary semantic control {'n': 5, 'trials': 70, 'stats': {'ok': 18, 'literal_guard_placements': 168, 'failed_final_cuts': 153, 'bad': 52}, 'clause_evaluations': 71190, 'mode': 'factor'}
+arbitrary semantic control {'n': 5, 'trials': 70, 'stats': {'bad': 66, 'literal_guard_placements': 550, 'failed_final_cuts': 503, 'ok': 4}, 'clause_evaluations': 135030, 'mode': 'leaf'}
+arbitrary semantic control {'n': 5, 'trials': 70, 'stats': {'bad': 67, 'literal_guard_placements': 662, 'failed_final_cuts': 608, 'ok': 3}, 'clause_evaluations': 208250, 'mode': 'full'}
+arbitrary semantic control {'n': 7, 'trials': 70, 'stats': {'bad': 70, 'literal_guard_placements': 1042, 'failed_final_cuts': 769}, 'clause_evaluations': 179270, 'mode': 'factor'}
+arbitrary semantic control {'n': 7, 'trials': 70, 'stats': {'bad': 70, 'literal_guard_placements': 3613, 'failed_final_cuts': 2832}, 'clause_evaluations': 387590, 'mode': 'leaf'}
+arbitrary semantic control {'n': 7, 'trials': 70, 'stats': {'bad': 70, 'literal_guard_placements': 4294, 'failed_final_cuts': 3442}, 'clause_evaluations': 680610, 'mode': 'full'}
+arbitrary semantic control {'n': 9, 'trials': 70, 'stats': {'bad': 70, 'literal_guard_placements': 3709, 'failed_final_cuts': 2399}, 'clause_evaluations': 353710, 'mode': 'factor'}
+arbitrary semantic control {'n': 9, 'trials': 70, 'stats': {'bad': 70, 'literal_guard_placements': 13402, 'failed_final_cuts': 9191}, 'clause_evaluations': 844270, 'mode': 'leaf'}
+arbitrary semantic control {'n': 9, 'trials': 70, 'stats': {'bad': 70, 'literal_guard_placements': 15551, 'failed_final_cuts': 11002}, 'clause_evaluations': 1612870, 'mode': 'full'}
+exact actual 32-point control {'literal_guard_placements': 0, 'clauses': 1450322, 'variables': 161680, 'aux_flags_true': 21991, 'aux_flag_counts': {2: 7800, 'leaf': 11700, 'partial': 117975, 1: 4563}, 'mode': 'full'}
+n27 factor {'stats': {'added_clauses': 100501, 'variables': 34540, 'ranges': 37, 'guards': 47, 'mode': 'factor', 'base_clauses': 754488}, 'sha256': '1bb807741c9b8e4ff67dfb8c14df8a57730f27e7bea50ac46abc009c85ae1bc5', 'hist': {'nested-pair': 24, 'singleton-range': 23}}
+n27 leaf {'stats': {'added_clauses': 343237, 'variables': 47176, 'ranges': 73, 'guards': 131, 'mode': 'leaf', 'base_clauses': 754488}, 'sha256': '3bef436d4bc9a4016f3ea60a008b3236b3a1fa37909852ce7273d293d7a8f8de', 'hist': {'nested-pair': 24, 'connected-leaf': 84, 'singleton-range': 23}}
+n27 full {'stats': {'added_clauses': 901873, 'variables': 179737, 'ranges': 117, 'guards': 192, 'mode': 'full', 'base_clauses': 754488}, 'sha256': '7e105666f5e2ee6130652a3db2c2bb2b9b68e1bb37e0977fd98611f4b14d617b', 'hist': {'nested-pair': 24, 'connected-leaf': 84, 'partial-range': 51, 'singleton-range': 23, 'explicit-k4': 10}}
+MATCH exact full physical-guard compiler

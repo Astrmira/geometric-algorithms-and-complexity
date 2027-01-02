@@ -1,0 +1,66 @@
+{
+  "scope": "all 192 local physical guards projection-equivalent sparse compiler; no free27 SAT/UNSAT",
+  "dependency_physical_local": "129a10255b8280ea5f5221b187c01872af8e3d7c88c2aeb9836137fd32c682e0",
+  "dependency_chord_base": "9fc36573fe86f2859bf17a38d6801dcbd44ae3740b46f92a9b79228bd6a555a2",
+  "files": {
+    "add_full.py": {
+      "bytes": 7155,
+      "sha256": "30440024e1c080c46045979db276ecdedea036b16dd1fa5e55f3291cd1698a87"
+    },
+    "build.py": {
+      "bytes": 10650,
+      "sha256": "7a18ffda8509940218afc5ef3b4076de88eac37b0110193104ffe3649ff2019c"
+    },
+    "fixed26.base-model.json": {
+      "bytes": 139701,
+      "sha256": "b3431bf49747b36a04062624d73cea36c3556f1e4861a24f8af1c493cfe14e55"
+    },
+    "fixed26.json": {
+      "bytes": 59352,
+      "sha256": "28f5d502b5fa6582c1d373da8ae1312538c7e3d42a38f66371afbeeffbcaceb9"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "minimized-result.json": {
+      "bytes": 31297,
+      "sha256": "4afa0f27dbb99d1f52a3b18babffca658d4ece4b12de08d99eba462cfca07e34"
+    },
+    "n4-base-models.json": {
+      "bytes": 133261,
+      "sha256": "48c67eb423d956563554b3062d8d657d2ca93c78a4ce7df3fbd29f1751763274"
+    },
+    "proof.md": {
+      "bytes": 11201,
+      "sha256": "2ff545c52e14dd140c1b3b8ba1bcd8764e7a86de2be2c643c2ffd1e6fa8d8f0a"
+    },
+    "replay.log": {
+      "bytes": 6056,
+      "sha256": "390066a86c2fca85c6698345c1ac64218767617faea0876ac3d96bbee9a4a804"
+    },
+    "result.json": {
+      "bytes": 4334,
+      "sha256": "5ecae4699aa372b8e007f2520ab2e54c9476364c30ca922c8dba2634d5c390eb"
+    },
+    "solve.py": {
+      "bytes": 1802,
+      "sha256": "9440ada732e77b811514d4778966b30bf5111ee56372bc231a58a600a4941fca"
+    },
+    "verify_compiler.py": {
+      "bytes": 6821,
+      "sha256": "80aba630b01eafffe40d18f8be07698e9777c737be5cfc42c02258e68a23f0a8"
+    }
+  },
+  "replay": "python verify_compiler.py",
+  "n27": {
+    "total_clauses": 1656361,
+    "total_variables": 179737,
+    "sha256": "7e105666f5e2ee6130652a3db2c2bb2b9b68e1bb37e0977fd98611f4b14d617b"
+  },
+  "fixed26": {
+    "total_clauses": 1450322,
+    "total_variables": 161680,
+    "sha256": "7244dbf7871ed2a36a26a6f025ff17344c97609caaf438be7ca4025a18f83715"
+  }
+}
