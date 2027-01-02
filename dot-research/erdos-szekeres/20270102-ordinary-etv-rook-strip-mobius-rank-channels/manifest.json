@@ -1,0 +1,34 @@
+{
+  "kind": "proved rook strip hybrid and exact p-channel rank factorization; global charge open",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "99948bdeb7d2d581ab9a0b812981efdedd04dc6f475de5ac72067d4ef6496743",
+      "bytes": 10947
+    },
+    {
+      "path": "verify.js",
+      "sha256": "a5ea679aa5b00ff07e16b37973f0563d824d59d81e126ed22ec536e5d97f5fd2",
+      "bytes": 6289
+    },
+    {
+      "path": "results.json",
+      "sha256": "5dd9b433d4a6ad77752bdff2c2d465520dd9b51a45aa3c3600eee3f0e4da200b",
+      "bytes": 268
+    },
+    {
+      "path": "physical-diagnostic.py",
+      "sha256": "6ae7ab9d4d29d5c0a9553040b433dac961097237b18fe08e9397e620a6ae0b7a",
+      "bytes": 3206
+    },
+    {
+      "path": "physical-diagnostic-results.json",
+      "sha256": "1a3bfe5ef9396a8eddafb1e080fea027b981a993634220b0cc93607032a99f07",
+      "bytes": 137
+    }
+  ],
+  "replay": [
+    "node verify.js",
+    "python physical-diagnostic.py"
+  ]
+}

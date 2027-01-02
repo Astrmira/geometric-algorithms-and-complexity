@@ -1,0 +1,1 @@
+Independent hosted JS replay matched all exact symbolic/matrix and physical hybrid counts, including 1,390,659 factor entries and 393 real polygon hybrids. The separate Python physical rank<=1 sampling diagnostic is producer-reported and not independently replayed during the temporary native executor outage; it is explicitly only empirical and no global rank-one claim is made.
