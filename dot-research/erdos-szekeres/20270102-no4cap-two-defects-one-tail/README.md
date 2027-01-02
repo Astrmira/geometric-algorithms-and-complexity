@@ -1,0 +1,1 @@
+[Proof](proof.md), root independent replay MATCH 80144 legal actual tables, 39804 selected, 6616 hardest case, 32 exact equality controls. Complete indicated mixed two-defect class for arbitrary budget and fees, not two regular defects or unrestricted W.
