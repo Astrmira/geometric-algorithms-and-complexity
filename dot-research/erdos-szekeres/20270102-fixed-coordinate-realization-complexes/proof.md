@@ -1,0 +1,58 @@
+# Relative geometric realizability complexes: exact graph-cycle representation and simplicial universality under bundled insertions
+
+This extends the earlier arbitrary-cycle fixed-coordinate obstruction theorem (dependency manifest b7e5d23507b2d10bba34363e233c95da2d7716c3b9b456f64bc098bbf4e1ee2f). All label sets and old stocks below are finite. No no7, gate or specific hull hypothesis is imposed.
+
+## 1. General representation theorem
+
+For any oriented simple graph G=(V,E) (no loops and at most one directed edge on any unordered pair), |V|=m, there are two rational GP old stocks P0,P1 of the same labeled old chirotope, using 8m+|E| old points, and a complete GP realization on P1 by m labeled additional points. Denote its full order type T. Then for **every** I subset V,
+
+T restricted to old labels plus I has a real realization with old coordinates fixed to P0
+if and only if
+the induced directed graph G[I] is acyclic.
+
+In the positive case all realizing coordinates can be chosen rational. Thus the induced-acyclic-vertex simplicial complex of every oriented graph occurs exactly as a fixed-coordinate geometric extension complex, even though T itself is genuinely realizable. This is a full characterization for the constructed examples, not an assertion that every geometric extension complex must be an induced-DAG complex.
+
+### Generic centers, anchors and guard groups
+
+For m>=2 choose generic distinct rational centers c_i with nonzero pairwise radial determinants and no collinear three; distinct centers do not lie on each other's affine perpendicular lines through center. Define an old anchor for every oriented edge e=(i,j):
+a_e=2c_i-c_j.
+
+The generic conditions used in the cycle theorem extend here: no anchor lies on a center radial/perpendicular line, no line of two anchors contains a center, no anchor triple is collinear, and an anchor lies on no center-pair line except its designated unordered pair. To check that these constraints exclude only proper polynomial loci, use again coefficient vectors e_i and 2e_i-e_j with sum one. Two anchors have supports sharing at most one index (there are no antiparallel edges), so their affine line contains no unit vector: a nonzero combination of both retains both exclusive support coordinates, while a single anchor is not a unit. One anchor lies on two-center coefficient line only for its designated pair. Any three distinct anchor vectors are linearly independent. In fact their three unordered support edges form a simple graph with three edges. If it is a forest, a leaf coordinate forces its unique incident coefficient to vanish, recursively. If it contains a cycle, it must be exactly a triangle. The corresponding three-by-three determinant has the two possible nonzero permutation monomials, with magnitudes 2^k and 2^(3-k) for k an integer; these cannot cancel. Hence all requisite determinant polynomials are nonzero polynomials. Radial determinant and perpendicular dot-product exclusions are nonzero by free choice of independent center coordinates, as before. Generic rational selection is therefore possible. The one-center or zero-center case can also be realized trivially; no cyclic exclusion is needed for edgeless graphs.
+
+Choose eight guard endpoints per center exactly as in the prior theorem, with s in (1/(1+U delta),1/(1+delta)) and |t|<eta in the basis (c_i,perp(c_i)), where U=3^(m+1), eta=delta²/100. Use ordered positive half-ray endpoint parameters, chosen to avoid finitely many incidental lines at the zero-delta limit. This guarantees that only triples within a four-endpoint guard group can be limiting-collinear, actual guard triples remain strict, and the full row is constant in each small rectangle. For completeness, generic endpoint selection uses the 2m radial/perpendicular group lines, which are distinct and contain no other center or anchor. Sequentially avoid all intersections with other group lines, center-pair lines, and unwanted old-pair and center/old-point lines; these are finitely many points on the current group line. Within a radial guard group, a cross line between the upper and lower guard endpoints at increasing positive radial parameters extrapolates beyond the upper wall for s<1. Within a cap group the corresponding cross line extrapolates beyond the inner cap for |t|<eta. Thus even the guard-pair lines degenerate at the limit do not cut the new cell interior. These are exactly the analytic constant-row arguments of the previous construction.
+
+### Full target T always genuinely realizable
+
+Let D_e=det(c_i,c_j) (nonzero), v_e=c_j-c_i, and move each anchor from P0 to P1 by sign(D_e) K_e delta perp(v_e), for a constant K_e satisfying K_e |v_e|²>4|D_e|. Every old determinant involving an anchor has a nonzero limit, hence all old signs agree for sufficiently small delta; guard-only determinants unchanged. The cells' old-pair rows agree too, by the guard argument and nonzero limiting anchor/center determinants. The full target in P1 uses new point c_i/(1+2 delta) for every vertex. With radial scales s_i,s_j and u_i=1/s_i-1, the exact determinant identity for the unmoved anchor is
+det(a_e,s_i c_i,s_j c_j)=D_e s_i s_j (u_j-2u_i).
+The desired target sign is sign(D_e). At equal u_i=u_j=2 delta, the normalized determinant is negative; the designated anchor shift adds sign(D_e)K_e delta s_i |v_e|², which strictly dominates that term. Thus each edge's desired orientation occurs. All non-designated old/new pair triples have nonzero limits, as do all-new triples. This proves genuine GP realization T, not merely a consistent abstract completion.
+
+### Realizability iff induced DAG
+
+Any realization of T's restriction on I with old coordinates P0 must have new positions x_i=s_i c_i + t_i perp(c_i) with delta<u_i<U delta and |t_i|<eta, by the four guard-pair signs. Normalize each desired edge orientation by sign(D_e). The same determinant perturbation bound as previously gives
+u_j-2u_i > -epsilon for every induced edge i->j,
+where epsilon=(16M² eta+2M² eta²)(1+U delta)²/min_e |D_e|, M=max_i||c_i||_infty. If E is empty there are no edge constraints. Otherwise choose delta sufficiently small that epsilon<delta; this follows because eta=O(delta²) with graph/centers fixed. If G[I] contains any directed cycle, summing exactly its edge inequalities gives -sum u_i > -len(cycle)epsilon even though each u_i>delta, a contradiction. This applies to arbitrary real points in the prescribed cells, not just particular witness locations.
+
+Conversely for an induced DAG G[I], use any topological order with ranks r_i from 0 to |I|-1; set u_i=(3/2) delta 3^r_i. All ranks lie in the prescribed interval because U=3^(m+1). Every directed edge has u_j>=3u_i, and t_i=0, so its desired anchor determinant sign holds exactly. Other old/new pair and new-only signs match T by uniform small-delta continuity at their respective nondegenerate limiting determinants. Old-pair rows match by the full constant-row argument. Hence x_i=c_i/(1+u_i) simultaneously physically realizes every active target triple, with the old stock exactly P0. There are finitely many restrictions I for any fixed graph, and the same sufficiently small rational delta can be chosen for all of them (in fact all radii within the fixed band have the stated non-designated sign stability). This proves exact equality of the geometric extension complex and the induced-DAG complex.
+
+## 2. All finite simplicial complexes are realizable under grouped activation
+
+Let K be any finite abstract simplicial complex on a ground-label set L, containing the empty set. Its inclusion-minimal nonfaces form a finite antichain H. For each H in this antichain build a disjoint directed cycle whose vertices are fresh copy labels, with one copy of each label in H. For |H|<3, add repeated copies of one of its labels until the length is 3; all copies are distinct graph vertices and each cycle is a simple oriented graph. For any ground label with no copy, add an isolated graph vertex. Partition these graph vertices into bundles according to their original label in L.
+
+Now for a selection I subset L, activate all new labels in its bundles. The induced graph contains a directed cycle exactly when some minimal nonface H is entirely selected, because the cycles are disjoint and removing any one vertex of a directed cycle destroys its directed cycle. The isolated vertices never impose constraints. Hence activation is acyclic if and only if I belongs to K. Apply the general representation theorem from Section 1. This proves:
+
+**Bundled universality theorem.** Every finite abstract simplicial complex is exactly the family of jointly realizable selections of bundles of new points in a fixed-coordinate rank-three geometric extension problem, with two rational old embeddings of the same chirotope and a completely genuinely realizable target table.
+
+The old and new point numbers are linear in the total number of these private cycle copies (plus isolated labels), hence finite and explicit. The result includes missing singleton or pair faces via copies assigned to a bundle. It is not a statement that individual labels without bundling already realize arbitrary complexes.
+
+## 3. Exact controls, independent from discovery
+
+Two multi-cycle oriented graphs are instantiated with m=5,6 and 6,9 edges, respectively 46,57 old points. Their exact induced-DAG complexes have respectively 25 and 52 faces and 5 and 6 maximal faces. The provided files contain fixed integer-scaled P0, P1, one full target realization on P1, and actual simultaneous witnesses on P0 for each maximal induced-DAG restriction. Every smaller acyclic restriction follows by deletion; every nonface is excluded by the cycle inequality theorem. The standard-library verifier independently enumerates the complete induced-DAG complexes by DFS cycle detection, checks facet coverage, verifies every old, full-realization and facet-restriction determinant and all coordinate formulas, and verifies the exact rational normalized epsilon<delta bound. A separate bundled-complex combinatorial control enumerates all 32 selections for a sample complex with minimal nonfaces of sizes two and three.
+
+Run `python verify.py` with standard Python. The graph_complex.py discovery source is optional; all final witness checks are exact integer/rational comparisons. No SAT or numerical feasibility judgment is required.
+
+## 4. Broader conjecture (not proved)
+
+**Relative realization universality conjecture, individual labels.** Every finite abstract simplicial complex containing the empty set can be represented as the exact feasible-subset family of single new labels (one individual point per ground label, without bundling) for a fixed rational old embedding P0, some other rational old embedding P1 with the same old GP chirotope, and one fully realizable rational target extension table on P1.
+
+The conjecture says that the downward-closed pattern of simultaneous extension realizability is unrestricted at the combinatorial level, rather than merely having arbitrarily high minimal obstruction arity. It ties together relative realization spaces, Helly-type local-to-global questions, oriented-matroid realization, and simplicial topology. It would imply arbitrary homological/topological complexity of the subset feasibility family despite a completely realizable full abstract order type. A universal restriction on such single-label complexes would instead expose a new geometry-specific combinatorial invariant. The oriented-graph theorem and the bundled theorem do not prove this stronger statement, and we make no claim of novelty relative to all realization-space universality literature without further bibliographic work.
