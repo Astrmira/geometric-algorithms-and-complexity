@@ -1,0 +1,1 @@
+All-size one-sided transitive closure, opposite disjointness, augmented rank-pair bounds reviewed and independent exact JSON matched. Exact both-high charge; low-side/corner coupling and full common-(1,1,2) table remain open.
