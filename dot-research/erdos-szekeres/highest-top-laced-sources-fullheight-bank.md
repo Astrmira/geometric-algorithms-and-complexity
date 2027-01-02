@@ -1,0 +1,21 @@
+# Highest true top bars all later laced sources outside the fullheight bank
+
+This lemma holds in the actual a=2,b,d<=1 signed sector at any K>=b+2, using the original true convex bound. It is an additional structural necessary condition, not a proof of the full target count.
+
+Suppose the original stock has two actual top labels r<q (both c=K) with respective Bheights h(r)=b-1 and h(q)=h. Suppose there is a genuine mixed-laced K-vertex ordinary cap from s to q, meaning c(s)-1+h>=b-1. Then s has actual Bheight b, and the edge s->r universally prepends ordinary caps (is L). In particular, if the stock has no nonwide fullheight b label, s belongs to the initial all-positive wide bank and every label up to and including s is wide, has no C successor, and is below every later label beyond s.
+
+## Proof
+
+The global separation of maximum cap sources and endpoints gives s<r: indeed if r<s, every edge r->s either prepends the Kcap from s, or appends the Kcap ending r, each impossible; the touching case also gives K+1 convex points by the touching-cap lemma. The original actual cap of s to q cannot contain a strict lower-cup triangle s,r,q, whether r were an internal cap label (direct contradiction to its upper cap) or a new label (it would add a convex vertex). Therefore the triangle is cap.
+
+The edge r->q is B and L: they are equal incoming caprank top labels, no top has C successors, and r is nonwide. Thus s->r must also be B, since C followed by B would turn cup. By prepending r to q's actual h-edge Bcap, the actual prescribed Bcap beginning s->r has length at least h+2.
+
+If s->r were R (universally appendable to earlier ordinary caps), append it to a longest incoming cap ending s. Since its last edge s->r is B, that entire appended ordinary cap is B. Continue on the prescribed Bcap beginning s->r and just established length h+2: the R property makes this a genuine Bcap of length at least c(s)-1+h+2>=b+1, impossible. Hence s->r is not R. Every edge is at least L or R by the no-four-cup property, so it is L. It prepends the actual height-(b-1) Bcap from r, giving h(s)=b.
+
+If s is wide, it has no C predecessor, by C-only cup<=1: otherwise append its outgoing two-edge Bcup to the C predecessor, and at the C-B join get a forbidden four-point cup. Its fullheight b also implies no C successor by the original rotated-cup bound. All earlier points have positive edges to s, and none can be nonwide (it could prepend the full Bcap of s). Therefore all earlier points are wide, and any two such earlier points have positive edge because the later wide point has no C predecessor. Their y order agrees with x. Each is below s, itself below every later point. Thus the whole prefix through s has no C outgoing edge at all, and every point before the prefix cutoff lies before every R/high/nonwide label. This uses the actual geometric sign orders, not a transformed rank model.
+
+## Consequence for matched complete columns
+
+Suppose the height-(b-1) high column is complete. Its final top r is earlier than every final top q of a lower complete column. Every genuine Kcap to r is automatically mixed-laced. If a lower matched complete column admits a real mixed-laced Kcap from s, then in addition to the fullheight conclusion above, **every** Kcap source a to r satisfies a>=s. Otherwise a<s<r<q and the mixed-lacing pair contradiction applies. This remains valid for arbitrary positive slack K-b-2, since the selected low prefixes have been extended by the true negative high columns.
+
+In the absence of any nonwide fullheight, all these lower-column laced sources lie inside the initial all-positive wide bank (before all low R and all high labels), and the last such source is a lower x bound on every source to the highest complete column. This may constrain a route based on moving actual prefix sources, but it does not establish that a source earlier than this cutoff is available in a deficient low stock. No ordinary cap bound is substituted for a true convex bound here.
