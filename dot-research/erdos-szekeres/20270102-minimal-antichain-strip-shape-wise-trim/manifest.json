@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    "617779ffd0b4348f5093ab5030b27a50aa1b5c5a4702f8d33055c8e0ec2bff9b",
+    "fddb42e94e86446739418a10e3c61f27f916382a2b0fb26658f0f04325f2e909"
+  ],
+  "files": {
+    "native.py": {
+      "bytes": 5111,
+      "sha256": "f19d34395d3033bd4fd962c6580c55737c6e938df499076584e08e42956f7166"
+    },
+    "native_result.txt": {
+      "bytes": 221,
+      "sha256": "d42185411442e100179256a78d14814fe3b0c70cdacf1edd09ee92b4691bccad"
+    },
+    "proof.md": {
+      "bytes": 10935,
+      "sha256": "1c6c478cf0336d66b7cb7769eedebe9cf53ce93f05a9218093a027a0fbd9fcbd"
+    }
+  },
+  "replay": "python -B native.py | diff -u native_result.txt -",
+  "scope": "general finite poset chain profile; permutation rank layers; real d-separated overlap-dominated child merges only",
+  "title": "Minimal-antichain deletion vertical strip; shape-wise rank trim"
+}
