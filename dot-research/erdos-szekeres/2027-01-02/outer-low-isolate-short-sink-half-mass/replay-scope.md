@@ -1,0 +1,1 @@
+Root independently reran the deterministic exact integer fixtures: 70 cases, 408 alpha checks, 155 discounted beta checks, 418 active events, max mass 1/2. The terminal equality subcase had zero occurrences in this bank, so that subcase rests on the analytic chain extension argument, not on direct sampled witnesses. H_ar=4 and remaining low-role configurations are open.
