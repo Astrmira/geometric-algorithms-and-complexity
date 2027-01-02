@@ -1,0 +1,214 @@
+# Geometry repairs arbitrary single-junction list-coloring merges in the actual plane body
+
+## Setup
+
+Let P be a finite actual stock with strict stage scores (a,c,d) summing
+to zero. Role r chains increase both consecutive scores r,r+1, cyclic.
+Roles 1,2 use (c,d) and (d,a). Write F for the role0 opposite order:
+u≤_F v iff a_u≤a_v and c_u≥c_v. The roles' weights are initially unit.
+
+The actual degree body is the union of [0,L_0]×[0,L_1]×[0,L_2] at
+zero-sum cuts. A pair degree cell is a positive integer (y,z) in the
+role1/2 projection. For a root x of a stock T, write N_T(x) for pair
+cells realized at some actual cut at which the role0 singleton x is
+eligible (a_cut≤a_x and c_cut≥c_x). These are genuine two-dimensional
+downsets, and u≤_F v implies N_T(u)⊆N_T(v). As a stock increases, the
+lists N at existing roots can only increase: use the same actual cut.
+The notation D12(T) denotes the whole positive pair projection.
+
+We invoke the previously established exact unit canonical-pair-cell
+theorem: for every positive pair cell (y,z) in the full stock, a true
+canonical role0 rectangle contains every role0 rectangle of a true cut
+supporting (y,z), and the maximum available role0 chain height of that
+column equals L0 of this canonical rectangle. (Equivalently, the
+critical-pair bijection with exact canonical dominance.) Therefore:
+
+**Pair coloring suffices.** Assign each root x a color (y,z)∈N_P(x)
+with F-comparable distinct roots having distinct colors. Then each
+color class is an F-antichain, i.e. an actual role0 chain, all contained
+in that color's canonical rectangle. The height of the corresponding
+degree column is at least the size of the color class. Summing over
+columns proves Vol D_P≥|P|. The assignment does not require roots
+comparable in role1 or role2 to have different individual coordinates.
+
+## 1. Exact single-chain list Hall (also arbitrary nonnegative real weights)
+
+Here allow arbitrary role1 and role2 weights w1,w2. Replace integer
+pair lists/projections by their actual measurable regions in the
+positive quadrant, with Lebesgue area. For every F-chain C whose
+members all satisfy u≤_F x we prove
+
+ area N_P(x) ≥ sum_(u∈C) w1(u) w2(u).                            (1)
+
+In the unit case this is the number of positive pair degree cells.
+
+Order C by increasing a and decreasing c. For its ith root define p_i
+as the maximum w1 weight of a strictly decreasing-d subsequence of C
+starting at i, and q_i as the maximum w2 weight of a strictly
+increasing-d subsequence starting at i. Both may be zero. Reversing
+the former gives an ordinary role1 chain ending at d_i; the latter
+is a role2 chain beginning at d_i. They share a feasible d cut d_i.
+Thus the rectangle (p_i-w1_i,p_i]×(q_i-w2_i,q_i] lies, up to zero
+area boundaries, in the two-role projection of C. For i<j, exactly
+one strict d comparison holds. Prepending i to the appropriate
+optimal sequence at j makes p_i≥w1_i+p_j or q_i≥w2_i+q_j,
+respectively. The corresponding coordinate intervals are disjoint,
+so the rectangles have pairwise disjoint interiors. They have total
+area sum_i w1_i w2_i.
+
+For completeness any nonempty role1 and role2 chain pair with shared
+stage cut compatible extends to a singleton in role0 at a true
+zero-sum cut. Relabel the earlier pair-extension argument: for role0
+and role1 chains with a=min a on first, c=max c on first, C=min c on
+second (c≤C), d=max d on second, choose (a,c,-a-c) when d≤-a-c,
+and (-C-d,C,d) otherwise. The first cut admits the role2 singleton
+at the first chain's min-a root; the second admits the role2 singleton
+at the second chain's max-d root. Rotate to roles1/2. Chain weights are
+irrelevant to this eligibility. Consequently each positive pair
+degree of C admits at least one actual member u∈C as role0 singleton,
+and x dominates u in F. The same cut admits x and the pair chains
+in full P. Thus D12(C)⊆N_P(x), proving (1).
+
+In particular if C=(u_1,…,u_k) is a unit F-chain, every nested
+prefix list N_T(u_i) within any stock T containing that prefix has
+at least i cells. A system of distinct representatives exists:
+greedily choose a color for u_i not among the earlier i-1 choices.
+This chain Hall condition does NOT by itself imply poset list coloring.
+
+## 2. Ordered separation of mutually incomparable branches
+
+Let C and B be nonempty F-chains such that every cross pair is
+F-incomparable. Since a,c are individually strict, such a cross pair
+is an ordinary role0 comparison: its a and c differences have the same
+sign. The a-coordinate of any root of B cannot lie strictly between
+two a-coordinates of C: its c would have to exceed the earlier C root
+and be below the later C root, impossible because c decreases along C.
+All B roots lie on the same side of the whole a-range of C, as a B
+chain straddling the range would have c increasing, contrary to F.
+The c ordering of the two entire branches is identical to their a
+ordering. Therefore their d ranges are strictly separated in the
+opposite direction, by d=-a-c. In a family of chains with all cross
+F-incomparability, the entire branches can be sorted in this order;
+their closed d intervals are pairwise disjoint. Every nonempty subset
+or prefix preserves the separation.
+
+## 3. Exact minimal diamond obstruction is not physical
+
+The abstract failure of nested 2D-downset list coloring is two
+length-two branches below a common F-top x, each branch forced to
+use both its two allowed cells (1,1) and its respective horizontal
+or vertical adjacent cell, and a top whose list is just the three-cell
+L. All chain Hall tests pass but there is no coloring.
+
+For actual branches A,B, assume A has smaller a,c and hence larger d
+than B. A unit length-two F-chain with d increasing provides (1,2)
+in the top-of-branch list by Section 1 and its two-role chain;
+d decreasing provides (2,1). So if the two branch-top lists are
+different two-cell axes, they force those corresponding orientations.
+If A increases and B decreases in d, the entire B role1 chain and
+entire A role2 chain are compatible at a common d cut. The pair
+extension produces a singleton from A or B, dominated by x. Thus
+(2,2)∈N_P(x). If A decreases and B increases, either d_x is below
+every d of A or above every d of B, since their d ranges are strictly
+separated with all A above B. In the first case appending x to the
+A F-chain produces a role1 chain of length 3; in the second case it
+produces a role2 chain of length 3. A nonempty chain can be paired
+with a singleton of the other role at its shared endpoint. The pair
+extension and F-dominance give (3,1) or (1,3) in N_P(x). In either
+case the required three-cell L obstruction is impossible.
+
+This does not assert that arbitrary larger incomparable lists must
+gain their componentwise join. The following proof handles arbitrary
+mixed d orders and avoids that false strengthening.
+
+## 4. Single-junction theorem for arbitrary many unequal branches
+
+**Theorem.** Suppose for some fixed role r, every comparability
+component of its opposite poset has the following form (after cyclic
+relabelling to role0): a single F-maximal root x above a collection
+of pairwise disjoint nonempty F-chains C_j, with every pair of roots
+in different C_j F-incomparable. The branches may have arbitrary
+length, arbitrary d order, and there may be any number of them
+(including no branches for an isolated root). Then a pair coloring
+exists. In particular Vol D_P≥|P| for the unit stock.
+
+**Proof.** Work on one component. For each branch C_j, write its
+roots u_1,…,u_m in F order, and allow each u_i only the local list
+N_{C_j}(u_i). This list is also valid in the full stock P. The
+lists are nested, and N_{C_j}(u_i) has at least i cells by (1).
+Define M_j to be the largest of the prefix lists with exactly i
+cells; let it be empty if all are strict. (Nestedness ensures this
+largest set exists.) If M_j is nonempty, take the corresponding
+prefix C'_j of length i. By (1)'s proof,
+
+ D12(C'_j) ⊆ N_{C_j}(u_i)=M_j,  |D12(C'_j)|≥i=|M_j|.
+
+Consequently D12(C'_j)=M_j and it has exactly i cells. The key
+meaning of M_j is precise: the branch can avoid any color outside
+M_j. Removing that color from every list leaves every tight
+prefix list unchanged and every other prefix list of size at
+least its index. Thus the same nested SDR greedy remains valid.
+Conversely every tight list's full set is mandatory for the
+corresponding prefix, so this is exactly the union of mandatory
+colors. Only the sufficient avoiding direction is needed below.
+
+We claim some p∈N_P(x) lies outside M=union_j M_j. If M is empty,
+take (1,1), feasible at the cut x itself. Otherwise consider the
+maximal cells of the finite downset M in coordinatewise order.
+Every such cell v is in at least one nonempty M_j. The strict
+disjointness of branch d ranges from Section 2 implies at most one
+branch prefix C'_j has d_x inside its closed d range.
+
+*Case A.* A maximal cell v belongs to a nonempty M_j for which
+d_x lies outside that prefix's d range. Append x at the end of C'_j
+in F order. If d_x is below the whole prefix, for every original
+root the reverse decreasing-d rank increases by exactly 1 (append
+x to a maximizing chain) and its reverse increasing-d rank is
+unchanged. If d_x is above, the two statements switch roles.
+Because the unit rank pair encoding in Section 1 is injective,
+and D12(C'_j) has exactly |C'_j| cells, it is surjective onto M_j.
+In particular v is the reverse rank pair of a prefix root. Hence
+v+(1,0), respectively v+(0,1), is an actual pair cell of C'_j+x.
+Every member is F≤x, so Section 1's projection inclusion puts this
+shifted cell into N_P(x). It is not in M by maximality of v.
+Take it as p.
+
+*Case B.* No maximal cell has an outside-range supplier. Each
+maximal cell therefore lies in the unique possible nonempty M_j
+whose prefix contains d_x in its d range. Since M_j itself is a
+downset, every cell of M is under one of these maxima and belongs
+to M_j. Hence M=M_j. The extended F-chain C'_j+x has pair
+projection with at least |C'_j|+1 cells by the reverse rank
+injection. It is contained in N_P(x), again by domination, so at
+least one of its cells lies outside M. Take that as p.
+
+For each branch choose a greedy nested SDR avoiding p. All choices
+are legal in N_P. Comparability conflicts inside a branch are
+resolved by distinct colors; distinct branches have no F conflicts
+and may reuse colors. The top x receives p, distinct from every
+branch color. Different comparability components have no F
+conflicts either, so apply the same argument separately to each.
+This constructs a pair coloring. The exact canonical-column height
+argument in Setup gives the volume conclusion. ∎
+
+The proof covers arbitrary many branches and mixed increasing/
+decreasing d patterns, not just monochromatic branches. It is a
+scoped direct-count unit theorem; arbitrary multi-level merges,
+intersecting lower branches, and general all-weight global assignment
+remain unresolved. The weighted statement is (1) only.
+
+## 5. Finite exact controls
+
+The accompanying native checker constructs actual integer stocks
+with separated F chains of arbitrary mixed d order, each with one
+common top at variable d. It independently enumerates pair-list
+regions using every true one-dimensional d-cut breakpoint (d scores,
+-a_x-c_j, -c_x-a_j), exact score and open-gap representatives with
+doubled integers. It verifies all nested Hall inequalities, tight
+prefix projection identities, obtains p by the two-case proof,
+performs every branch SDR and checks every final color's real list
+membership and pairwise role0 chain ordering. The critical rainbow
+count is a separate finite verification of the volume. It also
+tests the weighted chain bound by reverse rank rectangle disjointness
+and exact weighted pair projection counts for integer weights.
+Finite controls are not premises for the analytic argument.

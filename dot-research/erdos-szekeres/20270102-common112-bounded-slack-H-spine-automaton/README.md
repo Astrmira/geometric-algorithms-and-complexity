@@ -1,0 +1,1 @@
+Root proof review and exact native small/default matches. Exact 4-row DP for actual H-spine with actual Q profile: 321 stocks, 55 convex-cap violations, 31,035 truncated cost controls, 82 violating pairs. Finite accepted annotated words are only necessary; pumping them does not construct physical points. 

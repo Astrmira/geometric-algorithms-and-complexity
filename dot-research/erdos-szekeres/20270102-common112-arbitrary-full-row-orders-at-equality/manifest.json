@@ -1,0 +1,29 @@
+{
+  "scope": "all-b actual equality construction and arbitrary row order words; no general upper theorem",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "2d09e247fabddc608c138a4f8fd4f838056ea5397d382c730b19a7aad2fb4078",
+      "bytes": 9754
+    },
+    {
+      "path": "replay.js",
+      "sha256": "13b64e2f19769ea3da4a7e88f8652b4078a51836a84bd7d406e6c58ae567a024",
+      "bytes": 24847
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "1cc983d47bb7d0e442f7c57330164c0ed675189384cc3db7654e3fc23e85c979",
+      "bytes": 169
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "774b11c5c5cebc96dabb8b6a614d4c4ab7a4b91eff0af54597b25d7ce8331d3e",
+      "bytes": 219
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}

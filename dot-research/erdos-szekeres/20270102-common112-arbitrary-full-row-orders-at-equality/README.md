@@ -1,0 +1,1 @@
+Root proof review and exact native small/default matches: arbitrary binary phases at real equality 6b−5, 254 all binary words through length7 and three longer alternating words, 11,411 points, 1,602 full rows, 703 switches. No per-switch deficit argument can be inferred from the two-phase pattern. This is a sharp lower construction, not a universal upper proof.

@@ -1,0 +1,29 @@
+{
+  "scope": "exact actual H-spine check; finite necessary annotated-word relaxation only",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "473e88fac105762013ac08d648e038c259d6faeae10a08f67b054f740038002f",
+      "bytes": 11193
+    },
+    {
+      "path": "replay.js",
+      "sha256": "db8c1c3bbc51b6b8b78f60012b1c78393fea317b5c0e4aac06763af0ea9746b7",
+      "bytes": 21012
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "2030bf9310ed269059dc10b10e69baf31e47e36100764f6c9bd2a432f57d80b5",
+      "bytes": 872
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "6811b5bd548e730f2ae45e9f9bce505b3f1b6640a5cd901d84cc8c21234a8d14",
+      "bytes": 1587
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}

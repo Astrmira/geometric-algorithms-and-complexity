@@ -1,0 +1,29 @@
+{
+  "scope": "necessary actual full-row two-order and interval-transfer theorem; no global reconstruction",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "eb5096b4d32a8ba749fb02868389857447f92689462ff268c9cebef22e6a919d",
+      "bytes": 9595
+    },
+    {
+      "path": "replay.js",
+      "sha256": "098aa04fd7e38def8f530cb33030331cb07109349426217b765b0005832d739b",
+      "bytes": 23758
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "2b84fce8f894661a12c1a2b0d1af14ed3403d66cefdb397577ef8a959b00a7cf",
+      "bytes": 879
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "58950e611ff357c9130d1ee0aef111a0332fff95a042f4cb1c8acbcaeb005dc5",
+      "bytes": 1447
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ]
+}

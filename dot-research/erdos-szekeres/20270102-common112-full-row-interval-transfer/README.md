@@ -1,0 +1,1 @@
+Root proof review and exact native small/default matches. Two actual x orders, final safe necessary palette, monotone interval H transfer; 40 physical canonical stocks, 440 full rows, 4,105 pairs, 365 compositions. No H-palette sufficiency or arbitrary word reconstruction. 
