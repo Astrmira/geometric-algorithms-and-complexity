@@ -1,0 +1,4 @@
+MATCH 8-inner deletion-minimal, 13 actual distinct 13point deletions [(0, 4674), (2, 1380471), (3, 17855), (4, 16000), (5, 40536131), (6, 278186), (7, 89714), (8, 31000), (9, 8000), (10, 21976), (11, 7000), (12, 30000), (13, 113058)]
+MATCH 108-row 424 factors/side exact flexible lift; parent107 rows/422 factors; transfer [((0, 13), (0, 7), 1)] residual {(0, 13): -1, (0, 7): 1}
+MATCH actual proper inner deletions all 8; also outer1 itself exact nonrealizable 177 GP rows; NOT global minor-minimal
+MATCH CNF clauses 29258 vars 7141 3432 convex7 absence checks 3718 actual det checks

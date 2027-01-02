@@ -1,0 +1,1 @@
+Root independent standard-library replay PASS. All eight inner deletions genuinely real; 13 actual 13-point deletion stocks total, 3718 determinant checks. Outer deletion H1 itself rigorously nonrealizable, so full deletion-minimality is FALSE for this example. Flexible inherited 107→108 row circuit verified. No global ES or unlimited fixed-K hierarchy claim.

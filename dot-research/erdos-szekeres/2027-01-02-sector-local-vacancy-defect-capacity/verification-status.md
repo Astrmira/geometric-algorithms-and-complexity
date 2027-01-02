@@ -1,0 +1,1 @@
+Root reviewed analytic proof and independently ran verify.py; exact JSON MATCH. The stated arbitrary-dimensional or arbitrary-vacancy scoped theorem is proved; the unrestricted ES assertion is not.
