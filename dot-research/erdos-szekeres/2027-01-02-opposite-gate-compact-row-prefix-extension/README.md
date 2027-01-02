@@ -1,0 +1,1 @@
+Concatenate two binary evidence parts, verify SHA, extract and run `python check.py`. Root independent replay matched all fixed input and 7,406 RUP additions. General quadratic necessary row formula is analytic; only explicit 32 stock saturation certified here. This is a 16.36-fold clause reduction, not a global ES(7) proof.

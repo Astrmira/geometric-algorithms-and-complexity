@@ -1,0 +1,4 @@
+MATCH {"n":32,"inner":26,"family_sizes":[2,3,3,1,2,1,1,9,4],"exact_family_deletions":[[6,2,30,4060,659],[7,3,29,3654,523],[8,3,29,3654,511],[9,1,31,4495,675],[10,2,30,4060,622],[11,1,31,4495,584],[12,1,31,4495,594],[13,9,23,1771,586],[14,4,28,3276,854]],"actual_deletion_stocks":9,"strict_integer_determinants":33960,"direct_GP":1006880,"direct_acyclic_C4":35960,"canonical_gate_pairs":325,"convex_counts_0_to_7":[1,32,496,4960,19348,30610,14784,0],"nonconvex_triple_extensions":4921,"lex_gate_valid_sectors":1560,"lex_gate_safe_sectors":0}
+MATCH all restrictions with <=8 inner labels physically realizable; exact nonreal whole 32, no convex seven
+MATCH records 15790 RUP 7406 RAT 0 deletions 8384
+MATCH row-prefix necessary relaxation UNSAT {'row_clauses': 1856, 'old_convex6': 14784, 'variables': 5456, 'clauses': 56378, 'formula_bytes': 2306751, 'formula_sha256': '503051730ce548a6917e02eb29e18ccbaf0e5de61d8e4013f3d0806ca15e7747', 'acyclic': False, 'no_clone': False}
