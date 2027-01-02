@@ -1,0 +1,1 @@
+Root independent Python replay PASS. The six-hull/six-inner 12-label nonrealizable abstract signature has all 12 eleven-label deletions realized by explicit integer GP stocks. 1980 determinants, 128 strict GP rows, 20066 matching determinant factors on each side; all 792 seven-subsets and all 2880 quartet guard tests checked. No global ES resolution or infinite hierarchy claim.

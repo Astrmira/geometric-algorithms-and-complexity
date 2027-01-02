@@ -1,0 +1,59 @@
+{
+  "scope": "six-hull six-inner opposite gate convex-seven avoiding twelve-label inclusion-minimal nonrealizable AOT with all proper restrictions real",
+  "dependencies": {
+    "five-minor": "7d03753f762d3cdf568f5e693d4208c37eb02f9cc8a94111fc896513b62a943c",
+    "physical-local": "129a10255b8280ea5f5221b187c01872af8e3d7c88c2aeb9836137fd32c682e0",
+    "compiler": "0761e7ebca17723e8b04863ec976e8c15757df71ae8f16b71ae238f92f86cf62"
+  },
+  "replay": "python verify6.py",
+  "totals": {
+    "GP_rows": 128,
+    "multiplicities_each_side": 20066,
+    "actual_deletion_minor_stocks": 12,
+    "integer_det_checks": 1980,
+    "CNF_clauses": 12355,
+    "actual_proper_restrictions": "all"
+  },
+  "files": {
+    "derived-five.json": {
+      "bytes": 4794,
+      "sha256": "d0a9f5bdc2b9cdedbf98524f2338826d4ee3ba1b80298d310d61657e7be44f89"
+    },
+    "found.json": {
+      "bytes": 6228,
+      "sha256": "d7cdb574d4965f81b597bd0ea6c3fbf260e9e365f92eff40dc8cae8d6fd77586"
+    },
+    "free6.cnf": {
+      "bytes": 209402,
+      "sha256": "5f564397ab0727371d6ae5a9db66b4666ac239973953f749715d880209657877"
+    },
+    "free6.vars.json": {
+      "bytes": 108715,
+      "sha256": "44b88c07c3cbdfbdaf03f940a50493299a63af68127d7cfbe11c39b630ff0caf"
+    },
+    "minimized-result.json": {
+      "bytes": 31297,
+      "sha256": "4afa0f27dbb99d1f52a3b18babffca658d4ece4b12de08d99eba462cfca07e34"
+    },
+    "proof.md": {
+      "bytes": 7134,
+      "sha256": "b04c1df29d6e4a64d5972847f70945fd01c8c1d0a27c77ff993986741a2baeac"
+    },
+    "replay.txt": {
+      "bytes": 837,
+      "sha256": "55136cf5dc17ac7233d27fbc64f02ab77b981b8c7d9dc7bf623d507075288c95"
+    },
+    "search.log": {
+      "bytes": 400,
+      "sha256": "e42a8fcc81250de577bc6b76f65be57e140b5251f8c808906535fe3d00f2293f"
+    },
+    "search6.py": {
+      "bytes": 7740,
+      "sha256": "c5d293c999b79917b8cb63e43d69acbb8d1ba5b812410d89eba0bef83211e7c3"
+    },
+    "verify6.py": {
+      "bytes": 3845,
+      "sha256": "72fccd3bea51507ae57cbf8cff7ad061baeb513313d5c5b0affaea0e769c2b17"
+    }
+  }
+}
