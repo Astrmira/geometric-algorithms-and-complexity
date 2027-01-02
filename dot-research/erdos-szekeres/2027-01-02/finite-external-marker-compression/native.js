@@ -1,0 +1,23 @@
+function run(){
+let seed=0x3479a1;function rnd(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n}
+function ext(cells,dual){let n=cells.length,pred=Array.from({length:n},()=>[]),succ=Array.from({length:n},()=>[]),deg=new Int32Array(n);for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){let x=cells[i],y=cells[j],before=dual?(x.p>=y.p&&x.q>=y.q):(x.p<=y.p&&x.q>=y.q);if(before){pred[j].push(i);succ[i].push(j);deg[j]++}}
+let Q=[];for(let i=0;i<n;i++)if(deg[i]===0)Q.push(i);let ans=[];while(Q.length){let k=rnd(Q.length),i=Q[k];Q.splice(k,1);ans.push(i);for(let j of succ[i])if(--deg[j]===0)Q.push(j)}if(ans.length!==n)throw Error("ext");return ans}
+function profile(P,cuts){P=P.slice().sort((a,b)=>a.d-b.d);let n=P.length,G=[],H=[],T=[];function add(x){let l=0,h=T.length;while(l<h){let k=(l+h)>>1;if(T[k]<x)l=k+1;else h=k}T[l]=x;return T.length}for(let i=0;i<n;i++)G[i]=add(P[i].c);T=[];for(let i=n-1;i>=0;i--)H[i]=add(-P[i].a);let X=[],Y=[],lo=-1,hi=0;for(let t of cuts){while(lo+1<n&&P[lo+1].d<=t)lo++;while(hi<n&&P[hi].d<t)hi++;X.push(lo>=0?G[lo]:0);Y.push(hi<n?H[hi]:0)}return {G:X,H:Y}}
+function area(P){let cuts=P.map(x=>x.d).sort((a,b)=>a-b),z=profile(P,cuts);let w=[],sum=0;for(let t=0;t<cuts.length;t++)for(let i=0;i<z.G[t];i++)w[i]=Math.max(w[i]||0,z.H[t]);for(let x of w)sum+=x;return sum}
+function checkT(T){let S=T.slice().sort((a,b)=>a.d-b.d),p=[],q=[];for(let i=0;i<S.length;i++){p[i]=1;for(let j=0;j<i;j++)if(S[j].c<S[i].c)p[i]=Math.max(p[i],p[j]+1);if(p[i]!==S[i].p)throw Error("pure p")}
+for(let i=S.length-1;i>=0;i--){q[i]=1;for(let j=i+1;j<S.length;j++)if(S[j].a>S[i].a)q[i]=Math.max(q[i],q[j]+1);if(q[i]!==S[i].q)throw Error("pure q")}if(area(T)!==T.length)throw Error("tight")}
+let st={stocks:0,initialT:0,safeDeletes:0,deletedRoots:0,cutChecks:0,residualChecks:0,fullCompressions:0,compressedRoots:0,gain:0,unchanged:0,dualChecks:0};
+function cutOne(A,T,k){let cuts=A.concat(T).map(x=>x.d).sort((a,b)=>a-b),oldT=profile(T,cuts),oldX=profile(A.concat(T),cuts),old=area(A.concat(T))-T.length;
+let R=T.filter(x=>x.p!==k).map(x=>({...x,p:x.p-(x.p>k?1:0)}));checkT(R);let newT=profile(R,cuts),newX=profile(A.concat(R),cuts);for(let i=0;i<cuts.length;i++){if(newT.G[i]!==oldT.G[i]-(oldT.G[i]>=k?1:0))throw Error("T profile");if(newX.G[i]>oldX.G[i]-(oldX.G[i]>=k?1:0)||newX.H[i]>oldX.H[i])throw Error("combined profile");st.cutChecks++}
+let next=area(A.concat(R))-R.length;if(next>old)throw Error("residual");st.safeDeletes++;st.deletedRoots+=T.length-R.length;st.residualChecks++;if(next<old)st.gain++;else st.unchanged++;return R}
+function safe(A,T){let a=profile(A,A.map(x=>x.d).sort((a,b)=>a-b)).G.at(-1),cuts=A.map(x=>x.d).sort((a,b)=>a-b),p=profile(T,cuts).G,w=Math.max(...T.map(x=>x.p)),Z=[];for(let k=a+1;k<=w;k++)if(!p.some(x=>x>=k-a&&x<k))Z.push(k);return {Z,bound:(A.length+1)*a,w}}
+function dual(P,T=false){return P.map(x=>({...x,a:-x.c,c:-x.a,d:-x.d,...(T?{p:x.q,q:x.p}:{})}))}
+for(let t=0;t<320;t++){let n=1+rnd(6),P=[],S=[new Set,new Set,new Set];while(P.length<n){let a=rnd(10000),c=rnd(10000),z=[a,c,-a-c];if(z.some((x,r)=>S[r].has(x)))continue;z.forEach((x,r)=>S[r].add(x));P.push({a,c,d:-a-c})}
+let w=2+rnd(22),h=2+rnd(11),cells=[];for(let p=1;p<=w;p++){for(let q=1;q<=h;q++)cells.push({p,q});h=Math.max(1,h-rnd(3))}let da=ext(cells,false),aa=ext(cells,true),T=cells.map((x,i)=>({...x,a:aa.indexOf(i)+n,c:cells.length-1-aa.indexOf(i)}));
+let Ac=P.slice().sort((a,b)=>a.c-b.c),Aa=P.slice().sort((a,b)=>a.a-b.a),Ad=P.slice().sort((a,b)=>a.d-b.d);for(let x of P){x.a=Aa.indexOf(x);x.c=Ac.indexOf(x)+cells.length}
+// P and T are disjoint coordinate ranges, arbitrary preserved d interleaving
+let order=Ad.slice();for(let i=da.length-1;i>=0;i--){let y=T[da[i]],bound=i===da.length-1?order.length:order.indexOf(T[da[i+1]]);order.splice(rnd(bound+1),0,y)}for(let i=0;i<order.length;i++)order[i].d=i;checkT(T);st.stocks++;st.initialT+=T.length;
+for(let side=0;side<2;side++){let a=side?dual(P):P,b=side?dual(T,true):T,info=safe(a,b);if(info.Z.length){cutOne(a,b,info.Z[rnd(info.Z.length)]);if(side)st.dualChecks++}}
+let R=T,old=area(P.concat(T))-T.length;for(let side=0;side<2;side++){let a=side?dual(P):P,b=side?dual(R,true):R;while(true){let x=safe(a,b);if(x.w<=x.bound)break;if(!x.Z.length)throw Error("pigeonhole");b=cutOne(a,b,x.Z[0]);}R=side?dual(b,true):b}if(area(P.concat(R))-R.length>old)throw Error("full");checkT(R);st.fullCompressions++;st.compressedRoots+=R.length}
+return st}
+console.log(JSON.stringify(run()));
