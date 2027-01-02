@@ -1,0 +1,19 @@
+# Integer no-three-collinear perturbation of the sharp robust family
+
+The original sharp V/J deletion robustness packet (manifest 37f8aca54372f1933d448f97a1d11efbca09b121b1121f7757abfb63e346229) constructs actual integer zero-sum score triples with each of the three coordinate projections injective. Its raw groups contain collinear triples when group length≥3; it asserts only the required score-coordinate genericity, not geometric no-three-collinear for the unperturbed literal stocks.
+
+Here is an explicit integer strengthening, preserving all three coordinate orders exactly, for every member of that family. For its original integer stock P={(a,c,d)}, let A=max |a|, let U=2A+1, and choose integer Q=1+U³+U². Replace every root by
+
+    (a',c',d')=(Q a, Q c+a², Q d−a²).
+
+The sum remains zero. All three strict coordinate orders are preserved: a is scaled by positive Q; the integer-distinct c and d comparisons have scaled gaps at least Q, whereas the absolute changes of their pairwise additive perturbations are at most A²<Q. Thus every actual stage-specific ordinary chain order, every global or restricted rank, and every critical arc's actual endpoint labels remain unchanged after mapping corresponding roots, INCLUDING for each arbitrarily deleted substock.
+
+For any three distinct roots, the ordinary planar orientation determinant in (a',c') equals
+
+    Q² det(1,a,c) + Q det(1,a,a²).
+
+The second determinant is the nonzero Vandermonde product of their distinct a-coordinates, of absolute value at most (2A)³<Q. If the original integer determinant is nonzero its absolute magnitude is at least 1, so the first term has strictly greater absolute magnitude than the second and cannot be canceled; if the original determinant is zero the second is nonzero. Consequently every triple is noncollinear in the zero-sum plane (equivalently under any nonsingular choice of two planar score coordinates). This is a true integer no-three-collinear stock, not just a generic real perturbation.
+
+The main robust construction's key fact after every deletion of at most b²−1 roots is that each critical source input is STRICTLY above every surviving central W root in the same coordinate, and every critical target output is STRICTLY below every surviving W root. Those actual endpoint comparisons are order relations; the map preserves them all, and preserves the actual chain-table rank extrema and arc endpoint labels on every deletion substock. Therefore a surviving W root still simultaneously belongs to every wedge of all three roles, providing a common plane cut and both source/sink witnesses for every actual critical triple. Thus the perturbed stock has exactly the same V=J=8b³ and the same deletion robustness at every allowed budget. No feasibility claim hinges on numerical equality, and the perturbation does not require the old ordinary chains to stay on straight lines. The fixed-origin cut in the original proof may move; its role as a common cut for every deletion state is replaced by the surviving W root for that state. The unconditional robustness upper theorem is unaffected.
+
+Exact independent BigInt native replay for b=1,2,3 checks every pair's three score orders, every triple determinant before/after and every surviving W comparison with all real recomputed arc endpoint labels in selected deletion states. It finds 0/48/980 formerly collinear triples respectively, and ZERO collinear triples after perturbing (35/22100/818805 determinants). It also checks 63/3978/43605 score order comparisons and 8/192/648 genuine triple witnesses over 1/3/3 deletion states. All checks exact integer. The original native controls remain explicitly stage-coordinate-generic; this separate integer addendum supplies full geometric GP. The no-three-collinear strengthening changes neither the main n^(2/3) sharp order nor its scopes.
