@@ -1,0 +1,1 @@
+Root independently ran verify.js and controls.js, matching both exact JSON outputs: PASS. Tight-first low suffix carries at least 1/2 slack, all costs of the ambient stock allowed; full high-mass compensation remains open.

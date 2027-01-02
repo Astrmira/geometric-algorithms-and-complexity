@@ -1,0 +1,1 @@
+Root independent replay MATCH. Exact all-dimensional residue injection, including weighted upward-set dominance. Actual macro shifts still need separate proof; no unrestricted superadditivity theorem.
