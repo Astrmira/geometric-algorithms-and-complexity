@@ -1,0 +1,266 @@
+# Interval-profile rank trimming; mixed inside-tree closures
+
+We use the established true plane pair projection D12, its
+canonical role0 rectangle coloring criterion, and the interval-
+profile virtual-sequence growth certificate. All results below
+concern integer unit degree cells. A virtual sequence is a list of
+distinct actual roots preserving F0 comparisons, with ordinary
+decreasing and increasing scalar-d subsequence heights on EVERY
+real d interval bounded by the actual role1 and role2 chain
+heights of its host stock, respectively.
+
+## 1. General interval-profile rank-trimming merge
+
+Let P,Q be F0-comparability-separated stocks: every cross pair is
+F0-incomparable, and their whole d ranges are strictly disjoint.
+Let π of P and σ of Q be two interval-profile dominated
+virtual sequences, and write W,H for the decreasing/increasing
+global heights of π. All relevant sequence ranks below include
+the element itself.
+
+There are four valid concatenating merges, keeping ALL of π and
+retaining a subsequence of σ. The retained rank condition,
+sequence order, and crossing monotone direction are:
+
+ Q above P in d:
+   retain LIS-ending rank > H;    π then σ_ret; increasing.
+   retain LDS-starting rank > W;  σ_ret then π; decreasing.
+
+ Q below P in d:
+   retain LIS-starting rank > H;  σ_ret then π; increasing.
+   retain LDS-ending rank > W;    π then σ_ret; decreasing.
+
+Every output remains interval-profile dominated by P∪Q, and
+preserves actual F0 ordering of retained roots (there is no
+cross F0 comparison).
+
+Proof of the first row: since Q d is wholly above P d, a
+virtual monotone subsequence crossing both concatenated parts
+can only be increasing. For any d interval spanning such a
+subsequence, all Q values below its first selected Q root are
+also in that interval (the interval has a P value below all Q).
+By the rank cutoff there is an increasing prefix of at least
+H elements preceding that first selected Q root in σ and
+entirely at lower Q d values. Prepend H of them to the whole
+selected Q piece. The interval-profile dominance of σ gives
+an actual role2 chain in Q's restricted d interval of length
+at least H plus the selected Q piece length. The old π piece
+has length at most H, so this bounds the crossing virtual
+length. Noncrossing subsequences are already bounded, and
+the decreasing direction cannot cross.
+
+Second row: a crossing subsequence can only decrease in σ
+then π order. Its last selected Q root has LDS-starting
+rank greater than W. Append W lower-d σ successors in the
+same interval (the interval includes a P root below them all).
+The actual role1 maximum of Q's interval dominates that
+extended length. The π piece has length at most W.
+Third row (Q low, increasing) uses the last selected Q
+root and H higher-d σ successors, all in the interval since
+it includes a P value above every Q root. Fourth row (Q low,
+decreasing) uses the first selected Q root and W higher-d σ
+predecessors. These are precisely the four strict cutoff
+choices; empty retained pieces cause no issue.
+
+In each row, if the corresponding global σ height is g, the
+retained piece has crossing-direction height max(0,g-h)
+where h is H or W. The upper bound uses the same rank extension
+argument on the entire Q range; the lower bound follows by
+taking a length-g monotone subsequence and its first or last
+g-h members as appropriate. The merged crossing-direction
+height is therefore max(h,g). Its opposite-direction height
+is at most the maximum of the two original heights, since no
+cross chain exists in that direction.
+
+If σ is a real monotone F-chain of length k, its relevant
+rank cutoff simply discards the h nearest-to-P d values and
+keeps k-h far values (or retains none when k≤h). The opposite
+height remains that of π, and the increase in virtual length
+equals the increase in the corresponding width or height axis.
+This special case is used next.
+
+## 2. Arbitrary-depth tree with at most one complex child per node
+
+A reverse F0-tree has ancestor F0 comparisons, with cross
+child subtrees all F0-incomparable. By the prior separation
+theorem their complete d ranges are strictly separated.
+Call a child simple if its entire subtree is one F0-chain with
+strictly monotone d along that chain (either direction).
+Every other child is complex.
+
+**Theorem.** Suppose every node of a reverse F0-tree has at
+most one complex child. There is no restriction on total depth,
+number of simple children, or where the node's d lies relative
+to any child interval. Then the stock admits a restricted-list
+pair coloring and hence the true unit plane inequality.
+Moreover, if this tree is mandatory-full under restricted
+lists, it admits the full interval-profile virtual growth
+certificate, so ANY additional dominating ancestor strictly
+increases its pair body. Multiple disjoint F0-components
+satisfying the condition can be colored independently.
+
+Proof by bottom-up induction with a stronger invariant.
+For each subtree T construct a legal coloring of its roots using
+restricted lists D12(T_v), and an interval-profile dominated
+virtual sequence π of its actual roots, length m, with width W
+(max decreasing d subsequence) and height H (max increasing).
+Let U be the set of colors used, not necessarily downclosed.
+Define axes A(W,H) = {(y,1):1≤y≤W} ∪ {(1,z):1≤z≤H}.
+Maintain
+
+        |U ∪ A(W,H)| ≤ m.                                   (1)
+
+A leaf uses its singleton virtual sequence and base color.
+
+At a nonleaf x, take the complex child as base if one exists,
+otherwise take any simple child. The base provides the
+inductive invariant. Process remaining children outward in
+d order from this base: add consecutive neighbors on either
+side, so each next child's whole interval lies strictly to
+one side of the accumulated stock. All these children are
+simple by hypothesis. Their ordinary true color assignment
+is the full appropriate axis of length k (their own subtree
+prefix pair bodies are successive axis lengths). Cross child
+color assignments have no F0 conflict. Apply Section 1
+monotone merging to the accumulated virtual sequence and this
+child chain. If it extends the relevant axis by t≥0, virtual
+length grows by exactly t, and the opposite axis is unchanged.
+The union of used colors and axes grows by no more than t,
+because the whole new child's used set is inside the enlarged
+axis. Thus (1) continues to hold.
+
+After merging all children, let current length be m and axes
+A(W,H). Append x to the virtual sequence. As proved in the
+prior virtual growth certificate, interval dominance is preserved:
+when a decreasing/increasing subsequence uses the new x last,
+replace its earlier portion by a true role1/2 chain in the
+truncated d interval and prepend/append x, respectively.
+This works for any d_x, including inside all prior d ranges.
+
+At most one of the virtual global increasing and decreasing
+heights can increase on the append of a single value. Indeed
+suppose both increased. The old sequence would then contain a
+maximal increasing subsequence ending at a value l<d_x and a
+maximal decreasing subsequence ending at h>d_x. Their distinct
+endpoints have an order in the old sequence. If l occurs
+first, append h to the old maximal increasing subsequence,
+a contradiction. If h occurs first, append l to the old maximal
+decreasing subsequence, also a contradiction. Each height
+separately grows by at most one, so the new axes A' add at
+most one cell.
+
+The virtual sequence now has m+1 roots, hence its pair projection
+has at least m+1 cells by the reverse rank injection. It is
+contained in D12(T_x) by interval-profile dominance. If
+|U ∪ A'|≤m, choose any cell in D12(T_x)\U for the new root.
+This cell exists since |U|≤m. The new used color union with
+A' grows by at most one, satisfying (1) with m+1.
+Otherwise |U ∪ A'|=m+1. Since |U ∪ A(W,H)|≤m and at most
+one axis cell was added, there is a new axis cell p not in U.
+Every virtual pair projection includes its full axes (pair a
+maximal monotone chain with the singleton at its proper shared
+endpoint). Consequently p∈D12(T_x). Give x that new axis cell;
+the invariant remains m+1. Parent x conflicts with all
+descendants, so avoiding U exactly resolves all its F0 edges.
+All child colors remain legal in their own unchanged local
+subtree lists. This proves the induction.
+
+Finally if the tree is mandatory-full, every valid restricted
+coloring uses all |D12(T)| cells. From (1) its associated
+virtual length m is at least |D12(T)|. The virtual pair projection
+is contained in the true one and has at least m cells; hence
+m=|D12(T)|. The earlier certificate applies, proving strict
+growth for any additional dominating root. ∎
+
+A useful immediate implementation variant: the unused complex
+children need not literally be simple if one already has a
+coloring whose new colors beyond the accumulated U and axes
+lie exclusively on a single axis extension. One may use a
+real monotone role chain of the required axis length inside
+that child and apply the same trimming. Cross incomparability
+and separation are unchanged. The proof charges only the
+new axis cells; arbitrary extra interior colors are not
+claimed free.
+
+## 3. Ordered-strip merging of tight mixed child profiles
+
+Here is a complementary theorem for many nonmonotone child
+subtrees, with no restriction on parent d. Suppose each has
+a legal coloring with used colors U_j contained in the pair
+body D_j of an interval-profile dominated virtual sequence
+of length exactly |D_j| (a "tight virtual profile"). These
+are explicit hypotheses, not automatic properties of arbitrary
+subtrees.
+
+First place the children in increasing d interval order.
+Assume their virtual widths W_j are strictly increasing and
+every newly introduced profile D_j adds only its right strip:
+all its cells with y≤W_{j-1} already occur in the union of
+earlier profiles. Thus
+
+ |D_j \ union_{i<j} D_i| = |{(y,z)∈D_j:y>W_{j-1}}|.          (2)
+
+Then a valid root-plus-children coloring exists, and if the
+resulting full tree is mandatory-full it satisfies the virtual
+growth certificate.
+
+Start with the first child's tight sequence. Iteratively use
+rank trimming of Section 1 with Q d above the accumulated
+sequence and retain LDS-start rank > current W, Q_ret then π.
+Reverse rank pairs of each tight σ_j give a bijection onto
+D_j: they are distinct, feasible in the pair body, and their
+number is exactly its cell count. Thus the retained count is
+EXACTLY the right-hand side of (2). Section 1 updates the
+merged width to W_j, preserving full interval dominance. In
+particular accumulated virtual length is exactly the area of
+the union of all D_j. Child color sets are contained in this
+union and cross-incomparable, so their combined used colors
+number at most this length. Append the top x to the virtual
+sequence, preserving interval dominance; the resulting
+virtual pair body has at least length+1 cells and lies in the
+true parent pair body. Choose any color in the true parent
+body outside the child used union. That resolves every root
+conflict. As before mandatory-full forces the virtual length
+to equal the true pair-body area, so the growth certificate
+applies.
+
+The strict dual orders children in decreasing d interval
+order, with virtual heights H_j increasing and new profiles
+adding only their upper strips z>H_{j-1}. Use LIS-start rank
+trimming Q low then π. The proof is identical with the
+monotone directions exchanged.
+
+## 4. Rectangular mixed virtual profiles, in either d direction
+
+Suppose each relevant child has a tight virtual rectangular
+profile [W_j]×[H_j], with a compatible legal coloring as
+in Section 3. Ignore duplicate and strictly contained profile
+rectangles when selecting virtual suppliers (their colors
+are still in the union). The remaining Pareto rectangles
+can be ordered by increasing widths, with strictly decreasing
+heights. If this width order is monotone in the suppliers'
+actual separated d interval order (either direction), then
+the parent-plus-children coloring and mandatory-full growth
+certificate of Section 3 follow.
+
+In the ascending-d case this is the right-strip theorem.
+In the descending-d case the appropriate crossing decreasing
+merge P then Q uses LDS-ending rank trimming, rather than
+starting rank. For a tight rectangular sequence, both
+beginning-rank pairs and ending-rank pairs inject into its
+entire W×H rectangle. The ending-rank injection follows by
+appending the later element instead of prepending the earlier
+one. Since the sequence length equals WH, both injections
+are bijections onto that rectangle. The selected count is
+therefore again (W_new−W_old)H_new, exactly the added right
+strip, despite using ending ranks. The merged width increases
+to W_new (Section 1), so the induction applies. This handles
+in particular ANY two tight rectangular child profiles, even
+when they are mixed d chains and the new parent's d is inside
+one or both coordinate ranges; the real child d ranges
+themselves are strictly disjoint.
+
+These are conditional geometric merging theorems, not assertions
+that arbitrary reverse F-trees admit tight rectangular or ordered
+strip suppliers. The full multi-child virtual representation
+conjecture remains open.

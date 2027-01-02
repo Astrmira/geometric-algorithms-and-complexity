@@ -1,0 +1,22 @@
+{
+  "excluded_drafts": [
+    "interval_trim_and_tree_profiles_native.py",
+    "interval_trim_and_tree_profiles_native_result.txt"
+  ],
+  "files": {
+    "interval_trim_and_tree_profiles_proof.txt": {
+      "bytes": 13226,
+      "sha256": "860716ea2cc435db62ed87f0f00a34795e7920d6bf8ab346e3d5028569fb1152"
+    },
+    "interval_trim_and_tree_profiles_verified.py": {
+      "bytes": 14547,
+      "sha256": "c22a81211bb4de175643bd0689b91abf7d100162465b47a4dfed0154d923c0ef"
+    },
+    "interval_trim_and_tree_profiles_verified_result.txt": {
+      "bytes": 374,
+      "sha256": "db71d7a88abc1b46843655b4eaf455ba577d1dfee5e9e3f7bd441275ba4c6cc7"
+    }
+  },
+  "replay": "python interval_trim_and_tree_profiles_verified.py",
+  "scope": "exact four interval-profile trimming merges; arbitrary-depth at-most-one-complex-child inside tree class; ordered strip and monotone rectangular profile merges; no general reverse tree claim"
+}
