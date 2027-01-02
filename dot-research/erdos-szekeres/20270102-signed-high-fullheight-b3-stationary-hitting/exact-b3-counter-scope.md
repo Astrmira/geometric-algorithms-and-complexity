@@ -1,0 +1,1 @@
+Actual 8-point exact b=3, K=5 stock with Q nonempty, not overfull and not saturated Dstar. After deleting first and last roots (an actual stationary hitter), rotated maximum drops to 2 and ordinary cap cardinality to 4, but actual convex maximum remains 5. This disproves the unconditional true-convex reduction inference, not any sharp original cardinality bound.
