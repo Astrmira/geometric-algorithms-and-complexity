@@ -1,0 +1,1 @@
+Root independent exact Python replay MATCH. Arbitrarily many locally separated boundary holes can be assigned injectively under the erosion-near graph conditions; unrestricted near bad components remain open.

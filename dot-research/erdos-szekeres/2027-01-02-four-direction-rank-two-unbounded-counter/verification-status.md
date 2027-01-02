@@ -1,0 +1,1 @@
+Root independently audited all-size rank and Hamming formulas and ran default replay: exact MATCH on 99 actual stocks, 5,563,041 determinant checks. All m≥6 refute the four-ball upper, not the two-/three-ball results or ES.
