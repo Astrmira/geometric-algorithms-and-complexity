@@ -1,0 +1,39 @@
+{
+  "title": "Rank transport endpoint Hall, actual cap uncrossing, and directed D2 exclusion",
+  "files": {
+    "proof.md": {
+      "sha256": "5d7268b06a042f57a20ae06d9c3272b8421cc67f3203bfb3b5fc26179e3afc43",
+      "bytes": 16638
+    },
+    "verify.py": {
+      "sha256": "8e95cd34938df94abb4cf4acffe562b94744c9e32065b42df4bffa8c7b1196e8",
+      "bytes": 10329
+    },
+    "results.json": {
+      "sha256": "3229403821042127fce3541e5f9a5965b85f9277ba18f4522889903208505e85",
+      "bytes": 482
+    },
+    "padding-verify.py": {
+      "sha256": "cc613bfc743904375a74c3170e46023200ac6d1a8246381ab4b99117f56dd22a",
+      "bytes": 4702
+    },
+    "padding-results.json": {
+      "sha256": "8a5f19ca84c68a36dcc0ccd5ae21a9366f0dc30d49583db0d06bc85c285ac9c8",
+      "bytes": 107
+    },
+    "directed-verify.py": {
+      "sha256": "a186a58f448264c3ee511bccb1ded0e706cbf5cadb79a4a0a7283a6342ba50d6",
+      "bytes": 11178
+    },
+    "directed-results.json": {
+      "sha256": "ca440398946348c7635aba3d53636088974053072dc9956a92ddb29ecbc57c51",
+      "bytes": 303
+    }
+  },
+  "classification": "Exact physical witness Hall and scoped D2 forbidden supergraph; original deletion-Hall still open",
+  "run": [
+    "python verify.py",
+    "python padding-verify.py",
+    "python directed-verify.py"
+  ]
+}
