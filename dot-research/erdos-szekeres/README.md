@@ -655,3 +655,21 @@
 - [实际零和几何缺失度阈值 DAG 与加权单纯形对偶](20270102-missing-degree-sector-cut-duality/proof.md)
 
 - [分布式高重数的阶梯矩约束](20270102-row-rise-zero-support-moment/proof.md)
+
+- [no4cap 矩形信用势与超尾补偿](20270102-no4cap-rectangle-credit-units/proof.md)
+
+- [no4cap 双行皆超尾的加权扩展](20270102-no4cap-rectangle-both-tail/proof.md)
+
+- [真实任意长跨行迟延阶梯](20270102-no4cap-unbounded-carry-ladder/proof.md)
+
+- [带权端点双向角秩区间](20270102-weighted-angular-two-sided-rank-interval/proof.md)
+
+- [实际对角债与小外参数改进](20270102-common112-diagonal-debt-small-outer-improvement/proof.md)
+
+- [不安全端点带权上界与混合秩分离](20270102-unsafe-weighted-mixed-rank-separator/proof.md)
+
+- [近饱和全强制源空位的真实闭合与残余](20270102-near-saturated-source-mandatory-frontier/proof.md)
+
+- [共享角色的真实扇区横向 Ferrers 定律](20270102-sector-shared-chain-uniform-role/proof.md)
+
+- [未证猜想：真实平面切点体积与共同原点配对体打包](20270102-plane-body-and-sector-packing-conjectures/conjectures.md)
