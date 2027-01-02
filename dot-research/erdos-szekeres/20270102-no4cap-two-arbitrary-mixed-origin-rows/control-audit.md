@@ -1,0 +1,1 @@
+Supplementary exact hosted replay independently MATCH: 17 selected-origin scenarios, all paid; 6 direct sources, 1 actual bend, 1 actual lower-to-higher converted slot, 24 native debts. Exceptional predecessor-double branch had zero instances in this bank; its coverage remains analytic. The no-positive-neutral two-origin theorem is not a general dense-row proof.
