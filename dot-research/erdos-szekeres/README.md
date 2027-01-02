@@ -1,5 +1,8 @@
 # Erdős–Szekeres / 幸福结局猜想：dot 并行研究索引
 
+> **2027-01-02 审计更正：** [no4cap 类型定义及依赖审计](./20270102-no4cap-type-definition-correction-audit/) 提供真实几何反例。五份较早的长零锚链／信用势资料已加 CORRECTION.md：撤回其自动几何充分性，只保留逐项实际核验时的条件性结论。最新半单位界、单缺位和混合双缺位定理的实际转折证明仍保留。完整 ES 与 W 未被这些反例否定。
+
+
 **状态（2027-01-02 07:15 中国时间）：完整猜想未解决。** 目标：平面一般位置有限点集的最大凸子集为 K 时，证明 |P|≤2^{K−1}，或给出真实反例。原始 main 分支研究索引：[experiments/erdos_szekeres_20261231/README.md](../../experiments/erdos_szekeres_20261231/README.md)。
 
 以下 270 个目录包含证明、明确范围、反例与独立复算（若使用 SAT，发现性 CNF 不得当作 UNSAT；已证的 RUP 附有可复算证书）。受限子族定理不能代替原题闭环。这里的公开研究包均为 dot 分支，main 保留原样。
@@ -773,3 +776,20 @@
 - [20270102-sector-arbitrary-b-common-small-core-sharp](./20270102-sector-arbitrary-b-common-small-core-sharp/)
 - [20270102-sector-arbitrary-b-nonwide-lowest-y-sharp](./20270102-sector-arbitrary-b-nonwide-lowest-y-sharp/)
 - [20270102-sector-full-positive-chain-insertion-rigidity](./20270102-sector-full-positive-chain-insertion-rigidity/)
+
+## 2027-01-02 — further structural results, exact refutations, and correction
+
+- [20270102-common111-moving-longest-H-omission-full-row-failure](./20270102-common111-moving-longest-H-omission-full-row-failure/)
+- [20270102-common11d-max-convex-H-prefix-rank-layer-reduction](./20270102-common11d-max-convex-H-prefix-rank-layer-reduction/)
+- [20270102-common11d-unrestricted-period-counterexamples](./20270102-common11d-unrestricted-period-counterexamples/)
+- [20270102-no4cap-type-definition-correction-audit](./20270102-no4cap-type-definition-correction-audit/)
+- [20270102-pair-projection-three-linear-pieces](./20270102-pair-projection-three-linear-pieces/)
+- [20270102-plane-nonloop-endpoint-proxy-transport](./20270102-plane-nonloop-endpoint-proxy-transport/)
+- [20270102-relative-realization-link-universality-three-shared-labels](./20270102-relative-realization-link-universality-three-shared-labels/)
+- [20270102-relative-three-labels-unbounded-components](./20270102-relative-three-labels-unbounded-components/)
+- [20270102-sector-bank-transport-and-layer-conjectures](./20270102-sector-bank-transport-and-layer-conjectures/)
+- [20270102-sector-complete-boundary-census-all-slack](./20270102-sector-complete-boundary-census-all-slack/)
+- [20270102-sector-full-Pascal-chain-all-slack-sharp](./20270102-sector-full-Pascal-chain-all-slack-sharp/)
+- [20270102-sector-inversion-matching-virtual-sweep-obstruction](./20270102-sector-inversion-matching-virtual-sweep-obstruction/)
+- [20270102-sector-terminal-negative-pair-arbitrary-recoloring-obstruction](./20270102-sector-terminal-negative-pair-arbitrary-recoloring-obstruction/)
+- [20270102-six-orientation-endpoint-choice-refuted](./20270102-six-orientation-endpoint-choice-refuted/)
