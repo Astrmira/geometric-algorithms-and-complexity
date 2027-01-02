@@ -1,0 +1,21 @@
+{
+  "kind": "arbitrary-r non-overlap path local SDR",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "3f19cbbd8b44928bda891a39a10546c6d318ee06b7007946731fdf04a516a233",
+      "bytes": 10982
+    },
+    {
+      "path": "verify.js",
+      "sha256": "2768a629c1e25280cb50d869d51031fc21d32acdc9c325461842696c946d541e",
+      "bytes": 5853
+    },
+    {
+      "path": "results.json",
+      "sha256": "279d3e65ac0a7fd2887eb5e44d3d04c6598d4ddf9783b6d2103b5637ae85307c",
+      "bytes": 473
+    }
+  ],
+  "replay": "node verify.js"
+}
