@@ -510,3 +510,22 @@
 - [同侧分离反链任意多边界孔UA定理](./2027-01-02-sector-separated-single-side-vacancy-antichain/)
 - [二缺位Boolean corner cylinder与Johnson邻接归约](./2027-01-02-sector-two-vacancy-corner-cylinders/)
 - [秩≤2的任意半圆三方向局部cube界，任意K](./2027-01-02-three-directions-rank-two-all-K/)
+
+
+## 09:58 增补
+
+- [任意维轴平移剩余类单调补偿注入](./2027-01-02-copoint-universal-axis-shift-residue-compensation/)
+- [中央两洞A余型双案完整RUP与纯几何](./2027-01-02-d1-central-twohole-residual-a-exact/)
+- [中央两洞B余型双案完整RUP与纯几何](./2027-01-02-d1-central-twohole-residual-b-exact/)
+- [实际四方向秩2局部球交无界反例](./2027-01-02-four-direction-rank-two-unbounded-counter/)
+- [混合角向多方向高阶内球修正定理](./2027-01-02-mixed-rank-two-joint-corrected/)
+- [tight首点的低费后缀至少半单位余量](./2027-01-02-no4cap-tight-first-low-suffix/)
+- [8内点固定六hull删除最小（非任意删点最小）](./2027-01-02-opposite-gate-eight-inner-fixed-hull-minimal/)
+- [7个具体9内点避七固定hull删除最小例](./2027-01-02-opposite-gate-nine-inner-lex-minimal/)
+- [固定六hull对置门局部可实化无有限深度（不固定K）](./2027-01-02-opposite-gate-unbounded-local-realizability-obstruction/)
+- [局部侵蚀图任意多孔分离定理](./2027-01-02-sector-erosion-local-vacancy-graph/)
+- [任意多孔坏顶点与坏分量定量局部税](./2027-01-02-sector-local-vacancy-defect-capacity/)
+- [汇孔+外孔结构归约与B/饱和消除](./2027-01-02-sector-sink-outer-two-hole-dual-reduction/)
+- [源孔+外孔B所有尺寸解析排除](./2027-01-02-sector-source-outer-residual-b-complete/)
+- [源孔+外孔结构归约与饱和消除](./2027-01-02-sector-source-outer-two-hole-reduction/)
+- [源或汇+外孔A全解析排除；整类两孔UA闭合](./2027-01-02-sector-source-sink-outer-residual-a-complete/)
