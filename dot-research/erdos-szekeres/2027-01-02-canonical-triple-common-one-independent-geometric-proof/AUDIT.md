@@ -1,0 +1,1 @@
+Independent geometric proof of main necklace.md m=3 already-known exact weighted formula, not a new result. Exact physical integer geometry replay matched default JSON (64 equality stocks, 1,739 random compatible controls). Useful as a shorter proof and possible extension tool for common ranks >1.
