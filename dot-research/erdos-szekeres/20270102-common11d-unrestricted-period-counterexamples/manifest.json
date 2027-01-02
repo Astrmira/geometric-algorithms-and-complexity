@@ -1,0 +1,25 @@
+{
+  "title": "Actual multi-turn obstruction to unrestricted period K",
+  "scope": "common11d original allowed rank upper bounds; not all-tight or ES counterexample",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "bff69a291cae86420226a80af32c1a7d0ca1486be48f5674a97365e5480a0b35",
+      "bytes": 7527
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "b5707dbda2815110becb710fac8fe601e90c24d16d693d32bd1f7e27e0dd45a3",
+      "bytes": 3788
+    },
+    "native.json": {
+      "path": "native.json",
+      "sha256": "ba3e288ec319b4f6b5ae76c60a29cd18f75aa13ba192bf8b39d937466c4393ce",
+      "bytes": 2288
+    }
+  },
+  "replay": [
+    "node replay.js"
+  ],
+  "native": "8 and 10 actual GP stocks; all 1278 nonempty hull subsets; exact period 11/2,13/2>5,6"
+}

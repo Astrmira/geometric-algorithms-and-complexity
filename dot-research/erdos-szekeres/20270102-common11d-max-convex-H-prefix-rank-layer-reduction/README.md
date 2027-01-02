@@ -1,0 +1,1 @@
+[Proof](proof.md), `node replay.js` (default mode if applicable). Root independent exact replay MATCH. Exact structure or method obstruction with scope as stated. Neither is a proof or counterexample to unrestricted ES.

@@ -1,0 +1,31 @@
+{
+  "title": "Exact bounded H-prefix endpoint reduction of maximal convex polygons",
+  "scope": "ordinary common11d geometry; exact criterion for row deletion, not universal existence or full W",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "bytes": 9420,
+      "sha256": "93c89b661bd9155e4008a82b87d6f3a0417b059ceb7ad003bec513e6b9aa5579"
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "bytes": 11506,
+      "sha256": "91eef12d448fb526c72f9a5df0a6203b7a9bb3f6878c587f605b45d114d2caaf"
+    },
+    "small.json": {
+      "path": "small.json",
+      "bytes": 642,
+      "sha256": "15f1fc09068a51ac789bc93df7b50be3ffa47b80504c4cc4a18b2847343ffcee"
+    },
+    "native.json": {
+      "path": "native.json",
+      "bytes": 646,
+      "sha256": "f8a183b24add580760e05afc77ffbd68f87ef7feac34d2b52a94697753a8c803"
+    }
+  },
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "native": "12 true integer canonical stocks, n to91, 351 max-convex endpoint pairs,59 exact row deletions"
+}
