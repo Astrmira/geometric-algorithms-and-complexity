@@ -467,3 +467,15 @@
 - [真实五内点全单删可实现的11标签最小非实化签名](./2027-01-02-opposite-gate-five-inner-minor-minimal/)
 - [652个四内点禁配及192严禁模式，公开分类独立复算](./2027-01-02-opposite-gate-physical-four-inner-guards/)
 - [192禁配投影等价稀疏编译（全局未决）](./2027-01-02-opposite-gate-physical-guard-compiler/)
+
+
+## 09:09 增补
+
+- [任意子体精确多项式阈值分解（计数体算法，非ES上界）](./2027-01-02-copoint-arbitrary-child-polynomial-threshold-factorization/)
+- [任意宏观子体一宽度侵蚀锐界](./2027-01-02-copoint-arbitrary-macro-box-one-width-erosion/)
+- [proper-parent余额恒等式与face-closure精确归约](./2027-01-02-copoint-face-closure-proper-parent-surplus-reduction/)
+- [三方向极端rank≤2完整局部Hamming上界](./2027-01-02-multidirection-anchor-two-triple/)
+- [任意高费用的低权等号饱和定理](./2027-01-02-no4cap-universal-low-equality-saturation/)
+- [12标签真全部单删实现的不可实化极小签名](./2027-01-02-opposite-gate-six-inner-minor-minimal/)
+- [单源孔异常平台的强制B边与全cap连接](./2027-01-02-sector-exceptional-source-cap-connector/)
+- [单孔普通重复双型排除（后续完整闭合依赖）](./2027-01-02-sector-one-hole-bottom-chain-closure/)
