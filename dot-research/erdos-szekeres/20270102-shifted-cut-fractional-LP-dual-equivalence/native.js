@@ -1,0 +1,31 @@
+function fastkit(){
+function norm(P){let all=[0,1,2].map(r=>P.map(p=>p[r]).sort((a,b)=>a-b));return P.map(p=>p.map((x,r)=>all[r].indexOf(x))).sort((a,b)=>a[0]-b[0])}
+function B(P,r){let n=P.length,a=new Int32Array(n);for(let p of P)a[p[(r+1)%3]]=p[r];let old=new Int32Array(n+1),f=[];for(let u=n-1;u>=0;u--){let fen=new Int32Array(n+1),prev=0,cur=new Int32Array(n+1);for(let v=0;v<n;v++){let x=a[v];if(x>=u){let t=0;for(let i=x;i;i-=i&-i)t=Math.max(t,fen[i]);for(let i=x+1;i<=n;i+=i&-i)fen[i]=Math.max(fen[i],t+1);prev=Math.max(prev,t+1)}cur[v+1]=prev;let z=cur[v+1]-cur[v]-old[v+1]+old[v];if(z===1)f.push([u,v]);else if(z!==0)throw Error("bad mixed")}old=cur;}return f}
+function K(P){let F=[0,1,2].map(r=>B(P,r)),K=0;for(let x of F[0])for(let y of F[1])if(x[1]<=y[0])for(let z of F[2])if(y[1]<=z[0]&&z[1]<=x[0])K++;return K}
+function join(A,B,h,r){let k=A.length,m=B.length;A=norm(A.map(p=>[p[r],p[(r+1)%3],p[(r+2)%3]]));B=norm(B.map(p=>[p[r],p[(r+1)%3],p[(r+2)%3]]));return norm(A.map(([a,c,d])=>[a,c+m,d+(d>=h?m:0)]).concat(B.map(([a,c,d])=>[a+k,c,d+h])).map(p=>[p[(3-r)%3],p[(4-r)%3],p[(5-r)%3]]))}
+function key(P){return P.map(p=>p.slice(1).join(",")).join(";")}
+function ok(P){for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){if(P[i][1]<P[j][1]&&P[i][2]<P[j][2])return false;for(let k=j+1;k<P.length;k++)if(P[j][1]<P[k][1]&&P[k][1]<P[i][1]&&P[k][1]<P[i][1]&&P[k][2]<P[i][2]&&P[i][2]<P[j][2])return false}return true}
+return {norm,B,K,join,key,ok}}
+
+function run(){
+let s=fastkit(),seed=0x71233;function rnd(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n}function gen(n){if(n===1)return [[0,0,0]];let k=1+rnd(n-1);return s.join(gen(k),gen(n-k),rnd(k+1),rnd(3))}
+function H(P,r,u=-Infinity,v=Infinity){P=P.filter(p=>p[r]>=u&&p[(r+1)%3]<=v).sort((a,b)=>a[r]-b[r]);let z=[],m=0;for(let i=0;i<P.length;i++){let t=1;for(let j=0;j<i;j++)if(P[j][(r+1)%3]<P[i][(r+1)%3])t=Math.max(t,z[j]+1);z.push(t);m=Math.max(m,t)}return m}
+function prep(A,h){let n=A.length,L=A.filter(p=>p[2]<h),R=A.filter(p=>p[2]>=h),GG=[],HH=[],gl=[],hr=[],gh=[],hl=[];for(let t=0;t<n;t++){GG[t]=H(A,1,-Infinity,t);HH[t]=H(A,2,t,Infinity);gl[t]=H(L,1,-Infinity,t);hr[t]=H(R,2,t,Infinity);gh[t]=H(R,1,-Infinity,t);hl[t]=H(L,2,t,Infinity)}let Q=(u,v)=>{let pairs=0,Gprev=0;for(let t=0;t<=n;t++){if(t===h){let G=Math.max(h?gl[h-1]:0,u),H=Math.max(h<n?hr[h]:0,v);pairs+=(G-Gprev)*H;Gprev=G}if(t===n)break;let G=t<h?gl[t]:Math.max(GG[t],u+gh[t]),H=t<h?Math.max(HH[t],v+hl[t]):hr[t];pairs+=(G-Gprev)*H;Gprev=G}return pairs-u*v};let F=[0,1,2].map(r=>s.B(A,r)),cap=[];for(let g of F[1])for(let f of F[2])if(g[1]<=f[0])cap.push(H(A,0,f[1],g[0]));let clip=m=>cap.reduce((z,x)=>z+Math.max(0,x-m),0);let min=Infinity,best;for(let u=1;u<=n;u++)for(let v=1;v<=n;v++){let q=Q(u,v);if(q<min){min=q;best=[u,v]}}return {Q,clip,min,best,cap,F}}
+function fullB(m,u,v){let word=[];for(let i=u-1;i>=0;i--)word.push(i);for(let i=u;i<u+v-1;i++)word.push(i);let k=word.length,B=[];for(let i=0;i<k;i++)for(let j=0;j<m;j++)B.push([i*m+j,(k-1-i)*m+j,word[i]*m+(m-1-j)]);return B}
+function chainHeight(A){let t=[],h=0;for(let i=0;i<A.length;i++){let z=1;for(let j=0;j<i;j++)if(A[j][1]>A[i][1])z=Math.max(z,t[j]+1);t.push(z);h=Math.max(h,z)}return h}
+function color(A,F,lim){let n=A.length,banks=[];for(let g of F[1])for(let h of F[2])if(g[1]<=h[0]){let m=0;for(let i=0;i<n;i++)if(A[i][0]>=h[1]&&A[i][1]<=g[0])m|=1<<i;if(m)banks.push(m)}let adj=A.map((p,i)=>A.reduce((m,q,j)=>m|((p[0]-q[0])*(p[1]-q[1])<0?1<<j:0),0)),lst=A.map((p,i)=>banks.reduce((L,b,j)=>(b>>i&1?L.concat(j):L),[])),col=new Int32Array(banks.length),calls=0,all=(1<<n)-1;
+function go(mask,k){if(++calls>1e5)return null;if(mask===all)return true;let j=-1,L0=null;for(let i=0;i<n;i++)if(!(mask>>i&1)){let L=lst[i].filter(c=>(col[c]&adj[i])===0&&(col[c]||k<lim));if(!L.length)return false;if(!L0||L.length<L0.length){j=i;L0=L}}L0.sort((a,b)=>!!col[b]-!!col[a]);let seen=new Set;for(let c of L0){if(!col[c]){if(seen.has(banks[c]))continue;seen.add(banks[c])}let k1=k+(!col[c]);col[c]|=1<<j;let z=go(mask|1<<j,k1);col[c]^=1<<j;if(z!==false)return z}return false}return go(0,0)}
+
+function expand(A,l){let n=A.length,offs=[0,1,2].map(r=>{let z=0,off=[];for(let i=0;i<n;i++){let x=A.findIndex(p=>p[r]===i);off[i]=z;z+=l[x]}return off}),map=[[],[],[]],P=[];for(let i=0;i<n;i++)for(let j=0;j<l[i];j++){let p=[offs[0][A[i][0]]+j,offs[1][A[i][1]]+j,offs[2][A[i][2]]+l[i]-1-j];P.push(p);for(let r=0;r<3;r++)map[r][p[r]]=i}return{P:s.norm(P),map,offs}}
+function Hw(A,l,u,v){let z=[],h=0;for(let i=0;i<A.length;i++){let p=A[i];if(p[0]<u||p[1]>v){z[i]=0;continue}let t=l[i];for(let j=0;j<i;j++)if(z[j]&&A[j][1]<p[1])t=Math.max(t,z[j]+l[i]);z[i]=t;h=Math.max(h,t)}return h}
+let stat={stocks:0,expandedRoots:0,macroArcEndpoints:0,pairHeights:0,Qcomparisons:0,clippedComparisons:0,weightedDualChecks:0,weightedDualFailures:0};
+for(let t=0;t<1000;t++){let A=gen(1+rnd(9)),n=A.length,l=A.map(()=>1+rnd(5)),h=rnd(n+1),m=1+rnd(12),{P,map,offs}=expand(A,l),hp=A.reduce((z,p,i)=>z+(p[2]<h?l[i]:0),0),a=prep(A,h),b=prep(P,hp);if(!s.ok(P))throw Error("clone class");stat.stocks++;stat.expandedRoots+=P.length;
+for(let r of [1,2]){let F=new Set(a.F[r].map(f=>f.join(","))),seen=new Set;for(let f of b.F[r]){let i=map[r][f[0]],j=map[(r+1)%3][f[1]],x=A[i],y=A[j],q=[x[r],y[(r+1)%3]],id=q.join(",");if(!F.has(id)||seen.has(id))throw Error("arc map");seen.add(id);let u=offs[r][x[r]]+(l[i]-1),v=offs[(r+1)%3][y[(r+1)%3]]; // role1 cmax/dmin, role2 dmax/amin
+if(f[0]!==u||f[1]!==v)throw Error("endpoint");stat.macroArcEndpoints+=2}if(seen.size!==F.size)throw Error("arc count")}
+for(let g of b.F[1])for(let f of b.F[2])if(g[1]<=f[0]){let A0=A[map[0][f[1]]][0],C0=A[map[1][g[0]]][1],exp=H(P,0,f[1],g[0]),w=Hw(A,l,A0,C0);if(exp!==w)throw Error("weighted height");stat.pairHeights++}
+for(let u=1;u<=n+2;u++)for(let v=1;v<=n+2;v++){if(a.Q(u,v)!==b.Q(u,v))throw Error("Q invariant");stat.Qcomparisons++}if(a.min!==b.min)throw Error("min Q");
+let weighted=0;for(let g of a.F[1])for(let f of a.F[2])if(g[1]<=f[0])weighted+=Math.max(0,Hw(A,l,f[1],g[0])-m);
+if(weighted!==b.clip(m))throw Error("clip");stat.clippedComparisons++;stat.weightedDualChecks++;if(l.reduce((x,y)=>x+y,0)-weighted>m*a.min)stat.weightedDualFailures++;
+}
+return stat}
+console.log(JSON.stringify(run(),null,2));
