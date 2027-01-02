@@ -1,0 +1,31 @@
+
+let seed=202701020947;function R(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n}
+function perm(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const key=(p,q)=>p+","+q;
+function ranks(P,sign,subset){let n=P.length,v=Array(n).fill(0);for(let i=n-1;i>=0;i--){if(!subset(i))continue;let best=0;for(let j=i+1;j<n;j++)if(subset(j)&&P[i][1]>P[j][1]&&sign*(P[j][2]-P[i][2])>0)best=Math.max(best,v[j]);v[i]=best+1}return v}
+function data(P){let n=P.length,A=[],B=[],h=[];for(let j=0;j<n;j++){let H=1;for(let i=0;i<j;i++)if(P[i][1]<P[j][1])H=Math.max(H,h[i]+1);h.push(H);if(H===1)A.push(j);else if(H===2)B.push(j);else return null}if(!B.length)return null;let x=Math.max(...A.filter(i=>B.some(j=>i<j&&P[i][1]<P[j][1]))),y=B.at(-1);if(!(x<y&&P[x][1]<P[y][1]))return null;
+let p=ranks(P,-1,()=>true),q=ranks(P,1,()=>true),w=ranks(P,-1,i=>P[i][1]>=P[y][1]),h2=ranks(P,1,i=>P[i][0]<=P[x][0]),wB=ranks(P,-1,i=>B.includes(i)),hA=ranks(P,1,i=>A.includes(i)&&P[i][0]<=P[x][0]);let map=new Map,dups=[];for(let i=0;i<n;i++){let k=key(p[i],q[i]);if(map.has(k)){let j=map.get(k);if(!(A.includes(j)&&B.includes(i)&&j<i&&P[j][1]<P[i][1]))throw Error("bad duplicate");dups.push({i:j,j:i,p:p[i],q:q[i],w:w[i],h:h2[j],wB:wB[i],hA:hA[j]})}else map.set(k,i)}return {P,A,B,x,y,p,q,w,h2,wB,hA,dups}}
+
+function sample(n){let k=1+R(n-1),A=Array.from({length:k},(_,i)=>i),B=Array.from({length:n-k},(_,i)=>k+i),O=[];while(A.length||B.length){let z=A.length&&B.length?(R(2)?A:B):A.length?A:B;O.push(z.shift())}let Q=O.slice();for(let t=0;t<3*n;t++){let i=R(n-1);if(Q[i]<k&&Q[i+1]>=k){[Q[i],Q[i+1]]=[Q[i+1],Q[i]]}}let aa=0,cc=0,a=O.map(()=>aa+=1+R(77)),c=Q.map(()=>cc+=1+R(77)).reverse(),M=new Map(Q.map((x,i)=>[x,c[i]]));return O.map((x,i)=>[a[i],M.get(x),-a[i]-M.get(x)])}
+function height(P,r){let order=P.slice().sort((a,b)=>a[r]-b[r]),h=[];for(let i=0;i<order.length;i++){let x=1;for(let j=0;j<i;j++)if(order[j][(r+1)%3]<order[i][(r+1)%3])x=Math.max(x,h[j]+1);h.push(x)}return Math.max(0,...h)}
+function down(S,p,q){for(let i=1;i<=p;i++)for(let j=1;j<=q;j++)S.add(key(i,j))}
+function fullBody(P){let S=new Set;for(let z of P){down(S,height(P.filter(w=>w[2]<=z[2]),1),height(P.filter(w=>w[2]>=z[2]),2))}return S}
+function cutBody(P,ax,cy){let S=new Set,seen=new Set;function one(a,c){if(a>ax||c<cy)return;let k=key(a,c);if(seen.has(k))return;seen.add(k);let d=-a-c,p=height(P.filter(w=>w[1]>=c&&w[2]<=d),1),q=height(P.filter(w=>w[0]<=a&&w[2]>=d),2);down(S,p,q)}
+for(let u of P)for(let v of P){one(u[0],v[1]);one(u[0],-u[0]-v[2]);one(-u[1]-v[2],u[1])}return {S,tests:seen.size}}
+
+function L0(P){let h=[];for(let i=0;i<P.length;i++){let m=1;for(let j=0;j<i;j++)if(P[j][1]<P[i][1])m=Math.max(m,h[j]+1);h.push(m)}return Math.max(0,...h)}
+function arcs(P){let n=P.length,C=P.map(z=>z[1]).sort((a,b)=>a-b),H=Array.from({length:n+1},(_,i)=>Array.from({length:n+1},(_,j)=>L0(P.slice(i).filter(z=>j>0&&z[1]<=C[j-1])))),E=[];for(let i=0;i<n;i++)for(let j=1;j<=n;j++){let d=H[i][j]-H[i+1][j]-H[i][j-1]+H[i+1][j-1];if(d!==0&&d!==1)throw Error("mixed diff");if(d)E.push([i,P.findIndex(z=>z[1]===C[j-1])])}return E}
+function triSample(n){let a=0,c=0,A=Array.from({length:n},()=>a+=1+R(100)),C=perm(Array.from({length:n},()=>c+=1+R(100)));return A.map((a,i)=>[a,C[i],-a-C[i]])}
+function layer(P){let h=[];for(let i=0;i<P.length;i++){let m=1;for(let j=0;j<i;j++)if(P[j][1]<P[i][1])m=Math.max(m,h[j]+1);h.push(m)}return h}
+
+function match(lists){let M=new Map;function dfs(i,S){for(let z of lists[i])if(!S.has(z)){S.add(z);if(!M.has(z)||dfs(M.get(z),S)){M.set(z,i);return true}}return false}for(let i=0;i<lists.length;i++)if(!dfs(i,new Set))return {ok:false,i,M};return{ok:true,M}}
+function pay(P,E){let non=E.filter(([i,j])=>i!==j),p=ranks(P,-1,()=>true),q=ranks(P,1,()=>true),G=new Map,edges=[];for(let i=0;i<P.length;i++){let k=key(p[i],q[i]),L=G.get(k)||[];if(L.length){let j=L.at(-1);if(!(j<i&&P[j][1]<P[i][1]))throw Error("not ordinary");edges.push([j,i,k])}L.push(i);G.set(k,L)}
+let lists=[],all=[],opts=[];for(let[i,j,k]of edges){let L=[],A=[],Q=[];for(let t=0;t<non.length;t++){let[x,y]=non[t],ax=P[x][0],cy=P[y][1];if(P[i][0]>ax||P[j][1]<cy)continue;let a=Math.min(ax,-cy-P[j][2]),c=Math.max(cy,-ax-P[i][2]),W=ranks(P,-1,l=>P[l][1]>=c)[j],H=ranks(P,1,l=>P[l][0]<=a)[i];if(W<1||H<1)throw Error("invalid");L.push(t+":"+key(W,H));for(let u=1;u<=W;u++)for(let v=1;v<=H;v++)A.push(t+":"+key(u,v));Q.push({t,W,H,a,c})}if(!L.length)throw Error("no cover");lists.push(L);all.push(A);opts.push(Q)}
+let m=match(lists),n=match(all);return {edges,opts,m:m.ok,n:n.ok,non,code:[...G]}}
+
+let O={samples:0,oneLoop:0,dupEdges:0,tripleCodes:0,exactLabelsFail:0,rectMatchFail:0,patternCounts:{},examples:[]};
+for(let t=0;t<300000&&O.oneLoop<12000;t++){let P=triSample(4+R(13));if(new Set(P.map(z=>z[2])).size<P.length)continue;let h=layer(P);if(Math.max(...h)!==3)continue;O.samples++;let E=arcs(P),N=E.filter(([i,j])=>i!==j);if(N.length!==2)continue;O.oneLoop++;let s=Array(P.length).fill(1);for(let i=P.length-1;i>=0;i--)for(let j=i+1;j<P.length;j++)if(P[i][1]<P[j][1])s[i]=Math.max(s[i],s[j]+1);let u=Array.from({length:3},(_,i)=>Math.max(...P.map((_,j)=>s[j]===i+1?j:-1))),v=Array.from({length:3},(_,i)=>P.map((z,j)=>[z,j]).filter(([z,j])=>h[j]===i+1).sort((a,b)=>a[0][1]-b[0][1])[0][1]);if(E.some(([a,b])=>!u.includes(a)||!v.includes(b))||new Set(E.map(z=>z[0])).size!==3||new Set(E.map(z=>z[1])).size!==3)throw Error("extrema");let pat=N.map(([i,j])=>s[i]+">"+h[j]+":"+h[i]).join("|");O.patternCounts[pat]=(O.patternCounts[pat]||0)+1;
+let r=pay(P,E);O.dupEdges+=r.edges.length;O.tripleCodes+=r.code.filter(([k,L])=>L.length===3).length;if(!r.m){O.exactLabelsFail++;let L=r.opts.map(Q=>Q.map(z=>z.t+":"+key(z.W,z.H))),A=r.opts.map(Q=>Q.flatMap(z=>Array.from({length:z.W},(_,i)=>Array.from({length:z.H},(_,j)=>z.t+":"+key(i+1,j+1))).flat()));let w=match(A);let deficient=null;for(let mask=1;mask<1<<L.length;mask++){let S=L.map((z,i)=>i).filter(i=>mask>>i&1),V=new Set(S.flatMap(i=>L[i]));if(V.size<S.length){deficient={indices:S,slots:[...V]};break}}if(!deficient||!w.ok)throw Error("certificate");O.examples.push({P,h,s,E,edges:r.edges,opts:r.opts,hallDeficient:deficient,fullMatching:[...w.M].map(([slot,i])=>[i,slot]).sort((a,b)=>a[0]-b[0])})}if(!r.n){O.rectMatchFail++;break}}
+nodeOutput=JSON.stringify(O)
+
+console.log(nodeOutput);
