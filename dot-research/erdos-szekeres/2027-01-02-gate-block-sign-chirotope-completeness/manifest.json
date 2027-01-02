@@ -1,0 +1,31 @@
+{
+  "title": "Global one-gap extraction and automatic acyclic chirotope completeness of block-sign SAT",
+  "files": {
+    "proof.md": {
+      "bytes": 22575,
+      "sha256": "3cd7c1f1cbcefb590e12394b8d65df2d9f9271892014410a1bc51f60ee9156c8"
+    },
+    "check.py": {
+      "bytes": 6110,
+      "sha256": "165534de262d7c74c573b39d50a3429e4bed2bad024b6431fab8bcaf197bc889"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "necessary.py": {
+      "bytes": 7750,
+      "sha256": "8bd030c2ecfb196619ccdd5c221603f17b6e0a94f6b5ed665f3cb257aef3330e"
+    },
+    "result.json": {
+      "bytes": 7089,
+      "sha256": "29fca416229abceec4332d8e89c4198f8863260067a85f1319eeb6ae5a21233a"
+    }
+  },
+  "replay": "python check.py",
+  "depends": [
+    "20cb91ec48b6abd4c64c29a971ff58e973c7102bb804e4d9ebaf27e2d6e695d8",
+    "631095a9ae59ea555beed2c272dab637c07391547fbd380ffac22716f3a7b58f"
+  ],
+  "scope": "Actual arbitrary h one-gap extraction; every types-enabled block SAT assignment is abstract uniform acyclic avoiding rank3 order type; not stretchability or global free27 outcome"
+}

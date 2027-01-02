@@ -1,0 +1,1 @@
+Root independently reviewed the exact sparse mixed-difference blowup and C5 complement coloring formulas; native exact result matches across all 477 families. This is a negative theorem for a global palette proxy, not count-body conjecture counterexample.
