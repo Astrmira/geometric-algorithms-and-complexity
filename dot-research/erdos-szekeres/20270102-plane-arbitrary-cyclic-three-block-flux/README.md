@@ -1,0 +1,1 @@
+[Proof](proof.md), [exact control](control.json). Root replay MATCH 4000 stocks, 54196 roots, 2501180 allocated global cells, 8883 exact zero score sums. General real weights, arbitrary actual cyclic blocks, not arbitrary prime stock closure.
