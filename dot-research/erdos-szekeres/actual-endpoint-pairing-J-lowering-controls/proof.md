@@ -1,0 +1,18 @@
+# Finite controls for arbitrary actual-comparable critical-endpoint pairing
+
+Consider the pair-consistent pure-order stock and J double-witness count defined in the legal-flip landscape packet. For each role, retain its EXACT ACTUAL critical source set and target set (extremal input representative per full ordinary starting rank, extremal output representative per full ordinary ending rank). Replace the true critical pairing by any bijection of these two sets for which every paired source is ordinary-comparable in the forward role direction with its target (allow equality for a loop). In general the substituted partial matching no longer gives the true chain rank profile. Evaluate J directly from the substituted three arc families using coordinate interval overlap and existence of both full-root lower/upper witnesses. The potential stronger statement that J≥n for every such valid endpoint pairing remains a finite-supported conjecture, not a proof.
+
+The deterministic exact order-only control enumerates every pair-consistent triple of orders after fixing coordinate0 identity, every forward-comparable bijection of its genuine critical source/target endpoints in each role, and the Cartesian product of the three pairing choices. Counts and minima:
+
+    n    order states    joint pairing cases    min J    number with J<n
+    2               3                      3         2                  0
+    3              17                     17         3                  0
+    4             151                    163         4                  0
+    5            1899                   2286         5                  0
+    6           31711                  43175         6                  0
+
+An independent actual integer stock control (coordinates distinct and zero sum) repeatedly makes randomized legitimate rank-lowering switches within each role, retaining endpoints and requiring actual ordinary comparability of both new arcs. The order-only cumulative rook order decreases because an inversion between source input and target output is changed from loose/tight to crossed. This reaches a local no-allowed-switch state in every role. On 27359 actual stocks of sizes 6..25, 5217 changed banks and 8301 such switches, every resulting J≥n, with minimum J−n=0. This search is not exhaustive for these larger stocks.
+
+The comparability restriction cannot be omitted. For the physically realizable three-root zero-sum scores [(0,1,−1),(1,2,−3),(2,0,−2)] (coordinate ranks a=[0,1,2], c=[1,2,0], d=[2,0,1]), the true critical banks in every role have source ranks {0,2}, target output ranks {0,2}, paired (0,2),(2,0). Pairing them by equal ranks instead (0,0),(2,2) in all roles reduces the prefix rank supply, but these artificial arcs need not connect ordinary-comparable actual roots. The substituted J is then zero (a compatible triple requires all upper/lower ranks simultaneously low or high, and the required three-coordinate root witness does not exist). Thus arbitrarily minimizing the rook pairing without actual comparability does not suffice as a supply-lowering route.
+
+This finite evidence supports a potentially useful simplification: perhaps only the extremal source/target sets and the actual comparability condition are essential for the J inequality, rather than the exact rank profile pairing. It remains OPEN, including arbitrary real larger stocks, and the present controls do not establish it. Dependencies: existing critical rank decomposition, earlier J observation/flip landscape, and cumulative rook rank-lowering interpretation. C67's all-loop J proof uses actual cumulative dominance in the other roles, hence it does not automatically survive these synthetic comparable substitutions.
