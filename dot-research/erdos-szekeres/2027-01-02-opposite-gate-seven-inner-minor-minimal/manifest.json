@@ -1,0 +1,79 @@
+{
+  "scope": "13-label full minor-minimal opposite-gate nonstretchability and second compositional circuit lift 31\u219233 rows; two scoped extra examples",
+  "dependencies": {
+    "six-minor": "deaab2119ad61532644bf6c0cc7029356524a36167089127ff4b61e28c7f6282",
+    "circuit-lift": "1c3b7bea7844c421c799b57b6661531334769dfea13e88bade1fed5a503f2277",
+    "physical-compiler": "0761e7ebca17723e8b04863ec976e8c15757df71ae8f16b71ae238f92f86cf62"
+  },
+  "replay": "python verify13.py",
+  "totals": {
+    "examples": 3,
+    "full_minor_minimal_entry": 1,
+    "actual_deletion_stocks": 37,
+    "actual_strict_det_checks": 8140,
+    "unit_rows_parent": 31,
+    "unit_rows_child": 33
+  },
+  "files": {
+    "extension-signs.json": {
+      "bytes": 526,
+      "sha256": "341e916f895a608f4ab75441285a582cc046fe43904483e5fa071d97ef314a88"
+    },
+    "free7.cnf": {
+      "bytes": 355136,
+      "sha256": "64897cd1a7f15bf47690ea2b44c242320ceb3ef857c080b672452e6f035cef0f"
+    },
+    "free7.vars.json": {
+      "bytes": 148218,
+      "sha256": "03e1386c475875c0a684eebd80fc3eb1315b9ffc1b9812a99557d2218b16c3c2"
+    },
+    "lift-circuit-result.json": {
+      "bytes": 849,
+      "sha256": "77acbfca04800603ca4d8547a39874d3b7cc3dedb8736f22fe6126d1bd2af194"
+    },
+    "minimized-result.json": {
+      "bytes": 31297,
+      "sha256": "4afa0f27dbb99d1f52a3b18babffca658d4ece4b12de08d99eba462cfca07e34"
+    },
+    "proof.md": {
+      "bytes": 9660,
+      "sha256": "7a4ae5989dc73b3c603be4d4ade34aa1d699f83799428eea3cb9995dc2f713c9"
+    },
+    "replay.txt": {
+      "bytes": 1481,
+      "sha256": "e2b699c3685ec80e6eb9e1a62b4207d59f18be6107878c3d2922c2337f1add27"
+    },
+    "targeted2-outer-check.json": {
+      "bytes": 18754,
+      "sha256": "1897a4e3c1a077ee6378872bff134c60708e8765148bbfeb94bc21b61dae7a4f"
+    },
+    "targeted2-outer.log": {
+      "bytes": 1248,
+      "sha256": "9bdb4e5ce45461a9240a65aeb26f9047d6dbbaa65aed93d8cffef202405eb025"
+    },
+    "targeted2.log": {
+      "bytes": 2604,
+      "sha256": "e17fda46121c1752bc0bc4b5cfb97ad21ffe2f3399e790794f2a3c280f2db3e7"
+    },
+    "targeted_lift7_exactparity.py": {
+      "bytes": 6953,
+      "sha256": "9cb3a1c78772080542a61e9edd14f3551a5112d61cc49fae0495fef32129141d"
+    },
+    "verify13.py": {
+      "bytes": 5822,
+      "sha256": "1da3f512f4494759ee38fb9bf314aa3c025c764e4a6725eb976e6ceb13948817"
+    },
+    "warm-outer-found.json": {
+      "bytes": 15676,
+      "sha256": "79f6f3144437f39f0120203851836dd81ec85af87a8ae6c2dfd3bbc38f959588"
+    },
+    "warm-outer.log": {
+      "bytes": 63,
+      "sha256": "9759f9bd20c8737f3fb6ca50949f97ac8fbafd99c57123479377ce3b6832612a"
+    },
+    "warm_outer.py": {
+      "bytes": 4825,
+      "sha256": "454b980a9f660f4e94cce4eb8852d65bdeb77484f41f5cd0e6076f984b30df50"
+    }
+  }
+}
