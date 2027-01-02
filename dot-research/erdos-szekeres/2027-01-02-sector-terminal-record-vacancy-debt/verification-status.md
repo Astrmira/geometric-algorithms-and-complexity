@@ -1,0 +1,1 @@
+Root independently reviewed generalized mixed-class vacancy debt and terminal record/cap deletion argument; native exact JSON matches. The missing-hook residual has subsequently been ruled out by a separate proof, while the general record and debt lemmas remain valid within their premises.

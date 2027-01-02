@@ -1,0 +1,1 @@
+Root independently reviewed both monotone finite fixed-point corner maps and reproduced all exact JSON controls, including the true15-point noninjectivity and abstract n2 triangle upper counterexamples. T≥|D+| proved, T≤binom(g,3) general partial permutation claim false, common-stock version open.

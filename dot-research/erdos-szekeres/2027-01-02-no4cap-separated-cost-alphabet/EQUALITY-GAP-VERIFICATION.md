@@ -1,0 +1,1 @@
+Fresh root independent complete JSON match to exact equality-gap controls, including high-only-in-tail families. Uniform gap3/64 for 6+ alphabet,1/32 for {5}, and strict inequality in borderline alphabet with any high cost. Only all-cost-one extremizers attain equality.
