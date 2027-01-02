@@ -1,0 +1,29 @@
+function fastkit(){
+function norm(P){let all=[0,1,2].map(r=>P.map(p=>p[r]).sort((a,b)=>a-b));return P.map(p=>p.map((x,r)=>all[r].indexOf(x))).sort((a,b)=>a[0]-b[0])}
+function B(P,r){let n=P.length,a=new Int32Array(n);for(let p of P)a[p[(r+1)%3]]=p[r];let old=new Int32Array(n+1),f=[];for(let u=n-1;u>=0;u--){let fen=new Int32Array(n+1),prev=0,cur=new Int32Array(n+1);for(let v=0;v<n;v++){let x=a[v];if(x>=u){let t=0;for(let i=x;i;i-=i&-i)t=Math.max(t,fen[i]);for(let i=x+1;i<=n;i+=i&-i)fen[i]=Math.max(fen[i],t+1);prev=Math.max(prev,t+1)}cur[v+1]=prev;let z=cur[v+1]-cur[v]-old[v+1]+old[v];if(z===1)f.push([u,v]);else if(z!==0)throw Error("bad mixed")}old=cur;}return f}
+function K(P){let F=[0,1,2].map(r=>B(P,r)),K=0;for(let x of F[0])for(let y of F[1])if(x[1]<=y[0])for(let z of F[2])if(y[1]<=z[0]&&z[1]<=x[0])K++;return K}
+function join(A,B,h,r){let k=A.length,m=B.length;A=norm(A.map(p=>[p[r],p[(r+1)%3],p[(r+2)%3]]));B=norm(B.map(p=>[p[r],p[(r+1)%3],p[(r+2)%3]]));return norm(A.map(([a,c,d])=>[a,c+m,d+(d>=h?m:0)]).concat(B.map(([a,c,d])=>[a+k,c,d+h])).map(p=>[p[(3-r)%3],p[(4-r)%3],p[(5-r)%3]]))}
+function key(P){return P.map(p=>p.slice(1).join(",")).join(";")}
+function ok(P){for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){if(P[i][1]<P[j][1]&&P[i][2]<P[j][2])return false;for(let k=j+1;k<P.length;k++)if(P[j][1]<P[k][1]&&P[k][1]<P[i][1]&&P[k][1]<P[i][1]&&P[k][2]<P[i][2]&&P[i][2]<P[j][2])return false}return true}
+return {norm,B,K,join,key,ok}}
+
+
+function run(){
+let f=fastkit(),seed=0x71233;function rnd(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n}function gen(n){if(n===1)return [[0,0,0]];let k=1+rnd(n-1);return f.join(gen(k),gen(n-k),rnd(k+1),rnd(3))}
+function rank(P,r,u=-Infinity,v=Infinity){P=P.filter(p=>p[r]>=u&&p[(r+1)%3]<=v).sort((a,b)=>a[r]-b[r]);let z=[],m=0;for(let i=0;i<P.length;i++){let t=1;for(let j=0;j<i;j++)if(P[j][(r+1)%3]<P[i][(r+1)%3])t=Math.max(t,z[j]+1);z.push(t);m=Math.max(m,t)}return m}
+function pair(P,r){if(!P.length)return 0;P=f.norm(P);let F=[f.B(P,r),f.B(P,(r+1)%3)],z=0;for(let a of F[0])for(let b of F[1])if(a[1]<=b[0])z++;return z}
+function groups(P,side){let n=P.length,order=Array.from({length:n},(_,i)=>i).sort((i,j)=>P[i][side?1:0]-P[j][side?1:0]),x=[],y=[];for(let t=0;t<n;t++){let i=order[t],v=1;for(let u=0;u<t;u++){let j=order[u];if(P[j][side?0:2]<P[i][side?0:2])v=Math.max(v,x[j]+1)}x[i]=v}for(let t=n-1;t>=0;t--){let i=order[t],v=1;for(let u=t+1;u<n;u++){let j=order[u];if(P[j][side?2:1]>P[i][side?2:1])v=Math.max(v,y[j]+1)}y[i]=v}let M=new Map,code=new Map;for(let i=0;i<n;i++){let key=[x[i],y[i]].join(),L=M.get(key)||[];L.push(P[i]);M.set(key,L);code.set(P[i][0],key)}let pairs=[];for(let L of M.values()){if(L.length>2)throw Error("group");if(L.length===2)pairs.push(L.sort((a,b)=>a[2]-b[2]))}return {M,pairs,code}}
+let st={stocks:0,cuts:0,validCuts:0,codeCmp:0,matchCmp:0,middleCmp:0,rawIdentity:0,fixedBad:0,allRawBad:0,duplicateAllBad:0,fixtures:[]};
+function check(A,fixture=false){let F=[0,1,2].map(r=>f.B(A,r)),G=F[1].slice().sort((a,b)=>a[1]-b[1]),H=F[2].slice().sort((a,b)=>b[0]-a[0]);if(G.length<2||H.length<2)return;let I=0;for(let i=1;i<G.length;i++)for(let j=1;j<H.length;j++)if(G[i][1]<=H[j][0])I++;if(I!==1)return;st.stocks++;let D=G[1][1],E=H[1][0],Cstar=Math.min(G[0][0],G[1][0]),Astar=Math.max(H[0][1],H[1][1]),beta=rank(A,0,Astar,Cstar),L0=groups(A.filter(x=>x[2]<=E),0),R0=groups(A.filter(x=>x[2]>=D),1),opts=[];
+for(let [x,y] of L0.pairs)for(let [z,w] of R0.pairs)if(y[2]<z[2]){if(!(z[0]<y[0]&&z[1]<y[1]))throw Error("middle");st.middleCmp++}
+for(let cut=D;cut<=E+1;cut++){st.cuts++;let L=A.filter(p=>p[2]<cut),R=A.filter(p=>p[2]>=cut),gl=groups(L,0),gr=groups(R,1),la=L0.pairs.filter(p=>p[1][2]<cut),ra=R0.pairs.filter(p=>p[0][2]>=cut);
+for(let x of L){if(gl.code.get(x[0])!==L0.code.get(x[0]))throw Error("low code");st.codeCmp++}for(let x of R){if(gr.code.get(x[0])!==R0.code.get(x[0]))throw Error("high code");st.codeCmp++}if(la.length!==gl.pairs.length||ra.length!==gr.pairs.length)throw Error("activation");
+let pl=pair(L,2),pr=pair(R,0),U=pl-gl.M.size,W=pr-gr.M.size;if(U<0||W<0||L.length-pl!==la.length-U||R.length-pr!==ra.length-W)throw Error("raw identity");st.rawIdentity++;
+let bad=false;for(let x of L)for(let y of L)if(x[1]<y[1]&&x[2]<y[2]&&(x[0]<Astar||x[1]>Cstar))bad=true;for(let x of R)for(let y of R)if(x[0]<y[0]&&x[2]<y[2]&&(y[0]<Astar||y[1]>Cstar))bad=true;if(bad)continue;st.validCuts++;let C=F[0].filter(([i,j])=>A.find(x=>x[0]===i)[2]>=cut&&A.find(x=>x[1]===j)[2]<cut).length;let dup=la.length+ra.length,delta=L.length-pl+R.length-pr;opts.push({cut,dup,delta,C,U,W});if(delta>beta+C)st.fixedBad++}
+if(!opts.length||opts.at(-1).cut-opts[0].cut+1!==opts.length)throw Error("valid interval");let l=opts[0].cut,h=opts.at(-1).cut,lo=L0.pairs.map(p=>p[1][2]),hi=R0.pairs.map(p=>p[0][2]),forced=lo.filter(y=>y<l).length+hi.filter(z=>z>=h).length;lo=lo.filter(y=>y>=l);hi=hi.filter(z=>z<h);let match=Array(hi.length).fill(-1);function go(i,seen){for(let j=0;j<hi.length;j++)if(lo[i]<=hi[j]&&!seen.has(j)){seen.add(j);if(match[j]<0||go(match[j],seen)){match[j]=i;return true}}return false}let m=0;for(let i=0;i<lo.length;i++)m+=go(i,new Set)?1:0;if(forced+m!==Math.min(...opts.map(x=>x.dup)))throw Error("matching");st.matchCmp++;if(!opts.some(x=>x.delta<=beta+x.C))st.allRawBad++;if(!opts.some(x=>x.dup<=beta+x.C))st.duplicateAllBad++;
+if(fixture)st.fixtures.push({A,D,E,Astar,Cstar,beta,opts,K:f.K(A),forced,matching:m,lowPairs:L0.pairs,highPairs:R0.pairs})}
+check([[0,1,4],[1,0,5],[2,5,1],[3,4,0],[4,3,3],[5,2,2]],true);
+check([[0,7,8],[1,6,9],[2,9,6],[3,8,7],[4,0,5],[5,5,0],[6,4,1],[7,3,2],[8,2,3],[9,1,4]],true);
+for(let i=0;i<5000;i++)check(gen(4+rnd(24)));
+return st}
+console.log(JSON.stringify(run()));
