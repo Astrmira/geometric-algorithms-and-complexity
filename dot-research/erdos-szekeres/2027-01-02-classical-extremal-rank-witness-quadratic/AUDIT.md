@@ -1,0 +1,1 @@
+Independent exact regenerated stock/profile hashes and exhaustive minimum support results match. In true classical B-only ES sector, outgoing marked witness can require quadratic size and joint maximum ab+1. Scope only this steep-cross architecture, not all ES stocks.

@@ -1,0 +1,1 @@
+Root independently verified genuine fixed-old obstruction and all 11336 exact cell/side decisions; three equivalent exact computational methods agree. Rational physical fixed-coordinate insertion is not abstract stretchability.

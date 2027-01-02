@@ -1,0 +1,1 @@
+All-size proof independently reviewed; exact native JSON replay MATCH. Weighted product inequality holds under the stated one-forest and role-width restrictions, not arbitrary nonmonotone weights. For rational monotone widths the EX379 LP equivalence also yields a finite tensor-power cell-wire restriction with no catalyst.

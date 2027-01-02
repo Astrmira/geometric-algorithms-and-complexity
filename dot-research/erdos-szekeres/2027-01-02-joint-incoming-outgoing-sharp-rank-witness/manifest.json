@@ -1,0 +1,21 @@
+{
+  "native": ".",
+  "source": "joint_rank_witness_controls_v2.py",
+  "source_sha": "dcf8de10baf6bcb274ec08e04709f7e05654cb0d2a8dbb62d106b30299d1e603",
+  "stock": "joint-rank-witness-stocks.json",
+  "stock_sha": "1caf1866d4b0416caf9cf11fc3e5ef0fb286cb8541de0958d8b6ab99218a3157",
+  "results": "joint-rank-witness-results.json",
+  "results_sha": "53cc88e42a42425e1f97374f94b89f608b30f09b384dc92780b1d69cbc290c2f",
+  "counts": {
+    "total_stocks": 336,
+    "points": 2194,
+    "deletion_controls": 1858,
+    "small_compatible_pairs": 330,
+    "main_3x3_pairs": 175
+  },
+  "scope": {
+    "main": "a,b≥3 actual joint realization and sharpness; universal upper and combinatorial maximum all a,b",
+    "supplement": "all-lower-dim repair separately root audit pending"
+  },
+  "negative_control": "joint_rank_witness_controls.py is earlier narrow-band-only version; actual a=b2 T=I={(1,2)} fails global cup bound 3. Retained, not proof."
+}
