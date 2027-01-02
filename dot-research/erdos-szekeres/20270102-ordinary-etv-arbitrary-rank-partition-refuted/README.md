@@ -1,0 +1,1 @@
+[Proof](proof.md). Actual eight-point sharp no-five stock refutes unrestricted arbitrary grade/rank-only bipartition. Root independently matched all 762 partition/h trials and actual convexity controls. Its own raw rank-word deletion Hall assignment succeeds; the negative concerns only the partition shortcut, not ETV, ES or the broader Hall conjecture.
