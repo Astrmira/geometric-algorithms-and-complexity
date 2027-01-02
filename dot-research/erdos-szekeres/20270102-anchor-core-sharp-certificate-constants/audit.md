@@ -1,0 +1,1 @@
+The independent root exact 7-point subset replay checked GP, no cup4, maximum cap and convex cardinality 5, full anchor-free core, and exactly three anchor-free subsets (including the empty stock and prior six-point group). Analytic uniqueness of the two local cup triples establishes both constants six and seven are sharp.
