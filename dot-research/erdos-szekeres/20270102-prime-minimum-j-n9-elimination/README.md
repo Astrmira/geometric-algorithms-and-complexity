@@ -1,0 +1,1 @@
+All four exact enumerations were independently replayed in a clean Node invocation and match native.json, including 236,882 final n=9 necessary states and no J<n. The full J conjecture remains open; any minimum counterexample has at least ten points.
