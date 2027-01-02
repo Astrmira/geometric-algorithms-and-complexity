@@ -1,0 +1,37 @@
+{
+  "n": 14,
+  "D": 5,
+  "maxCap": 2,
+  "WNumerator": "1184",
+  "WDenominator": "256",
+  "activated": [
+    6
+  ],
+  "flow": [
+    {
+      "origin": 0,
+      "witness": 4,
+      "target": 2,
+      "offset": 1,
+      "mass": "16",
+      "sink": "reserve",
+      "createdBy": "initial"
+    },
+    {
+      "origin": 2,
+      "witness": 9,
+      "target": 4,
+      "offset": 1,
+      "mass": "16",
+      "sink": "double",
+      "createdBy": "reserve"
+    }
+  ],
+  "B": "64",
+  "V0": "48",
+  "J0": "16",
+  "M": "16",
+  "V1": "48",
+  "J1": "16",
+  "C": "16"
+}

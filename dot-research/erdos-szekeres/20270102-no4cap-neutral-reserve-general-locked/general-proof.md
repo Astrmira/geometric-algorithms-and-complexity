@@ -1,0 +1,23 @@
+# All saturated vertices with admissible weak locks suffice
+
+The previous dynamic-reserve theorem at ../es-no4cap-neutral-reserve-mixed-hall/proof.md unnecessarily assumed that every positive-offset S-free/E-gap neutral has a genuinely missing immediate next native slot. Drop that assumption entirely. In a finite actual no-four-cap GP legal two-bit weak-anchor stock with saturated tail and e<=D (or valid padding), assume **every positive-offset S-saturated regular vertex q, exact or E-gap neutral, has an actual cup of length r-lambda_q to a weak zero h_r for some lambda_q+2<=r<=e_q+1**. No full-column condition, next-hole condition, fee bound, or exact multiplicity/offset restriction is needed.
+
+Then W<=D+1.
+
+## Modified group selection of the single neutral reserve
+
+Keep the exact-base allocation, the chronological forward processing, and every geometric and Hall argument of the dynamic-reserve theorem. At row y, inspect its actual occupied low-offset prefix up to its first vacancy, regardless of current debt queries. If there is no positive-offset S-free/E-gap neutral in this prefix, process all nominal terminal payments exactly as ordinary double and first-hole payments. If there is at least one, choose the **first** such neutral w, of offset k>0. This choice does not depend on how many later neutral points follow it, or whether its immediate next slot is occupied.
+
+Perform the ordinary finite weighted interval Hall allocation of all terminal debts at row y. Its formal eligible sink intervals and capacities beta_j/2 are identical to before. Each actual occupied eligible sink strictly before k is E-gap by the genuine tight cup/cap argument and, by choice of w, cannot be S-free/E-gap neutral; hence it is a genuine double. Pay these real earlier double credits as usual.
+
+Combine **all** nominal payments at offset j>=k, whether into the neutral w, another later neutral, a later real double, or a virtual slot representing the first missing offset. Do not independently pay any physical credit at these formal sinks. Their total is at most
+
+    sum_{j>=k} beta_j/2 = beta_k.
+
+If the combined demand is zero, skip reserve creation. Otherwise activate exactly one reserve at w for the row, of size beta_k, which is the sum of all later native slot baselines. Any terminal payment at an offset >=k could not have encountered a local exact preceding or at w (that would have rerouted its entire debt instead). Therefore this w occurs strictly before the row's first local exact, if any. The reserve may allocate its native tail to actual vacancies and witnessed debts until the first exact p, using a twice-baseline endpoint debt at p, or use the entire tail if no exact. All this is precisely as in the preceding theorem. It is disjoint from every base exact-tail interval. It has a genuine saturated-source weak lock by the stated hypothesis, so all new jobs advance strictly to future rows; current row can never be reactivated. A terminal job whose own witness occurs after w may still contribute to this combined reserve; no cup/cap relation from that witness to w is presumed. The reserve is a forward payment conversion of a **group capacity**, not a claim that w is this job's own actual occupied sink. Its new witnessed debts use only later actual native points of w's row.
+
+The immutable witness discipline and chronological zero-tail proof are unchanged: all new mass-2 witnesses are first actual exacts after a neutral, which were not previously base endpoints; any later debt in their original row has preceding exact at least that witness. Hence full mixed Hall remains valid in all later rows. All earlier double credits are separate from reserve-assigned vacancy credits, and all nominal sinks at/after w, including the real first vacancy behind virtual cells, were converted instead of directly paid. No later neutral in that row triggers a separate reserve.
+
+Finally the identical exact global accounting B=V_0+J_0, M<=V_1+J_1, J_0+J_1=C+M implies B<=V_0+C+V_1, genuine nonoverlapping credits. This proves the stated weighted theorem.
+
+The stronger 14-point control of the previous dynamic-reserve theorem remains a nontrivial example with a genuine additional forward debt. This generalization proves absence of a need for any forced next-hole hypothesis on neutrals; a separate example with adjacent occupied slots following a neutral can demonstrate that widened scope. The open remaining geometric issue is existence of admissible weak expiry for arbitrary saturated positive-offset vertices, already refuted as a universal hypothesis by the actual no-before-witness-lock counterexample. Such vertices need a separate direct-column or other payment mechanism.

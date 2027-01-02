@@ -1,0 +1,47 @@
+{
+  "n": 15,
+  "D": 5,
+  "maxCap": 2,
+  "WNumerator": "1168",
+  "WDenominator": "256",
+  "activated": [
+    7
+  ],
+  "expiries": [
+    [
+      1,
+      2
+    ],
+    [
+      7,
+      4
+    ]
+  ],
+  "flow": [
+    {
+      "origin": 0,
+      "witness": 4,
+      "target": 2,
+      "offset": 2,
+      "mass": "8",
+      "sink": "reserve",
+      "createdBy": "initial"
+    },
+    {
+      "origin": 2,
+      "witness": 10,
+      "target": 4,
+      "offset": 1,
+      "mass": "16",
+      "sink": "double",
+      "createdBy": "reserve"
+    }
+  ],
+  "B": "64",
+  "V0": "56",
+  "J0": "8",
+  "M": "8",
+  "V1": "16",
+  "J1": "16",
+  "C": "16"
+}
