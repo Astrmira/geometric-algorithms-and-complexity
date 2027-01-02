@@ -1,0 +1,1 @@
+Both standalone small and default modes executed independently. The first emitted JSON in each mode exactly matches the frozen expected output. The script also emits a second exploratory JSON record because it calls the packet routine twice; the second uses the advanced random state and is not the claimed frozen fixture. No unrestricted extremal closure is asserted.
