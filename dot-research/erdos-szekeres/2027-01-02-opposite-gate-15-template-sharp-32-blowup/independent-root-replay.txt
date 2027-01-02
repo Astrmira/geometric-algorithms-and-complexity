@@ -1,0 +1,14 @@
+MATCH {"n":32,"inner":26,"family_sizes":[2,3,3,1,2,1,1,9,4],"exact_family_deletions":[[6,2,30,4060,659],[7,3,29,3654,523],[8,3,29,3654,511],[9,1,31,4495,675],[10,2,30,4060,622],[11,1,31,4495,584],[12,1,31,4495,594],[13,9,23,1771,586],[14,4,28,3276,854]],"actual_deletion_stocks":9,"strict_integer_determinants":33960,"direct_GP":1006880,"direct_acyclic_C4":35960,"canonical_gate_pairs":325,"convex_counts_0_to_7":[1,32,496,4960,19348,30610,14784,0],"nonconvex_triple_extensions":4921,"lex_gate_valid_sectors":1560,"lex_gate_safe_sectors":0}
+MATCH all restrictions with <=8 inner labels physically realizable; exact nonreal whole 32, no convex seven
+MATCH attained 32 and all 3640 distinct-family triple orientations
+MATCH base family 6 capacity 2 vars 26 clauses 126 MATCH records 54 RUP 39 RAT 0 deletions 15
+MATCH base family 7 capacity 3 vars 57 clauses 392 MATCH records 270 RUP 179 RAT 0 deletions 91
+MATCH base family 8 capacity 3 vars 57 clauses 392 MATCH records 270 RUP 179 RAT 0 deletions 91
+MATCH base family 9 capacity 1; all 13 gate sectors excluded
+MATCH base family 10 capacity 2 vars 23 clauses 113 MATCH records 25 RUP 24 RAT 0 deletions 1
+MATCH base family 11 capacity 1; all 13 gate sectors excluded
+MATCH base family 12 capacity 1; all 13 gate sectors excluded
+MATCH base family 13 capacity 9 vars 1665 clauses 244356 MATCH records 280838 RUP 108878 RAT 0 deletions 171960
+MATCH base family 14 capacity 4 vars 125 clauses 1023 MATCH records 161 RUP 96 RAT 0 deletions 65
+MATCH all requested base family capacity certificates [6, 7, 8, 9, 10, 11, 12, 13, 14]
+MATCH global simultaneous blowup maximum 32
