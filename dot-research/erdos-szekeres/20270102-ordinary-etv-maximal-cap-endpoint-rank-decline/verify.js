@@ -1,0 +1,24 @@
+function enumerate(N,K,visit){let S=Array.from({length:N},()=>Array.from({length:N},()=>Array(N).fill(0))),stats=Array(N+1).fill(0);function hullMax(n){let best=0;for(let i=0;i<n;i++){let U=Array.from({length:n},()=>Array(n).fill(0)),C=U.map(a=>a.slice());for(let j=i+1;j<n;j++){U[i][j]=C[i][j]=1;for(let k=i+1;k<j;k++)for(let l=i;l<k;l++){if(S[l][k][j]>0&&U[l][k])U[k][j]=Math.max(U[k][j],U[l][k]+1);if(S[l][k][j]<0&&C[l][k])C[k][j]=Math.max(C[k][j],C[l][k]+1)}best=Math.max(best,Math.max(...U.map(a=>a[j]))+Math.max(...C.map(a=>a[j])))}}return best}
+function extend(n){stats[n]++;if(n===N){visit(S,n,hullMax(n));return}let P=[];for(let j=1;j<n;j++)for(let i=0;i<j;i++)P.push([i,j]);function r(t){if(t===P.length){if(hullMax(n+1)<K)extend(n+1);return}let[i,j]=P[t];for(let s of [-1,1]){S[i][j][n]=s;let ok=true;for(let h=0;h<i;h++){let a=[S[h][i][j],S[h][i][n],S[h][j][n],s],c=(a[0]!==a[1])+(a[1]!==a[2])+(a[2]!==a[3]);if(c>1||a.every(x=>x===1)){ok=false;break}}if(ok)r(t+1)}}
+r(0)}extend(0);return stats}
+function types(S,n){let U=Array.from({length:n},()=>Array(n).fill(0)),C=U.map(a=>a.slice()),p=0,q=0;for(let j=n-1;j>=0;j--)for(let i=0;i<j;i++){let u=1,c=1;for(let k=j+1;k<n;k++){if(S[i][j][k]>0)u=Math.max(u,U[j][k]+1);else c=Math.max(c,C[j][k]+1)}U[i][j]=u;C[i][j]=c;p=Math.max(p,u);q=Math.max(q,c)}let D=[];for(let i=0;i<n;i++){let a=0,b=0;for(let j=i+1;j<n;j++){b=Math.max(b,C[i][j]);if(U[i][j]===2)a=Math.max(a,C[i][j])}D.push([a,b])}return {p,q,D,U,C}}
+function generate(P,Q,K,N,visit){let B=Array.from({length:N+1},()=>new Map);function enc(a,b){return a*(Q+1)+b}function dec(x){return [Math.floor(x/(Q+1)),x%(Q+1)]}function po(D){return D.some(x=>dec(x)[0]>0)?2:D.some(x=>dec(x)[1]>0)?1:0}function qo(D){return Math.max(...D.map(x=>dec(x)[1]))}B[1].set('0',{D:[0],p:0,q:0,k:1,t:null});for(let n=2;n<=N;n++){for(let i=1;i<n;i++)for(let L of B[i].values())for(let R of B[n-i].values())for(let high of [0,1]){let k=Math.max(L.k,R.k,(high?L.p+R.q:L.q+R.p)+2);if(k>=K)continue;if(high&&L.p===2||!high&&R.p===2)continue;let D=R.D.slice();for(let x of L.D){let[a,b]=dec(x);let c,d;if(high){c=b;d=Math.max(b,1+R.q)}else{c=Math.max(a?a+1:0,R.p?1:0);d=Math.max(b?b+1:0,1)}if(c>Q||d>Q){D=null;break}D.push(enc(c,d))}if(D===null)continue;D.sort((a,b)=>a-b);if(new Set(D).size!==D.length)throw Error('duplicate');let p=po(D),q=qo(D);if(p>P||q>Q)continue;let key=D.join(),old=B[n].get(key);if(old&&old.k<=k)continue;let z={D,p,q,k,t:[high,L.t,R.t]};B[n].set(key,z);visit(z,dec)}}return B.map(a=>a.size)}
+
+const R={signotope_levels:{},scope_stocks:0,maxcap_starts:0,maxcap_endpoint_pairs:0,strict_separation_pairs:0,column_edge_equalities:0,outer_endpoint_checks:0,q3_target_count:0,binary_inventories:{},binary_sole_hole_stocks:0,binary_two_double_stocks:0}
+function assert(x){if(!x)throw Error('assert')}
+function inspect(S,n,chi){let {p,q,D,U,C}=types(S,n);if(p!==2||chi>=p+q)return;R.scope_stocks++;let L=[],M=[],endsByStart=new Map,rr=Array(n).fill(3)
+for(let i=0;i<n;i++){let l=0;for(let j=i+1;j<n;j++)if(C[i][j]===q)l=Math.max(l,U[i][j]);if(l){L.push([i,l]);R.maxcap_starts++}
+let A=Array.from({length:n},()=>Array(n).fill(0)),ends=new Set
+for(let j=i+1;j<n;j++){A[i][j]=1;for(let k=i+1;k<j;k++)for(let h=i;h<k;h++)if(S[h][k][j]<0&&A[h][k])A[k][j]=Math.max(A[k][j],A[h][k]+1);for(let k=i;k<j;k++)if(A[k][j]===q){ends.add(j);rr[j]=Math.min(rr[j],U[k][j])}}
+if(l)assert(ends.size>0);else assert(!ends.size);endsByStart.set(i,ends);R.maxcap_endpoint_pairs+=ends.size}
+for(let j=0;j<n;j++)if(rr[j]<3)M.push([j,rr[j]])
+for(let [i,l] of L)for(let [j,r] of M){assert(i<j);R.strict_separation_pairs++}
+let z=D.findIndex(([a,b])=>a===0&&b===q)
+if(z>=0){for(let j=z+1;j<n;j++){assert(U[z][j]===1&&C[z][j]===D[j][1]+1);R.column_edge_equalities++}
+for(let i=0;i<n;i++)if(D[i][0]&&D[i][1]===q){assert(i<z);let t=D[i][0]-1;assert(U[i][z]===2&&C[i][z]<=t+1);for(let j of endsByStart.get(i)){assert(j>z&&D[j][1]<=t-1);R.outer_endpoint_checks++}}}
+if(n===7&&q===3){let A=new Set(D.map(x=>x.join())),want=['1,1','2,2','0,3','1,3','3,3','0,0','0,2'];if(want.every(w=>A.has(w)))R.q3_target_count++}}
+for(let n=3;n<=7;n++){let a=enumerate(n,5,inspect);R.signotope_levels[n]=a[n]}
+assert(R.q3_target_count===0)
+for(let q=2;q<=5;q++){let N=q*(q+1)/2+1,vis=new Map;R.binary_inventories[q]=generate(2,q,q+2,N,(Z,dec)=>{if(Z.p!==2||Z.q!==q)return;let D=Z.D.map(dec),S=new Set(D.map(x=>x.join())),K=D.map(x=>x.join()).join(';');if(vis.has(K))return;vis.set(K,true);if(S.has('0,'+q))assert(!S.has('1,'+q));let rows=[];for(let b=1;b<q;b++)for(let a=1;a<=b;a++)rows.push([a,b]);let holes=rows.filter(x=>!S.has(x.join()));if(holes.length!==1||!S.has('0,'+q))return;R.binary_sole_hole_stocks++;let d=0;for(let t=0;t<q;t++)if(S.has('0,'+t)&&S.has((t+1)+','+q))d++;if(d>=2)R.binary_two_double_stocks++})}
+assert(R.binary_two_double_stocks===0)
+console.log(JSON.stringify(R))
