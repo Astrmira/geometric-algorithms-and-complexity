@@ -1,0 +1,13 @@
+# Four further b4 full-R two-hole signatures: L2 absent but Q1,Q2,U retained
+
+Keep the actual b4 delta2 full R five-height/low fullheight W / eight N / K>=6 overage setup of b4-two-hole-fullR-three-ladder-types-sufficient.md. Here L2=(2,0) is missing from the ordinary N outgoing grid, while U=(3,0), Q1=(1,1), Q2=(2,1) and the mandatory L0=(0,0), L1=(1,0) are present. The only other missing N type is one of (3,1),(3,2),(3,3),(2,2). All four such signatures are impossible.
+
+The ordinary type of U certifies an actual three-edge N cap starting U. Necessarily U precedes Q2. Otherwise all other possible later N labels are just Q1,L1,L0: Z=(2,2), if present, precedes Q2 by ordinary nesting, every higher source A_i=(3,i) precedes U, and L2 is absent. The only possible three-edge cap would then be U,Q1,L1,L0. But Q1,L1,L0 is a true cup because Q1->L1 has outgoing cap rank one. This contradiction proves U<Q2.
+
+Therefore U,Q2,Q1,L0 is a true three-edge ordinary cap: its consecutive outgoing cup ranks are 1,1, then either 1 or 2, by their exact ordinary rank differences. The edge U->Q2 loses only a first-column cell since U=(3,0), Q2=(2,1); the second edge likewise loses only a first-column cell. This proves c_P(L0)=4. Meanwhile Q1,L1,L0 is the actual cup just noted, and U,L1,L0 is a true ordinary two-edge cap by the nested one-column types. They share the prescribed last edge L1->L0. Hence the full I_P(L0)=(3,t), with t in {2,3}.
+
+By full R row saturation I(R_h)=(4,4-h). Choose h=4-t, which is 1 or 2; both such high columns must be complete under the overage hypothesis. The full I_P(R_h) contains I_P(L0), so L0 precedes R_h by incoming pair-rank separation. Also L0->R_h is universally appendable, because its incoming cup rank cannot be two when the destination makes no new second-column cells. Append it to U,Q2,Q1,L0, giving a genuine b-edge low cap.
+
+At least two higher N sources A_i=(3,i) are occupied (one missing type is L2), so the actual source row cap to U gives c(U)-1>=2. Thus the prefix is qualified at h=1 or 2. Append the real high C column, and the low fullheight W outside the prefix gives the forbidden true lower cup by the established anchor theorem.
+
+This is disjoint from the fourteen earlier full-R two-hole exclusions, hence 18 of the 28 possible missing-pair signatures are now excluded. Other X/Y-order patterns or holes are not inferred. No stationary deletion or unverified stock is used.
