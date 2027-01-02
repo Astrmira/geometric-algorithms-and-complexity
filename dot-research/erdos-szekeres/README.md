@@ -643,3 +643,15 @@
 - [真实九点射影图覆盖整数/分数/打包间隙](20270102-projective-chart-lp-gap/proof.md)
 
 - [任意内理想 ribbon-rook 支撑债务与局部最短路](20270102-arbitrary-inner-ribbon-rook-debt/proof.md)
+
+- [单森林 EX379 无催化精确限制及单角色分数染色](20270102-one-forest-ex379-fractional-decomposition/proof.md)
+
+- [混合多空位单类饱和完整闭合（a≥3，h≥3）](20270102-mixed-multihole-saturation-complete/proof.md)
+
+- [a=2 边界补全，单类饱和适用于所有维数](20270102-mixed-saturation-a2-boundary/proof.md)
+
+- [真实32点全部26单删双插入排除，紧凑原行RUP](20270102-prime32-all26-joint-insertion-compact/proof.md)
+
+- [实际零和几何缺失度阈值 DAG 与加权单纯形对偶](20270102-missing-degree-sector-cut-duality/proof.md)
+
+- [分布式高重数的阶梯矩约束](20270102-row-rise-zero-support-moment/proof.md)
