@@ -1,0 +1,54 @@
+{
+  "title": "Exact chord-only and threshold-bit opposite-gate free-label SAT compression",
+  "files": {
+    "proof.md": {
+      "bytes": 10869,
+      "sha256": "345832d787655719b32cf41626414dfceb38a032c968d0f183c9b1acf999987f"
+    },
+    "build.py": {
+      "bytes": 10650,
+      "sha256": "7a18ffda8509940218afc5ef3b4076de88eac37b0110193104ffe3649ff2019c"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "solve.py": {
+      "bytes": 1802,
+      "sha256": "9440ada732e77b811514d4778966b30bf5111ee56372bc231a58a600a4941fca"
+    },
+    "analyze.py": {
+      "bytes": 3803,
+      "sha256": "377c3d3121cfaad8229981bea3cef8e05df5930c48f36a62ba2e136a6860a1c2"
+    },
+    "verify_fixed.py": {
+      "bytes": 2577,
+      "sha256": "aade16d7afb226858b1d0b2b7dff05d142136f895f7ca64817a682822db936d1"
+    },
+    "check.py": {
+      "bytes": 2461,
+      "sha256": "a8d2c8af1723196e2a9b5d07d59a0bda7598459a9073274b2b5f7f2216f3895b"
+    },
+    "result.json": {
+      "bytes": 196,
+      "sha256": "5cd0802fdd87d3e3b1dd20d46fba6cb66604a2d0b13a7cfbb800e22de7069bf0"
+    },
+    "fixed26.json": {
+      "bytes": 59352,
+      "sha256": "28f5d502b5fa6582c1d373da8ae1312538c7e3d42a38f66371afbeeffbcaceb9"
+    },
+    "fixed26.model.json": {
+      "bytes": 139701,
+      "sha256": "b3431bf49747b36a04062624d73cea36c3556f1e4861a24f8af1c493cfe14e55"
+    }
+  },
+  "fixed26_cnf_sha256": "aab48d7bf19b199ff302b1bb3de229e4842855b9e96deeda0bc0b5cee781a5c5",
+  "free27_cnf_sha256": "5476e3005f1416aab9c6120760fd404a3720a178ace76740ffccd733342f28a5",
+  "depends": [
+    "ab0dff29535ec0197e0933943f7ac38b4f613697cf7a66003a72334319163f52",
+    "6f15cce65fc35873ef5382dbf822ae5979185fff6c403e9f9086fb0369866441",
+    "8d70a450b959a02ead829d34dffdd2086a05e725e71955b7ac66b17ae749fd9f"
+  ],
+  "scope": "All n projection equivalent to older original mask-block formula, true positive26, no n27 SAT/UNSAT assertion",
+  "replay": "python check.py && python verify_fixed.py"
+}
