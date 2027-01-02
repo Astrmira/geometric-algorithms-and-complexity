@@ -1,0 +1,43 @@
+{
+  "title": "Global bounded H-chain words and exact critical diagonal deletion certificate",
+  "scope": "ordinary common11d, full type-run theorem and sufficient mincut reduction; universal cut size unproved",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "6340001b5e36dc1a5d5758b7df981d679dd2f240e754517b51b361d332ea8e45",
+      "bytes": 13944
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "c327ed1a72b6e3bfc0b48ac06931ad7c509a97d77c43ac4b798ad24abaa9b530",
+      "bytes": 19868
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "cd8fcf994fd598fc3c403126d223f6edd7a6646f12e10bb3b7eb5a2050fd163e",
+      "bytes": 200
+    },
+    "native.json": {
+      "path": "native.json",
+      "sha256": "c396da7183d24186dc95cb7f4bb912f35d7f5f26aff0fea4432c5b4d2f2722ef",
+      "bytes": 212
+    },
+    "cut-small.json": {
+      "path": "cut-small.json",
+      "sha256": "77f4040efc399635818661fd9ad49a5aefaab63de498dcd439408679bd3538d7",
+      "bytes": 408
+    },
+    "cut-default.json": {
+      "path": "cut-default.json",
+      "sha256": "e5e937c702d22900ff9282a5b99169b7d9f5550d26591bfac2017a5345aa0114",
+      "bytes": 420
+    }
+  },
+  "replay": [
+    "node replay.js small",
+    "node replay.js default",
+    "node replay.js cut-small",
+    "node replay.js cut-default"
+  ],
+  "native": "50 canonical + 3003 random +18 ladders word controls; 45 canonical mincut6 and17 ladder mincut2, actual geometry reheard"
+}
