@@ -1,0 +1,1 @@
+Root proof review verified same-column hole credit geometric sum (no repeated slot credit), actual equal-e intact-column tight cup/weak-zero row lock, active load <1/2, and expiry reflection blocker path. Vacancy collision with later row-tail reserves remains open; this is a local plus partial global accounting theorem, not universal weak-anchor closure.
