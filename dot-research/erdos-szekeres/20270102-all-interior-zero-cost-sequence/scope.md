@@ -1,0 +1,1 @@
+The checker also runs 77,184 one-interior fee-one numerical cases. Those controls are experimental only; the fee-one analytic proof has an unresolved actual-slack charge. Only the all-interior zero-cost theorem in proof.md is claimed.
