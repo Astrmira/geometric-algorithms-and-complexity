@@ -1,0 +1,1 @@
+The formerly remaining missing outer hook case is now closed by [the boundary hook comparison](../2027-01-02-sector-one-vacancy-outer-hook-closure/). Therefore only nonouter full-width/full-height sole-hole duplicate chains remain in the one-vacancy overage problem. The historical structural restriction proof is retained.

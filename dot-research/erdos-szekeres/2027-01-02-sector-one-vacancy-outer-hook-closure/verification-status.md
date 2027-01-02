@@ -1,0 +1,1 @@
+Root independently reviewed the two adjacent boundary hook forced chain argument and the four true pair directions, and ran the exact controls to full JSON match. Sole missing outer or small type cannot support overage; nonouter source/sink single-hole duplicate-chain case remains open.
