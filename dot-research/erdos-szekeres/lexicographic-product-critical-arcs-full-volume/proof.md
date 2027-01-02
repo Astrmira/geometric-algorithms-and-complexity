@@ -1,0 +1,75 @@
+# Exact critical-arc lexicographic product and full-product inner-factor scaling of V/J
+
+## 1. Scope and setup
+
+Let P,Q be nonempty finite actual zero-sum stocks with each coordinate projection injective. For a sufficiently small positive ε, form the lexicographic physical product W={p+ε q : p∈P,q∈Q}. Equivalently for integer input one may use W={M p+q} for sufficiently large positive integer M, since uniform dilation does not affect the counts. Choose ε such that every comparison between different outer P roots in any coordinate retains its original strict sign (e.g. ε times the largest Q coordinate range is less than the smallest nonzero P coordinate gap). Inside an outer cluster the order is exactly Q. Thus W remains score-coordinate-injective and zero-sum, and ordinary comparisons between different clusters are uniform and identical to P. The theorem is stated for this precise order-generic geometry; general-position subtleties are treated below.
+
+For a fixed role r write g=global ordinary height of P, h=that of Q. Denote the actual unit critical partial matchings F_r(P),F_r(Q),F_r(W), with source indexed by the genuine full ordinary starting rank and target by full ending rank (already proved critical extremal theorem).
+
+**Exact arc product theorem.**
+- Every outer LOOP (p,p) contributes a complete copy of F_r(Q) within cluster p.
+- Every outer NONLOOP (p,t) contributes h inter-cluster arcs. Their source endpoints are precisely the h actual inner critical sources in cluster p, their target endpoints the h actual inner critical targets in cluster t, but the pairing is by complementary inner starting and ending rank k+l=h+1, NOT in general Q's own critical pairing.
+- These are all the actual critical arcs of W.
+
+For either V or J, if the corresponding inner count equals the full product ∏_r g_r(Q), then the corresponding product count is exactly the outer count multiplied by that full product. In particular if Q is one ordinary chain of m roots (in any role), both V(W)=m V(P) and J(W)=m J(P). For V, the full-product hypothesis is on V(Q); for J, it is on J(Q), not merely V(Q). No such numerical multiplicativity for arbitrary inner Q is asserted.
+
+## 2. Product global heights and extremal rank sources/targets
+
+Any ordinary chain of W visits outer clusters along an actual ordinary chain of P, and can use at most h inner roots per cluster. Conversely concatenate maximal inner chains inside a maximal outer chain, since all cross-cluster ordinary comparisons are uniform. Hence global product height gh. More precisely a point (p,q) has product starting rank (s_P(p)−1)h+s_Q(q): the first visited cluster is p, inside which a chain starting at q has s_Q(q) vertices, and the remaining maximal outer successors can each furnish h. The analogous ending rank is (e_P(p)−1)h+e_Q(q). By lex coordinate order, the maximal input representative of a given pair of digit ranks is the corresponding outer critical source followed by inner critical source, and the minimal output representative is the corresponding outer critical target followed by inner critical target. We now establish the exact pairing among them, not just endpoint sets.
+
+## 3. Outer nonloop corner and actual rank max with partial boundary clusters
+
+Write the role coordinates as input/output (a,c). At an outer critical arc (p,t), consider the quadrant R={a≥a_p,c≤c_t} with actual outer height G. Its positive unit mixed difference is
+
+    G−H(R without input row p)−H(R without output column t)
+       +H(R without both boundary roots)=1.
+
+Each of the two individual removals changes the height by at most one. The mixed difference can be positive only if both individual changes are one: if one were zero, monotonicity of the doubly-deleted height would force the displayed difference≤0. Substitution then gives doubly-deleted height exactly G−1. Hence both p and t are mandatory in every outer length-G chain in R. If p≠t, they are actually comparable ordinary in the forward direction, as such a chain contains both; p is its first root (smallest eligible input) and t its last (largest eligible output). Also an outer length-(G−1) chain avoiding BOTH exists. Here G≥2.
+
+Now choose input cutoff within product cluster p, and output cutoff within product cluster t. For a nonloop p≠t, the outer eligible set is R, with only these two boundary clusters partially restricted. Let A be the actual Q input-suffix height at the inner cutoff in p, and B the actual Q output-prefix height at the inner cutoff in t. Every other eligible outer cluster is unrestricted and contributes up to h roots per visited cluster. Through both outer boundaries, the maximal chain length is exactly (G−2)h + A+B: use a length-G outer chain and independently maximal actual partial chains inside p,t, concatenate with full inner chains in the intervening clusters. If A or B is zero, interpret the corresponding boundary as skipped; this gives a genuine shorter chain and the same formula. Any chain not through both visits at most G−1 outer clusters, so has length≤(G−1)h. The length-(G−1) outer chain avoiding both boundaries achieves that latter value with all its inner clusters unrestricted. Thus the actual product quadrant rank throughout this block is exactly
+
+    H_W = (G−2)h + max(h,A+B).                         (1)
+
+This also covers changing a boundary cutoff past the last/first inner root, so the relevant A or B becomes zero: the outer boundary is then completely excluded, and all other clusters still satisfy the same bounds. No arbitrary independent input/output partial-weight choice is substituted for this chain calculation.
+
+The unrestricted-output inner suffix height A has unit decrements precisely at inner critical source input coordinates; at the source of starting rank k (indexed decreasingly by maximal input) its inclusive value is k, and excluding that coordinate makes it k−1. Likewise B has unit increments exactly at inner critical target outputs; at ending rank l its inclusive value is l and the preceding prefix gives l−1. This follows by summing the true inner wedge decomposition with the other axis unrestricted. The mixed derivative of (1) at such a pair is therefore
+
+    max(h,k+l)−max(h,k+l−1)−max(h,k+l−1)+max(h,k+l−2),
+
+which equals one precisely at k+l=h+1 and zero otherwise. At other inner coordinates at least one rank jump is zero, hence the mixed difference vanishes. This gives exactly h actual inter-cluster arcs with the claimed complementary pairing for each outer nonloop.
+
+For an outer LOOP p=t, its own quadrant consists solely of p: every other eligible root would be ordinary-incomparable with p (it has input greater and output smaller), so either a singleton alternate maximum exists or a longer maximum avoids p; in either case removing p would not decrease the height, contradicting the positive mixed difference. The role quadrant rank restricted within this product cluster is therefore just H_Q with no unrelated root. At full boundary exclusion it is zero as in Q itself. Its mixed derivatives give a complete copy of F_r(Q), exactly h arcs.
+
+Distinct outer critical pairs use distinct source and target outer labels, so their h-arcs are disjoint as partial rook entries. We have exhibited gh positive mixed derivatives, and the global product height is gh, the total number of true critical arcs. Thus no other arcs occur. This completes the exact product theorem, including arbitrary nonloop pairings (actual inter-cluster comparability is automatic even if the complementary inner endpoints would not be ordinarily comparable within Q).
+
+## 4. Exact V scaling when Q has full product volume
+
+Choose ε also small enough to preserve the sign of every NONZERO sum of three outer coordinate values against all possible sums of three ε-inner coordinate values. There are finitely many; if all relevant sums are zero the corresponding condition is vacuous. For integer input choosing M>3 max_{q,r}|q_r| along with the coordinate-gap bound suffices. This is the additional quantitative condition for the numerical zero-sum box feasibility tests.
+
+Use the known exact V equals number of feasible critical arc triples. Every product arc projects to its outer arc, with h_r possibilities in role r as just proved. If a product triple is feasible, its outer projection must be feasible: an outer strict coordinate interval exclusion remains excluded by lex order, and a strictly positive lower sum or strictly negative upper sum remains excluded by the ε bound. For outer equalities, extra inner conditions may apply.
+
+Suppose V(Q)=G_Q=∏_r h_r. Then the full maximal rank box belongs to its body, so there is an actual inner cut simultaneously activating ALL critical arcs in all roles. Equivalently all upper input thresholds and lower output thresholds of the three full inner endpoint sets admit one common actual inner cut. Every synthetic complementary pairing preserves these same endpoint coordinate sets, so this cut activates every paired inner arc regardless of which outer arcs are loops.
+
+Consequently for any outer feasible triple choose its actual outer feasible cut, and add ε times this common inner cut. It satisfies every possible lifted product arc: at strict outer wedge inequalities the choice can simply be made by lex order if the cut is chosen at an outer boundary or by sufficiently small ε if intermediate; more generally, since the inner cut satisfies every corresponding inner inequality in the correct direction, adding it preserves any weak outer inequality exactly without needing a margin. The combined cut is zero-sum. Thus all G_Q possible inner lift triples of each outer feasible triple are feasible, independently of equality at any interval or sum boundary. Conversely only outer feasible triples can lift. Therefore V(W)=G_Q V(P).
+
+## 5. Exact J scaling when Q has full double-witness count
+
+J(Q)=G_Q means every possible inner critical arc triple is double-witness counted. In particular pick in each role an arc with largest lower output value. The resulting triple has one actual lower witness dominating ALL three of these extreme lower thresholds, hence the lower thresholds of every inner arc. Similarly by picking smallest upper input values, obtain one actual upper witness below all three extreme upper values, hence all inner upper thresholds. These two witness roots may differ. As the endpoint sets are unchanged by any complementary/nonloop pairing, they serve simultaneously for all possible inner lift arc choices.
+
+For a double-witness counted outer triple, choose actual outer lower and upper witnesses (possibly different). Pair each with the corresponding universal inner lower/upper witness to obtain actual product roots. Weak coordinate inequalities are preserved by adding the weak inequalities of the inner witnesses, including all outer equality cases. All lifted arc intervals meet: their outer intervals meet and the inner global lower/upper vectors are compatible (global common cut follows already from J(Q)=full product ⇒ V(Q)=full product). Hence every one of its G_Q lifts is true double-witness counted. Conversely any counted product triple projects to an outer double-witness triple: projection preserves all non-strict source/sink comparisons by lex order, and interval/sum feasibility by the ε bound. Thus J(W)=G_Q J(P). This proof does not require an inner root lying simultaneously in every inner wedge; two universal witnesses suffice.
+
+If Q is a single ordinary chain of m roots in one role, its own critical arcs are loops on every root in that role and single loops at the appropriate extrema in both other roles. Each of its m arc triples has the variable loop root itself as a common witness, so V(Q)=J(Q)=m=G_Q. This recovers the exact ordinary-chain blowup scaling.
+
+By the standard starting-rank triple injection, |Q|≤G_Q. Therefore a counterexample for V (resp. J) at a nontrivial lexicographic product with inner full-product V (resp. J) would imply an outer P counterexample, because its count is multiplied by G_Q≥|Q| while n is multiplied by |Q|. This is a genuine product-family reduction, not a claim arbitrary stocks admit this decomposition.
+
+## 6. Geometric general-position scope
+
+The exact product formulas above concern score-coordinate-injective zero-sum geometry. The literal lex product can have collinear triples. A sufficiently small perturbation preserving all three coordinate orders preserves all critical arc endpoint pairings and the number J (which is pure coordinate-order based via witnesses). It can be chosen integer after scaling, with no three geometrically collinear by the earlier explicit quadratic integer perturbation (and increasing its scale farther to respect any finite additional nonzero score-sum margins). For V, such perturbation need NOT preserve all previously feasible triples whose sum inequalities were tight; we make no such assumption. However it cannot make any previously infeasible triple feasible if all strictly violated coordinate/sum sign margins are preserved: invalidity always has a strict violation, and there are finitely many. Therefore V cannot increase; when original V=J it is also preserved since J remains a lower bound. This suffices to perturb a hypothetical V counterexample downward if needed, and preserves exact equality scaling whenever both counts coincide. The general V equality statement for arbitrary P stays stage-generic as stated.
+
+## 7. Independent controls
+
+The native lex replay computes actual rank critical arcs of the product stock directly from its order-based partial-chain table and compares every arc to the predicted outer loop/cross formula. Arbitrary integer outer/inner stocks: 318 product banks; further 332 products with ordinary-chain inner stock (all three possible chain orientations). Combined 15734 product roots, 1950 role checks, 3595 outer loop copies, 1443 nonloop copies of which 257 have complementary inner pairing differing from that inner stock's real pairing, 10222 compared arcs; all exact matches. For chain products the independent physical interval-and-sum V count and witness J count match the multiplicative formulas in every one of the 332 cases.
+
+The separate full-product-inner control samples 2266 actual integer pairs, with 680 inner stocks satisfying V=full product and 596 satisfying J=full product. Among them 60 and 29 respectively have an actual nonloop somewhere, so this is not just the ordinary-chain or all-loop subcase. All 680 tested V equalities and 596 J equalities exactly pass, together with the direct product-arc comparison (11939 product roots, 2040 roles, 8445 arcs, 34 genuinely different complementary inner copies).
+
+Dependencies: true critical rank extrema and mixed-difference positivity; exact feasible arc triple volume; double-witness J definition and unit rank count. Replay node lex-control.js and node full-product-control.js, compare exact JSON. This product theorem does not claim a lex decomposition for unrestricted stocks or prove the general co-point inequality.
