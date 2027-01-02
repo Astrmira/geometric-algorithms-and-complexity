@@ -1,0 +1,1 @@
+Root independently replayed check.js against control.json: PASS. Exact polynomial rank/chain work and fixed-dimensional output factorization; no count lower bound or ES closure.

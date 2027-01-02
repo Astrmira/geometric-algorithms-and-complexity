@@ -1,0 +1,1 @@
+Root independently reran both verify-relabel.js and verify-phase.js; exact JSON matched. Universal low-equality saturation means arbitrary high population is excluded at low weight D+1; total high weight ≤1/4 gives full bound, not arbitrary high weight.
