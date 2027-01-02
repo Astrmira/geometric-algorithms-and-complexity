@@ -1,0 +1,34 @@
+{
+  "schema": "relative-pair-projection-three-pieces-v1",
+  "dependencies": {
+    "extreme_anchor_manifest_sha256": "3a5ef8cb4fd971d5b1c1c2b6640b3b758acff0e4b9afa57c02c3a7d38b6f2738",
+    "two.py_sha256": "99948c8b7664d5feb58cf53348f2692b656ff24b986b245beec8b6334940310d"
+  },
+  "replay": "python verify.py",
+  "totals": {
+    "cells": 98,
+    "cell_pairs": 533,
+    "tests": 39624,
+    "positive": 3663,
+    "same_cell": 1920,
+    "one_sided_mask": 3198
+  },
+  "files": {
+    "proof.md": {
+      "bytes": 7990,
+      "sha256": "bd65a65725736d6b1a5064259523eff00a7d0e00e19cbb2ff32210df768ca665"
+    },
+    "verify.py": {
+      "bytes": 2955,
+      "sha256": "b0fee351f79b0b48bc66ac308a75ce61cf2669a794fdf1c9ae15fe5dbf0675d3"
+    },
+    "results.json": {
+      "bytes": 743,
+      "sha256": "a79f319ab1e39cf54ce21bb6da3f901fef9e7708644c7ae686702243253c7e37"
+    },
+    "replay.txt": {
+      "bytes": 629,
+      "sha256": "1b51d0a71f10cfea57798dd53e484cce1d1c138bebbf8e9d6256af31f6a965c8"
+    }
+  }
+}

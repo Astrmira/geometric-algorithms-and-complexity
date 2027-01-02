@@ -1,0 +1,1 @@
+[Proof](proof.md). With three new labels fixed, at most 2k+26 old points suffice to produce ≥k different connected components, even though all pair spaces contractible. Root independently checked exact guard placements, signs, curvature, Bernstein midpoint exclusions and all 5/9 actual states. Not arbitrary subset universality or an ES counterexample.
