@@ -1,0 +1,1 @@
+Root reviewed the final state-preserving version: legal fixed-E fee decreases preserve backward states, via the actual legal S≤lambda bound; actual prefix truncation is legitimate with new saturated tail. The cumulative potential is exact but repayment of an arbitrary nonsaturated suffix remains a conjectural step. No original ES closure.
