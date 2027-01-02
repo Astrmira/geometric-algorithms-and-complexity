@@ -1,0 +1,139 @@
+# Complete-role split superadditivity and exact unit ancestor-column debt
+
+## 1. Arbitrary real-weight compositional theorem
+
+Use the previously proved weighted exact canonical pair-rectangle
+dominance: for any positive real pair target (y,z) supported by
+roles1,2, the full stock has an actual role0 cut rectangle at a
+common plane cut which contains every role0 rectangle from any
+full-stock cut supporting that pair target. Its L0 is the maximal
+role0 height of the pair column. (This is the same canonical
+rectangle property used in the established weighted chain-support
+arguments, not a new proof of the canonical theorem.)
+
+Let P be partitioned into nonempty stocks P_i with every cross pair
+from distinct stocks comparable in role0. Allow arbitrary nonnegative
+real root weights independently in all three roles. Define H_X(y,z)
+as the maximum L0 over actual cuts of X supporting those role1/2
+targets, or zero if no such target is supported. The plane-body
+volume is its height integral over the positive pair quadrant.
+
+**Theorem.** V(P) ≥ sum_i V(P_i).
+
+For any fixed pair target, each nonzero substock height H_{P_i}
+is attained at some cut and by some actual role0 chain, since
+the stock and its step capacities are finite. The same cut in P
+supports the pair target, by monotonicity under adding roots.
+Thus the actual full canonical rectangle contains all those
+chosen chains simultaneously. Their union is a genuine role0
+chain: within each chain comparisons hold, and across chains
+they hold by the assumed complete role. Strict comparable
+directions can be sorted by the first stage, so no order
+ambiguity arises. Its weight is exactly the sum of substock
+chain weights. The pointwise full height is therefore at least
+the sum of the substock heights. The zero-height cases may
+simply be omitted. Integrating gives the theorem.
+
+In particular this holds for the comparability components of
+ANY fixed opposite role order F: different components have no
+F-comparison, hence all cross pairs are ordinarily role-comparable.
+This implication is new even though the canonical-rectangle
+tool itself is previously proved.
+
+For unit weights the pair columns are positive integer (y,z)
+cells. If equality of volumes holds, all pointwise height
+inequalities are equalities (nonnegative integer differences).
+In particular D12(P) equals the union of child pair projections,
+since every positive pair cell admits a singleton role0 by pair
+extension. The converse only needs these column-height equality
+conditions, not merely equality of pair projections.
+
+## 2. Ancestor-chain exact column decomposition (unit scope)
+
+Suppose P consists of pairwise all-cross-role0-complete branches
+B_i, and an F0-chain A which strictly dominates every branch root
+in F0. All A roots are mutually F0-comparable and F0-comparable to
+all branch roots, so an ordinary role0 chain containing an A root
+has length exactly one.
+
+Let D=D12(P). For each pair cell p∈D let R_p be the actual canonical
+role0 rectangle of P at that cell. For each branch i define
+K_i(p) as the maximum role0-chain length using only roots of B_i
+in R_p, with zero allowed. For p outside D take K_i=0.
+All pair cells in D admit some singleton by pair extension; the
+top ancestor dominates that singleton when A is nonempty. Thus
+the exact full role0 height is
+
+ H_P(p) = max(1, sum_i K_i(p)),   p∈D.                        (1)
+
+The sum is achievable by merging the separate branch maximizing
+chains, since cross comparisons hold, and an A singleton cannot
+increase a nonempty chain. The exact debt/benefit decomposition
+is therefore
+
+ V(P) - sum_i V(B_i)
+  = sum_{p∈D} sum_i (K_i(p)-H_{B_i}(p))
+      + |{p∈D: all K_i(p)=0}|.                              (2)
+
+Every individual difference is nonnegative by full canonical
+dominance. This separates actual extra chain capacity made visible
+inside the old branches from wholly ancestor-only pair columns.
+
+If P is a unit smallest direct-count counterexample with a top
+ancestor chain of length k, proper branch stocks satisfy their
+volume lower bound. The total nonnegative right side of (2) is
+at most k−1 (since V(P)=|P|−1 by the known minimality restriction).
+For any individual local child-plus-chain substock B_i+A which
+is proper, its corresponding ancestor-only and extra height
+debt totals at least k, from the same minimality. Closing the
+gap thus genuinely requires compensation when a locally
+ancestor-only column is supplied by another branch globally.
+Equation (2) is exact; that compensation is not proved here.
+
+## 3. A smallest unit volume counterexample on reverse trees has unary top
+
+For this paragraph suppose a smallest counterexample exists
+within reverse F0-trees (ancestor order of a rooted tree),
+with top x and multiple nonempty children B_i. Each proper
+branch satisfies V(B_i)≥|B_i|. Complete-role split
+superadditivity and addition monotonicity give
+V(P)≥sum V(B_i)≥|P|−1. Being an integer counterexample forces
+all equality, in particular each child V(B_i)=|B_i| and every
+full pair-column height exactly sum of the branch heights.
+Thus D12(P)=union_i D12(B_i).
+
+Different child subtrees are F0-connected and cross-incomparable,
+so by the proved separation lemma their whole d intervals
+are disjoint. If any maximal pair cell in the union belongs
+to a child whose d range excludes d_x, the proved outside
+one-root shift adds one coordinate, producing a new pair cell
+of P outside the union, contradiction. Hence all maximal cells
+belong to the unique child Y containing d_x. Down-closedness
+implies D12(P)=D12(Y).
+
+Now consider Y+x. Its pair projection is exactly D12(Y) by
+monotonicity inclusions. If its volume exceeded V(Y), some
+same positive pair column would have height strictly higher
+than H_Y≥1. Such an enlarged chain cannot contain x, because
+x is F-comparable against every Y root, hence role0-incomparable:
+its chain must consist solely of Y roots. At the full canonical
+rectangle in P, this enlarged actual chain can be combined
+with all the other original branch chains of the same pair
+target, again by complete cross-role comparisons. This would
+make the full column strictly higher than the sum of original
+branch heights, contradicting equality.
+
+Therefore V(Y+x)=V(Y)=|Y|<|Y|+1. The smaller stock Y+x is
+itself a reverse-tree counterexample, impossible by minimality
+when there was a second branch. Thus a smallest reverse-tree
+volume counterexample has a unary top. This is a restriction
+on the volume target itself, independently of the separate
+unary-top restriction on the restricted-list coloring model.
+It does not exclude a longer unary ancestor chain above
+a branching node.
+
+For a smallest unrestricted unit counterexample, Section 1
+also shows that the comparability graph of each of its three
+opposite role orders must be connected. Multiple components
+would allow the proper-substock lower bounds to sum to the
+whole root number.
