@@ -1,0 +1,7 @@
+# Increment from 344 to 400 independently replayed cross-deficit cores
+
+Same exact original full n21 central h3 rank base and proof-transfer mechanism as the sibling `2027-01-02-d1-central-deficit4-combined-frontier/proof.md`. The prior frozen344 bank remains unchanged. The δ3 extraction completed full300 additional core records (rather than old captured244), plus old50 and direct δ4 50. Independent forward full original-row compact verification passed all400:34,397 original unit reasons,105,979 exact compact rows,17,281 RUP additions. δ3 residual coverage1375/1858 (all already independently full proof closed).
+
+δ4 raw nested propagation109347 now61,348 excluded by these core containments and exact reflection, v4 84486 now45,816 excluded, v6r52315 now19,450 excluded. On the same geometric intersection24,467, leaves22,205 raw /11,121 mirror versus former22,533/11,285 (328 raw additional exclusions). Exact sorted residual SHA bc6adb908bc8228dd5f3ce5bd304fcc89396e51f686f2e0df18ad7fd0c324455. The old344-frontier file is unchanged; direct m0/m1 branch proofs intentionally continue on its larger bank, so remain valid without depending on this increment.
+
+This is a rigorous compact transfer increment, NOT δ4 closure. All core proofs originally verified from actual necessary geometry base, not abstract solver UNSAT alone. The source verifier is same exact reconstruction and forward RUP, with new immutable input snapshot and distinct output names.
