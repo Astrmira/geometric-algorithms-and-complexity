@@ -1,0 +1,1 @@
+Root independent native replay MATCH with the provided exact results. Analytic statement audited; scope remains as in proof.md, not the full ES conjecture.

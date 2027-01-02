@@ -1,0 +1,18 @@
+# Exact backward-state stability under deletion of a maximum-fee point
+
+Consider any actual finite GP no-four-cap legal weighted stock, with integer nonnegative E,F,D and positive costs t=E+F−D. Delete one point p whose fee t_p is at least every remaining fee. Keep the remaining labels unchanged (legal because geometric ranks cannot increase). Let L=max_{i!=p} t_i, assuming at least one point remains. In x order, let A_ij be the actual backward edge state, and lambda_i the singleton state, before deletion; primes denote recomputation after deletion. For every surviving state,
+
+    0 <= lambda'_i-lambda_i <= L,
+    0 <= A'_ij-A_ij <= L.
+
+All singleton and edge states starting strictly after p are unchanged. More sharply, if there exists an optimal original state witness whose path does not terminate at p, the increase in that state is at most one.
+
+Proof. Expanding the defining recurrence, an edge state is a minimum over increasing x-paths starting at its second endpoint (with first endpoint supplied as incoming edge); singleton has no incoming edge. A terminating witness p_0,...,p_k has value E_{p_k}−k plus the sum of t_{p_l} at cap turns (including a possible initial cap for an edge state). Path termination at any vertex is allowed. Deleting p only removes witness choices, retaining every path avoiding it with unchanged value; this gives monotonicity. Conversely choose an optimal original witness.
+
+If p does not occur, its value is unchanged. If p is an internal vertex, replace its two edges with their direct shortcut. The shortcut slope is a positive weighted average of the two old slopes. If p was a cup turn, each neighboring previously cup turn stays cup, so no new cap fee appears. If p was a cap turn, at most one previously cup neighboring turn can become cap: two such new turns would be consecutive cap turns on the shortcut path, forming an actual four-point cap, impossible. At path boundary there is of course at most one neighbor turn. The removed cap fee t_p covers any one new fee, since p is maximum-fee. Thus the sum of cap fees cannot increase and the loss of one edge increases witness value by at most one. This is valid for a supplied incoming edge as well, which is retained and not shortened.
+
+If p is the terminal vertex, stop the witness instead at its predecessor h (necessarily surviving). Pair legality for h<p with U_hp,C_hp>=1 gives E_p>=E_h−t_h+1, hence E_h−E_p+1<=t_h<=L. The old possible cap fee at h is removed, not increased. Thus terminating one edge earlier increases the witness value by at most L. Taking the minimum of the available new witnesses proves the bound. All states with starting endpoint after p have identical sets of increasing future witnesses, so are unchanged. The exceptional case of removing the only point has no surviving states.
+
+The bound L is sharp already at L=3 with a unique cost-four point: exact actual six-point integer GP example in verified.json has t=(3,1,2,2,3,4), E=(0,1,2,2,5,3), D=3, p=5. The singleton at index4 changes from lambda=2 to lambda'=5. Thus a universal one-row displacement assertion is false even with one high point. Internal witness shortcuts nevertheless have the stronger bound one.
+
+Independent exact controls use actual integer coordinates (including cusp stocks), explicit GP and no4cap checks, and varied legal canonical/slack labels. 10,903 actual stocks, 43,612 legal tables, 76,826 maximum-fee deletions; 567,331 singleton and 2,403,473 edge-state comparisons all pass. Gains of up to nine occur for large L. This is not a proof of the full weighted inequality; it gives finite bounded row displacement of a low-fee stock after arbitrary-cost single-high insertion, with no dependence on the removed fee.
