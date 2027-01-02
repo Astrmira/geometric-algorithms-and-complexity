@@ -1,0 +1,1 @@
+Root independently regenerated original full-M base SHA 0c5022f6... and extended cone base SHA 00dd15cd..., both exactly matching; independently evaluated 1,418,800 appended clauses on 200 actual physical stocks, all passed. No individual outer branch closure is claimed by this source-only packet. BDD closure uses the independently verified first17 near-full residual.
