@@ -811,3 +811,15 @@
 - [20270102-relative-realization-link-universality-two-shared-labels](./20270102-relative-realization-link-universality-two-shared-labels/)
 - [20270102-sector-arbitrary-b-single-wide-min-sharp](./20270102-sector-arbitrary-b-single-wide-min-sharp/)
 - [20270102-sector-initial-bank-full-first-column-sharp](./20270102-sector-initial-bank-full-first-column-sharp/)
+
+## 2027-01-02 — finite reductions, exact decoders, and sharp saturated subclasses
+
+- [20270102-actual-chain-max-ray-arithmetic-obstructions](./20270102-actual-chain-max-ray-arithmetic-obstructions/)
+- [20270102-common112-finite-frame-general-side-debt-role-census](./20270102-common112-finite-frame-general-side-debt-role-census/)
+- [20270102-common112-flexible-endpoint-side-debt](./20270102-common112-flexible-endpoint-side-debt/)
+- [20270102-common112-weighted-H-frame-finite-large-b-reduction](./20270102-common112-weighted-H-frame-finite-large-b-reduction/)
+- [20270102-ordinary-etv-split-box-deletion-decoder-downset-rigidity](./20270102-ordinary-etv-split-box-deletion-decoder-downset-rigidity/)
+- [20270102-sector-arbitrary-b-sharp-cap-only-census](./20270102-sector-arbitrary-b-sharp-cap-only-census/)
+- [20270102-two-carrier-antichain-tour-resource-upper](./20270102-two-carrier-antichain-tour-resource-upper/)
+- [20270102-two-carrier-run-compressed-link-resource](./20270102-two-carrier-run-compressed-link-resource/)
+- [20270102-two-direction-cup3-saturated-low-grid-sharp](./20270102-two-direction-cup3-saturated-low-grid-sharp/)
