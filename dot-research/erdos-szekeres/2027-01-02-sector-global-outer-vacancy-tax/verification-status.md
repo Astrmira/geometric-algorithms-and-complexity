@@ -1,0 +1,1 @@
+Root independently reviewed arbitrary missing outer start and full-width/full-height boundary comparisons and independently verified full actual and combinatorial JSON. Sharp scoped upper when only small/outer holes; quantitative general tax, not unrestricted sector closure.

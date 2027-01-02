@@ -1,0 +1,1 @@
+Root independently matched all exact native suffix legality controls. Smaller-budget reduction preserves the cost alphabet and implies all positive prefix debts for minimal-D counterexamples, not full max3 theorem.
