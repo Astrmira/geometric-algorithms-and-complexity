@@ -1,0 +1,13 @@
+# A high fullheight anchor forces an intervening low maximal-tail label
+
+Suppose the actual original sector a=2,b,d<=1,K>=b+2 has true convex bound<=K, and its unique nonwide fullheight W is high, h(W)=b. Suppose ordinary high height b-1 is absent from every high row (this holds when all lower ordinary high columns complete, while the top height-b-1 column is not complete only in the stronger fully absent case; here we assume the fully absent condition explicitly).
+
+Take any actual maximal Bcap of b edges starting W. Its first successor x has h(x)>=b-1 by its own suffix. Since W is nonwide, it could prepend any actual positive cap starting x, so h(x) cannot be b (would give b+1). Thus h(x)=b-1. It is a low label, by the assumed absence of high height b-1. Even without that absence assumption, the next conclusions apply whenever this x is low.
+
+Every original high label of actual height <=b-2 follows x. Otherwise its edge into the low x must be positive by caprank; being nonwide it could prepend x's (b-1)-Bcap and become a second nonwide fullheight, impossible. Thus W<x is followed only later by all ordinary high nodes of heights<=b-2.
+
+The positive W->x edge is necessarily non-R, since it points from higher incoming caprank to a low label. It therefore has a real incoming cup2 witness. Its exact prescribed incoming cap length is one: otherwise concatenate a cap of >=2 edges ending x with that last edge and x's true outgoing Bcap of b-1 edges. The incoming cap is entirely B because its last edge is B, and the joining turn into x's Bcap must cap due to the same incoming cup2 witness. This would give a prohibited Bcap of b+1 edges. In particular the full incoming secondheight at x is exactly one, also directly bounded by h(x)=b-1 and the incoming-cup2/Bcap concatenation. For every earlier a<W, the triangle a,W,x is cup (a cap would make the prescribed incoming cap length on W->x at least two).
+
+Finally no true Kcap can start x: W's positive L edge would prepend it. In particular if x lies in low S and has an actual low-ending b-edge cap starting there and ending at a completed ordinary matched R label, appending that completed high column would violate convex bound.
+
+This provides an exact low gap label between high W and all lower high labels, with h=b-1, incoming secondheight one, and a prescribed reverse-caprank incoming edge of exact cap rank one. It does not yet complete the high-W missing-highest-column redirection; x may be N or R and its earlier/later auxiliary low paths remain to be controlled.
