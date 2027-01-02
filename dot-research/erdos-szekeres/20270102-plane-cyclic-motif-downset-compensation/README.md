@@ -1,0 +1,1 @@
+The [abstract arbitrary-downset theorem](abstract-proof.md) and [physical strict-margin transfer](physical-transfer.md) are proved separately; the latter uses child actual plane bodies, not unrestricted count assumptions. T=0 only atomic or additional sign conditions; arbitrary thick T=0 not asserted. This is constructive inductive closure for one positive cyclic motif macro.
