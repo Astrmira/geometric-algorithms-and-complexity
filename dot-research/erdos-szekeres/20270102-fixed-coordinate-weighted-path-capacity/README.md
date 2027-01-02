@@ -1,0 +1,1 @@
+[Proof](proof.md), [unweighted graph construction](../20270102-fixed-coordinate-realization-complexes/proof.md). Root replay MATCH 266758 integer strict determinant checks. All flag complexes with their vertices as individual new labels are represented exactly. Arbitrary single-label complexes still conjectural.
