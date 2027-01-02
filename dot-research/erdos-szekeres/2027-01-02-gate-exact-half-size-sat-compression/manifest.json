@@ -1,0 +1,58 @@
+{
+  "title": "Exact half-size opposite-gate free-label SAT compression by mixed ranks and unique outer switches",
+  "files": {
+    "proof.md": {
+      "bytes": 18767,
+      "sha256": "a127fdaa79177162f8434b8f2230c1f50f2b8dd5f11ae14713940ea16f83dab4"
+    },
+    "build.py": {
+      "bytes": 9287,
+      "sha256": "6747b291a661dc5dd8f76f56791ff357f7a956f30adcefeed1fbf0feff2d156d"
+    },
+    "geometry.py": {
+      "bytes": 5790,
+      "sha256": "0806fa3421d0fa96195cdfd844c78c23e45e5207371225ef7d4ac2753eab7946"
+    },
+    "solve.py": {
+      "bytes": 1802,
+      "sha256": "9440ada732e77b811514d4778966b30bf5111ee56372bc231a58a600a4941fca"
+    },
+    "verify_fixed.py": {
+      "bytes": 2580,
+      "sha256": "09c8c80f9a317a911d219cba4974d917bef78aea655086759f4e02ab49e9fab4"
+    },
+    "check_reduction.py": {
+      "bytes": 6960,
+      "sha256": "3e178c43137f7f17f2eb746e341d3e9481d0249f8a03468975166b4eb44c195e"
+    },
+    "raw-stocks.json": {
+      "bytes": 301837,
+      "sha256": "ae938ca3a39e14d4d37ed0a0531fb615612d1c35d2b3c9e55d09512124169373"
+    },
+    "depth10.json": {
+      "bytes": 10435,
+      "sha256": "2baa4d390bf1010442139f2e0223eef1f53ffde4febd7344355b90298e3279b9"
+    },
+    "reduction-result.json": {
+      "bytes": 9879,
+      "sha256": "2283eacfcc748baf3027a786e4b4c825bafc58c5586b7c08c1f79a0dffb57512"
+    },
+    "fixed26.json": {
+      "bytes": 59352,
+      "sha256": "28f5d502b5fa6582c1d373da8ae1312538c7e3d42a38f66371afbeeffbcaceb9"
+    },
+    "fixed26.model.json": {
+      "bytes": 133400,
+      "sha256": "43304f1b463e21faa5027101b2b26b8cde85c854f3690049dc10bce2e09cbf8f"
+    }
+  },
+  "fixed26_cnf_sha256": "d9ab814aab25fc3a7e2fd3451a40e1108ebf45b5bc30428adec3bde31f426551",
+  "free27_cnf_sha256": "d201918adc0060a17a62ddb4b821af2a69e1b7802de2ef8c0e468b1e86503b52",
+  "original_free27_cnf_sha256": "2a1f9e71ae4781ff1e81ae040b8e1f1d769c0402b1bd06119155b68eb5cbaefb",
+  "depends": [
+    "20cb91ec48b6abd4c64c29a971ff58e973c7102bb804e4d9ebaf27e2d6e695d8",
+    "8d70a450b959a02ead829d34dffdd2086a05e725e71955b7ac66b17ae749fd9f"
+  ],
+  "scope": "Projection equivalence for all n, actual fixed26 control, no free27 solver outcome or geometric stretchability claim",
+  "replay": "python check_reduction.py && python verify_fixed.py"
+}
