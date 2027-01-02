@@ -1,0 +1,17 @@
+# A nonwide maxcap source can replace the fullheight anchor in the lower-cup test
+
+This is an additional exact transfer tool for the remaining no-fullheight case.
+
+Work in the original signed sector a=2,b,d<=1,K>=b+2 and true convex bound<=K. Let x be any nonwide actual source of a genuine K-vertex ordinary cap, and suppose x has no C successor. For any other actual Kcap from source s to a top q with x<q, avoiding x, if
+
+    c(s)-1+h(q)>=b-1,
+
+then a true convex K+1 subset exists (contradiction). Thus such an x acts as a “pseudo-anchor” for all mixed-laced caps avoiding it with later endpoint. It need not have actual Bheight b.
+
+Proof: if s follows x, its edge from x is positive (no C successor) and L (nonwide), so prepends the genuine Kcap and contradicts the original bound. Otherwise s precedes x. If s.y>x.y, triangle s,x,q is C-B cup, because x.y<q.y by no C successor. If s.y<x.y, the edge s->x is positive. It cannot be L, because x is the source of an actual Kcap and L would prepend s to that cap. Therefore s->x supports an actual outgoing ordinary two-edge cup. Its first edge is positive, hence both edges in that cup are B (B-C would be cap). Consequently s is wide, has no C predecessor, and every actual incoming cap into s is B-only. Further every earlier edge into s->x must turn cap because a cup would concatenate the outgoing two-edge cup to a four-point cup. This proves prescribed Bcap(s,x)<=b-(c(s)-1). Meanwhile x->q is positive and L (x nonwide), and prepends the actual h(q)-edge Bcap at q. If s,x,q were cap we could extend the Bcap beginning s->x to length h(q)+2, exceeding b-(c(s)-1) under the lacing inequality. Hence s,x,q is a strict cup and adds x as a real lower vertex to the chosen Kcap.
+
+The key distinction from an arbitrary height-(b-1) point is that s->x cannot universally prepend because x is already the actual source of a maximal cap. This supplies the outgoing cup2 witness that a fullheight anchor previously supplied by the Bcap bound.
+
+Additional low first-step gate: if x itself belongs to R={c=b+1}, then no genuine Kcap starting x can have its first successor z1 in N={c<=b}, provided all its final top endpoints considered follow x (automatic for a cap). Write z2 for its next vertex, and let a',a be the final two predecessors on a genuine maximal incoming cap ending x. Such a cap exists since b>=2. The incoming prefix ending a has length b-1. If a,z1,z2 were cup, then a',a,z1 cannot be cup (four-cup), so appending z1 to the actual incoming prefix ending a gives its c>=b+1, contradiction. Otherwise a,z1,z2 is cap and replacing x by a in the given Kcap preserves all later turns. Its new source a has c(a)-1>=b-1 and thus satisfies the pseudo-anchor lacing condition regardless of its terminal height. The true lowercup contradiction follows.
+
+This transfer applies to the residual of no-anchor-filtered-tail-source-sign-gate.md if a filtered ordinary tail defect creates an actual Kcap from x=R_(b-1) and x has no C successors. Then x becomes such a pseudo-anchor preceding all original highs. One still needs a mixed-laced cap avoiding x, and ordinary lacing plus filtered outgoing cap bounds does not automatically provide it when x's own high column is incomplete. No complete sector assertion is claimed from this lemma alone.
