@@ -538,3 +538,17 @@
 - [低费中性行跨锚与指数携带组部分机制](./2027-01-02-no4cap-neutral-dense-row-crossings/)
 - [late高收费组完整分段不重叠半单位偿还](./2027-01-02-no4cap-tight-segment-high-charge/)
 - [实际同侧五方向反例，全部31缩球子集条件仍不足，混合定理无损](./2027-01-02-same-side-five-joint-unbounded-counter/)
+
+
+## 10:15 增补
+
+- [中央h3亏额7双外点证明投影排除14690新类](./2027-01-02-central-h3-d7m2-proof-projection/)
+- [最早局部全权重补偿反例](./2027-01-02-copoint-earliest-block-shift-local-tax-counter/)
+- [Monge支撑角任意规模单位插入正定理](./2027-01-02-copoint-earliest-unit-insertion-monge-corner/)
+- [中央h3亏额7双外点完整必要前沿](./2027-01-02-d1-central-h3-deficit7-m2-frontier/)
+- [中央h3亏额7满源汇427镜像类全闭](./2027-01-02-d1-central-h3-deficit7-m2-fullsource-complete/)
+- [B跨越至超满低行门控支付](./2027-01-02-no4cap-crossing-overfull-gate/)
+- [tight传播低行3/4亏额](./2027-01-02-no4cap-tight-propagating-threequarter/)
+- [32标签抽象避七、任8内点实化](./2027-01-02-opposite-gate-32-abstract-no-seven-local-eight/)
+- [同侧角序区间局部球交修复](./2027-01-02-same-side-angular-interval-rank-two/)
+- [混合非外双孔饱和重复类闭合](./2027-01-02-sector-mixed-nonouter-saturated-two-hole/)
