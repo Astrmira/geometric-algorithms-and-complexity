@@ -1,0 +1,1 @@
+[Proof](proof.md). Root exact replay MATCH 500 stocks, 6456 actual unit roots, 84221 local/macro pairs, 880 maximal boxes. One-sided safe upper contraction proves equivalence of universal unit and all-real-weight plane count; no reverse lift, no universal inequality claimed.

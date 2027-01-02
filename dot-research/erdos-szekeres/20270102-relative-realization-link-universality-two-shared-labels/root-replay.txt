@@ -1,0 +1,103 @@
+{
+  "base": {
+    "Y0": [
+      "7",
+      "-14"
+    ],
+    "Y_u": [
+      "-15",
+      "46"
+    ],
+    "Y_v": [
+      "-10",
+      "28"
+    ],
+    "Y_uu": [
+      "85",
+      "-262"
+    ],
+    "jacobian": 40,
+    "signed_curvature_numerator": 20
+  },
+  "old": 72,
+  "new": 5,
+  "virtual_full_triples": 73150,
+  "facet_triples": [
+    70300,
+    70300,
+    70300
+  ],
+  "node_u_radius": "1/100000000",
+  "proofs": [
+    {
+      "label": 0,
+      "uniform_y_error_x": 2.5232928353458976e-20,
+      "uniform_y_error_y": 6.308364393967125e-20,
+      "gap_bernstein_max_display": [
+        -5.439730773142281e-23,
+        -1.6669246223345493e-24
+      ],
+      "selector_bernstein_max_display": [
+        [
+          2,
+          -1.1303117454283147e-30
+        ]
+      ]
+    },
+    {
+      "label": 1,
+      "uniform_y_error_x": 2.4616047306727185e-20,
+      "uniform_y_error_y": 6.264693179340537e-20,
+      "gap_bernstein_max_display": [
+        -1.4238073684848745e-23,
+        -1.7255772427779183e-23
+      ],
+      "selector_bernstein_max_display": [
+        [
+          1,
+          -1.343965168609534e-30
+        ]
+      ]
+    },
+    {
+      "label": 2,
+      "uniform_y_error_x": 2.6064264427809227e-20,
+      "uniform_y_error_y": 6.332799146570183e-20,
+      "gap_bernstein_max_display": [
+        -1.357350191343319e-23,
+        -5.547388534838263e-24
+      ],
+      "selector_bernstein_max_display": [
+        [
+          0,
+          -8.634282743541249e-31
+        ]
+      ]
+    }
+  ],
+  "link_faces": [
+    [],
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}
+MATCH exact two-carrier link full target, facets, all gaps and disallowed states
