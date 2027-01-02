@@ -1,0 +1,1 @@
+Both original and independent exact BigInt replay MATCH final integer geometry, 364 strict triples, min determinant2423053, 16383 nonempty subsets, chi5, complete column bank; hole320, doubles110,220 and only missing middle210. Thus d−m=1 itself sharp in two-double branch. No violation of established sole-hole count or original ES.
