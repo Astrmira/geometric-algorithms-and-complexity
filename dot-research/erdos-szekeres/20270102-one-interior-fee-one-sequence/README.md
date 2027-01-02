@@ -1,0 +1,3 @@
+# One actual interior point, cost one
+
+The theorem is proved by the geometrical steps of `original-draft.md` together with the mandatory replacement actual-slack propagation in `proof-correction.md`. This is not an unrestricted positive-cost interior theorem. Exact controls are in `../20270102-all-interior-zero-cost-sequence/verify.js` and its `results.json`. The prior scope note correctly marked the original draft as unproved at the time; this correction supplies the missing argument.
