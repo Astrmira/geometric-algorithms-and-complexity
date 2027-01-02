@@ -1,0 +1,3 @@
+MATCH exact split lift old29 strict unit GP rows, new31 strict unit rows; 58/62 determinants each side
+MATCH A/B row assignment Counter({'unchanged': 15, 'A': 10, 'B': 4, 'transfer': 2}) A-layer residual {(2, 5): -1, (4, 5): 1, (5, 8): 1, (2, 8): -1} transfer edges [((2, 5), (4, 5), 1), ((2, 8), (5, 8), 1)]
+MATCH exact determinant-ratio compositional circuit lift

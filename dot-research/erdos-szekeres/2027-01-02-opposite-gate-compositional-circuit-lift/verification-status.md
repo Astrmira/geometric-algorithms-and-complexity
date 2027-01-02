@@ -1,0 +1,1 @@
+Root independent standard-library replay passed. Exact 29→31 unit-row parent/child certificates and two transfer edges match; no longer hierarchy or deletion minimality follows from the flow criterion alone. The already verified 12-label deletion witnesses are in the six-inner sibling packet.
