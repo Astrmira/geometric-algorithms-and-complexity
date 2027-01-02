@@ -1,0 +1,330 @@
+# Tight virtual crop and general supplier merge; mixed-rank chain matching
+
+Unit scope throughout. The previously proved virtual sequence
+interval-profile dominance, four rank trims, exact reverse
+rank injection, and canonical pair coloring criterion are
+used as tools. This final packet removes shape/order restrictions from both
+the parent COLORING step and mandatory-full growth certificate
+for tight virtual suppliers. Non-tight suppliers remain open. The final section
+also removes tightness for a separate rank-slot matching fact.
+
+## 1. Exact tight virtual rectangular cropping
+
+Let σ be an interval-profile dominated virtual sequence,
+with pair body Dσ and length exactly |Dσ|. Its beginning
+(reverse) rank pairs (p_i,q_i) therefore biject to Dσ.
+
+For nonnegative integer bounds W,H, retain precisely the
+roots whose reverse ranks p_i≤W and q_i≤H (an unbounded
+side can be left unrestricted). The retained number is the
+exact cell count of Dσ∩([W]×[H]). Any decreasing subsequence
+of retained roots has strictly decreasing p_i, so has length
+at most W. Any increasing subsequence has strictly decreasing
+q_i, thus length at most H. The pair projection of the
+retained subsequence is contained both in the original Dσ
+and in that W×H rectangular cutoff, by monotonicity and the
+width/height bounds. The ordinary reverse-rank injection
+gives at least as many cells as retained roots. Equality
+of these counts forces its pair body to equal the entire
+cropped diagram, and it remains tight. Subsequencing
+preserves interval-profile dominance and actual F ordering.
+This proves arbitrary single-axis or rectangular cropping.
+
+## 2. Parent coloring with arbitrary tight virtual suppliers
+
+Suppose a reverse F0-tree node x has child stocks B_j, each
+with a legal local restricted-list coloring and used color
+set U_j. Suppose there is an interval-profile dominated
+tight virtual sequence σ_j of actual B_j roots with pair
+body D_j containing U_j. These are hypotheses on the
+suppliers, not an assertion about every possible tree.
+
+There is NO restriction on the shapes of the D_j, on their
+actual d interval order, or on the parent's d value.
+
+**Theorem.** The full subtree at x always admits legal
+restricted-list pair coloring. If it is mandatory-full,
+it admits the full virtual interval growth certificate
+(therefore every additional dominating root strictly
+increases its pair body), with no further shape or d-order
+restriction.
+
+Proof. Child colors have no cross F0 conflicts and remain
+legal in their unchanged local lists. Their d intervals are
+strictly separated by the previously proved F-connected
+subtree separation theorem. Let S be the child union.
+
+If D12(S) has a cell outside M, the parent can simply
+take that color: it is a true cell of D12(S+x), and all
+child colors lie in M. This proves coloring in this case.
+
+Otherwise D12(S)=M, since every virtual D_j is contained
+in its actual child's pair projection. Choose a supplier
+child for every coordinatewise maximal cell of M, taking
+any supplier when there are ties. Distinct maximal cells
+have distinct widths and heights, ordered by increasing
+width and strictly decreasing height. For two maximal
+cells u=(w,h) and v=(w',h') with w>w' (h<h'), if u's
+supplier is below v's supplier in d, their true role1
+and role2 chains of lengths w and h' respectively are
+compatible at the gap of the separated child intervals.
+The NE corner (w,h') then belongs to D12(S) but not M:
+any cell in M weakly dominating it would contradict the
+maximality of u and v. This is impossible when D12(S)=M.
+Hence in increasing child d order every child's supplied
+maximal widths are strictly before all widths supplied
+by subsequent children. Supplier blocks are contiguous.
+
+Ignore children with no assigned maximal cell. For each
+remaining child let W_j be its largest assigned maximal
+width, and crop its original virtual sequence to p≤W_j
+by Section 1. This retains a tight pair profile D'_j
+of width exactly W_j, preserving every maximal cell
+assigned to it. The union of all cropped profiles is still
+M: each original maximal cell is retained, and every
+profile is a downset contained in M.
+
+Now process the remaining children in increasing d order.
+Their widths W_j strictly increase. At any step every cell
+of D'_j with y≤previous largest width W_prev is already
+covered by the earlier cropped-profile union. To see this,
+dominate that cell by a global maximal cell of M. If its
+supplier has already been used, its retained rectangle
+covers the cell. Otherwise the maximal cell's width exceeds
+W_prev and its height is strictly lower than the earlier
+maximal cell of width W_prev. As y≤W_prev, that earlier
+retained rectangle covers it instead. Thus the newly
+added cells are exactly the right strip y>W_prev.
+
+The ordered-strip rank-trim merge theorem now applies
+to these cropped tight virtual sequences. In each step
+the new stock is wholly above the old sequence in d, and
+LDS-starting rank trim >W_prev retains exactly the new
+right-strip cell count. Its interval-profile dominance is
+preserved and the width is updated to W_j. Accumulated
+virtual length is therefore exactly |M|.
+
+Append the parent x in virtual order; interval-profile
+dominance is preserved for an arbitrary inside or outside
+d. The virtual pair body then has at least |M|+1 cells
+and lies in the actual D12(S+x). All child used colors
+are in M, so choose a new color outside M for the parent.
+This proves coloring in the no-cross case.
+
+Moreover if the parent is mandatory-full, the legal
+coloring just constructed uses all actual pair cells,
+and uses at most |M|+1 distinct colors. The virtual
+length is |M|+1 and cannot exceed actual pair-body area.
+Thus equality holds, giving the full virtual certificate. ∎
+
+## 3. Full resolution of the one-cross-cell mandatory growth case
+
+Continue the supplier notation of Section 2 and assume full
+parent T=S+x is mandatory-full. Its existing legal coloring
+uses all actual pair cells and uses at most |M|+1 distinct
+colors (all child colors in M and one parent color).
+Thus |D12(T)|≤|M|+1.
+
+If the pre-parent actual pair body D12(S) has at least two
+cells outside M, this contradicts that bound. The case
+D12(S)=M is already settled by Section 2. Otherwise
+D12(S)\M consists of exactly one cell c, and necessarily
+
+                 D12(T)=M∪{c}.                              (3)
+
+Choose one actual virtual supplier for every maximal cell
+of M as in Section 2. If the selected suppliers have no
+cross inversion, the ordered strip construction there
+still applies: it used equality D12(S)=M only to deduce
+that order, and does not otherwise need it. Hence we may
+assume there is a cross inversion of selected maximal
+corners.
+
+Every inverted pair gives a distinct absent NE cell
+belonging to D12(S). Distinctness follows because all
+maximal widths are distinct, as are all maximal heights.
+Thus there is exactly one inversion. Its two corners are
+adjacent in Pareto width order: any maximal corner with
+intermediate width would create another inversion with
+one endpoint, according to its supplier d order (including
+if it came from the same supplier as one endpoint).
+If the inverted width and height differences were larger
+than one in either dimension, their whole positive notch
+rectangle of size (width difference)×(height difference)
+would give multiple missing cells: the corners are adjacent,
+so all cells in this notch lie outside M and inside the
+compatible cross rectangle. By (3) the differences are
+both exactly one. Write the pair as
+
+    a=(w+1,h) in lower-d supplier A,
+    b=(w,h+1) in higher-d supplier B,
+    c=(w+1,h+1).
+
+Here A and B are distinct child stocks, with strictly
+separated complete actual d intervals.
+
+The decisive extra observation uses the ACTUAL parent x,
+not a second virtual supplier. Consider ANY selected
+maximal cell v of M, from a child whose complete actual
+d interval excludes d_x. The earlier whole-stock
+outside shift gives v+(1,0) if x is below that child's
+d range, or v+(0,1) if x is above. This shifted cell is
+in the actual D12(T) and is outside M by maximality.
+Equation (3) forces it to equal c. Only the two cells
+a,b just displayed can shift by one coordinate to c.
+Hence EVERY other selected maximal corner of M must
+belong to the unique possible child Y whose d interval
+contains d_x.
+
+If no other maximal corner exists, crop the suppliers
+A,B to their exact rectangles [w+1]×[h] and [w]×[h+1].
+They are tight virtual sequences by Section 1; their
+rectangles cover all of M. Start from either full rectangle
+and use the two-sided trim with the other. The retained
+root count is at least the second profile's area outside
+the first bounding rectangle, by the previously proved
+two-sided tight trimming lemma. Since the base rectangle
+has no holes, the resulting interval-dominated virtual
+length is at least |M|.
+
+If other maximal corners exist, Y therefore exists.
+It must be either A or B. In fact if Y were neither,
+the outside shift of a to c would have to be vertical,
+forcing d_x above the entire A interval; the shift of
+b would have to be horizontal, forcing d_x below the
+entire B interval. The child Y's whole interval would
+then lie strictly between those of A and B, by subtree
+separation. Any maximal corner supplied by Y and
+distinct from a,b gives another cross inversion: to
+avoid one against A it would have to have width greater
+than w+1, and to avoid one against B it would have to
+have width less than w. That is impossible.
+
+Consequently all selected maximal corners except possibly
+the swapped corner of the other child are supplied by
+Y. Let R be the rectangle of the one corner supplied by
+that other child. Crop that child's original tight virtual
+sequence to precisely R by Section 1. The union of this
+full rectangle with Y's own full original virtual diagram
+is exactly M, because it contains every selected global
+maximal corner and both profiles lie in M.
+
+Start from the tightly cropped rectangular virtual
+sequence R. Its old bounding box is exactly R. Merge
+Y's arbitrary-shape, tight virtual sequence using the
+two-sided rank trim, in whichever d direction the
+separated child intervals require. The retained count
+is at least the number of cells of Y's profile outside R.
+Thus the interval-profile dominated merged length is
+at least |R|+|D_Y\R|=|M|. It uses only actual roots of
+the two supplying children, whose cross F0 comparisons
+are absent; disregarding all other child branches
+does not reduce its validity in the enlarged host.
+
+In every case append x to this virtual sequence. The
+previous interval-profile extension argument proves
+dominance for all d intervals even at an inside value
+of x. The resulting virtual length is at least |M|+1;
+its pair body has at least that many cells and is
+contained in the true D12(T). Equation (3) makes the
+length exactly |D12(T)|, giving the full virtual
+growth certificate. Hence any additional F-dominating
+root strictly enlarges the true pair body.
+
+This completes the general tight supplier theorem,
+covering arbitrary mixed nonrectangular virtual profiles,
+arbitrary separated child d order, and any actual
+inside parent. The assumptions that each supplying child
+has a tight interval-profile dominated virtual sequence
+covering its used local colors remain explicit.
+No general theorem for arbitrary non-tight suppliers
+or all reverse trees is asserted yet.
+
+## 4. Mixed beginning/ending rank slots for arbitrary single F-chain
+
+This independent lemma does not require a tight virtual
+profile and may be useful in replacing that hypothesis.
+
+Let P=(x_1,...,x_n) be an actual F0-chain in its increasing
+F order. Define mixed rank slots
+
+   R_i=(p_i,f_i),
+
+where p_i is longest decreasing-d subsequence beginning at
+i, and f_i is longest increasing-d subsequence ENDING at i.
+They are distinct. Indeed for i<j a decrease gives p_i>p_j,
+while an increase gives f_i<f_j. (A root is not required
+to occupy the mixed slot itself in the true pair body.)
+
+**Lemma.** There exists a legal restricted-list coloring
+for this whole chain, using n distinct pair cells U, plus
+an injective matching of those used cells to the actual
+mixed slots R_i such that every used cell is coordinatewise
+≤ its matched slot. One can also choose the used set U
+to be a downset. The analogous result holds for mixed
+(LDS-ending,LIS-starting) slots.
+
+Proof. For any scalar-d permutation sequence, roots with
+the same decreasing-start rank p form an increasing
+subsequence in original order. If there are k such roots,
+label their occurrences j=1,...,k and assign the artificial
+compressed pairs (p,j). They are distinct, and coordinatewise
+≤ the corresponding mixed slots since the forward
+increasing rank is at least that occurrence position.
+All these pairs are true pair-body cells: at the first
+root of that p-row the decreasing-start chain of length
+p has maximum d at that root, and the complete increasing
+row of length k has minimum d there. They are compatible
+at that very shared d. Thus the whole row [p]×[k] lies
+in the actual pair projection.
+
+Apply this row compression to any prefix X_i of P. Its
+i compressed cells lie in D12(X_i); they admit a matching
+to i full-chain mixed slots, because both corresponding
+rank values weakly increase on adding the later roots
+(the ending rank in fact stays unchanged). Now form a
+bipartite graph of ALL degree cells in D12(P) on the left,
+all full rank slots on the right, with an edge when the
+cell is coordinatewise dominated by a slot. Each prefix
+left domain D12(X_i) has a matching of size at least i
+by the argument just given.
+
+Build colors in increasing F-chain order. Previously
+chosen cells lie in the next prefix domain by monotonicity
+and have a matching to distinct full slots. The next
+domain has a matching one larger, so the standard finite
+augmenting-path property extends the current matching
+by one, starting at an unchosen left cell and leaving all
+previous chosen left cells matched. Use that new cell as
+the next root's color. This gives the required nested-list
+coloring and end-state matching. If its used set is not
+a downset, replace an occupied color by any unoccupied
+smaller cell under it. List membership and slot dominance
+remain valid, and different colors are still different.
+The sum of coordinates decreases strictly, so repeatedly
+doing this terminates in a downset.
+
+For the dual mixed slots group roots by LIS-start rank:
+each such row in the transposed coordinate system is
+decreasing in original order; its occurrence count is
+bounded by its forward decreasing rank. At the first
+row root (largest d) the row's decreasing chain and its
+increasing successor chain are compatible. The identical
+prefix matching argument applies. ∎
+
+The two-sided rank trim theorem's selected subsequence
+for a new high-d sequence actually retains EVERY root
+with p_start>old W OR f_end>old H, regardless of tightness:
+choose the earliest low-p forward-high root and use the
+same strict comparison argument as before. The tightness
+hypothesis of that theorem was needed only to convert
+this retained cardinality into the virtual pair-profile's
+outside-rectangle AREA. The present lemma instead matches
+each used color of an arbitrary actual F-chain to a mixed
+slot. In particular every used color lying outside the
+old bounding box can have its matched root retained
+by the two-sided trim (using the appropriate dual for a
+low-d child). A simultaneous invariant preserving those
+mixed-slot matchings after arbitrary repeated merges is
+not yet proved; this is a concrete new bridge, not a
+full non-tight child composition theorem.

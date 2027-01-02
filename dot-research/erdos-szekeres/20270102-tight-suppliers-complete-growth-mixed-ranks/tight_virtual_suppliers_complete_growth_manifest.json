@@ -1,0 +1,32 @@
+{
+  "excluded_superseded_draft": [
+    "tight_profile_crop_and_mixed_rank_matching.txt"
+  ],
+  "files": {
+    "single_cross_mixed_growth_native.py": {
+      "bytes": 16958,
+      "sha256": "dd0c62a37a7a58f5ff63ff71c6c13a46af7c355d904bda6c3fe921ecd5289355"
+    },
+    "single_cross_mixed_growth_native_result.txt": {
+      "bytes": 183,
+      "sha256": "d06edbed7532860ec30d6e7a542ebe6f4adb6f771a14517c99e5add08ab20183"
+    },
+    "tight_profile_crop_and_mixed_rank_matching_native.py": {
+      "bytes": 18096,
+      "sha256": "bf9a6f960baf03282933ecbe6231b010211248cd3a36655042bb9612f1f52934"
+    },
+    "tight_profile_crop_and_mixed_rank_matching_native_result.txt": {
+      "bytes": 349,
+      "sha256": "7568357c72caf65915f2f897e25d69edc1c16ac01d368c994b808f7e7b8e6b31"
+    },
+    "tight_virtual_suppliers_complete_growth_and_mixed_ranks_final.txt": {
+      "bytes": 15632,
+      "sha256": "a5fc7782d615b17071cc01c37d227c9101bc9ddba5f8b7167e788d4695f38b75"
+    }
+  },
+  "replay": [
+    "python tight_profile_crop_and_mixed_rank_matching_native.py",
+    "python single_cross_mixed_growth_native.py"
+  ],
+  "scope": "arbitrary shape/order tight virtual child suppliers: full parent coloring and mandatory-full interval growth certificate; exact tight crop; arbitrary single F-chain mixed-rank compatible coloring; non-tight general tree open"
+}
