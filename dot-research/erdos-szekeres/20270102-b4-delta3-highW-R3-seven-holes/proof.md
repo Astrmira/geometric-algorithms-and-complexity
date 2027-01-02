@@ -1,0 +1,41 @@
+# b4 delta3 high fullheight, R3/N9: seven of eight N-hole signatures closed
+
+Use original a=2,b=4,d<=1,K>=6, true convex bound<=K, |S|=12 (delta3), high fullheight W, and R={c=5} of size three. N has nine labels, one missing ordinary outgoing type. A hypothesized overage forces complete ordinary heights0,1,2 (height3 cannot complete in presence of high W). R consists of three distinct ordinary heights in0,...,3, since W is already high. Thus at least two of the matching heights belong to0,1,2.
+
+An actual low four-edge cap ending a matched h<=2, avoiding the high W and with original source rank>=3-h, extends along its true complete high C column and is contradicted by the original fullheight anchor lowercup theorem. All earlier vertices of the prefixes below are low. Any target R0, if present, is the last point in original low S (no B successor since h=0, and no low C successor since it would append a c=5 cap).
+
+## 1. Four earlier one-hole prefix packets and Q2 hole
+
+For missing (2,2),(3,1),(3,2),(3,3), the already frozen true N prefix constructions give at least two of 0,1,2 qualified whenever their low matches exist, regardless of which other heights occupy R. Those constructions and their certified source ranks use only the selected R height's actual rank and Bheight and N's witnesses, as explicitly listed in b4-low-anchor-four-row-and-five-row-structural-extension.md §1. Since at least two of those three ordinary heights match, one qualifying target exists. This uses only their local prefix sections, not the subsequent R4-only order deductions.
+
+For missing Q2=(2,1), all four source types A3,A2,A1,U=L3 and N types Z=(2,2),L2,Q1,L1,L0 are present. In the earlier low-W missing-Q2 proof (§1 of b4-lowW-R4-missing-Q2-or-L2-complete.md), the true B ladder witnesses gave I_P(L0)=(3,3), I_P(L1)=(3,2), and an actual U-origin qualifying cap to R0 whenever matched. Thus R0 match closes immediately. Otherwise R={3,2,1}. The cap A2,Z,Q1,L1 has source rank>=1. If L1 precedes R2, its edge into R2 universally appends since I(R2).second<=2, contradicting completion of height2. Otherwise I(R2).second=1 by rank separation against L1 and strict increase from R3. If L0 precedes R1, the true U ladder qualifies at height1 by I(L0).second3 append. Otherwise I(R1).second=2 and L1 precedes R1 by equality, with R edge. If A1<Z, its true A1,Z,Q1,L1 cap qualifies at height1. If Z<A1, use the same actual three subcases as in the earlier missing-Q2 proof: Q1<L2 gives A2,Z,Q1,L2; if L2<Q1 and A1->L2 has outgoing cup rank1 then A1,L2,Q1,L1 qualifies at height1; otherwise A2,Z,A1,L2. In either L2-prefix alternative, I(L2).second=1 by the A1,U,L2 incoming cup witness and strict separation from full I(L1)=(3,2); therefore L2 precedes R2 and appends, source A2 rank>=1. These proofs do not require low W in R: the necessary k2>=1 and k1>=2 follow in this branch directly from R3,R2,R1's actual incoming secondheight order.
+
+## 2. Missing L2
+
+Retain U=(3,0), Q2,Q1,L1,L0 and all higher source types A_i. As before U<Q2 by its actual maximal N outgoing cap obligation, else its only three later candidates Q1,L1,L0 fail as a cup. Thus U,Q2,Q1,L0 and U,Q2,Q1,L1 are real maximal N caps from U of rank>=3. Write I_P(L0)=(3,t0), I_P(L1)=(3,t1), with t0>=2, t1>=1 and t1<t0<=3. These follow from the real cap U,L1,L0 sharing last edge with cup Q1,L1,L0, and the real cup A1,U,L1 together with the displayed maxcap to L1. The edge U->L1 and L1->L0 each support incoming cup2.
+
+If both R1 and R0 match, we close by their actual order:
+- If L0 precedes R1 and its edge R, append the U cap to L0. If non-R, the true U,L1,L0,R1,R0 chain is cap (onecolumn first pair; incoming cup2 on L1->L0 and L0->R1 for last turns). U qualifies at completed height0.
+- If R1 precedes L0 but L1 precedes R1, then if L1->R1 R use the U cap to L1 and qualify at height1; otherwise U,L1,R1,L0,R0 is cap by incoming cup2 on U->L1, L1->R1, R1->L0 (the last is reverse original caprank). U qualifies at height0.
+- If R1 precedes L1, then some earlier R_j exists in this three-label row (j=2 or3), and R_j,R1,L1,L0,R0 is a true four-edge cap: same-c R_j->R1 L, reverse caprank R1->L1 is positive L, then L1->L0 incoming cup2 forces the last turn cap. The source R_j incoming rank4 qualifies at height0.
+
+These all avoid the high W.
+
+If R1 or R0 is absent, R2 matches. If L0 precedes R2 then t0>=I(R2).second (<=2) and its edge R, good. Otherwise consider actual order of L1 vs R2. If L1 precedes R2 with R edge, use the U cap to L1. If L1 precedes R2 but non-R, then I(R2).second>t1>=1, hence k2=2,t1=1,t0=3. If R0 matches, U,L1,R2,L0,R0 is a true cap by incoming cup2 on U->L1, L1->R2 and the reverse R2->L0, qualifying height0. If R0 absent, R1 matches and k1>=3; equality with t0=3 forces L0 before R1 and R edge. If R2 precedes L1, then k2<t1<t0<=3. If R0 matches and R1 absent, R3 must match (three row labels), hence k2>=1, so k2=1,t1=2,t0=3. But then R={3,2,0}; the actual R3,R2,L1,L0,R0 chain is cap by same-row L, reverse positive L and incoming cup2 on L1->L0. Source R3 qualifies. If instead R0 absent, R={3,2,1}, so k2>=1 and again k2=1,t1=2,t0=3. If L0 precedes R1 append its U cap; otherwise k1<t0=3 and k1>k2=1 force k1=2, making L1 precede R1 with R edge. Both use rank>=3. This completes missing L2.
+
+## 3. Missing U=(3,0)
+
+Use the three actual maximal N caps A1,Q2,Q1,L0; A1,Q2,Q1,L1; and A2,Z,Q2,L2, with incoming source ranks at least2,2,1 respectively. L2 itself has original incoming rank3. All of L2,L1,L0 have first incoming height3, so their actual second heights satisfy 0<=t2<t1<t0<=3 and t0>=2 (cup Q1,L1,L0 and cap L2,L1,L0). Real incoming cup2 witnesses exist on L2->L1 (Q2,L2,L1) and L1->L0 (Q1,L1,L0).
+
+If R2 matches and L0 precedes it, append the A1 cap to L0 by t0>=k2. Otherwise R2 before L0 gives k2<t0.
+* If L1 precedes R2 with R edge, use the A1 cap to L1. If non-R, k2>t1>=1 gives k2=2,t1=1,t0=3. When R0 matches, real L2,L1,R2,L0,R0 is cap by the actual incoming cup2 witnesses on L2->L1, non-R L1->R2, reverse R2->L0. Source L2 incoming rank3 qualifies at height0. If R0 absent, R1 matches and k1>=3; equality forces L0 before R1 and R append from A1.
+* If R2 precedes L1 and also precedes L2, the chain R2,L2,L1,L0,R0 is cap if R0 matches (reverse positive L and the L1->L0 incoming cup2 witness). Its source R2 rank4 qualifies height0. If R0 absent, R3 is matched, so k2>=1, while t2<t1<t0<=3 forces t2<=1; a reverse R2->L2 cannot have new incoming cup2 cell, impossible.
+* If R2 precedes L1 but L2 precedes R2, use A2's cap to L2 if its edge is R. Otherwise k2>t2 and k2<t1<t0<=3 give k2=1,t1=2,t0=3,t2=0. If R0 matches, L2,R2,L1,L0,R0 is cap by incoming cup2 on the first non-R, second reverse and penultimate witnessed edges. If R0 absent, R1 matches; use L0 before R1 with R append or else k1=2 by separation with later L0, making L1 before R1 with R append. A1 source qualifies at h1.
+
+If R2 does not match, R3,R1,R0 all match. If L0 precedes R1, append A1 cap to L0 if R, else append R1,R0 to L2,L1,L0 using the two successive incoming cup2 joins exactly as in b4-lowW-R4-missing-U-complete.md. If R1 precedes L1, the true R3,R1,L1,L0,R0 cap exists (same-row L, reverse positive L, then final L1->L0 witness) and qualifies from R3. If L1 precedes R1 and L0 follows it, append A1 cap to L1 if R, else use L2,L1,R1,L0,R0 with incoming cup2 on the first L2->L1, then non-R L1->R1 and reverse R1->L0. Again L2 qualifies at h0.
+
+Every chain here stays in low S and all endpoints used are matched complete lower heights; the high W is outside the prefix and its genuine anchor lowercup gives the contradiction.
+
+## 4. Scope
+
+Thus the seven missing signatures (2,2),(3,0),(3,1),(3,2),(3,3),(2,0),(2,1) are all excluded for this exact delta3 R3 high-W branch, arbitrary K. Only missing Q1=(1,1) is not handled by this note. R2,N10 had already been covered by the d2=0 hybrid proof, and R4 full ordinary R by the general no-ordinary-tail-error anchor theorem. No full high-W delta3 claim is made until the final Q1 residual is resolved.
