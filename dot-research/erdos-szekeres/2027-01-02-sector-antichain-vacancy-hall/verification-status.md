@@ -1,0 +1,1 @@
+Root independently reproduced the ideal incidence chains and actual upward-assignment JSON. Antichain duplicated type closure and chain-height tax established; unrestricted UA Hall conjecture remains open.

@@ -1,0 +1,1 @@
+Root reviewed the monotonic cumulative pair identity, disjoint rectangle proof, layer-cake and trilinear block argument, and independently reproduced all weighted exact controls. Broader cyclic trace and lane-cover conjectures remain unproved. Tiskin classical semi-local LCS source verified at https://arxiv.org/abs/0707.3619.
