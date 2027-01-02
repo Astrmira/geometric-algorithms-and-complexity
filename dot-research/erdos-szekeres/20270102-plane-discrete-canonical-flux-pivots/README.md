@@ -1,0 +1,1 @@
+[Finite proof](proof.md) and [exact replay](root-replay.json). The canonical cut is independent of spectator weights and simultaneously maximizes feasible monotone role-0 capacity. The LP is an equivalent test for all spectator weights, not an assertion that it is always feasible. The full plane inequality remains open.
