@@ -1,0 +1,3 @@
+# Erratum: one low-anchor branch remains open
+
+In b3-low-fullheight-R3-N5-complete.md, section 4 (missing H, R heights 3,1,0, E before R1 with E→R1 non-R), the argument for excluding W before E incorrectly uses outgoing cap rank one on V→W to prohibit a preceding cap turn J,V,W. Outgoing cap rank one constrains a following turn, not a preceding turn. Accordingly the exclusion of W before E is withdrawn, as is the claimed complete R3/N5 low-anchor closure pending repair of this case. The other separate cases, including the high-anchor proof and R4/N4 proof, are unaffected by this specific error. No full central-sector closure or unrestricted ES resolution is claimed.
