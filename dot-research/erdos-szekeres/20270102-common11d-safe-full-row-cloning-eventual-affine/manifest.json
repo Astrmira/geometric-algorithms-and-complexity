@@ -1,0 +1,40 @@
+{
+  "scope": "true safe upward beta row cloning; eventual exact affine law for a=d+1 unknown offset c; negative unsafe controls",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "d12b6412122b1cc8c23ae7971c5c57cc063b0cd5e72fe6b32dab9922c072e1a5",
+      "bytes": 24737
+    },
+    {
+      "path": "replay.js",
+      "sha256": "4d04676a9bb6744750cc25b4d080801f3e0bd3f50b80e89bd63b27f43f512bba",
+      "bytes": 21638
+    },
+    {
+      "path": "native-small.json",
+      "sha256": "c6f464f141a7fbb06c2d65c6b88eef1428f3ad930761d110c86b190b00830e9e",
+      "bytes": 1009
+    },
+    {
+      "path": "native-default.json",
+      "sha256": "4716fba11d9c85885d47ff0c297e3f069dca040123e5b28e08e1a0365cb1c926",
+      "bytes": 1062
+    },
+    {
+      "path": "unsafe-replay.js",
+      "sha256": "7c0de868a7724115a2412d365cda9a6f3c0904968351ccf5350b917a37fca6a8",
+      "bytes": 20658
+    },
+    {
+      "path": "unsafe-native.json",
+      "sha256": "d211c518a15fd98bcef825655569c8813fd67dea0a235bb418f57addfa7762ac",
+      "bytes": 1946
+    }
+  ],
+  "replay": [
+    "node replay.js small",
+    "node replay.js default",
+    "node unsafe-replay.js"
+  ]
+}
