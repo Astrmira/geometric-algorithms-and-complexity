@@ -1,0 +1,1 @@
+Root independently recomputed all ten determinants, true inversions and cup bounds, interior point triangle and both terminal full incoming rank witnesses. True actual five-point obstruction, not just a relaxed inventory; only bidirectional interval Hall fails, upward-only conjecture remains open.

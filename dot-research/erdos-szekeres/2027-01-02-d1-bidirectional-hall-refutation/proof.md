@@ -1,0 +1,15 @@
+# Exact five-point refutation of bidirectional ideal Hall strengthening
+
+Let B be positive comparable pairs (x and y increasing), C negative x-order pairs. For any point p in a sector with directional Bcup/cap bounds a,b, define outgoing B-edge rank ideal O_p as usual and incoming I_p by both maximal Bcup and Bcap ending on each incoming B edge. Let J_p be the complement of the 180-degree rotation of I_p in the a×b rectangle. Always O_p⊆J_p: if complementary cells occurred, choose corresponding outgoing and incoming edges and their rank witnesses. At their common vertex p the two distinct slopes make either a strict cup or a strict cap. Concatenating that incoming/outgoing pair of rank chains has at least a+1 or b+1 edges, contrary to Bcup/cap limits. This true pointwise interval containment does not imply a distinct representative system.
+
+The strengthening suggested by A1's upward Hall conjecture, asking an injection of all labels into ideals f(p) with O_p⊆f(p)⊆J_p, is false even in an actual h2 d1 sector (a=b=2,K=4).
+
+Use exact integer points in x order:
+0=(23079,54637), 1=(54977,22298), 2=(56183,56749), 3=(73811,78627), 4=(96694,69717).
+Only C edges 0→1 and 3→4, thus d1 (no two-edge C path). All ten orientation determinants in increasing index order:
+012 1137918832; 013 2405855168; 014 2861657325; 023 687018976; 024 343733440; 034 -1000985290; 123 -580917360; 124 -1380005053; 134 -1456787447; 234 -657699754. GP and distinct x/y exact.
+Every four-element x-order chain has at least one negative consecutive turn, so x-cup bound 2 edges (attained). y order is 1,0,2,4,3; every four-element y-order chain has at least one positive consecutive turn, so y-cap bound 2 edges (attained). This is the positive-cup bound in rotated (-y,x) order. Hull order 0,1,4,3 gives convex4. Point2 lies strictly inside triangle013, with exact positive barycentric numerators 580917360,687018976,1137918832 over2405855168; hence no convex5. Thus all true zero-surplus sector assumptions a=b2,χ4 hold.
+
+Points3 and4 have no outgoing B edges, so O_3=O_4=empty. Their incident B-edge 2→3 and 2→4 each has an incoming Bcup of 2 edges using path 0→2→3/4 (positive 023/024) and incoming Bcap of 2 edges using path 1→2→3/4 (negative 123/124). All these edges B. Therefore I_3 and I_4 both fill the complete 2×2 rectangle, and J_3=J_4=empty. Both labels are forced to the same empty ideal in any bidirectional interval assignment, impossible.
+
+In bit convention z=(u−1)b+(c−1), complete outgoing masks [5,3,1,0,0], incoming-complement masks [15,15,7,0,0]. The upward-only Hall conjecture is not refuted: exact upward matching [7,3,5,1,0] gives distinct ideals containing the outgoing masks. The stronger conjecture had passed the independently exact preceding 1003 controls, including saturated 20/20/70 stocks; bounded seeded random discovery found the strict real counterexample at attempt1866. The above determinant proof is independent of that discovery. No claim of minimality.
