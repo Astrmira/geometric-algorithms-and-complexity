@@ -1,0 +1,97 @@
+[
+  {
+    "kind": "earliest-occupied-diversion-fail",
+    "n": 19,
+    "D": 6,
+    "nodeCount": 51,
+    "edgeCount": 72,
+    "exactBonus": "208",
+    "paid": "208",
+    "denominator": "512",
+    "saturated": true,
+    "usedEdgeTypes": {
+      "actual-credit": 10,
+      "exact-bonus": 3,
+      "one-reserve-total": 2,
+      "end-tail-budget": 1,
+      "first-vacancy-target": 2,
+      "next-exact-witness": 1,
+      "same-row-vacancy": 6,
+      "tail-mode": 2,
+      "direct-mode": 3,
+      "same-column-vacancy": 1,
+      "slot-budget": 2,
+      "actual-double-target": 1,
+      "native-witness": 1,
+      "vacancy-predecessor-alternative": 1
+    },
+    "cut": []
+  },
+  {
+    "kind": "dynamic-neutral",
+    "n": 14,
+    "D": 5,
+    "nodeCount": 35,
+    "edgeCount": 47,
+    "exactBonus": "64",
+    "paid": "64",
+    "denominator": "256",
+    "saturated": true,
+    "usedEdgeTypes": {
+      "actual-credit": 5,
+      "exact-bonus": 1,
+      "one-reserve-total": 2,
+      "slot-budget": 2,
+      "pay-own-vacancy": 1,
+      "neutral-reserve": 1,
+      "native-witness": 1,
+      "same-row-vacancy": 4,
+      "tail-mode": 1,
+      "direct-mode": 1
+    },
+    "cut": []
+  },
+  {
+    "kind": "required-mixed-hall",
+    "n": 15,
+    "D": 5,
+    "nodeCount": 45,
+    "edgeCount": 66,
+    "exactBonus": "108",
+    "paid": "108",
+    "denominator": "256",
+    "saturated": true,
+    "usedEdgeTypes": {
+      "actual-credit": 8,
+      "exact-bonus": 4,
+      "one-reserve-total": 2,
+      "end-tail-budget": 2,
+      "first-vacancy-target": 1,
+      "next-exact-witness": 2,
+      "same-row-vacancy": 6,
+      "tail-mode": 2,
+      "direct-mode": 4,
+      "actual-double-target": 1
+    },
+    "cut": []
+  },
+  {
+    "kind": "no-before-witness-lock",
+    "n": 11,
+    "D": 4,
+    "nodeCount": 20,
+    "edgeCount": 24,
+    "exactBonus": "16",
+    "paid": "16",
+    "denominator": "128",
+    "saturated": true,
+    "usedEdgeTypes": {
+      "actual-credit": 3,
+      "exact-bonus": 1,
+      "same-row-vacancy": 2,
+      "same-column-vacancy": 1,
+      "direct-mode": 1
+    },
+    "cut": []
+  }
+]
