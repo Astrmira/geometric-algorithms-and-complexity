@@ -1,0 +1,1 @@
+Root exact generated stock SHA 4c88f27cbce40ca0e891b878541047e2fb9970e7f29f0c8373124281d04505c4 and results match the original 247 integer coordinate stocks and 1368 single-deletion controls. Universal W(T) upper and every-ideal sharp construction proved. Replay command `python verify.py`; source also regenerates exact data. Compressed coordinate bank supplied.
