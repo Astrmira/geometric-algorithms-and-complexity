@@ -1,0 +1,34 @@
+{
+  "kind": "proved saturated boundary core and strip/Pieri inverse; dominance conjecture refuted by minimal 9-point p=q=3 no6",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "a943e001d90c175d3224da93be75ffccccf752ca5df209b9ecec59f7dcbaae95",
+      "bytes": 10350
+    },
+    {
+      "path": "verify.js",
+      "sha256": "4df3b875b31b7f8e6211abf8a206efd22d6af6b95ad8be98c387adb7eca63ccd",
+      "bytes": 3621
+    },
+    {
+      "path": "results.json",
+      "sha256": "55809dbe52e9d554251db4d3c214b763baa23b5aad08d25c9e92fe9d02557072",
+      "bytes": 191
+    },
+    {
+      "path": "signotope-minimality.js",
+      "sha256": "209f863e0642e9dbfdc3d965bfa46988084e3a24b18597c999978e97504b9d96",
+      "bytes": 2155
+    },
+    {
+      "path": "signotope-minimality-results.json",
+      "sha256": "378a06b1f54b58f315741ddb1d153584d840dbcc0321fde88edef2648e99978e",
+      "bytes": 123
+    }
+  ],
+  "replay": [
+    "node verify.js",
+    "node signotope-minimality.js"
+  ]
+}

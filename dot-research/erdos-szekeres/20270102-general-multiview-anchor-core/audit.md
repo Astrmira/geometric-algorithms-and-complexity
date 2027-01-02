@@ -1,0 +1,1 @@
+Root reviewed arbitrary a confluence/witness sharpness proofs and multiview union heredity, opposite-observation extinction, wedge necessity. Independent exact comparisons on 78 explicit stocks a=2..40 (1929486 triples) and separate actual 5-point and saturated 6-point perpendicular examples MATCH. No special a=2 enumerator extrapolation or universal perpendicular peelability.
