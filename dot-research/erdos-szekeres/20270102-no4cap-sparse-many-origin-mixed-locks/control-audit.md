@@ -1,0 +1,1 @@
+Independent hosted exact replay MATCH: 33 actual strict joined vertices, 4216 mixed triple signs registered, selected origins [0,1,8] satisfy sparse weights; both direct groups, one genuine bend, one genuine converted virtual, one native debt, total bonus/paid40960/131072. Exceptional double branch not exercised; still an analytic part of the theorem.
