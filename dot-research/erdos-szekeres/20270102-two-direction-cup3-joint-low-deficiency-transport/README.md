@@ -1,0 +1,1 @@
+Root proof review confirms the hybrid injection and simultaneous deletion bound d1+L(A)≤delta. The shared budget eliminates double charging, not the separate geometric lower cup insertion. Full arbitrary-b sector remains open.

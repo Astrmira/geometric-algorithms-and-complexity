@@ -1,0 +1,31 @@
+{
+  "title": "Exact original rank/convex witness refinement and bounded integer-cone relaxation",
+  "scope": "ordinary A=a3,d2, constant-size actual refined frame necessary model; no original reverse realization",
+  "files": {
+    "proof.md": {
+      "path": "proof.md",
+      "sha256": "e077ccd4e7778ca073a71b8da918d3ae97c540751930b95114a2f1941e9ab020",
+      "bytes": 17341
+    },
+    "replay.js": {
+      "path": "replay.js",
+      "sha256": "07ca4bac7499dd22e699bbf893164720ede3233a66b10a8c536a66aa45b299ce",
+      "bytes": 24381
+    },
+    "small.json": {
+      "path": "small.json",
+      "sha256": "12adf1c27d44ff960fedebd4724e6db1237dd60ce5fdaaaff1a9a87f7bba49e5",
+      "bytes": 731
+    },
+    "native.json": {
+      "path": "native.json",
+      "sha256": "2f29ad76ddc22bc8acffa505f91915cc5d391cdc449137e9987d7dfcefa6de2c",
+      "bytes": 1493
+    }
+  },
+  "replay": [
+    "node replay.js small",
+    "node replay.js default"
+  ],
+  "native": "b40 real235 ->30 retained, b48 real283->37; exact chi/ranks on seven canonical+100 random,1545 original→887 frame"
+}
