@@ -1,0 +1,1 @@
+[Proof](proof.md). Independent root replay all 15 small dimensions MATCH. Abstract rank-safe nested-path proof method is insufficient for near-diagonal ETV. Not a physical geometric ETV counterexample.
