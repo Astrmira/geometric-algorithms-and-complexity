@@ -1,0 +1,42 @@
+{
+  "title": "Complete mixed saturated boundary debt, h≥3, a≥3",
+  "scope": "Real GP d1 extra-Xcap sector, a≥3,b≥2. Upset U has h missing boundary types and one occupied small type of excess h≥3; no other type in U repeats. Arbitrary small holes permitted. Not unrestricted ES, not unsaturated defects, not a=2, not h=2.",
+  "files": {
+    "proof.md": {
+      "bytes": 20190,
+      "sha256": "e4169a2a87310319a8865b11ecd1cebab00eb10d638d7c5ded06aadaf0d89f65"
+    },
+    "results-class.json": {
+      "bytes": 198,
+      "sha256": "fcf12b229fef60bfd2223e79f3f03eb392b620b73f0331075ec8dbe0de18d66c"
+    },
+    "results-return.json": {
+      "bytes": 165,
+      "sha256": "01f590ceba888c411c9feb742c2108b6ae7689e41841cd864586986dfaaab131"
+    },
+    "verify-class.py": {
+      "bytes": 3444,
+      "sha256": "392afa9c369ce7481c76533ec7c4e1dc7c5dd608e12a6ce1d1b1b1cc174c8c14"
+    },
+    "verify-return.py": {
+      "bytes": 5136,
+      "sha256": "e174504134fe2fe8edb97379c21c2486323c5ee07cc6bcdb628c8e6e2a8bf16c"
+    }
+  },
+  "commands": [
+    "python verify-class.py",
+    "python verify-return.py"
+  ],
+  "dependencies": [
+    "sector-mixed-multihole-saturation-ordinary-sink",
+    "sector-many-source-saturation-maxwidth-rigidity",
+    "sector-saturated-source-all-complementary",
+    "sector-single-vacancy-complete-closure",
+    "sector-two-vacancy-corner-cylinders",
+    "sector-arbitrary-inner-interval-group-debt"
+  ],
+  "controls": {
+    "classification": "2429 possible shapes in 16 dimensions",
+    "return": "421 lower, 3467 same-width, 328 modified exceptional sink, 115 source-clean exceptional shapes"
+  }
+}
