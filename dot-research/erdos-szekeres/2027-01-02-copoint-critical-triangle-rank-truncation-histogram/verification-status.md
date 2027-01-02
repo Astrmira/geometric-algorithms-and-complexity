@@ -1,0 +1,1 @@
+Root independently reviewed exact rank truncation preserving partial permutations, full p/q multiplicity equality through upper-tail inversion and nested-family ray counting theorem. Native exact controls and real negative stocks all match. T≤binom(g,3) only within the proved nested support scope; unrestricted common-stock inequality remains conjecture.
