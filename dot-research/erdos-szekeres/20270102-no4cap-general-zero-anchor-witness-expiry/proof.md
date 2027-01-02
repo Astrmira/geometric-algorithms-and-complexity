@@ -1,0 +1,26 @@
+# Mixed Hall and dynamic reserve with arbitrary physical zero anchors and witness-specific expiries
+
+Consider an actual finite legal GP no-four-cap stock in regular two-bit normal form, e<=D on regular vertices, saturated two-point tail, and **one actual zero-offset vertex h_r with e=lambda=r in every regular row r**. Its E/S bits may be weak (E=r,S=r-1), tight (E=r+1,S=r), or double (E=r+1,S=r-1). No fee-one weak requirement is imposed on these actual zero anchors. Keep the existing two-bit identity (at offset0 a positive fee forbids exact bits00).
+
+Assume the following actual witness-specific condition for every positive-offset S-saturated source q and every later actual vertex x with lambda_x<=lambda_q for which a native/reserve/rerouted debt is needed: there is some r satisfying
+
+    lambda_q+2 <= r < e_x,     h_r < x in physical x-order,
+    U(q,h_r)=r-lambda_q,       A_qx >= r.
+
+The real cup path gives the ordering q<h_r automatically. We need not infer a simultaneous lock forbidding all other witnesses before h_r; an admissible r may be chosen separately for each real witness. In particular a uniform admissible weak expiry, when supplied at previous weak anchors, suffices. If q has no later nonincreasing-lambda vertex, there is no debt needing this condition. No claim of its universal existence is made.
+
+Then W<=D+1, with arbitrary exact multiplicity and arbitrary integral fees, including positive saturated E-gap neutral reserves.
+
+## Proof and exact dependence on the anchor E/S labels
+
+Follow the mixed interval Hall and dynamic reserve proof (../es-no4cap-lock-routing-mixed-hall/proof.md and ../es-no4cap-neutral-reserve-general-locked/proof.md). At each original native debt from a positive saturated q choose one actual witness-specific expiry r supplied by the hypothesis. Similarly, whenever a debt is rerouted through a local actual exact p, use the supplied expiry for (p,x). Its physical source order and lambda_p=current row ensure new expiry at least current row+2. Every witness x is still strictly after the expiry anchor and lower/equal lambda to the source. Neutral reserve-generated later natives use the same condition. Nonharmless saturated q might have different expiries for different x; the proof does not compare their nominal e.
+
+The actual h_r need not be E-free. In every reflection, the prior proof only requires the genuine cup of length r-lambda_q from our saturated source q to h_r. Appending the occupied row-r prefix to a target of absolute e=b gives a true cup of length b-lambda_q, since every same-row edge is genuine type2 and hence all turns into such an edge are cups. The immutable earlier witness x has A_qx>=r, and its edge into a later target with e_target<=e_x is actual type1 with A=lambda_target=r. Thus the true cap detour via x forces E_target>=e_target+1. This argument does not use E_h_r=r; it uses only e_h_r=lambda_h_r=r and physical order. Similarly, if an actual exact occurs in a filled prefix, the saturated-margin contradiction still forces it before x, and we can reroute via its witness-specific expiry.
+
+For the Hall table obstruction (B), the genuine cup from q through h_r and its native low prefix, then through the original same-row witnesses, is exactly the previous real path. The contradiction is at an **exact positive-offset target**, not at h_r, so its E=e still holds. The actual cap detour uses A_qx>=r in the witness condition. For terminal-table property (A), any mass-2 actual witness z is an exact after h_r; subsequent native debt sources in its original row are at or after z. The expiry assigned to each of their own later witnesses has a true cup endpoint after the source, hence after h_r, and weak/zero anchors have strictly increasing physical order by equal e=lambda comparison. Thus all later initial expiry rows are >r even when chosen separately per witness. The zero-tail condition and full Hall lemma remain valid.
+
+Offset0 is never an occupied eligible debt sink: actual h_r precedes the witness and terminal k=e_x-r>=1. A tight zero need not serve as a neutral reserve despite being S-free/E-gap. Choose first **positive-offset** Sfree/Egap neutral in the actual occupied prefix, if any, and convert its nominal suffix payments to one dynamic reserve as before. All eligibility offsets are positive. A double zero's actual credit may simply be left unused. Thus no expiry requirement on tight-zero vertices themselves is necessary.
+
+All other finite forward reserve, unique native witness, and disjoint vacancy/double accounting arguments remain unchanged. In particular every new reserve node lies before the first actual exact of its row, all later native debt witness identities remain unique, and each activated row allocates once and only forward. Therefore exact surplus is at most actual credits, yielding W_regular<=D; the saturated tail contributes1.
+
+This theorem replaces actual universal weak locks by witness-specific true expiry certificates and replaces fee-one weak anchors by any actual physical zero-offset anchors. It does not handle a missing physical zero row, nor prove the witness-specific condition for every saturated source. The earlier actual 11-point no-before-witness-lock counterexample still refutes universal existence even for all-weak anchors.
