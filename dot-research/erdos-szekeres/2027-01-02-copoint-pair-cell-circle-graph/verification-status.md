@@ -1,0 +1,1 @@
+Root independent exact replay MATCH. The circle-graph representation of pair-cell compatibility is proved, but true nine-point unit and eight-point weighted induced C5 witnesses rule out universal cell perfectness and comparability/permutation-graph shortcuts. Full coupled chain cover remains open.
