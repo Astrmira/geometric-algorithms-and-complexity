@@ -1,0 +1,1 @@
+The final Ferrers case in section 3 only needs D2 ≤ E2 < d_x and E1 > E2; no assumption d_x < E1 is necessary. The saturated-incidence argument is independent of the Ferrers observation, and all 22 exact compression moves preserve the same state without Ferrers filtering.
