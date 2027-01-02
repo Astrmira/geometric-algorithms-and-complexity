@@ -877,3 +877,8 @@
 - [20270102-two-direction-cup3-punctured-low-grid-P0-prefix](./20270102-two-direction-cup3-punctured-low-grid-P0-prefix/)
 - [20270102-two-direction-cup3-single-fullheight-source-hole](./20270102-two-direction-cup3-single-fullheight-source-hole/)
 - [20270102-two-direction-cup3-zero-one-low-deficiency-complete](./20270102-two-direction-cup3-zero-one-low-deficiency-complete/)
+
+## 2027-01-02 — geometric rank transport and tropical threshold topology
+
+- [20270102-copoint-tropical-degree-threshold-topology](./20270102-copoint-tropical-degree-threshold-topology/)
+- [20270102-ordinary-etv-rank-window-transport-geometric-substitution](./20270102-ordinary-etv-rank-window-transport-geometric-substitution/)
