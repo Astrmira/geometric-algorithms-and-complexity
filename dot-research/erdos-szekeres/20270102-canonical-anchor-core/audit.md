@@ -1,0 +1,1 @@
+Root proof review and independent integer replay verified the 6-point irreducible stock: GP, cup4 absent, maximum cap cardinality 4, actual convex maximum 4≤5, whole core. Local certificates and confluence are analytic, not finite-size extrapolation.

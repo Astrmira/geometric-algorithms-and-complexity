@@ -1,0 +1,1 @@
+Root reviewed induction and shape-tail argument. Independent hosted exact replay MATCH: 542 generated tight suppliers, 515 crops, 364 merges, 411010 actual interval height checks. Nonsplittable patterns remain open.

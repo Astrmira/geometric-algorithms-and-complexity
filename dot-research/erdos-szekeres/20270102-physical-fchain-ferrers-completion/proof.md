@@ -1,0 +1,42 @@
+# Real coordinate-preserving completion of every F-chain to its pair Ferrers body
+
+This upgrades the previous abstract double-linear-extension completion. All old actual coordinates can be kept fixed. When the F-chain is the full ordinary-minimal layer of an arbitrary surrounding stock, the inserted points remain genuinely ordinary-minimal while the entire original surrounding stock stays fixed. This does NOT preserve the full surrounding stock's chain ranks or three-role body.
+
+Use the actual F0-chain A, ordered strictly increasingly in a and strictly decreasingly in c, with d=-a-c, all d distinct. Let I be its injective (b_x,g_x) code image from decreasing/increasing d subsequences starting at each root in a-order. Its full positive pair body D=Down(I) is an exact Ferrers downset by the preceding packet. The a order extends alpha (both coordinates decreasing), and the d order extends delta (p increasing, q decreasing).
+
+## 1. A genuine legal physical insertion for every inclusion-minimal hole
+
+Choose any coordinatewise minimal missing cell h=(p,q) of D minus I. All other cells weakly dominated by h in D are already present. There is at least one existing strict dominator of h, since D=Down(I) and h is not in I. There is also at least one existing strictly dominated cell: (1,1) is occupied by the last root of every F-chain and so is not h. Let X be the last existing dominator of h in a-order, and Y the first existing cell dominated by h. Every dominator precedes every dominated cell in alpha, so X strictly precedes Y in a-order. Any insertion in a gap between consecutive roots along this inclusive old subsequence X through Y meets the alpha constraints involving h.
+
+For the d-order define L as the maximum old d among delta predecessors of h (cells z with b_z<=p,g_z>=q), or minus infinity if none; define U as the minimum old d among its delta successors (b_z>=p,g_z<=q), or plus infinity if none. Existing strict order and transitivity through h give L<U. Inserting d in the strict interval (L,U), avoiding every existing d, satisfies the delta constraints involving h.
+
+We prove the piecewise linear interpolation of the old d values along the a-order from X through Y intersects the closed admissible d interval [L,U] (interpreting infinite endpoints in the usual way).
+
+If L is finite and EVERY d value on X through Y were strictly below L, choose old z attaining L. It cannot be on that subsequence by hypothesis. If z precedes X, then d_z>d_X and decreasing concatenation gives b_z>=b_X+1>=p+1, contrary to b_z<=p from its delta-predecessor condition. If z follows Y, then d_Y<d_z and increasing concatenation gives g_Y>=g_z+1>=q+1, contrary to g_Y<=q because Y is dominated by h. Hence at least one d value on the subsequence is >=L. If U is finite, symmetrically the subsequence cannot have EVERY d value strictly above U: for an old z attaining U before X, increasing concatenation gives g_z>=g_X+1>=q+1, contrary to g_z<=q; for z after Y, decreasing concatenation gives b_Y>=b_z+1>=p+1, contrary to b_Y<=p. Thus some d value there is <=U. Continuity and L<U give the intersection, including cases with only one finite bound.
+
+It follows that some consecutive old roots x_i,x_(i+1) between X and Y have their closed interpolated d interval intersecting [L,U]. Their actual open (a,c) rectangle is
+
+    a_i<a<a_(i+1),    c_(i+1)<c<c_i.
+
+Its additive d=-a-c values fill the OPEN interval
+    (-a_(i+1)-c_i, -a_i-c_(i+1)),
+which contains BOTH old neighboring d_i,d_(i+1) strictly in its interior, hence their closed interpolated d interval. Therefore we can choose a point in that open rectangle with d strictly between L,U. The feasible set is nonempty and OPEN in (a,c), so avoiding any finite collection of forbidden a-,c-,d-values (in particular all old stage ties) is possible. If all old coordinates are rational the new ones can be rational by density in a nonempty open set. The new point is genuinely an F0-comparable insertion among the old A points since it lies in the indicated monotone rectangle. Its two rank orders realize the desired position of h.
+
+To check all exact ranks, the two partial-order constraints imply that any new or old decreasing subsequence starting at a cell has length at most its p, and any increasing one at most its q, as in the preceding theorem (this uses only the two orders, not downclosure of the occupied set). All old ranks also remain at least their original ranks because all old coordinates and old chains are preserved. The new cell attains its p and q: since h was a minimal hole, every lower cell on its row and column is already occupied, and those row/column chains give lengths p and q by the same two-order argument. Thus the code image changes from I to EXACTLY I union {h}, while its downclosure D does not change.
+
+## 2. Completion with all old real coordinates fixed, in an arbitrary ambient stock
+
+Repeat the insertion of a minimal missing cell. After exactly |D|-|A| insertions the new F0-chain is pair-tight of size |D|, and its full pair body is still D. All original a,c,d coordinates have remained fixed literally. This is stronger than realizing the old order type after a rescaling or new coordinate placement.
+
+Suppose now A was the full ordinary-minimal layer of an ambient stock S=A union B in role0, with all old S coordinates fixed. Apply the same open-rectangle insertions while avoiding all old S stage scores, not just A's. A newly inserted h is still an ordinary-minimal root of the full stock. Indeed no other A root is an ordinary predecessor because the augmented A is an F0-chain. If some B root z were an ordinary predecessor of h, then z has an OLD A predecessor w with a_w<a_z<a_h and c_w<c_z<c_h. But all old A roots before h in a-order have c>=the preceding A coordinate, which is strictly >c_h by the chosen open rectangle. This is impossible. Each B root retains its old A predecessor and hence remains nonminimal, all old A remain incomparable with the augmented A, and induction verifies the exact new minimum layer is augmented A at every insertion. All original B coordinates are untouched. Open feasible placement also allows avoidance of any finitely many forbidden lines, so a general-position hypothesis of no three collinear can be preserved if the original points already satisfy it.
+
+The augmentation may change the nearest A predecessor of some B root in the same input gap; it may also affect role1/2 chains involving B. No assertion that the FULL S degree body, deletion residual, or even original critical arcs of the ambient stock are preserved. In particular this completion cannot be used as a free reduction to pair-tight A without bounding those extra changes. It does give an exact physical framework for testing whether a particular inserted hole can be chosen with additional ambient rank constraints, or proving that the unavoidable change must account for old pair surplus.
+
+## 3. Necessity of allowing nonlocal a/d rank insertions, not just adjacent duplication
+
+A stricter rule that one new point must be adjacent to the SAME old root in both a-order and d-order (clone-style rank insertion) need not preserve the pair body. An exact dimensionless permutation-order counterexample is d sequence
+    [2,0,5,1,6,4,3]
+in increasing a-order. Its code image has 7 cells and full Ferrers widths [3,3,2] of area 8, so one hole. For each of the 7 old roots, both adjacent a positions and both adjacent d positions (28 insertion options), recomputing exact start ranks never gives the same pair body. The general coordinate-preserving completion above still works by allowing a point in an a gap with a d placement anywhere in the feasible interval, not necessarily adjacent in d to either a-neighbor.
+
+## Exact replay
+The standalone checker enumerates d permutations through n=6, assigns deliberately narrow real F0 geometry via integer a gaps just large enough to keep c strictly decreasing, adds a small ordinary-successor B stock, and repeatedly fills the minimal rank holes by exact rational arithmetic represented through an integer common scaling denominator. It verifies all original actual coordinates by equality after division by the tracked scale, all inserted exact rank codes, same full pure-A Ferrers body, pair-tight termination, distinct stages of the full ambient stock, and the exact ordinary minimum layer at each step. The 28 clone-style insertion failures are independently replayed. Finite controls support, but do not replace, the universal analytic insertion proof.

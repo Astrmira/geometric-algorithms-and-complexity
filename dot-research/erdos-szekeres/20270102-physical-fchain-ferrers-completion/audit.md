@@ -1,0 +1,1 @@
+Analytic open-rectangle interpolation and rank-preservation proof reviewed, independent hosted replay MATCH 873 permutation/ambient cases, 1484 insertions, 12992 old-coordinate equalities, 28 failed clone options. Old ambient stock stays fixed and inserted roots remain ordinary-minimal, but full ambient degree body is NOT preserved by this theorem.

@@ -1,0 +1,1 @@
+Independent hosted exact replay MATCH: 17 actual GP vertices, unique unlocked exact, initial row-1 offset-3 hole violates the old ordering requirement, true type-1 bend from column 4 to 3, terminal row-2 offset-1 hole, demand 8/256, credit 64/256. Supplements the already proved bent-column theorem.
