@@ -1,0 +1,1 @@
+Root independent Node replay MATCH. Exact positive clique polynomial trace of three nilpotent resolvents, determinant and semiring leader identities. The generic Jacobian-rank or 64-order leader conjecture remains unproved.

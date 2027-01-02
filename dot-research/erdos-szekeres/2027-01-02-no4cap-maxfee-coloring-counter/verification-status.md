@@ -1,0 +1,1 @@
+Root independent verify.js and verify-two.js parsed controls match: PASS. Real 9- and 13-point counterexamples invalidate the highest-fee binary-coloring reduction even with two highest-fee points, not the original weighted bound.
