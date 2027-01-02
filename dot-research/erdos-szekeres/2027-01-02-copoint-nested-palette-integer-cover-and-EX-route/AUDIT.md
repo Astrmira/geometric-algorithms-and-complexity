@@ -1,0 +1,1 @@
+Independent exact native JSON replay matched 4,034 applicable banks and 60,917 cell assignments. Actual all-weight integer network route under N and J only. No general proof for arbitrary nonnested palettes or shared-cut conflicts.
