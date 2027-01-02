@@ -1,0 +1,1 @@
+A genuine GP no-four-cap legal mixed-exact stock under the full-column hypotheses of the weighted interval Hall theorem. Nearest right-endpoint credit is insufficient (24/256 demand vs 16/256 credit), whereas the true wider release interval supports all debts. This is a control of the need for interval assignment, not a counterexample to the original weighted inequality.
