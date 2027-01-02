@@ -1,0 +1,43 @@
+# Mixed two-hole ordinary pairs with avoidable opposite hole
+
+This is a new partial reduction for the remaining three-distinct-demand case with one source and one sink vacancy. It does not solve arbitrary mixed three-class overage. Let U have exactly one missing nonouter source M and one missing nonouter sink V, no outer holes. Small holes arbitrary, and missing shapes outside U arbitrary. Original GP d1, Xcup≤a, rotated cup≤b, convex size≤a+b, whole ORIGINAL Xcap≤b+1.
+
+An ordinary mandatory source candidate is
+
+    D_x=(x,t,d_3,...,d_b),   t≤x≤a−1,
+
+where M=(a,t,d_3,...,d_b) (index1; for b=2 the tail is zero). Say it is opposite-avoidable if V is not mandatory over its simultaneous-interlaced outer choices. This includes V not supporting it at all. If D_x is repeated and opposite-avoidable, there is some such choice with a complete sink path.
+
+**Theorem.** Two distinct repeated ordinary source candidates D_r<D_s, both opposite-avoidable, cannot coexist, except possibly the adjacent empty and single-cell pair (r=0,s=1) with M=(a,0,...) and V canonical at a nonmandatory sink index k≥2 for the single cell. In particular, at most two opposite-avoidable ordinary candidates for a fixed source hole can repeat; if two then precisely this special pair. The corresponding statement holds for sink ordinary candidates with the roles transposed, using the original Xcap assumption. The special pair is not asserted to be attainable.
+
+## 1. Alternate short-cap prefixes
+
+For x=r or s choose an inner w_x equal to D_x or obtained by deleting one removable corner, so that its sink spine avoids V. This is always possible if opposite-avoidable: the sink occurrence event is a cylinder in corner deletion bits, and if its own (no-deletion) choice hits V but it is not mandatory, at least one fixed bit can be flipped individually to avoid it. Let η_x=w_x,1+1, the row2 width of its outer W_x'. Thus η_x=x+1 unless a bottom-row corner was deleted, in which case η_x=x. The latter deletion is possible only if x>t, so always η_x≥t+1.
+
+Let A_η=(a,η,d_3,...,d_b). The nested row-removal path W_x'→A_(η_x) has b−2 strict removals in rows b,...,3. If a nonbottom corner in row k≥2 was removed, the altered upper width in row k+1 decreases from d_k+1 to d_k, still strictly greater than the target d_(k+1) by removability. Thus the interval remains nonempty and the original nondecreasing cup-coordinate order holds (its upper endpoint only shrinks). Bottom deletion alters only the retained row2, not this prefix. All prefix slots have row2=η_x>t, hence avoid the missing source M, and no outer/sink slot interferes. Last positive rank maximum≤t+1. For b=2 the prefix is empty. Full-width nested actual labels therefore give a cap of b−2.
+
+The actual A_(η_x) contains every ordinary D_y, hence precedes any of its labels. An outgoing B rank falls either in the bottom row u≥y+1≥t+1, or in row2 u≥t+1; a C edge is also possible. It joins the prefix by cap. Thus from each W_x' there is a common short cap of b−1 to any ordinary candidate label, without needing that endpoint's sink interlacing with W_x'.
+
+## 2. Strict separation of η values forbids the pair
+
+For r<s, η_s≥η_r always. Suppose strict η_s>η_r. Denote first/last repeated labels by p_r<q_r, p_s<q_s. The actual full-width edge A_(η_s)→A_(η_r) B has rank in row2 with cup coordinate≤η_s≤s+1. It joins W_s'→A_(η_s) by cap since its minimum≥t+1. If A_(η_r)→p_s is C or a B bottom-strip rank, exact u=s+1 by target width, it extends this path to a cap of b edges, then C p_s→q_s gives b+1. This forces q_s a true sink, and its complete actual sink cup from W_s' gives K+1. Therefore A_(η_r)→p_s is B low row2 rank u≤η_r≤r+1.
+
+If p_s precedes p_r, its B rank difference lies in the bottom strip u≥r+1, or the edge is negative. It forms a cap turn after the low edge. Prepend the common short cap of b−1 from W_r' to p_s, append p_s→p_r and C p_r→q_r to get b+1. This forces q_r sink and contradicts the full sink cup from W_r'. Hence p_r precedes p_s, necessarily C by reverse ideal inclusion. The common short cap from W_s' to p_r then C to p_s and C p_s→q_s gives b+1 and again full-cup contradiction. Thus no pair when η_s>η_r.
+
+## 3. The only potential equal-η obstruction
+
+If s≥r+2, strictness holds for any choices. For adjacent widths s=r+1, equality requires η_s=s (larger uses bottom deletion) and η_r=r+1 (smaller keeps bottom).
+
+If D_s is nonhorizontal (height≥2), and its own choice avoids V, choose that. If its own choice hits V and V is nonmandatory, at least one corner in its fixed sink-prefix must be deleted to avoid V. If that prefix includes the bottom corner then it includes every nonbottom corner as well (their columns are smaller), and there is a nonbottom corner since s>r≥t and the stock shape has a positive tail. If it excludes bottom, any fixed corner is nonbottom. So in either case choose a nonbottom deletion and keep η_s=s+1, strict. Therefore the only remaining equality situation can occur for horizontal D_s, M=(a,0,...), both candidates horizontal. If V is not canonical for D_s, choose own and strict. Otherwise its canonical sink index k>s, since V is nonmandatory and D_s has a single corner at column s. Its V shape has col1=b, cols2,...,s+1 height2 and remaining cols s+2,...,k height1 (zero beyond). If r=s−1>0, delete the smaller horizontal candidate's sole bottom corner, η_r=r. The alternate outer's inner has width r−1, and if V appeared on its sink path it would have to be at index k (width k>r). But its col r+1=s would have height1, whereas V col s has height2. Thus this alternate avoids V, giving strictness. If r=0, no corner to delete, hence candidate pair empty and single cell with source M=(a,0,...) and V=T_k(cell) at k≥2 is the only unresolved equal-η case. This proves the asserted reduction.
+
+## 4. Sink-side counterpart
+
+Transpose shapes but use the original Xcap bound. The alternate prefixes become actual Bcup prefixes with transposed cup-coordinate intervals; each repeated class's second label is a true C-sink via its chosen alternate complete original source cap plus C. The two last labels are B-related, with larger type before smaller by inclusion. If η_s>η_r, use the same high-path argument W_s'→A_(η_s)→A_(η_r)→q_s to force low rank at A_(η_r)→q_s (high would yield full a-cup and contradict full original cap+C from W_s'). The common short cup W_r'→q_s of a−1 edges then appends B q_s→q_r rank≥r+1 to give full a-cup, contradicting its complete original cap+C from W_r'. The shape argument choosing η values and the sole possible equal obstruction is unchanged by transposition. No extra swapped cap bound is used.
+
+## 5. Complementary source/sink rectangle uniqueness
+
+There is also at most one candidate type with neither hole mandatory. By the two-hole cylinder theorem it must be a nonempty rectangle of width r,height c with one corner, and the two events must fix opposite choices of that bit. Source event index j>c, sink index i>r. For a no-deletion source event, M has rows2,...,c+1 equal r+1 and then ones until row j. This determines r,c. For a deletion source event, those rows instead are r+1 in rows2,...,c and r in row c+1, then ones. This too determines r,c, including c=1 (row2=r) and r=1 (the lowered row merges into final run of ones).
+
+A fixed M could be consistent with both a deletion rectangle and a no-deletion rectangle only when the deletion's rectangle has r=1 (then the no-deletion rectangle has height c−1), or c=1 (then the no-deletion rectangle has width r−1); otherwise the intermediate value r≥2 between its higher run and final ones cannot be a no-deletion profile. In the width-one case complementary sink profiles differ already at col2: deletion source implies keep sink at height c+1, whereas the other rectangle's remove-sink profile has col2=c−1. In the height-one case, deletion source implies keep sink has cols2,...,r+1 of height2, whereas the other rectangle's remove-sink has the shorter high run and lower corner. Thus the same V cannot occur for both orientations. If a smaller rectangle degenerates to zero width/height it is not a nonmandatory candidate at all. This proves uniqueness.
+
+These results reduce the mixed three-class case, but do not eliminate repeated mandatory-both classes or exceptional/ordinary interactions that require the opposite-hole connector. The independent checker tests all corner choices and alternate prefix intervals for ordinary pairs, confirms the η exceptional restriction and complementary rectangle uniqueness in small dimensions, and reconstructs the actual high/low rank comparison cells. The theorem uses analytic rank-turn arguments for arbitrary dimensions, not finite evidence.
