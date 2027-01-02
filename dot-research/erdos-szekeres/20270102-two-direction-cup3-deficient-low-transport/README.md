@@ -1,0 +1,1 @@
+Root proof review: injective monotone transport gives uniform at-most-delta retained maximum-row rank losses under arbitrary deletion of other maximum-row anchors, and the actual h+k≤b bound. It does not itself prove lower cup insertion or full missing-slot compensation.

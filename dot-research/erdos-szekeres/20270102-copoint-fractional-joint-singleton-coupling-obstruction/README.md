@@ -1,0 +1,1 @@
+Root proof review and exact checker matched the 143-option, 18-group, 162-row marginal system, support deletion sequence 100,10,16,12,4,1 and integer dual objective zero. Only the universal singleton compatibility coupling fails, not the direct weighted inequality or the conditional stationary argument.
